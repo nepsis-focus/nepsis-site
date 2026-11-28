@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Literata:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/information.css">
 <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/theme.css">
@@ -50,8 +50,9 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
   <link rel="stylesheet" href="assets/css/coach-chat.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
 </head>
-<body>
+<body class="wp wp--plus">
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
@@ -59,13 +60,11 @@ if ("serviceWorker" in navigator) {
 </header>
 <main>
 <div class="wrap">
-  <section class="page-heading">
-    <span class="eyebrow" data-el="Nepsis+" data-en="Nepsis+">Nepsis+</span>
-    <h1 data-el="Ευχαριστούμε!" data-en="Thank you!">Ευχαριστούμε!</h1>
-    <p data-el="Αν η πληρωμή ολοκληρώθηκε, το Whop σου στέλνει email. Από εκεί ανοίγεις το forum και τα μαθήματα. Η βασική εξάσκηση στο site μένει δωρεάν." data-en="If the payment went through, Whop sends you an email. Open the forum and lessons from there. Core practice on the site stays free.">Αν η πληρωμή ολοκληρώθηκε, το Whop σου στέλνει email. Από εκεί ανοίγεις το forum και τα μαθήματα. Η βασική εξάσκηση στο site μένει δωρεάν.</p>
-  </section>
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Nepsis+" data-en="Nepsis+">Nepsis+</span>
+    <h1><span data-el="Ευχαριστούμε," data-en="Thank you,">Ευχαριστούμε,</span> <em data-el="καλή αρχή." data-en="and welcome.">καλή αρχή.</em></h1>
+    <p class="wp-sub" data-el="Αν η πληρωμή ολοκληρώθηκε, το Whop σου στέλνει email. Από εκεί ανοίγεις το forum και τα μαθήματα. Η βασική εξάσκηση στο site μένει δωρεάν." data-en="If the payment went through, Whop sends you an email. Open the forum and lessons from there. Core practice on the site stays free.">Αν η πληρωμή ολοκληρώθηκε, το Whop σου στέλνει email. Από εκεί ανοίγεις το forum και τα μαθήματα. Η βασική εξάσκηση στο site μένει δωρεάν.</p></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="24" y="40" width="112" height="120" rx="24" fill="#fff"/><rect x="64" y="20" width="112" height="120" rx="24" fill="#E9A55A" opacity=".55"/><g class="wp-float"><circle cx="150" cy="128" r="30" fill="#D97706"/><path d="M150 114v28M136 128h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><rect x="42" y="78" width="60" height="8" rx="4" fill="#F4D3AE"/><rect x="42" y="96" width="44" height="8" rx="4" fill="#F4D3AE"/></svg></section>
   <section class="content-section">
-    <a class="btn btn-primary" href="https://whop.com/hub" style="text-decoration:none" data-el="Άνοιξε το Whop" data-en="Open Whop">Άνοιξε το Whop</a>
+    <a class="btn btn-primary wp-btn--whop" href="https://whop.com/hub" style="text-decoration:none" data-el="Άνοιξε το Whop" data-en="Open Whop">Άνοιξε το Whop</a>
     <a class="btn btn-ghost" href="practice.html#stageGrid" style="text-decoration:none;margin-left:12px" data-el="Πήγαινε στην εξάσκηση" data-en="Go to practice">Πήγαινε στην εξάσκηση</a>
   </section>
 </div>
@@ -76,11 +75,13 @@ if ("serviceWorker" in navigator) {
     <span>© 2026 Nepsis</span>
   </div>
 </footer>
+<script src="assets/js/pages/about-1.js"></script>
 <script src="assets/js/site-interactions.js"></script>
 <script src="assets/js/site-navigation.js"></script>
 <script src="assets/js/site-preferences.js"></script>
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/coach-chat.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
 </body>
 </html>
