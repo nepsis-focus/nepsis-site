@@ -5,6 +5,20 @@ html {
 }
 :root {
   color-scheme: light;
+  /* «Ζεστό Φως» (warm light) tokens. Home and community use them now; inner pages follow.
+     --nx-whop is only for Whop / Nepsis+ buttons. */
+  --nx-paper: #FFFDF8;
+  --nx-ink: #25211E;
+  --nx-sun: #F08A24;
+  --nx-accent: #B8501A;
+  --nx-whop: #D97706;
+  --nx-stages: #FFE6CF;
+  --nx-coach: #ECE5F8;
+  --nx-library: #E1EEDA;
+  --nx-diary: #F4EADB;
+  --nx-community: #FBE1DC;
+  --nx-exams: #FFF0B8;
+  --nx-pause: #D9F0E6;
   --np-canvas: #FBF7F1;
   --np-surface: #FFFFFF;
   --np-surface-raised: #FFFFFF;
