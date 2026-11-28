@@ -9,6 +9,10 @@
   transition: opacity .2s ease, transform .2s ease;
 }
 html.wc-covered .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
+/* Inner pages: the dock (and the coach launcher that sits on it) collapse at
+   the first-screen fold so CTAs are not covered. Shown again on scroll-up or
+   near the end. Home is unchanged — it never gets this class. */
+html.wc-dock-away .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
 /* Clearance = dock height + its offset from the bottom + the iOS safe area.
    Pages that show the dock use this so content can scroll (and snap) fully above it. */
 :root { --wc-dock-clearance: calc(96px + env(safe-area-inset-bottom, 0px)); }

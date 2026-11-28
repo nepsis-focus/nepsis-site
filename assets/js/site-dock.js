@@ -90,5 +90,29 @@
   new MutationObserver(syncCover).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "open"] });
   syncCover();
 
+
+  // Inner pages only: collapse the dock at the first-screen fold so primary CTAs
+  // and key lines are not covered. Show it again when the visitor scrolls up, or
+  // when they are near the end (where padding-bottom already clears the bar).
+  // Home keeps the always-visible dock from #170.
+  if (!document.body.classList.contains("home-page")) {
+    let lastY = window.scrollY || 0;
+    const updateDockFold = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = Math.max(0, document.documentElement.scrollHeight - (window.innerHeight || 0));
+      const atTop = y < 24;
+      const nearEnd = max <= 24 || (max - y) <= 96;
+      const goingUp = y < lastY - 2;
+      lastY = y;
+      const show = !atTop && (goingUp || nearEnd);
+      document.documentElement.classList.toggle("wc-dock-away", !show);
+    };
+    updateDockFold();
+    window.addEventListener("scroll", updateDockFold, { passive: true });
+    window.addEventListener("resize", updateDockFold);
+    dock.addEventListener("focusin", () => document.documentElement.classList.remove("wc-dock-away"));
+  }
+
   window.NepsisDock = { setRunning };
 })();
+
