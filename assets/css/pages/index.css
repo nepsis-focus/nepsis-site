@@ -165,3 +165,22 @@ body.home-page .home-nav__lang button.active { background: var(--home-ink); colo
   body.home-page .site-header .button--compact { display: inline-flex; min-height: 38px; padding: 5px 5px 5px 14px; gap: 10px; font-size: .82rem; }
   body.home-page .site-header .button--compact .button__arrow { width: 26px; height: 26px; }
 }
+
+/* Community discoverability (A): 3+3 entry grid, Community link in the top bar,
+   menu button visible again, and a "here you'll find" line under the hero buttons. */
+body.home-page .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  body.home-page .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.home-page .feature-card--coach { grid-column: auto; }
+}
+body.home-page .home-nav a.home-nav__community { color: #9a3f12; }
+body.home-page .site-header .menu-button { display: inline-flex !important; flex-direction: column; justify-content: center; align-items: center; gap: 4px; position: relative; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border: 1px solid var(--home-line); border-radius: 999px; background: var(--home-surface); cursor: pointer; }
+body.home-page .site-header .menu-button span { position: static !important; display: block; width: 16px; height: 2px; margin: 0 !important; border-radius: 2px; background: var(--home-ink); transform: none !important; }
+@media (max-width: 600px) { body.home-page .site-header .menu-button { width: 38px; height: 38px; } }
+body.home-page .hero__find { margin-top: 18px; max-width: 46ch; color: var(--home-muted); font-size: .92rem; line-height: 1.6; }
+body.home-page .hero__find a { color: var(--home-accent); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+html:has(body.home-page), body.home-page { overflow-x: clip; }
+body.home-page .site-header__inner { max-width: 100%; }
+@media (max-width: 899px) {
+  body.home-page .home-nav { min-width: 0; max-width: 100%; }
+}

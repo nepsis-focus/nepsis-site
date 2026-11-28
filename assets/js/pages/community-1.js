@@ -431,13 +431,86 @@
   }
 
   // ---------- start ----------
+  const pageLang = () => (document.documentElement.lang === "en" ? "en" : "el");
+
+  // Language: swap every data-el / data-en text and placeholder on this page.
+  function applyLang(lang) {
+    const l = lang === "en" ? "en" : "el";
+    document.documentElement.lang = l;
+    try { localStorage.setItem("nepsis-lang", l); } catch (_) {}
+    document.querySelectorAll("[data-el]").forEach((node) => {
+      const value = node.dataset[l] || node.dataset.el;
+      if (value != null && node.children.length === 0 && !node.classList.contains("cm-drop")) node.textContent = value;
+    });
+    document.querySelectorAll("[data-placeholder-el]").forEach((node) => {
+      node.placeholder = (l === "en" ? node.dataset.placeholderEn : node.dataset.placeholderEl) || node.placeholder;
+    });
+    document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
+  }
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  try { applyLang(localStorage.getItem("nepsis-lang") === "en" ? "en" : "el"); } catch (_) { applyLang("el"); }
+
+  // Signed out: show the welcome gate, keep the sections hidden, and sign in
+  // with Google right here so the visitor comes back to community.html.
+  function showGate() {
+    $("communityGate").hidden = false;
+    $("communityApp").hidden = true;
+    $("newTeamBtn").hidden = true;
+    const nav = $("communityNav");
+    if (nav) nav.hidden = true;
+    if ($("communitySide")) $("communitySide").hidden = true;
+  }
+
+  function signInHere(event) {
+    if (event) event.preventDefault();
+    const button = $("communitySignIn");
+    const msg = $("communityGateMsg");
+    if (!sb || !window.NepsisGoogleAuth) {
+      if (msg) msg.textContent = pageLang() === "en" ? "Sign-in is not available right now. Please try again later." : "Η σύνδεση δεν είναι διαθέσιμη τώρα. Δοκίμασε ξανά αργότερα.";
+      return;
+    }
+    window.NepsisGoogleAuth.signIn({
+      client: sb,
+      button,
+      lang: pageLang(),
+      redirectTo: window.location.origin + window.location.pathname,
+      onMessage: (text) => { if (msg) msg.textContent = text || ""; },
+      onError: () => { if (msg) msg.textContent = pageLang() === "en" ? "Sign-in did not complete. Please try again." : "Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά."; }
+    });
+  }
+
+  function bindAccountButton(signedIn) {
+    const acc = $("communityAccountBtn");
+    if (!acc) return;
+    if (signedIn) {
+      acc.href = "my-nepsis.html";
+      acc.dataset.el = "Το Nepsis μου";
+      acc.dataset.en = "My Nepsis";
+      acc.textContent = pageLang() === "en" ? "My Nepsis" : "Το Nepsis μου";
+      acc.removeEventListener("click", signInHere);
+    } else {
+      acc.addEventListener("click", signInHere);
+    }
+  }
+
+  const signInButton = $("communitySignIn");
+  if (signInButton) signInButton.addEventListener("click", signInHere);
+  if (sb && window.NepsisGoogleAuth && window.NepsisGoogleAuth.watchPopupCompletion) window.NepsisGoogleAuth.watchPopupCompletion(sb);
+
+  let started = false;
   async function start() {
-    if (!sb) { $("communityGate").hidden = false; return; }
+    if (!sb) { showGate(); bindAccountButton(false); return; }
     const { data: { session } } = await sb.auth.getSession();
-    if (!session) { $("communityGate").hidden = false; return; }
+    if (!session) { showGate(); bindAccountButton(false); return; }
+    if (started) return;
+    started = true;
     state.me = session.user.id;
+    bindAccountButton(true);
     $("communityGate").hidden = true;
     $("communityApp").hidden = false;
+    $("newTeamBtn").hidden = false;
+    if ($("communityNav")) $("communityNav").hidden = false;
+    if ($("communitySide")) $("communitySide").hidden = false;
     try {
       await loadProfile();
       await loadFriends();
@@ -449,6 +522,7 @@
   if (sb) {
     sb.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") location.reload();
+      if (event === "SIGNED_IN" && !started) start();
     });
   }
   start();

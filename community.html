@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="assets/css/coach-chat.css">
 </head>
 <body class="community-page">
-<header><div class="wrap top"><a class="logo" href="index.html"><span class="dot"></span>Nepsis</a><div class="headright"><a class="account-btn" href="my-nepsis.html" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
+<header><div class="wrap top"><a class="logo" href="index.html"><span class="dot"></span>Nepsis</a><div class="headright"><a class="account-btn" id="communityAccountBtn" href="#communityGate" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
 <nav class="drawer" id="drawer" aria-label="Κύριο μενού">
   <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
   <a href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
@@ -55,7 +55,7 @@
   <a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
 </nav><div class="scrim" id="scrim"></div>
 <main class="cm-app">
-<aside class="cm-side" aria-label="Κοινότητα">
+<aside class="cm-side" id="communitySide" aria-label="Κοινότητα" hidden>
   <div id="profileBlock" class="cm-profile card" hidden>
     <div class="cm-avatar cm-avatar--lg" id="myAvatar" aria-hidden="true">NP</div>
     <div class="cm-profile-meta">
@@ -64,7 +64,7 @@
       <div class="cm-row"><button id="copyHandle" class="cm-btn cm-btn--ghost" type="button" data-el="Αντιγραφή" data-en="Copy">Αντιγραφή</button><button id="copyInviteLink" class="cm-btn cm-btn--ghost" type="button" data-el="Σύνδεσμος φιλίας" data-en="Friend link">Σύνδεσμος φιλίας</button></div>
     </div>
   </div>
-  <nav class="cm-nav" aria-label="Ενότητες">
+  <nav class="cm-nav" id="communityNav" aria-label="Ενότητες" hidden>
     <a href="#friendsSection" data-el="Φίλοι" data-en="Friends">Φίλοι</a>
     <a href="#teamsSection" data-el="Ομάδες" data-en="Teams">Ομάδες</a>
     <a href="#teamView" data-el="Συζήτηση" data-en="Chat">Συζήτηση</a>
@@ -76,17 +76,28 @@
 </aside>
 
 <div class="cm-main">
-  <header class="cm-head">
-    <div>
-      <div class="cm-kicker" data-el="Κοινότητα" data-en="Community">Κοινότητα</div>
-      <h1 data-el="Φίλοι και ομάδες" data-en="Friends and teams">Φίλοι και ομάδες</h1>
+  <header class="cm-head cm-hero">
+    <div class="cm-hero__copy">
+      <div class="cm-kicker" data-el="Κοινότητα · φίλοι και ομάδες" data-en="Community · friends and teams">Κοινότητα · φίλοι και ομάδες</div>
+      <h1><span data-el="Μαζί," data-en="Together,">Μαζί,</span> <em data-el="αλλά ήσυχα." data-en="quietly.">αλλά ήσυχα.</em></h1>
+      <p class="cm-lead" data-el="Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση." data-en="A quiet space for friends and teams, by invitation only.">Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση.</p>
+      <ol class="cm-steps" aria-label="Πρώτα">
+        <li><span class="cm-steps__label" data-el="Πρώτα:" data-en="Start here:">Πρώτα:</span></li>
+        <li><b>1</b> <span data-el="Βάλε το tag σου" data-en="Get your tag">Βάλε το tag σου</span></li>
+        <li><b>2</b> <span data-el="Πρόσθεσε φίλους" data-en="Add friends">Πρόσθεσε φίλους</span></li>
+        <li><b>3</b> <span data-el="Φτιάξε ομάδα" data-en="Create a team">Φτιάξε ομάδα</span></li>
+      </ol>
     </div>
-    <button id="newTeamBtn" class="cm-btn cm-btn--accent" type="button" data-el="Create New Team" data-en="Create New Team">Create New Team</button>
+    <svg class="cm-hero__art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="58" cy="58" r="34" fill="#fff" opacity=".9"/><circle cx="102" cy="58" r="34" fill="#E88F83" opacity=".55"/><circle cx="80" cy="80" r="30" fill="#F7B7AB"/><circle cx="71" cy="74" r="3" fill="#25211E"/><circle cx="89" cy="74" r="3" fill="#25211E"/><path d="M73 85q7 5 14 0" stroke="#25211E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <button id="newTeamBtn" class="cm-btn cm-btn--accent" type="button" data-el="Νέα ομάδα" data-en="New team" hidden>Νέα ομάδα</button>
   </header>
 
-  <div id="communityGate" class="card" hidden>
-    <p data-el="Συνδέσου για να δεις την κοινότητα. Η σύνδεση γίνεται στο «Το Nepsis μου»." data-en="Sign in to see the community. Sign-in is on My Nepsis.">Συνδέσου για να δεις την κοινότητα. Η σύνδεση γίνεται στο «Το Nepsis μου».</p>
-    <p><a class="cm-btn cm-btn--accent" href="my-nepsis.html" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a></p>
+  <div id="communityGate" class="card cm-gate" hidden>
+    <svg class="cm-gate__art" viewBox="0 0 240 160" aria-hidden="true"><circle cx="92" cy="78" r="44" fill="#FFE6CF"/><circle cx="148" cy="78" r="44" fill="#FBE1DC"/><circle cx="120" cy="104" r="40" fill="#F7B7AB" opacity=".8"/><circle cx="108" cy="96" r="3.5" fill="#25211E"/><circle cx="132" cy="96" r="3.5" fill="#25211E"/><path d="M111 110q9 7 18 0" stroke="#25211E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <h2 data-el="Συνδέσου για να δεις φίλους και ομάδες." data-en="Sign in to see friends and teams.">Συνδέσου για να δεις φίλους και ομάδες.</h2>
+    <p class="cm-muted" data-el="Μετά τη σύνδεση επιστρέφεις εδώ, στην κοινότητα." data-en="After signing in you come straight back here, to the community.">Μετά τη σύνδεση επιστρέφεις εδώ, στην κοινότητα.</p>
+    <p><button type="button" id="communitySignIn" class="cm-btn cm-btn--accent" aria-busy="false"><span data-oauth-label data-el="Συνέχεια με Google" data-en="Continue with Google">Συνέχεια με Google</span></button></p>
+    <p id="communityGateMsg" class="cm-muted" role="status" aria-live="polite"></p>
   </div>
 
   <div id="communityApp" hidden>

@@ -58,6 +58,12 @@ try {
         status = response?.status() ?? null;
         await page.locator("body").waitFor({ state: "visible", timeout: 10000 });
         await page.waitForTimeout(700);
+        // The home page opens with a deliberate full-screen "hello" that any tap closes.
+        // Close it the way a visitor would, then check the page underneath.
+        if (await page.locator("#welcomeSplash:visible").count()) {
+          await page.click("#welcomeSplash");
+          await page.waitForTimeout(450);
+        }
         title = await page.title();
 
         if (!response || status >= 400) failures.push(`${viewport.name} ${route}: HTTP ${status ?? "no response"}`);
