@@ -9,7 +9,13 @@
   transition: opacity .2s ease, transform .2s ease;
 }
 html.wc-covered .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
-body.wc-has-dock { padding-bottom: 96px; }
+/* Clearance = dock height + its offset from the bottom + the iOS safe area.
+   Pages that show the dock use this so content can scroll (and snap) fully above it. */
+:root { --wc-dock-clearance: calc(96px + env(safe-area-inset-bottom, 0px)); }
+body.wc-has-dock { padding-bottom: var(--wc-dock-clearance); }
+body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
+  scroll-margin-bottom: var(--wc-dock-clearance);
+}
 .wc-app {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
   padding: 0 4px; color: #27221f; text-decoration: none; background: none; border: 0; cursor: pointer; font: inherit;
@@ -54,7 +60,7 @@ body.wc-has-dock { padding-bottom: 96px; }
   .wc-tile svg { width: 21px; height: 21px; }
   .wc-label { display: none; }
   .wc-app[aria-current="page"] .wc-label, .wc-app.is-running .wc-label { display: block; opacity: 1; transform: translate(-50%, 0); font-size: .66rem; }
-  body.wc-has-dock { padding-bottom: 84px; }
+  :root { --wc-dock-clearance: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .wc-dock, .wc-app, .wc-tile, .wc-label, .wc-run { transition: none !important; }
