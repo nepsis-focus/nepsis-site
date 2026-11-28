@@ -164,3 +164,7 @@ body.community-page header, body.community-page header > *, body.community-page 
 .cm-profile .cm-row { flex-direction:column; align-items:stretch; }
 .cm-profile .cm-btn { white-space:normal; width:100%; }
 body.community-page > header { background: var(--cm-bg) !important; }
+
+/* Community page has its own navigation; keep the bottom section dock out of the way. */
+body.community-page .wc-dock { display: none !important; }
+body.community-page.wc-has-dock { padding-bottom: 0 !important; }
