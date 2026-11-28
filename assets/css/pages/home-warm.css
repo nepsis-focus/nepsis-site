@@ -182,3 +182,9 @@ body.home-page .wh-hero__copy { min-width: 0; }
 body.home-page .wh-art .arc { stroke-dasharray: 640; stroke-dashoffset: 640; animation: wh-arc 3.2s .4s ease-out forwards; }
 @keyframes wh-arc { to { stroke-dashoffset: 210; } }
 @media (prefers-reduced-motion: reduce) { body.home-page .wh-art .arc { stroke-dashoffset: 210; } }
+/* Desktop first screen: keep the guest note above the dock */
+@media (min-width: 901px) {
+  body.home-page .wh-hero { padding-top: 22px; }
+  body.home-page .wh-main h1 { margin: 12px 0 16px; font-size: clamp(3rem, 6vw, 5.6rem); }
+  body.home-page .wh-cta { margin-top: 20px; }
+}
