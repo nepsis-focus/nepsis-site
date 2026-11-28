@@ -1,5 +1,5 @@
-/* Community dashboard. Dark navy, from the Nepsis palette. Scoped to this page only. */
-:root { --cm-bg:#FFFFFF; --cm-surface:#F8FAFC; --cm-raised:#F1F5F9; --cm-line:#DDE3EC; --cm-text:#0B132B; --cm-muted:#55657D; --cm-accent:#1C2541; --cm-warm:#2A3A5C; }
+/* Community dashboard, «Ζεστό Φως» (warm light). Scoped to this page only. */
+:root { --cm-bg:#FFFDF8; --cm-surface:#FFFFFF; --cm-raised:#FBF5EC; --cm-line:#EDE4D8; --cm-text:#25211E; --cm-muted:#6E655C; --cm-accent:#B8501A; --cm-warm:#C9634A; }
 body.community-page { background:var(--cm-bg); color:var(--cm-text); }
 body.community-page header, body.community-page .top { background:var(--cm-bg); }
 body.community-page header .logo, body.community-page .logo { color:var(--cm-text); }
@@ -10,7 +10,7 @@ body.community-page footer a { color:var(--cm-accent); }
 .cm-main { display:grid; gap:10px; min-width:0; }
 .cm-side { display:grid; gap:10px; position:sticky; top:24px; }
 
-.card { background:var(--cm-surface); border:1px solid var(--cm-line); border-radius:16px; padding:14px 16px; color:var(--cm-text); }
+.card { background:var(--cm-surface); border:1px solid var(--cm-line); border-radius:24px; padding:18px 20px; box-shadow:0 18px 40px -32px rgba(126,45,10,.35); color:var(--cm-text); }
 .cm-kicker { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--cm-muted); font-weight:800; }
 h1 { margin:6px 0 0; font-size:1.7rem; color:var(--cm-text); letter-spacing:-.02em; }
 h2 { margin:0 0 8px; font-size:1.1rem; color:var(--cm-text); }
@@ -28,9 +28,9 @@ h3 { margin:14px 0 8px; font-size:.9rem; color:var(--cm-muted); }
 .cm-handle { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; color:var(--cm-text); font-size:1rem; overflow-wrap:anywhere; }
 .cm-avatar { flex:0 0 auto; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.8rem; color:var(--cm-bg); background:var(--cm-accent); }
 .cm-avatar--lg { width:52px; height:52px; font-size:.95rem; background:var(--cm-warm); }
-.cm-nav { display:grid; gap:2px; background:var(--cm-surface); border:1px solid var(--cm-line); border-radius:16px; padding:8px; }
-.cm-nav a { color:var(--cm-muted); text-decoration:none; padding:10px 12px; border-radius:10px; font-weight:700; font-size:.95rem; }
-.cm-nav a:hover, .cm-nav a:focus-visible { background:var(--cm-raised); color:var(--cm-text); outline:none; }
+.cm-nav { display:grid; gap:2px; background:var(--cm-surface); border:1px solid var(--cm-line); border-radius:24px; padding:8px; }
+.cm-nav a { color:var(--cm-muted); text-decoration:none; padding:10px 14px; border-radius:999px; font-weight:700; font-size:.95rem; }
+.cm-nav a:hover, .cm-nav a:focus-visible { background:var(--nx-community, #FBE1DC); color:var(--cm-text); outline:none; }
 .cm-note { display:grid; gap:6px; font-size:.88rem; color:var(--cm-muted); line-height:1.5; }
 .cm-note strong { color:var(--cm-text); }
 
@@ -49,8 +49,8 @@ h3 { margin:14px 0 8px; font-size:.9rem; color:var(--cm-muted); }
 .cm-stat strong { font-size:1.9rem; color:var(--cm-text); line-height:1; }
 
 /* Inputs */
-.community-page input[type="text"] { flex:1 1 220px; min-width:0; min-height:44px; padding:10px 14px; border-radius:12px; border:1px solid var(--cm-line); background:var(--cm-bg); color:var(--cm-text); font:inherit; font-size:15px; }
-.community-page input[type="text"]::placeholder { color:#6F82A0; }
+.community-page input[type="text"] { flex:1 1 220px; min-width:0; min-height:44px; padding:10px 14px; border-radius:999px; border:1px solid var(--cm-line); background:#fff; color:var(--cm-text); font:inherit; font-size:15px; }
+.community-page input[type="text"]::placeholder { color:#9A8F84; }
 .community-page input[type="text"]:focus { outline:2px solid var(--cm-accent); outline-offset:1px; border-color:transparent; }
 .community-page input[readonly] { color:var(--cm-muted); }
 #claimBlock form, #addFriendForm { margin-top:4px; }
@@ -58,11 +58,11 @@ h3 { margin:14px 0 8px; font-size:.9rem; color:var(--cm-muted); }
 /* Message */
 .cm-message { margin:0; color:var(--cm-muted); font-size:.9rem; min-height:0; }
 .cm-message:empty { display:none; }
-.cm-message.is-error { color:#FFB4A8; }
+.cm-message.is-error { color:#B3261E; }
 
 /* Friend rows (table-like) and team cards share .community-item */
 .cm-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
-.community-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid var(--cm-line); border-radius:14px; background:var(--cm-raised); }
+.community-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid var(--cm-line); border-radius:18px; background:var(--cm-raised); }
 .community-item[draggable="true"] { cursor:grab; }
 .community-item.is-selected { border-color:var(--cm-accent); box-shadow:inset 3px 0 0 var(--cm-accent); }
 .community-avatar { flex:0 0 auto; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.8rem; color:var(--cm-bg); background:var(--cm-accent); }
@@ -82,7 +82,7 @@ h3 { margin:14px 0 8px; font-size:.9rem; color:var(--cm-muted); }
 #teamForm-wrap:has(#teamForm[hidden]) { display:none; }
 .cm-drop { min-height:64px; border:2px dashed var(--cm-line); border-radius:14px; padding:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--cm-muted); font-size:.9rem; }
 .cm-drop::before { content:attr(data-el); }
-.cm-drop.is-over { border-color:var(--cm-accent); background:rgba(244,214,176,.06); }
+.cm-drop.is-over { border-color:var(--cm-accent); background:rgba(251,225,220,.45); }
 #teamSelected { min-height:0; }
 #teamSelected:empty::before { content:"Σύρε φίλους εδώ ή πάτα «Στην ομάδα»."; color:var(--cm-muted); font-size:.88rem; }
 .community-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:var(--cm-raised); border:1px solid var(--cm-line); color:var(--cm-text); font-size:.86rem; font-weight:700; }
@@ -105,7 +105,7 @@ h3 { margin:14px 0 8px; font-size:.9rem; color:var(--cm-muted); }
 .cm-chat { display:grid; gap:8px; margin-top:4px; }
 .cm-messages { max-height:52vh; min-height:160px; overflow-y:auto; display:grid; gap:6px; padding:10px; border-radius:14px; background:var(--cm-bg); border:1px solid var(--cm-line); }
 .community-msg { padding:10px 12px; border-radius:14px; background:var(--cm-raised); max-width:86%; }
-.community-msg.is-mine { justify-self:end; background:rgba(244,214,176,.14); }
+.community-msg.is-mine { justify-self:end; background:var(--nx-community, #FBE1DC); }
 .community-msg-head { display:flex; justify-content:space-between; gap:10px; font-size:.76rem; color:var(--cm-muted); font-weight:700; }
 .community-msg-body { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--cm-text); margin-top:4px; line-height:1.45; }
 .community-msg-report { background:none; border:0; color:var(--cm-muted); font-size:.75rem; padding:4px 0 0; cursor:pointer; text-decoration:underline; }
@@ -120,7 +120,7 @@ h3 { margin:14px 0 8px; font-size:.9rem; color:var(--cm-muted); }
   .cm-nav { grid-template-columns:repeat(3,1fr); }
 }
 @media (max-width: 520px) {
-  .card { padding:16px; border-radius:16px; }
+  .card { padding:16px; border-radius:20px; }
   .cm-stats { grid-template-columns:repeat(3,1fr); gap:8px; }
   .cm-stat { padding:12px; }
   .cm-stat strong { font-size:1.4rem; }
