@@ -733,3 +733,71 @@ html body .nepsis-site-drawer:not(.open) {
   box-shadow: none !important;
   border-left-color: transparent !important;
 }
+
+
+/* Shared drawer: every page uses the same top-level link alignment, and a
+   language switch at the bottom when the page does not already have one. */
+#drawer.drawer > a,
+#drawer.nepsis-site-drawer > a,
+#drawer > a.drawer-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+  margin-left: 0 !important;
+  padding: 10px 14px;
+  border: 0;
+  border-left: 0;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--fg, #25211E);
+  text-decoration: none;
+  box-sizing: border-box;
+  width: auto;
+}
+#drawer > .lang,
+#drawer > .language-switch,
+#drawer > .drawer-lang,
+#drawer.drawer > .lang,
+#drawer.nepsis-site-drawer > .lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  margin-left: 0;
+  padding: 12px 14px 10px;
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: inherit;
+  border-top: 1px solid var(--border, #EDE4D8);
+}
+#drawer .drawer-lang button,
+#drawer > .lang button,
+#drawer > .language-switch button {
+  min-height: 36px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border, #EDE4D8);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fg, #25211E);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+#drawer .drawer-lang button.active,
+#drawer > .lang button.active,
+#drawer > .language-switch button.active {
+  background: var(--nx-accent, #B8501A);
+  border-color: var(--nx-accent, #B8501A);
+  color: #fff;
+}
+#drawer .drawer-lang button:focus-visible,
+#drawer > .lang button:focus-visible {
+  outline: 2px solid var(--nx-accent, #B8501A);
+  outline-offset: 2px;
+}
