@@ -155,8 +155,9 @@ html, body.community-page { background: var(--cm-bg) !important; }
 body.community-page header, body.community-page .wrap.top, body.community-page header .wrap { background: var(--cm-bg) !important; }
 
 /* Sidebar must not spill into the main column; header edges take the dark background. */
-.cm-app { grid-template-columns:minmax(0,240px) minmax(0,1fr); }
+@media (min-width: 861px) { .cm-app { grid-template-columns:minmax(0,240px) minmax(0,1fr); } }
 .cm-side > * { min-width:0; }
+.cm-main, .cm-main > * { min-width:0; max-width:100%; }
 .cm-profile { flex-wrap:wrap; }
 .cm-profile-meta { flex:1 1 130px; min-width:0; }
 .cm-profile .cm-row { gap:6px; }
