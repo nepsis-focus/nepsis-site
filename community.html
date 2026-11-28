@@ -54,91 +54,111 @@
   <a href="faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
   <a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
 </nav><div class="scrim" id="scrim"></div>
-<main class="wrap">
-<section class="content-section community-wrap" aria-labelledby="communityTitle">
-  <article class="info-card">
-    <span class="eyebrow" data-el="ΚΟΙΝΟΤΗΤΑ" data-en="COMMUNITY">ΚΟΙΝΟΤΗΤΑ</span>
-    <h1 id="communityTitle" data-el="Η κοινότητα Nepsis" data-en="The Nepsis community">Η κοινότητα Nepsis</h1>
-    <p class="community-muted" data-el="Φίλοι, ομάδες και συζήτηση. Κάθε ομάδα είναι ξεχωριστή και μπαίνεις μόνο με πρόσκληση." data-en="Friends, teams and conversation. Each team is separate, and people join only by invitation.">Φίλοι, ομάδες και συζήτηση. Κάθε ομάδα είναι ξεχωριστή και μπαίνεις μόνο με πρόσκληση.</p>
-  </article>
+<main class="cm-app">
+<aside class="cm-side" aria-label="Κοινότητα">
+  <div id="profileBlock" class="cm-profile card" hidden>
+    <div class="cm-avatar cm-avatar--lg" id="myAvatar" aria-hidden="true">NP</div>
+    <div class="cm-profile-meta">
+      <div class="cm-kicker" data-el="Το tag σου" data-en="Your tag">Το tag σου</div>
+      <div id="myHandle" class="cm-handle"></div>
+      <div class="cm-row"><button id="copyHandle" class="cm-btn cm-btn--ghost" type="button" data-el="Αντιγραφή" data-en="Copy">Αντιγραφή</button><button id="copyInviteLink" class="cm-btn cm-btn--ghost" type="button" data-el="Σύνδεσμος φιλίας" data-en="Friend link">Σύνδεσμος φιλίας</button></div>
+    </div>
+  </div>
+  <nav class="cm-nav" aria-label="Ενότητες">
+    <a href="#friendsSection" data-el="Φίλοι" data-en="Friends">Φίλοι</a>
+    <a href="#teamsSection" data-el="Ομάδες" data-en="Teams">Ομάδες</a>
+    <a href="#teamView" data-el="Συζήτηση" data-en="Chat">Συζήτηση</a>
+  </nav>
+  <div class="cm-note card">
+    <strong data-el="Μόνο με πρόσκληση" data-en="By invitation only">Μόνο με πρόσκληση</strong>
+    <span data-el="Κάθε ομάδα είναι ξεχωριστή. Μπαίνεις μόνο με σύνδεσμο που σου στέλνει μέλος της." data-en="Each team is separate. You join only with a link from a member.">Κάθε ομάδα είναι ξεχωριστή. Μπαίνεις μόνο με σύνδεσμο που σου στέλνει μέλος της.</span>
+  </div>
+</aside>
 
-  <div id="communityGate" class="panel" hidden>
+<div class="cm-main">
+  <header class="cm-head">
+    <div>
+      <div class="cm-kicker" data-el="Κοινότητα" data-en="Community">Κοινότητα</div>
+      <h1 data-el="Φίλοι και ομάδες" data-en="Friends and teams">Φίλοι και ομάδες</h1>
+    </div>
+    <button id="newTeamBtn" class="cm-btn cm-btn--accent" type="button" data-el="Create New Team" data-en="Create New Team">Create New Team</button>
+  </header>
+
+  <div id="communityGate" class="card" hidden>
     <p data-el="Συνδέσου για να δεις την κοινότητα. Η σύνδεση γίνεται στο «Το Nepsis μου»." data-en="Sign in to see the community. Sign-in is on My Nepsis.">Συνδέσου για να δεις την κοινότητα. Η σύνδεση γίνεται στο «Το Nepsis μου».</p>
-    <p><a class="btn btn-primary" href="my-nepsis.html" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a></p>
+    <p><a class="cm-btn cm-btn--accent" href="my-nepsis.html" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a></p>
   </div>
 
   <div id="communityApp" hidden>
-    <p id="communityMessage" class="message" role="status" aria-live="polite"></p>
+    <p id="communityMessage" class="cm-message" role="status" aria-live="polite"></p>
 
-    <section class="panel" aria-labelledby="profileTitle">
-      <h2 id="profileTitle" data-el="Το tag σου" data-en="Your tag">Το tag σου</h2>
-      <div id="claimBlock" hidden>
-      <form id="claimForm" class="community-row">
-        <input id="claimName" type="text" maxlength="40" placeholder="Όνομα (π.χ. Μαρία)" data-placeholder-el="Όνομα (π.χ. Μαρία)" data-placeholder-en="Name (e.g. Maria)" aria-label="Όνομα">
-        <button class="btn btn-primary" type="submit" data-el="Πάρε το tag σου" data-en="Get your tag">Πάρε το tag σου</button>
-      </form>
-      </div>
-      <div id="profileBlock" hidden>
-        <p class="community-muted" data-el="Οι φίλοι σου μπορούν να σε βρουν με αυτό το tag." data-en="Friends can find you with this tag.">Οι φίλοι σου μπορούν να σε βρουν με αυτό το tag.</p>
-        <div class="community-row">
-          <span id="myHandle" class="community-handle"></span>
-          <button id="copyHandle" class="btn secondary" type="button" data-el="Αντιγραφή tag" data-en="Copy tag">Αντιγραφή tag</button>
-          <button id="copyInviteLink" class="btn secondary" type="button" data-el="Σύνδεσμος φιλίας" data-en="Friend link">Σύνδεσμος φιλίας</button>
-        </div>
-      </div>
+    <section class="cm-stats" aria-label="Σύνοψη">
+      <div class="card cm-stat"><span class="cm-kicker" data-el="Φίλοι" data-en="Friends">Φίλοι</span><strong id="statFriends">0</strong></div>
+      <div class="card cm-stat"><span class="cm-kicker" data-el="Ομάδες" data-en="Teams">Ομάδες</span><strong id="statTeams">0</strong></div>
+      <div class="card cm-stat"><span class="cm-kicker" data-el="Αιτήματα" data-en="Requests">Αιτήματα</span><strong id="statRequests">0</strong></div>
     </section>
 
-    <section class="panel" aria-labelledby="friendsTitle">
-      <h2 id="friendsTitle" data-el="Φίλοι" data-en="Friends">Φίλοι</h2>
-      <form id="addFriendForm" class="community-row">
+    <section id="claimBlock" class="card" hidden>
+      <h2 data-el="Πάρε το tag σου" data-en="Get your tag">Πάρε το tag σου</h2>
+      <p class="cm-muted" data-el="Ένα tag με τη μορφή όνομα#0000. Οι φίλοι σου θα σε βρίσκουν μόνο με αυτό." data-en="A tag in the form name#0000. Friends find you only with this tag.">Ένα tag με τη μορφή όνομα#0000. Οι φίλοι σου θα σε βρίσκουν μόνο με αυτό.</p>
+      <form id="claimForm" class="cm-row">
+        <input id="claimName" type="text" maxlength="40" placeholder="Όνομα (π.χ. Μαρία)" data-placeholder-el="Όνομα (π.χ. Μαρία)" data-placeholder-en="Name (e.g. Maria)" aria-label="Όνομα">
+        <button class="cm-btn cm-btn--accent" type="submit" data-el="Πάρε το tag σου" data-en="Get your tag">Πάρε το tag σου</button>
+      </form>
+    </section>
+
+    <section id="friendsSection" class="card" aria-labelledby="friendsTitle">
+      <div class="cm-head cm-head--tight">
+        <h2 id="friendsTitle" data-el="Φίλοι" data-en="Friends">Φίλοι</h2>
+      </div>
+      <form id="addFriendForm" class="cm-row">
         <input id="friendHandle" type="text" maxlength="25" placeholder="tag φίλου, π.χ. maria#4821" data-placeholder-el="tag φίλου, π.χ. maria#4821" data-placeholder-en="friend's tag, e.g. maria#4821" aria-label="Tag φίλου">
-        <button class="btn btn-primary" type="submit" data-el="Στείλε αίτημα" data-en="Send request">Στείλε αίτημα</button>
+        <button class="cm-btn cm-btn--accent" type="submit" data-el="Στείλε αίτημα" data-en="Send request">Στείλε αίτημα</button>
       </form>
       <div id="incomingBlock" hidden>
-        <h3 class="community-muted" data-el="Αιτήματα" data-en="Requests">Αιτήματα</h3>
-        <ul id="incomingList" class="community-list"></ul>
+        <h3 class="cm-kicker" data-el="Αιτήματα" data-en="Requests">Αιτήματα</h3>
+        <ul id="incomingList" class="cm-list"></ul>
       </div>
-      <ul id="friendList" class="community-list" style="margin-top:12px"></ul>
+      <ul id="friendList" class="cm-list"></ul>
     </section>
 
-    <section class="panel" aria-labelledby="teamsTitle">
-      <div class="community-team-head">
-        <h2 id="teamsTitle" data-el="Ομάδες" data-en="Teams">Ομάδες</h2>
-        <button id="newTeamBtn" class="btn btn-primary" type="button" data-el="Create New Team" data-en="Create New Team">Create New Team</button>
-      </div>
+    <section id="teamForm-wrap" class="card cm-composer" aria-labelledby="composerTitle">
       <form id="teamForm" hidden>
-        <p class="community-muted" data-el="Πρόσθεσε φίλους στην ομάδα. Σύρε τους στην περιοχή ή πάτα «Στην ομάδα»." data-en="Add friends to the team. Drag them into the box, or tap “To the team”.">Πρόσθεσε φίλους στην ομάδα. Σύρε τους στην περιοχή ή πάτα «Στην ομάδα».</p>
-        <div class="community-row">
-          <input id="teamName" type="text" maxlength="40" placeholder="Όνομα ομάδας" data-placeholder-el="Όνομα ομάδας" data-placeholder-en="Team name" aria-label="Όνομα ομάδας">
-        </div>
-        <div id="teamDrop" class="community-dropzone" aria-label="Σύρε φίλους εδώ" data-el="Σύρε φίλους εδώ" data-en="Drop friends here"></div>
-        <div id="teamSelected" class="community-row" style="margin-top:10px"></div>
-        <p><button class="btn btn-primary" type="submit" data-el="Δημιούργησε την ομάδα" data-en="Create the team">Δημιούργησε την ομάδα</button></p>
+        <h2 id="composerTitle" data-el="Νέα ομάδα" data-en="New team">Νέα ομάδα</h2>
+        <p class="cm-muted" data-el="Σύρε φίλους στο πλαίσιο ή πάτα «Στην ομάδα». Μέχρι 34 μέλη." data-en="Drag friends into the box, or tap “To the team”. Up to 34 members.">Σύρε φίλους στο πλαίσιο ή πάτα «Στην ομάδα». Μέχρι 34 μέλη.</p>
+        <input id="teamName" type="text" maxlength="40" placeholder="Όνομα ομάδας" data-placeholder-el="Όνομα ομάδας" data-placeholder-en="Team name" aria-label="Όνομα ομάδας">
+        <div id="teamDrop" class="cm-drop" data-el="Σύρε φίλους εδώ" data-en="Drop friends here"></div>
+        <div id="teamSelected" class="cm-row"></div>
+        <div class="cm-row cm-row--end"><button class="cm-btn cm-btn--ghost" type="button" id="cancelTeam" data-el="Άκυρο" data-en="Cancel">Άκυρο</button><button class="cm-btn cm-btn--accent" type="submit" data-el="Δημιούργησε την ομάδα" data-en="Create the team">Δημιούργησε την ομάδα</button></div>
       </form>
-      <ul id="teamList" class="community-list" style="margin-top:12px"></ul>
     </section>
 
-    <section id="teamView" class="panel" aria-labelledby="teamTitle" hidden>
-      <div class="community-team-head">
+    <section id="teamsSection" class="card" aria-labelledby="teamsTitle">
+      <h2 id="teamsTitle" data-el="Οι ομάδες σου" data-en="Your teams">Οι ομάδες σου</h2>
+      <ul id="teamList" class="cm-cards"></ul>
+    </section>
+
+    <section id="teamView" class="card" aria-labelledby="teamTitle" hidden>
+      <div class="cm-head cm-head--tight">
         <h2 id="teamTitle"></h2>
-        <button id="inviteBtn" class="btn secondary" type="button" data-el="Πρόσκληση με σύνδεσμο" data-en="Invite with a link">Πρόσκληση με σύνδεσμο</button>
+        <button id="inviteBtn" class="cm-btn cm-btn--ghost" type="button" data-el="Πρόσκληση με σύνδεσμο" data-en="Invite with a link">Πρόσκληση με σύνδεσμο</button>
       </div>
-      <div id="inviteOut" class="community-invite-out" hidden>
+      <div id="inviteOut" hidden>
         <input id="inviteLink" type="text" readonly aria-label="Σύνδεσμος πρόσκλησης">
-        <p><button id="copyInvite" class="btn secondary" type="button" data-el="Αντιγραφή πρόσκλησης" data-en="Copy invitation">Αντιγραφή πρόσκλησης</button></p>
+        <p><button id="copyInvite" class="cm-btn cm-btn--ghost" type="button" data-el="Αντιγραφή πρόσκλησης" data-en="Copy invitation">Αντιγραφή πρόσκλησης</button></p>
       </div>
-      <p class="community-muted" data-el="Μέλη" data-en="Members">Μέλη</p>
-      <div id="memberList" class="community-row"></div>
-      <div class="community-chat">
-        <div id="messages" class="community-messages" aria-live="polite"></div>
-        <form id="chatForm" class="community-row">
+      <div class="cm-kicker" data-el="Μέλη" data-en="Members">Μέλη</div>
+      <div id="memberList" class="cm-row"></div>
+      <div class="cm-chat">
+        <div id="messages" class="cm-messages" aria-live="polite"></div>
+        <form id="chatForm" class="cm-row">
           <input id="chatBody" type="text" maxlength="2000" placeholder="Γράψε ένα μήνυμα" data-placeholder-el="Γράψε ένα μήνυμα" data-placeholder-en="Write a message" aria-label="Μήνυμα">
-          <button class="btn btn-primary" type="submit" data-el="Στείλε" data-en="Send">Στείλε</button>
+          <button class="cm-btn cm-btn--accent" type="submit" data-el="Στείλε" data-en="Send">Στείλε</button>
         </form>
       </div>
     </section>
   </div>
-</section>
+</div>
 </main>
 <footer><div class="wrap">Nepsis · <a href="privacy.html" style="color:inherit" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span></div><span><a href="mailto:nepsis.corp@gmail.com" data-el="Κάτι δεν λειτουργεί;" data-en="Something wrong?">Κάτι δεν λειτουργεί;</a></span>
 <span><a href="research.html" data-el="Η έρευνα" data-en="Research">Η έρευνα</a> · <a href="community-rules.html" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></span>

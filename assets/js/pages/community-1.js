@@ -183,6 +183,8 @@
       friendBox.append(li);
     });
     renderSelected();
+    $("statFriends").textContent = String(accepted.length);
+    $("statRequests").textContent = String(incoming.length);
   }
 
   async function respond(userId, accept) {
@@ -229,7 +231,7 @@
       return;
     }
     state.selected.forEach((f, id) => {
-      const chip = node("button", "community-chip", f.friend_name || f.friend_handle);
+      const chip = node("button", "community-chip community-chip--remove", f.friend_name || f.friend_handle);
       chip.type = "button";
       chip.title = "Αφαίρεση";
       chip.addEventListener("click", () => { state.selected.delete(id); renderFriends(); });
@@ -247,6 +249,8 @@
     const friend = state.friends.find(f => f.friend_id === id && f.friend_status === "accepted");
     if (friend) { state.selected.set(id, friend); renderFriends(); }
   });
+
+  $("cancelTeam").addEventListener("click", () => { $("teamForm").hidden = true; });
 
   $("newTeamBtn").addEventListener("click", () => {
     const open = $("teamForm").hidden;
@@ -277,6 +281,7 @@
     if (error) throw error;
     const box = $("teamList");
     box.replaceChildren();
+    $("statTeams").textContent = String((data || []).length);
     if (!data || data.length === 0) {
       box.append(node("li", "community-muted", "Δεν είσαι σε καμία ομάδα ακόμα."));
       return;
@@ -335,7 +340,7 @@
     state.seen.add(row.id);
     const box = $("messages");
     const member = state.members.get(row.sender_id);
-    const wrap = node("div", "community-msg");
+    const wrap = node("div", "community-msg" + (row.sender_id === state.me ? " is-mine" : ""));
     const head = node("div", "community-msg-head");
     head.append(
       node("span", "", member ? (member.member_name || member.member_handle) : "Μέλος"),
