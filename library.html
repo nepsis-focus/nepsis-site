@@ -67,19 +67,18 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
   <link rel="stylesheet" href="assets/css/coach-chat.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
 </head>
-<body>
+<body class="wp wp--library">
 <header><div class="wrap top">
 <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
 <div class="controls"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div><a class="back" href="practice.html" data-el="Πίσω στην εξάσκηση" data-en="Back to practice">Πίσω στην εξάσκηση</a></div>
 </div></header>
 <main class="wrap">
-<section class="hero">
-<span class="eyebrow" data-el="ΜΑΘΑΙΝΟΥΜΕ ΜΑΖΙ" data-en="LEARN WITH US">ΜΑΘΑΙΝΟΥΜΕ ΜΑΖΙ</span>
-<h1 data-el="Γνώση που γίνεται <em>πράξη.</em>" data-en="Knowledge into <em>practice.</em>">Γνώση που γίνεται <em>πράξη.</em></h1>
-<p data-el="Μικρές ιδέες για τη συγκέντρωση, τη μάθηση και τις καθημερινές συνήθειες. Κάθε κάρτα συνδέεται με πηγή, ώστε να μπορείς να διαβάσεις περισσότερα και να κρίνεις μόνος σου." data-en="Small ideas about focus, learning and everyday habits. Every card links to a source, so you can read further and make up your own mind.">Μικρές ιδέες για τη συγκέντρωση, τη μάθηση και τις καθημερινές συνήθειες. Κάθε κάρτα συνδέεται με πηγή, ώστε να μπορείς να διαβάσεις περισσότερα και να κρίνεις μόνος σου.</p>
-<div class="search"><input id="search" type="search" placeholder="Αναζήτησε ένα θέμα…" aria-label="Search knowledge" data-placeholder-el="Αναζήτησε ένα θέμα…" data-placeholder-en="Search a topic…"></div>
-</section>
+<section class="hero wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span>
+<h1><span data-el="Γνώση που" data-en="Knowledge">Γνώση που</span> <em data-el="γίνεται πράξη." data-en="you can use.">γίνεται πράξη.</em></h1>
+<p class="wp-sub" data-el="Μικρές ιδέες για τη συγκέντρωση, τη μάθηση και τις καθημερινές συνήθειες. Κάθε κάρτα έχει πηγή, για να διαβάσεις περισσότερα και να κρίνεις μόνος ή μόνη σου." data-en="Small ideas about focus, learning and everyday habits. Every card has a source, so you can read further and make up your own mind.">Μικρές ιδέες για τη συγκέντρωση, τη μάθηση και τις καθημερινές συνήθειες. Κάθε κάρτα έχει πηγή, για να διαβάσεις περισσότερα και να κρίνεις μόνος ή μόνη σου.</p>
+<div class="search"><input id="search" type="search" placeholder="Αναζήτησε ένα θέμα…" aria-label="Search knowledge" data-placeholder-el="Αναζήτησε ένα θέμα…" data-placeholder-en="Search a topic…"></div></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="28" y="128" width="148" height="24" rx="8" fill="#8DB37E"/><rect x="40" y="102" width="128" height="24" rx="8" fill="#fff"/><rect x="34" y="76" width="138" height="24" rx="8" fill="#B8D3A9"/><rect x="56" y="108" width="60" height="5" rx="2.5" fill="#8DB37E"/><g class="wp-float"><circle cx="150" cy="44" r="22" fill="#F08A24"/><path d="M150 8v10M150 70v10M114 44h10M176 44h10" stroke="#F08A24" stroke-width="5" stroke-linecap="round"/></g></svg></section>
 <nav class="filters" aria-label="Knowledge categories">
 <button class="filter active" type="button" data-filter="all" data-el="Όλα" data-en="All">Όλα</button>
 <button class="filter" type="button" data-filter="saved" data-el="Αποθηκευμένα" data-en="Saved">Αποθηκευμένα</button>
@@ -215,5 +214,6 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/coach-chat.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
 </body>
 </html>
