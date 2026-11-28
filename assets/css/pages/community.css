@@ -1,5 +1,5 @@
 /* Community dashboard. Dark navy, from the Nepsis palette. Scoped to this page only. */
-:root { --cm-bg:#0B132B; --cm-surface:#131D38; --cm-raised:#1C2541; --cm-line:#2A3A5C; --cm-text:#F4F7FB; --cm-muted:#9FB0C4; --cm-accent:#F4D6B0; --cm-warm:#F4D6B0; }
+:root { --cm-bg:#FFFFFF; --cm-surface:#F8FAFC; --cm-raised:#F1F5F9; --cm-line:#DDE3EC; --cm-text:#0B132B; --cm-muted:#55657D; --cm-accent:#1C2541; --cm-warm:#2A3A5C; }
 body.community-page { background:var(--cm-bg); color:var(--cm-text); }
 body.community-page header, body.community-page .top { background:var(--cm-bg); }
 body.community-page header .logo, body.community-page .logo { color:var(--cm-text); }
@@ -155,8 +155,9 @@ html, body.community-page { background: var(--cm-bg) !important; }
 body.community-page header, body.community-page .wrap.top, body.community-page header .wrap { background: var(--cm-bg) !important; }
 
 /* Sidebar must not spill into the main column; header edges take the dark background. */
-.cm-app { grid-template-columns:minmax(0,240px) minmax(0,1fr); }
+@media (min-width: 861px) { .cm-app { grid-template-columns:minmax(0,240px) minmax(0,1fr); } }
 .cm-side > * { min-width:0; }
+.cm-main, .cm-main > * { min-width:0; max-width:100%; }
 .cm-profile { flex-wrap:wrap; }
 .cm-profile-meta { flex:1 1 130px; min-width:0; }
 .cm-profile .cm-row { gap:6px; }
@@ -164,3 +165,7 @@ body.community-page header, body.community-page header > *, body.community-page 
 .cm-profile .cm-row { flex-direction:column; align-items:stretch; }
 .cm-profile .cm-btn { white-space:normal; width:100%; }
 body.community-page > header { background: var(--cm-bg) !important; }
+
+/* Community page has its own navigation; keep the bottom section dock out of the way. */
+body.community-page .wc-dock { display: none !important; }
+body.community-page.wc-has-dock { padding-bottom: 0 !important; }
