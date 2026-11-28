@@ -148,7 +148,7 @@ html.wh-motion body.home-page .rv { opacity: 0; transform: translateY(26px); tra
 html.wh-motion body.home-page .rv.in { opacity: 1; transform: none; }
 
 /* Footer clears the dock */
-body.home-page footer { padding-bottom: calc(36px + var(--wc-dock-clearance, 96px)) !important; background: var(--paper); }
+body.home-page footer { padding-bottom: calc(36px + var(--wc-end-clearance, 152px)) !important; background: var(--paper); }
 
 @media (max-width: 900px) {
   body.home-page .wh-hero__grid, body.home-page .wh-duo, body.home-page .wh-pause { grid-template-columns: 1fr; }
