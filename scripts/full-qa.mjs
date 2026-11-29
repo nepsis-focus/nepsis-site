@@ -44,7 +44,7 @@ const CONC = Number(env.CONCURRENCY || 4);
 const WIDTHS = (env.WIDTHS || "1280,390,320").split(",").map(Number);
 const LANGS = (env.LANGS || "el,en").split(",");
 const SECTIONS = new Set((env.SECTIONS || "matrix,links,behaviour,dialogs,copy,deploy").split(","));
-const ALL_PAGES = ["index", "practice", "coach", "library", "diary", "exams", "community", "premium", "premium-success", "reset", "my-nepsis", "about", "how", "faq", "research", "privacy", "terms", "community-rules", "404", "tips/ai-in-studying", "tips/check-the-source", "tips/no-mobile-internet"];
+const ALL_PAGES = ["index", "practice", "coach", "library", "diary", "exams", "community", "premium", "premium-success", "reset", "my-nepsis", "about", "how", "faq", "research", "privacy", "terms", "community-rules", "desktop", "404", "tips/ai-in-studying", "tips/check-the-source", "tips/no-mobile-internet"];
 const PAGES = (env.PAGES || ALL_PAGES.join(",")).split(",");
 const HEIGHT = { 1280: 800, 390: 844, 320: 740 };
 const SW_VERSION = (fs.readFileSync(path.join(ROOT, "sw.js"), "utf8").match(/CACHE_VERSION\s*=\s*['"]([^'"]+)['"]/) || [])[1];
@@ -53,7 +53,7 @@ const SW_VERSION = (fs.readFileSync(path.join(ROOT, "sw.js"), "utf8").match(/CAC
 const TINT = {
   practice: "#FFE6CF", coach: "#ECE5F8", library: "#E1EEDA", diary: "#F4EADB", community: "#FBE1DC", "community-rules": "#FBE1DC",
   exams: "#FFF0B8", reset: "#D9F0E6", premium: "#FDEBD3", "premium-success": "#FDEBD3", "my-nepsis": "#FFF1E3",
-  about: "#F7EFE4", how: "#F7EFE4", faq: "#F7EFE4", research: "#F7EFE4", privacy: "#F7EFE4", terms: "#F7EFE4", 404: "#F7EFE4",
+  about: "#F7EFE4", how: "#F7EFE4", faq: "#F7EFE4", research: "#F7EFE4", privacy: "#F7EFE4", terms: "#F7EFE4", desktop: "#F7EFE4", 404: "#F7EFE4",
   "tips/ai-in-studying": "#E1EEDA", "tips/check-the-source": "#E1EEDA", "tips/no-mobile-internet": "#E1EEDA",
 };
 const WHOP_OK = new Set(["https://whop.com/nepsis-focus", "https://whop.com/hub"]);

@@ -44,6 +44,9 @@ jobs:
       - name: Check static links and asset paths
         run: node --test scripts/static-link-audit.test.mjs
 
+      - name: Check the Windows timer download link
+        run: node --test scripts/desktop-download.test.mjs
+
       - name: Run progress synchronization regression tests
         run: node --test scripts/progress-sync-regression.test.mjs
 

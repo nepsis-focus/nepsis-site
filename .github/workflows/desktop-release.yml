@@ -1,0 +1,63 @@
+name: Nepsis Timer release
+
+# Publishing is a tag push, for example:
+#   git tag desktop-v0.1.0 && git push origin desktop-v0.1.0
+# The tag commit must contain this workflow. No path filter: tag pushes
+# do not evaluate paths, so this file is the only trigger.
+on:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/desktop-windows.yml
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the installers
+        uses: actions/download-artifact@v4
+        with:
+          name: nepsis-timer-windows
+          path: dist
+
+      - name: Check the stable filenames
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/NepsisTimer-setup.exe
+          test -f dist/NepsisTimer.msi
+          test -f dist/NepsisTimer-portable.exe
+          ls -la dist
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/NepsisTimer-setup.exe \
+            dist/NepsisTimer.msi \
+            dist/NepsisTimer-portable.exe \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Nepsis Timer ${GITHUB_REF_NAME}" \
+            --notes "$(cat <<'EOF'
+          Free Windows tray timer for Windows 10 and 11.
+
+          - NepsisTimer-setup.exe is the installer. The website always links to this name.
+          - NepsisTimer.msi is the Windows Installer package.
+          - NepsisTimer-portable.exe runs without installation.
+
+          The files are not digitally signed yet. If Windows shows a blue warning, choose More info, then Run anyway.
+          EOF
+          )"

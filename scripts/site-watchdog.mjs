@@ -6,7 +6,7 @@ const routes = [
   "/", "/practice.html", "/coach.html", "/my-nepsis.html", "/reset.html", "/library.html",
   "/tips/no-mobile-internet.html", "/tips/check-the-source.html", "/tips/ai-in-studying.html",
   "/diary.html", "/about.html", "/how.html", "/faq.html", "/exams.html", "/privacy.html",
-  "/terms.html", "/premium.html"
+  "/terms.html", "/premium.html", "/desktop.html"
 ];
 const viewports = [
   { name: "desktop", width: 1440, height: 1000, isMobile: false, hasTouch: false },

@@ -1,0 +1,37 @@
+/* Windows timer page. Light cards and the shared copper pill; no pricing. */
+.timer-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto 8px;
+}
+.timer-shots figure {
+  margin: 0;
+  padding: 14px 14px 12px;
+  background: #fff;
+  border: 1px solid var(--wp-line, #EDE4D8);
+  border-radius: 26px;
+  box-shadow: var(--wp-shadow, 0 22px 44px -34px rgba(126, 45, 10, .42));
+}
+.timer-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: #fffdf8;
+}
+.timer-shots figcaption {
+  margin-top: 10px;
+  color: var(--wp-muted, #6E655C);
+  font-size: .92rem;
+  font-weight: 700;
+  text-align: center;
+}
+.timer-note p { margin-top: 8px; }
+.timer-note .btn { margin-top: 16px; max-width: 100%; white-space: normal; text-align: center; }
+.timer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .timer-shots { grid-template-columns: minmax(0, 1fr); max-width: 280px; }
+  .timer-grid { grid-template-columns: minmax(0, 1fr); }
+}
