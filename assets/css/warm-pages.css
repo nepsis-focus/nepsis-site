@@ -285,6 +285,78 @@ body.wp .nepsis-feature-list li { border-color: var(--wp-line) !important; }
 body.wp .nepsis-status { background: var(--wp-raised) !important; color: var(--wp-soft) !important; border-radius: 999px !important; }
 @media (max-width: 720px) { body.wp .wp-plans { grid-template-columns: minmax(0, 1fr); } }
 
+/* Nepsis+ workbooks list */
+body.wp .wp-workbooks {
+  max-width: 1180px;
+  margin: 0 auto 34px;
+}
+body.wp .wp-workbooks .section-heading { margin-bottom: 14px; }
+body.wp .wp-workbooks__intro,
+body.wp .wp-workbooks__note {
+  max-width: 62ch;
+  margin: 0 0 10px;
+  color: var(--wp-soft);
+  font-size: clamp(.98rem, 1.3vw, 1.08rem);
+  line-height: 1.6;
+}
+body.wp .wp-workbooks__note { color: var(--wp-muted); font-size: .95rem; }
+body.wp .wp-workbooks__list {
+  list-style: none;
+  margin: 20px 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+body.wp .wp-workbooks__list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--wp-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--wp-shadow);
+}
+body.wp .wp-workbooks__num {
+  font-size: .92rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  color: var(--wp-accent);
+  line-height: 1.4;
+}
+body.wp .wp-workbooks__copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+body.wp .wp-workbooks__copy strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--wp-ink);
+  overflow-wrap: break-word;
+}
+body.wp .wp-workbooks__copy span {
+  display: block;
+  color: var(--wp-muted);
+  font-size: .9rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+body.wp .wp-workbooks__cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+body.wp .wp-workbooks__cta .wp-btn--whop { min-height: 48px; }
+@media (max-width: 720px) {
+  body.wp .wp-workbooks__list { grid-template-columns: minmax(0, 1fr); }
+  body.wp .wp-workbooks__cta .wp-btn--whop { width: 100%; }
+}
+@media (max-width: 360px) {
+  body.wp .wp-workbooks__list li { padding: 12px 12px; gap: 10px; }
+  body.wp .wp-workbooks__copy strong { font-size: .95rem; }
+  body.wp .wp-workbooks__copy span { font-size: .86rem; }
+}
+
+
 /* Pause (reset): breathing circle in the first screen */
 body.wp .wp-pause { grid-template-columns: minmax(0, 1fr) minmax(0, 440px) !important; align-items: center; }
 body.wp .wp-pause > .intro { margin: 0 !important; padding: 0 !important; background: none !important; text-align: left !important; }
