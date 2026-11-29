@@ -10,9 +10,10 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use time::format_description::well_known::Rfc3339;
-use time::OffsetDateTime;
+use time::{OffsetDateTime, UtcOffset};
 
-pub const SITE_URL: &str = "https://nepsis-site.nepsis-corp.workers.dev";
+pub const SITE_URL: &str = "https://nepsis-focus.github.io/nepsis-site/";
+pub const PRESET_MINUTES: [u32; 4] = [5, 15, 25, 45];
 pub const MIN_MINUTES: u32 = 1;
 pub const MAX_MINUTES: u32 = 180;
 const PAUSE_MARK: &str = "⏸";
@@ -173,6 +174,13 @@ impl Timer {
         }
     }
 
+    pub fn planned_ms(&self) -> i64 {
+        match self.phase {
+            Phase::Idle => 0,
+            Phase::Running { duration_ms, .. } | Phase::Paused { duration_ms, .. } => duration_ms,
+        }
+    }
+
     pub fn remaining_ms(&self, now_ms: i64) -> i64 {
         match self.phase {
             Phase::Idle => 0,
@@ -320,13 +328,19 @@ pub fn append_session(path: &Path, record: &SessionRecord) -> std::io::Result<()
 pub struct Settings {
     #[serde(default)]
     pub sound: bool,
-    #[serde(default = "default_notification")]
+    #[serde(default = "default_true")]
     pub notification: bool,
-    #[serde(default)]
+    #[serde(default = "default_true")]
     pub autostart: bool,
+    #[serde(default)]
+    pub guide_seen: bool,
+    #[serde(default)]
+    pub last_minutes: Option<u32>,
+    #[serde(default)]
+    pub last_custom_minutes: Option<u32>,
 }
 
-fn default_notification() -> bool {
+fn default_true() -> bool {
     true
 }
 
@@ -335,9 +349,84 @@ impl Default for Settings {
         Self {
             sound: false,
             notification: true,
-            autostart: false,
+            autostart: true,
+            guide_seen: false,
+            last_minutes: None,
+            last_custom_minutes: None,
         }
     }
+}
+
+/// The last chosen preset is offered first. A custom length does not reorder the presets.
+pub fn ordered_durations(last_minutes: Option<u32>) -> Vec<u32> {
+    let mut durations = PRESET_MINUTES.to_vec();
+    if let Some(last) = last_minutes {
+        if let Some(index) = durations.iter().position(|value| *value == last) {
+            let chosen = durations.remove(index);
+            durations.insert(0, chosen);
+        }
+    }
+    durations
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TodaySummary {
+    pub sessions: u32,
+    pub minutes: u32,
+}
+
+pub fn read_sessions(path: &Path) -> Vec<StoredSession> {
+    let Ok(bytes) = std::fs::read(path) else {
+        return Vec::new();
+    };
+    serde_json::from_slice(&bytes).unwrap_or_default()
+}
+
+/// Sessions whose start falls on the same local day as `now_ms`.
+/// `offset_east_minutes` is minutes ahead of UTC, for example 120 in Athens winter.
+pub fn today_summary(
+    sessions: &[StoredSession],
+    now_ms: i64,
+    offset_east_minutes: i32,
+) -> TodaySummary {
+    let Some(offset) = east_offset(offset_east_minutes) else {
+        return TodaySummary {
+            sessions: 0,
+            minutes: 0,
+        };
+    };
+    let Some(today) = local_date_from_ms(now_ms, offset) else {
+        return TodaySummary {
+            sessions: 0,
+            minutes: 0,
+        };
+    };
+    let mut count = 0;
+    let mut minutes = 0;
+    for session in sessions {
+        let Ok(moment) = OffsetDateTime::parse(&session.started_at, &Rfc3339) else {
+            continue;
+        };
+        if moment.to_offset(offset).date() == today {
+            count += 1;
+            minutes += session.minutes;
+        }
+    }
+    TodaySummary {
+        sessions: count,
+        minutes,
+    }
+}
+
+fn east_offset(offset_east_minutes: i32) -> Option<UtcOffset> {
+    UtcOffset::from_whole_seconds(offset_east_minutes.saturating_mul(60)).ok()
+}
+
+fn local_date_from_ms(ms: i64, offset: UtcOffset) -> Option<time::Date> {
+    let moment =
+        OffsetDateTime::from_unix_timestamp_nanos(i128::from(ms.max(0)) * 1_000_000).ok()?;
+    Some(moment.to_offset(offset).date())
 }
 
 pub fn load_settings(path: &Path) -> Settings {
@@ -591,11 +680,14 @@ mod tests {
     }
 
     #[test]
-    fn settings_default_to_silent_notifications_and_no_autostart() {
+    fn settings_default_to_silent_notifications_and_autostart() {
         let defaults = Settings::default();
         assert!(!defaults.sound);
         assert!(defaults.notification);
-        assert!(!defaults.autostart);
+        assert!(defaults.autostart);
+        assert!(!defaults.guide_seen);
+        assert_eq!(defaults.last_minutes, None);
+        assert_eq!(defaults.last_custom_minutes, None);
 
         let dir =
             std::env::temp_dir().join(format!("nepsis-timer-settings-{}", std::process::id()));
@@ -605,7 +697,10 @@ mod tests {
         let chosen = Settings {
             sound: true,
             notification: false,
-            autostart: true,
+            autostart: false,
+            guide_seen: true,
+            last_minutes: Some(25),
+            last_custom_minutes: Some(40),
         };
         save_settings(&path, &chosen).unwrap();
         assert_eq!(load_settings(&path), chosen);
@@ -613,8 +708,65 @@ mod tests {
         let partial = load_settings(&path);
         assert!(partial.sound);
         assert!(partial.notification);
-        assert!(!partial.autostart);
+        assert!(partial.autostart);
+        assert!(!partial.guide_seen);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn last_preset_is_offered_first_and_custom_does_not_reorder() {
+        assert_eq!(ordered_durations(None), vec![5, 15, 25, 45]);
+        assert_eq!(ordered_durations(Some(25)), vec![25, 5, 15, 45]);
+        assert_eq!(ordered_durations(Some(5)), vec![5, 15, 25, 45]);
+        assert_eq!(ordered_durations(Some(40)), vec![5, 15, 25, 45]);
+    }
+
+    #[test]
+    fn custom_minutes_accept_1_to_180_and_reject_the_rest() {
+        let mut timer = Timer::new();
+        assert!(timer.start(1, 0).is_ok());
+        assert!(timer.start(180, 0).is_ok());
+        assert_eq!(
+            timer.start(0, 0).unwrap_err(),
+            TimerError::MinutesOutOfRange
+        );
+        assert_eq!(timer.planned_ms(), 180 * 60_000);
+        assert_eq!(
+            timer.start(181, 0).unwrap_err(),
+            TimerError::MinutesOutOfRange
+        );
+        assert_eq!(timer.planned_ms(), 180 * 60_000);
+    }
+
+    #[test]
+    fn today_counts_only_the_local_day() {
+        let sessions = vec![
+            StoredSession {
+                started_at: "2026-11-29T22:30:00Z".to_string(),
+                minutes: 25,
+                completed: true,
+            },
+            StoredSession {
+                started_at: "2026-11-29T10:00:00Z".to_string(),
+                minutes: 15,
+                completed: false,
+            },
+            StoredSession {
+                started_at: "2026-11-29T22:50:00Z".to_string(),
+                minutes: 40,
+                completed: true,
+            },
+        ];
+        let now = OffsetDateTime::parse("2026-11-29T23:00:00Z", &Rfc3339)
+            .unwrap()
+            .unix_timestamp()
+            * 1000;
+        let athens = today_summary(&sessions, now, 120);
+        assert_eq!(athens.sessions, 2);
+        assert_eq!(athens.minutes, 65);
+        let utc = today_summary(&sessions, now, 0);
+        assert_eq!(utc.sessions, 3);
+        assert_eq!(utc.minutes, 80);
     }
 
     #[test]
@@ -630,6 +782,10 @@ mod tests {
         assert!(smaller.y >= 0 && smaller.y + 360 <= 728, "{smaller:?}");
         assert_eq!(smaller.x, 1064);
         assert_eq!(smaller.y, 368);
+
+        let taller = place_popup(1320, 736, 24, 24, 300, 520, 0, 0, 1366, 728);
+        assert!(taller.x >= 0 && taller.x + 300 <= 1366, "{taller:?}");
+        assert!(taller.y >= 0 && taller.y + 520 <= 728, "{taller:?}");
     }
 
     #[test]
@@ -657,7 +813,23 @@ mod tests {
         assert_eq!(el["paused"], "Παύση. Γύρνα όποτε θες.");
         assert_eq!(el["finished"], "Τελείωσε η συνεδρία σου. Καλή δουλειά.");
         assert_eq!(el["stoppedEarly"], "Σταμάτησες. Όλα καλά.");
-        assert_eq!(el["custom"], "Δικός μου χρόνος…");
+        assert_eq!(el["custom"], "Δικός μου χρόνος");
+        assert_eq!(el["minutesInvalid"], "Διάλεξε από 1 έως 180 λεπτά.");
+        assert_eq!(
+            el["openFailed"],
+            "Δεν άνοιξε η σελίδα. Δοκίμασε ξανά σε λίγο."
+        );
+        assert_eq!(
+            el["guideStep1"],
+            "Βρες το εικονίδιο Nepsis στο βελάκι ^ της γραμμής εργασιών."
+        );
+        assert_eq!(el["guideStep2"], "Κάνε κλικ για να ξεκινήσεις.");
+        assert_eq!(
+            el["guideStep3"],
+            "Συνδέσου για να αποθηκεύεται η πρόοδός σου."
+        );
+        assert_eq!(el["pinButton"], "Σύρε το εικονίδιο στη γραμμή εργασιών");
+        assert_eq!(el["startWithWindows"], "Ξεκίνα με τα Windows");
         assert_eq!(el["start"], "Ξεκίνα");
         assert_eq!(el["pause"], "Παύση");
         assert_eq!(el["resume"], "Συνέχεια");
@@ -670,6 +842,6 @@ mod tests {
             assert!(english.contains_key(key), "{key}");
             assert!(!english[key].as_str().unwrap().is_empty(), "{key}");
         }
-        assert_eq!(SITE_URL, "https://nepsis-site.nepsis-corp.workers.dev");
+        assert_eq!(SITE_URL, "https://nepsis-focus.github.io/nepsis-site/");
     }
 }

@@ -7,10 +7,13 @@ fn main() {
             "resume_timer",
             "stop_timer",
             "hide_menu",
-            "open_site",
             "quit_app",
             "get_settings",
             "set_settings",
+            "menu_model",
+            "today_totals",
+            "finish_guide",
+            "set_compact",
         ]),
     ))
     .expect("failed to run tauri-build");

@@ -9,8 +9,8 @@ use std::sync::{Condvar, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use nepsis_timer_core::{
-    append_session, load_settings, now_ms, place_popup, save_settings, PhaseKind, SessionRecord,
-    Settings, Timer, TimerError, WaitHint, SITE_URL,
+    append_session, load_settings, now_ms, place_popup, read_sessions, save_settings,
+    today_summary, PhaseKind, SessionRecord, Settings, Timer, TimerError, TodaySummary, WaitHint,
 };
 use tauri::image::Image;
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -20,7 +20,6 @@ use tauri::{
 };
 use tauri_plugin_autostart::ManagerExt as AutostartExt;
 use tauri_plugin_notification::NotificationExt;
-use tauri_plugin_opener::OpenerExt;
 
 const TRAY_ID: &str = "nepsis";
 const MENU_LABEL: &str = "menu";
@@ -44,6 +43,7 @@ struct TimerView {
     phase: &'static str,
     label: String,
     remaining_ms: i64,
+    duration_ms: i64,
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -73,6 +73,7 @@ fn snapshot(timer: &Timer, now: i64) -> TimerView {
         phase,
         label: timer.tray_label(now).unwrap_or_default(),
         remaining_ms: timer.remaining_ms(now),
+        duration_ms: timer.planned_ms(),
     }
 }
 
@@ -101,8 +102,10 @@ fn present(app: &AppHandle, view: &TimerView) {
             }
         }
     }
-    if let Some(window) = app.get_webview_window(MENU_LABEL) {
-        let _ = window.emit("timer-state", view);
+    for label in [MENU_LABEL, "compact", "guide"] {
+        if let Some(window) = app.get_webview_window(label) {
+            let _ = window.emit("timer-state", view);
+        }
     }
 }
 
@@ -184,7 +187,7 @@ fn physical_size(size: Size, scale: f64) -> (i32, i32) {
 }
 
 fn place_menu(app: &AppHandle, window: &WebviewWindow, anchor: Option<tauri::Rect>) {
-    let _ = window.set_size(LogicalSize::new(280.0, 360.0));
+    let _ = window.set_size(LogicalSize::new(300.0, 520.0));
     let anchor = anchor.or_else(|| {
         app.tray_by_id(TRAY_ID)
             .and_then(|tray| tray.rect().ok().flatten())
@@ -357,8 +360,18 @@ fn start_timer(
         // ended still gets its completion notice.
         commit_session(&app, &previous, previous.completed);
     }
+    remember_choice(&state, minutes);
     publish(&app, &view);
     Ok(view)
+}
+
+fn remember_choice(state: &AppState, minutes: u32) {
+    let mut settings = lock(&state.settings);
+    settings.last_minutes = Some(minutes);
+    if !matches!(minutes, 5 | 15 | 25 | 45) {
+        settings.last_custom_minutes = Some(minutes);
+    }
+    let _ = save_settings(&state.settings_path, &settings);
 }
 
 #[tauri::command]
@@ -413,13 +426,6 @@ fn hide_menu(app: AppHandle) {
 }
 
 #[tauri::command]
-fn open_site(app: AppHandle) -> Result<(), String> {
-    app.opener()
-        .open_url(SITE_URL, None::<&str>)
-        .map_err(|error| error.to_string())
-}
-
-#[tauri::command]
 fn quit_app(app: AppHandle) {
     app.exit(0);
 }
@@ -429,16 +435,78 @@ fn get_settings(state: State<'_, AppState>) -> Settings {
     lock(&state.settings).clone()
 }
 
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct SettingsPatch {
+    sound: bool,
+    notification: bool,
+    autostart: bool,
+}
+
 #[tauri::command]
 fn set_settings(
     app: AppHandle,
     state: State<'_, AppState>,
-    settings: Settings,
+    settings: SettingsPatch,
 ) -> Result<Settings, String> {
-    apply_autostart(&app, &settings)?;
-    save_settings(&state.settings_path, &settings).map_err(|error| error.to_string())?;
+    let mut stored = lock(&state.settings).clone();
+    stored.sound = settings.sound;
+    stored.notification = settings.notification;
+    stored.autostart = settings.autostart;
+    apply_autostart(&app, &stored)?;
+    save_settings(&state.settings_path, &stored).map_err(|error| error.to_string())?;
+    *lock(&state.settings) = stored.clone();
+    Ok(stored)
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct MenuModel {
+    settings: Settings,
+    durations: Vec<u32>,
+}
+
+#[tauri::command]
+fn menu_model(state: State<'_, AppState>) -> MenuModel {
+    let settings = lock(&state.settings).clone();
+    MenuModel {
+        durations: nepsis_timer_core::ordered_durations(settings.last_minutes),
+        settings,
+    }
+}
+
+#[tauri::command]
+fn today_totals(state: State<'_, AppState>, offset_east_minutes: i32) -> TodaySummary {
+    let sessions = read_sessions(&state.sessions_path);
+    today_summary(&sessions, now_ms(), offset_east_minutes)
+}
+
+#[tauri::command]
+fn finish_guide(app: AppHandle, state: State<'_, AppState>, autostart: bool) -> Settings {
+    let mut settings = lock(&state.settings).clone();
+    settings.guide_seen = true;
+    settings.autostart = autostart;
+    if let Err(error) = apply_autostart(&app, &settings) {
+        eprintln!("autostart: {error}");
+    }
+    let _ = save_settings(&state.settings_path, &settings);
     *lock(&state.settings) = settings.clone();
-    Ok(settings)
+    if let Some(window) = app.get_webview_window("guide") {
+        let _ = window.hide();
+    }
+    settings
+}
+
+#[tauri::command]
+fn set_compact(app: AppHandle, open: bool) {
+    if let Some(window) = app.get_webview_window("compact") {
+        if open {
+            let _ = window.show();
+            let _ = window.set_focus();
+        } else {
+            let _ = window.hide();
+        }
+    }
 }
 
 fn install_tray(app: &tauri::App) -> tauri::Result<()> {
@@ -480,9 +548,17 @@ pub fn run() {
         .on_window_event(|window, event| match event {
             WindowEvent::CloseRequested { api, .. } => {
                 api.prevent_close();
+                if window.label() == "guide" {
+                    if let Some(state) = window.try_state::<AppState>() {
+                        let mut settings = lock(&state.settings).clone();
+                        settings.guide_seen = true;
+                        let _ = save_settings(&state.settings_path, &settings);
+                        *lock(&state.settings) = settings;
+                    }
+                }
                 let _ = window.hide();
             }
-            WindowEvent::Focused(false) => {
+            WindowEvent::Focused(false) if window.label() == MENU_LABEL => {
                 let Some(state) = window.try_state::<AppState>() else {
                     return;
                 };
@@ -501,10 +577,13 @@ pub fn run() {
             resume_timer,
             stop_timer,
             hide_menu,
-            open_site,
             quit_app,
             get_settings,
-            set_settings
+            set_settings,
+            menu_model,
+            today_totals,
+            finish_guide,
+            set_compact
         ])
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
@@ -525,8 +604,20 @@ pub fn run() {
             if let Some(window) = app.get_webview_window(MENU_LABEL) {
                 let _ = window.hide();
             }
+            if let Some(window) = app.get_webview_window("compact") {
+                let _ = window.hide();
+            }
             if let Err(error) = apply_autostart(app.handle(), &settings) {
                 eprintln!("autostart: {error}");
+            }
+            if !settings.guide_seen {
+                if let Some(guide) = app.get_webview_window("guide") {
+                    let _ = guide.center();
+                    let _ = guide.show();
+                    let _ = guide.set_focus();
+                }
+            } else if let Some(guide) = app.get_webview_window("guide") {
+                let _ = guide.hide();
             }
             // Clear the placeholder tooltip once the idle state is presented.
             spawn_engine(app.handle().clone());
