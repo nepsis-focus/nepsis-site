@@ -1,0 +1,17 @@
+{
+  "name": "nepsis-timer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Nepsis Timer, a Windows tray focus timer.",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "cargo test --locked --manifest-path timer-core/Cargo.toml"
+  },
+  "dependencies": {
+    "@tauri-apps/plugin-opener": "^2.7.3"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6"
+  }
+}

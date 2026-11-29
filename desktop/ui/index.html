@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Nepsis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <script>
+    document.body.className = "view-" + (new URLSearchParams(location.search).get("view") || "menu");
+  </script>
+
+  <main class="only-menu">
+    <header class="menu-head">
+      <p class="wordmark"><span class="wordmark__mark" aria-hidden="true"></span><span id="title">Nepsis</span></p>
+    </header>
+    <div class="menu-stack">
+      <section class="menu-card">
+        <p id="message"></p>
+
+        <section id="picker">
+          <div class="durations" id="durations"></div>
+          <form id="custom-form">
+            <label id="minutes-label" for="minutes"></label>
+            <div class="custom-row">
+              <input id="minutes" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="3" />
+              <button type="submit" class="primary" id="start"></button>
+            </div>
+            <p id="minutes-hint"></p>
+          </form>
+        </section>
+
+        <section id="running" hidden>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+              <circle id="ring-value" class="ring-value" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <p id="clock"></p>
+          </div>
+          <div class="row">
+            <button type="button" class="primary" id="pause"></button>
+            <button type="button" id="stop"></button>
+          </div>
+        </section>
+
+        <p id="today"></p>
+
+        <section id="settings" hidden>
+          <label class="check"><input type="checkbox" id="sound" /> <span id="sound-label"></span></label>
+          <label class="check"><input type="checkbox" id="notify" checked /> <span id="notify-label"></span></label>
+          <label class="check"><input type="checkbox" id="autostart" /> <span id="autostart-label"></span></label>
+          <button type="button" id="settings-back"></button>
+        </section>
+      </section>
+
+      <footer>
+        <button type="button" id="compact-open"></button>
+        <button type="button" id="settings-open"></button>
+        <button type="button" id="open-site"></button>
+        <button type="button" id="exit"></button>
+      </footer>
+    </div>
+  </main>
+
+  <main class="only-guide">
+    <header class="menu-head">
+      <p class="wordmark"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</p>
+    </header>
+    <h1 id="guide-title">Nepsis</h1>
+    <ol class="steps">
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22h14l4-6H10z" fill="none" stroke="#D97706" stroke-width="2"/><path d="M22 8l2 4 4 .4-3 2.6.8 4L22 17l-3.8 2 1-4-3-2.6 4-.4z" fill="#D97706"/></svg>
+        <p id="guide-step-1"></p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="none" stroke="#D97706" stroke-width="2"/><path d="M18 18l8 8" stroke="#D97706" stroke-width="2" stroke-linecap="round"/></svg>
+        <p id="guide-step-2"></p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="5" fill="none" stroke="#D97706" stroke-width="2"/><path d="M8 26c1.5-5 5-7 8-7s6.5 2 8 7" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/></svg>
+        <p id="guide-step-3"></p>
+      </li>
+    </ol>
+    <button type="button" id="pin-button"></button>
+    <p id="pin-help" hidden></p>
+    <label class="check"><input type="checkbox" id="guide-autostart" checked /> <span id="guide-autostart-label"></span></label>
+    <button type="button" class="primary" id="guide-done"></button>
+  </main>
+
+  <main class="only-compact" data-tauri-drag-region>
+    <p id="compact-clock" data-tauri-drag-region>0:00</p>
+    <button type="button" class="primary" id="compact-pause"></button>
+    <button type="button" id="compact-close"></button>
+  </main>
+
+  <script src="plugin-opener.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
