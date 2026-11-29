@@ -18,6 +18,7 @@
     "allow-menu-model",
     "allow-today-totals",
     "allow-finish-guide",
-    "allow-set-compact"
+    "allow-set-compact",
+    "allow-fit-menu"
   ]
 }

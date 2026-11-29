@@ -14,6 +14,7 @@ fn main() {
             "today_totals",
             "finish_guide",
             "set_compact",
+            "fit_menu",
         ]),
     ))
     .expect("failed to run tauri-build");

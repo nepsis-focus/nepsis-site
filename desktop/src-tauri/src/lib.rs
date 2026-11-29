@@ -187,7 +187,6 @@ fn physical_size(size: Size, scale: f64) -> (i32, i32) {
 }
 
 fn place_menu(app: &AppHandle, window: &WebviewWindow, anchor: Option<tauri::Rect>) {
-    let _ = window.set_size(LogicalSize::new(300.0, 520.0));
     let anchor = anchor.or_else(|| {
         app.tray_by_id(TRAY_ID)
             .and_then(|tray| tray.rect().ok().flatten())
@@ -498,6 +497,15 @@ fn finish_guide(app: AppHandle, state: State<'_, AppState>, autostart: bool) -> 
 }
 
 #[tauri::command]
+fn fit_menu(window: tauri::WebviewWindow, height: f64) {
+    if window.label() != MENU_LABEL {
+        return;
+    }
+    let height = height.clamp(300.0, 720.0);
+    let _ = window.set_size(LogicalSize::new(280.0, height));
+}
+
+#[tauri::command]
 fn set_compact(app: AppHandle, open: bool) {
     if let Some(window) = app.get_webview_window("compact") {
         if open {
@@ -583,7 +591,8 @@ pub fn run() {
             menu_model,
             today_totals,
             finish_guide,
-            set_compact
+            set_compact,
+            fit_menu
         ])
         .setup(|app| {
             let dir = app.path().app_data_dir()?;

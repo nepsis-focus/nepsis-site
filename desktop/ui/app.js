@@ -1,5 +1,7 @@
 (function () {
-  var view = new URLSearchParams(location.search).get("view") || "menu";
+  var params = new URLSearchParams(location.search);
+  var view = params.get("view") || "menu";
+  var preview = params.get("preview");
   var pack = null;
   var strings = null;
   var current = { phase: "idle", label: "", remainingMs: 0, durationMs: 0 };
@@ -80,6 +82,15 @@
     document.getElementById("clock").textContent = current.label || "0:00";
     document.getElementById("pause").textContent = current.phase === "paused" ? strings.resume : strings.pause;
     paintRing();
+    fitMenu();
+  }
+
+  function fitMenu() {
+    if (view !== "menu") return;
+    var main = document.querySelector(".only-menu");
+    if (!main) return;
+    var height = Math.ceil(Math.max(main.scrollHeight, main.getBoundingClientRect().height));
+    invoke("fit_menu", { height: height }).catch(function () {});
   }
 
   function renderCompact() {
@@ -175,6 +186,11 @@
     strings = loaded[loaded.locale] || loaded.el;
     document.documentElement.lang = loaded.locale || "el";
     document.title = strings.title;
+
+    if (preview && view === "menu") {
+      showPreview(preview);
+      return;
+    }
 
     if (view === "guide") {
       document.getElementById("guide-title").textContent = strings.guideTitle;
@@ -315,6 +331,34 @@
     }).catch(function () { render(); });
     invoke("timer_state").then(applyView).catch(function () { render(); renderCompact(); });
     refreshToday();
+  }
+
+  function showPreview(name) {
+    document.getElementById("title").textContent = strings.title;
+    document.getElementById("minutes-label").textContent = strings.custom;
+    document.getElementById("minutes-hint").textContent = strings.minutesHint;
+    document.getElementById("start").textContent = strings.start;
+    document.getElementById("stop").textContent = strings.stop;
+    document.getElementById("sound-label").textContent = strings.sound;
+    document.getElementById("notify-label").textContent = strings.notification;
+    document.getElementById("autostart-label").textContent = strings.autostart;
+    document.getElementById("settings-back").textContent = strings.back;
+    document.getElementById("settings-open").textContent = strings.settings;
+    document.getElementById("compact-open").textContent = strings.compact;
+    document.getElementById("open-site").textContent = strings.openSite;
+    document.getElementById("exit").textContent = strings.exit;
+    document.getElementById("today").textContent = todayLine({ sessions: 1, minutes: 25 });
+    settings.lastMinutes = 25;
+    buildDurations([25, 5, 15, 45]);
+    if (name === "finished") notice = "finished";
+    if (name === "custom") document.getElementById("minutes").value = "40";
+    if (name === "running") {
+      current = { phase: "running", label: "18:42", remainingMs: (18 * 60 + 42) * 1000, durationMs: 25 * 60000 };
+    }
+    if (name === "paused") {
+      current = { phase: "paused", label: "⏸ 18:42", remainingMs: (18 * 60 + 42) * 1000, durationMs: 25 * 60000 };
+    }
+    render();
   }
 
   fetch("strings.json").then(function (response) { return response.json(); }).then(boot);
