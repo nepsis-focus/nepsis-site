@@ -130,7 +130,7 @@ test("calendar and account writes are queued for reconnect under the active user
 });
 
 test("offline pages and sync scripts are precached", () => {
-  assert.match(serviceWorker, /nepsis-v33/);
+  assert.match(serviceWorker, /nepsis-v34/);
   assert.ok(serviceWorker.includes("asset('assets/js/coach-core.js')"));
   assert.ok(serviceWorker.includes("asset('assets/js/pages/custom-stage.js')"));
   assert.ok(serviceWorker.includes("asset('assets/js/pages/custom-reset.js')"));
