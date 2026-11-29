@@ -57,7 +57,7 @@
     <div class="wrap">
       <span class="eyebrow">${t("Δοκίμασέ το", "Try it")}</span>
       <h2 id="landingLabTitle">${t("Μια μικρή δοκιμή συγκέντρωσης.", "A small taste of focus.")}</h2>
-      <p class="landing-lab-intro">${t("Δες πώς κινείται ο κύκλος του timer. Είναι ένα demo της landing· για κανονική συνεδρία, άνοιξε την εφαρμογή.", "See the timer ring move. This is a landing-page demo; open the app for a real session.")}</p>
+      <p class="landing-lab-intro">${t("Δες πώς κινείται ο κύκλος του χρονομέτρου. Είναι ένα demo της landing· για κανονική συνεδρία, άνοιξε την εφαρμογή.", "See the timer ring move. This is a landing-page demo; open the app for a real session.")}</p>
       <div class="landing-demo-grid">
         <section class="landing-panel" aria-labelledby="demoTitle">
           <span class="eyebrow">${t("Ζωντανό demo", "Live demo")}</span>
@@ -68,8 +68,8 @@
           </div>
           <div class="demo-ring" id="landingDemoRing" role="img" aria-label="${t("Demo χρονόμετρο", "Demo timer")}"><span class="demo-time" id="landingDemoTime">05:00</span></div>
           <div class="demo-action"><button class="btn btn-primary" type="button" id="landingDemoToggle">${t("Έναρξη demo", "Start demo")}</button><button class="btn btn-ghost" type="button" id="landingDemoReset">${t("Επαναφορά", "Reset")}</button></div>
-          <p class="demo-note" id="landingDemoNote" aria-live="polite">${t("Ο timer του demo δεν καταγράφει συνεδρίες ή πρόοδο.", "The demo timer does not record sessions or progress.")}</p>
-          <div class="demo-action"><a class="btn btn-ghost" href="practice.html#stageGrid">${t("Άνοιξε το κανονικό timer →", "Open the full timer →")}</a></div>
+          <p class="demo-note" id="landingDemoNote" aria-live="polite">${t("Το χρονόμετρο του demo δεν καταγράφει συνεδρίες ή πρόοδο.", "The demo timer does not record sessions or progress.")}</p>
+          <div class="demo-action"><a class="btn btn-ghost" href="practice.html#stageGrid">${t("Άνοιξε το κανονικό χρονόμετρο →", "Open the full timer →")}</a></div>
         </section>
         <section class="landing-panel" aria-labelledby="useTitle">
           <span class="eyebrow">${t("Για κάθε μέρα", "For your day")}</span>
@@ -127,7 +127,7 @@
     duration = Number(button.dataset.demoMin) * 60; remaining = duration;
     lab.querySelectorAll("[data-demo-min]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     toggle.textContent = t("Έναρξη demo", "Start demo");
-    note.textContent = t("Ο timer του demo δεν καταγράφει συνεδρίες ή πρόοδο.", "The demo timer does not record sessions or progress.");
+    note.textContent = t("Το χρονόμετρο του demo δεν καταγράφει συνεδρίες ή πρόοδο.", "The demo timer does not record sessions or progress.");
     render();
   }));
   toggle.addEventListener("click", () => {
@@ -151,7 +151,7 @@
   document.getElementById("landingDemoReset").addEventListener("click", () => {
     clearInterval(interval); interval = null; remaining = duration; render();
     toggle.textContent = t("Έναρξη demo", "Start demo");
-    note.textContent = t("Ο timer του demo δεν καταγράφει συνεδρίες ή πρόοδο.", "The demo timer does not record sessions or progress.");
+    note.textContent = t("Το χρονόμετρο του demo δεν καταγράφει συνεδρίες ή πρόοδο.", "The demo timer does not record sessions or progress.");
   });
   render();
 

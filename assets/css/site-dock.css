@@ -88,3 +88,10 @@ body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
   .wc-tile { width: 32px; height: 32px; border-radius: 10px; }
   .wc-tile svg { width: 18px; height: 18px; }
 }
+
+/* Keyboard focus and in-page anchors scroll the target clear of the sticky header and the dock. */
+html:has(body.wc-has-dock) {
+  scroll-padding-top: 92px;
+  scroll-padding-bottom: calc(var(--wc-dock-clearance, 96px) + 20px);
+}
+html:has(body.wc-has-dock) { scroll-padding-bottom: calc(var(--wc-end-clearance, 152px) + 16px); }

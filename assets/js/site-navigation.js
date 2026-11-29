@@ -2,18 +2,25 @@
    Loaded from here because this script is already on every page. */
 (() => {
   const me = document.currentScript;
-  if (!me || document.getElementById("nepsisNavPolish")) return;
-  const css = document.createElement("link");
-  css.id = "nepsisNavPolish";
-  css.rel = "stylesheet";
-  css.href = new URL("../css/nav-polish.css", me.src).href;
-  document.head.append(css);
+  if (!me || document.getElementById("nepsisNavPolishJs")) return;
+  // Pages link nav-polish.css in <head> (id nepsisNavPolish) so it applies before first paint;
+  // inject it here only for a page that does not.
+  if (!document.getElementById("nepsisNavPolish")) {
+    const css = document.createElement("link");
+    css.id = "nepsisNavPolish";
+    css.rel = "stylesheet";
+    css.href = new URL("../css/nav-polish.css", me.src).href;
+    document.head.append(css);
+  }
   const js = document.createElement("script");
+  js.id = "nepsisNavPolishJs";
   js.src = new URL("nav-polish.js", me.src).href;
   document.body.append(js);
 })();
 
 (() => {
+  // Menu links are resolved from the site root so pages in sub-folders (tips/) do not 404.
+  const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   const links = [
     ["index.html", "Αρχική", "Home"], ["practice.html", "Εξάσκηση", "Practice"],
     ["my-nepsis.html", "Το Nepsis μου", "My Nepsis"], ["diary.html", "Ημερολόγιο", "Diary"],
@@ -98,7 +105,7 @@
       if (seen.has(key)) continue;
       seen.add(key);
       const a = document.createElement("a");
-      a.href = href;
+      a.href = new URL(href, SITE_ROOT).href;
       a.className = "drawer-link";
       a.dataset.el = el;
       a.dataset.en = en;

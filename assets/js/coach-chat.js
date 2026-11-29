@@ -3,6 +3,7 @@
    and are sent after the visitor agrees; the agreement is remembered in this browser. */
 (() => {
   "use strict";
+  const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   const ENDPOINT = "https://emhukqvetlhjgadgskbl.supabase.co/functions/v1/ai-coach-chat";
   const APIKEY = "sb_publishable_sdWqagLvXYQsmveUrmmw9g_neLoRMCl";
   const CONSENT_KEY = "nepsis-coach-chat-consent";
@@ -33,8 +34,8 @@
   };
   const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
   const tx = () => T[lang()];
-  const here = (location.pathname.split("/").pop() || "index.html");
-  if (here === "coach.html") return; // the full coach is already on this page
+  const here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  if (here === "coach") return; // the full coach is already on this page
 
   const history = [];
   let busy = false;
@@ -62,7 +63,7 @@
     '<form class="cc-form" autocomplete="off"><textarea class="cc-input" rows="2" maxlength="' + MAX_CHARS + '"></textarea>',
     '<button type="submit" class="cc-send"></button></form>',
     '<p class="cc-status" role="status"></p>',
-    '<a class="cc-full" href="coach.html"></a>'
+    '<a class="cc-full" href="' + new URL("coach.html", SITE_ROOT).href + '"></a>'
   ].join("");
   const $ = (sel) => panel.querySelector(sel);
   const log = $(".cc-log"), form = $(".cc-form"), input = $(".cc-input"), status = $(".cc-status");

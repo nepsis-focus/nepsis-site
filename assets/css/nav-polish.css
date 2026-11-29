@@ -41,7 +41,7 @@ header .controls .lang, header .top-actions .lang { display: flex; flex-wrap: no
   header .controls, header .top-actions { gap: 5px; }
   header .controls a.back, header .top-actions a.back { padding: 6px 9px; font-size: .7rem; }
   header .controls .lang button, header .top-actions button[data-lang] { padding: 6px 8px; font-size: .72rem; }
-  .nepsis-menu-button.nav-inline-menu { min-width: 36px; min-height: 36px; padding: 0; }
+  .nepsis-menu-button.nav-inline-menu { min-width: 40px; min-height: 40px; padding: 0; }
 }
 @media (max-width: 380px) {
   header .controls, header .top-actions { gap: 4px; }
@@ -517,25 +517,25 @@ html:not([data-theme="dark"]) :is(a, button, input, textarea, select, summary):f
     display: none !important;
   }
   html body :is(.lang, .coach-lang) {
-    height: 32px;
+    height: 40px;
     flex: 0 0 auto;
   }
   html body :is(.lang button, .coach-lang button),
   html body header .top-actions > button[data-lang] {
-    min-width: 28px !important;
+    min-width: 30px !important;
     width: auto !important;
-    min-height: 32px !important;
-    height: 32px !important;
+    min-height: 40px !important;
+    height: 40px !important;
     padding: 0 6px !important;
     font-size: 11px !important;
     flex: 0 0 auto !important;
   }
   html body :is(.menu-btn, .nepsis-menu-button, .nepsis-ambient-toggle) {
-    min-width: 36px !important;
-    width: 36px !important;
-    min-height: 36px !important;
-    height: 36px !important;
-    flex: 0 0 36px !important;
+    min-width: 40px !important;
+    width: 40px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
     padding: 0 !important;
     box-sizing: border-box;
   }
@@ -547,7 +547,7 @@ html:not([data-theme="dark"]) :is(a, button, input, textarea, select, summary):f
   }
   html body header :is(.logo, .coach-brand) {
     font-size: clamp(16px, 4.6vw, 19px);
-    min-height: 36px;
+    min-height: 40px;
     flex-shrink: 0;
   }
   #drawer.drawer,
@@ -649,7 +649,7 @@ html:not([data-theme="dark"]) body.my-nepsis-dashboard .intro {
      class "top") and zeroed its padding-block with !important, which
      pushed the controls under the status bar. This block restores it.
    ------------------------------------------------------------------ */
-html, html body { background-color: #fff; }
+html, html body { background-color: #FFFDF8; }
 /* coach.html had the browser's default 8px body margin: a gap above the bar. */
 html body.coach-page { margin: 0; }
 html body :is(header.top, body > header, body > .wrap > header, header.coach-header) {
@@ -682,11 +682,11 @@ html body :is(header.top, body > header, body > .wrap > header, header.coach-hea
     position: relative;
     align-items: center;
     justify-content: center;
-    flex: 0 0 36px !important;
-    width: 36px !important;
-    min-width: 36px !important;
-    height: 36px !important;
-    min-height: 36px !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
     padding: 0 !important;
     margin: 0 !important;
     border-radius: 50% !important;
@@ -800,4 +800,23 @@ html body .nepsis-site-drawer:not(.open) {
 #drawer > .lang button:focus-visible {
   outline: 2px solid var(--nx-accent, #B8501A);
   outline-offset: 2px;
+}
+
+/* A closed menu panel is not focusable and not read out (it only sits off-screen to the right).
+   It keeps its slide-out animation: visibility flips after the transform finishes. */
+html body :is(#drawer, .nepsis-site-drawer):not(.open) {
+  visibility: hidden;
+  transition: transform .25s ease, visibility 0s linear .26s !important;
+}
+html body :is(#drawer, .nepsis-site-drawer).open { visibility: visible; transition: transform .25s ease, visibility 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#drawer, .nepsis-site-drawer):not(.open) { transition: none !important; }
+}
+
+/* A closed dialog-style panel must not take keyboard focus. */
+html body .modal[aria-hidden="true"]:not(.open) { visibility: hidden; }
+
+/* Account / sign-in controls that stay visible on phones are at least 40px tall. */
+@media (max-width: 899px) {
+  html body :is(#accBtn, #accountBtn, #communityAccountBtn, .acc-btn, .account-btn) { min-height: 40px !important; min-width: 40px; box-sizing: border-box; }
 }

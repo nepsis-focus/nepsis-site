@@ -375,3 +375,17 @@ body.wp--coach #coachReflection:not([hidden]) {
 }
 body.wp--coach .coach-foot { margin-bottom: 12px; padding-bottom: 20px; }
 body.wp--coach label.coach-privacy { scroll-margin-bottom: var(--wc-end-clearance, 152px); }
+
+/* Selected sound / music choice: warm tint, never a dark pill. */
+body.wp .music-row button.active,
+body.wp .ambient-row button.active,
+body.wp.practice-page .music-row button.active {
+  background: #FBE9CF !important;
+  border-color: #B8501A !important;
+  color: #7A3510 !important;
+}
+
+body.wp .mini-button:focus-visible { outline: 3px solid #9A3F14; outline-offset: 3px; }
+
+/* Privacy: language, sounds and menu sit on one line at the right of the header. */
+body.privacy-page header .controls { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; margin-left: auto; }
