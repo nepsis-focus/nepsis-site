@@ -23,6 +23,7 @@
   const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   const links = [
     ["index.html", "Αρχική", "Home"], ["practice.html", "Εξάσκηση", "Practice"],
+    ["desktop.html", "Χρονόμετρο για Windows", "Windows timer"],
     ["my-nepsis.html", "Το Nepsis μου", "My Nepsis"], ["diary.html", "Ημερολόγιο", "Diary"],
     ["library.html", "Βιβλιοθήκη", "Library"], ["community.html", "Κοινότητα", "Community"],
     ["exams.html", "Εξετάσεις", "Exams"], ["practice.html#newsletter", "Newsletter", "Newsletter"],

@@ -1,0 +1,30 @@
+// The website download stays on one filename, and a desktop-v* tag is what publishes it.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (path) => readFile(join(root, path), "utf8");
+const DOWNLOAD = "https://github.com/nepsis-focus/nepsis-site/releases/latest/download/NepsisTimer-setup.exe";
+
+test("the Windows page links to the stable setup filename", async () => {
+  const page = await read("desktop.html");
+  assert.match(page, new RegExp(`href="${DOWNLOAD.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  assert.match(page, /data-el="Κατέβασε για Windows"/);
+  assert.match(page, /data-en="Download for Windows"/);
+  assert.doesNotMatch(page, /€|\$\d|whop\.com/i);
+});
+
+test("a desktop-v tag publishes the stable installer names", async () => {
+  const build = await read(".github/workflows/desktop-windows.yml");
+  const release = await read(".github/workflows/desktop-release.yml");
+  assert.match(build, /NepsisTimer-setup\.exe/);
+  assert.match(build, /NepsisTimer\.msi/);
+  assert.match(build, /NepsisTimer-portable\.exe/);
+  assert.match(release, /tags:\s*\n\s*- "desktop-v\*"/);
+  assert.match(release, /github\.token/);
+  assert.match(release, /NepsisTimer-setup\.exe/);
+  assert.doesNotMatch(release, /paths:/);
+});

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Light-only boot — Nepsis is always light/white. */
+(function () {
+  try {
+    localStorage.setItem("nepsis-theme", "light");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = "light";
+})();
+</script>
+<meta name="description" content="Δωρεάν χρονόμετρο για Windows. Μένει στη γραμμή εργασιών, χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή.">
+<title data-el="Nepsis · Χρονόμετρο για Windows" data-en="Nepsis · Timer for Windows">Nepsis · Χρονόμετρο για Windows</title>
+<link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/desktop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepsis">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://nepsis-focus.github.io/nepsis-site/desktop.html">
+<meta property="og:title" content="Nepsis · Χρονόμετρο για Windows">
+<meta property="og:description" content="Δωρεάν χρονόμετρο για Windows. Μένει στη γραμμή εργασιών, χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή.">
+<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=2">
+<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepsis · Χρονόμετρο για Windows">
+<meta name="twitter:description" content="Δωρεάν χρονόμετρο για Windows. Μένει στη γραμμή εργασιών, χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή.">
+<meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/pages/information.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFFDF8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nepsis">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="robots" content="index, follow">
+<meta property="og:locale:alternate" content="en_US">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var base = location.pathname.replace(/[^/]*$/, "");
+    navigator.serviceWorker.register(base + "sw.js", { scope: base })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
+<link rel="stylesheet" href="assets/css/site-dock.css">
+<link rel="stylesheet" href="assets/css/window-chrome.css">
+<link rel="stylesheet" href="assets/css/coach-chat.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/pages/desktop.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
+</head>
+<body class="wp wp--info">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <div class="head-right">
+      <div class="lang" role="group">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<script src="assets/js/nav-polish.js"></script>
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+  <a href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
+  <a href="practice.html" data-el="Εξάσκηση" data-en="Practice">Εξάσκηση</a>
+  <a href="desktop.html" data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</a>
+  <a href="library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
+  <a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+  <a href="premium.html" data-el="Nepsis+" data-en="Nepsis+">Nepsis+</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main>
+<div class="wrap">
+  <section class="page-heading wp-head">
+    <div class="wp-head__copy">
+      <span class="wp-eyebrow" data-el="Χρονόμετρο για Windows" data-en="Nepsis Timer for Windows">Χρονόμετρο για Windows</span>
+      <h1><span data-el="Ένα ήσυχο χρονόμετρο," data-en="A quiet timer,">Ένα ήσυχο χρονόμετρο,</span> <em data-el="στη γραμμή εργασιών." data-en="in the taskbar.">στη γραμμή εργασιών.</em></h1>
+      <p class="wp-sub" data-el="Διάλεξε 5, 15, 25 ή 45 λεπτά, ή δικό σου χρόνο από 1 έως 180. Μπορείς να κάνεις παύση. Δουλεύει χωρίς σύνδεση, χωρίς λογαριασμό, και δεν στέλνει δεδομένα. Είναι δωρεάν." data-en="Choose 5, 15, 25 or 45 minutes, or your own time from 1 to 180. You can pause. It works offline, with no account, and it sends no data. It is free.">Διάλεξε 5, 15, 25 ή 45 λεπτά, ή δικό σου χρόνο από 1 έως 180. Μπορείς να κάνεις παύση. Δουλεύει χωρίς σύνδεση, χωρίς λογαριασμό, και δεν στέλνει δεδομένα. Είναι δωρεάν.</p>
+    </div>
+    <svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="92" r="70" fill="#fff" opacity=".85"/><circle cx="100" cy="92" r="52" fill="none" stroke="#F4B27A" stroke-width="10"/><path d="M100 40a52 52 0 0 1 45 26" fill="none" stroke="#F08A24" stroke-width="10" stroke-linecap="round"/><circle class="wp-float" cx="100" cy="92" r="8" fill="#F08A24"/></svg>
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading">
+      <h2 data-el="Τι κάνει" data-en="What it does">Τι κάνει</h2>
+      <p data-el="Μικρή εφαρμογή δίπλα στο ρολόι. Δεν ανοίγει παράθυρο στη λίστα εργασιών." data-en="A small app beside the clock. It does not open a window in the task list.">Μικρή εφαρμογή δίπλα στο ρολόι. Δεν ανοίγει παράθυρο στη λίστα εργασιών.</p>
+    </div>
+    <div class="content-grid timer-grid">
+      <article class="info-card"><h3 data-el="Γραμμή εργασιών" data-en="Taskbar">Γραμμή εργασιών</h3><p data-el="Κάθεται δίπλα στο ρολόι. Το μενού κλείνει μόλις πατήσεις αλλού, και ο χρόνος συνεχίζει." data-en="It sits beside the clock. The menu closes when you click elsewhere, and the time keeps going.">Κάθεται δίπλα στο ρολόι. Το μενού κλείνει μόλις πατήσεις αλλού, και ο χρόνος συνεχίζει.</p></article>
+      <article class="info-card"><h3 data-el="Λεπτά" data-en="Minutes">Λεπτά</h3><p data-el="5, 15, 25 ή 45 λεπτά, ή δικός σου χρόνος από 1 έως 180." data-en="5, 15, 25 or 45 minutes, or your own time from 1 to 180.">5, 15, 25 ή 45 λεπτά, ή δικός σου χρόνος από 1 έως 180.</p></article>
+      <article class="info-card"><h3 data-el="Παύση" data-en="Pause">Παύση</h3><p data-el="Μπορείς να κάνεις παύση και να συνεχίσεις όποτε θες." data-en="You can pause and continue whenever you want.">Μπορείς να κάνεις παύση και να συνεχίσεις όποτε θες.</p></article>
+      <article class="info-card"><h3 data-el="Ιδιωτικό" data-en="Private">Ιδιωτικό</h3><p data-el="Χωρίς σύνδεση, χωρίς λογαριασμό, και τίποτα δεν φεύγει από τον υπολογιστή." data-en="It works offline, with no account, and nothing leaves the computer.">Χωρίς σύνδεση, χωρίς λογαριασμό, και τίποτα δεν φεύγει από τον υπολογιστή.</p></article>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="timerShotsTitle">
+    <div class="section-heading">
+      <h2 id="timerShotsTitle" data-el="Το μενού" data-en="The menu">Το μενού</h2>
+    </div>
+    <div class="timer-shots">
+      <figure>
+        <img src="assets/desktop/timer-idle.webp" width="420" height="780" alt="Nepsis Timer menu before a session" lang="en">
+        <figcaption data-el="Πριν την έναρξη" data-en="Before a session">Πριν την έναρξη</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/desktop/timer-running.webp" width="420" height="780" alt="Nepsis Timer menu during a session" lang="en">
+        <figcaption data-el="Κατά τη συνεδρία" data-en="During a session">Κατά τη συνεδρία</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <article class="info-card timer-note">
+      <h2 data-el="Πριν την εγκατάσταση" data-en="Before you install">Πριν την εγκατάσταση</h2>
+      <p data-el="Το αρχείο δεν έχει ακόμη ψηφιακή υπογραφή. Αν τα Windows δείξουν μια μπλε προειδοποίηση, πάτα «Περισσότερες πληροφορίες» και έπειτα «Εκτέλεση ούτως ή άλλως». Μόνο για Windows 10 και 11. Η έκδοση για Mac θα έρθει αργότερα. Είναι δωρεάν." data-en="The file is not digitally signed yet. If Windows shows a blue warning, click More info, then Run anyway. Windows 10 and 11 only. A Mac version will follow later. It is free.">Το αρχείο δεν έχει ακόμη ψηφιακή υπογραφή. Αν τα Windows δείξουν μια μπλε προειδοποίηση, πάτα «Περισσότερες πληροφορίες» και έπειτα «Εκτέλεση ούτως ή άλλως». Μόνο για Windows 10 και 11. Η έκδοση για Mac θα έρθει αργότερα. Είναι δωρεάν.</p>
+      <a class="btn btn-primary" href="https://github.com/nepsis-focus/nepsis-site/releases/latest/download/NepsisTimer-setup.exe" target="_blank" rel="noopener noreferrer" data-el="Κατέβασε για Windows" data-en="Download for Windows">Κατέβασε για Windows</a>
+    </article>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <span data-el="Δωρεάν. Χωρίς λογαριασμό." data-en="Free. No account.">Δωρεάν. Χωρίς λογαριασμό.</span>
+    <span><a href="practice.html" data-el="Εξάσκηση" data-en="Practice">Εξάσκηση</a> · <a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · <a href="terms.html" data-el="Όροι χρήσης" data-en="Terms of service">Όροι χρήσης</a> · © 2026 Nepsis</span>
+  </div>
+</footer>
+<script src="assets/js/pages/about-1.js"></script>
+<script src="assets/js/site-interactions.js"></script>
+<script src="assets/js/site-navigation.js"></script>
+<script src="assets/js/site-preferences.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/dialogs.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/ambient-sounds.js"></script>
+<script src="assets/js/site-dock.js" defer></script>
+<script src="assets/js/coach-chat.js" defer></script>
+<script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
+<script src="assets/js/aria-lang.js" defer></script>
+</body>
+</html>

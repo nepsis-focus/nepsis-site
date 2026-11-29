@@ -4,17 +4,24 @@
 
 ## Λήψη
 
-1. Άνοιξε την καρτέλα **Actions** του repository.
-2. Διάλεξε το workflow **Nepsis Timer (Windows)**. Τρέχει όταν αλλάζει κάτι μέσα στο `desktop/`, και ξεκινάει και χειροκίνητα με **Run workflow**.
-3. Άνοιξε μια επιτυχημένη εκτέλεση και κατέβασε το artifact **`nepsis-timer-windows`**.
+Η σελίδα του site είναι η `desktop.html`. Το κουμπί δείχνει πάντα στο ίδιο αρχείο:
 
-Μέσα στο zip:
+`https://github.com/nepsis-focus/nepsis-site/releases/latest/download/NepsisTimer-setup.exe`
+
+Η έκδοση δημοσιεύεται μόνο με ένα tag `desktop-v*` (για παράδειγμα `desktop-v0.1.0`), από commit που περιέχει το workflow `.github/workflows/desktop-release.yml`. Το tag φτιάχνει GitHub Release με το `GITHUB_TOKEN` και τρία σταθερά ονόματα:
 
 | Αρχείο | Τι είναι |
 | --- | --- |
-| `Nepsis Timer_*_x64-setup.exe` | Εγκαταστάτης NSIS |
-| `Nepsis Timer_*.msi` | Εγκαταστάτης Windows Installer |
-| `nepsis-timer-portable.exe` | Τρέχει χωρίς εγκατάσταση |
+| `NepsisTimer-setup.exe` | Εγκαταστάτης NSIS. Αυτό κατεβάζει το site. |
+| `NepsisTimer.msi` | Εγκαταστάτης Windows Installer |
+| `NepsisTimer-portable.exe` | Τρέχει χωρίς εγκατάσταση |
+
+```bash
+git tag desktop-v0.1.0
+git push origin desktop-v0.1.0
+```
+
+Για δοκιμή χωρίς έκδοση, το workflow **Nepsis Timer (Windows)** τρέχει όταν αλλάζει κάτι μέσα στο `desktop/` και ανεβάζει τα ίδια ονόματα ως artifact `nepsis-timer-windows`. Ξεκινάει και χειροκίνητα με **Run workflow**.
 
 ## Εγκατάσταση
 
