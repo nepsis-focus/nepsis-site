@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=280, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Nepsis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1 id="title">Nepsis</h1>
+    <p id="message"></p>
+    <p id="clock" hidden></p>
+
+    <section id="picker">
+      <div class="durations" id="durations"></div>
+      <button type="button" id="custom-toggle"></button>
+      <form id="custom-form" hidden>
+        <label id="minutes-label" for="minutes"></label>
+        <input id="minutes" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="3" />
+        <p id="minutes-hint"></p>
+        <button type="submit" class="primary" id="start"></button>
+      </form>
+    </section>
+
+    <section id="running" hidden>
+      <div class="row">
+        <button type="button" id="pause"></button>
+        <button type="button" id="stop"></button>
+      </div>
+    </section>
+
+    <section id="settings" hidden>
+      <label class="check"><input type="checkbox" id="sound" /> <span id="sound-label"></span></label>
+      <label class="check"><input type="checkbox" id="notify" checked /> <span id="notify-label"></span></label>
+      <label class="check"><input type="checkbox" id="autostart" /> <span id="autostart-label"></span></label>
+      <button type="button" id="settings-back"></button>
+    </section>
+
+    <footer>
+      <button type="button" id="settings-open"></button>
+      <button type="button" id="open-site"></button>
+      <button type="button" id="exit"></button>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

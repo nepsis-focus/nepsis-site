@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The tray menu can call the timer commands. It cannot open the network.",
+  "windows": ["menu"],
+  "permissions": [
+    "core:default",
+    "allow-timer-state",
+    "allow-start-timer",
+    "allow-pause-timer",
+    "allow-resume-timer",
+    "allow-stop-timer",
+    "allow-hide-menu",
+    "allow-open-site",
+    "allow-quit-app",
+    "allow-get-settings",
+    "allow-set-settings"
+  ]
+}

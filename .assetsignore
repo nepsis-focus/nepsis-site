@@ -6,6 +6,7 @@ node_modules
 supabase
 scripts
 docs
+desktop
 wrangler.toml
 netlify.toml
 *.md

@@ -2,3 +2,8 @@ node_modules/
 nepsis-watchdog-report.json
 nepsis-google-oauth-browser-report.json
 test-artifacts/
+desktop/node_modules/
+desktop/target/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+desktop/timer-core/target/
