@@ -9,12 +9,21 @@
   transition: opacity .2s ease, transform .2s ease;
 }
 html.wc-covered .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
+/* Inner pages: the dock (and the coach launcher that sits on it) collapse at
+   the first-screen fold so CTAs are not covered. Shown again on scroll-up or
+   near the end. Home is unchanged — it never gets this class. */
+html.wc-dock-away .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
 /* Clearance = dock height + its offset from the bottom + the iOS safe area.
    Pages that show the dock use this so content can scroll (and snap) fully above it. */
-:root { --wc-dock-clearance: calc(96px + env(safe-area-inset-bottom, 0px)); }
-body.wc-has-dock { padding-bottom: var(--wc-dock-clearance); }
+:root {
+  --wc-dock-clearance: calc(96px + env(safe-area-inset-bottom, 0px));
+  --wc-launcher-clearance: 56px;
+  --wc-end-clearance: calc(var(--wc-dock-clearance) + var(--wc-launcher-clearance));
+}
+/* End of the page must clear the dock and the coach launcher above it. */
+body.wc-has-dock { padding-bottom: var(--wc-end-clearance); }
 body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
-  scroll-margin-bottom: var(--wc-dock-clearance);
+  scroll-margin-bottom: var(--wc-end-clearance);
 }
 .wc-app {
   position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -60,7 +69,10 @@ body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
   .wc-tile svg { width: 21px; height: 21px; }
   .wc-label { display: none; }
   .wc-app[aria-current="page"] .wc-label, .wc-app.is-running .wc-label { display: block; opacity: 1; transform: translate(-50%, 0); font-size: .66rem; }
-  :root { --wc-dock-clearance: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  :root {
+    --wc-dock-clearance: calc(84px + env(safe-area-inset-bottom, 0px));
+    --wc-launcher-clearance: 52px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .wc-dock, .wc-app, .wc-tile, .wc-label, .wc-run { transition: none !important; }
@@ -76,3 +88,10 @@ body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
   .wc-tile { width: 32px; height: 32px; border-radius: 10px; }
   .wc-tile svg { width: 18px; height: 18px; }
 }
+
+/* Keyboard focus and in-page anchors scroll the target clear of the sticky header and the dock. */
+html:has(body.wc-has-dock) {
+  scroll-padding-top: 92px;
+  scroll-padding-bottom: calc(var(--wc-dock-clearance, 96px) + 20px);
+}
+html:has(body.wc-has-dock) { scroll-padding-bottom: calc(var(--wc-end-clearance, 152px) + 16px); }

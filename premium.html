@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/information.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -54,8 +55,10 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
   <link rel="stylesheet" href="assets/css/coach-chat.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body>
+<body class="wp wp--plus">
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
@@ -68,6 +71,7 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
     </div>
   </div>
 </header>
+<script src="assets/js/nav-polish.js"></script>
 <nav class="drawer" id="drawer" aria-label="Κύριο μενού">
   <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
   <a href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
@@ -80,10 +84,24 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
 <div class="scrim" id="scrim"></div>
 <main>
 <div class="wrap">
-  <section class="page-heading">
-    <span class="eyebrow" data-el="Nepsis+" data-en="Nepsis+">Nepsis+</span>
-    <h1 data-el="Περισσότερη συγκέντρωση, όταν τη θέλεις." data-en="More focus, when you want it.">Περισσότερη συγκέντρωση, όταν τη θέλεις.</h1>
-    <p data-el="Η βασική εξάσκηση μένει πάντα δωρεάν. Εδώ διαλέγεις επιπλέον χώρο συζήτησης, μαθημάτων και υλικού." data-en="The core practice stays free. Here you choose extra space for community, courses and materials.">Η βασική εξάσκηση μένει πάντα δωρεάν. Εδώ διαλέγεις επιπλέον χώρο συζήτησης, μαθημάτων και υλικού.</p>
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Nepsis+" data-en="Nepsis+">Nepsis+</span>
+    <h1><span data-el="Περισσότερος χώρος," data-en="More room,">Περισσότερος χώρος,</span> <em data-el="όταν τον θέλεις." data-en="when you want it.">όταν τον θέλεις.</em></h1>
+    <p class="wp-sub" data-el="Η βασική εξάσκηση μένει πάντα δωρεάν. Εδώ διαλέγεις επιπλέον χώρο για μαθήματα, υλικό και συζήτηση." data-en="The core practice always stays free. Here you choose extra room for courses, materials and conversation.">Η βασική εξάσκηση μένει πάντα δωρεάν. Εδώ διαλέγεις επιπλέον χώρο για μαθήματα, υλικό και συζήτηση.</p></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="24" y="40" width="112" height="120" rx="24" fill="#fff"/><rect x="64" y="20" width="112" height="120" rx="24" fill="#E9A55A" opacity=".55"/><g class="wp-float"><circle cx="150" cy="128" r="30" fill="#F08A24"/><path d="M150 114v28M136 128h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><rect x="42" y="78" width="60" height="8" rx="4" fill="#F4D3AE"/><rect x="42" y="96" width="44" height="8" rx="4" fill="#F4D3AE"/></svg></section>
+
+  <section class="wp-plans" aria-label="Nepsis+">
+    <article class="wp-plan">
+      <span class="wp-plan__name" data-el="Μηνιαίο" data-en="Monthly">Μηνιαίο</span>
+      <p class="wp-plan__price">€3,99 <small data-el="/ μήνα" data-en="/ month">/ μήνα</small></p>
+      <p class="wp-plan__note" data-el="Για όσο το χρειάζεσαι. Μπορείς να ακυρώσεις όποτε θέλεις." data-en="For as long as you need it. You can cancel whenever you want.">Για όσο το χρειάζεσαι. Μπορείς να ακυρώσεις όποτε θέλεις.</p>
+      <a class="wp-btn--whop" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" data-el="Μηνιαίο στο Whop →" data-en="Monthly on Whop →">Μηνιαίο στο Whop →</a>
+    </article>
+    <article class="wp-plan wp-plan--year">
+      <span class="wp-plan__tag" data-el="περίπου 37% λιγότερα" data-en="about 37% less">περίπου 37% λιγότερα</span>
+      <span class="wp-plan__name" data-el="Ετήσιο" data-en="Annual">Ετήσιο</span>
+      <p class="wp-plan__price">€29,99 <small data-el="/ έτος" data-en="/ year">/ έτος</small></p>
+      <p class="wp-plan__offer premium-launch-offer" data-el="Προσφορά εκκίνησης: με τον κωδικό LAUNCH100 ο πρώτος χρόνος κοστίζει €24,99 για τους πρώτους 100 ετήσιους συνδρομητές." data-en="Launch offer: with code LAUNCH100 the first year is €24.99 for the first 100 annual subscribers.">Προσφορά εκκίνησης: με τον κωδικό LAUNCH100 ο πρώτος χρόνος κοστίζει €24,99 για τους πρώτους 100 ετήσιους συνδρομητές.</p>
+      <a class="wp-btn--whop" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" data-el="Ετήσιο στο Whop →" data-en="Annual on Whop →">Ετήσιο στο Whop →</a>
+    </article>
   </section>
 
   <section class="content-section">
@@ -96,27 +114,20 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
         <ul class="nepsis-feature-list">
   <li><span data-el="Μαθήματα" data-en="Courses">Μαθήματα</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
   <li><span data-el="15+ PDF τετράδια εργασίας" data-en="15+ PDF workbooks">15+ PDF τετράδια εργασίας</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
-  <li><span data-el="Εβδομαδιαίο forum" data-en="Weekly forum">Εβδομαδιαίο forum</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
-  <li><span data-el="Συνεδρίες co-working" data-en="Co-working sessions">Συνεδρίες co-working</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
+  <li><span data-el="Κοινές συνεδρίες εργασίας" data-en="Co-working sessions">Κοινές συνεδρίες εργασίας</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
 </ul>
 <p class="nepsis-feature-note" data-el="Ορισμένα στοιχεία είναι σε ανάπτυξη." data-en="Some features are in development.">Ορισμένα στοιχεία είναι σε ανάπτυξη.</p>
-        <div style="margin-top:24px;display:grid;gap:12px;max-width:420px">
-          <a class="btn btn-primary" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:center" data-el="Μηνιαίο · €3,99/μήνα · Δες στο Whop →" data-en="Monthly · €3.99/month · View on Whop →">Μηνιαίο · €3,99/μήνα · Δες στο Whop →</a>
-          <a class="btn btn-ghost" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:center" data-el="Ετήσιο · €29,99/έτος (περίπου 37% λιγότερα) · Δες στο Whop →" data-en="Annual · €29.99/year (about 37% less) · View on Whop →">Ετήσιο · €29,99/έτος (περίπου 37% λιγότερα) · Δες στο Whop →</a>
-        </div>
-        <p class="premium-launch-offer" style="margin-top:16px;font-size:.92rem;color:var(--muted)" data-el="Προσφορά εκκίνησης: με τον κωδικό LAUNCH100 ο πρώτος χρόνος κοστίζει €24,99 για τους πρώτους 100 ετήσιους συνδρομητές." data-en="Launch offer: with code LAUNCH100 the first year is €24.99 for the first 100 annual subscribers.">Προσφορά εκκίνησης: με τον κωδικό LAUNCH100 ο πρώτος χρόνος κοστίζει €24,99 για τους πρώτους 100 ετήσιους συνδρομητές.</p>
-        <p style="margin-top:12px;font-size:.85rem;color:var(--muted)" data-el="Μπορείς να ακυρώσεις όποτε θέλεις." data-en="You can cancel whenever you want.">Μπορείς να ακυρώσεις όποτε θέλεις.</p>
-      </article>
+        </article>
     </div>
   </section>
 
-<section class="content-section" aria-labelledby="communityWaitlistTitle">
+<section class="content-section" aria-labelledby="communityTitle">
   <article class="info-card">
-    <span class="eyebrow" data-el="ΣΥΝΤΟΜΑ" data-en="COMING SOON">ΣΥΝΤΟΜΑ</span>
-    <h2 id="communityWaitlistTitle" data-el="Σύντομα: κοινότητα ανά μάθημα" data-en="Coming soon: a community for each course">Σύντομα: κοινότητα ανά μάθημα</h2>
-    <p data-el="Σχεδιάζουμε έναν ξεχωριστό χώρο συζήτησης για κάθε μάθημα, με ανταλλαγή ιδεών και υποστήριξη μεταξύ συμμετεχόντων. Η κοινότητα δεν είναι ακόμη διαθέσιμη." data-en="We are planning a dedicated discussion space for each course, for sharing ideas and supporting one another. The community is not available yet.">Σχεδιάζουμε έναν ξεχωριστό χώρο συζήτησης για κάθε μάθημα, με ανταλλαγή ιδεών και υποστήριξη μεταξύ συμμετεχόντων. Η κοινότητα δεν είναι ακόμη διαθέσιμη.</p>
-    <p><a class="btn btn-primary" href="mailto:nepsis.corp@gmail.com?subject=Ενδιαφέρομαι%20για%20την%20κοινότητα%20Nepsis" data-el="Ενδιαφέρομαι για τη λίστα αναμονής →" data-en="Join the waitlist →">Ενδιαφέρομαι για τη λίστα αναμονής →</a></p>
-    <p><a href="community-rules.html" data-el="Δες το προσχέδιο κανόνων κοινότητας" data-en="Read the draft community rules">Δες το προσχέδιο κανόνων κοινότητας</a></p>
+    <span class="eyebrow" data-el="ΚΟΙΝΟΤΗΤΑ" data-en="COMMUNITY">ΚΟΙΝΟΤΗΤΑ</span>
+    <h2 id="communityTitle" data-el="Η κοινότητα Nepsis είναι ήδη εδώ" data-en="The Nepsis community is already here">Η κοινότητα Nepsis είναι ήδη εδώ</h2>
+    <p data-el="Ένας ήσυχος χώρος για φίλους, ομάδες και συζήτηση, χωρίς πίεση και χωρίς ανταγωνισμό. Μπορείς να μπεις όποτε θέλεις, ανεξάρτητα από το Nepsis+." data-en="A quiet space for friends, groups and conversation, with no pressure and no competition. You can join whenever you like, with or without Nepsis+.">Ένας ήσυχος χώρος για φίλους, ομάδες και συζήτηση, χωρίς πίεση και χωρίς ανταγωνισμό. Μπορείς να μπεις όποτε θέλεις, ανεξάρτητα από το Nepsis+.</p>
+    <p><a class="btn btn-primary" href="community.html" data-el="Άνοιξε την κοινότητα →" data-en="Open the community →">Άνοιξε την κοινότητα →</a></p>
+    <p><a href="community-rules.html" data-el="Δες τους κανόνες της κοινότητας" data-en="Read the community rules">Δες τους κανόνες της κοινότητας</a></p>
   </article>
 </section>
 
@@ -156,5 +167,7 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/coach-chat.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
+<script src="assets/js/aria-lang.js" defer></script>
 </body>
 </html>

@@ -34,7 +34,8 @@
 <meta name="description" content="Ένας ήρεμος χώρος για μια σύντομη παύση, αναπνοή και επαναφορά της προσοχής.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Literata:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/reset.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/theme.css">
@@ -67,26 +68,29 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
   <link rel="stylesheet" href="assets/css/coach-chat.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body>
+<body class="wp wp--pause">
 <header><div class="wrap top">
 <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
 <div class="controls"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div><a class="back" href="practice.html" data-el="Πίσω στην εξάσκηση" data-en="Back to practice">Πίσω στην εξάσκηση</a></div>
 </div></header>
+<script src="assets/js/nav-polish.js"></script>
 <main class="wrap">
-<section class="intro">
-<span class="eyebrow" data-el="ΧΩΡΟΣ ΕΠΑΝΑΦΟΡΑΣ" data-en="RESET SPACE">ΧΩΡΟΣ ΕΠΑΝΑΦΟΡΑΣ</span>
-<h1 data-el="Μια μικρή <em>παύση.</em>" data-en="A small <em>pause.</em>">Μια μικρή <em>παύση.</em></h1>
-<p data-el="Δεν χρειάζεται να πιέσεις τον εαυτό σου. Πάρε δύο λεπτά για να χαλαρώσεις και να επιστρέψεις σε αυτό που έχει σημασία." data-en="You do not need to push yourself. Take two minutes to settle and return to what matters.">Δεν χρειάζεται να πιέσεις τον εαυτό σου. Πάρε δύο λεπτά για να χαλαρώσεις και να επιστρέψεις σε αυτό που έχει σημασία.</p>
+<div class="wp-head wp-pause"><section class="intro wp-head__copy">
+<span class="wp-eyebrow" data-el="Παύση · δύο λεπτά" data-en="Pause · two minutes">Παύση · δύο λεπτά</span>
+<h1><span data-el="Μια μικρή" data-en="A small">Μια μικρή</span> <em data-el="παύση." data-en="pause.">παύση.</em></h1>
+<p class="wp-sub" data-el="Δεν χρειάζεται να πιέσεις τον εαυτό σου. Πάρε δύο λεπτά για να χαλαρώσεις και να επιστρέψεις σε αυτό που έχει σημασία." data-en="You do not need to push yourself. Take two minutes to settle and return to what matters.">Δεν χρειάζεται να πιέσεις τον εαυτό σου. Πάρε δύο λεπτά για να χαλαρώσεις και να επιστρέψεις σε αυτό που έχει σημασία.</p>
 </section>
-<section class="room" aria-label="Breathing reset">
+<section class="room wp-room" aria-label="Breathing reset">
 <div class="mode-label" data-el="ΑΝΑΠΝΟΗ · 2 ΛΕΠΤΑ" data-en="BREATHING · 2 MINUTES">ΑΝΑΠΝΟΗ · 2 ΛΕΠΤΑ</div>
 <div class="orb-wrap"><div class="orb exhale" id="orb"><div><div class="phase" id="phase" aria-live="polite" data-el="Έτοιμος;" data-en="Ready?">Έτοιμος;</div><div class="count" id="count">2:00</div></div></div></div>
 <div class="timer" id="timer" aria-live="off">02:00</div>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <div class="actions"><button class="btn primary" id="start" type="button" data-el="Ξεκίνα" data-en="Start">Ξεκίνα</button><button class="btn secondary" id="reset" type="button" data-el="Επαναφορά" data-en="Reset">Επαναφορά</button></div>
 <p class="note" data-el="Ακολούθησε τον ρυθμό χωρίς να κρατάς την αναπνοή σου: εισπνοή για 4 δευτερόλεπτα, εκπνοή για 6. Αν νιώσεις δυσφορία ή ζάλη, σταμάτησε και ανάπνευσε φυσικά." data-en="Follow the pace without holding your breath: inhale for 4 seconds, exhale for 6. If you feel discomfort or dizziness, stop and breathe naturally.">Ακολούθησε τον ρυθμό χωρίς να κρατάς την αναπνοή σου: εισπνοή για 4 δευτερόλεπτα, εκπνοή για 6. Αν νιώσεις δυσφορία ή ζάλη, σταμάτησε και ανάπνευσε φυσικά.</p>
-</section>
+</section></div>
 <section class="below">
 <article class="tip"><h2 data-el="Αν το μυαλό σου τρέχει" data-en="If your mind is racing">Αν το μυαλό σου τρέχει</h2><p data-el="Δεν χρειάζεται να διώξεις τις σκέψεις. Παρατήρησέ τες και γύρνα ήρεμα στην αναπνοή σου." data-en="You do not need to push thoughts away. Notice them, then gently return to your breath.">Δεν χρειάζεται να διώξεις τις σκέψεις. Παρατήρησέ τες και γύρνα ήρεμα στην αναπνοή σου.</p></article>
 <article class="tip"><h2 data-el="Μια γρήγορη επαναφορά" data-en="A quick grounding reset">Μια γρήγορη επαναφορά</h2><p data-el="Κοίτα γύρω σου και ονόμασε σιωπηλά:" data-en="Look around and silently name:">Κοίτα γύρω σου και ονόμασε σιωπηλά:</p><div class="steps"><div class="step"><b>5</b><span data-el="πράγματα που βλέπεις" data-en="things you can see">πράγματα που βλέπεις</span></div><div class="step"><b>4</b><span data-el="πράγματα που αισθάνεσαι" data-en="things you can feel">πράγματα που αισθάνεσαι</span></div><div class="step"><b>3</b><span data-el="ήχους που ακούς" data-en="sounds you can hear">ήχους που ακούς</span></div><div class="step"><b>2</b><span data-el="μυρωδιές που παρατηρείς" data-en="smells you notice">μυρωδιές που παρατηρείς</span></div><div class="step"><b>1</b><span data-el="γεύση που αντιλαμβάνεσαι" data-en="taste you notice">γεύση που αντιλαμβάνεσαι</span></div></div></article>
@@ -105,5 +109,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/coach-chat.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
+<script src="assets/js/aria-lang.js" defer></script>
 </body>
 </html>

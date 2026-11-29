@@ -118,7 +118,7 @@ test("reset return flow waits for the planned break and offline assets are refre
   assert.ok(reset.includes("custom-reset.js"));
   assert.ok(customReset.includes("customBreakUntil"));
   assert.ok(customReset.includes("Continue the custom session"));
-  assert.ok(sw.includes("nepsis-v30"));
+  assert.ok(sw.includes("nepsis-v34"));
   assert.ok(sw.includes("assets/js/coach-core.js"));
   assert.ok(sw.includes("assets/js/pages/custom-stage.js"));
   assert.ok(sw.includes("assets/js/pages/custom-reset.js"));

@@ -7,7 +7,8 @@
   var root = new URL("../../", (me && me.src) || location.href);
   var homeUrl = new URL("index.html", root);
 
-  function clean(path) { return path.replace(/index\.html$/, "").replace(/\/+$/, "/"); }
+  // /about, /about.html and /about/ are the same page (the host serves clean URLs).
+  function clean(path) { return path.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/+$/, "$1").replace(/\/+$/, "/"); }
   var here = clean(location.pathname);
   var isHome = here === clean(root.pathname);
   function lang() {

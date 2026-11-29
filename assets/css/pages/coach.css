@@ -303,3 +303,15 @@
 
 .coach-crisis-sources{display:flex;flex-wrap:wrap;gap:12px}
 .coach-crisis-sources a{font-size:.86rem}
+
+body.coach-page #coachReflection,
+body.coach-page .coach-foot,
+body.coach-page label.coach-privacy {
+  scroll-margin-bottom: var(--wc-end-clearance, 152px);
+}
+body.coach-page #coachReflection:not([hidden]) {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+}
+body.coach-page .coach-foot { padding-bottom: 20px; margin-bottom: 12px; }
+body.coach-page main { padding-bottom: 16px; }

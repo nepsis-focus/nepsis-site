@@ -183,6 +183,8 @@
     renderAccountStatus();
     if(changed&&step<3&&!$("coachChatCard").hidden){$("chatMessages").innerHTML="";addPrompt();}
   }
+  // The shared menu's EL/EN buttons change <html lang> without going through this page's own buttons.
+  new MutationObserver(function(){const next=document.documentElement.lang==="en"?"en":"el";if(next!==lang)setLanguage(next);}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function initReflection(){
     const params=new URLSearchParams(window.location.search);if(params.get("reflect")!=="1")return;
     $("coachChatCard").hidden=true;$("coachPlan").hidden=true;$("coachReflection").hidden=false;

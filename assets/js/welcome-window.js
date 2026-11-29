@@ -5,6 +5,9 @@
   let open = true;
   const prevOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
+  // index-1.js applies the saved language before this button is parsed, so do it here as well.
+  const english = (() => { try { return localStorage.getItem("nepsis-lang") === "en"; } catch (e) { return document.documentElement.lang === "en"; } })();
+  splash.querySelectorAll("[data-el][data-en]").forEach((node) => { node.textContent = english ? node.dataset.en : node.dataset.el; });
   splash.hidden = false;
   splash.focus({ preventScroll: true });
 

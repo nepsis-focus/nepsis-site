@@ -44,6 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
 <style>
   body.missing-page:not(.home-page) .page-heading h1 {
     font-size: clamp(2rem, 5vw, 3.35rem);
@@ -75,8 +76,10 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body class="missing-page">
+<body class="missing-page wp wp--info">
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
@@ -108,15 +111,13 @@ if ("serviceWorker" in navigator) {
 <div class="scrim" id="scrim"></div>
 <main>
 <div class="wrap">
-  <section class="page-heading">
-    <span class="eyebrow">404</span>
-    <h1 data-el="Αυτή η σελίδα δεν υπάρχει — αλλά η συγκέντρωσή σου ναι." data-en="This page doesn’t exist — but your focus does.">Αυτή η σελίδα δεν υπάρχει — αλλά η συγκέντρωσή σου ναι.</h1>
-    <p data-el="Γύρνα στην αρχική, ή ξεκίνα μια μικρή εξάσκηση." data-en="Go back home, or start a short practice.">Γύρνα στην αρχική, ή ξεκίνα μια μικρή εξάσκηση.</p>
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="404" data-en="404">404</span>
+    <h1><span data-el="Αυτή η σελίδα δεν υπάρχει," data-en="This page doesn’t exist,">Αυτή η σελίδα δεν υπάρχει,</span> <em data-el="η συγκέντρωσή σου ναι." data-en="your focus does.">η συγκέντρωσή σου ναι.</em></h1>
+    <p class="wp-sub" data-el="Γύρνα στην αρχική, ή ξεκίνα μια μικρή εξάσκηση." data-en="Go back home, or start a short practice.">Γύρνα στην αρχική, ή ξεκίνα μια μικρή εξάσκηση.</p>
     <div class="miss-actions">
       <a class="btn" href="index.html" data-el="Αρχική" data-en="Home">Αρχική</a>
       <a class="btn btn-ghost" href="practice.html" data-el="Ξεκίνα εξάσκηση" data-en="Start a practice">Ξεκίνα εξάσκηση</a>
-    </div>
-  </section>
+    </div></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="92" r="70" fill="#fff" opacity=".8"/><circle class="wp-float" cx="100" cy="92" r="34" fill="#F08A24"/><path d="M100 10v14M100 160v14M18 92h14M168 92h14M42 34l10 10M148 140l10 10M42 150l10-10M148 44l10-10" stroke="#F4B27A" stroke-width="6" stroke-linecap="round"/></svg></section>
 </div>
 </main>
 <footer>
@@ -130,22 +131,7 @@ if ("serviceWorker" in navigator) {
 (function () {
   var drawer = document.getElementById("drawer");
   var menuBtn = document.getElementById("menuBtn");
-  var scrim = document.getElementById("scrim");
-  function setMenu(open) {
-    drawer.classList.toggle("open", open);
-    scrim.classList.toggle("open", open);
-    menuBtn.classList.toggle("open", open);
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  menuBtn.addEventListener("click", function () { setMenu(!drawer.classList.contains("open")); });
-  document.getElementById("closeBtn").addEventListener("click", function () { setMenu(false); });
-  scrim.addEventListener("click", function () { setMenu(false); });
-  drawer.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () { setMenu(false); });
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") setMenu(false);
-  });
+  // Opening and closing the menu (scrim, Escape, links, focus) is handled by assets/js/site-navigation.js.
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-el]").forEach(function (el) {
@@ -178,7 +164,8 @@ if ("serviceWorker" in navigator) {
     "assets/js/analytics.js",
     "assets/js/site-navigation.js",
     "assets/js/site-preferences.js",
-    "assets/js/ambient-sounds.js"
+    "assets/js/ambient-sounds.js",
+    "assets/js/aria-lang.js"
   ].forEach(function (file) {
     var script = document.createElement("script");
     script.src = root + file;
@@ -187,5 +174,6 @@ if ("serviceWorker" in navigator) {
   });
 })();
 </script>
+<script src="assets/js/warm-pages.js" defer></script>
 </body>
 </html>

@@ -2,6 +2,8 @@
    section of the site. The account tile opens the sign-in panel where the page has
    one, and otherwise goes to My Nepsis. Minimized account panels show as running. */
 (() => {
+  // Links are resolved from the site root (assets/js/ is two levels below it), so pages in sub-folders such as tips/ work too.
+  const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   const APPS = [
     { key: "stages", href: "practice.html", icon: '<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 2M9.5 3.5h5"/>', tone: ["#FFB36B", "#F0702A"] },
     { key: "coach", href: "coach.html", icon: '<path d="M12 4.5l1.7 4.3 4.3 1.7-4.3 1.7L12 16.5l-1.7-4.3L6 10.5l4.3-1.7z"/>', tone: ["#FFB36B", "#F0702A"] },
@@ -19,7 +21,7 @@
     en: { subscribe: "Plans", dock: "Sections", stages: "Stages", coach: "AI Coach", library: "Library", diary: "Diary", community: "Community", exams: "Exams", progress: "Progress", pause: "Pause", account: "Account" }
   };
   const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
-  const here = location.pathname.split("/").pop() || "index.html";
+  const here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
   const hasAccountPanel = () => !!(document.getElementById("accModal") || document.getElementById("accountModal"));
   const running = new Set();
   const tiles = new Map();
@@ -35,8 +37,8 @@
     const el = document.createElement(isButton ? "button" : "a");
     if (isButton) el.type = "button";
     else {
-      el.href = app.href;
-      if (app.href === here) el.setAttribute("aria-current", "page");
+      el.href = new URL(app.href, SITE_ROOT).href;
+      if (app.href.replace(/\.html$/, "") === here) el.setAttribute("aria-current", "page");
     }
     el.className = "wc-app";
     el.dataset.key = app.key;
@@ -48,7 +50,7 @@
     if (app.account) {
       el.addEventListener("click", () => {
         if (hasAccountPanel()) document.dispatchEvent(new CustomEvent("nepsis:open-account"));
-        else location.href = "my-nepsis.html";
+        else location.href = new URL("my-nepsis.html", SITE_ROOT).href;
       });
     }
     tiles.set(app.key, el);
@@ -90,5 +92,29 @@
   new MutationObserver(syncCover).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "open"] });
   syncCover();
 
+
+  // Inner pages only: collapse the dock at the first-screen fold so primary CTAs
+  // and key lines are not covered. Show it again when the visitor scrolls up, or
+  // when they are near the end (where padding-bottom already clears the bar).
+  // Home keeps the always-visible dock from #170.
+  if (!document.body.classList.contains("home-page")) {
+    let lastY = window.scrollY || 0;
+    const updateDockFold = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = Math.max(0, document.documentElement.scrollHeight - (window.innerHeight || 0));
+      const atTop = y < 24;
+      const nearEnd = max <= 24 || (max - y) <= 96;
+      const goingUp = y < lastY - 2;
+      lastY = y;
+      const show = !atTop && (goingUp || nearEnd);
+      document.documentElement.classList.toggle("wc-dock-away", !show);
+    };
+    updateDockFold();
+    window.addEventListener("scroll", updateDockFold, { passive: true });
+    window.addEventListener("resize", updateDockFold);
+    dock.addEventListener("focusin", () => document.documentElement.classList.remove("wc-dock-away"));
+  }
+
   window.NepsisDock = { setRunning };
 })();
+

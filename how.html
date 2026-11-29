@@ -35,6 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/information.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/theme.css">
@@ -67,8 +68,10 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
   <link rel="stylesheet" href="assets/css/coach-chat.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body>
+<body class="wp wp--info">
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
@@ -81,6 +84,7 @@ if ("serviceWorker" in navigator) {
     </div>
   </div>
 </header>
+<script src="assets/js/nav-polish.js"></script>
 <nav class="drawer" id="drawer" aria-label="Κύριο μενού">
   <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
   <a href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
@@ -100,11 +104,9 @@ if ("serviceWorker" in navigator) {
 <div class="scrim" id="scrim"></div>
 <main>
 <div class="wrap">
-  <section class="page-heading">
-    <span class="eyebrow" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span>
-    <h1 data-el="Τρία απλά βήματα." data-en="Three simple steps.">Τρία απλά βήματα.</h1>
-    <p data-el="Δεν χρειάζεται προετοιμασία ή λογαριασμός για να ξεκινήσεις. Μπες στην εξάσκηση, διάλεξε διάρκεια και ασχολήσου με μία εργασία." data-en="You do not need preparation or an account to begin. Open the practice page, choose a duration and focus on one task.">Δεν χρειάζεται προετοιμασία ή λογαριασμός για να ξεκινήσεις. Μπες στην εξάσκηση, διάλεξε διάρκεια και ασχολήσου με μία εργασία.</p>
-  </section>
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span>
+    <h1><span data-el="Τρία απλά" data-en="Three simple">Τρία απλά</span> <em data-el="βήματα." data-en="steps.">βήματα.</em></h1>
+    <p class="wp-sub" data-el="Δεν χρειάζεται προετοιμασία ή λογαριασμός για να ξεκινήσεις. Μπες στην εξάσκηση, διάλεξε διάρκεια και ασχολήσου με μία εργασία." data-en="You do not need preparation or an account to begin. Open the practice page, choose a duration and focus on one task.">Δεν χρειάζεται προετοιμασία ή λογαριασμός για να ξεκινήσεις. Μπες στην εξάσκηση, διάλεξε διάρκεια και ασχολήσου με μία εργασία.</p></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="92" r="70" fill="#fff" opacity=".8"/><circle class="wp-float" cx="100" cy="92" r="34" fill="#F08A24"/><path d="M100 10v14M100 160v14M18 92h14M168 92h14M42 34l10 10M148 140l10 10M42 150l10-10M148 44l10-10" stroke="#F4B27A" stroke-width="6" stroke-linecap="round"/></svg></section>
   <section class="content-section">
     <div class="content-grid steps">
       <article class="info-card step-card"><span class="info-number">01</span><h3 data-el="Διάλεξε στάδιο" data-en="Choose a stage">Διάλεξε στάδιο</h3><p data-el="Ξεκίνα από 5 λεπτά ή διάλεξε 10, 25, 45 ή 60 λεπτά. Μπορείς να μείνεις στο ίδιο επίπεδο όσο χρειάζεσαι." data-en="Start with 5 minutes or choose 10, 25, 45 or 60 minutes. Stay at the same level as long as you need.">Ξεκίνα από 5 λεπτά ή διάλεξε 10, 25, 45 ή 60 λεπτά. Μπορείς να μείνεις στο ίδιο επίπεδο όσο χρειάζεσαι.</p></article>
@@ -150,5 +152,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/coach-chat.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
+<script src="assets/js/aria-lang.js" defer></script>
 </body>
 </html>

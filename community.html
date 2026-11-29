@@ -25,7 +25,8 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Literata:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/my-nepsis.css">
 <link rel="stylesheet" href="assets/css/pages/community.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -35,9 +36,12 @@
 <link rel="stylesheet" href="assets/css/site-dock.css">
 
   <link rel="stylesheet" href="assets/css/coach-chat.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body class="community-page">
+<body class="community-page wp wp--community">
 <header><div class="wrap top"><a class="logo" href="index.html"><span class="dot"></span>Nepsis</a><div class="headright"><a class="account-btn" id="communityAccountBtn" href="#communityGate" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
+<script src="assets/js/nav-polish.js"></script>
 <nav class="drawer" id="drawer" aria-label="Κύριο μενού">
   <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
   <a href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
@@ -76,11 +80,11 @@
 </aside>
 
 <div class="cm-main">
-  <header class="cm-head cm-hero">
-    <div class="cm-hero__copy">
-      <div class="cm-kicker" data-el="Κοινότητα · φίλοι και ομάδες" data-en="Community · friends and teams">Κοινότητα · φίλοι και ομάδες</div>
+  <header class="cm-head cm-hero wp-head">
+    <div class="cm-hero__copy wp-head__copy">
+      <span class="wp-eyebrow" data-el="Κοινότητα · φίλοι και ομάδες" data-en="Community · friends and teams">Κοινότητα · φίλοι και ομάδες</span>
       <h1><span data-el="Μαζί," data-en="Together,">Μαζί,</span> <em data-el="αλλά ήσυχα." data-en="quietly.">αλλά ήσυχα.</em></h1>
-      <p class="cm-lead" data-el="Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση." data-en="A quiet space for friends and teams, by invitation only.">Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση.</p>
+      <p class="cm-lead wp-sub" data-el="Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση." data-en="A quiet space for friends and teams, by invitation only.">Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση.</p>
       <ol class="cm-steps" aria-label="Πρώτα">
         <li><span class="cm-steps__label" data-el="Πρώτα:" data-en="Start here:">Πρώτα:</span></li>
         <li><b>1</b> <span data-el="Βάλε το tag σου" data-en="Get your tag">Βάλε το tag σου</span></li>
@@ -88,7 +92,7 @@
         <li><b>3</b> <span data-el="Φτιάξε ομάδα" data-en="Create a team">Φτιάξε ομάδα</span></li>
       </ol>
     </div>
-    <svg class="cm-hero__art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="58" cy="58" r="34" fill="#fff" opacity=".9"/><circle cx="102" cy="58" r="34" fill="#E88F83" opacity=".55"/><circle cx="80" cy="80" r="30" fill="#F7B7AB"/><circle cx="71" cy="74" r="3" fill="#25211E"/><circle cx="89" cy="74" r="3" fill="#25211E"/><path d="M73 85q7 5 14 0" stroke="#25211E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <svg class="cm-hero__art wp-head__art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="58" cy="58" r="34" fill="#fff" opacity=".9"/><circle cx="102" cy="58" r="34" fill="#E88F83" opacity=".55"/><circle class="wp-float" cx="80" cy="80" r="30" fill="#F7B7AB"/><circle cx="71" cy="74" r="3" fill="#25211E"/><circle cx="89" cy="74" r="3" fill="#25211E"/><path d="M73 85q7 5 14 0" stroke="#25211E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
     <button id="newTeamBtn" class="cm-btn cm-btn--accent" type="button" data-el="Νέα ομάδα" data-en="New team" hidden>Νέα ομάδα</button>
   </header>
 
@@ -183,5 +187,7 @@
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/pages/community-1.js"></script>
+<script src="assets/js/warm-pages.js" defer></script>
+<script src="assets/js/aria-lang.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 (() => {
+  const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   const EVENTS = new Set(["page_view","stage_selected","timer_started","timer_paused","timer_resumed","session_completed","quiz_started","quiz_completed","calendar_opened","login_started","library_searched","library_saved","whop_upsell_clicked"]);
   const ALLOWED_PROPERTIES = new Set(["stage","duration","result","section","item_id"]);
   const CONSENT_KEY = "nepsis-analytics-consent-v1";
@@ -76,7 +77,7 @@
   });
 
   const copy={
-    el:{title:"Προαιρετικά στατιστικά χρήσης",body:"Με τη συγκατάθεσή σου, στέλνουμε ανώνυμα συμβάντα χρήσης στο PostHog (προβολή σελίδας, χρονόμετρο, συνεδρίες). Δεν στέλνουμε email, περιεχόμενο ημερολογίου ή κείμενο αναζήτησης και δεν συνδέουμε τα στατιστικά με τον λογαριασμό σου. Η καταγραφή συνεδριών είναι απενεργοποιημένη· μπορείς να αλλάξεις την επιλογή σου οποτεδήποτε.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις analytics",privacy:"Πολιτική απορρήτου"},
+    el:{title:"Προαιρετικά στατιστικά χρήσης",body:"Με τη συγκατάθεσή σου, στέλνουμε ανώνυμα συμβάντα χρήσης στο PostHog (προβολή σελίδας, χρονόμετρο, συνεδρίες). Δεν στέλνουμε email, περιεχόμενο ημερολογίου ή κείμενο αναζήτησης και δεν συνδέουμε τα στατιστικά με τον λογαριασμό σου. Η καταγραφή συνεδριών είναι απενεργοποιημένη· μπορείς να αλλάξεις την επιλογή σου οποτεδήποτε.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Πολιτική απορρήτου"},
     en:{title:"Optional usage analytics",body:"With your consent, we send anonymous usage events to PostHog (page views, timer, sessions). We do not send your email, diary content or search text, and analytics are not linked to your account. Session recording is disabled; you can change your choice at any time.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy policy"}
   };
   function language() {
@@ -127,7 +128,7 @@
   const actions=document.createElement("div");actions.className="nepsis-consent-actions";
   const accept=document.createElement("button");accept.type="button";accept.className="primary";
   const reject=document.createElement("button");reject.type="button";
-  const privacy=document.createElement("a");privacy.href="privacy.html#analytics-consent";
+  const privacy=document.createElement("a");privacy.href=new URL("privacy.html#analytics-consent",SITE_ROOT).href;
   actions.append(accept,reject,privacy);panel.append(heading,paragraph,actions);
   const settings=document.createElement("button");settings.type="button";settings.className="nepsis-consent-settings";settings.hidden=true;settings.setAttribute("aria-haspopup","dialog");
   document.body.append(panel,settings);
@@ -172,13 +173,14 @@
     privacy.textContent=text.privacy;settings.textContent=text.manage;
     document.querySelectorAll("[data-nepsis-analytics-settings]").forEach(el=>{ el.textContent=text.manage; });
   }
+  new MutationObserver(renderLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function showPanel() { renderLanguage();panel.hidden=false;settings.hidden=true;syncAltTriggers(false);accept.focus(); }
   function hidePanel() { panel.hidden=true;settings.hidden=true;syncAltTriggers(true); }
   function choose(value) {
     const previous=readConsent();
     if(!saveConsent(value)) {
       renderLanguage();
-      paragraph.textContent=language()==="el"?"Δεν ήταν δυνατή η αποθήκευση της επιλογής σου σε αυτή τη συσκευή. Τα analytics παραμένουν απενεργοποιημένα.":"Your choice could not be saved on this device. Analytics will remain disabled.";
+      paragraph.textContent=language()==="el"?"Δεν ήταν δυνατή η αποθήκευση της επιλογής σου σε αυτή τη συσκευή. Τα στατιστικά παραμένουν απενεργοποιημένα.":"Your choice could not be saved on this device. Analytics will remain disabled.";
       return;
     }
     if(value==="denied") {

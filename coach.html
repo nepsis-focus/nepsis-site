@@ -16,8 +16,11 @@
 <link rel="stylesheet" href="assets/css/window-chrome.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body class="coach-page">
+<body class="coach-page wp wp--coach">
   <header class="coach-header">
     <div class="coach-header-inner">
       <a class="coach-brand logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
@@ -31,6 +34,7 @@
       </div>
     </div>
   </header>
+<script src="assets/js/nav-polish.js"></script>
   <nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
     <button type="button" class="close" id="closeBtn" aria-label="Close">✕</button>
     <a class="menu-home" href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
@@ -67,12 +71,10 @@
   <div class="scrim" id="scrim"></div>
 
   <main class="coach-wrap coach-conversation-wrap">
-    <section class="coach-hero">
-      <div class="coach-kicker"><span class="coach-kicker-mark" aria-hidden="true"></span><span>NEPSIS · AI COACH</span></div>
-      <h1 data-el="Ένα καθαρό επόμενο βήμα." data-en="One clear next step.">Ένα καθαρό επόμενο βήμα.</h1>
-      <p data-el="Ο AI Coach θα σου κάνει τρεις σύντομες ερωτήσεις και θα προτείνει ένα ρεαλιστικό πλάνο συγκέντρωσης." data-en="The AI Coach will ask three short questions and suggest a realistic focus plan.">Ο AI Coach θα σου κάνει τρεις σύντομες ερωτήσεις και θα προτείνει ένα ρεαλιστικό πλάνο συγκέντρωσης.</p>
-      <p class="coach-ai-disclaimer" data-el="Είσαι σε συνομιλία με τεχνητή νοημοσύνη (AI), όχι με άνθρωπο. Οι απαντήσεις σου αποστέλλονται με ασφάλεια στον server μόνο όταν ζητηθεί πλάνο." data-en="You are chatting with artificial intelligence (AI), not a person. Your answers are sent securely to the server only when a plan is requested.">Είσαι σε συνομιλία με τεχνητή νοημοσύνη (AI), όχι με άνθρωπο. Οι απαντήσεις σου αποστέλλονται με ασφάλεια στον server μόνο όταν ζητηθεί πλάνο.</p>
-    </section>
+    <section class="coach-hero wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Nepsis · AI Coach" data-en="Nepsis · AI Coach">Nepsis · AI Coach</span>
+      <h1><span data-el="Ένα καθαρό" data-en="One clear">Ένα καθαρό</span> <em data-el="επόμενο βήμα." data-en="next step.">επόμενο βήμα.</em></h1>
+      <p class="wp-sub" data-el="Ο AI Coach θα σου κάνει τρεις σύντομες ερωτήσεις και θα προτείνει ένα ρεαλιστικό πλάνο συγκέντρωσης." data-en="The AI Coach will ask three short questions and suggest a realistic focus plan.">Ο AI Coach θα σου κάνει τρεις σύντομες ερωτήσεις και θα προτείνει ένα ρεαλιστικό πλάνο συγκέντρωσης.</p>
+      <p class="coach-ai-disclaimer" data-el="Είσαι σε συνομιλία με τεχνητή νοημοσύνη (AI), όχι με άνθρωπο. Οι απαντήσεις σου αποστέλλονται με ασφάλεια στον server μόνο όταν ζητηθεί πλάνο." data-en="You are chatting with artificial intelligence (AI), not a person. Your answers are sent securely to the server only when a plan is requested.">Είσαι σε συνομιλία με τεχνητή νοημοσύνη (AI), όχι με άνθρωπο. Οι απαντήσεις σου αποστέλλονται με ασφάλεια στον server μόνο όταν ζητηθεί πλάνο.</p></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="14" y="22" width="122" height="70" rx="26" fill="#fff"/><path d="M42 90l-8 22 26-20z" fill="#fff"/><g fill="#A592D6"><circle cx="52" cy="57" r="7"/><circle cx="75" cy="57" r="7"/><circle cx="98" cy="57" r="7"/></g><g class="wp-float"><rect x="70" y="96" width="116" height="60" rx="24" fill="#A592D6"/><path d="M160 154l8 20-26-18z" fill="#A592D6"/><rect x="90" y="116" width="62" height="7" rx="3.5" fill="#fff"/><rect x="90" y="130" width="40" height="7" rx="3.5" fill="#fff" opacity=".7"/></g></svg></section>
 
     <div class="coach-conversation-grid">
       <section id="coachChatCard" class="coach-card coach-chat-card" aria-labelledby="chatTitle">
@@ -137,7 +139,7 @@
         <div class="coach-kicker" data-el="Προαιρετικό" data-en="Optional">Προαιρετικό</div>
         <h2 data-el="Το μηνιαίο όριο AI ολοκληρώθηκε" data-en="Your monthly AI limit has been reached">Το μηνιαίο όριο AI ολοκληρώθηκε</h2>
         <p data-el="Τα πλάνα και το χρονόμετρο παραμένουν διαθέσιμα. Το Nepsis Premium περιλαμβάνει περισσότερα πλάνα AI." data-en="Plans and the timer remain available. Nepsis Premium includes more AI plans.">Τα πλάνα και το χρονόμετρο παραμένουν διαθέσιμα. Το Nepsis Premium περιλαμβάνει περισσότερα πλάνα AI.</p>
-        <a class="coach-btn coach-link" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" data-el="Δες το Nepsis Premium" data-en="See Nepsis Premium">Δες το Nepsis Premium</a>
+        <a class="coach-btn coach-link wp-btn--whop" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" data-el="Δες το Nepsis Premium" data-en="See Nepsis Premium">Δες το Nepsis Premium</a>
       </section>
       <section id="coachOffTopic" class="coach-card" hidden>
         <p id="coachOffTopicText"></p>
@@ -171,5 +173,7 @@
   <script src="assets/js/site-preferences.js"></script>
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
+<script src="assets/js/aria-lang.js" defer></script>
 </body>
 </html>
