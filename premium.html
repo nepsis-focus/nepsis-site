@@ -50,6 +50,9 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
 .nepsis-feature-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
 .nepsis-feature-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 15px;border:1px solid var(--border,#e7dfd6);border-radius:16px;background:var(--card,#fff)}
 .nepsis-status{flex:0 0 auto;padding:5px 11px;border:1px solid #e7dfd6;border-radius:999px;background:#f6eee7;color:#8e461f;font-size:.78rem;font-weight:800}
+.nepsis-status--in{background:#F4EADB;border-color:#E8D5C0;color:#6E3B14}
+.nepsis-feature-list a{color:inherit;text-decoration:none;font-weight:800}
+.nepsis-feature-list a:hover{color:var(--wp-accent,#B8501A);text-decoration:underline}
 .nepsis-feature-note{margin:14px 0 0;color:var(--muted);font-size:.9rem}
 </style>
 <link rel="stylesheet" href="assets/css/site-dock.css">
@@ -113,12 +116,40 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
         <h3 data-el="Nepsis+ στο Whop" data-en="Nepsis+ on Whop">Nepsis+ στο Whop</h3>
         <ul class="nepsis-feature-list">
   <li><span data-el="Μαθήματα" data-en="Courses">Μαθήματα</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
-  <li><span data-el="15+ PDF τετράδια εργασίας" data-en="15+ PDF workbooks">15+ PDF τετράδια εργασίας</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
+  <li><a href="#workbooks" data-el="15 PDF τετράδια εργασίας" data-en="15 PDF workbooks">15 PDF τετράδια εργασίας</a><span class="nepsis-status nepsis-status--in" data-el="Περιλαμβάνονται" data-en="Included">Περιλαμβάνονται</span></li>
   <li><span data-el="Κοινές συνεδρίες εργασίας" data-en="Co-working sessions">Κοινές συνεδρίες εργασίας</span><span class="nepsis-status" data-el="Σύντομα" data-en="Coming soon">Σύντομα</span></li>
 </ul>
 <p class="nepsis-feature-note" data-el="Ορισμένα στοιχεία είναι σε ανάπτυξη." data-en="Some features are in development.">Ορισμένα στοιχεία είναι σε ανάπτυξη.</p>
         </article>
     </div>
+  </section>
+
+
+  <section class="wp-workbooks content-section" id="workbooks" aria-labelledby="workbooksTitle">
+    <div class="section-heading">
+      <span class="eyebrow" data-el="ΤΕΤΡΑΔΙΑ" data-en="WORKBOOKS">ΤΕΤΡΑΔΙΑ</span>
+      <h2 id="workbooksTitle" data-el="Δεκαπέντε τετράδια εργασίας" data-en="Fifteen workbooks">Δεκαπέντε τετράδια εργασίας</h2>
+    </div>
+    <p class="wp-workbooks__intro" data-el="Κάθε τετράδιο έχει 6 σελίδες για εκτύπωση, 3 σύντομες ενότητες με 3 ερωτήσεις η καθεμία, ένα εβδομαδιαίο ημερολόγιο και μια σελίδα κλεισίματος." data-en="Each workbook is 6 printable pages, 3 short sections with 3 prompts each, a weekly log and a wrap-up.">Κάθε τετράδιο έχει 6 σελίδες για εκτύπωση, 3 σύντομες ενότητες με 3 ερωτήσεις η καθεμία, ένα εβδομαδιαίο ημερολόγιο και μια σελίδα κλεισίματος.</p>
+    <p class="wp-workbooks__note"><span data-el="Τα τετράδια είναι στα αγγλικά και περιλαμβάνονται στο" data-en="The workbooks are English PDFs, included in">Τα τετράδια είναι στα αγγλικά και περιλαμβάνονται στο</span> <span lang="en">Nepsis Premium</span> <span data-el="και στο" data-en="and">και στο</span> <span lang="en">Nepsis Focus+</span> <span data-el="στο Whop." data-en="on Whop.">στο Whop.</span></p>
+    <ol class="wp-workbooks__list" lang="en">
+      <li><span class="wp-workbooks__num" aria-hidden="true">01</span><span class="wp-workbooks__copy"><strong>Start Small</strong><span>The first five minutes</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">02</span><span class="wp-workbooks__copy"><strong>The Weekly Plan</strong><span>A simple plan you can actually keep</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">03</span><span class="wp-workbooks__copy"><strong>Focus Rhythm</strong><span>Working in short, clear intervals</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">04</span><span class="wp-workbooks__copy"><strong>Procrastination</strong><span>When the task you need to do keeps getting pushed back</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">05</span><span class="wp-workbooks__copy"><strong>Exam Plan</strong><span>Working backwards from the exam date</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">06</span><span class="wp-workbooks__copy"><strong>Spaced Review</strong><span>When to revisit material so it sticks</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">07</span><span class="wp-workbooks__copy"><strong>Notes That Help</strong><span>Write to understand, not to copy</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">08</span><span class="wp-workbooks__copy"><strong>Energy and Sleep</strong><span>How your body affects your studying</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">09</span><span class="wp-workbooks__copy"><strong>Phone and Focus</strong><span>When the screen pulls your attention</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">10</span><span class="wp-workbooks__copy"><strong>Goals with Clear Results</strong><span>Small steps, measurable progress</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">11</span><span class="wp-workbooks__copy"><strong>Reflection After Studying</strong><span>A short look back after each session</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">12</span><span class="wp-workbooks__copy"><strong>Guilt, Pressure, Calm</strong><span>When studying starts to feel like a burden</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">13</span><span class="wp-workbooks__copy"><strong>Many Tasks at Once</strong><span>When everything feels urgent</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">14</span><span class="wp-workbooks__copy"><strong>Studying With Others</strong><span>When you study with friends or in a group</span></span></li>
+      <li><span class="wp-workbooks__num" aria-hidden="true">15</span><span class="wp-workbooks__copy"><strong>Monthly Review</strong><span>What happened, what we learned, what remains</span></span></li>
+    </ol>
+    <p class="wp-workbooks__cta"><a class="wp-btn--whop" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" data-el="Δες τα στο Whop →" data-en="See them on Whop →">Δες τα στο Whop →</a></p>
   </section>
 
 <section class="content-section" aria-labelledby="communityTitle">
@@ -140,7 +171,14 @@ body{background-color:#fbfaf7;background-image:radial-gradient(rgba(92,72,57,.14
         <summary data-el="Μπορώ να ακυρώσω οποιαδήποτε στιγμή;" data-en="Can I cancel anytime?">Μπορώ να ακυρώσω οποιαδήποτε στιγμή;</summary>
         <p data-el="Ναι. Η μηνιαία και η ετήσια συνδρομή ακυρώνονται όποτε θέλεις από το Whop." data-en="Yes. Both monthly and annual plans can be cancelled anytime from Whop.">Ναι. Η μηνιαία και η ετήσια συνδρομή ακυρώνονται όποτε θέλεις από το Whop.</p>
       </details>
-      <details><summary data-el="Πότε θα είναι διαθέσιμα;" data-en="When will they be available?">Πότε θα είναι διαθέσιμα;</summary><p data-el="Οι λειτουργίες με ένδειξη «Σύντομα» βρίσκονται σε ανάπτυξη και δεν είναι ακόμη διαθέσιμες." data-en="Features marked “Coming soon” are in development and are not available yet.">Οι λειτουργίες με ένδειξη «Σύντομα» βρίσκονται σε ανάπτυξη και δεν είναι ακόμη διαθέσιμες.</p></details>
+      <details>
+        <summary data-el="Πού βρίσκω τα τετράδια εργασίας;" data-en="Where are the workbooks?">Πού βρίσκω τα τετράδια εργασίας;</summary>
+        <p><span data-el="Τα 15 τετράδια εργασίας είναι στα αγγλικά και περιλαμβάνονται στο" data-en="The 15 workbooks are English PDFs, included in">Τα 15 τετράδια εργασίας είναι στα αγγλικά και περιλαμβάνονται στο</span> <span lang="en">Nepsis Premium</span> <span data-el="και στο" data-en="and">και στο</span> <span lang="en">Nepsis Focus+</span> <span data-el="στο Whop." data-en="on Whop.">στο Whop.</span></p>
+      </details>
+      <details>
+        <summary data-el="Πότε θα είναι διαθέσιμα τα υπόλοιπα;" data-en="When will the other features be available?">Πότε θα είναι διαθέσιμα τα υπόλοιπα;</summary>
+        <p data-el="Τα μαθήματα και οι κοινές συνεδρίες εργασίας είναι ακόμα σε ανάπτυξη." data-en="Courses and co-working sessions are still in development.">Τα μαθήματα και οι κοινές συνεδρίες εργασίας είναι ακόμα σε ανάπτυξη.</p>
+      </details>
       <details>
         <summary data-el="Η βασική εξάσκηση αλλάζει;" data-en="Does the core practice change?">Η βασική εξάσκηση αλλάζει;</summary>
         <p data-el="Όχι. Το χρονόμετρο, τα στάδια και το ημερολόγιο μένουν δωρεάν για όλους." data-en="No. The timer, stages and diary stay free for everyone.">Όχι. Το χρονόμετρο, τα στάδια και το ημερολόγιο μένουν δωρεάν για όλους.</p>
