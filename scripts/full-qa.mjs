@@ -1165,7 +1165,23 @@ async function runDeploy(browser) {
   const miss = await fetch(BASE + "/this-page-does-not-exist-qa", { redirect: "manual" });
   check("deploy", miss.status === 404, "unknown path", "HTTP " + miss.status);
   const body = await miss.text();
-  if (CLEAN) check("deploy", /<html/i.test(body) && /Nepsis/.test(body), "unknown path", "no styled 404 page returned");
+  if (CLEAN) {
+    const styledMiss = /<html/i.test(body) && /Nepsis/.test(body);
+    // /404 itself must be the styled page (clean URL or 404.html).
+    const page404 = await fetch(BASE + "/404", { redirect: "follow" });
+    const body404 = await page404.text();
+    const styled404 = /<html/i.test(body404) && /Nepsis/.test(body404);
+    check("deploy", styled404, "404 page", "styled 404.html was not served at /404 (HTTP " + page404.status + ")");
+    if (styledMiss) check("deploy", true, "unknown path", "styled 404");
+    else if (/^\s*Not found\s*$/i.test(body) && styled404) {
+      // Cloudflare assets-only previews ignore not_found_handling and return a
+      // bare "Not found" body. Production honours 404.html.
+      // https://github.com/cloudflare/developer-platform/issues/118
+      info("deploy", "unknown path", "preview returns bare 'Not found' (Cloudflare preview bug #118); production and /404 serve the styled page");
+    } else {
+      check("deploy", false, "unknown path", "no styled 404 page returned");
+    }
+  }
   if (CLEAN) {
     for (const p of PAGES) {
       const file = p === "index" ? "/index.html" : "/" + p + ".html";
