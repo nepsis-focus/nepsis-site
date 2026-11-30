@@ -23,15 +23,15 @@
 <meta property="og:url" content="https://nepsis-focus.github.io/nepsis-site/desktop.html">
 <meta property="og:title" content="Nepsis · Χρονόμετρο για Windows">
 <meta property="og:description" content="Δωρεάν χρονόμετρο για Windows. Μένει στη γραμμή εργασιών, χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή.">
-<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=2">
-<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-timer-og.png?v=1">
+<meta property="og:image:alt" content="Nepsis · Χρονόμετρο για Windows">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nepsis · Χρονόμετρο για Windows">
 <meta name="twitter:description" content="Δωρεάν χρονόμετρο για Windows. Μένει στη γραμμή εργασιών, χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή.">
-<meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=2">
+<meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-timer-og.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/pages/desktop.css">
 <link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body class="wp wp--info">
+<body class="wp wp--info desktop-page">
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
@@ -118,11 +118,62 @@ if ("serviceWorker" in navigator) {
     </div>
     <div class="timer-shots">
       <figure>
-        <img src="assets/desktop/timer-idle.webp" width="420" height="780" alt="Nepsis Timer menu before a session" lang="en">
+        <div class="tray" aria-hidden="true">
+          <div class="tray-head"><p class="tray-brand"><span class="tray-dot"></span>Nepsis</p></div>
+          <div class="tray-stack">
+            <div class="tray-card">
+              <p class="tray-note" data-el="Διάλεξε πόση ώρα θες να μείνεις συγκεντρωμένος." data-en="Choose how long you want to stay focused.">Διάλεξε πόση ώρα θες να μείνεις συγκεντρωμένος.</p>
+              <div class="tray-durs">
+                <span class="tray-pill is-on">25′</span>
+                <span class="tray-pill">5′</span>
+                <span class="tray-pill">15′</span>
+                <span class="tray-pill">45′</span>
+              </div>
+              <p class="tray-label" data-el="Δικός μου χρόνος" data-en="My own time">Δικός μου χρόνος</p>
+              <div class="tray-custom">
+                <span class="tray-field"></span>
+                <span class="tray-pill tray-pill--go" data-el="Ξεκίνα" data-en="Start">Ξεκίνα</span>
+              </div>
+              <p class="tray-hint" data-el="Από 1 έως 180" data-en="From 1 to 180">Από 1 έως 180</p>
+              <p class="tray-today" data-el="Σήμερα: 1 συνεδρία · 25′" data-en="Today: 1 session · 25′">Σήμερα: 1 συνεδρία · 25′</p>
+            </div>
+            <div class="tray-foot">
+              <span class="tray-pill tray-pill--wide" data-el="Συμπαγής προβολή" data-en="Compact view">Συμπαγής προβολή</span>
+              <span class="tray-pill tray-pill--wide" data-el="Ρυθμίσεις" data-en="Settings">Ρυθμίσεις</span>
+              <span class="tray-pill tray-pill--wide" data-el="Άνοιξε το site" data-en="Open the site">Άνοιξε το site</span>
+              <span class="tray-pill tray-pill--wide" data-el="Έξοδος" data-en="Exit">Έξοδος</span>
+            </div>
+          </div>
+        </div>
         <figcaption data-el="Πριν την έναρξη" data-en="Before a session">Πριν την έναρξη</figcaption>
       </figure>
       <figure>
-        <img src="assets/desktop/timer-running.webp" width="420" height="780" alt="Nepsis Timer menu during a session" lang="en">
+        <div class="tray" aria-hidden="true">
+          <div class="tray-head"><p class="tray-brand"><span class="tray-dot"></span>Nepsis</p></div>
+          <div class="tray-stack">
+            <div class="tray-card">
+              <p class="tray-note" data-el="Ένα βήμα τη φορά." data-en="One step at a time.">Ένα βήμα τη φορά.</p>
+              <div class="tray-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="tray-ring-track" cx="60" cy="60" r="52"></circle>
+                  <circle class="tray-ring-value" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <p class="tray-clock">18:42</p>
+              </div>
+              <div class="tray-row">
+                <span class="tray-pill tray-pill--go" data-el="Παύση" data-en="Pause">Παύση</span>
+                <span class="tray-pill" data-el="Σταμάτα" data-en="Stop">Σταμάτα</span>
+              </div>
+              <p class="tray-today" data-el="Σήμερα: 1 συνεδρία · 25′" data-en="Today: 1 session · 25′">Σήμερα: 1 συνεδρία · 25′</p>
+            </div>
+            <div class="tray-foot">
+              <span class="tray-pill tray-pill--wide" data-el="Συμπαγής προβολή" data-en="Compact view">Συμπαγής προβολή</span>
+              <span class="tray-pill tray-pill--wide" data-el="Ρυθμίσεις" data-en="Settings">Ρυθμίσεις</span>
+              <span class="tray-pill tray-pill--wide" data-el="Άνοιξε το site" data-en="Open the site">Άνοιξε το site</span>
+              <span class="tray-pill tray-pill--wide" data-el="Έξοδος" data-en="Exit">Έξοδος</span>
+            </div>
+          </div>
+        </div>
         <figcaption data-el="Κατά τη συνεδρία" data-en="During a session">Κατά τη συνεδρία</figcaption>
       </figure>
     </div>

@@ -8,5 +8,9 @@ previews = { }
 [assets]
 # Τα αρχεία του site βρίσκονται στον κεντρικό φάκελο του repo.
 directory = "."
+# Flat files stay canonical without a slash: /coach.html and /coach/ both
+# land on /coach, which serves coach.html. Do not upload page/index.html
+# stubs (see .assetsignore) or /coach becomes a directory instead.
+html_handling = "auto-trailing-slash"
 # Η σελίδα 404.html εμφανίζεται για διευθύνσεις που δεν υπάρχουν.
 not_found_handling = "404-page"

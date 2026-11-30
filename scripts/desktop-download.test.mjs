@@ -17,6 +17,27 @@ test("the Windows page links to the stable setup filename", async () => {
   assert.doesNotMatch(page, /€|\$\d|whop\.com/i);
 });
 
+test("the Windows page has its own share image", async () => {
+  const page = await read("desktop.html");
+  const image = "https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-timer-og.png?v=1";
+  assert.match(page, /rel="canonical" href="https:\/\/nepsis-focus\.github\.io\/nepsis-site\/desktop\.html"/);
+  assert.match(page, /property="og:title" content="Nepsis · Χρονόμετρο για Windows"/);
+  assert.match(page, /property="og:description" content="Δωρεάν χρονόμετρο για Windows\. Μένει στη γραμμή εργασιών, χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή\."/);
+  assert.match(page, /property="og:url" content="https:\/\/nepsis-focus\.github\.io\/nepsis-site\/desktop\.html"/);
+  assert.match(page, new RegExp(`property="og:image" content="${image.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  assert.match(page, /property="og:image:width" content="1200"/);
+  assert.match(page, /property="og:image:height" content="630"/);
+  assert.match(page, /name="twitter:card" content="summary_large_image"/);
+  assert.match(page, new RegExp(`name="twitter:image" content="${image.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  const png = await readFile(join(root, "assets/brand/nepsis-timer-og.png"));
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  assert.ok(png.length < 300 * 1024, `share image is ${png.length} bytes`);
+  const svg = await read("assets/brand/nepsis-timer-og.svg");
+  assert.match(svg, /Ένα ήσυχο χρονόμετρο/);
+  assert.match(svg, /A quiet timer, in the taskbar/);
+});
+
 test("a desktop-v tag publishes the stable installer names", async () => {
   const build = await read(".github/workflows/desktop-windows.yml");
   const release = await read(".github/workflows/desktop-release.yml");

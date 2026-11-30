@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle">
+  <title id="ogTitle">Nepsis · Χρονόμετρο για Windows</title>
+  <desc>Ένα ήσυχο χρονόμετρο, στη γραμμή εργασιών. A quiet timer, in the taskbar.</desc>
+  <style>
+    .sans { font-family: Nunito, ui-rounded, "Segoe UI", sans-serif; }
+    .serif { font-family: Literata, Georgia, serif; font-style: italic; font-weight: 500; }
+  </style>
+  <rect width="1200" height="630" fill="#FFFDF8"/>
+  <circle cx="1020" cy="300" r="250" fill="#F7EFE4"/>
+  <circle cx="160" cy="560" r="90" fill="#FFF4E8"/>
+
+  <!-- Wordmark -->
+  <circle cx="90" cy="108" r="18" fill="#F08A24" opacity="0.16"/>
+  <circle cx="90" cy="108" r="11" fill="#F08A24"/>
+  <text class="sans" x="114" y="108" fill="#25211E" font-size="32" font-weight="800" letter-spacing="-1.4" dominant-baseline="central">Nepsis</text>
+
+  <!-- Eyebrow, same phrase as the page -->
+  <rect x="72" y="168" width="26" height="3" rx="1.5" fill="#F08A24"/>
+  <text class="sans" x="110" y="171" fill="#B8501A" font-size="15" font-weight="800" letter-spacing="2.2" dominant-baseline="central">ΧΡΟΝΟΜΕΤΡΟ ΓΙΑ WINDOWS</text>
+
+  <text class="sans" x="72" y="236" fill="#25211E" font-size="46" font-weight="800" letter-spacing="-1.6">Ένα ήσυχο χρονόμετρο,</text>
+  <text class="serif" x="72" y="296" fill="#B8501A" font-size="42" letter-spacing="-0.8">στη γραμμή εργασιών.</text>
+  <text class="sans" x="72" y="352" fill="#6E655C" font-size="22" font-weight="700">A quiet timer, in the taskbar.</text>
+  <text class="sans" x="72" y="404" fill="#5A5148" font-size="18" font-weight="700">Δωρεάν. Χωρίς λογαριασμό.  ·  Free. No account.</text>
+
+  <!-- Real preset lengths, none marked as a default -->
+  <g class="sans" fill="#25211E" font-size="16" font-weight="800" text-anchor="middle" dominant-baseline="central">
+    <rect x="72" y="444" width="68" height="38" rx="19" fill="#FFFFFF" stroke="#E7D7C3"/>
+    <text x="106" y="464">5′</text>
+    <rect x="150" y="444" width="68" height="38" rx="19" fill="#FFFFFF" stroke="#E7D7C3"/>
+    <text x="184" y="464">15′</text>
+    <rect x="228" y="444" width="68" height="38" rx="19" fill="#FFFFFF" stroke="#E7D7C3"/>
+    <text x="262" y="464">25′</text>
+    <rect x="306" y="444" width="68" height="38" rx="19" fill="#FFFFFF" stroke="#E7D7C3"/>
+    <text x="340" y="464">45′</text>
+  </g>
+
+  <!-- Tray window, running state from desktop/ui (preview=running) -->
+  <g transform="translate(748 48)" filter="url(#win)">
+    <rect width="380" height="534" rx="28" fill="#FFFDF8" stroke="#EDE4D8"/>
+    <circle cx="32" cy="28" r="11" fill="#F08A24" opacity="0.16"/>
+    <circle cx="32" cy="28" r="7" fill="#F08A24"/>
+    <text class="sans" x="50" y="28" fill="#25211E" font-size="20" font-weight="800" letter-spacing="-0.6" dominant-baseline="central">Nepsis</text>
+    <line x1="0" y1="54" x2="380" y2="54" stroke="#E7D7C3"/>
+
+    <rect x="14" y="68" width="352" height="286" rx="22" fill="#FFFFFF" stroke="#E7D7C3"/>
+    <text class="serif" x="30" y="98" fill="#6E655C" font-size="16">Ένα βήμα τη φορά.</text>
+
+    <circle cx="190" cy="184" r="54" fill="none" stroke="#FFE6CF" stroke-width="9"/>
+    <circle cx="190" cy="184" r="54" fill="none" stroke="#D97706" stroke-width="9" stroke-linecap="round"
+      stroke-dasharray="339.292" stroke-dashoffset="253.79" transform="rotate(-90 190 184)"/>
+    <text class="sans" x="190" y="184" fill="#25211E" font-size="34" font-weight="800" letter-spacing="-1.2" text-anchor="middle" dominant-baseline="central">18:42</text>
+
+    <rect x="30" y="256" width="154" height="38" rx="19" fill="#D97706"/>
+    <text class="sans" x="107" y="276" fill="#25211E" font-size="15" font-weight="800" text-anchor="middle" dominant-baseline="central">Παύση</text>
+    <rect x="196" y="256" width="154" height="38" rx="19" fill="#FFFFFF" stroke="#E7D7C3"/>
+    <text class="sans" x="273" y="276" fill="#25211E" font-size="15" font-weight="800" text-anchor="middle" dominant-baseline="central">Σταμάτα</text>
+    <text class="sans" x="30" y="322" fill="#6E655C" font-size="14" font-weight="700">Σήμερα: 1 συνεδρία · 25′</text>
+
+    <g class="sans" fill="#25211E" font-size="15" font-weight="800" text-anchor="middle" dominant-baseline="central">
+      <rect x="14" y="368" width="352" height="34" rx="17" fill="#FFFFFF" stroke="#E7D7C3"/>
+      <text x="190" y="386">Συμπαγής προβολή</text>
+      <rect x="14" y="410" width="352" height="34" rx="17" fill="#FFFFFF" stroke="#E7D7C3"/>
+      <text x="190" y="428">Ρυθμίσεις</text>
+      <rect x="14" y="452" width="352" height="34" rx="17" fill="#FFFFFF" stroke="#E7D7C3"/>
+      <text x="190" y="470">Άνοιξε το site</text>
+      <rect x="14" y="494" width="352" height="34" rx="17" fill="#FFFFFF" stroke="#E7D7C3"/>
+      <text x="190" y="512">Έξοδος</text>
+    </g>
+  </g>
+
+  <defs>
+    <filter id="win" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#7E2D0A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+</svg>

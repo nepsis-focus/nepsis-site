@@ -2,6 +2,7 @@
 .git
 .github
 .assetsignore
+_config.yml
 node_modules
 supabase
 scripts
@@ -10,3 +11,28 @@ desktop
 wrangler.toml
 netlify.toml
 *.md
+# Trailing-slash stubs (page/index.html) exist for GitHub Pages, which has no
+# rewrite rules. Workers already sends /page/ to /page via html_handling.
+# Uploading a stub would turn /page into a directory and replace that redirect.
+# desktop/index.html is already covered by the desktop directory rule above.
+about/index.html
+coach/index.html
+community/index.html
+community-rules/index.html
+diary/index.html
+exams/index.html
+faq/index.html
+how/index.html
+index/index.html
+library/index.html
+my-nepsis/index.html
+practice/index.html
+premium/index.html
+premium-success/index.html
+privacy/index.html
+research/index.html
+reset/index.html
+terms/index.html
+tips/ai-in-studying/index.html
+tips/check-the-source/index.html
+tips/no-mobile-internet/index.html

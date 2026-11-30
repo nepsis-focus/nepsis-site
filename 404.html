@@ -4,6 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
+/* Trailing-slash fallback. GitHub Pages has no rewrite rules, so a missing
+   /coach/ is served as this file while the address bar stays on /coach/.
+   Send that to coach.html (and /tips/article/ to tips/article.html) before
+   the 404 page paints. The page/index.html stubs and hosts that already
+   redirect do not reach here. The site root is /nepsis-site/ on GitHub Pages
+   and / on Cloudflare Workers and Netlify. */
+function trailingSlashTarget(pathname, search, hash) {
+  var path = pathname || "/";
+  if (path.charAt(path.length - 1) !== "/") return "";
+  var onPages = path === "/nepsis-site" || path.indexOf("/nepsis-site/") === 0;
+  var prefix = onPages ? "/nepsis-site" : "";
+  var rest = path.slice(prefix.length);
+  if (rest === "/" || rest === "") return "";
+  var slug = rest.slice(1, -1);
+  if (!slug || slug.indexOf("..") !== -1 || slug.indexOf("//") !== -1) return "";
+  if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(slug)) return "";
+  var parts = slug.split("/");
+  if (!(parts.length === 1 || (parts.length === 2 && parts[0] === "tips"))) return "";
+  return prefix + "/" + slug + ".html" + (search || "") + (hash || "");
+}
+(function () {
+  var target = trailingSlashTarget(location.pathname || "/", location.search, location.hash);
+  if (target) location.replace(target);
+})();
+</script>
+<script>
 /* Light-only boot — Nepsis is always light/white. */
 (function () {
   try {
