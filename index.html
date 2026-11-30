@@ -103,6 +103,26 @@
 </div>
 
 <footer><span class="wordmark"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</span><span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span><span>© 2026 · <a href="privacy.html" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a> · <a href="terms.html" data-el="Όροι" data-en="Terms">Όροι</a> · <a href="desktop.html" data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</a> · <a href="premium.html">Nepsis+</a> · <span data-el="€3,99/μήνα ή €29,99/έτος" data-en="€3.99/month or €29.99/year">€3,99/μήνα ή €29,99/έτος</span></span></footer>
+<script>
+/* Apply the saved language before the Supabase script. That script is render-blocking,
+   so waiting for it used to paint Greek and then jump to English on a phone. */
+(function () {
+  var lang = document.documentElement.lang === "en" ? "en" : "el";
+  if (lang === "en") {
+    document.querySelectorAll("[data-el][data-en]").forEach(function (node) {
+      var value = node.getAttribute("data-en");
+      if (value == null) return;
+      var rich = node.tagName === "H1" || node.tagName === "H2" || node.tagName === "H3" || node.tagName === "P";
+      if (rich) node.innerHTML = value;
+      else node.textContent = value;
+    });
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (button) {
+    button.classList.toggle("active", button.getAttribute("data-lang") === lang);
+  });
+  document.documentElement.setAttribute("data-i18n", lang);
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/js/google-oauth.js"></script>
 <script src="assets/js/coach-config.js"></script>
