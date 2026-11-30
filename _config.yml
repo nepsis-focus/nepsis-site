@@ -1,0 +1,18 @@
+# GitHub Pages runs Jekyll. The readme-index plugin would publish
+# desktop/README.md as the /desktop/ page. desktop/index.html is that
+# page and redirects visitors to desktop.html. The developer README stays
+# in the repository and is not copied into the site output.
+readme_index:
+  enabled: false
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - desktop/README.md

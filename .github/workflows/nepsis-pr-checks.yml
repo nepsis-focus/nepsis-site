@@ -44,6 +44,9 @@ jobs:
       - name: Check static links and asset paths
         run: node --test scripts/static-link-audit.test.mjs
 
+      - name: Check trailing-slash redirects
+        run: node --test scripts/trailing-slash.test.mjs
+
       - name: Check the Windows timer download link
         run: node --test scripts/desktop-download.test.mjs
 
