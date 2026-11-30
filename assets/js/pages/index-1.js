@@ -67,10 +67,14 @@ const homepageSupabase = window.supabase && window.supabase.createClient && wind
     try { localStorage.setItem(LANG_KEY, currentLang); } catch (error) {}
     document.querySelectorAll("[data-el]").forEach((node) => {
       const value = node.dataset[currentLang] || node.dataset.el;
-      if (node.tagName === "H1" || node.tagName === "H2" || node.tagName === "H3" || node.tagName === "P") node.innerHTML = value;
-      else node.textContent = value;
+      if (value == null) return;
+      const rich = node.tagName === "H1" || node.tagName === "H2" || node.tagName === "H3" || node.tagName === "P";
+      // Rewriting identical markup still moves the first screen, so leave it alone.
+      if (rich) { if (node.innerHTML !== value) node.innerHTML = value; }
+      else if (node.textContent !== value) node.textContent = value;
     });
     document.querySelectorAll("[data-lang]").forEach((button) => button.classList.toggle("active", button.dataset.lang === currentLang));
+    root.setAttribute("data-i18n", currentLang);
     updateProgress();
   }
   document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click", () => applyLanguage(button.dataset.lang)));
