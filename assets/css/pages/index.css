@@ -174,7 +174,7 @@ body.home-page .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr));
   body.home-page .feature-card--coach { grid-column: auto; }
 }
 body.home-page .home-nav a.home-nav__community { color: #9a3f12; }
-body.home-page .site-header .menu-button { display: inline-flex !important; flex-direction: column; justify-content: center; align-items: center; gap: 4px; position: relative; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border: 1px solid var(--home-line); border-radius: 999px; background: var(--home-surface); cursor: pointer; }
+body.home-page .site-header .menu-button { display: none !important; flex-direction: column; justify-content: center; align-items: center; gap: 4px; position: relative; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border: 1px solid var(--home-line); border-radius: 999px; background: var(--home-surface); cursor: pointer; }
 body.home-page .site-header .menu-button span { position: static !important; display: block; width: 16px; height: 2px; margin: 0 !important; border-radius: 2px; background: var(--home-ink); transform: none !important; }
 @media (max-width: 600px) { body.home-page .site-header .menu-button { width: 40px; height: 40px; } }
 body.home-page .hero__find { margin-top: 18px; max-width: 46ch; color: var(--home-muted); font-size: .92rem; line-height: 1.6; }
