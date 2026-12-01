@@ -134,4 +134,14 @@
 <script src="assets/js/coach-chat.js" defer></script>
 
 <button type="button" class="welcome-splash" id="welcomeSplash" hidden><span class="welcome-splash__hello" data-el="hello" data-en="hello">hello</span><span class="welcome-splash__hint" data-el="Πάτα για να συνεχίσεις" data-en="Tap to continue">Πάτα για να συνεχίσεις</span></button><script src="assets/js/aria-lang.js" defer></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var base = location.pathname.replace(/[^/]*$/, "");
+    navigator.serviceWorker.register(base + "sw.js", { scope: base })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
 </body></html>
