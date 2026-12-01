@@ -189,12 +189,7 @@ body.home-page .wh-art .arc { stroke-dasharray: 640; stroke-dashoffset: 640; ani
   body.home-page .wh-cta { margin-top: 20px; }
 }
 
-/* Mobile header: only Community, Stages and Sign in stay as pills; the rest live in ☰. */
-@media (max-width: 899px) {
-  body.home-page .home-nav > a:not(.home-nav__essential),
-  body.home-page .home-nav__lang { display: none; }
-  body.home-page .home-nav { overflow-x: hidden; justify-content: flex-start; flex-wrap: wrap; }
-}
+/* Mobile header: no ☰. Every link stays in the scrollable row under the logo (rules in index.css). */
 /* First screen and room cards: leave a dock-sized gap under important content. */
 body.home-page.wc-has-dock .wh-hero { padding-bottom: calc(24px + var(--wc-dock-clearance, 96px)); }
 body.home-page.wc-has-dock #world { padding-bottom: calc(96px + var(--wc-dock-clearance, 96px)); }
