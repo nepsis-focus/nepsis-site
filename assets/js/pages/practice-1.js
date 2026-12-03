@@ -945,6 +945,11 @@
 
   async function start(state) {
     if (state.busy) return;
+    if (!state._studySupportReady && window.NepsisStudySupport) {
+      const ready = await window.NepsisStudySupport.beforeStart(state);
+      if (!ready) return;
+      state._studySupportReady = true;
+    }
     state.busy = true;
     state.el.querySelector("[data-msg]").textContent = currentLang === "el"
       ? "Έλεγχος χρονόμετρου…"
@@ -1527,6 +1532,8 @@
         state.left = Math.max(0, Number(result.remaining_seconds) || 0);
         state.running = result.active === true && state.left > 0;
         if (state.running) {
+          document.body.classList.add("zen-active");
+          joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
           startTicker(state);
         } else {
