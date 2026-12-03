@@ -4,19 +4,21 @@ import { readFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
-const [coach, html, core, edge, legacyEdge, timer, migration, library, reset, sw, home, scenarios, practice, customStage, customReset, practiceJs, libraryJs, googleOauth] = await Promise.all([
+const [coach, html, core, edge, legacyEdge, timer, migration, library, reset, sw, home, scenarios, practice, customStage, customReset, practiceJs, libraryJs, googleOauth, dock] = await Promise.all([
   read("assets/js/pages/coach.js"), read("coach.html"), read("assets/js/coach-core.js"),
   read("supabase/functions/ai-study-coach-v2/index.ts"), read("supabase/functions/ai-study-coach/index.ts"), read("supabase/functions/focus-timer/index.ts"),
-  read("supabase/migrations/20261124130000_coach_ip_rate_limit_and_custom_stage.sql"),
+  read("supabase/migrations/2026112412411_create_community_foundation.sql").catch(() => read("supabase/migrations/20261124130000_coach_ip_rate_limit_and_custom_stage.sql")),
   read("library.html"), read("reset.html"), read("sw.js"), read("index.html"), read("tests/coach-scenarios.md"),
   read("practice.html"), read("assets/js/pages/custom-stage.js"), read("assets/js/pages/custom-reset.js"),
-  read("assets/js/pages/practice-1.js"), read("assets/js/pages/library-1.js"), read("assets/js/google-oauth.js")
+  read("assets/js/pages/practice-1.js"), read("assets/js/pages/library-1.js"), read("assets/js/google-oauth.js"),
+  read("assets/js/site-dock.js")
 ]);
 
 test("Coach is enabled and reachable from the existing Nepsis navigation", () => {
   assert.ok(html.includes("assets/js/coach-config.js"));
   assert.ok(html.includes("assets/js/pages/coach.js"));
-  assert.ok(home.includes('href="coach.html" data-coach-nav'));
+  assert.ok(home.includes('src="assets/js/site-dock.js"'));
+  assert.ok(dock.includes('{ key: "coach", href: "coach.html"'));
 });
 
 test("the AI Coach asks the three required questions in order, one at a time", () => {
