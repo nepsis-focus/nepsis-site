@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{var l=localStorage.getItem("nepsis-lang");if(l!=="el"&&l!=="en")l=/^el/i.test(navigator.language||"")?"el":"en";document.documentElement.lang=l;document.documentElement.dataset.theme="light";}catch(e){document.documentElement.lang="el";}})();</script>
+<title>Nepsis · Focus Rooms</title>
+<meta name="description" content="Μελέτησε μαζί με άλλους σε ήσυχους χώρους συγκέντρωσης με κοινό χρονόμετρο.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FFFDF8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/pages/focus-rooms.css">
+<link rel="stylesheet" href="assets/css/site-dock.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
+</head>
+<body class="focus-rooms-page">
+<header class="fr-header"><a class="fr-brand" href="index.html"><span class="fr-brand__mark"></span>Nepsis</a><div class="fr-header__actions"><div class="fr-language" role="group" aria-label="Language"><button type="button" data-lang="el">ΕΛ</button><button type="button" data-lang="en">EN</button></div><button class="fr-menu-button" type="button" id="menuBtn" aria-label="Μενού" aria-expanded="false">☰</button></div></header>
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+<button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+<a href="index.html" data-el="Αρχική" data-en="Home">Αρχική</a>
+<a href="practice.html" data-el="Εξάσκηση" data-en="Practice">Εξάσκηση</a>
+<a href="focus-rooms.html" data-el="Focus Rooms" data-en="Focus Rooms">Focus Rooms</a>
+<a href="community.html" data-el="Κοινότητα" data-en="Community">Κοινότητα</a>
+<a href="my-nepsis.html" data-el="Πρόοδος" data-en="Progress">Πρόοδος</a>
+</nav><div class="scrim" id="scrim"></div>
+<main class="fr-main">
+<section class="fr-hero">
+<div><p class="fr-eyebrow" data-el="ΜΑΖΙ, ΜΕ ΗΡΕΜΟ ΡΥΘΜΟ" data-en="TOGETHER, AT A CALM PACE">ΜΑΖΙ, ΜΕ ΗΡΕΜΟ ΡΥΘΜΟ</p>
+<h1 data-el="Focus Rooms" data-en="Focus Rooms">Focus Rooms</h1>
+<p class="fr-lead" data-el="Διάλεξε έναν ήσυχο χώρο, βάλε έναν μικρό στόχο και ξεκινήστε με κοινό χρονόμετρο." data-en="Choose a quiet room, set a small goal, and begin with a shared timer.">Διάλεξε έναν ήσυχο χώρο, βάλε έναν μικρό στόχο και ξεκινήστε με κοινό χρονόμετρο.</p>
+<p class="fr-private" data-el="Κάθε δωμάτιο χωρά έως 20 άτομα. Βλέπεις μόνο τον αριθμό συμμετεχόντων, όχι ονόματα ή μηνύματα. Η συζήτηση μένει κλειστή όσο μελετάτε." data-en="Each room holds up to 20 people. You see participant counts, not names or messages. Chat stays closed while you study.">Βλέπεις μόνο τον αριθμό συμμετεχόντων, όχι ονόματα ή μηνύματα. Η συζήτηση μένει κλειστή όσο μελετάτε.</p></div>
+<div class="fr-orbit" aria-hidden="true"><div class="fr-orbit__core">25</div><span class="fr-orbit__dot fr-orbit__dot--one"></span><span class="fr-orbit__dot fr-orbit__dot--two"></span><span class="fr-orbit__dot fr-orbit__dot--three"></span></div>
+</section>
+<section id="roomGate" class="fr-gate" hidden>
+<div class="fr-gate__art" aria-hidden="true">◌</div>
+<h2 data-el="Συνδέσου για να μπεις σε έναν κοινό χώρο." data-en="Sign in to join a shared room.">Συνδέσου για να μπεις σε έναν κοινό χώρο.</h2>
+<p data-el="Οι συμμετέχοντες εμφανίζονται μόνο ως αριθμός. Δεν κοινοποιούνται ονόματα ή προσωπικοί στόχοι." data-en="Participants appear only as a count. Names and personal goals are not shared.">Οι συμμετέχοντες εμφανίζονται μόνο ως αριθμός. Δεν κοινοποιούνται ονόματα ή προσωπικοί στόχοι.</p>
+<button type="button" id="roomSignIn" class="fr-button fr-button--primary"><span data-oauth-label data-el="Συνέχεια με Google" data-en="Continue with Google">Συνέχεια με Google</span></button>
+<p id="roomGateMessage" class="fr-message" role="status" aria-live="polite"></p>
+</section>
+<section id="focusRoomsApp" hidden>
+<p id="roomMessage" class="fr-message" role="status" aria-live="polite"></p>
+<div class="fr-section-heading"><div><p class="fr-eyebrow" data-el="ΔΙΑΛΕΞΕ ΤΟΝ ΡΥΘΜΟ ΣΟΥ" data-en="CHOOSE YOUR PACE">ΔΙΑΛΕΞΕ ΤΟΝ ΡΥΘΜΟ ΣΟΥ</p><h2 data-el="Τρεις ήσυχες επιλογές" data-en="Three quiet options">Τρεις ήσυχες επιλογές</h2></div><a href="community.html" class="fr-text-link" data-el="Βρες φίλους" data-en="Find friends">Βρες φίλους</a></div>
+<div class="fr-grid" id="roomGrid">
+<article class="fr-room" data-room-card="quick-5">
+<div class="fr-room__top"><span class="fr-room__icon fr-room__icon--quick" aria-hidden="true">✦</span><span class="fr-room__kind" data-el="ΓΡΗΓΟΡΗ ΕΚΚΙΝΗΣΗ" data-en="QUICK START">ΓΡΗΓΟΡΗ ΕΚΚΙΝΗΣΗ</span></div>
+<h3 data-el="Quick Start" data-en="Quick Start">Quick Start</h3><p class="fr-room__description" data-el="Πέντε λεπτά για να κάνεις το πρώτο βήμα." data-en="Five minutes to take the first step.">Πέντε λεπτά για να κάνεις το πρώτο βήμα.</p>
+<div class="fr-room__clock" data-clock>05:00</div><p class="fr-room__state" data-state>—</p>
+<div class="fr-room__stats"><span><strong data-count>0</strong> <span data-el="μελετούν μαζί" data-en="studying together">μελετούν μαζί</span></span><span><strong data-push-count>0</strong> <span data-el="χρειάζονται ένα push" data-en="need a push">χρειάζονται ένα push</span></span></div>
+<p class="fr-room__goal-label" data-el="Κοινός στόχος" data-en="Room goal">Κοινός στόχος</p><p class="fr-room__goal" data-goal data-el="Διάλεξε έναν μικρό στόχο" data-en="Choose a small goal">Διάλεξε έναν μικρό στόχο</p>
+<form class="fr-goal-form" data-action="goal"><input name="goal" maxlength="100" data-placeholder-el="π.χ. να ανοίξω τις σημειώσεις" data-placeholder-en="e.g. open my notes" placeholder="π.χ. να ανοίξω τις σημειώσεις"><button type="submit" class="fr-button fr-button--small" data-el="Όρισε στόχο" data-en="Set goal">Όρισε στόχο</button></form>
+<div class="fr-room__challenge"><span data-el="Χωρίς κινητό" data-en="Phone-free">Χωρίς κινητό</span><strong><span data-phone-count>0</span> <span data-el="συμμετέχουν" data-en="joining">συμμετέχουν</span></strong></div>
+<p class="fr-room__cue" data-cue hidden></p>
+<div class="fr-room__actions"><button type="button" class="fr-button fr-button--primary" data-action="join" data-el="Μπες στο δωμάτιο" data-en="Join room">Μπες στο δωμάτιο</button><button type="button" class="fr-button" data-action="leave" data-el="Έξοδος" data-en="Leave">Έξοδος</button></div>
+<div class="fr-room__actions fr-room__actions--secondary"><button type="button" class="fr-button fr-button--soft" data-action="start" data-el="Ξεκίνα κοινό χρονόμετρο" data-en="Start shared timer">Ξεκίνα κοινό χρονόμετρο</button><button type="button" class="fr-button fr-button--soft" data-action="push">Χρειάζομαι ένα push</button></div>
+<div class="fr-room__actions fr-room__actions--secondary"><button type="button" class="fr-button fr-button--soft" data-action="phone">Συμμετέχω χωρίς κινητό</button><button type="button" class="fr-button fr-button--soft" data-action="invite">Πρόσκληση φίλου</button></div>
+<form class="fr-schedule" data-action="schedule"><label data-el="Προγραμμάτισε κοινή έναρξη" data-en="Schedule a group start">Προγραμμάτισε κοινή έναρξη</label><input type="datetime-local" name="scheduled"><button type="submit" class="fr-button fr-button--small">Προγραμμάτισε</button></form>
+</article>
+<article class="fr-room fr-room--warm" data-room-card="silent-25">
+<div class="fr-room__top"><span class="fr-room__icon fr-room__icon--silent" aria-hidden="true">◌</span><span class="fr-room__kind" data-el="ΗΣΥΧΗ ΜΕΛΕΤΗ" data-en="SILENT STUDY">Ησυχη μελέτη</span></div>
+<h3 data-el="Silent Study" data-en="Silent Study">Silent Study</h3><p class="fr-room__description" data-el="Είκοσι πέντε λεπτά με σταθερό, ήρεμο ρυθμό." data-en="Twenty-five minutes at a steady, calm pace.">Είκοσι πέντε λεπτά με σταθερό, ήρεμο ρυθμό.</p>
+<div class="fr-room__clock" data-clock>25:00</div><p class="fr-room__state" data-state>—</p>
+<div class="fr-room__stats"><span><strong data-count>0</strong> <span data-el="μελετούν μαζί" data-en="studying together">μελετούν μαζί</span></span><span><strong data-push-count>0</strong> <span data-el="χρειάζονται ένα push" data-en="need a push">χρειάζονται ένα push</span></span></div>
+<p class="fr-room__goal-label" data-el="Κοινός στόχος" data-en="Room goal">Κοινός στόχος</p><p class="fr-room__goal" data-goal data-el="Διάλεξε έναν μικρό στόχο" data-en="Choose a small goal">Διάλεξε έναν μικρό στόχο</p>
+<form class="fr-goal-form" data-action="goal"><input name="goal" maxlength="100" data-placeholder-el="π.χ. επανάληψη ενός κεφαλαίου" data-placeholder-en="e.g. review one chapter" placeholder="π.χ. επανάληψη ενός κεφαλαίου"><button type="submit" class="fr-button fr-button--small" data-el="Όρισε στόχο" data-en="Set goal">Όρισε στόχο</button></form>
+<div class="fr-room__challenge"><span data-el="Χωρίς κινητό" data-en="Phone-free">Χωρίς κινητό</span><strong><span data-phone-count>0</span> <span data-el="συμμετέχουν" data-en="joining">συμμετέχουν</span></strong></div><p class="fr-room__cue" data-cue hidden></p>
+<div class="fr-room__actions"><button type="button" class="fr-button fr-button--primary" data-action="join">Μπες στο δωμάτιο</button><button type="button" class="fr-button" data-action="leave">Έξοδος</button></div>
+<div class="fr-room__actions fr-room__actions--secondary"><button type="button" class="fr-button fr-button--soft" data-action="start">Ξεκίνα κοινό χρονόμετρο</button><button type="button" class="fr-button fr-button--soft" data-action="push">Χρειάζομαι ένα push</button></div>
+<div class="fr-room__actions fr-room__actions--secondary"><button type="button" class="fr-button fr-button--soft" data-action="phone">Συμμετέχω χωρίς κινητό</button><button type="button" class="fr-button fr-button--soft" data-action="invite">Πρόσκληση φίλου</button></div>
+<form class="fr-schedule" data-action="schedule"><label data-el="Προγραμμάτισε κοινή έναρξη" data-en="Schedule a group start">Προγραμμάτισε κοινή έναρξη</label><input type="datetime-local" name="scheduled"><button type="submit" class="fr-button fr-button--small" data-el="Προγραμμάτισε" data-en="Schedule">Προγραμμάτισε</button></form>
+</article>
+<article class="fr-room fr-room--deep" data-room-card="deep-50">
+<div class="fr-room__top"><span class="fr-room__icon fr-room__icon--deep" aria-hidden="true">✧</span><span class="fr-room__kind" data-el="ΒΑΘΙΑ ΕΣΤΙΑΣΗ" data-en="DEEP WORK">ΒΑΘΙΑ ΕΣΤΙΑΣΗ</span></div>
+<h3 data-el="Deep Work" data-en="Deep Work">Deep Work</h3><p class="fr-room__description" data-el="Πενήντα λεπτά για ουσιαστική δουλειά χωρίς βιασύνη." data-en="Fifty minutes for meaningful work without rushing.">Πενήντα λεπτά για ουσιαστική δουλειά χωρίς βιασύνη.</p>
+<div class="fr-room__clock" data-clock>50:00</div><p class="fr-room__state" data-state>—</p>
+<div class="fr-room__stats"><span><strong data-count>0</strong> <span data-el="μελετούν μαζί" data-en="studying together">μελετούν μαζί</span></span><span><strong data-push-count>0</strong> <span data-el="χρειάζονται ένα push" data-en="need a push">χρειάζονται ένα push</span></span></div>
+<p class="fr-room__goal-label" data-el="Κοινός στόχος" data-en="Room goal">Κοινός στόχος</p><p class="fr-room__goal" data-goal data-el="Διάλεξε έναν μικρό στόχο" data-en="Choose a small goal">Διάλεξε έναν μικρό στόχο</p>
+<form class="fr-goal-form" data-action="goal"><input name="goal" maxlength="100" data-placeholder-el="π.χ. να λύσω δύο ασκήσεις" data-placeholder-en="e.g. solve two exercises" placeholder="π.χ. να λύσω δύο ασκήσεις"><button type="submit" class="fr-button fr-button--small" data-el="Όρισε στόχο" data-en="Set goal">Όρισε στόχο</button></form>
+<div class="fr-room__challenge"><span data-el="Χωρίς κινητό" data-en="Phone-free">Χωρίς κινητό</span><strong><span data-phone-count>0</span> <span data-el="συμμετέχουν" data-en="joining">συμμετέχουν</span></strong></div><p class="fr-room__cue" data-cue hidden></p>
+<div class="fr-room__actions"><button type="button" class="fr-button fr-button--primary" data-action="join">Μπες στο δωμάτιο</button><button type="button" class="fr-button" data-action="leave">Έξοδος</button></div>
+<div class="fr-room__actions fr-room__actions--secondary"><button type="button" class="fr-button fr-button--soft" data-action="start">Ξεκίνα κοινό χρονόμετρο</button><button type="button" class="fr-button fr-button--soft" data-action="push">Χρειάζομαι ένα push</button></div>
+<div class="fr-room__actions fr-room__actions--secondary"><button type="button" class="fr-button fr-button--soft" data-action="phone">Συμμετέχω χωρίς κινητό</button><button type="button" class="fr-button fr-button--soft" data-action="invite">Πρόσκληση φίλου</button></div>
+<form class="fr-schedule" data-action="schedule"><label data-el="Προγραμμάτισε κοινή έναρξη" data-en="Schedule a group start">Προγραμμάτισε κοινή έναρξη</label><input type="datetime-local" name="scheduled"><button type="submit" class="fr-button fr-button--small" data-el="Προγραμμάτισε" data-en="Schedule">Προγραμμάτισε</button></form>
+</article>
+</div>
+<p class="fr-privacy-note" data-el="Οι συνεδρίες κάθε συμμετέχοντα καταγράφονται μόνο στον δικό του λογαριασμό. Δεν υπάρχει chat μέσα στο δωμάτιο." data-en="Each participant’s session is recorded only to their own account. Rooms have no chat.">Οι συνεδρίες κάθε συμμετέχοντα καταγράφονται μόνο στον δικό του λογαριασμό. Δεν υπάρχει chat μέσα στο δωμάτιο.</p>
+</section>
+</main>
+<footer class="fr-footer"><a href="privacy.html" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a><span>·</span><a href="community.html" data-el="Κοινότητα" data-en="Community">Κοινότητα</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/js/google-oauth.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/site-navigation.js"></script>
+<script src="assets/js/site-preferences.js"></script>
+<script src="assets/js/site-dock.js" defer></script>
+<script src="assets/js/pages/focus-rooms.js"></script>
+<script src="assets/js/aria-lang.js" defer></script>
+</body></html>

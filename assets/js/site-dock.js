@@ -9,7 +9,8 @@
     { key: "coach", href: "coach.html", icon: '<path d="M12 4.5l1.7 4.3 4.3 1.7-4.3 1.7L12 16.5l-1.7-4.3L6 10.5l4.3-1.7z"/>', tone: ["#FFB36B", "#F0702A"] },
     { key: "library", href: "library.html", icon: '<path d="M5.5 5.5A1.5 1.5 0 0 1 7 4h11.5v13.5H7a1.5 1.5 0 0 0-1.5 1.5zM5.5 19.5A1.5 1.5 0 0 0 7 21h11.5"/>', tone: ["#FFB36B", "#F0702A"] },
     { key: "diary", href: "diary.html", icon: '<path d="M5 19.5l4.2-1 9.3-9.3-3.2-3.2-9.3 9.3zM13.5 6.5l3.2 3.2"/>', tone: ["#FFB36B", "#F0702A"] },
-    { key: "community", href: "community.html", icon: '<circle cx="9" cy="9.5" r="3"/><circle cx="16" cy="10.5" r="2.4"/><path d="M3.8 19c.9-3.2 3-4.8 5.2-4.8s4.3 1.6 5.2 4.8M14.6 15.2c1.9-.4 4.4.6 5.4 3.8"/>', tone: ["#F7B7AB", "#E88F83"] },
+    { key: "community", href: "community.html", icon: '<circle cx="9" cy="9.5" r="3"/><circle cx="16" cy="10.5" r="2.4"/><path d="M3.8 19c.9-3.2 3 -4.8 5.2-4.8s4.3 1.6 5.2 4.8M14.6 15.2c1.9-.4 4.4.6 5.4 3.8"/>', tone: ["#F7B7AB", "#E88F83"] },
+    { key: "focusRooms", href: "focus-rooms.html", icon: '<circle cx="7.5" cy="8" r="2.5"/><circle cx="16.5" cy="8" r="2.5"/><path d="M2.5 19c.6-3.5 2.3-5.3 5-5.3s4.4 1.8 5 5.3M11.5 16.8c.8-2 2.4-3.1 4.8-3.1 2.8 0 4.5 1.8 5.2 5.3"/>', tone: ["#EBC7A5", "#D79455"] },
     { key: "exams", href: "exams.html", icon: '<rect x="4.5" y="5.5" width="15" height="14" rx="2"/><path d="M4.5 10h15M9 3.5v3.5M15 3.5v3.5M8 14h2m3 0h3"/>', tone: ["#FFB36B", "#F0702A"] },
     { key: "progress", href: "my-nepsis.html", icon: '<path d="M6 19V12M12 19V6M18 19v-9"/>', tone: ["#FFB36B", "#F0702A"] },
     { key: "pause", href: "reset.html", icon: '<path d="M6 18.5c0-7.5 4.5-12.5 12.5-13 0 8-4.5 13-12.5 13z"/><path d="M6 18.5l6.5-6.5"/>', tone: ["#FFB36B", "#F0702A"] },
@@ -17,8 +18,8 @@
     { key: "account", account: true, icon: '<circle cx="12" cy="9" r="3.6"/><path d="M5.5 20c1.3-3.6 3.9-5.2 6.5-5.2s5.2 1.6 6.5 5.2"/>', tone: ["#FFB36B", "#F0702A"] }
   ];
   const TXT = {
-    el: { subscribe: "Συνδρομή", dock: "Ενότητες", stages: "Στάδια", coach: "AI Coach", library: "Βιβλιοθήκη", diary: "Ημερολόγιο", community: "Κοινότητα", exams: "Εξετάσεις", progress: "Πρόοδος", pause: "Παύση", account: "Λογαριασμός" },
-    en: { subscribe: "Plans", dock: "Sections", stages: "Stages", coach: "AI Coach", library: "Library", diary: "Diary", community: "Community", exams: "Exams", progress: "Progress", pause: "Pause", account: "Account" }
+    el: { subscribe: "Συνδρομή", dock: "Ενότητες", stages: "Στάδια", coach: "AI Coach", library: "Βιβλιοθήκη", diary: "Ημερολόγιο", community: "Κοινότητα", focusRooms: "Focus Rooms", exams: "Εξετάσεις", progress: "Πρόοδος", pause: "Παύση", account: "Λογαριασμός" },
+    en: { subscribe: "Plans", dock: "Sections", stages: "Stages", coach: "AI Coach", library: "Library", diary: "Diary", community: "Community", focusRooms: "Focus Rooms", exams: "Exams", progress: "Progress", pause: "Pause", account: "Account" }
   };
   const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
   const here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");

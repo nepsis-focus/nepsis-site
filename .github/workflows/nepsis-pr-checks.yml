@@ -59,6 +59,9 @@ jobs:
       - name: Run custom-stage duration tests
         run: node --test scripts/coach-duration.test.mjs scripts/focus-timer-custom-duration.test.mjs
 
+      - name: Run Focus Rooms regression tests
+        run: node --test scripts/focus-rooms-regression.test.mjs
+
       - name: Run AI Coach scenarios and security regression tests
         run: node --test scripts/coach-scenarios.test.mjs scripts/coach-regression.test.mjs
 

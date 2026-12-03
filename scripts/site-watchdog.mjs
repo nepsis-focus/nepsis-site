@@ -3,7 +3,7 @@ import { writeFile } from "node:fs/promises";
 
 const base = (process.env.SITE_URL || "https://nepsis-focus.github.io/nepsis-site/").replace(/\/$/, "");
 const routes = [
-  "/", "/practice.html", "/coach.html", "/my-nepsis.html", "/reset.html", "/library.html",
+  "/", "/practice.html", "/focus-rooms.html", "/coach.html", "/my-nepsis.html", "/reset.html", "/library.html",
   "/tips/no-mobile-internet.html", "/tips/check-the-source.html", "/tips/ai-in-studying.html",
   "/diary.html", "/about.html", "/how.html", "/faq.html", "/exams.html", "/privacy.html",
   "/terms.html", "/premium.html", "/desktop.html"
@@ -64,6 +64,7 @@ try {
           await page.click("#welcomeSplash");
           await page.waitForTimeout(450);
         }
+        if (route === "/focus-rooms.html") await page.locator("#roomGate").waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
 
         if (!response || status >= 400) failures.push(`${viewport.name} ${route}: HTTP ${status ?? "no response"}`);

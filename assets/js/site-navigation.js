@@ -25,7 +25,7 @@
     ["index.html", "Αρχική", "Home"], ["practice.html", "Εξάσκηση", "Practice"],
     ["desktop.html", "Χρονόμετρο για Windows", "Windows timer"],
     ["my-nepsis.html", "Το Nepsis μου", "My Nepsis"], ["diary.html", "Ημερολόγιο", "Diary"],
-    ["library.html", "Βιβλιοθήκη", "Library"], ["community.html", "Κοινότητα", "Community"],
+    ["library.html", "Βιβλιοθήκη", "Library"], ["community.html", "Κοινότητα", "Community"], ["focus-rooms.html", "Focus Rooms", "Focus Rooms"],
     ["exams.html", "Εξετάσεις", "Exams"], ["practice.html#newsletter", "Newsletter", "Newsletter"],
     ["reset.html", "Μικρή παύση", "Reset"],
     ["about.html", "Σχετικά", "About"], ["how.html", "Πώς λειτουργεί", "How it works"],
