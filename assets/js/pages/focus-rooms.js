@@ -29,7 +29,8 @@
       not_in_room: ["Μπες πρώτα στο δωμάτιο.", "Join the room first."],
       room_in_progress: ["Αυτή η συνεδρία έχει ήδη ξεκινήσει. Μπες στον επόμενο κύκλο.", "This session is already running. Join the next one."],
       room_full: ["Το δωμάτιο έφτασε το όριο συμμετεχόντων.", "This room has reached its participant limit."],
-      room_is_running: ["Δεν αλλάζει ο στόχος όσο μελετάτε.", "The goal cannot change during a focus session."],
+      room_is_running: ["Η συνεδρία έχει ξεκινήσει ή τρέχει ήδη. Ο στόχος αλλάζει μετά.", "The session has started or is already running. The goal can change after it ends."],
+      room_not_running: ["Η συνεδρία μόλις ολοκληρώθηκε.", "The session has just finished."],
       room_cooldown: ["Συγχρονίζουμε την ολοκλήρωση της προηγούμενης συνεδρίας. Δοκίμασε σε λίγο.", "We are syncing the previous session. Try again shortly."],
       invalid_schedule: ["Διάλεξε έναρξη από 1 λεπτό έως 24 ώρες από τώρα.", "Choose a start time from 1 minute to 24 hours from now."],
       invalid_goal: ["Ο στόχος πρέπει να έχει έως 100 χαρακτήρες.", "The goal must be 100 characters or fewer."],
@@ -90,7 +91,9 @@
       const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(timer.token));
       const tokenHash = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
       const claim = await client.rpc("nepsis_timer_claim", { p_session_id: timer.session_id, p_token_hash: tokenHash });
-      if (claim.error) throw claim.error;\n      timer.claimed = claim.data === true;\n      saveTimer(room.key, timer);
+      if (claim.error) throw claim.error;
+      timer.claimed = claim.data === true;
+      saveTimer(room.key, timer);
     }
     return result;
   }
@@ -280,6 +283,7 @@
   }
 
   async function enterApp(session) {
+    if (state.userId) { await refresh(); return; }
     state.userId = session.user.id;
     gate.hidden = true;
     app.hidden = false;
@@ -312,7 +316,8 @@
       gateMessage.textContent = text("Τα Focus Rooms δεν είναι διαθέσιμα τώρα.", "Focus Rooms are unavailable right now.");
       return;
     }
-    $("#roomSignIn").addEventListener("click", signIn);\n    document.querySelectorAll("[data-lang]").forEach(button => button.classList.toggle("active", button.dataset.lang === lang()));
+    $("#roomSignIn").addEventListener("click", signIn);
+    document.querySelectorAll("[data-lang]").forEach(button => button.classList.toggle("active", button.dataset.lang === lang()));
     $("#roomGrid").addEventListener("click", onRoomClick);
     $("#roomGrid").addEventListener("submit", onRoomSubmit);
     const search = new URLSearchParams(location.search);
