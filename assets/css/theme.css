@@ -1,10 +1,10 @@
 /* Nepsis design tokens — the single source of truth.
    Warm editorial canvas, bright accent for fills, copper for text accents.
-   Light only. No page may define its own palette. */
+   Light only. Page styles should consume these shared tokens. */
 :root {
   color-scheme: light;
 
-  /* ---------- Colour ---------- */
+  /* Colour */
   --np-canvas: #FFFDF8;
   --np-surface: #FFFFFF;
   --np-surface-raised: #FFFFFF;
@@ -14,7 +14,6 @@
   --np-soft: #5A5148;
   --np-border: #EDE4D8;
   --np-glass: rgba(255, 253, 248, .88);
-
   --np-accent: #F0702A;
   --np-accent-hover: #DB5F1D;
   --np-on-accent: #2A1408;
@@ -22,7 +21,6 @@
   --np-accent-soft: rgba(240, 112, 42, .12);
   --np-accent-border: rgba(240, 112, 42, .38);
   --np-focus: #B8501A;
-
   --np-sun: #F08A24;
   --np-whop: #D97706;
   --np-scrim: rgba(37, 33, 30, .42);
@@ -30,6 +28,7 @@
   --np-danger: #C2452D;
   --np-warning: #D9A21B;
 
+  /* Section tints */
   --np-stages: #FFE6CF;
   --np-coach: #ECE5F8;
   --np-library: #E1EEDA;
@@ -40,7 +39,6 @@
   --np-plus: #FDEBD3;
   --np-mine: #FFF1E3;
   --np-highlight: #FFF8EC;
-
   --np-stages-deep: #F4B27A;
   --np-coach-deep: #A592D6;
   --np-library-deep: #8DB37E;
@@ -50,7 +48,7 @@
   --np-pause-deep: #6FBF9F;
   --np-plus-deep: #E9A55A;
 
-  /* ---------- Type ---------- */
+  /* Typography */
   --np-font-sans: Nunito, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
   --np-font-serif: Literata, Georgia, "Times New Roman", serif;
   --np-fs-xs: .75rem;
@@ -63,11 +61,12 @@
   --np-fs-display: clamp(2.6rem, 5.6vw, 4.25rem);
   --np-lh-tight: 1.05;
   --np-lh-body: 1.6;
+  --np-w-body: 400;
   --np-w-medium: 700;
   --np-w-bold: 800;
   --np-w-black: 900;
 
-  /* ---------- Space ---------- */
+  /* Spacing */
   --np-sp-1: 4px;
   --np-sp-2: 8px;
   --np-sp-3: 12px;
@@ -78,7 +77,7 @@
   --np-sp-8: 64px;
   --np-sp-9: 96px;
 
-  /* ---------- Radius & elevation ---------- */
+  /* Radius, elevation, layout and stacking */
   --np-r-sm: 12px;
   --np-r-md: 16px;
   --np-r-lg: 24px;
@@ -88,8 +87,6 @@
   --np-shadow-md: 0 18px 40px -28px rgba(126, 45, 10, .28);
   --np-shadow-lg: 0 22px 44px -34px rgba(126, 45, 10, .42);
   --np-modal-shadow: 0 24px 70px -28px rgba(0, 0, 0, .28);
-
-  /* ---------- Layout & stacking ---------- */
   --np-page-width: 1180px;
   --np-gutter: 20px;
   --np-z-base: 0;
@@ -99,7 +96,7 @@
   --np-z-dialog: 1100;
   --np-z-toast: 1200;
 
-  /* Legacy compatibility aliases. */
+  /* Legacy aliases: map old names; do not redefine per page. */
   --bg: var(--np-canvas);
   --card: var(--np-surface);
   --fg: var(--np-text);
@@ -120,6 +117,7 @@
   --theme-scrim: var(--np-scrim);
   --theme-shadow: rgba(37, 33, 30, .18);
 
+  /* Older --nx-* page token names. */
   --nx-paper: var(--np-canvas);
   --nx-ink: var(--np-text);
   --nx-sun: var(--np-sun);
@@ -135,10 +133,8 @@
   --nx-pause: var(--np-pause);
 }
 
-/* A retired dark-theme preference must still resolve to the light palette. */
 html[data-theme="dark"] { color-scheme: light; }
 html { background-color: var(--np-canvas); }
-
 body {
   color: var(--np-text);
   background-color: var(--np-canvas);
@@ -166,7 +162,6 @@ html body.home-page :is(.hero-country, .globe-drag-hint) {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-
 :is(.card, .panel, .stat, .entry, .tool-panel):not(.stage) {
   background: var(--np-surface);
   border-color: var(--np-border);
@@ -206,164 +201,3 @@ html :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible 
     transition-delay: 0s !important;
   }
 }
-
-/* Compatibility for legacy page CSS loaded after the shared tokens. */
-html body.wp {
-  --wp-paper: var(--np-canvas) !important;
-  --wp-ink: var(--np-text) !important;
-  --wp-muted: var(--np-muted) !important;
-  --wp-soft: var(--np-soft) !important;
-  --wp-line: var(--np-border) !important;
-  --wp-raised: var(--np-surface-muted) !important;
-  --wp-accent: var(--np-accent-ink) !important;
-  --wp-sun: var(--np-sun) !important;
-  --wp-whop: var(--np-whop) !important;
-  --wp-r: var(--np-r-lg) !important;
-  --wp-shadow: var(--np-shadow-lg) !important;
-  --bg: var(--np-canvas) !important;
-  --paper: var(--np-canvas) !important;
-  --fg: var(--np-text) !important;
-  --ink: var(--np-text) !important;
-  --muted: var(--np-muted) !important;
-  --border: var(--np-border) !important;
-  --line: var(--np-border) !important;
-  --orange: var(--np-accent-ink) !important;
-  --accent: var(--np-accent) !important;
-  color: var(--np-text) !important;
-  background: var(--np-canvas) !important;
-}
-html body.wp--stages { --wp-tint: var(--np-stages) !important; --wp-tint-d: var(--np-stages-deep) !important; }
-html body.wp--coach { --wp-tint: var(--np-coach) !important; --wp-tint-d: var(--np-coach-deep) !important; }
-html body.wp--library { --wp-tint: var(--np-library) !important; --wp-tint-d: var(--np-library-deep) !important; }
-html body.wp--diary { --wp-tint: var(--np-diary) !important; --wp-tint-d: var(--np-diary-deep) !important; }
-html body.wp--community { --wp-tint: var(--np-community) !important; --wp-tint-d: var(--np-community-deep) !important; }
-html body.wp--exams { --wp-tint: var(--np-exams) !important; --wp-tint-d: var(--np-exams-deep) !important; }
-html body.wp--pause { --wp-tint: var(--np-pause) !important; --wp-tint-d: var(--np-pause-deep) !important; }
-html body.wp--plus { --wp-tint: var(--np-plus) !important; --wp-tint-d: var(--np-plus-deep) !important; }
-html body.wp--mine { --wp-tint: var(--np-mine) !important; }
-html body.wp--info { --wp-tint: var(--np-surface-muted) !important; }
-html body.wp :is(.btn-primary, .btn.primary, a.btn:not(.btn-ghost):not(.secondary):not(.text-btn), .coach-btn:not(.coach-btn-secondary):not(.coach-link), .cm-btn--accent, .wp-btn):not(.wp-btn--whop):not(.wp-btn--ghost) {
-  background: var(--np-accent) !important;
-  border-color: var(--np-accent) !important;
-  color: var(--np-on-accent) !important;
-  box-shadow: none !important;
-}
-html body.wp :is(.btn-primary, .btn.primary, a.btn:not(.btn-ghost):not(.secondary):not(.text-btn), .coach-btn:not(.coach-btn-secondary):not(.coach-link), .cm-btn--accent, .wp-btn):not(.wp-btn--whop):not(.wp-btn--ghost):hover {
-  background: var(--np-accent-hover) !important;
-  border-color: var(--np-accent-hover) !important;
-}
-html body.wp .wp-btn--whop,
-html body.wp a.wp-btn--whop,
-html body.wp a.wp-btn--whop:visited,
-html body.wp a.wp-btn--whop:hover {
-  background: var(--np-whop) !important;
-  color: var(--np-on-accent) !important;
-}
-html body.wp .wp-head .wp-eyebrow,
-html body.wp .wp-head h1 em,
-html body.wp main em,
-html body.wp a:not([class]) { color: var(--np-accent-ink) !important; }
-html body.wp :is(.info-card, .research-card, .card, .panel, .entry, .tool-panel) {
-  border-color: var(--np-border) !important;
-}
-html body.wp .wp-plan--year { border-color: var(--np-plus-deep) !important; }
-html body.wp .wp-plan__offer,
-html body.wp .wp-first { background: var(--np-highlight) !important; }
-html body.wp .wp-first { border-color: var(--np-stages-deep) !important; }
-html body.wp .wp-room .progress span { background: var(--np-pause-deep) !important; }
-html body.wp--community :is(.cm-avatar, .community-avatar) { background: var(--np-community-deep) !important; }
-html body.wp--community .community-item:nth-child(3n+2) .community-avatar { background: var(--np-stages-deep) !important; }
-html body.wp--community .community-item:nth-child(3n) .community-avatar { background: var(--np-diary-deep) !important; }
-
-/* Homepage and legacy controls use the same accessible brand rules. */
-html body.home-page .site-header .button--primary,
-html body.home-page .wh-btn:not(.wh-btn--ghost):not(.wh-btn--whop),
-html body.home-page .wh-list li > span:first-child {
-  background: var(--np-accent) !important;
-  border-color: var(--np-accent) !important;
-  color: var(--np-on-accent) !important;
-}
-html body.home-page .wh-btn--whop { background: var(--np-whop) !important; color: var(--np-on-accent) !important; }
-html body.home-page .wh-main em,
-html body.home-page .wh-eyebrow,
-html body.home-page .wh-marq span:nth-child(6n+1),
-html body.home-page .wh-wk span { color: var(--np-accent-ink) !important; }
-html body.home-page .wh-card p,
-html body.home-page .wh-wk p,
-html body.home-page .wh-tiny { color: var(--np-soft); }
-
-/* Coach page components inherit the shared warm surface and readable contrast. */
-html body.coach-page {
-  --coach-canvas: var(--np-canvas) !important;
-  --coach-surface: var(--np-surface) !important;
-  --coach-raised: var(--np-surface-muted) !important;
-  --coach-panel: var(--np-surface-muted) !important;
-  --coach-text: var(--np-text) !important;
-  --coach-muted: var(--np-muted) !important;
-  --coach-border: var(--np-border) !important;
-  --coach-border-strong: var(--np-border) !important;
-  --coach-accent: var(--np-accent) !important;
-  --coach-on-accent: var(--np-on-accent) !important;
-  --coach-glow: var(--np-accent-soft) !important;
-  --coach-shadow: var(--np-shadow-md) !important;
-  background: var(--np-canvas) !important;
-  color: var(--np-text) !important;
-}
-html body.coach-page .coach-btn:not(.coach-btn-secondary) {
-  background: var(--np-accent) !important;
-  border-color: var(--np-accent) !important;
-  color: var(--np-on-accent) !important;
-  box-shadow: none !important;
-}
-html body.coach-page .coach-btn:not(.coach-btn-secondary):hover { background: var(--np-accent-hover) !important; }
-html body.coach-page :is(.coach-card, .coach-side-card) {
-  background: var(--np-surface) !important;
-  border-color: var(--np-border) !important;
-  color: var(--np-text) !important;
-}
-html body.coach-page :is(.coach-context, .coach-energy-card, .coach-text-button, .coach-history-item, .coach-q-list li, .coach-side-privacy) {
-  background: var(--np-surface-muted) !important;
-}
-html body.coach-page .coach-header {
-  background: var(--np-glass) !important;
-  border-color: var(--np-border) !important;
-}
-
-/* Shared drawer accents use dark copper for text and bright orange only for fills. */
-html body #drawer.drawer,
-html body .nepsis-site-drawer { background: var(--np-canvas) !important; color: var(--np-text) !important; }
-html body #drawer.drawer :is(a, summary),
-html body .nepsis-site-drawer a { color: var(--np-text); }
-html body #drawer.drawer a[aria-current="page"] { color: var(--np-accent-ink) !important; }
-html body #drawer.drawer :is(.drawer-lang button.active, > .lang button.active, > .language-switch button.active) {
-  background: var(--np-accent) !important;
-  border-color: var(--np-accent) !important;
-  color: var(--np-on-accent) !important;
-}
-html body #drawer.drawer a.drawer-signin,
-html body #drawer.drawer #drawerAccBtn { color: var(--np-accent-ink) !important; }
-html body :is(.lang button.active, header button.active:not(.menu-btn):not(.theme-toggle):not(.close)) {
-  background: var(--np-accent) !important;
-  border-color: var(--np-accent) !important;
-  color: var(--np-on-accent) !important;
-}
-html body :is(.btn-ghost, .secondary, a.back, .nav-home-back) {
-  border-color: var(--np-border);
-  background: var(--np-surface);
-  color: var(--np-text);
-}
-html body :is(.eyebrow, .section-kicker, .home-product-eyebrow, .home-product-more, .home-product-privacy-link) { color: var(--np-accent-ink); }
-html body main a:not(.btn):not(.coach-btn):not(.btn-primary):not(.btn-ghost):not(.primary):not(.secondary):not(.logo):not(.back):not(.filter):not(.home-link):not(.nav-home-back) { color: var(--np-accent-ink); }
-html body :is(.btn-primary, .primary, .tool-button, .coach-btn:not(.coach-btn-secondary), .home-product-button, .mobile-start a, .exam-actions .btn, .cta .btn, .tip-action .btn, a.btn:not(.btn-ghost):not(.secondary)) {
-  background: var(--np-accent) !important;
-  border-color: var(--np-accent) !important;
-  color: var(--np-on-accent) !important;
-  border-radius: var(--np-r-pill);
-}
-html body :is(.btn-primary, .primary, .tool-button, .coach-btn:not(.coach-btn-secondary), .home-product-button, .mobile-start a, .exam-actions .btn, .cta .btn, .tip-action .btn, a.btn:not(.btn-ghost):not(.secondary)):hover {
-  background: var(--np-accent-hover) !important;
-  border-color: var(--np-accent-hover) !important;
-  color: var(--np-on-accent) !important;
-}
-html body :is(a, button, input, textarea, select, summary):focus-visible { outline-color: var(--np-focus) !important; }
-html body { background-color: var(--np-canvas); color: var(--np-text); }
