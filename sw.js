@@ -1,6 +1,6 @@
-﻿// Nepsis Service Worker — lightweight, update-friendly
+/* Nepsis Service Worker — lightweight, update-friendly */
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v39';
+const CACHE_VERSION = 'nepsis-v40';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -37,6 +37,10 @@ const CORE_ASSETS = [
   asset('assets/js/pages/custom-stage.js'),
   asset('assets/js/pages/custom-reset.js'),
   asset('assets/js/pages/coach-timer-bridge.js'),
+  asset('assets/css/theme.css'),
+  asset('assets/css/nav-polish.css'),
+  asset('assets/css/pages/home-warm.css'),
+  asset('assets/css/pages/desktop.css'),
   asset('assets/css/pages/coach.css'),
   asset('assets/css/pages/practice.css'),
   asset('assets/css/pages/library.css'),
@@ -129,4 +133,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
