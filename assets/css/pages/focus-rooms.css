@@ -2,3 +2,8 @@
 .focus-rooms-page [hidden]{display:none!important}
 .focus-rooms-page .scrim{position:fixed;inset:0;z-index:1001;background:rgba(40,20,10,.32);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
 .focus-rooms-page .scrim.open{opacity:1;visibility:visible;pointer-events:auto}
+
+/* Keep the native drawer out of document flow on this page. */
+.focus-rooms-page #drawer.drawer{position:fixed;inset:0 0 0 auto;display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box;transform:translateX(105%);transition:transform .25s ease}
+.focus-rooms-page #drawer.drawer.open{transform:translateX(0)}
+@media(prefers-reduced-motion:reduce){.focus-rooms-page #drawer.drawer{transition:none}}
