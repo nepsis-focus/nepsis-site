@@ -945,6 +945,11 @@
 
   async function start(state) {
     if (state.busy) return;
+    if (!state._studySupportReady && window.NepsisStudySupport) {
+      const ready = await window.NepsisStudySupport.beforeStart(state);
+      if (!ready) return;
+      state._studySupportReady = true;
+    }
     state.busy = true;
     state.el.querySelector("[data-msg]").textContent = currentLang === "el"
       ? "Έλεγχος χρονόμετρου…"
