@@ -9,13 +9,21 @@
     return document.documentElement.lang === "en" ? "en" : "el";
   }
 
+  function ensureWarmOverrides() {
+    if (document.getElementById("nepsisWarmOverrides")) return;
+    const link = document.createElement("link");
+    link.id = "nepsisWarmOverrides";
+    link.rel = "stylesheet";
+    link.href = new URL("../css/warm-overrides.css", document.currentScript.src).href;
+    document.head.append(link);
+  }
+
   function forceLightTheme() {
     document.documentElement.setAttribute("data-theme", "light");
     document.documentElement.style.colorScheme = "light";
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-      meta.setAttribute("content", "#ffffff");
+      meta.setAttribute("content", "#FFFDF8");
     });
-    // Site is light-only: drop any legacy dark/system preference and remove toggles.
     try {
       const stored = localStorage.getItem(THEME_KEY);
       if (stored && stored !== "light") localStorage.setItem(THEME_KEY, "light");
@@ -23,12 +31,9 @@
     document.querySelectorAll(".theme-toggle").forEach((button) => button.remove());
   }
 
-  // Language preference (existing behavior)
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.addEventListener("click", () => {
-      try {
-        localStorage.setItem(LANG_KEY, button.dataset.lang);
-      } catch (_) {}
+      try { localStorage.setItem(LANG_KEY, button.dataset.lang); } catch (_) {}
     });
   });
   try {
@@ -38,14 +43,12 @@
     }
   } catch (_) {}
 
+  ensureWarmOverrides();
   forceLightTheme();
 
   window.NepsisTheme = {
     getPreference: () => "light",
-    setPreference: () => {
-      forceLightTheme();
-      return "light";
-    },
+    setPreference: () => { forceLightTheme(); return "light"; },
     resolve: () => "light",
     currentLang
   };
