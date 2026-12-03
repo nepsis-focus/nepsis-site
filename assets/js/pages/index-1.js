@@ -22,6 +22,7 @@ const homepageSupabase = window.supabase && window.supabase.createClient && wind
   let currentLang = root.lang === "en" ? "en" : "el";
 
   function setMenu(open) {
+    if (!drawer || !menu) return;
     drawer.classList.toggle("open", open);
     scrim.classList.toggle("open", open);
     menu.setAttribute("aria-expanded", String(open));
@@ -32,6 +33,7 @@ const homepageSupabase = window.supabase && window.supabase.createClient && wind
     setAccount(false);
     setMenu(!drawer.classList.contains("open"));
   });
+  document.addEventListener("nepsis:open-account", () => setAccount(true));
   close?.addEventListener("click", () => setMenu(false));
   scrim?.addEventListener("click", () => setMenu(false));
   drawer?.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
