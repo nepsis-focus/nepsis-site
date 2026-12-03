@@ -52,7 +52,7 @@
     return new Promise(resolve => {
       dialog.addEventListener("close", function onClose() {
         dialog.removeEventListener("close",onClose);
-        resolve(dialog.returnValue !== "skip");
+        resolve(true);
       });
       dialog.showModal();
       dialog.querySelector("input[type=text]").focus();
