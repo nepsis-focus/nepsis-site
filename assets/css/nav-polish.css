@@ -798,13 +798,13 @@ html body .nepsis-site-drawer:not(.open) {
 #drawer .drawer-lang button.active,
 #drawer > .lang button.active,
 #drawer > .language-switch button.active {
-  background: var(--nx-accent, #B8501A);
-  border-color: var(--nx-accent, #B8501A);
-  color: #fff;
+  background: var(--np-accent);
+  border-color: var(--np-accent);
+  color: var(--np-on-accent);
 }
 #drawer .drawer-lang button:focus-visible,
 #drawer > .lang button:focus-visible {
-  outline: 2px solid var(--nx-accent, #B8501A);
+  outline: 2px solid var(--np-focus);
   outline-offset: 2px;
 }
 
