@@ -77,8 +77,8 @@
   });
 
   const copy={
-    el:{title:"Προαιρετικά στατιστικά χρήσης",body:"Με τη συγκατάθεσή σου, στέλνουμε ανώνυμα συμβάντα χρήσης στο PostHog (προβολή σελίδας, χρονόμετρο, συνεδρίες). Δεν στέλνουμε email, περιεχόμενο ημερολογίου ή κείμενο αναζήτησης και δεν συνδέουμε τα στατιστικά με τον λογαριασμό σου. Η καταγραφή συνεδριών είναι απενεργοποιημένη· μπορείς να αλλάξεις την επιλογή σου οποτεδήποτε.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Πολιτική απορρήτου"},
-    en:{title:"Optional usage analytics",body:"With your consent, we send anonymous usage events to PostHog (page views, timer, sessions). We do not send your email, diary content or search text, and analytics are not linked to your account. Session recording is disabled; you can change your choice at any time.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy policy"}
+    el:{title:"Προαιρετικά στατιστικά χρήσης",body:"Αν επιλέξεις «Αποδοχή», στέλνουμε ανώνυμα συμβάντα χρήσης στο PostHog (προβολή σελίδας, χρονόμετρο, συνεδρίες), όταν τα στατιστικά είναι ενεργά. Δεν στέλνουμε email, περιεχόμενο ημερολογίου ή κείμενο αναζήτησης και δεν συνδέουμε τα στατιστικά με τον λογαριασμό σου. Η καταγραφή συνεδριών είναι απενεργοποιημένη· μπορείς να αλλάξεις την επιλογή σου οποτεδήποτε.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Πολιτική απορρήτου"},
+    en:{title:"Optional usage analytics",body:"If you choose “Allow”, we send anonymous usage events to PostHog (page views, timer, sessions) while analytics are active. We do not send your email, diary content or search text, and analytics are not linked to your account. Session recording is disabled; you can change your choice at any time.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy policy"}
   };
   function language() {
     try { if(localStorage.getItem("nepsis-lang")==="en") return "en"; } catch (_) {}
@@ -93,7 +93,7 @@
     .nepsis-consent-panel p{margin:0;font-size:.9rem;line-height:1.55}
     .nepsis-consent-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:15px}
     .nepsis-consent-actions button,.nepsis-consent-settings{min-height:40px;padding:9px 15px;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
-    .nepsis-consent-actions .primary{background:#F0702A;border-color:#F0702A;color:#1d1d1f}
+    .nepsis-consent-actions .primary{background:#D97706;border-color:#D97706;color:#1d1d1f}
     .nepsis-consent-actions a{margin-left:auto;color:#B8501A;font-size:.85rem;text-underline-offset:3px}
     .nepsis-consent-actions button:focus-visible,.nepsis-consent-settings:focus-visible,.nepsis-consent-actions a:focus-visible,.nepsis-analytics-link:focus-visible{outline:3px solid #9A3F14;outline-offset:3px}
     .nepsis-consent-settings{display:none!important}
