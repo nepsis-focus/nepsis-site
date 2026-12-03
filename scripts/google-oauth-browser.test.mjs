@@ -48,6 +48,12 @@ async function openAccountEntry(page) {
     await headerSignIn.first().click();
     return;
   }
+  const dockAccount = page.locator('#wcDock [data-key="account"]');
+  if (await dockAccount.isVisible().catch(() => false)) {
+    await dockAccount.click();
+    await page.locator("#accModal.open").waitFor({ state: "visible", timeout: 5000 });
+    return;
+  }
   const menu = page.locator("#menuBtn");
   await menu.waitFor({ state: "visible", timeout: 20000 });
   await menu.click();
