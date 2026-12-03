@@ -25,18 +25,90 @@ html {
   --np-surface-muted: #F7F0E6;
   --np-text: #25211E;
   --np-muted: #6E655C;
+  --np-soft: #5A5148;
   --np-border: #EDE4D8;
   --np-glass: rgba(255, 253, 248, .88);
   --np-shadow: 0 18px 40px -28px rgba(126, 45, 10, .28);
-  /* Brand fill: warm copper #B8501A passes AA under white type (the bright #F08A24 sun does not). */
-  --np-accent: #B8501A;
-  --np-on-accent: #FFFFFF;
-  --np-accent-ink: #B8501A;
-  --np-accent-soft: rgba(184, 80, 26, .10);
-  --np-accent-border: rgba(184, 80, 26, .40);
-  --np-focus: #B8501A;
-  --np-scrim: rgba(0, 0, 0, .42);
+  --np-shadow-sm: 0 1px 2px rgba(37, 33, 30, .06);
+  --np-shadow-md: 0 18px 40px -28px rgba(126, 45, 10, .28);
+  --np-shadow-lg: 0 22px 44px -34px rgba(126, 45, 10, .42);
   --np-modal-shadow: 0 24px 70px -28px rgba(0, 0, 0, .28);
+
+  /* Bright brand fill with dark ink; text accents use deeper copper. */
+  --np-accent: #F0702A;
+  --np-accent-hover: #DB5F1D;
+  --np-on-accent: #2A1408;
+  --np-accent-ink: #B8501A;
+  --np-accent-soft: rgba(240, 112, 42, .12);
+  --np-accent-border: rgba(240, 112, 42, .38);
+  --np-focus: #B8501A;
+  --np-sun: #F08A24;
+  --np-whop: #D97706;
+  --np-scrim: rgba(0, 0, 0, .42);
+  --np-success: #4E8F6B;
+  --np-danger: #C2452D;
+  --np-warning: #D9A21B;
+
+  --np-stages: #FFE6CF;
+  --np-coach: #ECE5F8;
+  --np-library: #E1EEDA;
+  --np-diary: #F4EADB;
+  --np-community: #FBE1DC;
+  --np-exams: #FFF0B8;
+  --np-pause: #D9F0E6;
+  --np-plus: #FDEBD3;
+  --np-mine: #FFF1E3;
+  --np-highlight: #FFF8EC;
+
+  --np-stages-deep: #F4B27A;
+  --np-coach-deep: #A592D6;
+  --np-library-deep: #8DB37E;
+  --np-diary-deep: #C9A673;
+  --np-community-deep: #E88F83;
+  --np-exams-deep: #F0C94F;
+  --np-pause-deep: #6FBF9F;
+  --np-plus-deep: #E9A55A;
+
+  --np-font-sans: Nunito, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --np-font-serif: Literata, Georgia, "Times New Roman", serif;
+  --np-fs-xs: .75rem;
+  --np-fs-sm: .875rem;
+  --np-fs-base: 1rem;
+  --np-fs-md: 1.125rem;
+  --np-fs-lg: 1.375rem;
+  --np-fs-xl: 1.75rem;
+  --np-fs-2xl: 2.25rem;
+  --np-fs-display: clamp(2.6rem, 5.6vw, 4.25rem);
+  --np-lh-tight: 1.05;
+  --np-lh-body: 1.6;
+  --np-w-body: 400;
+  --np-w-medium: 700;
+  --np-w-bold: 800;
+  --np-w-black: 900;
+
+  --np-sp-1: 4px;
+  --np-sp-2: 8px;
+  --np-sp-3: 12px;
+  --np-sp-4: 16px;
+  --np-sp-5: 24px;
+  --np-sp-6: 32px;
+  --np-sp-7: 48px;
+  --np-sp-8: 64px;
+  --np-sp-9: 96px;
+
+  --np-r-sm: 12px;
+  --np-r-md: 16px;
+  --np-r-lg: 24px;
+  --np-r-xl: 32px;
+  --np-r-pill: 999px;
+  --np-page-width: 1180px;
+  --np-gutter: 20px;
+  --np-z-base: 0;
+  --np-z-dock: 60;
+  --np-z-header: 900;
+  --np-z-drawer: 1001;
+  --np-z-dialog: 1100;
+  --np-z-toast: 1200;
 
   /* Compatibility aliases for all existing page styles. */
   --bg: var(--np-canvas);
@@ -44,13 +116,14 @@ html {
   --fg: var(--np-text);
   --muted: var(--np-muted);
   --border: var(--np-border);
-  --orange: var(--np-accent);
+  --orange: var(--np-accent-ink);
   --ember: #a34726;
-  --sun: #dcaa54;
+  --sun: var(--np-sun);
   --green: #5d7864;
   --paper: var(--np-canvas);
   --ink: var(--np-text);
-  --grad: linear-gradient(120deg, #dcaa54 0%, #c4672e 55%, #a94d2e 100%);
+  --accent: var(--np-accent);
+  --grad: linear-gradient(120deg, var(--np-sun) 0%, #C4672E 55%, #A94D2E 100%);
   --theme-header-bg: var(--np-glass);
   --theme-surface: var(--np-surface-raised);
   --theme-surface-soft: var(--np-surface-muted);
@@ -81,7 +154,9 @@ html[data-theme="dark"] .coach-page { --surface: var(--np-surface); }
 body {
   color: var(--np-text);
   background-color: var(--np-canvas);
-  font-family: Nunito, ui-rounded, system-ui, sans-serif;
+  font-family: var(--np-font-sans);
+  font-size: var(--np-fs-base);
+  line-height: var(--np-lh-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -146,7 +221,9 @@ html body.home-page :is(.hero-country, .globe-drag-hint) {
 .primary:hover,
 .tool-button:hover:not(:disabled),
 .coach-btn:not(.coach-btn-secondary):hover {
-  filter: brightness(.94);
+  background: var(--np-accent-hover);
+  border-color: var(--np-accent-hover);
+  filter: none;
 }
 
 /* Reinforce keyboard focus even where a legacy component removes outlines. */
