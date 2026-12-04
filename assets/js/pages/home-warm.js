@@ -105,7 +105,7 @@
     const twoDaysAgo = shift(today, -2);
     let usedGrace = false;
     if (record.checkIns.includes(twoDaysAgo) && !record.graceDays.includes(previous)) {
-      const recentGrace = record.graceDays.some((day) => day >= shift(today, -6) && day < today);
+      const recentGrace = record.graceDays.some((day) => day >= shift(today, -7) && day < today);
       if (!recentGrace) {
         record.graceDays.push(previous);
         usedGrace = true;
