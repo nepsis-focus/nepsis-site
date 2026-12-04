@@ -210,24 +210,4 @@
   }
 })();
 
-/* Load the opt-in homepage demo and landing sections after the existing site scripts. */
-(function () {
-  if (!document.body.classList.contains("home-page")) return;
-  var source = document.currentScript;
-  var loader = document.createElement("script");
-  loader.src = new URL("landing-ideas-loader.js", source.src).href;
-  loader.defer = true;
-  document.body.appendChild(loader);
 
-  // Load the legacy product story only on the homepage variant that uses it.
-  // The current homepage has its own sections, so avoid fetching unused assets there.
-  if (document.getElementById("globe") && !document.getElementById("zero-friction")) {
-    var productStyles = document.createElement("link");
-    productStyles.rel = "stylesheet";
-    productStyles.href = new URL("../css/pages/home-product.css", source.src).href;
-    document.head.appendChild(productStyles);
-    var productScript = document.createElement("script");
-    productScript.src = new URL("home-product.js", source.src).href;
-    document.body.appendChild(productScript);
-  }
-})();
