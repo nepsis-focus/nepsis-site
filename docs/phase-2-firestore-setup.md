@@ -31,33 +31,41 @@ These rules rely on Firebase Authentication. They do not authenticate Supabase s
 
 ## 3. Bridge the existing Supabase login securely
 
-To preserve the current Google sign-in and avoid creating a second user account:
+The repository now includes a Supabase Edge Function at `supabase/functions/firebase-custom-token/index.ts`. It accepts a Supabase access token, verifies it with Supabase Auth, and signs a Firebase custom token whose Firebase UID is the verified Supabase user UUID.
 
-1. The browser sends the current Supabase access token to a trusted server endpoint over HTTPS.
-2. The server verifies that token with Supabase.
-3. The server maps the verified Supabase user to a stable Firebase UID.
-4. Using Firebase Admin SDK on the server only, it creates a Firebase custom token for that UID.
-5. The browser signs in to Firebase using that custom token.
-6. Firestore rules then enforce `request.auth.uid == uid`.
+Before deploying the function:
 
-The Firebase Admin service-account key must remain in server-side secret storage. Never commit it, put it in HTML/JavaScript, or send it in chat. Do not loosen Firestore rules to public access as a workaround.
+1. In Firebase Console, open **Project settings → Service accounts → Firebase Admin SDK**.
+2. Generate a new private key and download the JSON file for project `nepsis-d6371`.
+3. Do not open the file in a public place, upload it to GitHub, or send it in chat.
+4. In the Supabase Dashboard for project `nepsisProject`, open **Edge Functions → Secrets**.
+5. Add a secret named `FIREBASE_SERVICE_ACCOUNT_JSON`. Paste the entire contents of the downloaded JSON file as its value, then save.
+6. Deploy `firebase-custom-token` as an Edge Function with JWT verification enabled. The function independently verifies the supplied Supabase access token as well.
 
-## 4. Client adapter contract
+The function uses Web Crypto to sign the custom token. The private key remains on the server and is never included in the website bundle. It only accepts service-account JSON for the expected Firebase project.
 
-After the bridge and Firebase client are configured, expose this adapter:
+## 4. Client adapter and data isolation
 
-```js
-window.NepsisConsistencySync = {
-  async sync(record) {
-    // Ensure Firebase Authentication has a valid user session.
-    // Write record to users/{firebaseUser.uid}/consistency/current.
-  }
-};
-```
+The homepage loads `assets/js/consistency-firebase.js`. It uses the existing Supabase browser session and Firebase App/Auth/Firestore SDKs. Firebase Analytics is not initialized; PostHog remains the only analytics service.
 
-The tracker calls `sync(record)` after a successful local check-in when this adapter exists. A cloud-sync failure does not erase or block the local check-in. The adapter should also handle initial download and conflict resolution before enabling two-way sync; that merge behavior is not implemented yet.
+- Guests use `nepsis-consistency:v1` in localStorage.
+- Signed-in users use a separate key ending in their Supabase user UUID.
+- The server verifies the Supabase session before issuing a Firebase custom token.
+- The Firebase UID is the verified Supabase UUID, so Firestore rules can restrict each user to their own record.
+- On first sign-in, guest and account-local records are merged with the cloud record. Check-in dates and grace days are unioned, duplicate dates are removed, and check-ins take precedence over grace days. The guest key is removed only after the merged record has been written successfully to Firestore.
+- When a user signs out, the tracker returns to the guest key. Account-specific records remain isolated under that user's local key.
+- A cloud failure never blocks the local check-in. The adapter retries on a later sign-in or check-in.
 
-## 5. Record format
+The merge policy preserves the greatest recorded `longestStreak` value from the merged records. This is a continuity-oriented merge, not a way to recompute historical streaks from partial device data.
+
+## 5. Firestore rules
+
+The root-level `firestore.rules` file permits a signed-in Firebase user to read and write only their own `/users/{uid}/consistency/current` document. All other documents remain denied.
+
+Deploy the rules in Firebase Console under **Firestore Database → Rules**, using the exact contents of the repository's `firestore.rules` file. Keep the current default-deny rules until the custom-token bridge and client adapter are ready to test. Do not loosen rules to public access.
+
+
+## 6. Record format
 
 ```json
 {
