@@ -63,10 +63,11 @@ body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
 .wc-app.is-running .wc-tile { box-shadow: 0 6px 14px -8px rgba(40, 20, 10, .55), 0 0 0 2px rgba(240, 112, 42, .35), inset 0 1px 0 rgba(255, 255, 255, .45); }
 /* Phones: smaller tiles, no labels. */
 @media (max-width: 899px) {
-  .wc-dock { gap: 4px; padding: 6px 8px 5px; border-radius: 19px; }
-  .wc-app { padding: 0; transform: none; }
-  .wc-tile { width: 38px; height: 38px; border-radius: 11px; }
-  .wc-tile svg { width: 21px; height: 21px; }
+  .wc-dock { gap: 3px; padding: 6px 8px 5px; border-radius: 19px; }
+  .wc-app { padding: 0; transform: none; min-width: 0; }
+  /* All ten tiles fit the screen width: each tile takes an equal share of the room left after the gaps and padding. */
+  .wc-tile { width: clamp(26px, calc((100vw - 64px) / 10), 38px); height: clamp(26px, calc((100vw - 64px) / 10), 38px); border-radius: 11px; }
+  .wc-tile svg { width: 56%; height: 56%; }
   .wc-label { display: none; }
   .wc-app[aria-current="page"] .wc-label, .wc-app.is-running .wc-label { display: block; opacity: 1; transform: translate(-50%, 0); font-size: .66rem; }
   :root {
@@ -82,12 +83,7 @@ body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
 @media (max-width: 899px) {
   body.wc-has-dock .mobile-cta { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
 }
-/* Very narrow phones (320px): tiles shrink so the eight fit inside the screen. */
-@media (max-width: 359px) {
-  .wc-dock { gap: 3px; padding: 6px 6px 5px; }
-  .wc-tile { width: 32px; height: 32px; border-radius: 10px; }
-  .wc-tile svg { width: 18px; height: 18px; }
-}
+
 
 /* Keyboard focus and in-page anchors scroll the target clear of the sticky header and the dock. */
 html:has(body.wc-has-dock) {
@@ -96,9 +92,8 @@ html:has(body.wc-has-dock) {
 }
 html:has(body.wc-has-dock) { scroll-padding-bottom: calc(var(--wc-end-clearance, 152px) + 16px); }
 
-/* Allow the app bar to scroll horizontally on narrow screens as sections grow. */
+/* Phones: the dock fits the screen and does not scroll sideways (no clipped tiles). */
 @media (max-width: 599px) {
-  .wc-dock { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; }
-  .wc-dock::-webkit-scrollbar { display: none; }
-  .wc-app { flex: 0 0 auto; }
+  .wc-dock { justify-content: space-between; }
+  .wc-app { flex: 0 1 auto; }
 }

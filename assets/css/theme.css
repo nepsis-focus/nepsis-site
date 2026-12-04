@@ -344,3 +344,9 @@ html[data-theme="dark"] .danger {
     transition-delay: 0s !important;
   }
 }
+
+/* Highlighted heading words use the deep copper, not the bright orange fill: bright orange text fails contrast on cream. */
+html body :is(h1 em, h2 em, .hero h1 em, .intro h1 em, .wp-head h1 em, .cm-hero h1 em) {
+  color: var(--np-accent-ink) !important;
+  -webkit-text-fill-color: var(--np-accent-ink) !important;
+}

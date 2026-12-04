@@ -47,7 +47,7 @@ body.wp--info      { --wp-tint: var(--np-surface-muted); }
 
 body.wp main { background: transparent !important; }
 body.wp :is(h1, h2, h3, h4) { color: var(--wp-ink); }
-body.wp main em { font-family: Literata, Georgia, serif; font-style: italic; font-weight: 500; color: var(--wp-accent); letter-spacing: -.02em; }
+body.wp main em { font-family: Literata, Georgia, serif; font-style: italic; font-weight: 500; color: var(--wp-accent-ink); letter-spacing: -.02em; }
 body.wp a:not([class]) { color: var(--wp-accent); }
 body.wp ::selection { background: #FFE6CF; color: var(--wp-ink); }
 
@@ -127,7 +127,7 @@ body.wp .wp-head h1 em {
   font-size: .8em;
   line-height: 1.08;
   letter-spacing: -.035em !important;
-  color: var(--wp-accent) !important;
+  color: var(--wp-accent-ink) !important;
   background: none !important;
   -webkit-text-fill-color: currentColor;
 }

@@ -163,81 +163,22 @@ body.practice-page #drawer #drawerAccBtn {
 
 /* Light Apple-style surface. Dark mode keeps its own tokens.
    Colour, type, radius and shadow only — no layout or behaviour hooks. */
-html:not([data-theme="dark"]) {
-  --bg: #ffffff;
-  --fg: #1d1d1f;
-  --card: #ffffff;
-  --muted: #6e6e73;
-  --border: rgba(0, 0, 0, .08);
-  --orange: #F0702A;
-  --ember: #9A3F14;
-  --paper: #ffffff;
-  --ink: #1d1d1f;
-}
-html:not([data-theme="dark"]) body {
-  background: #fff;
-  color: #1d1d1f;
-  font-family: Nunito, ui-rounded, system-ui, sans-serif;
-  letter-spacing: -.011em;
-}
-html:not([data-theme="dark"]) :is(h1, .page-heading h1, .intro h1, .hero h1) {
-  color: #1d1d1f;
-  font-weight: 640;
-  letter-spacing: -.035em;
-  line-height: 1.05;
-}
-html:not([data-theme="dark"]) :is(h2, .section-title) {
-  color: #1d1d1f;
-  font-weight: 640;
-  letter-spacing: -.028em;
-}
-html:not([data-theme="dark"]) :is(h1 em, .hero h1 em, .intro h1 em) {
-  color: #9A3F14;
-  -webkit-text-fill-color: #9A3F14;
-  background: none;
-}
-html:not([data-theme="dark"]) :is(.muted, .page-heading p, .intro p, .hero p.lead, .head p, footer) {
-  color: #6e6e73;
-}
-html:not([data-theme="dark"]) :is(.eyebrow, .section-kicker) { color: #9A3F14; }
-html:not([data-theme="dark"]) body:not(.coach-page) :is(header.top, body > header, body > .wrap > header) {
-  background: rgba(255, 255, 255, .84);
-  border-bottom: 1px solid rgba(0, 0, 0, .08);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-}
-html:not([data-theme="dark"]) :is(.logo, header .logo) { color: #1d1d1f; letter-spacing: -.04em; }
-html:not([data-theme="dark"]) :is(.btn-primary, .primary, .tool-button, .acc-email-send, .email-submit, .nepsis-consent-actions .primary, .home-product-button, .mobile-start a, .exam-actions .btn, .cta .btn, .tip-action .btn, a.btn:not(.btn-ghost):not(.btn-secondary):not(.secondary):not(.acc-google)) {
-  background: #F0702A !important;
-  border-color: #F0702A !important;
-  color: #1d1d1f !important;
-  border-radius: 980px;
-  box-shadow: none;
-  font-weight: 600;
-}
-html:not([data-theme="dark"]) :is(.btn-primary, .primary, .tool-button, .acc-email-send, .home-product-button, .mobile-start a, .exam-actions .btn, .cta .btn, .tip-action .btn, a.btn:not(.btn-ghost):not(.btn-secondary):not(.secondary):not(.acc-google)):hover {
-  background: #e26520 !important;
-  color: #1d1d1f !important;
-  filter: none;
-}
+
+
+
+
+
+
+
+
+
+
+
 /* Text/links on orange need AA — use darker ink, not #F0702A fill as text. */
-html:not([data-theme="dark"]) {
-  --np-accent-ink: #B8501A;
-  --ember: #B8501A;
-}
-html:not([data-theme="dark"]) :is(.eyebrow, .section-kicker, .home-product-eyebrow, .home-product-more, .home-product-privacy-link, .home-link-arrow) {
-  color: #B8501A !important;
-}
-html:not([data-theme="dark"]) main a:not(.btn):not(.coach-btn):not(.btn-primary):not(.btn-ghost):not(.primary):not(.secondary):not(.logo):not(.back):not(.filter):not(.home-link):not(.nav-home-back):not(.home-product-button):not(.home-product-links a):not(.acc-btn):not(.account-btn) {
-  color: #B8501A;
-}
-html:not([data-theme="dark"]) body.practice-page .btn-primary,
-html:not([data-theme="dark"]) body.practice-page .stage .start.btn-primary,
-html:not([data-theme="dark"]) body.practice-page .btn.btn-primary {
-  color: #1d1d1f !important;
-  background: #F0702A !important;
-  border-color: #F0702A !important;
-}
+
+
+
+
 /* Hamburger → ✕ when the drawer is open. */
 .menu-btn {
   display: inline-flex !important;
@@ -289,99 +230,28 @@ html:not([data-theme="dark"]) body.practice-page .btn.btn-primary {
   line-height: 1;
   color: inherit;
 }
-html:not([data-theme="dark"]) :is(.btn-ghost, .secondary, .acc-google, .account-card .google, a.back, .filter, .nav-home-back) {
-  background: #fff;
-  color: #1d1d1f;
-  border: 1px solid rgba(0, 0, 0, .12);
-  border-radius: 980px;
-  box-shadow: none;
-}
-html:not([data-theme="dark"]) .lang button.active,
-html:not([data-theme="dark"]) header button.active:not(.menu-btn):not(.theme-toggle):not(.close),
-html:not([data-theme="dark"]) .coach-lang button[aria-pressed="true"] {
-  background: #F0702A !important;
-  color: #1d1d1f !important;
-  border-color: #F0702A !important;
-}
-html:not([data-theme="dark"]) :is(.card, .panel, .stat, .info-card, .step-card, .tool-panel, .entry, .room, .tip, .welcome, .account-card, .acc-card, .cmp, .bento-card, .inside-nepsis-card) {
-  background: #fff;
-  color: #1d1d1f;
-  border-color: transparent;
-  border-radius: 26px;
-  box-shadow: none;
-}
+
+
+
 /* Interactive surfaces keep a soft frame; marketing blocks sit on the page. */
-html:not([data-theme="dark"]) :is(.account-card, .acc-card, .tool-panel, .sub-card, .nepsis-consent-panel) {
-  border-color: rgba(0, 0, 0, .08);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, .05);
-}
-html:not([data-theme="dark"]) :is(.stat, .panel, .welcome, .bento-card, .inside-nepsis-card, .cmp, .info-card, .step-card, .tip, .entry, .room) {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  padding-inline: 0;
-}
-html:not([data-theme="dark"]) :is(.stat, .panel, .welcome, .tool-panel) {
-  background: #f5f5f7;
-  border-radius: 26px;
-  padding: 22px 24px;
-}
-html:not([data-theme="dark"]) .cmp.on { border-color: rgba(240, 112, 42, .45); }
-html:not([data-theme="dark"]) :is(.goal-row, .history-row, .routine-row, .diary-row, .week-metric, .award, .research-panel) {
-  background: #fff;
-  border-color: rgba(0, 0, 0, .08);
-}
-html:not([data-theme="dark"]) :is(.result, .next, .privacy, .welcome) {
-  background: #f5f5f7;
-  color: #1d1d1f;
-}
-html:not([data-theme="dark"]) .next p,
-html:not([data-theme="dark"]) .next .eyebrow { color: #6e6e73; }
-html:not([data-theme="dark"]) .result .big { color: #1d1d1f; }
-html:not([data-theme="dark"]) #drawer.drawer {
-  background: #fff;
-  color: #1d1d1f;
-  box-shadow: -24px 0 64px rgba(0, 0, 0, .08);
-}
-html:not([data-theme="dark"]) :is(input, textarea, select, .tool-input, .tool-textarea, .acc-email) {
-  background: #fff;
-  color: #1d1d1f;
-  border-color: rgba(0, 0, 0, .12);
-}
-html:not([data-theme="dark"]) .nepsis-consent-panel,
-html:not([data-theme="dark"]) .nepsis-consent-settings {
-  background: #fff;
-  color: #1d1d1f;
-  border-color: rgba(0, 0, 0, .08);
-}
-html:not([data-theme="dark"]) body.practice-page,
-html:not([data-theme="dark"]) body.my-nepsis-dashboard,
-html:not([data-theme="dark"]) body.home-page {
-  background: #fff;
-  color: #1d1d1f;
-}
-html:not([data-theme="dark"]) body.practice-page .stage,
-html:not([data-theme="dark"]) body.practice-page .daily-challenge,
-html:not([data-theme="dark"]) body.practice-page .knowledge-note {
-  background: #f5f5f7;
-  border-color: transparent;
-  border-radius: 26px;
-  box-shadow: none;
-}
-html:not([data-theme="dark"]) body.practice-page .btn { border-radius: 980px; }
-html:not([data-theme="dark"]) body.practice-page .btn-primary {
-  background: #F0702A;
-  color: #1d1d1f;
-  border-color: #F0702A;
-}
-html:not([data-theme="dark"]) .calendar :is(span, .day):not(.active):not(.strong):not(.lvl1):not(.lvl2):not(.lvl3):not(.lvl4) {
-  background: #f5f5f7;
-  color: #6e6e73;
-}
-html:not([data-theme="dark"]) .calendar .strong { background: #F0702A; color: #1d1d1f; }
-html:not([data-theme="dark"]) :is(a, button, input, textarea, select, summary):focus-visible {
-  outline-color: #9A3F14;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Phone layout: readable type, 44px targets, safe areas, no sideways scroll. */
 @media (max-width: 430px) {
