@@ -28,7 +28,8 @@ try {
   await page.waitForFunction(() => document.getElementById("accModal")?.classList.contains("open"));
   assert.equal(await page.locator("#accScrim").evaluate(el => el.classList.contains("open")), true,
     "profile navigation should open the page's full sign-in modal and backdrop");
-  await page.locator("#accClose").click();
+  await page.locator("#accModal .wc-red").click();
+  await page.waitForFunction(() => !document.getElementById("accModal")?.classList.contains("open"));
 
   await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
   assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
