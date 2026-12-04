@@ -105,3 +105,9 @@
 @media (prefers-reduced-motion: reduce) {
   .stage-picker__button { transition: none; }
 }
+
+/* Keep the duration controls above the shared 44px mobile button baseline. */
+html body #stagePicker .stage-picker__button {
+  min-width: 76px;
+  min-height: 56px;
+}
