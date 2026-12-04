@@ -37,7 +37,7 @@ Student credentials are sent only in the POST request body. They are not written
 
 After the Render API and Cloudflare Worker are both live, verify:
 
-- `GET https://<worker-host>/health` returns `configured: true`.
+- `GET https://<worker-host>/health` with the request header `Origin: https://nepsis-focus.github.io` returns `configured: true`.
 - An OPTIONS preflight from `https://nepsis-focus.github.io` succeeds.
 - An invalid test login returns a clean 401 and no credentials appear in Render logs.
 - The API does not emit calls to `logs.unistudents.app`.
