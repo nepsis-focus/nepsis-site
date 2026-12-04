@@ -7,6 +7,7 @@ COPY vendor/unistudents-api/ /app/
 # Replace the upstream telemetry logger and broad CORS configuration.
 COPY services/unistudents-api/Logger.java /app/src/main/java/com/unistudents/api/common/Logger.java
 COPY services/unistudents-api/RestConfig.java /app/src/main/java/com/unistudents/api/components/RestConfig.java
+COPY services/unistudents-api/ProxySecretFilter.java /app/src/main/java/com/unistudents/api/components/ProxySecretFilter.java
 
 # Avoid printing exception traces that could contain student-specific request data.
 RUN sed -i '/^[[:space:]]*th\.printStackTrace();/d; /^[[:space:]]*e\.printStackTrace();/d' \
