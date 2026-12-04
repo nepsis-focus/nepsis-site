@@ -2,9 +2,9 @@
 
 ## Current implementation status
 
-The homepage tracker is guest-first and currently stores its record in browser `localStorage` under `nepsis-consistency:v1`. It supports a daily check-in, streak display, one grace day in a rolling seven-day period, and 3 / 7 / 14 / 30-day milestones.
+The homepage tracker is guest-first and supports a daily check-in, streak display, one grace day in a rolling seven-day period, and 3 / 7 / 14 / 30-day milestones. The branch now includes the Firebase client adapter and the Supabase custom-token Edge Function source.
 
-Firestore sync is **not active yet**. The existing Nepsis sign-in uses Supabase Google OAuth. A Supabase access token is not automatically a Firebase Authentication token, so the browser must not write to Firestore using the Supabase user ID as if it were authenticated by Firebase.
+Cloud sync is **not active yet**. The Edge Function has not been deployed, its Firebase service-account secret has not been added, and the Firestore rules have not been applied. The existing Nepsis sign-in remains Supabase Google OAuth. A Supabase access token is not itself a Firebase Authentication token, so the browser must not write to Firestore until the trusted bridge is deployed and tested.
 
 ## 1. Create and enable Firestore
 
@@ -16,18 +16,12 @@ Firestore sync is **not active yet**. The existing Nepsis sign-in uses Supabase 
 6. Keep the Firebase Web App configuration available for the client integration. The web config is public configuration, not a service-account credential.
 7. Use only the Firebase App, Auth, and Firestore SDK modules in the browser. Do not initialize Firebase Analytics; PostHog remains the site's analytics system.
 
-## 2. Deploy the rules
+## 2. Keep Firestore locked during setup
 
-Deploy the root-level `firestore.rules` file from this repository:
+Leave the current default-deny Firestore rules in place until the custom-token bridge is deployed and the client adapter is ready for testing. Do not enable public read or write access.
 
-```bash
-firebase deploy --only firestore:rules
-```
+The rules in the repository are intended to be applied only after the server-side bridge is configured. They allow a signed-in Firebase user to read and write only their own `/users/{uid}/consistency/current` document.
 
-The rules permit a signed-in Firebase user to read and write only their own
-`/users/{uid}/consistency/current` document. All other documents remain denied.
-
-These rules rely on Firebase Authentication. They do not authenticate Supabase sessions by themselves.
 
 ## 3. Bridge the existing Supabase login securely
 
@@ -58,11 +52,9 @@ The homepage loads `assets/js/consistency-firebase.js`. It uses the existing Sup
 
 The merge policy preserves the greatest recorded `longestStreak` value from the merged records. This is a continuity-oriented merge, not a way to recompute historical streaks from partial device data.
 
-## 5. Firestore rules
+## 5. Apply the Firestore rules after bridge setup
 
-The root-level `firestore.rules` file permits a signed-in Firebase user to read and write only their own `/users/{uid}/consistency/current` document. All other documents remain denied.
-
-Deploy the rules in Firebase Console under **Firestore Database → Rules**, using the exact contents of the repository's `firestore.rules` file. Keep the current default-deny rules until the custom-token bridge and client adapter are ready to test. Do not loosen rules to public access.
+After the Edge Function is deployed and the client integration has been verified in the preview, open **Firebase Console → Firestore Database → Rules** and replace the rules with the exact contents of the repository's root-level `firestore.rules` file. Do not apply permissive rules as a workaround.
 
 
 ## 6. Record format
@@ -81,8 +73,9 @@ Dates use local calendar dates in `YYYY-MM-DD` format. A grace day is automatica
 
 ## Before enabling sync
 
-- Add the Firebase Web App config through the site's existing configuration strategy.
-- Implement and deploy the Supabase-to-Firebase custom-token bridge.
-- Implement Firebase client sign-in and the adapter above.
-- Test guest mode, signed-in mode, account switching, offline behavior, and deletion.
-- Decide how guest records are merged when a visitor signs in.
+- Add `FIREBASE_SERVICE_ACCOUNT_JSON` to Supabase Edge Function Secrets without exposing it.
+- Deploy the custom-token Edge Function with JWT verification enabled.
+- Apply the restrictive Firestore rules.
+- Test guest mode, signed-in mode, account switching, guest-to-account merge, offline behavior, and sign-out.
+- Confirm that PostHog remains the only analytics service.
+- Do not merge the PR until all tests pass.
