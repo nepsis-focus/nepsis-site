@@ -56,7 +56,16 @@ function writeLocal(key, record) {
   catch { return false; }
 }
 function userStorageKey(uid) { return GUEST_KEY + ":user:" + uid; }
-function storageKey() { return state.uid ? userStorageKey(state.uid) : GUEST_KEY; }
+function storedSupabaseUid() {
+  try {
+    const session = JSON.parse(localStorage.getItem("sb-emhukqvetlhjgadgskbl-auth-token") || "null");
+    return typeof session?.user?.id === "string" ? session.user.id : null;
+  } catch { return null; }
+}
+function storageKey() {
+  const uid = storedSupabaseUid() || state.uid || state.session?.user?.id;
+  return uid ? userStorageKey(uid) : GUEST_KEY;
+}
 function announceUpdate() {
   window.dispatchEvent(new CustomEvent("nepsis:consistency-updated"));
 }
