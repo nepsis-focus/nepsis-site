@@ -8,5 +8,5 @@ name = "STUDENT_PORTAL_LIMITER"
 namespace_id = "620261205"
 
   [ratelimits.simple]
-  limit = 10
+  limit = 20
   period = 60
