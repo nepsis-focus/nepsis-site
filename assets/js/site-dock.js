@@ -32,7 +32,10 @@
     if (isButton) el.type = "button";
     else {
       el.href = new URL(app.href, SITE_ROOT).href;
-      if (app.href.replace(/\.html$/, "") === here) el.setAttribute("aria-current", "page");
+      const target = new URL(app.href, SITE_ROOT);
+      const targetPage = (target.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+      const isProgressAnchor = app.key === "stages" && here === "practice" && location.hash === "#progress";
+      if (targetPage === here && !isProgressAnchor && (!target.hash || location.hash === target.hash)) el.setAttribute("aria-current", "page");
     }
     el.className = "wc-app";
     el.dataset.key = app.key;
