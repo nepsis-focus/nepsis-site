@@ -26,6 +26,7 @@
 (() => {
   "use strict";
   const KEY = "nepsis-consistency:v1";
+  const storageKey = () => window.NepsisConsistencySync?.storageKey?.() || KEY;
   const MILESTONES = [3, 7, 14, 30];
   const root = document.documentElement;
   const lang = () => root.lang === "en" ? "en" : "el";
@@ -65,7 +66,7 @@
   }
   function read() {
     try {
-      const value = JSON.parse(localStorage.getItem(KEY) || "null");
+      const value = JSON.parse(localStorage.getItem(storageKey()) || "null");
       if (!value || !Array.isArray(value.checkIns) || !Array.isArray(value.graceDays)) return emptyRecord();
       const checkIns = [...new Set(value.checkIns.filter(isDateKey))].sort();
       const graceDays = [...new Set(value.graceDays.filter(isDateKey))]
@@ -157,7 +158,7 @@
     const button = document.getElementById("consistencyCheckIn");
     button?.addEventListener("click", () => {
       const result = recordCheckIn(read(), dateKey(new Date()));
-      try { localStorage.setItem(KEY, JSON.stringify(result.record)); }
+      try { localStorage.setItem(storageKey(), JSON.stringify(result.record)); }
       catch (error) {
         const status = document.getElementById("consistencyStatus");
         if (status) status.textContent = lang() === "el" ? "Δεν ήταν δυνατή η αποθήκευση σε αυτή τη συσκευή." : "This check-in could not be saved on this device.";
@@ -184,7 +185,9 @@
     else main.appendChild(section);
     render();
     document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click", render));
-    window.addEventListener("storage", (event) => { if (!event.key || event.key === KEY) render(); });
+    window.addEventListener("storage", (event) => { if (!event.key || event.key === KEY || event.key.startsWith(KEY + ":user:")) render(); });
+    window.addEventListener("nepsis:consistency-updated", render);
+    window.addEventListener("nepsis:consistency-sync-ready", render);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
