@@ -22,7 +22,8 @@
 
   const dock = document.createElement("nav");
   dock.id = "wcDock";
-  dock.className = "wc-dock";\n  dock.setAttribute("role", "navigation");
+  dock.className = "wc-dock";
+  dock.setAttribute("role", "navigation");
   document.body.append(dock);
   document.body.classList.add("wc-has-dock");
 
