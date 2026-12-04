@@ -19,6 +19,17 @@ try {
   assert.equal(dockItems, 4, "bottom navigation should contain four primary destinations");
   assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 5, "all five standard stages should be selectable");
 
+  const firstStageButton = page.locator("#stagePicker .stage-picker__button").first();
+  const stageButtonBox = await firstStageButton.boundingBox();
+  assert.ok(stageButtonBox && stageButtonBox.width >= 68 && stageButtonBox.height >= 54,
+    "stage duration controls should remain large and easy to tap on mobile");
+
+  await page.locator('#wcDock [data-key="account"]').click();
+  await page.waitForFunction(() => document.getElementById("accModal")?.classList.contains("open"));
+  assert.equal(await page.locator("#accScrim").evaluate(el => el.classList.contains("open")), true,
+    "profile navigation should open the page's full sign-in modal and backdrop");
+  await page.locator("#accClose").click();
+
   await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
   assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
   assert.equal(await page.locator("#stage-5").isVisible(), false, "unselected timer cards should be hidden");
