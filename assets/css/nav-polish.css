@@ -600,14 +600,14 @@ html body :is(header.top, body > header, body > .wrap > header, header.coach-hea
     background: #4f9a5a;
     box-shadow: 0 0 0 2px #fff;
   }
-  html body header #nepsis-auth-state { display: none !important; }
+  html body header #nepsis-auth-state { display: none ; }
 }
 /* The closed menu drawer sits just off-screen to the right, but its wide
    shadow leaked a faint grey strip down the right edge of the page. */
 html body #drawer:not(.open),
 html body .nepsis-site-drawer:not(.open) {
-  box-shadow: none !important;
-  border-left-color: transparent !important;
+  box-shadow: none ;
+  border-left-color: transparent ;
 }
 
 
@@ -620,7 +620,7 @@ html body .nepsis-site-drawer:not(.open) {
   align-items: center;
   min-height: 48px;
   margin: 0;
-  margin-left: 0 !important;
+  margin-left: 0 ;
   padding: 10px 14px;
   border: 0;
   border-left: 0;
@@ -682,9 +682,9 @@ html body .nepsis-site-drawer:not(.open) {
    It keeps its slide-out animation: visibility flips after the transform finishes. */
 html body :is(#drawer, .nepsis-site-drawer):not(.open) {
   visibility: hidden;
-  transition: transform .25s ease, visibility 0s linear .26s !important;
+  transition: transform .25s ease, visibility 0s linear .26s ;
 }
-html body :is(#drawer, .nepsis-site-drawer).open { visibility: visible; transition: transform .25s ease, visibility 0s !important; }
+html body :is(#drawer, .nepsis-site-drawer).open { visibility: visible; transition: transform .25s ease, visibility 0s ; }
 @media (prefers-reduced-motion: reduce) {
   html body :is(#drawer, .nepsis-site-drawer):not(.open) { transition: none !important; }
 }
@@ -694,5 +694,5 @@ html body .modal[aria-hidden="true"]:not(.open) { visibility: hidden; }
 
 /* Account / sign-in controls that stay visible on phones are at least 40px tall. */
 @media (max-width: 899px) {
-  html body :is(#accBtn, #accountBtn, #communityAccountBtn, .acc-btn, .account-btn) { min-height: 40px !important; min-width: 40px; box-sizing: border-box; }
+  html body :is(#accBtn, #accountBtn, #communityAccountBtn, .acc-btn, .account-btn) { min-height: 40px ; min-width: 40px; box-sizing: border-box; }
 }

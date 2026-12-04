@@ -81,7 +81,7 @@ body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
 }
 /* The homepage's sticky start button sits above the dock on phones. */
 @media (max-width: 899px) {
-  body.wc-has-dock .mobile-cta { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  body.wc-has-dock .mobile-cta { bottom: calc(84px + env(safe-area-inset-bottom)) ; }
 }
 
 
