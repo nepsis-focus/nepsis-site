@@ -46,7 +46,7 @@ export default {
     }
 
     if (url.pathname === "/health" && request.method === "GET") {
-      return json({ ok: true, configured: Boolean(env.API_ORIGIN) }, 200, headers);
+      return json({ ok: true, configured: Boolean(env.API_ORIGIN && env.API_PROXY_SECRET && env.API_PROXY_SECRET.length >= 32) }, 200, headers);
     }
 
     if (request.method !== "POST") {
@@ -84,6 +84,10 @@ export default {
       return json({ error: "invalid_credentials_shape" }, 400, headers);
     }
 
+    if (!env.API_PROXY_SECRET || env.API_PROXY_SECRET.length < 32) {
+      return json({ error: "proxy_secret_not_configured" }, 503, headers);
+    }
+
     let apiOrigin;
     try {
       apiOrigin = new URL(env.API_ORIGIN);
@@ -102,7 +106,8 @@ export default {
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json",
-          "Origin": origin
+          "Origin": origin,
+          "X-Nepsis-Proxy-Secret": env.API_PROXY_SECRET
         },
         body: JSON.stringify({
           username: credentials.username.trim(),
