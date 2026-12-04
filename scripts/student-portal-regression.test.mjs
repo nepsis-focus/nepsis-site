@@ -43,7 +43,7 @@ test("Cloudflare proxy validates origin, institutions, payload, shared secret an
   for (const expected of [
     'https://nepsis-focus.github.io', "ALLOWED_UNIVERSITIES", "rawBody.length > 16384",
     "API_PROXY_SECRET", "X-Nepsis-Proxy-Secret", "STUDENT_PORTAL_LIMITER.limit",
-    "CF-Connecting-IP", 'status: 429', 'new URL("/api/student/" + match[1], apiOrigin)'
+    "CF-Connecting-IP", 'rate_limited', '}, 429,', 'new URL("/api/student/" + match[1], apiOrigin)'
   ]) assert.ok(worker.includes(expected), `missing Worker protection: ${expected}`);
   assert.ok(!worker.includes("nepsis-corp.workers.dev"));
   for (const expected of ['name = "STUDENT_PORTAL_LIMITER"', 'limit = 20', 'period = 60']) {
