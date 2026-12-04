@@ -217,7 +217,7 @@
     results.replaceChildren();
 
     var controller = new AbortController();
-    var timeout = window.setTimeout(function () { controller.abort(); }, 45000);
+    var timeout = window.setTimeout(function () { controller.abort(); }, 120000);
 
     try {
       var endpoint = config.apiBaseUrl.replace(/\/+$/, "") + "/api/student/" + encodeURIComponent(selectedUniversity);
