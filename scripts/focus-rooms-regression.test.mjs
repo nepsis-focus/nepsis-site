@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [migration, page, logic, dock, navigation, serviceWorker] = await Promise.all([
+const [migration, page, logic, dock, navigation, serviceWorker, practicePage] = await Promise.all([
   read("supabase/migrations/20261203010000_focus_rooms.sql"),
   read("focus-rooms.html"),
   read("assets/js/pages/focus-rooms.js"),
   read("assets/js/site-dock.js"),
   read("assets/js/site-navigation.js"),
-  read("sw.js")
+  read("sw.js"),
+  read("practice.html")
 ]);
 
 test("Focus Rooms are server-authoritative and require an authenticated account", () => {
