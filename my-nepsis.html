@@ -28,6 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/my-nepsis.css">
+<link rel="stylesheet" href="assets/css/student-portal.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/theme.css">
 
@@ -199,6 +200,63 @@
   <p class="tool-intro" data-el="Μικρές αναγνωρίσεις για την προσπάθεια, τη συνέπεια και την επιστροφή σου — όχι μόνο για τα λεπτά." data-en="Small recognitions for effort, consistency and coming back — not only for minutes.">Μικρές αναγνωρίσεις για την προσπάθεια, τη συνέπεια και την επιστροφή σου — όχι μόνο για τα λεπτά.</p>
   <div class="badge-grid" id="badgeGrid" aria-live="polite"></div>
  </article>
+
+ <article class="tool-panel student-portal-card" id="studentPortal" aria-labelledby="studentPortalTitle">
+  <div class="student-portal-heading">
+   <div>
+    <div class="section-kicker" data-el="ΑΚΑΔΗΜΑΪΚΟΣ ΧΩΡΟΣ" data-en="ACADEMIC SPACE">ΑΚΑΔΗΜΑΪΚΟΣ ΧΩΡΟΣ</div>
+    <h2 id="studentPortalTitle" data-el="Φοιτητική Πύλη" data-en="Student Portal">Φοιτητική Πύλη</h2>
+    <p class="tool-intro" data-el="Δες τη φοιτητική σου εικόνα από το πανεπιστημιακό σύστημα, χωρίς να συνδέσεις τον ακαδημαϊκό σου λογαριασμό με το Nepsis." data-en="View your academic information from your university system without linking your academic account to Nepsis.">Δες τη φοιτητική σου εικόνα από το πανεπιστημιακό σύστημα, χωρίς να συνδέσεις τον ακαδημαϊκό σου λογαριασμό με το Nepsis.</p>
+   </div>
+   <span class="student-portal-mark" aria-hidden="true">Π</span>
+  </div>
+  <div class="student-portal-layout">
+   <form id="studentPortalForm" class="student-portal-form" autocomplete="off">
+    <label class="field-label" for="studentUniversity" data-el="Πανεπιστήμιο" data-en="University">Πανεπιστήμιο</label>
+    <select class="tool-input" id="studentUniversity" name="university" required>
+     <option value="" data-el="Επίλεξε ίδρυμα" data-en="Choose your institution">Επίλεξε ίδρυμα</option>
+     <option value="aspete" data-el="Α.Σ.ΠΑΙ.Τ.Ε." data-en="ASPETE">Α.Σ.ΠΑΙ.Τ.Ε.</option>
+     <option value="auth" data-el="Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης" data-en="Aristotle University of Thessaloniki">Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης</option>
+     <option value="aua" data-el="Γεωπονικό Πανεπιστήμιο Αθηνών" data-en="Agricultural University of Athens">Γεωπονικό Πανεπιστήμιο Αθηνών</option>
+     <option value="duth" data-el="Δημοκρίτειο Πανεπιστήμιο Θράκης" data-en="Democritus University of Thrace">Δημοκρίτειο Πανεπιστήμιο Θράκης</option>
+     <option value="ihu" data-el="Διεθνές Πανεπιστήμιο Ελλάδος" data-en="International Hellenic University">Διεθνές Πανεπιστήμιο Ελλάδος</option>
+     <option value="ntua" data-el="Εθνικό Μετσόβιο Πολυτεχνείο" data-en="National Technical University of Athens">Εθνικό Μετσόβιο Πολυτεχνείο</option>
+     <option value="uoa" data-el="Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών" data-en="National and Kapodistrian University of Athens">Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών</option>
+     <option value="hmu" data-el="Ελληνικό Μεσογειακό Πανεπιστήμιο" data-en="Hellenic Mediterranean University">Ελληνικό Μεσογειακό Πανεπιστήμιο</option>
+     <option value="ionio" data-el="Ιόνιο Πανεπιστήμιο" data-en="Ionian University">Ιόνιο Πανεπιστήμιο</option>
+     <option value="aueb" data-el="Οικονομικό Πανεπιστήμιο Αθηνών" data-en="Athens University of Economics and Business">Οικονομικό Πανεπιστήμιο Αθηνών</option>
+     <option value="aegean" data-el="Πανεπιστήμιο Αιγαίου" data-en="University of the Aegean">Πανεπιστήμιο Αιγαίου</option>
+     <option value="uniwa" data-el="Πανεπιστήμιο Δυτικής Αττικής" data-en="University of West Attica">Πανεπιστήμιο Δυτικής Αττικής</option>
+     <option value="uowm" data-el="Πανεπιστήμιο Δυτικής Μακεδονίας" data-en="University of Western Macedonia">Πανεπιστήμιο Δυτικής Μακεδονίας</option>
+     <option value="uoi" data-el="Πανεπιστήμιο Ιωαννίνων" data-en="University of Ioannina">Πανεπιστήμιο Ιωαννίνων</option>
+     <option value="uoc" data-el="Πανεπιστήμιο Κρήτης" data-en="University of Crete">Πανεπιστήμιο Κρήτης</option>
+     <option value="upatras" data-el="Πανεπιστήμιο Πατρών" data-en="University of Patras">Πανεπιστήμιο Πατρών</option>
+     <option value="unipi" data-el="Πανεπιστήμιο Πειραιώς" data-en="University of Piraeus">Πανεπιστήμιο Πειραιώς</option>
+     <option value="uop" data-el="Πανεπιστήμιο Πελοποννήσου" data-en="University of the Peloponnese">Πανεπιστήμιο Πελοποννήσου</option>
+     <option value="panteion" data-el="Πάντειο Πανεπιστήμιο" data-en="Panteion University">Πάντειο Πανεπιστήμιο</option>
+     <option value="tuc" data-el="Πολυτεχνείο Κρήτης" data-en="Technical University of Crete">Πολυτεχνείο Κρήτης</option>
+     <option value="teiwest" data-el="Πρώην ΤΕΙ Δυτικής Ελλάδας" data-en="Former Technological Educational Institute of Western Greece">Πρώην ΤΕΙ Δυτικής Ελλάδας</option>
+     <option value="hua" data-el="Χαροκόπειο Πανεπιστήμιο" data-en="Harokopio University">Χαροκόπειο Πανεπιστήμιο</option>
+    </select>
+    <label class="field-label" for="studentUsername" data-el="Όνομα χρήστη φοιτητολογίου" data-en="University portal username">Όνομα χρήστη φοιτητολογίου</label>
+    <input class="tool-input" id="studentUsername" name="username" type="text" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <label class="field-label" for="studentPassword" data-el="Κωδικός πρόσβασης" data-en="Password">Κωδικός πρόσβασης</label>
+    <input class="tool-input" id="studentPassword" name="password" type="password" maxlength="256" autocomplete="new-password" required>
+    <button class="tool-button" id="studentPortalSubmit" type="submit" disabled data-el="Σύνδεση στο φοιτητολόγιο" data-en="Connect to university portal">Σύνδεση στο φοιτητολόγιο</button>
+    <p class="tool-message student-portal-status" id="studentPortalStatus" role="status" aria-live="polite" data-el="Η σύνδεση θα ενεργοποιηθεί μόλις ολοκληρωθεί η ασφαλής εγκατάσταση της υπηρεσίας." data-en="Sign-in will be enabled once the service's secure deployment is complete.">Η σύνδεση θα ενεργοποιηθεί μόλις ολοκληρωθεί η ασφαλής εγκατάσταση της υπηρεσίας.</p>
+   </form>
+   <aside class="student-portal-privacy">
+    <strong data-el="Ξεχωριστή από το Nepsis" data-en="Separate from Nepsis">Ξεχωριστή από το Nepsis</strong>
+    <p data-el="Δεν χρειάζεται να συνδεθείς στον λογαριασμό Nepsis. Η φοιτητική σου ταυτότητα και η πρόοδός σου στο Nepsis παραμένουν ανεξάρτητες." data-en="You do not need to sign in to Nepsis. Your academic identity and your Nepsis progress remain separate.">Δεν χρειάζεται να συνδεθείς στον λογαριασμό Nepsis. Η φοιτητική σου ταυτότητα και η πρόοδός σου στο Nepsis παραμένουν ανεξάρτητες.</p>
+    <strong data-el="Χωρίς αποθήκευση κωδικών" data-en="No credential storage">Χωρίς αποθήκευση κωδικών</strong>
+    <p data-el="Το Nepsis δεν αποθηκεύει το όνομα χρήστη ή τον κωδικό του πανεπιστημίου σου. Τα στοιχεία χρησιμοποιούνται μόνο για το αίτημα προς το φοιτητολόγιο και δεν μπαίνουν στον λογαριασμό σου." data-en="Nepsis does not store your university username or password. They are used only for the student-portal request and are not added to your account.">Το Nepsis δεν αποθηκεύει το όνομα χρήστη ή τον κωδικό του πανεπιστημίου σου. Τα στοιχεία χρησιμοποιούνται μόνο για το αίτημα προς το φοιτητολόγιο και δεν μπαίνουν στον λογαριασμό σου.</p>
+    <small data-el="Για λόγους ασφάλειας, απόφυγε κοινόχρηστες συσκευές και έλεγξε ότι βρίσκεσαι στο επίσημο περιβάλλον του πανεπιστημίου σου." data-en="For security, avoid shared devices and verify that you are using your university's official portal.">Για λόγους ασφάλειας, απόφυγε κοινόχρηστες συσκευές και έλεγξε ότι βρίσκεσαι στο επίσημο περιβάλλον του πανεπιστημίου σου.</small>
+   </aside>
+  </div>
+  <section class="student-portal-results" id="studentPortalResults" aria-live="polite" hidden></section>
+  <p class="student-portal-footnote" data-el="Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο." data-en="Availability and result fields depend on your institution's information system. Always use your university portal for official confirmation.">Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο.</p>
+ </article>
+
 </section>
 <section class="panel" style="margin-top:18px"><h2 class="section-title" data-el="Ένας χώρος που ανήκει σε σένα" data-en="A space that belongs to you">Ένας χώρος που ανήκει σε σένα</h2><p data-el="Οι στόχοι και το προφίλ σου αποθηκεύονται ιδιωτικά. Το ιστορικό και η εβδομαδιαία αναφορά υπολογίζονται από τις συνεδρίες συγκέντρωσης που έχεις καταγράψει." data-en="Your goals and profile are stored privately. Your history and weekly report are calculated from the focus sessions you have recorded.">Οι στόχοι και το προφίλ σου αποθηκεύονται ιδιωτικά. Το ιστορικό και η εβδομαδιαία αναφορά υπολογίζονται από τις συνεδρίες συγκέντρωσης που έχεις καταγράψει.</p><p class="privacy" id="spaceSyncNote" data-el="Ως επισκέπτης, τα στοιχεία σου αποθηκεύονται σε αυτή τη συσκευή. Με σύνδεση, συγχρονίζονται ιδιωτικά στον λογαριασμό σου." data-en="As a guest, your details stay on this device. When signed in, they sync privately to your account.">Ως επισκέπτης, τα στοιχεία σου αποθηκεύονται σε αυτή τη συσκευή. Με σύνδεση, συγχρονίζονται ιδιωτικά στον λογαριασμό σου.</p></section>
 
@@ -242,6 +300,8 @@
 <script src="assets/js/google-oauth.js"></script>
 <script src="assets/js/offline-sync-queue.js"></script>
 <script src="assets/js/pages/my-nepsis-1.js"></script>
+<script src="assets/js/student-portal-config.js"></script>
+<script src="assets/js/student-portal.js"></script>
 
 <script src="assets/js/dialogs.js"></script>
 <script src="assets/js/site-config.js"></script>

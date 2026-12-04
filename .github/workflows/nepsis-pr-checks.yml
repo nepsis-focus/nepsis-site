@@ -68,6 +68,9 @@ jobs:
       - name: Check that PostHog is the only analytics platform
         run: node --test scripts/analytics-posthog-only.test.mjs
 
+      - name: Run Student Portal security and schema regression tests
+        run: node --test scripts/student-portal-regression.test.mjs
+
   browser-smoke:
     needs: validate
     runs-on: ubuntu-latest
@@ -102,8 +105,25 @@ jobs:
           SITE_URL: http://127.0.0.1:4173
         run: node scripts/google-oauth-browser.test.mjs
 
+      - name: Test bottom navigation and stage picker in a browser
+        env:
+          SITE_URL: http://127.0.0.1:4173
+        run: node scripts/stage-picker-browser.test.mjs
+
       - name: Test this pull request in a browser
         if: always()
         env:
           SITE_URL: http://127.0.0.1:4173
         run: node scripts/site-watchdog.mjs
+
+  student-api-docker-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository and pinned UniStudents API submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build the hardened Student Portal API image
+        run: docker build --file services/unistudents-api/Dockerfile --tag nepsis-unistudents-api:test .

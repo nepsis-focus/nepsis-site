@@ -1,0 +1,3 @@
+[submodule "vendor/unistudents-api"]
+	path = vendor/unistudents-api
+	url = https://github.com/UniStudents/unistudents-api.git

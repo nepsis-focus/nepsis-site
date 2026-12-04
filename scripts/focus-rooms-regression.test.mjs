@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [migration, page, logic, dock, navigation, serviceWorker] = await Promise.all([
+const [migration, page, logic, dock, navigation, serviceWorker, practicePage] = await Promise.all([
   read("supabase/migrations/20261203010000_focus_rooms.sql"),
   read("focus-rooms.html"),
   read("assets/js/pages/focus-rooms.js"),
   read("assets/js/site-dock.js"),
   read("assets/js/site-navigation.js"),
-  read("sw.js")
+  read("sw.js"),
+  read("practice.html")
 ]);
 
 test("Focus Rooms are server-authoritative and require an authenticated account", () => {
@@ -50,7 +51,8 @@ test("The room timer, schedule, nudges and phone-free option are connected", () 
 });
 
 test("Focus Rooms are discoverable and their assets are cached", () => {
-  assert.match(dock, /href: "focus-rooms\.html"/);
+  assert.match(dock, /href: "community\.html"/);
+  assert.match(practicePage, /href="focus-rooms\.html"/);
   assert.match(navigation, /focus-rooms\.html/);
   assert.match(serviceWorker, /nepsis-v39/);
   assert.match(serviceWorker, /asset\('focus-rooms\.html'\)/);

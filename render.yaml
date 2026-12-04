@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nepsis-unistudents-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: feature/student-portal-unistudents
+    dockerfilePath: ./services/unistudents-api/Dockerfile
+    dockerContext: .
+    autoDeploy: false

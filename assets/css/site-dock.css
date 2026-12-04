@@ -1,99 +1,105 @@
-/* Site dock: a bottom bar with one coloured tile per section, labels on hover,
-   a dot for the open section, and a magnification near the pointer. */
-.wc-dock {
-  position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  z-index: 60; display: flex; align-items: flex-end; gap: 6px; padding: 8px 12px 6px;
-  max-width: calc(100vw - 16px); box-sizing: border-box;
-  background: #fbfaf7; box-shadow: 0 18px 40px -20px rgba(40, 28, 20, .45), 0 0 0 1px rgba(0, 0, 0, .04);
-  border: 1px solid rgba(0, 0, 0, .07); border-radius: 22px;
-  transition: opacity .2s ease, transform .2s ease;
-}
-html.wc-covered .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
-/* Inner pages: the dock (and the coach launcher that sits on it) collapse at
-   the first-screen fold so CTAs are not covered. Shown again on scroll-up or
-   near the end. Home is unchanged — it never gets this class. */
-html.wc-dock-away .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
-/* Clearance = dock height + its offset from the bottom + the iOS safe area.
-   Pages that show the dock use this so content can scroll (and snap) fully above it. */
+/* Nepsis compact primary navigation — four clear destinations. */
 :root {
-  --wc-dock-clearance: calc(96px + env(safe-area-inset-bottom, 0px));
-  --wc-launcher-clearance: 56px;
+  --wc-dock-clearance: calc(76px + env(safe-area-inset-bottom, 0px));
+  --wc-launcher-clearance: 54px;
   --wc-end-clearance: calc(var(--wc-dock-clearance) + var(--wc-launcher-clearance));
 }
-/* End of the page must clear the dock and the coach launcher above it. */
-body.wc-has-dock { padding-bottom: var(--wc-end-clearance); }
-body.wc-has-dock :is(main, section, footer, .wh-note, .wh-card, [id]) {
-  scroll-margin-bottom: var(--wc-end-clearance);
-}
-.wc-app {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
-  padding: 0 4px; color: #27221f; text-decoration: none; background: none; border: 0; cursor: pointer; font: inherit;
-  transform: scale(var(--scale, 1)); transform-origin: 50% 100%;
-  transition: transform .16s cubic-bezier(.2, .8, .2, 1);
-  touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
-}
-.wc-tile {
-  width: 50px; height: 50px; border-radius: 14px; color: #fff; display: grid; place-items: center;
-  background: linear-gradient(160deg, var(--tone-a), var(--tone-b));
-  box-shadow: 0 6px 14px -8px rgba(40, 20, 10, .55), inset 0 1px 0 rgba(255, 255, 255, .45);
-  transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease;
-}
-.wc-tile svg { width: 28px; height: 28px; }
-@media (hover: hover) and (pointer: fine) {
-  .wc-app:hover .wc-tile { transform: translateY(-2px); }
-  .wc-app:hover .wc-label { opacity: 1; transform: translate(-50%, 0); }
-}
-.wc-app:focus-visible .wc-tile { transform: translateY(-2px); }
-.wc-app:active .wc-tile { transform: translateY(0) scale(.92); transition-duration: .08s; }
-.wc-app.is-hidden { display: none; }
-.wc-app:focus-visible { outline: none; }
-.wc-app:focus-visible .wc-tile { outline: 2px solid #f0702a; outline-offset: 3px; }
-.wc-label {
-  position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translate(-50%, 6px);
-  padding: 3px 8px; border-radius: 8px; white-space: nowrap; pointer-events: none;
-  background: rgba(30, 24, 20, .82); color: #fff; font-size: .72rem; font-weight: 650;
-  opacity: 0; transition: opacity .14s ease, transform .14s ease;
-}
-.wc-app:focus-visible .wc-label { opacity: 1; transform: translate(-50%, 0); }
-.wc-run {
-  width: 5px; height: 5px; border-radius: 50%; background: #27221f; opacity: 0; transform: scale(.4);
+.wc-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+  width: min(460px, calc(100vw - 24px));
+  padding: 7px 9px;
+  box-sizing: border-box;
+  background: rgba(255, 253, 248, .97);
+  border: 1px solid #EADCCB;
+  border-radius: 22px;
+  box-shadow: 0 12px 32px -18px rgba(58, 36, 24, .38), 0 2px 8px rgba(58, 36, 24, .06);
+  backdrop-filter: blur(14px);
   transition: opacity .2s ease, transform .2s ease;
 }
-.wc-app[aria-current="page"] .wc-run, .wc-app.is-running .wc-run { opacity: .75; transform: scale(1); }
-.wc-app.is-running .wc-tile { box-shadow: 0 6px 14px -8px rgba(40, 20, 10, .55), 0 0 0 2px rgba(240, 112, 42, .35), inset 0 1px 0 rgba(255, 255, 255, .45); }
-/* Phones: smaller tiles, no labels. */
-@media (max-width: 899px) {
-  .wc-dock { gap: 3px; padding: 6px 8px 5px; border-radius: 19px; }
-  .wc-app { padding: 0; transform: none; min-width: 0; }
-  /* All ten tiles fit the screen width: each tile takes an equal share of the room left after the gaps and padding. */
-  .wc-tile { width: clamp(26px, calc((100vw - 64px) / 10), 38px); height: clamp(26px, calc((100vw - 64px) / 10), 38px); border-radius: 11px; }
-  .wc-tile svg { width: 56%; height: 56%; }
-  .wc-label { display: none; }
-  .wc-app[aria-current="page"] .wc-label, .wc-app.is-running .wc-label { display: block; opacity: 1; transform: translate(-50%, 0); font-size: .66rem; }
-  :root {
-    --wc-dock-clearance: calc(84px + env(safe-area-inset-bottom, 0px));
-    --wc-launcher-clearance: 52px;
-  }
+html.wc-covered .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 14px); }
+html.wc-dock-away .wc-dock { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+body.wc-has-dock { padding-bottom: var(--wc-end-clearance); }
+body.wc-has-dock :is(main, section, footer, [id]) { scroll-margin-bottom: var(--wc-end-clearance); }
+.wc-app {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 1px;
+  color: #7A5F50;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.wc-tile {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  color: #8A6F5E;
+  background: #F6EEE4;
+  border: 1px solid #EADCCB;
+  border-radius: 10px;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.wc-tile svg { width: 18px; height: 18px; }
+.wc-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wc-run { display: none; }
+.wc-app[aria-current="page"] { color: #B8501A; background: #FFF8EE; }
+.wc-app[aria-current="page"] .wc-tile,
+.wc-app.is-running .wc-tile {
+  color: #fff;
+  background: #F0702A;
+  border-color: #F0702A;
+}
+.wc-app:focus-visible { outline: 2px solid #F0702A; outline-offset: 2px; }
+.wc-app:active .wc-tile { transform: scale(.94); }
+.wc-app.is-hidden { display: none; }
+.wc-app[disabled] { opacity: .55; cursor: default; }
+@media (min-width: 700px) {
+  .wc-dock { width: min(520px, calc(100vw - 40px)); padding: 9px 12px; }
+  .wc-app { min-height: 58px; }
+  .wc-tile { width: 32px; height: 32px; }
+  .wc-label { font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .wc-dock { width: calc(100vw - 16px); padding: 6px 6px; gap: 2px; }
+  .wc-label { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wc-dock, .wc-app, .wc-tile, .wc-label, .wc-run { transition: none !important; }
-  .wc-app { transform: none; }
+  .wc-dock, .wc-tile { transition: none !important; }
 }
-/* The homepage's sticky start button sits above the dock on phones. */
 @media (max-width: 899px) {
-  body.wc-has-dock .mobile-cta { bottom: calc(84px + env(safe-area-inset-bottom)) ; }
+  body.wc-has-dock .mobile-cta { bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
-
-
-/* Keyboard focus and in-page anchors scroll the target clear of the sticky header and the dock. */
 html:has(body.wc-has-dock) {
   scroll-padding-top: 92px;
-  scroll-padding-bottom: calc(var(--wc-dock-clearance, 96px) + 20px);
-}
-html:has(body.wc-has-dock) { scroll-padding-bottom: calc(var(--wc-end-clearance, 152px) + 16px); }
-
-/* Phones: the dock fits the screen and does not scroll sideways (no clipped tiles). */
-@media (max-width: 599px) {
-  .wc-dock { justify-content: space-between; }
-  .wc-app { flex: 0 1 auto; }
+  scroll-padding-bottom: calc(var(--wc-end-clearance) + 16px);
 }
