@@ -144,8 +144,8 @@ body.home-page .wh-orb strong { position: relative; font-family: Literata, serif
 body.home-page .wh-news { margin: 0; }
 
 /* Reveal (only when JS enables motion) */
-html.wh-motion body.home-page .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .8s cubic-bezier(.2, .8, .2, 1); }
-html.wh-motion body.home-page .rv.in { opacity: 1; transform: none; }
+html.wh-motion body.home-page .rv { opacity: 0; filter: blur(10px); transform: translateY(18px); transition: opacity .9s ease, filter .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+html.wh-motion body.home-page .rv.in { opacity: 1; filter: none; transform: none; }
 
 /* Footer clears the dock */
 body.home-page footer { padding-bottom: calc(36px + var(--wc-end-clearance, 152px)) !important; background: var(--paper); }
