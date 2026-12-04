@@ -26,7 +26,14 @@
 (() => {
   "use strict";
   const KEY = "nepsis-consistency:v1";
-  const storageKey = () => window.NepsisConsistencySync?.storageKey?.() || KEY;
+  const storageKey = () => {
+    if (window.NepsisConsistencySync?.storageKey) return window.NepsisConsistencySync.storageKey();
+    try {
+      const session = JSON.parse(localStorage.getItem("sb-emhukqvetlhjgadgskbl-auth-token") || "null");
+      if (typeof session?.user?.id === "string") return KEY + ":user:" + session.user.id;
+    } catch (error) {}
+    return KEY;
+  };
   const MILESTONES = [3, 7, 14, 30];
   const root = document.documentElement;
   const lang = () => root.lang === "en" ? "en" : "el";
