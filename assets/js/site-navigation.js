@@ -209,5 +209,3 @@
     document.addEventListener("keydown", event => { if (event.key === "Escape" && drawer.classList.contains("open")) setOpen(false); });
   }
 })();
-
-
