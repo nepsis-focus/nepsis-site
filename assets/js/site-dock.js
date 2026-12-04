@@ -35,7 +35,8 @@
       const target = new URL(app.href, SITE_ROOT);
       const targetPage = (target.pathname.split("/").pop() || "index").replace(/\.html$/, "");
       const isProgressAnchor = app.key === "stages" && here === "practice" && location.hash === "#progress";
-      if (targetPage === here && !isProgressAnchor && (!target.hash || location.hash === target.hash)) el.setAttribute("aria-current", "page");
+      const isFocusPage = app.key === "stages" && here === "practice" && location.hash !== "#progress";
+      if (targetPage === here && !isProgressAnchor && (!target.hash || location.hash === target.hash || isFocusPage)) el.setAttribute("aria-current", "page");
     }
     el.className = "wc-app";
     el.dataset.key = app.key;
