@@ -18,7 +18,10 @@ test("Coach is enabled and reachable from the existing Nepsis navigation", () =>
   assert.ok(html.includes("assets/js/coach-config.js"));
   assert.ok(html.includes("assets/js/pages/coach.js"));
   assert.ok(home.includes('src="assets/js/site-dock.js"'));
-  assert.ok(dock.includes('{ key: "coach", href: "coach.html"'));
+  // Coach remains in the page menu; the compact bottom dock intentionally has four destinations.
+  assert.ok(practice.includes('href="coach.html"'));
+  assert.ok(dock.includes('{ key: "stages", href: "practice.html#stageGrid"'));
+  assert.ok(dock.includes('{ key: "community", href: "community.html"'));
 });
 
 test("the AI Coach asks the three required questions in order, one at a time", () => {

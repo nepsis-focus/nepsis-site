@@ -105,6 +105,11 @@ jobs:
           SITE_URL: http://127.0.0.1:4173
         run: node scripts/google-oauth-browser.test.mjs
 
+      - name: Test bottom navigation and stage picker in a browser
+        env:
+          SITE_URL: http://127.0.0.1:4173
+        run: node scripts/stage-picker-browser.test.mjs
+
       - name: Test this pull request in a browser
         if: always()
         env:
