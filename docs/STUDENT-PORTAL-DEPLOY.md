@@ -11,7 +11,7 @@
 
 The upstream UniStudents API logger sends usernames, user-agent metadata, exception messages and stack traces to `logs.unistudents.app`. The Nepsis Docker build replaces that logger with a no-op implementation and removes exception stack-trace printing from the student service. The build also replaces the upstream wildcard CORS configuration with an allowlist for the Nepsis origins and disables credentialed CORS.
 
-Student credentials are sent only in the POST request body. They are not written to localStorage, sessionStorage, cookies, analytics, or the Nepsis/Supabase account. The frontend clears both fields after every attempt. The Worker does not log request bodies and forwards only the fixed student endpoint for an allowlisted institution.
+All API routes require a 256-bit-or-stronger shared secret header between Cloudflare and Render. Student credentials are sent only in the POST request body. They are not written to localStorage, sessionStorage, cookies, analytics, or the Nepsis/Supabase account. The frontend clears both fields after every attempt. The Worker does not log request bodies and forwards only the fixed student endpoint for an allowlisted institution.
 
 ## Render setup
 
@@ -38,6 +38,7 @@ Student credentials are sent only in the POST request body. They are not written
 After the Render API and Cloudflare Worker are both live, verify:
 
 - `GET https://<worker-host>/health` with the request header `Origin: https://nepsis-focus.github.io` returns `configured: true`.
+- A direct request to the Render API without `X-Nepsis-Proxy-Secret` returns 403; the Worker adds this header server-side.
 - An OPTIONS preflight from `https://nepsis-focus.github.io` succeeds.
 - An invalid test login returns a clean 401 and no credentials appear in Render logs.
 - The API does not emit calls to `logs.unistudents.app`.
