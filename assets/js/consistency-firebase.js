@@ -63,7 +63,8 @@ function storedSupabaseUid() {
   } catch { return null; }
 }
 function storageKey() {
-  const uid = storedSupabaseUid() || state.uid || state.session?.user?.id;
+  // Fail closed to guest storage if the persisted Supabase session is absent.
+  const uid = storedSupabaseUid();
   return uid ? userStorageKey(uid) : GUEST_KEY;
 }
 function announceUpdate() {
