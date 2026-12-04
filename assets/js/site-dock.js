@@ -10,7 +10,7 @@
     { key: "account", account: true, icon: '<circle cx="12" cy="8" r="3.3"/><path d="M5.2 20c1.2-3.7 3.5-5.5 6.8-5.5s5.6 1.8 6.8 5.5"/>', tone: ["#FBE9CF", "#F0702A"] }
   ];
   const TXT = {
-    el: { dock: "Κύρια πλοήγηση", stages: "Εστίαση", progress: "Πρόοδος", community: "Buddies", student: "Φοιτητές", account: "Προφίλ" },
+    el: { dock: "Κύρια πλοήγηση", stages: "Εστίαση", progress: "Πρόοδος", community: "Κοινότητα", student: "Φοιτητές", account: "Προφίλ" },
     en: { dock: "Main navigation", stages: "Focus", progress: "Progress", community: "Buddies", student: "Student", account: "Profile" }
   };
   const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
