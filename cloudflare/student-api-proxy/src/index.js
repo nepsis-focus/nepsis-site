@@ -58,15 +58,21 @@ export default {
       return json({ error: "institution_not_supported" }, 404, headers);
     }
 
-    const length = Number(request.headers.get("Content-Length") || 0);
-    if (length > 16384) return json({ error: "request_too_large" }, 413, headers);
     if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) {
       return json({ error: "json_required" }, 415, headers);
     }
 
+    let rawBody;
+    try {
+      rawBody = await request.text();
+    } catch (error) {
+      return json({ error: "invalid_body" }, 400, headers);
+    }
+    if (rawBody.length > 16384) return json({ error: "request_too_large" }, 413, headers);
+
     let credentials;
     try {
-      credentials = await request.json();
+      credentials = JSON.parse(rawBody);
     } catch (error) {
       return json({ error: "invalid_json" }, 400, headers);
     }
