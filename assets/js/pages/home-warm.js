@@ -56,7 +56,7 @@
   const dateKey = (date) => [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
   const shift = (key, amount) => { const d = new Date(key + "T12:00:00"); d.setDate(d.getDate()+amount); return dateKey(d); };
   const isDateKey = (value) => {
-    if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     const date = new Date(value + "T12:00:00");
     return Number.isFinite(date.getTime()) && dateKey(date) === value;
   };
