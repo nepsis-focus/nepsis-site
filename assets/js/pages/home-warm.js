@@ -111,7 +111,7 @@
         <div class="consistency__panel rv">
           <div class="consistency__copy">
             <span class="wh-eyebrow">${c.eyebrow}</span>
-            <h2>${c.title}</h2>
+            <h2 id="consistencyHeading">${c.title}</h2>
             <p>${c.body}</p>
             <div class="consistency__action">
               <button class="consistency__button" type="button" id="consistencyCheckIn" ${checked ? "disabled" : ""}>${checked ? c.already : c.button}</button>
