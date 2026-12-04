@@ -16,7 +16,7 @@ function pemToBytes(pem: string): Uint8Array {
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 }
 
-async function createFirebaseCustomToken(uid: string, serviceAccount: { project_id: string; client_email: string; private_key: string }): Promise<string> {
+async function createFirebaseCustomToken(uid: string, serviceAccount: { project_id: string; client_email: string; private_key: string; private_key_id?: string }): Promise<string> {
   const key = await crypto.subtle.importKey(
     "pkcs8",
     pemToBytes(serviceAccount.private_key),
@@ -25,7 +25,7 @@ async function createFirebaseCustomToken(uid: string, serviceAccount: { project_
     ["sign"],
   );
   const now = Math.floor(Date.now() / 1000);
-  const header = base64Url(encoder.encode(JSON.stringify({ alg: "RS256", typ: "JWT" })));
+  const header = base64Url(encoder.encode(JSON.stringify({ alg: "RS256", typ: "JWT", ...(serviceAccount.private_key_id ? { kid: serviceAccount.private_key_id } : {}) })));
   const payload = base64Url(encoder.encode(JSON.stringify({
     iss: serviceAccount.client_email,
     sub: serviceAccount.client_email,
@@ -94,9 +94,12 @@ Deno.serve(async (req: Request) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const publishableKeysRaw = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
   const legacyAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
-  const publishableKey = publishableKeysRaw
-    ? (JSON.parse(publishableKeysRaw).default as string | undefined)
-    : legacyAnonKey;
+  let publishableKey = legacyAnonKey;
+  try {
+    if (publishableKeysRaw) publishableKey = JSON.parse(publishableKeysRaw).default || legacyAnonKey;
+  } catch {
+    return response(503, { error: "supabase_auth_not_configured" }, origin, allowed);
+  }
   if (!supabaseUrl || !publishableKey) return response(503, { error: "supabase_auth_not_configured" }, origin, allowed);
 
   let serviceAccount: { project_id: string; client_email: string; private_key: string };
