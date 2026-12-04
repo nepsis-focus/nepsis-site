@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
+const browser = await chromium.launch({ headless: true });
+
+try {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+
+  await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
+  // Keep analytics opt-in: dismiss the consent panel using the privacy-preserving choice.
+  const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
+  if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
+
+  const dockItems = await page.locator("#wcDock .wc-app").count();
+  assert.equal(dockItems, 4, "bottom navigation should contain four primary destinations");
+  assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 5, "all five standard stages should be selectable");
+
+  await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
+  assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
+  assert.equal(await page.locator("#stage-5").isVisible(), false, "unselected timer cards should be hidden");
+
+  await page.locator('.lang button[data-lang="en"]').first().click();
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await page.locator('#stagePicker .stage-picker__button[aria-pressed="true"]').getAttribute("aria-label"), "25 minutes");
+
+  await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
+  await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
+  assert.equal(await page.locator("#stage-45").isVisible(), true, "direct links to a stage must select that stage");
+  assert.equal(await page.locator('#wcDock [data-key="stages"]').getAttribute("aria-current"), "page");
+
+  await page.locator('#wcDock [data-key="progress"]').click();
+  await page.waitForFunction(() => location.hash === "#progress");
+  assert.equal(await page.locator('#wcDock [data-key="progress"]').getAttribute("aria-current"), "page", "progress navigation should become active after an in-page hash change");
+  assert.equal(await page.locator('#wcDock [data-key="stages"]').getAttribute("aria-current"), null);
+
+  for (const width of [360, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    assert.ok(dimensions.document <= dimensions.viewport + 2, `bottom navigation/stage picker must not cause horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
+  }
+
+  assert.deepEqual(errors, [], "practice page should not throw browser JavaScript errors");
+  console.log("Stage picker and bottom navigation browser checks passed.");
+} finally {
+  await browser.close();
+}
