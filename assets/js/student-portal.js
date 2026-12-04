@@ -28,7 +28,6 @@
       student: "Φοιτητικά στοιχεία",
       progress: "Ακαδημαϊκή εικόνα",
       passed: "Περασμένα μαθήματα",
-      failedCourses: "Μη περασμένα",
       average: "Μέσος όρος",
       ects: "ECTS",
       semester: "Τρέχον εξάμηνο",
@@ -56,7 +55,6 @@
       student: "Student information",
       progress: "Academic overview",
       passed: "Passed courses",
-      failedCourses: "Not passed",
       average: "Average grade",
       ects: "ECTS",
       semester: "Current semester",
@@ -103,20 +101,19 @@
     results.replaceChildren();
     var student = payload && payload.student ? payload.student : {};
     var info = student.info || {};
-    var progress = student.progress || {};
+    var grades = student.grades || {};
     var name = [info.firstName, info.lastName].filter(Boolean).join(" ");
     var heading = document.createElement("div");
     heading.className = "student-portal-result-head";
     addText(heading, "h3", "", name || t("student"));
-    addText(heading, "p", "", info.departmentTitle || info.programTitle || "");
+    addText(heading, "p", "", info.department || "");
     results.appendChild(heading);
 
     var infoGrid = document.createElement("div");
     infoGrid.className = "student-portal-info-grid";
-    if (info.departmentTitle || info.programTitle) addMetric(infoGrid, t("department"), info.departmentTitle || info.programTitle);
+    if (info.department) addMetric(infoGrid, t("department"), info.department);
     if (info.registrationYear) addMetric(infoGrid, t("year"), info.registrationYear);
-    if (info.currentSemester) addMetric(infoGrid, t("semester"), info.currentSemester);
-    if (info.degree) addMetric(infoGrid, t("degree"), info.degree);
+    if (info.semester) addMetric(infoGrid, t("semester"), info.semester);
     if (infoGrid.childNodes.length) {
       addText(results, "h4", "student-portal-subtitle", t("student"));
       results.appendChild(infoGrid);
@@ -124,36 +121,35 @@
 
     var progressGrid = document.createElement("div");
     progressGrid.className = "student-portal-metrics";
-    if (progress.passedCourses != null) addMetric(progressGrid, t("passed"), progress.passedCourses);
-    if (progress.failedCourses != null) addMetric(progressGrid, t("failedCourses"), progress.failedCourses);
-    if (progress.averageGrade != null) addMetric(progressGrid, t("average"), progress.averageGrade);
-    if (progress.ects != null) addMetric(progressGrid, t("ects"), progress.ects);
+    if (grades.totalPassedCourses != null) addMetric(progressGrid, t("passed"), grades.totalPassedCourses);
+    if (grades.totalAverageGrade != null) addMetric(progressGrid, t("average"), grades.totalAverageGrade);
+    if (grades.totalEcts != null) addMetric(progressGrid, t("ects"), grades.totalEcts);
     if (progressGrid.childNodes.length) {
       addText(results, "h4", "student-portal-subtitle", t("progress"));
       results.appendChild(progressGrid);
     }
 
-    var semesters = Array.isArray(progress.semesters) ? progress.semesters : [];
-    var courses = [];
-    semesters.forEach(function (semester) {
-      (Array.isArray(semester.courses) ? semester.courses : []).forEach(function (course) {
-        courses.push({ semester: semester.name || semester.id || "", course: course });
-      });
-    });
-    if (courses.length) {
+    var semesters = Array.isArray(grades.semesters) ? grades.semesters : [];
+    if (semesters.length) {
       addText(results, "h4", "student-portal-subtitle", t("courses"));
       var list = document.createElement("div");
       list.className = "student-portal-course-list";
-      courses.forEach(function (entry) {
-        var row = document.createElement("article");
-        row.className = "student-portal-course";
-        var latest = entry.course.latestExamGrade || {};
-        addText(row, "strong", "student-portal-course-name", entry.course.name || entry.course.displayCode || t("course"));
-        addText(row, "span", "student-portal-course-meta", [entry.course.displayCode, entry.semester ? (lang === "el" ? "Εξάμηνο " : "Semester ") + entry.semester : "", latest.displayPeriod || latest.academicYear || ""].filter(Boolean).join(" · "));
-        addText(row, "span", "student-portal-course-grade", latest.grade == null ? "—" : latest.grade);
-        list.appendChild(row);
+      semesters.forEach(function (semester) {
+        (Array.isArray(semester.courses) ? semester.courses : []).forEach(function (course) {
+          var row = document.createElement("article");
+          row.className = "student-portal-course";
+          addText(row, "strong", "student-portal-course-name", course.name || t("course"));
+          addText(row, "span", "student-portal-course-meta", [
+            semester.id != null ? (lang === "el" ? "Εξάμηνο " : "Semester ") + semester.id : "",
+            course.type || "",
+            course.examPeriod || ""
+          ].filter(Boolean).join(" · "));
+          addText(row, "span", "student-portal-course-grade", course.grade == null ? "—" : course.grade);
+          list.appendChild(row);
+        });
       });
-      results.appendChild(list);
+      if (list.childNodes.length) results.appendChild(list);
+      else addText(results, "p", "student-portal-empty", t("noCourses"));
     } else {
       addText(results, "p", "student-portal-empty", t("noCourses"));
     }
