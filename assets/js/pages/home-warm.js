@@ -74,7 +74,7 @@
   }
   function currentStreak(record, today) {
     const end = record.checkIns.includes(today) ? today : shift(today, -1);
-    if (!record.checkIns.includes(end)) return 0;
+    if (!record.checkIns.includes(end) && !record.graceDays.includes(end)) return 0;
     return streakAt(record, end);
   }
   function recordCheckIn(record, today) {
@@ -108,7 +108,7 @@
     const days = Array.from({length:7}, (_, index) => shift(today, index - 6));
     host.innerHTML = `
       <div class="wh-wrap">
-        <div class="consistency__panel rv">
+        <div class="consistency__panel">
           <div class="consistency__copy">
             <span class="wh-eyebrow">${c.eyebrow}</span>
             <h2 id="consistencyHeading">${c.title}</h2>
