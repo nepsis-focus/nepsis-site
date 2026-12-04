@@ -11,6 +11,9 @@ try {
 
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
   await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
+  // Keep analytics opt-in: dismiss the consent panel using the privacy-preserving choice.
+  const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
+  if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
   const dockItems = await page.locator("#wcDock .wc-app").count();
   assert.equal(dockItems, 4, "bottom navigation should contain four primary destinations");
