@@ -38,8 +38,18 @@
     el.querySelector(".wc-label").textContent = TXT[lang()][app.key];
     if (app.account) {
       el.addEventListener("click", () => {
-        if (hasAccountPanel()) document.dispatchEvent(new CustomEvent("nepsis:open-account"));
-        else location.href = new URL("my-nepsis.html", SITE_ROOT).href;
+        // Use the page's own account trigger so its auth state, focus handling,
+        // backdrop and sign-in UI are initialized consistently.
+        const accountTrigger = document.getElementById("accBtn") || document.getElementById("accountBtn");
+        if (accountTrigger) {
+          accountTrigger.click();
+          return;
+        }
+        if (hasAccountPanel()) {
+          document.dispatchEvent(new CustomEvent("nepsis:open-account"));
+          return;
+        }
+        location.href = new URL("my-nepsis.html", SITE_ROOT).href;
       });
     }
     tiles.set(app.key, el);
