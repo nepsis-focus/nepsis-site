@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages/practice.css">
+<link rel="stylesheet" href="assets/css/pages/practice.css">\n<link rel="stylesheet" href="assets/css/stage-picker.css">
 <link rel="stylesheet" href="assets/css/pages/reflection.css">
 <link rel="stylesheet" href="assets/css/pages/study-support.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -283,6 +283,11 @@ if ("serviceWorker" in navigator) {
       
       
 
+      <div class="stage-picker-shell">
+        <p class="stage-picker-label" id="stagePickerLabel" data-el="Διάλεξε διάρκεια" data-en="Choose a duration">Διάλεξε διάρκεια</p>
+        <div class="stage-picker" id="stagePicker" role="group" aria-labelledby="stagePickerLabel"></div>
+        <p class="stage-picker-status" id="stagePickerStatus" role="status" aria-live="polite"></p>
+      </div>
       <div class="stages" id="stageGrid"></div>
       <section class="card custom-stage-builder" id="customStage">
         <span class="eyebrow" data-el="Προσαρμοσμένο στάδιο" data-en="Custom stage">Προσαρμοσμένο στάδιο</span>
@@ -445,7 +450,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/google-oauth.js"></script>
 <script src="assets/js/offline-sync-queue.js"></script>
 <script src="assets/js/coach-config.js"></script>
-<script src="assets/js/pages/practice-1.js"></script>
+<script src="assets/js/pages/practice-1.js"></script>\n<script src="assets/js/stage-picker.js"></script>
 <script src="assets/js/coach-core.js"></script>
 <script src="assets/js/pages/custom-stage.js"></script>
 <script src="assets/js/pages/reflection.js"></script>
