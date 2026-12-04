@@ -1,4 +1,4 @@
-/* Nepsis compact primary navigation — four clear destinations. */
+/* Nepsis compact primary navigation — five clear destinations. */
 :root {
   --wc-dock-clearance: calc(76px + env(safe-area-inset-bottom, 0px));
   --wc-launcher-clearance: 54px;
@@ -11,7 +11,7 @@
   transform: translateX(-50%);
   z-index: 60;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   gap: 4px;
   width: min(460px, calc(100vw - 24px));
