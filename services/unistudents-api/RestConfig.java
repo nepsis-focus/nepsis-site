@@ -19,7 +19,7 @@ public class RestConfig {
             "https://nepsis-focus.github.io",
             "https://nepsis-site.nepsis-corp.workers.dev"
         ));
-        config.setAllowedHeaders(Arrays.asList("Content-Type", "Accept"));
+        config.setAllowedHeaders(Arrays.asList("Content-Type", "Accept", "X-Nepsis-Proxy-Secret"));
         config.setAllowedMethods(Arrays.asList("POST", "OPTIONS"));
         config.setMaxAge(600L);
         source.registerCorsConfiguration("/api/student/**", config);
