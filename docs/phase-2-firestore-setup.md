@@ -11,8 +11,10 @@ Firestore sync is **not active yet**. The existing Nepsis sign-in uses Supabase 
 1. Open the Firebase console and create or select the Nepsis Firebase project.
 2. Add a Web App in Project settings.
 3. Create a Cloud Firestore database in production mode.
-4. Choose the database region carefully; it cannot be changed after creation.
-5. Keep the Firebase Web App configuration available for the client integration. The web config is public configuration, not a service-account credential.
+4. Enable Firebase Authentication for the project. The site will continue to use Supabase Google OAuth; Firebase is used only through a server-issued custom token, not as a second Google sign-in flow.
+5. Choose the database region carefully; it cannot be changed after creation.
+6. Keep the Firebase Web App configuration available for the client integration. The web config is public configuration, not a service-account credential.
+7. Use only the Firebase App, Auth, and Firestore SDK modules in the browser. Do not initialize Firebase Analytics; PostHog remains the site's analytics system.
 
 ## 2. Deploy the rules
 
