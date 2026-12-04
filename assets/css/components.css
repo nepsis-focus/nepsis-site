@@ -96,8 +96,8 @@ body.missing-page:has(#drawer.open) #menuBtn {
 .scrim:not(.open),
 .acc-scrim:not(.open),
 .nepsis-menu-scrim:not(.open) {
-  display: none !important;
-  pointer-events: none !important;
+  display: none ;
+  pointer-events: none ;
 }
 /* Modal panels fade and scale in and out (macOS window style). A closed panel
    stays in layout but is hidden with visibility, so the close animation can finish
@@ -112,7 +112,7 @@ body .acc-modal:not(.open),
 body .account:not(.open) {
   visibility: hidden;
   opacity: 0;
-  pointer-events: none !important;
+  pointer-events: none ;
 }
 body .sub-modal.open,
 body .acc-modal.open,
@@ -153,7 +153,7 @@ body .account.open :is(.account-card) {
 .sub-modal:not(.open) *,
 .acc-modal:not(.open) *,
 .account:not(.open) * {
-  pointer-events: none !important;
+  pointer-events: none ;
 }
 @starting-style {
   .scrim.open,

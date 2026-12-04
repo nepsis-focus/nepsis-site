@@ -48,17 +48,7 @@
       body.home-page .home-discovery .home-links.nepsis-bento>.home-link>span:nth-of-type(2){max-width:32ch;line-height:1.65}
       body.home-page .home-discovery .home-links.nepsis-bento>.home-link:nth-child(1)>span:nth-of-type(2){max-width:36ch}
       body.home-page .home-discovery .home-links.nepsis-bento>.home-link .home-link-arrow{right:23px;bottom:20px}
-      html[data-theme="dark"] body.home-page .home-discovery .home-links.nepsis-bento>.home-link {
-        background:linear-gradient(145deg,var(--card),var(--theme-surface));border-color:var(--border);
-        box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 18px 38px -30px rgba(0,0,0,.7);
-      }
-      html[data-theme="dark"] body.home-page .home-discovery .home-links.nepsis-bento>.home-link:nth-child(1){
-        background:radial-gradient(80% 130% at 100% 0%,rgba(232,197,106,.1),transparent 68%),linear-gradient(135deg,var(--card),#2e241d)
-      }
-      html[data-theme="dark"] body.home-page .home-discovery .home-links.nepsis-bento>.home-link:nth-child(2){
-        background:radial-gradient(80% 130% at 100% 0%,rgba(87,153,193,.1),transparent 70%),linear-gradient(145deg,var(--card),#2a211b)
-      }
-      @media(max-width:900px){
+                        @media(max-width:900px){
         body.home-page .home-discovery .home-links.nepsis-bento{gap:13px}
         body.home-page .home-discovery .home-links.nepsis-bento>.home-link,
         body.home-page .home-discovery .home-links.nepsis-bento>.home-link:nth-child(1),
@@ -100,10 +90,7 @@
       body.practice-page #challenge,body.practice-page #quiz,body.practice-page #progress,body.practice-page #calendar{
         scroll-margin-top:100px;
       }
-      html[data-theme="dark"] body.practice-page #stageGrid .stage.is-running{
-        border-color:rgba(232,146,74,.62);box-shadow:0 24px 52px -34px rgba(0,0,0,.72),0 0 0 1px rgba(232,146,74,.12);
-      }
-      @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+            @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
         body.practice-page #stageGrid .stage:not(.is-running):hover{transform:translateY(-4px)}
       }
       @media(prefers-reduced-motion:reduce){body.practice-page #stageGrid .stage{will-change:auto}}
