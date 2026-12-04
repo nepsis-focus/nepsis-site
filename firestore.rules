@@ -21,11 +21,12 @@ service cloud.firestore {
         && request.resource.data.longestStreak >= 0
         && request.resource.data.longestStreak <= 4000
         && request.resource.data.unlocked is list
+        && request.resource.data.unlocked.size() <= 4
         && request.resource.data.unlocked.hasOnly([3, 7, 14, 30]);
     }
 
     match /users/{uid}/consistency/{recordId} {
-      allow read: if signedInAs(uid);
+      allow read: if signedInAs(uid) && recordId == 'current';
       allow create, update: if signedInAs(uid)
         && recordId == 'current'
         && validConsistencyRecord();
