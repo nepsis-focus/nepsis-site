@@ -51,7 +51,8 @@ test("The room timer, schedule, nudges and phone-free option are connected", () 
 });
 
 test("Focus Rooms are discoverable and their assets are cached", () => {
-  assert.match(dock, /href: "focus-rooms\.html"/);
+  assert.match(dock, /href: "community\\.html"/);
+  assert.match(practicePage, /href="focus-rooms\\.html"/);
   assert.match(navigation, /focus-rooms\.html/);
   assert.match(serviceWorker, /nepsis-v39/);
   assert.match(serviceWorker, /asset\('focus-rooms\.html'\)/);
