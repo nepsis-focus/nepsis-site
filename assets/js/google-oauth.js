@@ -99,8 +99,6 @@
       ".nepsis-auth-state{display:inline-flex;align-items:center;gap:6px;max-width:210px;padding:7px 10px;border:1px solid rgba(75,125,83,.28);border-radius:999px;background:rgba(102,145,98,.1);color:#426647;font:800 .76rem/1.2 Nunito,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".nepsis-auth-state[hidden]{display:none!important}",
       ".nepsis-auth-state-mark{display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#668f62;color:#fff;font-size:.68rem}",
-      "html[data-theme=dark] .nepsis-auth-state{color:#c5dfbf;background:rgba(143,168,146,.12);border-color:rgba(143,168,146,.3)}",
-      "html[data-theme=dark] .nepsis-auth-state-mark{background:#8fa892;color:#1a1512}",
       "@media(max-width:520px){.nepsis-auth-state{max-width:112px;padding:6px 7px;font-size:.68rem;gap:4px}.nepsis-auth-state-mark{width:15px;height:15px;flex-basis:15px}}",
       "@media(prefers-reduced-motion:reduce){#nepsis-auth-notice{transition:none!important}}"
     ].join("");

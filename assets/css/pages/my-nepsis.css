@@ -346,21 +346,7 @@ body.my-nepsis-dashboard {
   color: var(--dash-text);
   font-family: Nunito, system-ui, sans-serif;
 }
-html[data-theme="dark"] body.my-nepsis-dashboard {
-  --dash-canvas: var(--np-canvas, #151516);
-  --dash-surface: var(--np-surface, #1d1d20);
-  --dash-raised: var(--np-surface-raised, #252529);
-  --dash-muted-surface: var(--np-surface-muted, #29292d);
-  --dash-text: var(--np-text, #f1efec);
-  --dash-muted: var(--np-muted, #b5b2ad);
-  --dash-border: var(--np-border, #39393d);
-  --dash-accent: var(--np-accent, #f19a63);
-  --dash-accent-soft: #3a2a22;
-  --dash-accent-ink: #f5ad7e;
-  --dash-shadow: var(--np-shadow, 0 8px 24px rgba(0, 0, 0, .16));
-  background: var(--dash-canvas);
-  color: var(--dash-text);
-}
+
 
 body.my-nepsis-dashboard main.wrap {
   width: min(1160px, calc(100% - 48px));
@@ -714,34 +700,17 @@ body.my-nepsis-dashboard :is(.btn, .tool-button, .mini-button):hover:not(:disabl
 
 /* Shared dark-theme rules use !important; explicitly keep page-specific
    surfaces, calendar states and fields consistent with the dashboard tokens. */
-html[data-theme="dark"] body.my-nepsis-dashboard main.wrap .welcome,
-html[data-theme="dark"] body.my-nepsis-dashboard main.wrap .stat,
-html[data-theme="dark"] body.my-nepsis-dashboard main.wrap .panel,
-html[data-theme="dark"] body.my-nepsis-dashboard main.wrap .tool-panel,
-html[data-theme="dark"] body.my-nepsis-dashboard .account-card.auth-card {
-  background: var(--dash-surface) !important;
-  border-color: var(--dash-border) !important;
-  color: var(--dash-text);
-  box-shadow: var(--dash-shadow) !important;
-}
-html[data-theme="dark"] body.my-nepsis-dashboard main.wrap .next { background: var(--dash-muted-surface) !important; }
-html[data-theme="dark"] body.my-nepsis-dashboard .calendar .day { background: var(--dash-muted-surface) !important; color: var(--dash-muted); }
-html[data-theme="dark"] body.my-nepsis-dashboard .calendar .day.active { background: #714a36 !important; color: #fff4ec; }
-html[data-theme="dark"] body.my-nepsis-dashboard .calendar .day.strong { background: #f19a63 !important; color: #27180f; }
-html[data-theme="dark"] body.my-nepsis-dashboard :is(.tool-input, .tool-textarea, #accountEmail) {
-  background: var(--dash-raised) !important;
-  color: var(--dash-text) !important;
-  border-color: var(--dash-border) !important;
-}
-html[data-theme="dark"] body.my-nepsis-dashboard :is(.btn.secondary, .mini-button, .account-card .google) {
-  background: var(--dash-raised) !important;
-  color: var(--dash-text) !important;
-  border-color: var(--dash-border) !important;
-}
-html[data-theme="dark"] body.my-nepsis-dashboard .mini-button.delete { color: #f2a69d !important; }
-html[data-theme="dark"] body.my-nepsis-dashboard .account-card .email-submit { background: #a74720 !important; border-color: #a74720 !important; color: #fff !important; }
-html[data-theme="dark"] body.my-nepsis-dashboard .account-card .message.is-success { color: #b7e2bd; background: #22372a; border-color: #416449; }
-html[data-theme="dark"] body.my-nepsis-dashboard .account-card .message.is-error { color: #ffb6ac; background: #3c2625; border-color: #70413d; }
+
+
+
+
+
+
+
+
+
+
+
 
 @media (max-width: 850px) {
   body.my-nepsis-dashboard .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -804,11 +773,8 @@ body.my-nepsis-dashboard .headright .lang button:not(.active) {
   border-color: var(--dash-border);
   color: var(--dash-text);
 }
-html[data-theme="dark"] body.my-nepsis-dashboard .headright .lang { background: transparent; }
-html[data-theme="dark"] body.my-nepsis-dashboard .headright .lang button:not(.active) {
-  background: var(--dash-raised);
-  color: var(--dash-text);
-}
+
+
 @media (max-width: 480px) {
   body.my-nepsis-dashboard .headright { gap: 4px !important; }
 }

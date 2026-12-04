@@ -1050,15 +1050,8 @@ body.practice-page .pip-timer-btn:focus-visible {
   outline: 3px solid rgba(240, 112, 42, .4);
   outline-offset: 2px;
 }
-html[data-theme="dark"] body.practice-page .pip-timer-btn {
-  background: var(--card);
-  color: var(--fg);
-  border-color: var(--border);
-  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .45);
-}
-html[data-theme="dark"] body.practice-page .pip-timer-btn .pip-dot {
-  box-shadow: 0 0 0 3px rgba(232, 146, 74, .22);
-}
+
+
 
 /* Practice refresh: a quiet, timer-first workspace.  The runtime owns all
    running, completed, hidden and Zen states; these rules only style them. */
@@ -1078,30 +1071,12 @@ body.practice-page {
   background: var(--bg);
   color: var(--fg);
 }
-html[data-theme="dark"] body.practice-page {
-  --bg: var(--np-canvas, #151516);
-  --card: var(--np-surface, #1d1d20);
-  --fg: var(--np-text, #f3f1ed);
-  --muted: var(--np-muted, #b9b5b0);
-  --border: var(--np-border, #3b3939);
-  --orange: var(--np-accent, #f19a63);
-  --ember: var(--np-accent, #f19a63);
-  --practice-raised: var(--np-surface-raised, #252529);
-  --practice-soft: var(--np-surface-muted, #28272a);
-  --practice-glass: var(--np-glass, rgba(29, 29, 32, .93));
-  --practice-shadow: var(--np-shadow, 0 14px 40px rgba(0, 0, 0, .22));
-  --practice-accent-ink: var(--np-accent, #f19a63);
-  --theme-header-bg: var(--practice-glass);
-  --theme-surface: var(--practice-raised);
-  --theme-surface-soft: var(--practice-soft);
-  background: var(--bg);
-  color: var(--fg);
-}
+
 body.practice-page .wrap { max-width: 1320px; padding-inline: clamp(20px, 3.2vw, 42px); }
 body.practice-page .eyebrow { color: var(--practice-accent-ink); font-size: .72rem; letter-spacing: .15em; }
 body.practice-page .muted { color: var(--muted); }
 body.practice-page header.top { background: var(--practice-glass); border-color: var(--border); }
-html[data-theme="dark"] body.practice-page header.top { background: var(--practice-glass) !important; border-color: var(--border) !important; }
+
 
 /* A shorter introduction leaves the focus tools close at hand. */
 body.practice-page main > .hero {
@@ -1111,7 +1086,7 @@ body.practice-page main > .hero {
   border-bottom: 1px solid var(--border);
 }
 body.practice-page .hero::after { background: linear-gradient(90deg, var(--bg) 0%, transparent 75%); }
-html[data-theme="dark"] body.practice-page .hero::after { background: linear-gradient(90deg, var(--bg) 0%, transparent 75%) !important; }
+
 body.practice-page .hero .wrap { margin-top: 0; }
 body.practice-page .hero-copy { max-width: 620px; padding-top: 0; }
 body.practice-page .hero .badge {
@@ -1194,8 +1169,8 @@ body.practice-page .btn-primary {
 body.practice-page .btn-primary:hover { filter: none; background: #8f3d17; box-shadow: none; transform: none; }
 body.practice-page .btn-ghost { background: var(--practice-raised); color: var(--fg); border: 1px solid var(--border); box-shadow: none; }
 body.practice-page .btn-ghost:hover { border-color: var(--orange); transform: none; }
-html[data-theme="dark"] body.practice-page .btn-primary { background: var(--np-accent, #f19a63); color: #1c1410; box-shadow: none !important; }
-html[data-theme="dark"] body.practice-page .btn-primary:hover { background: #ffb17f; }
+
+
 body.practice-page .btn:disabled { opacity: .62; cursor: wait; transform: none; }
 
 /* Timer cards: consistent geometry, a single strong readout, and room for
@@ -1333,22 +1308,15 @@ body.practice-page .stage-note { margin: 0; color: var(--muted); line-height: 1.
 body.practice-page footer { color: var(--muted); border-color: var(--border); }
 
 /* Override only the later shared dark surfaces which use !important. */
-html[data-theme="dark"] body.practice-page .card,
-html[data-theme="dark"] body.practice-page .daily-challenge,
-html[data-theme="dark"] body.practice-page .knowledge-note,
-html[data-theme="dark"] body.practice-page .hero-country {
-  background: var(--card) !important; border-color: var(--border) !important;
-  color: var(--fg); box-shadow: var(--practice-shadow) !important;
-}
-html[data-theme="dark"] body.practice-page .stage.is-running { border-color: var(--orange) !important; box-shadow: 0 0 0 1px var(--orange), var(--practice-shadow) !important; }
-html[data-theme="dark"] body.practice-page .thought-park-input { background: var(--practice-raised) !important; color: var(--fg) !important; border-color: var(--border) !important; }
-html[data-theme="dark"] body.practice-page .thought-park-return { background: var(--practice-soft) !important; border-color: var(--border) !important; color: var(--fg) !important; }
-html[data-theme="dark"] body.practice-page .day.lvl1 { background: #f19a63; color: #1b1410; }
-html[data-theme="dark"] body.practice-page .day.lvl2 { background: #d37a49; color: #1b1410; }
-html[data-theme="dark"] body.practice-page .day.lvl3 { background: #99603e; color: #fff; }
-html[data-theme="dark"] body.practice-page .day.lvl4 { background: #694532; color: #fff; }
-html[data-theme="dark"] body.practice-page .focus-nudge,
-html[data-theme="dark"] body.practice-page .welcome-back { background: var(--card); color: var(--fg); border-color: var(--border); box-shadow: var(--practice-shadow); }
+
+
+
+
+
+
+
+
+
 body.practice-page .focus-nudge,
 body.practice-page .welcome-back { background: var(--card); color: var(--fg); border-color: var(--border); box-shadow: var(--practice-shadow); }
 body.practice-page .focus-nudge p { color: var(--muted); }

@@ -1217,20 +1217,17 @@
   function pipTimerCss() {
     return [
       ":root { color-scheme: light; --bg: #FFF8EE; --fg: #3A2418; --muted: #7A5F50; --orange: #F0702A; --border: #EEDCC8; --card: #FFFDF8; }",
-      "html[data-theme=\"dark\"] { color-scheme: dark; --bg: #1A1512; --fg: #F2E6D8; --muted: #B39A88; --orange: #E8924A; --border: #3D3128; --card: #241C17; }",
       "* { box-sizing: border-box; }",
       "html, body { margin: 0; height: 100%; }",
       "body { min-height: 100%; font-family: \"Nunito\", system-ui, -apple-system, \"Segoe UI\", sans-serif; background: var(--bg); color: var(--fg); }",
       ".pip-timer { min-height: 100%; padding: 16px 16px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }",
       ".pip-top { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }",
       ".pip-dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; background: radial-gradient(circle at 35% 30%, #FFE58A 0%, #F7B232 35%, #F0702A 70%, #D8392B 100%); box-shadow: 0 0 0 4px rgba(240,112,42,.16); }",
-      "html[data-theme=\"dark\"] .pip-dot { box-shadow: 0 0 0 4px rgba(232,146,74,.22); }",
       ".pip-stage { margin: 0; font-size: .95rem; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }",
       ".pip-time { margin: 0; font-size: clamp(2.4rem, 18vw, 3.4rem); font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: 1; }",
       ".pip-done { margin: 0; font-weight: 800; color: var(--orange); }",
       ".pip-done[hidden] { display: none; }",
       ".pip-action { margin-top: 4px; max-width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #fff; font: inherit; font-weight: 800; font-size: .92rem; padding: 8px 18px; cursor: pointer; }",
-      "html[data-theme=\"dark\"] .pip-action { color: #1A1512; }",
       ".pip-action:disabled { opacity: .6; cursor: progress; }",
       ".pip-action:focus-visible { outline: 3px solid rgba(240,112,42,.45); outline-offset: 2px; }"
     ].join("\n");

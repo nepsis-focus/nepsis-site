@@ -134,9 +134,7 @@ html {
 
 /* Dark theme retired — Nepsis is light/white only. Keep the selector so any
    stale data-theme="dark" still resolves to the light tokens above. */
-html[data-theme="dark"] {
-  color-scheme: light;
-}
+
 
 /* The coach page historically shadowed the root aliases locally. */
 html:not([data-theme="dark"]) .coach-page {
@@ -149,7 +147,7 @@ html:not([data-theme="dark"]) .coach-page {
   --ember: #a34726;
   --border: var(--np-border);
 }
-html[data-theme="dark"] .coach-page { --surface: var(--np-surface); }
+
 
 body {
   color: var(--np-text);
@@ -160,11 +158,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-html[data-theme="dark"] body {
-  background-color: var(--np-canvas);
-  background-image: none;
-  color: var(--np-text);
-}
+
 
 /* The header is the only shared translucent chrome; the solid fill is the
    fallback when backdrop-filter is unsupported. */
@@ -234,95 +228,36 @@ html :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible 
 
 /* Dark equivalents for older hard-coded light controls. These rules avoid
    forcing backgrounds or borders on timer, calendar and dashboard states. */
-html[data-theme="dark"] :is(.lang, .menu-btn, .btn-ghost, .acc-btn, .account-btn, .back, .filter, .secondary, .cal-head .nav, .toolbar button, .toolbar label, .entry-actions button, .save-article, .drawer .close, .nepsis-menu-button, .theme-toggle) {
-  background: var(--np-surface-raised);
-  color: var(--np-text);
-  border-color: var(--np-border);
-}
-html[data-theme="dark"] :is(.lang button.active, .top button.active, .filter.active, .coach-lang button[aria-pressed="true"]) {
-  background: var(--np-accent);
-  color: var(--np-on-accent);
-  border-color: var(--np-accent);
-}
-html[data-theme="dark"] header :is(.top button:not(.active), .lang button:not(.active)) {
-  background: var(--np-surface-raised);
-  color: var(--np-text);
-  border-color: var(--np-border);
-}
-html[data-theme="dark"] :is(.cta .btn, .tip-action .btn, .exam-actions .btn) {
-  color: var(--np-on-accent);
-}
-html[data-theme="dark"] :is(input:not([type]), input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="date"], input[type="url"], textarea, select) {
-  background: var(--np-surface-raised);
-  color: var(--np-text);
-  border-color: var(--np-border);
-}
-html[data-theme="dark"] :is(.acc-card, .account-card, .nepsis-dialog) {
-  background: var(--np-surface-raised) !important;
-  border-color: var(--np-border) !important;
-  box-shadow: var(--np-modal-shadow) !important;
-  color: var(--np-text);
-}
-html[data-theme="dark"] :is(.drawer, .nepsis-site-drawer) {
-  background: var(--np-surface-raised);
-  color: var(--np-text);
-}
-html[data-theme="dark"] :is(.drawer a:hover, .nepsis-site-drawer a:hover, .nepsis-site-drawer a:focus-visible) {
-  background: var(--np-surface-muted);
-}
-html[data-theme="dark"] :is(.scrim, .nepsis-menu-scrim, .account) { background: var(--np-scrim); }
-html[data-theme="dark"] .nepsis-dialog::backdrop { background: var(--np-scrim); }
 
-html[data-theme="dark"] body.home-page .hero::after {
-  background: linear-gradient(90deg, var(--np-canvas) 0%, rgba(21, 21, 22, .96) 24%, rgba(21, 21, 22, .72) 42%, rgba(21, 21, 22, 0) 70%);
-}
-html[data-theme="dark"] :is(.hero-country, .knowledge-note, .daily-challenge, .research-panel) {
-  background: var(--np-surface);
-  border-color: var(--np-border);
-  color: var(--np-text);
-}
+
+
+
+
+
+
+
+
+
+
+
+
 /* These older page-specific cards used translucent white or cream fills. */
-html[data-theme="dark"] :is(.room, .tip, .privacy-page .note, .coach-upsell) {
-  background: var(--np-surface);
-  border-color: var(--np-border);
-  color: var(--np-text);
-}
+
 /* Library suggestions and disclaimer had light-only fills. */
-html[data-theme="dark"] #cards .try,
-html[data-theme="dark"] #cards ~ .note {
-  background: var(--np-surface-muted);
-  color: var(--np-text);
-}
-html[data-theme="dark"] .entry p { color: var(--np-text); }
-html[data-theme="dark"] .info-number { background: var(--np-accent-soft); color: var(--np-accent); }
-html[data-theme="dark"] .calendar :is(span, .day):not(.active):not(.strong):not(.lvl1):not(.lvl2):not(.lvl3):not(.lvl4) {
-  background: var(--np-surface-muted);
-}
-html[data-theme="dark"] .cmp.on { border-color: var(--np-accent-border); }
-html[data-theme="dark"] .practice-page .ring .time { color: var(--np-text); }
-html[data-theme="dark"] .practice-page .stage.is-running { border-color: var(--np-accent); }
-html[data-theme="dark"] .practice-page .stage.is-running .ring .time { color: var(--np-accent); }
-html[data-theme="dark"] .practice-page :is(.thought-park-label, .thought-park-ok, .thought-park-review, .thought-park-next-q) { color: var(--np-text); }
-html[data-theme="dark"] .practice-page .thought-park-return {
-  background: var(--np-surface-muted);
-  border-color: var(--np-accent-border);
-  color: var(--np-text);
-}
-html[data-theme="dark"] .practice-page :is(.thought-park-privacy, .thought-park-when),
-html[data-theme="dark"] :is(footer, .muted, .entry time) { color: var(--np-muted); }
-html[data-theme="dark"] :is(.chips button.sel, .chips button:hover, .badge2.done) {
-  background: var(--np-text);
-  color: var(--np-canvas);
-}
-html[data-theme="dark"] :is(.acc-google, .account-card .google) {
-  background: var(--np-surface-raised);
-  color: var(--np-text);
-}
-html[data-theme="dark"] .danger {
-  background: #392723;
-  color: #f3bcb0;
-  border-color: #68463c;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Theme toggle removed — site is light/white only. */
 .theme-toggle { display: none !important; }
