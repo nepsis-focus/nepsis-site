@@ -10,13 +10,18 @@
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".stage[id^='stage-']"));
   if (!cards.length) return;
   var buttons = new Map();
-  var selected = cards.find(function (card) { return card.classList.contains("is-running"); }) || cards[0];
 
-  function minutesFor(card) {
-    return card.id.slice("stage-".length);
+  function cardFromHash() {
+    var match = (location.hash || "").match(/^#stage-(\d+)$/);
+    return match ? cards.find(function (card) { return card.id === "stage-" + match[1]; }) || null : null;
   }
   function language() {
     return document.documentElement.lang === "en" ? "en" : "el";
+  }
+  var selected = cards.find(function (card) { return card.classList.contains("is-running"); }) || cardFromHash() || cards[0];
+
+  function minutesFor(card) {
+    return card.id.slice("stage-".length);
   }
   function sync() {
     cards.forEach(function (card) {
@@ -30,6 +35,7 @@
     });
   }
   function choose(card, scrollButton) {
+    if (!card) return;
     var running = cards.find(function (item) { return item.classList.contains("is-running"); });
     if (running && running !== card) {
       selected = running;
@@ -57,6 +63,21 @@
     buttons.set(card, button);
     picker.appendChild(button);
   });
+
+  function selectFromHash() {
+    var target = cardFromHash();
+    if (target) choose(target, false);
+  }
+  window.addEventListener("hashchange", selectFromHash);
+
+  // The progress view has shortcuts to individual stages. Select the matching
+  // card before the existing handler scrolls to it.
+  document.addEventListener("click", function (event) {
+    var shortcut = event.target && event.target.closest ? event.target.closest("[data-goto]") : null;
+    if (!shortcut) return;
+    var target = cards.find(function (card) { return minutesFor(card) === String(shortcut.dataset.goto); });
+    if (target) choose(target, false);
+  }, true);
 
   var observer = new MutationObserver(function () {
     var running = cards.find(function (card) { return card.classList.contains("is-running"); });
