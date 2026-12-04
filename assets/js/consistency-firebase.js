@@ -15,12 +15,16 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sdWqagLvXYQsmveUrmmw9g_neLoRMCl
 const GUEST_KEY = "nepsis-consistency:v1";
 const MILESTONES = [3, 7, 14, 30];
 const supabase = window.nepsisSupabaseClient || null;
-const state = { uid: null, session: null, readyUid: null, initPromise: null };
+const state = { uid: null, session: null, readyUid: null };
+let sessionQueue = Promise.resolve();
 
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + "T12:00:00");
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  return Number.isFinite(date.getTime())
+    && date.getFullYear() === Number(value.slice(0, 4))
+    && date.getMonth() + 1 === Number(value.slice(5, 7))
+    && date.getDate() === Number(value.slice(8, 10));
 }
 function emptyRecord() {
   return { version: 1, checkIns: [], graceDays: [], longestStreak: 0, unlocked: [] };
@@ -56,9 +60,6 @@ function storageKey() { return state.uid ? userStorageKey(state.uid) : GUEST_KEY
 function announceUpdate() {
   window.dispatchEvent(new CustomEvent("nepsis:consistency-updated"));
 }
-function firestoreRecord(uid) {
-  return doc(getFirestore(initializeApp(FIREBASE_CONFIG)), "users", uid, "consistency", "current");
-}
 const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -92,52 +93,44 @@ async function readCloud(uid) {
 async function writeCloud(uid, record) {
   await setDoc(doc(db, "users", uid, "consistency", "current"), normalizeRecord(record), { merge: false });
 }
-async function initializeUser(session) {
-  const uid = session.user.id;
-  state.uid = uid;
-  state.session = session;
-  announceUpdate();
-  if (state.readyUid === uid) return;
-  if (state.initPromise) return state.initPromise;
-  state.initPromise = (async () => {
-    await firebaseSignIn(session);
-    const merged = mergeRecords(
-      readLocal(userStorageKey(uid)),
-      readLocal(GUEST_KEY),
-      await readCloud(uid)
-    );
-    if (!writeLocal(userStorageKey(uid), merged)) throw new Error("local_storage_unavailable");
-    await writeCloud(uid, merged);
-    // Remove guest data only after it has been safely merged and written to Firestore.
-    try { localStorage.removeItem(GUEST_KEY); } catch {}
-    state.readyUid = uid;
-    announceUpdate();
-  })().finally(() => { state.initPromise = null; });
-  return state.initPromise;
-}
-async function handleSession(session) {
+async function applySession(session) {
   if (!session?.user?.id) {
     state.uid = null;
     state.session = null;
     state.readyUid = null;
-    state.initPromise = null;
     await signOut(auth).catch(() => {});
     announceUpdate();
     return;
   }
-  const nextUid = session.user.id;
-  if (state.uid !== nextUid) {
-    state.uid = nextUid;
+  const uid = session.user.id;
+  if (state.uid !== uid) {
+    state.uid = uid;
     state.readyUid = null;
-    state.initPromise = null;
     announceUpdate();
   }
   state.session = session;
-  try { await initializeUser(session); }
-  catch (error) {
-    // Guest/account-local progress remains available; failed cloud sync never blocks check-ins.
-    console.warn("[Nepsis] Consistency cloud sync is unavailable.", error?.message || "unknown_error");
-  }
+  if (state.readyUid === uid && auth.currentUser?.uid === uid) return;
+
+  await firebaseSignIn(session);
+  const merged = mergeRecords(
+    readLocal(userStorageKey(uid)),
+    readLocal(GUEST_KEY),
+    await readCloud(uid)
+  );
+  if (!writeLocal(userStorageKey(uid), merged)) throw new Error("local_storage_unavailable");
+  await writeCloud(uid, merged);
+  // Remove guest data only after it has been safely merged and written to Firestore.
+  try { localStorage.removeItem(GUEST_KEY); } catch {}
+  if (state.uid === uid) state.readyUid = uid;
+  announceUpdate();
+}
+function enqueueSession(session) {
+  sessionQueue = sessionQueue
+    .then(() => applySession(session))
+    .catch((error) => {
+      console.warn("[Nepsis] Consistency cloud sync is unavailable.", error?.message || "unknown_error");
+    });
+  return sessionQueue;
 }
 async function getCurrentSession() {
   if (!supabase?.auth?.getSession) return null;
@@ -147,12 +140,11 @@ async function getCurrentSession() {
 async function sync(record) {
   const session = await getCurrentSession();
   if (!session?.user?.id) return { synced: false, reason: "guest" };
-  if (state.uid !== session.user.id || state.readyUid !== session.user.id) {
-    await initializeUser(session);
-  } else if (auth.currentUser?.uid !== session.user.id) {
-    await firebaseSignIn(session);
-  }
+  await enqueueSession(session);
   const uid = session.user.id;
+  if (state.readyUid !== uid || auth.currentUser?.uid !== uid) {
+    throw new Error("firebase_session_not_ready");
+  }
   const merged = mergeRecords(readLocal(userStorageKey(uid)), record, await readCloud(uid));
   if (!writeLocal(userStorageKey(uid), merged)) throw new Error("local_storage_unavailable");
   await writeCloud(uid, merged);
@@ -165,9 +157,9 @@ window.NepsisConsistencySyncReady = (async () => {
   if (supabase?.auth?.onAuthStateChange) {
     supabase.auth.onAuthStateChange((_event, session) => {
       // Defer work outside Supabase's auth callback to avoid holding its internal lock.
-      Promise.resolve().then(() => handleSession(session));
+      Promise.resolve().then(() => enqueueSession(session));
     });
-    await handleSession(await getCurrentSession());
+    await enqueueSession(await getCurrentSession());
   } else {
     await signOut(auth).catch(() => {});
   }
