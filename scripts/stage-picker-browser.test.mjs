@@ -20,7 +20,7 @@ try {
   assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
   assert.equal(await page.locator("#stage-5").isVisible(), false, "unselected timer cards should be hidden");
 
-  await page.locator('.lang button[data-lang="en"]').click();
+  await page.locator('.lang button[data-lang="en"]').first().click();
   await page.waitForFunction(() => document.documentElement.lang === "en");
   assert.equal(await page.locator('#stagePicker .stage-picker__button[aria-pressed="true"]').getAttribute("aria-label"), "25 minutes");
 
