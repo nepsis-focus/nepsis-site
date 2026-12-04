@@ -55,12 +55,33 @@
   };
   const dateKey = (date) => [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
   const shift = (key, amount) => { const d = new Date(key + "T12:00:00"); d.setDate(d.getDate()+amount); return dateKey(d); };
+  const isDateKey = (value) => {
+    if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+    const date = new Date(value + "T12:00:00");
+    return Number.isFinite(date.getTime()) && dateKey(date) === value;
+  };
+  function emptyRecord() {
+    return { version: 1, checkIns: [], graceDays: [], longestStreak: 0, unlocked: [] };
+  }
   function read() {
     try {
       const value = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (value && Array.isArray(value.checkIns) && Array.isArray(value.graceDays)) return value;
-    } catch (error) {}
-    return { version: 1, checkIns: [], graceDays: [], longestStreak: 0, unlocked: [] };
+      if (!value || !Array.isArray(value.checkIns) || !Array.isArray(value.graceDays)) return emptyRecord();
+      const checkIns = [...new Set(value.checkIns.filter(isDateKey))].sort();
+      const graceDays = [...new Set(value.graceDays.filter(isDateKey))]
+        .filter((day) => !checkIns.includes(day)).sort();
+      const longest = Number(value.longestStreak);
+      const longestStreak = Number.isInteger(longest) ? Math.min(4000, Math.max(0, longest)) : 0;
+      return {
+        version: 1,
+        checkIns,
+        graceDays,
+        longestStreak,
+        unlocked: MILESTONES.filter((milestone) => longestStreak >= milestone)
+      };
+    } catch (error) {
+      return emptyRecord();
+    }
   }
   function streakAt(record, endKey) {
     const actual = new Set(record.checkIns);
