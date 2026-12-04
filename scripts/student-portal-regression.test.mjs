@@ -20,39 +20,47 @@ test("Student Portal renders the documented UniStudents response schema", async 
 
 test("Student Portal never persists student credentials or sends them to analytics", async () => {
   const js = await read("../assets/js/student-portal.js");
-  assert.doesNotMatch(js, /localStorage|sessionStorage|document\.cookie/);
+  assert.doesNotMatch(js, /localStorage|sessionStorage|document\\.cookie/);
   assert.doesNotMatch(js, /posthog|umami|analytics/i);
-  assert.match(js, /username\.value = ""/);
-  assert.match(js, /password\.value = ""/);
-  assert.match(js, /credentials:\s*"omit"/);
-  assert.match(js, /cache:\s*"no-store"/);
+  assert.match(js, /username\\.value = ""/);
+  assert.match(js, /password\\.value = ""/);
+  assert.match(js, /credentials:\\s*"omit"/);
+  assert.match(js, /cache:\\s*"no-store"/);
 });
 
-test("Student Portal stays disabled until the real Worker is deployed", async () => {
+test("Student Portal is enabled only through the deployed Cloudflare Worker", async () => {
   const config = await read("../assets/js/student-portal-config.js");
-  assert.match(config, /enabled:\s*false/);
-  assert.match(config, /apiBaseUrl:\s*""/);
+  assert.match(config, /enabled:\\s*true/);
+  assert.match(config, /apiBaseUrl:\\s*"https:\\/\\/nepsis-student-api-proxy\\.nepsis-corp\\.workers\\.dev"/);
+  assert.doesNotMatch(config, /API_PROXY_SECRET|X-Nepsis-Proxy-Secret/);
 });
 
-test("Cloudflare proxy validates origin, institutions, payload and shared secret", async () => {
+test("Cloudflare proxy validates origin, institutions, payload, shared secret and rate limits", async () => {
   const worker = await read("../cloudflare/student-api-proxy/src/index.js");
-  assert.match(worker, /https:\/\/nepsis-focus\.github\.io/);
-  assert.doesNotMatch(worker, /nepsis-corp\.workers\.dev/);
+  const wrangler = await read("../cloudflare/student-api-proxy/wrangler.toml");
+  assert.match(worker, /https:\\/\\/nepsis-focus\\.github\\.io/);
+  assert.doesNotMatch(worker, /nepsis-corp\\.workers\\.dev/);
   assert.match(worker, /ALLOWED_UNIVERSITIES/);
-  assert.match(worker, /rawBody\.length > 16384/);
+  assert.match(worker, /rawBody\\.length > 16384/);
   assert.match(worker, /API_PROXY_SECRET/);
   assert.match(worker, /X-Nepsis-Proxy-Secret/);
-  assert.match(worker, /new URL\("\/api\/student\/" \+ match\[1\], apiOrigin\)/);
-  assert.doesNotMatch(worker, /console\.(log|error|warn)/);
+  assert.match(worker, /STUDENT_PORTAL_LIMITER\\.limit/);
+  assert.match(worker, /CF-Connecting-IP/);
+  assert.match(worker, /status: 429/);
+  assert.match(wrangler, /name = "STUDENT_PORTAL_LIMITER"/);
+  assert.match(wrangler, /limit = 10/);
+  assert.match(wrangler, /period = 60/);
+  assert.match(worker, /new URL\\("\\/api\\/student\\/" \\+ match\\[1\\], apiOrigin\\)/);
+  assert.doesNotMatch(worker, /console\\.(log|error|warn)/);
 });
 
 test("Render API build pins upstream and protects API routes", async () => {
   const docker = await read("../services/unistudents-api/Dockerfile");
   const filter = await read("../services/unistudents-api/ProxySecretFilter.java");
   const logger = await read("../services/unistudents-api/Logger.java");
-  assert.match(docker, /vendor\/unistudents-api/);
+  assert.match(docker, /vendor\\/unistudents-api/);
   assert.match(docker, /mvn -B clean package/);
   assert.match(filter, /X-Nepsis-Proxy-Secret/);
-  assert.match(filter, /MessageDigest\.isEqual/);
+  assert.match(filter, /MessageDigest\\.isEqual/);
   assert.match(logger, /Intentionally disabled/);
 });
