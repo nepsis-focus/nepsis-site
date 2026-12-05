@@ -237,12 +237,14 @@
      <option value="tuc" data-el="Πολυτεχνείο Κρήτης" data-en="Technical University of Crete">Πολυτεχνείο Κρήτης</option>
      <option value="teiwest" data-el="Πρώην ΤΕΙ Δυτικής Ελλάδας" data-en="Former Technological Educational Institute of Western Greece">Πρώην ΤΕΙ Δυτικής Ελλάδας</option>
      <option value="hua" data-el="Χαροκόπειο Πανεπιστήμιο" data-en="Harokopio University">Χαροκόπειο Πανεπιστήμιο</option>
+     <option value="york" data-el="York University" data-en="York University">York University</option>
     </select>
-    <label class="field-label" for="studentUsername" data-el="Όνομα χρήστη φοιτητολογίου" data-en="University portal username">Όνομα χρήστη φοιτητολογίου</label>
+    <label class="field-label" id="studentUsernameLabel" for="studentUsername" data-el="Όνομα χρήστη φοιτητολογίου" data-en="University portal username">Όνομα χρήστη φοιτητολογίου</label>
     <input class="tool-input" id="studentUsername" name="username" type="text" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-    <label class="field-label" for="studentPassword" data-el="Κωδικός πρόσβασης" data-en="Password">Κωδικός πρόσβασης</label>
+    <label class="field-label" id="studentPasswordLabel" for="studentPassword" data-el="Κωδικός πρόσβασης" data-en="Password">Κωδικός πρόσβασης</label>
     <input class="tool-input" id="studentPassword" name="password" type="password" maxlength="256" autocomplete="new-password" required>
     <button class="tool-button" id="studentPortalSubmit" type="submit" disabled data-el="Σύνδεση στο φοιτητολόγιο" data-en="Connect to university portal">Σύνδεση στο φοιτητολόγιο</button>
+    <a class="tool-button" id="studentYorkPortalLink" href="https://wrem.sis.yorku.ca/Apps/WebObjects/ydml.woa/wa/DirectAction/document?name=GradeReportv1%2F" target="_blank" rel="noopener noreferrer" hidden data-el="Άνοιγμα επίσημης αναφοράς βαθμολογίας" data-en="Open official York grade report">Άνοιγμα επίσημης αναφοράς βαθμολογίας</a>
     <p class="tool-message student-portal-status" id="studentPortalStatus" role="status" aria-live="polite" data-el="Η σύνδεση θα ενεργοποιηθεί μόλις ολοκληρωθεί η ασφαλής εγκατάσταση της υπηρεσίας." data-en="Sign-in will be enabled once the service's secure deployment is complete.">Η σύνδεση θα ενεργοποιηθεί μόλις ολοκληρωθεί η ασφαλής εγκατάσταση της υπηρεσίας.</p>
    </form>
    <aside class="student-portal-privacy">
