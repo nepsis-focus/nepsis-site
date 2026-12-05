@@ -61,7 +61,13 @@ test("Cloudflare proxy validates origin, institutions, payload, shared secret an
   assert.ok(worker.includes('"https://nepsis-site.nepsis-corp.workers.dev"'));
   assert.ok(worker.includes('"https://nepsis-focus.github.io"'));
   assert.ok(!worker.includes("https://*."));
-  for (const expected of ['name = "STUDENT_PORTAL_LIMITER"', 'limit = 20', 'period = 60']) {
+  assert.ok(worker.includes("async scheduled(controller, env, ctx)"));
+  assert.ok(worker.includes('UPSTREAM_WARMUP_PATH = "/health"'));
+  assert.ok(worker.includes("warmUpstream(env)"));
+  const warmup = worker.slice(worker.indexOf("async function warmUpstream"), worker.indexOf("export default"));
+  assert.ok(!warmup.includes("X-Nepsis-Proxy-Secret"));
+  assert.ok(!warmup.includes("/api/student"));
+  for (const expected of ['name = "STUDENT_PORTAL_LIMITER"', 'limit = 20', 'period = 60', 'crons = ["*/10 * * * *"]']) {
     assert.ok(wrangler.includes(expected), `missing Wrangler setting: ${expected}`);
   }
   assert.ok(!worker.includes("console.log"));
@@ -75,6 +81,11 @@ test("Render API build pins upstream and protects API routes", async () => {
   const logger = await read("../services/unistudents-api/Logger.java");
   assert.ok(docker.includes("vendor/unistudents-api"));
   assert.ok(docker.includes("mvn -B clean package"));
+  assert.ok(docker.includes("HealthController.java"));
+  const health = await read("../services/unistudents-api/HealthController.java");
+  assert.match(health, /@GetMapping\(value = "\/health"/);
+  assert.ok(!health.includes("StudentService"));
+  assert.ok(!health.includes('"/api/'));
   assert.ok(filter.includes("X-Nepsis-Proxy-Secret"));
   assert.ok(filter.includes("MessageDigest.isEqual"));
   assert.ok(logger.includes("Intentionally disabled"));

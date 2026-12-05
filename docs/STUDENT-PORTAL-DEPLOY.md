@@ -61,5 +61,36 @@ Before inviting users, verify after the latest Worker deployment:
 - The API is a third-party open-source project, not an official integration endorsed by the universities. Its parsers may stop working when university systems change.
 - Some institutions may require CAPTCHA or additional authentication. This version does not bypass those checks.
 - The shared secret protects the Render API from direct public use, but it does not identify individual Nepsis visitors. The per-IP rate limit is an approximate abuse-control measure, not a strict global limit.
-- Render's free service may spin down while idle, causing a cold start. A user may need to retry after the first request.
+- Render's free service spins down after 15 minutes without a request. The proxy cron in `cloudflare/student-api-proxy/wrangler.toml` (`*/10 * * * *`) GETs `{API_ORIGIN}/health` so one free instance stays awake. That ping is not a university login. Failures are ignored. The path is outside `/api/`, so the shared-secret filter does not apply. Until the Render image that includes `HealthController` is published, the live service answers `GET /health` with Spring's 404, and that response still counts as traffic.
+
+## Deploy the proxy worker
+
+Publishing the static site (`nepsis-site`) or its Pages/Workers Builds preview does not publish `nepsis-student-api-proxy`. There is no workflow in this repository that runs `wrangler deploy` for the proxy. Deploy it by hand from the proxy directory, with a Cloudflare API token for the account that already owns the worker (`Account.Workers Scripts:Edit` is enough; do not put the token in the repo or in the command line if it would be logged).
+
+```bash
+cd cloudflare/student-api-proxy
+npx wrangler@4 whoami
+npx wrangler@4 deploy
+```
+
+`wrangler deploy` reads `wrangler.toml`, including the cron. Cron changes can take up to 15 minutes to propagate. The worker already expects the secrets and vars `API_ORIGIN` (`https://nepsis-unistudents-api.onrender.com`) and `API_PROXY_SECRET` (at least 32 characters). This document does not change them. Do not run `wrangler secret put` unless a secret is missing: that command deploys a new version immediately.
+
+Verify from a machine that is not the browser. Replace nothing in the origin string.
+
+```bash
+curl -sS -D - -o /dev/null -X OPTIONS \
+  -H 'Origin: https://nepsis-site.nepsis-corp.workers.dev' \
+  -H 'Access-Control-Request-Method: POST' \
+  -H 'Access-Control-Request-Headers: content-type' \
+  https://nepsis-student-api-proxy.nepsis-corp.workers.dev/api/student/uoa
+
+curl -sS -D - -o /tmp/nepsis-student-body.txt -X POST \
+  -H 'Origin: https://nepsis-site.nepsis-corp.workers.dev' \
+  -H 'Content-Type: application/json' \
+  --data '{"username":"warmup-check","password":"not-a-real-password"}' \
+  -w '\nseconds: %{time_total}\n' \
+  https://nepsis-student-api-proxy.nepsis-corp.workers.dev/api/student/uoa
+```
+
+OPTIONS should be HTTP 204 with `access-control-allow-origin: https://nepsis-site.nepsis-corp.workers.dev`. A wrong origin is HTTP 403 `origin_not_allowed`. The POST should not be 403 from the proxy. While the Render instance is warm, `time_total` is typically a few seconds for a rejected login. A first call above 40 seconds means the cron has not kept the instance awake yet. `GET https://nepsis-student-api-proxy.nepsis-corp.workers.dev/health` with the same Origin returns the worker's own configuration check and does not wake Render by itself.
 - Do not claim all institutions have been tested. Test the specific institution before relying on its results.

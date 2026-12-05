@@ -32,7 +32,32 @@ function json(data, status, headers) {
   });
 }
 
+// GET /health on the Render service does not start with /api/, so the shared
+// secret filter ignores it and no university is contacted. A non-2xx answer
+// still means the free instance handled a request and will not spin down.
+const UPSTREAM_WARMUP_PATH = "/health";
+
+async function warmUpstream(env) {
+  try {
+    if (!env || !env.API_ORIGIN) return;
+    const apiOrigin = new URL(env.API_ORIGIN);
+    if (apiOrigin.protocol !== "https:" || apiOrigin.username || apiOrigin.password) return;
+    const response = await fetch(new URL(UPSTREAM_WARMUP_PATH, apiOrigin).toString(), {
+      method: "GET",
+      redirect: "manual",
+      headers: { "Accept": "application/json", "User-Agent": "nepsis-student-proxy-warmup" }
+    });
+    if (response.body) await response.body.cancel();
+  } catch (error) {
+    // The cron must not fail or retry. A cold Render boot can outlive one ping.
+  }
+}
+
 export default {
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(warmUpstream(env));
+  },
+
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     if (!ALLOWED_ORIGINS.has(origin)) {
