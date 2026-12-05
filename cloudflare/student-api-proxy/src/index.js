@@ -158,7 +158,8 @@ export default {
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json",
-          "Origin": origin,
+          // Server-to-server call: no browser Origin, so the API's CORS list
+          // does not need every site host. The proxy secret is the gate.
           "X-Nepsis-Proxy-Secret": env.API_PROXY_SECRET
         },
         body: JSON.stringify({

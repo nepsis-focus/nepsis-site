@@ -90,3 +90,8 @@ test("Render API build pins upstream and protects API routes", async () => {
   assert.ok(filter.includes("MessageDigest.isEqual"));
   assert.ok(logger.includes("Intentionally disabled"));
 });
+
+test("Student proxy does not forward the browser Origin to the API", async () => {
+  const proxy = await read("../cloudflare/student-api-proxy/src/index.js");
+  assert.ok(!proxy.includes('"Origin": origin'), "upstream fetch must not send the browser Origin");
+});
