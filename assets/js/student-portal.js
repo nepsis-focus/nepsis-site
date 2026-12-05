@@ -8,6 +8,9 @@
   var university = document.getElementById("studentUniversity");
   var username = document.getElementById("studentUsername");
   var password = document.getElementById("studentPassword");
+  var usernameLabel = document.getElementById("studentUsernameLabel");
+  var passwordLabel = document.getElementById("studentPasswordLabel");
+  var yorkPortalLink = document.getElementById("studentYorkPortalLink");
   var submit = document.getElementById("studentPortalSubmit");
   var status = document.getElementById("studentPortalStatus");
   var results = document.getElementById("studentPortalResults");
@@ -18,6 +21,8 @@
   var messages = {
     el: {
       setup: "Η υπηρεσία δεν έχει ενεργοποιηθεί ακόμη. Δεν στάλθηκαν στοιχεία σύνδεσης.",
+      yorkInfo: "Το York University χρησιμοποιεί το Passport York. Το Nepsis δεν ζητά ούτε διαβιβάζει τα στοιχεία σου και δεν εισάγει αυτόματα βαθμούς. Συνέχισε μόνο από την επίσημη αναφορά του πανεπιστημίου.",
+      yorkLink: "Άνοιγμα επίσημης αναφοράς βαθμολογίας",
       required: "Συμπλήρωσε το ίδρυμα, το όνομα χρήστη και τον κωδικό σου.",
       loading: "Γίνεται σύνδεση στο φοιτητολόγιο…",
       failed: "Δεν ήταν δυνατή η σύνδεση αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.",
@@ -45,6 +50,8 @@
     },
     en: {
       setup: "The service is not enabled yet. No sign-in details were sent.",
+      yorkInfo: "York University uses Passport York. Nepsis does not request or transmit your credentials and cannot import grades automatically. Continue only through the university’s official report.",
+      yorkLink: "Open official York grade report",
       required: "Choose an institution and enter your username and password.",
       loading: "Connecting to your university portal…",
       failed: "The connection could not be completed. Please try again later.",
@@ -171,24 +178,42 @@
     results.hidden = false;
   }
 
+  function setUniversityMode() {
+    var isYork = university.value === "york";
+    usernameLabel.hidden = isYork;
+    username.hidden = isYork;
+    passwordLabel.hidden = isYork;
+    password.hidden = isYork;
+    username.required = !isYork;
+    password.required = !isYork;
+    submit.hidden = isYork;
+    yorkPortalLink.hidden = !isYork;
+    yorkPortalLink.textContent = t("yorkLink");
+
+    if (isYork) {
+      username.value = "";
+      password.value = "";
+      setStatus(t("yorkInfo"), "");
+      return;
+    }
+
+    submit.disabled = config.enabled !== true || typeof config.apiBaseUrl !== "string" || config.apiBaseUrl.indexOf("https://") !== 0;
+    submit.textContent = lang === "el" ? "Σύνδεση στο φοιτητολόγιο" : "Connect to university portal";
+    setStatus(submit.disabled ? t("setup") : "", "");
+  }
+
   function setLanguage() {
     lang = document.documentElement.lang === "en" ? "en" : "el";
     if (lastResult && !results.hidden) renderResult(lastResult);
-    if (!config.enabled) setStatus(t("setup"), "");
+    setUniversityMode();
   }
 
   document.querySelectorAll("[data-lang]").forEach(function (button) {
     button.addEventListener("click", setLanguage);
   });
 
-  if (config.enabled === true && typeof config.apiBaseUrl === "string" && config.apiBaseUrl.indexOf("https://") === 0) {
-    submit.disabled = false;
-    submit.textContent = lang === "el" ? "Σύνδεση στο φοιτητολόγιο" : "Connect to university portal";
-    setStatus("", "");
-  } else {
-    submit.disabled = true;
-    setStatus(t("setup"), "");
-  }
+  university.addEventListener("change", setUniversityMode);
+  setUniversityMode();
 
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -198,6 +223,10 @@
       return;
     }
     var selectedUniversity = university.value;
+    if (selectedUniversity === "york") {
+      setStatus(t("yorkInfo"), "");
+      return;
+    }
     var userValue = username.value.trim();
     var passwordValue = password.value;
     if (!selectedUniversity || !userValue || !passwordValue) {
