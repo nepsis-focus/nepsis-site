@@ -21,7 +21,7 @@
 
 The Worker uses a Cloudflare Rate Limiting binding named `STUDENT_PORTAL_LIMITER`:
 
-- 10 valid-shaped login attempts per 60 seconds per source IP.
+- 20 valid-shaped login attempts per 60 seconds per source IP.
 - Requests over the limit receive HTTP 429 and a `Retry-After: 60` header.
 - Cloudflare's Workers Rate Limiting API is approximate and counters are local to each Cloudflare location; it is not a strict global quota. Multiple people behind the same public IP may share the allowance.
 - The binding is configured in `cloudflare/student-api-proxy/wrangler.toml` and must be present in the deployed Worker. The health endpoint reports `configured: true` only when the upstream, shared secret, and limiter binding are all present.
