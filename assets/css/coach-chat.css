@@ -40,8 +40,10 @@ html.wc-covered .cc-panel, html.wc-dock-away .cc-panel { display: none; }
   .cc-panel { bottom: calc(132px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .cc-launcher { transition: none; } }
-/* The homepage already shows the coach as a card, and its phone start button sits in this corner. */
-@media (max-width: 899px) { body.home-page .cc-launcher { display: none; } }
+/* Keep the coach launcher above the dock on the homepage as well. */
+@media (max-width: 899px) {
+  body.home-page .cc-launcher { bottom: calc(var(--wc-dock-clearance, 92px) + 12px); right: 12px; }
+}
 /* While the analytics consent banner is on screen, it takes the bottom of the page, so the chat waits. */
 html:has(.nepsis-consent-panel:not([hidden])) .cc-launcher,
 html:has(.nepsis-consent-panel:not([hidden])) .cc-panel { display: none; }

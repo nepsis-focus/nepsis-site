@@ -6,7 +6,7 @@
     { id: "brown", el: "Καφέ θόρυβος", en: "Brown noise" },
     { id: "rain", el: "Βροχή", en: "Rain" },
     { id: "cafe", el: "Καφετέρια", en: "Cafe" },
-    { id: "binaural", el: "Binaural", en: "Binaural" }
+    { id: "binaural", el: "Διφωνικά", en: "Binaural" }
   ];
 
   let audioCtx = null;

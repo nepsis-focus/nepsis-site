@@ -276,6 +276,15 @@
   }
 
   function localize() {
+    document.querySelectorAll("[data-el][data-en]").forEach(el => {
+      const value = lang() === "en" ? el.dataset.en : el.dataset.el;
+      if (value != null && el.innerHTML !== value) el.innerHTML = value;
+    });
+    document.querySelectorAll("[data-placeholder-el][data-placeholder-en]").forEach(el => {
+      el.placeholder = lang() === "en" ? el.dataset.placeholderEn : el.dataset.placeholderEl;
+    });
+    const title = document.querySelector("title");
+    if (title && title.dataset.el && title.dataset.en) document.title = lang() === "en" ? title.dataset.en : title.dataset.el;
     rooms.forEach(room => {
       const snapshot = state.snapshots.get(room.key);
       if (snapshot) renderRoom(snapshot);

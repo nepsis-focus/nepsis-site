@@ -77,8 +77,8 @@
   });
 
   const copy={
-    el:{title:"Προαιρετικά στατιστικά χρήσης",body:"Αν επιλέξεις «Αποδοχή», στέλνουμε ανώνυμα συμβάντα χρήσης στο PostHog (προβολή σελίδας, χρονόμετρο, συνεδρίες), όταν τα στατιστικά είναι ενεργά. Δεν στέλνουμε email, περιεχόμενο ημερολογίου ή κείμενο αναζήτησης και δεν συνδέουμε τα στατιστικά με τον λογαριασμό σου. Η καταγραφή συνεδριών είναι απενεργοποιημένη· μπορείς να αλλάξεις την επιλογή σου οποτεδήποτε.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Πολιτική απορρήτου"},
-    en:{title:"Optional usage analytics",body:"If you choose “Allow”, we send anonymous usage events to PostHog (page views, timer, sessions) while analytics are active. We do not send your email, diary content or search text, and analytics are not linked to your account. Session recording is disabled; you can change your choice at any time.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy policy"}
+    el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει ανώνυμα συμβάντα στο PostHog (σελίδες, χρονόμετρο, συνεδρίες). Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο"},
+    en:{title:"Optional analytics",body:"Allow sends anonymous events to PostHog (pages, timer, sessions). No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy"}
   };
   function language() {
     try { if(localStorage.getItem("nepsis-lang")==="en") return "en"; } catch (_) {}
@@ -87,27 +87,40 @@
 
   const style=document.createElement("style");
   style.textContent=`
-    .nepsis-consent-panel{position:fixed;z-index:12000;left:50%;bottom:20px;transform:translateX(-50%);width:min(620px,calc(100vw - 28px));padding:20px 22px;background:var(--card,#fffaf3);color:var(--fg,#3a2418);border:1px solid var(--border,#eadccb);border-radius:18px;box-shadow:0 18px 60px rgba(40,28,20,.2);font:inherit}
+    .nepsis-consent-panel{position:fixed;z-index:30;left:50%;bottom:calc(var(--wc-dock-clearance, 84px) + 8px);transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:min(42vh,280px);overflow:auto;padding:14px 16px;background:var(--card,#fffaf3);color:var(--fg,#3a2418);border:1px solid var(--border,#eadccb);border-radius:16px;box-shadow:0 12px 36px rgba(40,28,20,.16);font:inherit}
     .nepsis-consent-panel[hidden],.nepsis-consent-settings[hidden]{display:none}
-    .nepsis-consent-panel h2{margin:0 0 8px;font-size:1.05rem;line-height:1.3}
-    .nepsis-consent-panel p{margin:0;font-size:.9rem;line-height:1.55}
-    .nepsis-consent-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:15px}
-    .nepsis-consent-actions button,.nepsis-consent-settings{min-height:40px;padding:9px 15px;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
-    .nepsis-consent-actions .primary{background:#D97706;border-color:#D97706;color:#1d1d1f}
-    .nepsis-consent-actions a{margin-left:auto;color:#B8501A;font-size:.85rem;text-underline-offset:3px}
+    .nepsis-consent-panel h2{margin:0 0 4px;font-size:.95rem;line-height:1.3}
+    .nepsis-consent-panel p{margin:0;font-size:.82rem;line-height:1.4}
+    .nepsis-consent-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+    .nepsis-consent-actions button,.nepsis-consent-settings{min-height:40px;padding:8px 14px;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+    .nepsis-consent-actions .primary{background:var(--np-accent,#F0702A);border-color:var(--np-accent,#F0702A);color:var(--np-on-accent,#2A1408)}
+    .nepsis-consent-actions a{margin-left:auto;color:#B8501A;font-size:.82rem;text-underline-offset:3px}
     .nepsis-consent-actions button:focus-visible,.nepsis-consent-settings:focus-visible,.nepsis-consent-actions a:focus-visible,.nepsis-analytics-link:focus-visible{outline:3px solid #9A3F14;outline-offset:3px}
     .nepsis-consent-settings{display:none!important}
+    html:has(dialog[open]) .nepsis-consent-panel,
+    html:has(.modal.open) .nepsis-consent-panel,
+    html:has(.modal:not([hidden]):not([aria-hidden="true"])) .nepsis-consent-panel,
+    html:has(.acc-modal.open) .nepsis-consent-panel,
+    html:has(.sub-modal.open) .nepsis-consent-panel,
+    html:has(#drawer.open) .nepsis-consent-panel,
+    html:has(.drawer.open) .nepsis-consent-panel{visibility:hidden;pointer-events:none}
     @media(max-width:520px){
       .nepsis-consent-panel{
-        left:max(12px,env(safe-area-inset-left,0px));
-        right:max(12px,env(safe-area-inset-right,0px));
-        bottom:calc(12px + env(safe-area-inset-bottom,0px));
+        left:8px;
+        right:8px;
+        bottom:calc(var(--wc-dock-clearance, 84px) + 6px);
         width:auto;
         max-width:none;
+        max-height:30vh;
         transform:none;
-        padding:16px;
+        padding:8px 10px;
+        border-radius:14px;
       }
-      .nepsis-consent-actions a{margin-left:0;width:100%}
+      .nepsis-consent-panel h2{font-size:.8rem}
+      .nepsis-consent-panel p{font-size:.75rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+      .nepsis-consent-actions{margin-top:6px;gap:6px}
+      .nepsis-consent-actions button{min-height:36px;padding:6px 10px;font-size:.78rem}
+      .nepsis-consent-actions a{margin-left:0}
     }
     @media(prefers-reduced-motion:no-preference){
       .nepsis-consent-panel{animation:nepsis-consent-in .25s ease-out both}

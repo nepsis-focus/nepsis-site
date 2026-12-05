@@ -33,7 +33,9 @@
     var card = document.getElementById("stage-" + minutes);
     var start = card && card.querySelector("[data-start]");
     if (start && !start.disabled) {
-      if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      var ring = card.querySelector(".time") || card.querySelector(".ring");
+      if (ring && ring.scrollIntoView) ring.scrollIntoView({ behavior: "smooth", block: "center" });
+      else if (card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "center" });
       if (card.classList.contains("is-running")) { start.focus({ preventScroll: true }); return; }
       start.click();
       return;

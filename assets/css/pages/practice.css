@@ -4,6 +4,8 @@
     --grad: linear-gradient(120deg, #F7D15A 0%, #F0702A 55%, #D8392B 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* showModal() centres with margin:auto; the reset above would pin dialogs to the corner. */
+  dialog { margin: auto; }
   html { scroll-behavior: smooth; }
   body { font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   section { scroll-margin-top: 80px; }
@@ -1533,3 +1535,58 @@ html body.practice-page #globeCanvas {
 .custom-session-card p{color:var(--muted);line-height:1.6}
 .custom-break-count{font-size:clamp(2.5rem,10vw,4rem);font-variant-numeric:tabular-nums}
 .custom-session-card .btn{justify-content:center}
+.custom-minutes-hint{margin:0;min-height:1.3em;color:var(--practice-accent-ink,#994019);font-size:.88rem;font-weight:800;line-height:1.4}
+.custom-minutes-hint:empty{display:none}
+
+/* Running timer: leave the stage grid and sit centred between the header and the dock. */
+body.practice-page.zen-active { overflow: hidden; }
+body.practice-page.zen-active #stageGrid {
+  display: block;
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running {
+  position: fixed;
+  z-index: 35;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  bottom: calc(var(--wc-dock-clearance, 92px) + 12px);
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 22px 18px 16px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-column: auto;
+  box-sizing: border-box;
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running .desc,
+body.practice-page.zen-active #stageGrid > .stage.is-running .thought-park,
+body.practice-page.zen-active #stageGrid > .stage.is-running .thought-park-review,
+body.practice-page.zen-active #stageGrid > .stage.is-running .thought-park-return,
+body.practice-page.zen-active #stageGrid > .stage.is-running .after {
+  display: none;
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running h3,
+body.practice-page.zen-active #stageGrid > .stage.is-running .top { min-height: 0; text-align: center; }
+body.practice-page.zen-active #stageGrid > .stage.is-running .ring {
+  width: min(210px, 58vw);
+  margin: 10px auto;
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time {
+  font-size: clamp(2.5rem, 11vw, 3.6rem);
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running .start,
+body.practice-page.zen-active #stageGrid > .stage.is-running .stage-reset {
+  width: min(100%, 280px);
+  align-self: center;
+}
+body.practice-page .stage .stage-reset { width: 100%; margin-top: 8px; }
+body.practice-page .stage .stage-reset[hidden] { display: none !important; }
+body.practice-page .stage .ring,
+body.practice-page .stage .time { scroll-margin: 120px; }

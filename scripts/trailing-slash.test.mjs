@@ -19,7 +19,8 @@ async function visitorPages() {
     if (name.endsWith(".html") && !skipPage(name)) pages.push(name);
   }
   for (const name of await readdir(join(repoRoot, "tips"))) {
-    if (name.endsWith(".html")) pages.push("tips/" + name);
+    // tips/index.html is the GitHub Pages stub for /tips.html, not its own page.
+    if (name.endsWith(".html") && name !== "index.html") pages.push("tips/" + name);
   }
   return pages.sort();
 }

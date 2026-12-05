@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="el">
 <head>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-el="Nepsis · Κανόνες κοινότητας" data-en="Nepsis · Community rules">Nepsis · Κανόνες κοινότητας</title>
 <meta name="description" content="Οι κανόνες της κοινότητας του Nepsis: σεβασμός, ασφάλεια και ηρεμία.">
@@ -31,7 +35,7 @@ body{margin:0;background-color:#fbfaf7;background-image:radial-gradient(rgba(92,
 <link rel="stylesheet" href="assets/css/warm-pages.css">
 <link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 </head>
-<body class="wp wp--community">
+<body class="community-page wp wp--community">
 <div class="page-wrap">
 <header class="page-head"><a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div></header>
 <script src="assets/js/nav-polish.js"></script>

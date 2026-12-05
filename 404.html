@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
@@ -22,6 +26,7 @@ function trailingSlashTarget(pathname, search, hash) {
   if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(slug)) return "";
   var parts = slug.split("/");
   if (!(parts.length === 1 || (parts.length === 2 && parts[0] === "tips"))) return "";
+  if (parts.length === 1 && parts[0] === "tips") return prefix + "/tips/index.html" + (search || "") + (hash || "");
   return prefix + "/" + slug + ".html" + (search || "") + (hash || "");
 }
 (function () {
@@ -51,7 +56,10 @@ function trailingSlashTarget(pathname, search, hash) {
   var files = [
     "assets/css/pages/information.css",
     "assets/css/components.css",
-    "assets/css/theme.css"
+    "assets/css/theme.css",
+    "assets/css/warm-pages.css",
+    "assets/css/nav-polish.css",
+    "assets/css/site-dock.css"
   ];
   document.write(
     '<base href="' + root + '">' +
@@ -102,8 +110,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-<link rel="stylesheet" href="assets/css/warm-pages.css">
-<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
+<link rel="stylesheet" id="nepsisNavPolish" href="data:text/css,">
 </head>
 <body class="missing-page wp wp--info">
 <header class="top">
@@ -191,15 +198,21 @@ if ("serviceWorker" in navigator) {
     "assets/js/site-navigation.js",
     "assets/js/site-preferences.js",
     "assets/js/ambient-sounds.js",
-    "assets/js/aria-lang.js"
+    "assets/js/aria-lang.js",
+    "assets/js/warm-pages.js",
+    "assets/js/site-dock.js"
   ].forEach(function (file) {
     var script = document.createElement("script");
     script.src = root + file;
     script.async = false;
     document.body.appendChild(script);
   });
+  document.querySelectorAll("a[href]").forEach(function (anchor) {
+    var href = anchor.getAttribute("href") || "";
+    if (!href || /^(?:[a-z]+:|\/\/|#)/i.test(href) || href.charAt(0) === "/") return;
+    anchor.setAttribute("href", root + href);
+  });
 })();
 </script>
-<script src="assets/js/warm-pages.js" defer></script>
 </body>
 </html>

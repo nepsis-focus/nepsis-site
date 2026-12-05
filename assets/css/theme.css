@@ -285,3 +285,4 @@ html body :is(h1 em, h2 em, .hero h1 em, .intro h1 em, .wp-head h1 em, .cm-hero 
   color: var(--np-accent-ink) !important;
   -webkit-text-fill-color: var(--np-accent-ink) !important;
 }
+dialog { margin: auto; }

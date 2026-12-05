@@ -12,16 +12,45 @@
     const preview = $("customPlanPreview"), start = $("customStart");
     if (!minutes || !preview || !start) return;
     let block = 25, rest = 5;
+    const hint = document.createElement("p");
+    hint.id = "customMinutesHint";
+    hint.className = "custom-minutes-hint";
+    hint.setAttribute("role", "status");
+    minutes.parentElement.insertAdjacentElement("afterend", hint);
+    minutes.addEventListener("invalid", event => event.preventDefault());
+    minutes.setCustomValidity("");
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
+    function nearestMinutes(value) {
+      if (!Number.isInteger(value)) return 5;
+      return Math.max(5, Math.min(180, value));
+    }
+    function rangeMessage() {
+      return el("Η διάρκεια είναι από 5 έως 180 λεπτά.", "Duration must be from 5 to 180 minutes.");
+    }
     function render() {
-      const total = Math.max(5, Math.min(180, Number(minutes.value) || 40));
+      const typed = Number(minutes.value);
+      const total = nearestMinutes(Number.isInteger(typed) ? typed : 40);
       const blocks = core.buildBlocks(total, block, rest);
-      const summary = blocks.map((item, i) => el(item.focusMinutes + "′ εστίαση", item.focusMinutes + " min focus") +
+      const summary = blocks.map((item) => el(item.focusMinutes + "′ εστίαση", item.focusMinutes + " min focus") +
         (item.breakAfterMinutes ? " → " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")).join(" · ");
       preview.textContent = summary;
-      start.disabled = !Number.isInteger(Number(minutes.value)) || Number(minutes.value) < 5 || Number(minutes.value) > 180;
+      const invalid = minutes.value.trim() !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 180);
+      hint.textContent = invalid ? rangeMessage() : "";
+      start.disabled = false;
+      start.removeAttribute("title");
+    }
+    function commitMinutes() {
+      const typed = Number(minutes.value);
+      const invalid = !Number.isInteger(typed) || typed < 5 || typed > 180;
+      if (!invalid) { hint.textContent = ""; return typed; }
+      minutes.value = String(nearestMinutes(typed));
+      render();
+      hint.textContent = rangeMessage();
+      return null;
     }
     minutes.addEventListener("input", render);
+    minutes.addEventListener("change", commitMinutes);
+    minutes.addEventListener("blur", commitMinutes);
     patternButtons.forEach(button => button.addEventListener("click", () => {
       block = Number(button.dataset.customPattern) === 50 ? 50 : 25;
       rest = block === 50 ? 10 : 5;
@@ -33,8 +62,8 @@
       render();
     }));
     start.addEventListener("click", () => {
-      const total = Number(minutes.value);
-      if (!Number.isInteger(total) || total < 5 || total > 180) return;
+      const total = commitMinutes();
+      if (total == null) return;
       const first = Math.min(block, total);
       const next = new URL("practice.html", window.location.href);
       next.searchParams.set("custom", "1");

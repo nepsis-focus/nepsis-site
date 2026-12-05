@@ -505,4 +505,4 @@ body.tip-page .tip-action .btn { max-width: 100%; text-align: center; }
   .exam-when { padding:18px 16px 14px; }
   .exam-when input[type="date"] { width:100%; }
 }
-
+dialog { margin: auto; }

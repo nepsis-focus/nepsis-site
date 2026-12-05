@@ -18,9 +18,10 @@ body .nepsis-consent-panel {
   body .nepsis-consent-panel {
     left: max(12px, env(safe-area-inset-left, 0px));
     right: max(12px, env(safe-area-inset-right, 0px));
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--wc-dock-clearance, 88px) + 8px);
     width: auto;
     max-width: none;
+    max-height: min(32vh, 160px);
     transform: none;
   }
 }
@@ -29,7 +30,9 @@ body .nepsis-consent-panel {
    Back links hide on narrow widths (nav is in the menu); compact sizing
    lives in nav-polish.css so every page shares one ~56px bar. */
 
+dialog { margin: auto; }
 .nepsis-dialog {
+  margin: auto;
   width: min(92vw, 28rem);
   max-width: 28rem;
   padding: 1.5rem;

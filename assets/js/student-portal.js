@@ -24,10 +24,10 @@
       yorkInfo: "Το York University χρησιμοποιεί το Passport York. Το Nepsis δεν ζητά ούτε διαβιβάζει τα στοιχεία σου και δεν εισάγει αυτόματα βαθμούς. Συνέχισε μόνο από την επίσημη αναφορά του πανεπιστημίου.",
       yorkLink: "Άνοιγμα επίσημης αναφοράς βαθμολογίας",
       required: "Συμπλήρωσε το ίδρυμα, το όνομα χρήστη και τον κωδικό σου.",
-      loading: "Γίνεται σύνδεση στο φοιτητολόγιο…",
+      loading: "Συνδέεται…",
       failed: "Δεν ήταν δυνατή η σύνδεση αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.",
       invalid: "Τα στοιχεία σύνδεσης δεν έγιναν αποδεκτά. Έλεγξε το όνομα χρήστη και τον κωδικό.",
-      timeout: "Το φοιτητολόγιο δεν απάντησε εγκαίρως. Δοκίμασε ξανά.",
+      timeout: "Η σύνδεση ξεπέρασε το ένα λεπτό. Ο διακομιστής μπορεί να ξυπνά. Πάτα ξανά για δοκιμή.",
       captcha: "Το συγκεκριμένο φοιτητολόγιο ζήτησε επιπλέον επαλήθευση, η οποία δεν υποστηρίζεται ακόμη από αυτή την έκδοση.",
       noData: "Η υπηρεσία δεν επέστρεψε αναγνώσιμα στοιχεία φοιτητή.",
       student: "Φοιτητικά στοιχεία",
@@ -53,10 +53,10 @@
       yorkInfo: "York University uses Passport York. Nepsis does not request or transmit your credentials and cannot import grades automatically. Continue only through the university’s official report.",
       yorkLink: "Open official York grade report",
       required: "Choose an institution and enter your username and password.",
-      loading: "Connecting to your university portal…",
+      loading: "Connecting…",
       failed: "The connection could not be completed. Please try again later.",
       invalid: "The portal did not accept these credentials. Check your username and password.",
-      timeout: "The university portal did not respond in time. Please try again.",
+      timeout: "The connection took longer than a minute. The server may be waking up. Press the button to try again.",
       captcha: "This university portal requires an additional verification step that this version does not support yet.",
       noData: "The service did not return readable student information.",
       student: "Student information",
@@ -237,12 +237,13 @@
     busy = true;
     submit.disabled = true;
     submit.setAttribute("aria-busy", "true");
+    submit.textContent = t("loading");
     setStatus(t("loading"), "loading");
     results.hidden = true;
     results.replaceChildren();
 
     var controller = new AbortController();
-    var timeout = window.setTimeout(function () { controller.abort(); }, 120000);
+    var timeout = window.setTimeout(function () { controller.abort(); }, 60000);
 
     try {
       var endpoint = config.apiBaseUrl.replace(/\/+$/, "") + "/api/student/" + encodeURIComponent(selectedUniversity);
@@ -274,11 +275,15 @@
       else setStatus(t(error && messages.el[error.message] ? error.message : "failed"), "error");
     } finally {
       window.clearTimeout(timeout);
-      username.value = "";
-      password.value = "";
+      if (!results.hidden) {
+        username.value = "";
+        password.value = "";
+      }
       busy = false;
       submit.disabled = config.enabled !== true;
       submit.removeAttribute("aria-busy");
+      if (submit.disabled) submit.textContent = lang === "el" ? "Σύνδεση στο φοιτητολόγιο" : "Connect to university portal";
+      else submit.textContent = lang === "el" ? "Δοκίμασε ξανά" : "Try again";
     }
   });
 })();

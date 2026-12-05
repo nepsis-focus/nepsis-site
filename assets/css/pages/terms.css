@@ -36,4 +36,4 @@ a{transition:color .2s ease}
 @keyframes nepsis-legal-line{from{transform:scaleX(.08);opacity:.3}to{transform:scaleX(1);opacity:1}}
 @media(max-width:600px){h1{font-size:clamp(2.7rem,12vw,4rem)!important}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
+dialog { margin: auto; }

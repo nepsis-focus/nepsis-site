@@ -25,6 +25,9 @@
   transition: opacity .2s ease, transform .2s ease;
 }
 html.wc-covered .wc-dock { opacity: 0; pointer-events: none; transform: translate(-50%, 14px); }
+/* Community pages use their own navigation; the dock would cover the rules and the thread. */
+body.community-page .wc-dock { display: none !important; }
+body.community-page.wc-has-dock { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 html.wc-dock-away .wc-dock { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
 body.wc-has-dock { padding-bottom: var(--wc-end-clearance); }
 body.wc-has-dock :is(main, section, footer, [id]) { scroll-margin-bottom: var(--wc-end-clearance); }
