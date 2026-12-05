@@ -58,7 +58,9 @@ test("Cloudflare proxy validates origin, institutions, payload, shared secret an
     "API_PROXY_SECRET", "X-Nepsis-Proxy-Secret", "STUDENT_PORTAL_LIMITER.limit",
     "CF-Connecting-IP", 'rate_limited', '}, 429,', 'new URL("/api/student/" + match[1], apiOrigin)'
   ]) assert.ok(worker.includes(expected), `missing Worker protection: ${expected}`);
-  assert.ok(!worker.includes("nepsis-corp.workers.dev"));
+  assert.ok(worker.includes('"https://nepsis-site.nepsis-corp.workers.dev"'));
+  assert.ok(worker.includes('"https://nepsis-focus.github.io"'));
+  assert.ok(!worker.includes("https://*."));
   for (const expected of ['name = "STUDENT_PORTAL_LIMITER"', 'limit = 20', 'period = 60']) {
     assert.ok(wrangler.includes(expected), `missing Wrangler setting: ${expected}`);
   }

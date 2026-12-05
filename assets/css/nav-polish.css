@@ -325,8 +325,9 @@ body.practice-page #drawer #drawerAccBtn {
     width: auto !important;
     max-width: none !important;
     transform: none !important;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    bottom: calc(var(--wc-dock-clearance, 88px) + 8px) !important;
+    max-height: min(32vh, 168px) !important;
+    z-index: 45 !important;
     overflow: auto;
   }
   /* Floating ambient/analytics overlays are retired — keep consent panel only. */
@@ -691,6 +692,8 @@ html body :is(#drawer, .nepsis-site-drawer).open { visibility: visible; transiti
 
 /* A closed dialog-style panel must not take keyboard focus. */
 html body .modal[aria-hidden="true"]:not(.open) { visibility: hidden; }
+/* Universal margin resets must not pin native dialogs to the top-left. */
+dialog { margin: auto; }
 
 /* Account / sign-in controls that stay visible on phones are at least 40px tall. */
 @media (max-width: 899px) {

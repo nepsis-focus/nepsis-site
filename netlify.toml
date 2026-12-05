@@ -24,6 +24,18 @@
   force = true
 
 [[redirects]]
+  from = "/tips"
+  to = "/tips/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/tips/"
+  to = "/tips/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/tips/:slug/"
   to = "/tips/:slug.html"
   status = 302

@@ -12,16 +12,57 @@
     const preview = $("customPlanPreview"), start = $("customStart");
     if (!minutes || !preview || !start) return;
     let block = 25, rest = 5;
+    const hint = document.createElement("p");
+    hint.id = "customMinutesHint";
+    hint.className = "custom-minutes-hint";
+    hint.setAttribute("role", "status");
+    minutes.parentElement.insertAdjacentElement("afterend", hint);
+    minutes.addEventListener("invalid", event => event.preventDefault());
+    minutes.setCustomValidity("");
+    let clampNote = "";
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
+    function nearestMinutes(value) {
+      if (!Number.isInteger(value)) return 5;
+      return Math.max(5, Math.min(180, value));
+    }
+    function clampMessage(low) {
+      return low
+        ? el("Το ελάχιστο είναι 5 λεπτά.", "Minimum is 5 minutes.")
+        : el("Το μέγιστο είναι 180 λεπτά.", "Maximum is 180 minutes.");
+    }
+    function liveInvalid(typed, raw) {
+      return raw !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 180);
+    }
     function render() {
-      const total = Math.max(5, Math.min(180, Number(minutes.value) || 40));
+      const raw = minutes.value.trim();
+      const typed = Number(raw);
+      const total = nearestMinutes(Number.isInteger(typed) ? typed : 40);
       const blocks = core.buildBlocks(total, block, rest);
-      const summary = blocks.map((item, i) => el(item.focusMinutes + "′ εστίαση", item.focusMinutes + " min focus") +
+      const summary = blocks.map((item) => el(item.focusMinutes + "′ εστίαση", item.focusMinutes + " min focus") +
         (item.breakAfterMinutes ? " → " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")).join(" · ");
       preview.textContent = summary;
-      start.disabled = !Number.isInteger(Number(minutes.value)) || Number(minutes.value) < 5 || Number(minutes.value) > 180;
+      const invalid = liveInvalid(typed, raw);
+      hint.textContent = invalid ? clampMessage(!Number.isInteger(typed) || typed < 5) : clampNote;
+      start.disabled = invalid;
+      start.removeAttribute("title");
     }
-    minutes.addEventListener("input", render);
+    function commitMinutes() {
+      const raw = minutes.value.trim();
+      const typed = Number(raw);
+      if (!liveInvalid(typed, raw)) {
+        clampNote = "";
+        render();
+        return typed;
+      }
+      const low = !Number.isInteger(typed) || typed < 5;
+      minutes.value = String(nearestMinutes(Number.isInteger(typed) ? typed : 5));
+      clampNote = clampMessage(low);
+      render();
+      return null;
+    }
+    minutes.addEventListener("input", () => { clampNote = ""; render(); });
+    minutes.addEventListener("blur", commitMinutes);
+    watchLauncherClearance(start);
     patternButtons.forEach(button => button.addEventListener("click", () => {
       block = Number(button.dataset.customPattern) === 50 ? 50 : 25;
       rest = block === 50 ? 10 : 5;
@@ -33,8 +74,8 @@
       render();
     }));
     start.addEventListener("click", () => {
-      const total = Number(minutes.value);
-      if (!Number.isInteger(total) || total < 5 || total > 180) return;
+      const total = commitMinutes();
+      if (total == null) return;
       const first = Math.min(block, total);
       const next = new URL("practice.html", window.location.href);
       next.searchParams.set("custom", "1");
@@ -47,6 +88,21 @@
       window.location.href = next.href;
     });
     render();
+  }
+  function watchLauncherClearance(start) {
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const rect = start.getBoundingClientRect();
+      const bandTop = window.innerHeight - 160;
+      const bandLeft = window.innerWidth - 200;
+      const cover = rect.width > 0 && rect.bottom > bandTop && rect.top < window.innerHeight - 8 && rect.right > bandLeft && rect.left < window.innerWidth;
+      document.body.classList.toggle("custom-start-clear", cover);
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(sync); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    sync();
   }
   function initRunningSession() {
     if (!customMode) return;

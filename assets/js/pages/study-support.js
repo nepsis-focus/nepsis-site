@@ -7,7 +7,7 @@
     if (dialog) return dialog;
     dialog = document.createElement("dialog");
     dialog.className = "study-prep";
-    dialog.innerHTML = '<form method="dialog"><button class="study-prep__close" aria-label="Close">×</button></form><p class="study-prep__eyebrow">NEPSIS · START</p><h2></h2><p class="study-prep__hint"></p><label class="study-prep__goal"><span></span><input maxlength="120" type="text"></label><fieldset><legend></legend><label><input type="checkbox" name="phone"><span></span></label><label><input type="checkbox" name="tabs"><span></span></label><label><input type="checkbox" name="water"><span></span></label></fieldset><div class="study-prep__actions"><button type="button" class="study-skip"></button><button type="button" class="study-begin"></button></div>';
+    dialog.innerHTML = '<form method="dialog"><button class="study-prep__close" aria-label="Close">×</button></form><p class="study-prep__eyebrow"></p><h2></h2><p class="study-prep__hint"></p><label class="study-prep__goal"><span></span><input maxlength="120" type="text"></label><fieldset><legend></legend><label><input type="checkbox" name="phone"><span></span></label><label><input type="checkbox" name="tabs"><span></span></label><label><input type="checkbox" name="water"><span></span></label></fieldset><div class="study-prep__actions"><button type="button" class="study-skip"></button><button type="button" class="study-begin"></button></div>';
     document.body.append(dialog);
     dialog.addEventListener("cancel", e => { e.preventDefault(); dialog.close("skip"); });
     dialog.querySelector(".study-prep__close").addEventListener("click", () => dialog.close("skip"));
@@ -35,6 +35,7 @@
       skip:"Παράλειψη", begin:"Ξεκίνα ήρεμα", push:"Χρειάζομαι ένα push", pushTitle:"Μπορείς να επιστρέψεις στο μικρό σου βήμα.",
       pushBody:"Πάρε μια ανάσα και διάλεξε την επόμενη μικρή κίνηση. Είναι εντάξει και να κάνεις παύση.", pushClose:"Εντάξει"
     };
+    dialog.querySelector(".study-prep__eyebrow").textContent=en?"NEPSIS · START":"NEPSIS · ΕΝΑΡΞΗ";
     dialog.querySelector("h2").textContent=text.title;
     dialog.querySelector(".study-prep__hint").textContent=text.hint;
     dialog.querySelector(".study-prep__goal span").textContent=text.goal;

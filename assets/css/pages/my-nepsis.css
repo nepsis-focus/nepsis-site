@@ -782,3 +782,4 @@ body.my-nepsis-dashboard .headright .lang button:not(.active) {
   /* Compact single-row header is enforced by nav-polish.css. */
   body.my-nepsis-dashboard header .top .headright { justify-content: flex-end; }
 }
+dialog { margin: auto; }

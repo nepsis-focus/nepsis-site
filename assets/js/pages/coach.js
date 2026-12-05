@@ -197,10 +197,10 @@
     $("coachForm").addEventListener("submit",sendAnswer);
     $("coachAdjustForm").addEventListener("submit",adjustPlan);
     $("coachRestart").addEventListener("click",()=>window.location.href="coach.html");
-    try{const saved=localStorage.getItem("nepsis-lang");if(saved==="en")lang="en";}catch(e){}
+    try{const saved=localStorage.getItem("nepsis-lang");if(saved==="en"||document.documentElement.lang==="en")lang="en";}catch(e){}
     setLanguage(lang);
     authReady=initAuth();
     initReflection();
-    if(!new URLSearchParams(window.location.search).has("reflect"))addPrompt();
+    if(!new URLSearchParams(window.location.search).has("reflect")&&!$("chatMessages").childElementCount)addPrompt();
   });
 })(window,document);

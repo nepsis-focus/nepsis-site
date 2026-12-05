@@ -14,7 +14,7 @@ body.wp {
   --wp-accent: var(--np-accent);
   --wp-accent-ink: var(--np-accent-ink);
   --wp-sun: var(--np-sun);
-  --wp-whop: var(--np-accent);
+  --wp-whop: var(--np-whop);
   --wp-tint: var(--np-surface-muted);
   --wp-tint-d: var(--np-diary-deep);
   --wp-r: var(--np-r-lg);

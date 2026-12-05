@@ -462,6 +462,7 @@
       '<circle class="prog" cx="75" cy="75" r="66" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg>' +
       '<div class="time" data-time>' + String(s.min).padStart(2, "0") + ':00</div></div>' +
       '<button type="button" class="btn btn-primary start" data-start></button>' +
+      '<button type="button" class="btn btn-ghost stage-reset" data-reset hidden></button>' +
       '<p class="thought-park-return" data-park-return aria-live="polite"></p>' +
       '<div class="thought-park">' +
         '<p class="thought-park-label" data-park-label></p>' +
@@ -512,6 +513,10 @@
       else start(state);
       lastRanStage = s.min;
       renderParkReview();
+    });
+    card.querySelector("[data-reset]").addEventListener("click", function () {
+      if (state.busy || !state.running) return;
+      resetStage(state);
     });
 
     var parkInput = card.querySelector("[data-park-input]");
@@ -868,6 +873,36 @@
     updateTabTitle();
   }
 
+  function revealRunningTimer(state) {
+    var time = state.el.querySelector(".time");
+    var ring = state.el.querySelector(".ring");
+    var target = time || ring;
+    if (!target || !target.scrollIntoView) return;
+    try { target.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" }); } catch (e) {}
+  }
+
+  async function resetStage(state) {
+    if (state.busy) return;
+    state.busy = true;
+    renderStageLabels();
+    try {
+      if (state.sessionToken) {
+        try { await timerRequest("pause", state); } catch (e) {}
+      }
+    } finally {
+      stopTimerLocally(state);
+      clearTimerCredentials(state);
+      state.left = state.total;
+      state.busy = false;
+      state.verifying = false;
+      state.el.classList.remove("is-complete", "is-running");
+      draw(state);
+      var msg = state.el.querySelector("[data-msg]");
+      if (msg) msg.textContent = "";
+      renderStageLabels();
+    }
+  }
+
   function playStageChime() {
     try {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -976,6 +1011,7 @@
       updateTabTitle();
       startTicker(state);
       draw(state);
+      revealRunningTimer(state);
       state.el.querySelector("[data-msg]").textContent = "";
       if (state.left === 0) {
         state.busy = false;
@@ -1501,6 +1537,11 @@
         : st.running
           ? (currentLang === "el" ? "❚❚ Παύση" : "❚❚ Pause")
           : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
+      var resetBtn = card.querySelector("[data-reset]");
+      if (resetBtn) {
+        resetBtn.hidden = !st.running;
+        resetBtn.textContent = currentLang === "el" ? "Επαναφορά" : "Reset";
+      }
       card.querySelector(".top span").textContent = s.custom
         ? (currentLang === "el" ? "ΔΙΚΟΣ ΣΟΥ ΧΡΟΝΟΣ" : "YOUR TIMER")
         : (currentLang === "el" ? "ΣΤΑΔΙΟ " : "STAGE ") + (i + 1);
@@ -1533,6 +1574,7 @@
           joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
           startTicker(state);
+          revealRunningTimer(state);
         } else {
           stopTimerLocally(state);
         }
@@ -2445,7 +2487,8 @@
   function goToStage(min, startNow) {
     const st = timers[min];
     if (!st) return;
-    st.el.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
+    var ring = st.el.querySelector(".time") || st.el.querySelector(".ring") || st.el;
+    ring.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
     st.el.classList.add("is-invited");
     setTimeout(function () { st.el.classList.remove("is-invited"); }, 6000);
     if (startNow && !st.running && !st.busy) start(st);

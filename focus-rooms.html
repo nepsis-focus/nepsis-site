@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var l=localStorage.getItem("nepsis-lang");if(l!=="el"&&l!=="en")l=/^el/i.test(navigator.language||"")?"el":"en";document.documentElement.lang=l;document.documentElement.dataset.theme="light";}catch(e){document.documentElement.lang="el";}})();</script>
-<title>Nepsis · Focus Rooms</title>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+<title data-el="Nepsis · Ήσυχα δωμάτια" data-en="Nepsis · Focus Rooms">Nepsis · Ήσυχα δωμάτια</title>
 <meta name="description" content="Μελέτησε μαζί με άλλους σε ήσυχους χώρους συγκέντρωσης με κοινό χρονόμετρο.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml">

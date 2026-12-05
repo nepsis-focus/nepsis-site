@@ -2,10 +2,40 @@
   const LANG_KEY = "nepsis-lang";
   const THEME_KEY = "nepsis-theme";
 
-  function currentLang() {
+  function resolveLang() {
     try {
-      if (localStorage.getItem(LANG_KEY) === "en") return "en";
+      const query = new URLSearchParams(location.search).get("lang");
+      if (query === "en" || query === "el") return query;
+      const stored = localStorage.getItem(LANG_KEY);
+      if (stored === "en" || stored === "el") return stored;
     } catch (_) {}
+    const browser = (navigator.languages && navigator.languages[0]) || navigator.language || "el";
+    return /^el\b/i.test(browser) ? "el" : "en";
+  }
+
+  function applyPageLanguage(lang) {
+    const next = lang === "en" ? "en" : "el";
+    document.documentElement.lang = next;
+    try { localStorage.setItem(LANG_KEY, next); } catch (_) {}
+    document.querySelectorAll("[data-el][data-en]").forEach((el) => {
+      const value = next === "en" ? el.dataset.en : el.dataset.el;
+      if (value == null) return;
+      if (el.innerHTML !== value) el.innerHTML = value;
+    });
+    document.querySelectorAll("[data-placeholder-el][data-placeholder-en]").forEach((el) => {
+      el.placeholder = next === "en" ? el.dataset.placeholderEn : el.dataset.placeholderEl;
+    });
+    const title = document.querySelector("title");
+    if (title && title.dataset.el && title.dataset.en) {
+      document.title = next === "en" ? title.dataset.en : title.dataset.el;
+    }
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      button.classList.toggle("active", button.dataset.lang === next);
+    });
+    document.documentElement.setAttribute("data-i18n", next);
+  }
+
+  function currentLang() {
     return document.documentElement.lang === "en" ? "en" : "el";
   }
 
@@ -23,20 +53,11 @@
     document.querySelectorAll(".theme-toggle").forEach((button) => button.remove());
   }
 
-  // Language preference (existing behavior)
+  // Stored choice, then browser language. Same rule as the homepage boot script.
   document.querySelectorAll("[data-lang]").forEach((button) => {
-    button.addEventListener("click", () => {
-      try {
-        localStorage.setItem(LANG_KEY, button.dataset.lang);
-      } catch (_) {}
-    });
+    button.addEventListener("click", () => applyPageLanguage(button.dataset.lang));
   });
-  try {
-    if (localStorage.getItem(LANG_KEY) === "en") {
-      const english = document.querySelector('[data-lang="en"]');
-      if (english && !english.classList.contains("active")) english.click();
-    }
-  } catch (_) {}
+  applyPageLanguage(resolveLang());
 
   forceLightTheme();
 
