@@ -40,6 +40,35 @@ body.my-nepsis-dashboard .student-portal-form :disabled{cursor:not-allowed;opaci
  body.my-nepsis-dashboard .student-portal-layout{grid-template-columns:1fr}
  body.my-nepsis-dashboard .student-portal-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+body.my-nepsis-dashboard .course-focus{margin-top:28px;padding-top:22px;border-top:1px solid var(--dash-border);scroll-margin-top:80px}
+body.my-nepsis-dashboard .course-focus-lead,
+body.my-nepsis-dashboard .course-focus-empty,
+body.my-nepsis-dashboard .course-focus-meta{color:var(--dash-muted);font-size:.86rem;line-height:1.5}
+body.my-nepsis-dashboard .course-focus-form{display:grid;gap:8px;margin-top:14px}
+body.my-nepsis-dashboard .course-focus-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+body.my-nepsis-dashboard .course-focus-form .tool-button{justify-self:start;min-height:44px}
+body.my-nepsis-dashboard .course-focus-import{margin:14px 0;color:var(--dash-muted);font-size:.86rem}
+body.my-nepsis-dashboard .course-focus-paste{width:100%;margin:8px 0;resize:vertical}
+body.my-nepsis-dashboard #courseFocusFile{display:block;margin:8px 0;max-width:100%}
+body.my-nepsis-dashboard .course-focus-list{display:grid;gap:10px}
+body.my-nepsis-dashboard .course-focus-card{display:grid;gap:8px;padding:14px;border:1px solid var(--dash-border);border-radius:12px;background:#fff}
+body.my-nepsis-dashboard .course-focus-name{color:var(--dash-text);font-size:1rem;font-weight:800;overflow-wrap:anywhere}
+body.my-nepsis-dashboard .course-focus-time{color:var(--dash-text);font-size:.9rem}
+body.my-nepsis-dashboard .course-focus-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-right:8px}
+body.my-nepsis-dashboard .course-focus-minutes,
+body.my-nepsis-dashboard .course-focus-note,
+body.my-nepsis-dashboard .course-focus-hours{min-height:44px;width:100%}
+body.my-nepsis-dashboard .course-focus-start{min-height:44px;padding:10px 16px;text-decoration:none}
+body.my-nepsis-dashboard .course-focus-bar{height:8px;border-radius:999px;background:#efeae4;overflow:hidden}
+body.my-nepsis-dashboard .course-focus-bar-fill{display:block;height:100%;background:#8d9a84}
+body.my-nepsis-dashboard .course-focus-quiet{display:flex;flex-wrap:wrap;gap:8px}
+body.my-nepsis-dashboard #courseFocusDemo{margin:8px 0 16px}
+body.course-focus-clear .cc-launcher,
+body.course-focus-clear .cc-panel{visibility:hidden;pointer-events:none}
+@media(max-width:420px){
+ body.my-nepsis-dashboard .course-focus-form-row{grid-template-columns:1fr}
+ body.my-nepsis-dashboard .course-focus-actions{padding-right:112px}
+}
 @media(max-width:420px){
  body.my-nepsis-dashboard .student-portal-info-grid{grid-template-columns:1fr}
  body.my-nepsis-dashboard .student-portal-heading{gap:10px}

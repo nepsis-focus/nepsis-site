@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
@@ -94,6 +95,69 @@ test("Render API build pins upstream and protects API routes", async () => {
 test("Student proxy does not forward the browser Origin to the API", async () => {
   const proxy = await read("../cloudflare/student-api-proxy/src/index.js");
   assert.ok(!proxy.includes('"Origin": origin'), "upstream fetch must not send the browser Origin");
+});
+
+test("Course focus is manual, local, and does not store credentials", async () => {
+  const js = await read("../assets/js/course-focus.js");
+  const portal = await read("../assets/js/student-portal.js");
+  const page = await read("../my-nepsis.html");
+  const practice = await read("../assets/js/pages/practice-1.js");
+  const sw = await read("../sw.js");
+  assert.ok(page.includes('id="courseFocus"'));
+  assert.ok(page.includes('id="courseFocusAdd"'));
+  assert.ok(page.includes('id="courseFocusPaste"'));
+  assert.ok(page.includes('id="courseFocusFile"'));
+  assert.ok(page.includes('id="courseFocusOwed"'));
+  assert.ok(page.includes('id="courseFocusPassed"'));
+  assert.ok(page.includes('id="courseFocusDemo"'));
+  assert.ok(js.includes('REAL_KEY = "nepsis-course-focus"'));
+  assert.ok(js.includes('get("demo") === "1"'));
+  assert.ok(js.includes("sample-analysis"));
+  assert.ok(js.includes("ingestPayload"));
+  assert.ok(js.includes("Χρωστούμενα") || page.includes("Χρωστούμενα"));
+  assert.ok(!js.includes("studentPassword"));
+  assert.ok(!js.includes("studentUsername"));
+  assert.ok(!js.includes("g-recaptcha"));
+  assert.ok(!js.includes("captchaToken"));
+  assert.ok(portal.includes("Λάθος στοιχεία"));
+  assert.ok(portal.includes('throw new Error("invalid")'));
+  assert.ok(portal.includes('throw new Error("captcha")'));
+  assert.ok(portal.includes("NepsisCourseFocus.ingestPayload"));
+  assert.ok(!portal.includes("localStorage"));
+  assert.ok(practice.includes('dataset.courseFocus === "1"'));
+  assert.ok(sw.includes("nepsis-v43"));
+  assert.ok(sw.includes("assets/js/course-focus.js"));
+});
+
+test("Course import and UniStudents mapping stay local and credential-free", async () => {
+  const code = await read("../assets/js/course-focus.js");
+  const sandbox = { window: {}, URL, URLSearchParams };
+  vm.createContext(sandbox);
+  vm.runInContext(code, sandbox);
+  const api = sandbox.window.NepsisCourseFocus;
+  const lines = api.parseImport("Ανάλυση Ι\nΦυσική");
+  assert.equal(lines.length, 2);
+  assert.equal(lines[0].status, "owed");
+  assert.equal(lines[0].name, "Ανάλυση Ι");
+  const csv = api.parseImport("name,ects,status,examDate,targetHours\nPhysics,5,passed,2026-06-01,4");
+  assert.equal(csv.length, 1);
+  assert.equal(csv[0].status, "passed");
+  assert.equal(csv[0].ects, 5);
+  assert.equal(csv[0].examDate, "2026-06-01");
+  assert.equal(csv[0].targetHours, 4);
+  const rows = api.coursesFromPayload({
+    username: "secret-user",
+    password: "secret-pass",
+    student: { progress: { semesters: [{ courses: [
+      { id: "a", name: "Owed course", ects: 6, latestExamGrade: { isPassed: false, grade: 3 } },
+      { id: "b", name: "Passed course", ects: 5, latestExamGrade: { isPassed: true, grade: 8 } }
+    ] }] } }
+  });
+  assert.equal(rows[0].status, "owed");
+  assert.equal(rows[1].status, "passed");
+  assert.ok(!JSON.stringify(rows).includes("secret"));
+  assert.ok(api.sampleCourses().every((course) => course.id.startsWith("sample-")));
+  assert.ok(!code.includes("localStorage.setItem(\"nepsis-student"));
 });
 
 test("Student Portal has no stale 'not yet enabled' notice", async () => {

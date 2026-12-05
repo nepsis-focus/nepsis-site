@@ -257,9 +257,48 @@
     <strong data-el="Χωρίς αποθήκευση κωδικών" data-en="No credential storage">Χωρίς αποθήκευση κωδικών</strong>
     <p data-el="Το Nepsis δεν αποθηκεύει το όνομα χρήστη ή τον κωδικό του πανεπιστημίου σου. Τα στοιχεία χρησιμοποιούνται μόνο για το αίτημα προς το φοιτητολόγιο και δεν μπαίνουν στον λογαριασμό σου." data-en="Nepsis does not store your university username or password. They are used only for the student-portal request and are not added to your account.">Το Nepsis δεν αποθηκεύει το όνομα χρήστη ή τον κωδικό του πανεπιστημίου σου. Τα στοιχεία χρησιμοποιούνται μόνο για το αίτημα προς το φοιτητολόγιο και δεν μπαίνουν στον λογαριασμό σου.</p>
     <small data-el="Για λόγους ασφάλειας, απόφυγε κοινόχρηστες συσκευές και έλεγξε ότι βρίσκεσαι στο επίσημο περιβάλλον του πανεπιστημίου σου." data-en="For security, avoid shared devices and verify that you are using your university's official portal.">Για λόγους ασφάλειας, απόφυγε κοινόχρηστες συσκευές και έλεγξε ότι βρίσκεσαι στο επίσημο περιβάλλον του πανεπιστημίου σου.</small>
+    <strong data-el="Μαθήματα σε αυτή τη συσκευή" data-en="Courses on this device">Μαθήματα σε αυτή τη συσκευή</strong>
+    <p data-el="Η λίστα μαθημάτων και ο χρόνος εστίασης μένουν σε αυτή τη συσκευή. Δεν αποθηκεύεται όνομα χρήστη ή κωδικός." data-en="The course list and focus time stay on this device. No username or password is stored.">Η λίστα μαθημάτων και ο χρόνος εστίασης μένουν σε αυτή τη συσκευή. Δεν αποθηκεύεται όνομα χρήστη ή κωδικός.</p>
    </aside>
   </div>
   <section class="student-portal-results" id="studentPortalResults" aria-live="polite" hidden></section>
+  <section class="course-focus" id="courseFocus" aria-labelledby="courseFocusTitle">
+   <h3 id="courseFocusTitle" data-el="Μαθήματα για εστίαση" data-en="Courses to focus on">Μαθήματα για εστίαση</h3>
+   <p class="course-focus-lead" data-el="Πρόσθεσε μόνος σου τα μαθήματα, ή εισήγαγε μια λίστα. Αν η φοιτητική πύλη επιστρέψει στοιχεία, γεμίζει την ίδια λίστα. Ο χρόνος μετράει μόνο στο μάθημα που διαλέγεις." data-en="Add courses yourself, or import a list. If the student portal returns information, it fills the same list. Time counts only toward the course you choose.">Πρόσθεσε μόνος σου τα μαθήματα, ή εισήγαγε μια λίστα. Αν η φοιτητική πύλη επιστρέψει στοιχεία, γεμίζει την ίδια λίστα. Ο χρόνος μετράει μόνο στο μάθημα που διαλέγεις.</p>
+   <form id="courseFocusAdd" class="course-focus-form" autocomplete="off">
+    <label class="field-label" for="courseFocusName" data-el="Όνομα μαθήματος" data-en="Course name">Όνομα μαθήματος</label>
+    <input class="tool-input" id="courseFocusName" name="name" type="text" maxlength="120" required autocomplete="off">
+    <div class="course-focus-form-row">
+     <label class="field-label" for="courseFocusEcts">ECTS</label>
+     <input class="tool-input" id="courseFocusEcts" name="ects" type="number" min="0" max="60" step="0.5" inputmode="decimal">
+     <label class="field-label" for="courseFocusStatus" data-el="Κατάσταση" data-en="Status">Κατάσταση</label>
+     <select class="tool-input" id="courseFocusStatus" name="status">
+      <option value="owed" data-el="Χρωστούμενο" data-en="Owed">Χρωστούμενο</option>
+      <option value="passed" data-el="Περασμένο" data-en="Passed">Περασμένο</option>
+     </select>
+    </div>
+    <div class="course-focus-form-row">
+     <label class="field-label" for="courseFocusExam" data-el="Ημερομηνία εξέτασης (προαιρετικά)" data-en="Exam date (optional)">Ημερομηνία εξέτασης (προαιρετικά)</label>
+     <input class="tool-input" id="courseFocusExam" name="examDate" type="date">
+     <label class="field-label" for="courseFocusTarget" data-el="Στόχος ωρών (προαιρετικά)" data-en="Hours target (optional)">Στόχος ωρών (προαιρετικά)</label>
+     <input class="tool-input" id="courseFocusTarget" name="targetHours" type="number" min="0" max="400" step="0.5" inputmode="decimal">
+    </div>
+    <button class="tool-button" type="submit" data-el="Πρόσθεσε μάθημα" data-en="Add course">Πρόσθεσε μάθημα</button>
+   </form>
+   <p class="tool-message" id="courseFocusMessage" role="status" aria-live="polite"></p>
+   <details class="course-focus-import">
+    <summary data-el="Εισαγωγή από λίστα ή CSV" data-en="Import a list or CSV">Εισαγωγή από λίστα ή CSV</summary>
+    <p data-el="Ένα μάθημα ανά γραμμή, ή CSV: name,ects,status,examDate,targetHours. Η κατάσταση είναι owed ή passed." data-en="One course per line, or CSV: name,ects,status,examDate,targetHours. Status is owed or passed.">Ένα μάθημα ανά γραμμή, ή CSV: name,ects,status,examDate,targetHours. Η κατάσταση είναι owed ή passed.</p>
+    <textarea id="courseFocusPaste" class="tool-input course-focus-paste" rows="4" maxlength="20000" data-placeholder-el="Ανάλυση Ι" data-placeholder-en="Analysis I" placeholder="Ανάλυση Ι"></textarea>
+    <input id="courseFocusFile" type="file" accept=".csv,.txt,text/csv,text/plain">
+    <button class="mini-button" id="courseFocusImport" type="button" data-el="Εισαγωγή κειμένου" data-en="Import text">Εισαγωγή κειμένου</button>
+   </details>
+   <button class="mini-button" id="courseFocusDemo" type="button" data-el="Δοκίμασε με δείγμα" data-en="Try with sample data">Δοκίμασε με δείγμα</button>
+   <h4 class="student-portal-subtitle" data-el="Χρωστούμενα" data-en="Owed courses">Χρωστούμενα</h4>
+   <div id="courseFocusOwed" class="course-focus-list"></div>
+   <h4 class="student-portal-subtitle" data-el="Περασμένα" data-en="Passed courses">Περασμένα</h4>
+   <div id="courseFocusPassed" class="course-focus-list"></div>
+  </section>
   <p class="student-portal-footnote" data-el="Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο." data-en="Availability and result fields depend on your institution's information system. Always use your university portal for official confirmation.">Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο.</p>
  </article>
 
@@ -313,6 +352,7 @@
 <script src="assets/js/site-config.js"></script>
 <script src="assets/js/site-navigation.js"></script>
 <script src="assets/js/site-preferences.js"></script>
+<script src="assets/js/course-focus.js"></script>
 <script src="assets/js/ambient-sounds.js"></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/site-dock.js" defer></script>

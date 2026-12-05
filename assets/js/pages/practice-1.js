@@ -1620,6 +1620,7 @@
   function storeProgress(p) { try { localStorage.setItem(progressStorageKey(), JSON.stringify(p)); } catch (e) {} }
   function saveProgress(p) { storeProgress(p); sbPush(p); }
   function markStage(min) {
+    if (document.documentElement.dataset.courseFocus === "1") return;
     const p = loadProgress(), k = fmtKey(new Date());
     p.days[k] = p.days[k] || [];
     if (!p.days[k].includes(min)) p.days[k].push(min);

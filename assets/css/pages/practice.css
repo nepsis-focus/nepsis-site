@@ -1590,3 +1590,17 @@ body.practice-page .stage .stage-reset { width: 100%; margin-top: 8px; }
 body.practice-page .stage .stage-reset[hidden] { display: none !important; }
 body.practice-page .stage .ring,
 body.practice-page .stage .time { scroll-margin: 120px; }
+body.practice-page .course-focus-banner{margin:0 0 18px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:#fffdf8;color:var(--fg)}
+body.practice-page .course-focus-kicker{margin:0 0 4px;color:var(--muted);font-size:.78rem;font-weight:800;letter-spacing:.04em}
+body.practice-page .course-focus-banner h2{font-size:1.35rem;margin:0 0 6px}
+body.practice-page .course-focus-time{margin:0 0 4px}
+body.practice-page .course-focus-meta{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+body.practice-page .course-focus-switch{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--fg);text-decoration:none;font-weight:800}
+body.practice-page .course-focus-note{display:block;width:100%;min-height:44px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--fg);font:inherit}
+body.practice-page .course-focus-after[hidden]{display:none}
+body.practice-page.course-focus-clear .cc-launcher,
+body.practice-page.course-focus-clear .cc-panel{visibility:hidden;pointer-events:none}
+@media(max-width:420px){
+ body.practice-page .course-focus-banner{padding:14px}
+ body.practice-page .course-focus-switch{max-width:calc(100% - 108px)}
+}
