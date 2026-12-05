@@ -141,7 +141,17 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(js.includes("You left off here: "));
   assert.ok(js.includes("Συνέχισε σε άλλο χρωστούμενο"));
   assert.ok(js.includes("Move on to another course"));
-  assert.ok(sw.includes("nepsis-v44"));
+  assert.ok(page.includes('role="tablist"'));
+  assert.ok(page.includes('id="courseTabOwed"'));
+  assert.ok(page.includes('id="courseTabPassed"'));
+  assert.ok(js.includes("Το ελάχιστο είναι 5 λεπτά."));
+  assert.ok(js.includes("Minimum is 5 minutes."));
+  assert.ok(js.includes("[5, 10, 25, 45, 60]"));
+  assert.ok(js.includes("Προστέθηκε 1 μάθημα."));
+  assert.ok(js.includes("Added 1 course."));
+  assert.ok(js.includes("Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε."));
+  assert.ok(js.includes("Skipped 1 line that couldn't be read."));
+  assert.ok(sw.includes("nepsis-v45"));
   assert.ok(sw.includes("assets/js/course-focus.js"));
 });
 
@@ -161,6 +171,15 @@ test("Course import and UniStudents mapping stay local and credential-free", asy
   assert.equal(csv[0].ects, 5);
   assert.equal(csv[0].examDate, "2026-06-01");
   assert.equal(csv[0].targetHours, 4);
+  const one = api.countImport("Φυσική\n");
+  assert.equal(api.importMessage(one.added, one.skipped, "el"), "Προστέθηκε 1 μάθημα.");
+  assert.equal(api.importMessage(one.added, one.skipped, "en"), "Added 1 course.");
+  const mixed = api.countImport("name,ects,status\nGood course,4,owed\n,\n");
+  assert.equal(mixed.added, 1);
+  assert.equal(mixed.skipped, 1);
+  assert.equal(api.importMessage(3, 1, "el"), "Προστέθηκαν 3 μαθήματα. Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε.");
+  assert.equal(api.importMessage(3, 2, "en"), "Added 3 courses. Skipped 2 lines that couldn't be read.");
+  assert.equal(api.importMessage(2, 0, "en"), "Added 2 courses.");
   const rows = api.coursesFromPayload({
     username: "secret-user",
     password: "secret-pass",

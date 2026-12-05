@@ -178,10 +178,34 @@
     ].map(cleanCourse);
   }
 
+  function countImport(text) {
+    var lines = String(text || "").split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+    if (!lines.length) return { added: 0, skipped: 0 };
+    var headerCells = splitCsv(lines[0]).map(norm);
+    var header = ["name", "μαθημα", "course", "title"].indexOf(headerCells[0]) >= 0 || headerCells.indexOf("name") >= 0 || headerCells.indexOf("μαθημα") >= 0;
+    var dataCount = header ? Math.max(0, lines.length - 1) : lines.length;
+    var added = parseImport(text).length;
+    return { added: added, skipped: Math.max(0, dataCount - added) };
+  }
+
+  function importMessage(added, skipped, lang) {
+    var en = lang === "en";
+    var first = en
+      ? (added === 1 ? "Added 1 course." : "Added " + added + " courses.")
+      : (added === 1 ? "Προστέθηκε 1 μάθημα." : "Προστέθηκαν " + added + " μαθήματα.");
+    if (!skipped) return first;
+    var second = en
+      ? (skipped === 1 ? "Skipped 1 line that couldn't be read." : "Skipped " + skipped + " lines that couldn't be read.")
+      : (skipped === 1 ? "Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε." : "Αγνοήθηκαν " + skipped + " γραμμές που δεν διαβάστηκαν.");
+    return first + " " + second;
+  }
+
   var api = {
     REAL_KEY: REAL_KEY,
     DEMO_KEY: DEMO_KEY,
     parseImport: parseImport,
+    countImport: countImport,
+    importMessage: importMessage,
     coursesFromPayload: coursesFromPayload,
     sampleCourses: sampleCourses
   };
@@ -274,12 +298,22 @@
     return rest + " λεπτά";
   }
 
-  function practiceUrl(course, minutes) {
+  function practiceUrl(course, minutes, custom) {
     var url = new URL("practice.html", location.href);
     url.searchParams.set("course", course.id);
     if (demoOn()) url.searchParams.set("demo", "1");
     if (document.documentElement.lang === "en") url.searchParams.set("lang", "en");
-    url.hash = "stage-" + minutes;
+    if (custom) {
+      url.searchParams.set("custom", "1");
+      url.searchParams.set("coachStart", String(minutes));
+      url.searchParams.set("customTotal", String(minutes));
+      url.searchParams.set("customBlock", "25");
+      url.searchParams.set("customBreak", "5");
+      url.searchParams.set("customRemaining", String(minutes));
+    } else {
+      url.searchParams.set("focus", String(minutes));
+    }
+    url.hash = "courseFocusBanner";
     return url.href;
   }
 
@@ -318,17 +352,67 @@
     }
     if (course.status === "owed") {
       var actions = el("div", "course-focus-actions");
-      var minutes = el("select", "course-focus-minutes");
-      minutes.setAttribute("aria-label", text("Διάρκεια εστίασης", "Focus duration"));
-      [25, 45, 60].forEach(function (value) {
-        var option = el("option", "", value + text(" λεπτά", " min"));
-        option.value = String(value);
-        minutes.appendChild(option);
-      });
       var start = el("a", "tool-button course-focus-start", text("Εστίαση σε αυτό", "Focus on this"));
-      start.href = practiceUrl(course, 25);
-      minutes.addEventListener("change", function () { start.href = practiceUrl(course, Number(minutes.value) || 25); });
-      actions.appendChild(minutes);
+      start.href = practiceUrl(course, 25, false);
+      [5, 10, 25, 45, 60].forEach(function (value) {
+        var pill = el("button", "course-focus-pill" + (value === 25 ? " is-selected" : ""), value + "′");
+        pill.type = "button";
+        pill.setAttribute("aria-pressed", value === 25 ? "true" : "false");
+        pill.addEventListener("click", function () {
+          customInput.value = "";
+          hint.textContent = "";
+          start.removeAttribute("aria-disabled");
+          actions.querySelectorAll(".course-focus-pill").forEach(function (item) {
+            var on = item === pill;
+            item.classList.toggle("is-selected", on);
+            item.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          start.href = practiceUrl(course, value, false);
+        });
+        actions.appendChild(pill);
+      });
+      var customInput = document.createElement("input");
+      customInput.type = "number";
+      customInput.min = "5";
+      customInput.max = "180";
+      customInput.step = "1";
+      customInput.inputMode = "numeric";
+      customInput.className = "tool-input course-focus-custom";
+      customInput.placeholder = text("Δικά σου λεπτά", "Your minutes");
+      customInput.setAttribute("aria-label", text("Δικά σου λεπτά, από 5 έως 180", "Your minutes, from 5 to 180"));
+      var hint = el("p", "course-focus-hint", "");
+      hint.setAttribute("role", "status");
+      function commitCustom() {
+        var raw = customInput.value.trim();
+        if (raw === "") {
+          hint.textContent = "";
+          start.removeAttribute("aria-disabled");
+          return;
+        }
+        var typed = Number(raw);
+        var low = !Number.isInteger(typed) || typed < 5;
+        if (low || typed > 180) {
+          hint.textContent = low
+            ? text("Το ελάχιστο είναι 5 λεπτά.", "Minimum is 5 minutes.")
+            : text("Το μέγιστο είναι 180 λεπτά.", "Maximum is 180 minutes.");
+          start.setAttribute("aria-disabled", "true");
+          return;
+        }
+        hint.textContent = "";
+        start.removeAttribute("aria-disabled");
+        actions.querySelectorAll(".course-focus-pill").forEach(function (item) {
+          item.classList.remove("is-selected");
+          item.setAttribute("aria-pressed", "false");
+        });
+        start.href = practiceUrl(course, typed, true);
+      }
+      customInput.addEventListener("input", commitCustom);
+      customInput.addEventListener("change", commitCustom);
+      start.addEventListener("click", function (event) {
+        if (start.getAttribute("aria-disabled") === "true") event.preventDefault();
+      });
+      actions.appendChild(customInput);
+      actions.appendChild(hint);
       actions.appendChild(start);
       card.appendChild(actions);
     }
@@ -417,7 +501,44 @@
     renderList(passedRoot, passed, courses.length ? text("Δεν υπάρχουν περασμένα σε αυτή τη λίστα.", "No passed courses in this list.") : "");
     var demoButton = document.getElementById("courseFocusDemo");
     if (demoButton) demoButton.textContent = demoOn() ? text("Απόκρυψη δείγματος", "Hide sample data") : text("Δοκίμασε με δείγμα", "Try with sample data");
+    var tablist = document.querySelector("#courseFocus .course-focus-tabs");
+    if (tablist) tablist.setAttribute("aria-label", text("Μαθήματα", "Courses"));
+    selectTab(selectedTab());
     watchClearance();
+    stickToCourseHash();
+  }
+
+  function stickToCourseHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (id !== "courseFocus" && id !== "courseFocusBanner") return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    var y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 72);
+    if (Math.abs(window.scrollY - y) < 12) return;
+    if (window.__nepsisLenis && typeof window.__nepsisLenis.scrollTo === "function") {
+      try { window.__nepsisLenis.scrollTo(y, { immediate: true }); return; } catch (error) {}
+    }
+    window.scrollTo(0, y);
+  }
+
+  function selectedTab() {
+    var passed = document.getElementById("courseTabPassed");
+    return passed && passed.getAttribute("aria-selected") === "true" ? "passed" : "owed";
+  }
+
+  function selectTab(which) {
+    var owedTab = document.getElementById("courseTabOwed");
+    var passedTab = document.getElementById("courseTabPassed");
+    var owedPanel = document.getElementById("courseFocusOwed");
+    var passedPanel = document.getElementById("courseFocusPassed");
+    if (!owedTab || !passedTab || !owedPanel || !passedPanel) return;
+    var owed = which !== "passed";
+    owedTab.setAttribute("aria-selected", owed ? "true" : "false");
+    passedTab.setAttribute("aria-selected", owed ? "false" : "true");
+    owedTab.tabIndex = owed ? 0 : -1;
+    passedTab.tabIndex = owed ? -1 : 0;
+    owedPanel.hidden = !owed;
+    passedPanel.hidden = owed;
   }
 
   function addManual(form) {
@@ -452,12 +573,11 @@
   }
 
   function importText(value) {
+    var counted = countImport(value);
     var rows = parseImport(value);
     var message = document.getElementById("courseFocusMessage");
-    if (!rows.length) {
-      if (message) message.textContent = text("Δεν βρέθηκε μάθημα σε αυτό το κείμενο.", "No course was found in that text.");
-      return;
-    }
+    if (message) message.textContent = importMessage(counted.added, counted.skipped, document.documentElement.lang === "en" ? "en" : "el");
+    if (!rows.length) return;
     mergeIncoming(rows.map(function (row) {
       return { name: row.name, ects: row.ects, status: row.status, externalId: "", examDate: row.examDate, targetHours: row.targetHours };
     }));
@@ -469,7 +589,6 @@
       if (row.targetHours != null) found.targetHours = row.targetHours;
     });
     writeStore(REAL_KEY, courses);
-    if (message) message.textContent = text("Η λίστα ενημερώθηκε.", "The list was updated.");
     render();
   }
 
@@ -529,7 +648,6 @@
       } else existing.textContent = line;
     });
     noteWrap.appendChild(note);
-    banner.appendChild(noteWrap);
     grid.parentNode.insertBefore(banner, grid);
     window.addEventListener("nepsis:session-completed", function (event) {
       var minutes = event.detail && event.detail.minutes;
@@ -538,8 +656,13 @@
       course.minutes += minutes;
       saveCourse(course);
       time.textContent = text("Χρόνος σε αυτό το μάθημα: ", "Time on this course: ") + formatMinutes(course.minutes);
-      noteWrap.hidden = false;
-      note.focus();
+      window.setTimeout(function () {
+        var overlay = document.getElementById("customSessionOverlay");
+        var host = overlay && !overlay.hidden ? overlay.querySelector(".custom-session-card") : document.querySelector("#stageGrid .stage.is-complete [data-after]");
+        if (!host || host.querySelector(".course-focus-after")) return;
+        noteWrap.hidden = false;
+        host.appendChild(noteWrap);
+      }, 0);
     });
   }
 
@@ -547,13 +670,17 @@
   function watchClearance() {
     var sync = function () {
       clearanceFrame = 0;
-      var starts = document.querySelectorAll(".course-focus-start, #courseFocusAdd button, #courseFocusBanner .course-focus-note, #courseFocusBanner .course-focus-switch");
+      var starts = document.querySelectorAll(".course-focus-start, .course-focus-quiet button, #courseFocusAdd button, #courseFocusBanner .course-focus-switch, .stage .start, .stage .stage-reset, .stage .time");
       var cover = false;
-      var bandTop = window.innerHeight - 160;
-      var bandLeft = window.innerWidth - 200;
+      var launcherTop = window.innerHeight - 168;
+      var dock = document.getElementById("wcDock");
+      var dockTop = dock ? dock.getBoundingClientRect().top : window.innerHeight - 84;
       starts.forEach(function (node) {
         var rect = node.getBoundingClientRect();
-        if (rect.width > 0 && rect.bottom > bandTop && rect.top < window.innerHeight - 8 && rect.right > bandLeft && rect.left < window.innerWidth) cover = true;
+        if (rect.width < 2 || rect.bottom < 0 || rect.top > window.innerHeight) return;
+        var inLauncher = rect.bottom > launcherTop && rect.right > window.innerWidth - 210 && rect.left < window.innerWidth;
+        var inDock = rect.bottom > dockTop && rect.top < window.innerHeight;
+        if (inLauncher || inDock) cover = true;
       });
       document.body.classList.toggle("course-focus-clear", cover);
     };
@@ -603,9 +730,39 @@
       document.querySelectorAll("[data-lang]").forEach(function (button) {
         button.addEventListener("click", function () { window.setTimeout(render, 0); });
       });
+      var tablist = document.querySelector(".course-focus-tabs");
+      if (tablist) {
+        tablist.addEventListener("click", function (event) {
+          var tab = event.target.closest ? event.target.closest("[role='tab']") : null;
+          if (!tab || !tablist.contains(tab)) return;
+          selectTab(tab.id === "courseTabPassed" ? "passed" : "owed");
+          tab.focus();
+        });
+        tablist.addEventListener("keydown", function (event) {
+          var tabs = [document.getElementById("courseTabOwed"), document.getElementById("courseTabPassed")];
+          var index = tabs.indexOf(document.activeElement);
+          if (index < 0) return;
+          var next = index;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          selectTab(next === 0 ? "owed" : "passed");
+          tabs[next].focus();
+        });
+      }
       render();
     }
     mountPractice();
+    watchClearance();
+    window.addEventListener("load", function () {
+      watchClearance();
+      stickToCourseHash();
+    });
+    window.setTimeout(stickToCourseHash, 300);
+    window.setTimeout(stickToCourseHash, 1100);
   }
 
   if (typeof document !== "undefined" && document.getElementById) boot();

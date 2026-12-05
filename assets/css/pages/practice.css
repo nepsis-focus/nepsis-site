@@ -1590,7 +1590,9 @@ body.practice-page .stage .stage-reset { width: 100%; margin-top: 8px; }
 body.practice-page .stage .stage-reset[hidden] { display: none !important; }
 body.practice-page .stage .ring,
 body.practice-page .stage .time { scroll-margin: 120px; }
-body.practice-page .course-focus-banner{margin:0 0 18px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:#fffdf8;color:var(--fg)}
+body.practice-page .course-focus-banner{position:relative;margin:0 0 18px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:#fffdf8;color:var(--fg);scroll-margin-top:76px}
+body.practice-page.wc-has-dock{padding-bottom:calc(150px + env(safe-area-inset-bottom));scroll-padding-top:72px;scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.practice-page #stageGrid .stage{scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom))}
 body.practice-page .course-focus-kicker{margin:0 0 4px;color:var(--muted);font-size:.78rem;font-weight:800;letter-spacing:.04em}
 body.practice-page .course-focus-banner h2{font-size:1.35rem;margin:0 0 6px;overflow-wrap:anywhere}
 body.practice-page .course-focus-time{margin:0 0 4px}
@@ -1605,4 +1607,8 @@ body.practice-page.course-focus-clear .cc-panel{visibility:hidden;pointer-events
 @media(max-width:420px){
  body.practice-page .course-focus-banner{padding:14px}
  body.practice-page .course-focus-switch{max-width:100%}
+ body.practice-page #stageGrid .stage{padding:12px 12px 10px}
+ body.practice-page #stageGrid .stage h3,
+ body.practice-page #stageGrid .stage .desc{min-height:0}
+ body.practice-page #stageGrid .stage .ring{width:120px;height:120px;margin:4px auto}
 }
