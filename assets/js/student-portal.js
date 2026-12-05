@@ -26,7 +26,7 @@
       required: "Συμπλήρωσε το ίδρυμα, το όνομα χρήστη και τον κωδικό σου.",
       loading: "Συνδέεται…",
       failed: "Δεν ήταν δυνατή η σύνδεση αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.",
-      invalid: "Τα στοιχεία σύνδεσης δεν έγιναν αποδεκτά. Έλεγξε το όνομα χρήστη και τον κωδικό.",
+      invalid: "Λάθος στοιχεία. Έλεγξε το όνομα χρήστη και τον κωδικό.",
       timeout: "Η σύνδεση ξεπέρασε το ένα λεπτό. Ο διακομιστής μπορεί να ξυπνά. Πάτα ξανά για δοκιμή.",
       captcha: "Το συγκεκριμένο φοιτητολόγιο ζήτησε επιπλέον επαλήθευση, η οποία δεν υποστηρίζεται ακόμη από αυτή την έκδοση.",
       noData: "Η υπηρεσία δεν επέστρεψε αναγνώσιμα στοιχεία φοιτητή.",
@@ -55,7 +55,7 @@
       required: "Choose an institution and enter your username and password.",
       loading: "Connecting…",
       failed: "The connection could not be completed. Please try again later.",
-      invalid: "The portal did not accept these credentials. Check your username and password.",
+      invalid: "Wrong details. Check your username and password.",
       timeout: "The connection took longer than a minute. The server may be waking up. Press the button to try again.",
       captcha: "This university portal requires an additional verification step that this version does not support yet.",
       noData: "The service did not return readable student information.",
@@ -267,6 +267,9 @@
       if (!response.ok) throw new Error("failed");
       if (!body || !body.student) throw new Error("noData");
 
+      if (window.NepsisCourseFocus && typeof window.NepsisCourseFocus.ingestPayload === "function") {
+        window.NepsisCourseFocus.ingestPayload(body);
+      }
       lastResult = body;
       renderResult(body);
       setStatus(t("completed"), "success");
