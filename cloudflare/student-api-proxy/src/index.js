@@ -1,5 +1,6 @@
 const ALLOWED_ORIGINS = new Set([
   "https://nepsis-focus.github.io",
+  "https://feature-enable-student-porta.nepsis-site.pages.dev",
 ]);
 
 const ALLOWED_UNIVERSITIES = new Set([
