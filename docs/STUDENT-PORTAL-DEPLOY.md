@@ -4,10 +4,11 @@
 
 - The Student Portal is an optional tool in `my-nepsis.html`.
 - It does not use or replace Nepsis/Supabase sign-in.
-- The browser sends the university username and password only in a POST body to the Cloudflare Worker.
-- The Worker validates the request, applies a per-IP rate limit, and forwards it to the Render-hosted UniStudents API using a private shared secret.
-- The API forwards the credentials to the selected university system. The API logger is replaced with a no-op implementation.
-- Credentials are not written by the frontend to localStorage, sessionStorage, cookies, Supabase, or analytics. The form fields are cleared after every attempt. Results are kept only in the current page memory and are cleared when the user hides them or leaves/reloads the page.
+- For the 22 institutions supported by UniStudents, the browser sends the entered username and password only in a POST body to the Cloudflare Worker.
+- The Worker validates the request, applies a per-IP rate limit, and forwards supported-institution requests to the Render-hosted UniStudents API using a private shared secret.
+- The API forwards supported-institution credentials to the selected university system. The API logger is replaced with a no-op implementation.
+- York University is not supported by the UniStudents API. Selecting York hides the username/password fields and shows a direct link to York's official Grade Report (YDML), which requires Passport York. No York credentials are collected or sent by Nepsis, and York grades are not imported into Nepsis.
+- Credentials for supported UniStudents institutions are not written by the frontend to localStorage, sessionStorage, cookies, Supabase, or analytics. The form fields are cleared after every attempt. Results are kept only in the current page memory and are cleared when the user hides them or leaves/reloads the page.
 
 ## Deployed services
 
@@ -15,7 +16,16 @@
 - Cloudflare Worker: `https://nepsis-student-api-proxy.nepsis-corp.workers.dev`
 - The Render service requires `X-Nepsis-Proxy-Secret` on every `/api/*` route. Requests without it receive HTTP 403.
 - The Worker stores the matching secret as a Cloudflare secret. The value is not present in this repository.
-- The Worker only accepts the production Nepsis GitHub Pages origin and the institution identifiers listed in the UI.
+- The Worker allows the production Nepsis origin and the current Cloudflare Pages preview origin. It only accepts the institution identifiers supported by UniStudents.
+
+## York University
+
+York University is deliberately handled separately from the UniStudents credential proxy:
+
+- The official SIS directory lists **Course List (YDML)** and **Grade Report (YDML)** as student applications requiring Passport York.
+- The York option opens the official Grade Report URL in a new tab: `https://wrem.sis.yorku.ca/Apps/WebObjects/ydml.woa/wa/DirectAction/document?name=GradeReportv1%2F`.
+- Nepsis does not request, receive, or transmit Passport York credentials for this option.
+- The university's official page is the source of the destination. This is a safe handoff, not an API integration; grade data is not imported into Nepsis.
 
 ## Cloudflare rate limiting
 
