@@ -20,39 +20,60 @@ test("Student Portal renders the documented UniStudents response schema", async 
 
 test("Student Portal never persists student credentials or sends them to analytics", async () => {
   const js = await read("../assets/js/student-portal.js");
-  assert.doesNotMatch(js, /localStorage|sessionStorage|document\.cookie/);
-  assert.doesNotMatch(js, /posthog|umami|analytics/i);
-  assert.match(js, /username\.value = ""/);
-  assert.match(js, /password\.value = ""/);
-  assert.match(js, /credentials:\s*"omit"/);
-  assert.match(js, /cache:\s*"no-store"/);
+  for (const forbidden of ["localStorage", "sessionStorage", "document.cookie", "posthog", "umami", "analytics"]) {
+    assert.ok(!js.toLowerCase().includes(forbidden.toLowerCase()), `unexpected credential persistence or analytics reference: ${forbidden}`);
+  }
+  assert.ok(js.includes('username.value = ""'));
+  assert.ok(js.includes('password.value = ""'));
+  assert.ok(js.includes('credentials: "omit"'));
+  assert.ok(js.includes('cache: "no-store"'));
 });
 
-test("Student Portal stays disabled until the real Worker is deployed", async () => {
+test("York University never sends credentials to the UniStudents API", async () => {
+  const html = await read("../my-nepsis.html");
+  const js = await read("../assets/js/student-portal.js");
+  assert.ok(html.includes('<option value="york"'));
+  assert.ok(html.includes('id="studentYorkPortalLink"'));
+  assert.ok(html.includes('href="https://wrem.sis.yorku.ca/Apps/WebObjects/ydml.woa/wa/DirectAction/document?name=GradeReportv1%2F"'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.ok(js.includes('university.value === "york"'));
+  assert.ok(js.includes('selectedUniversity === "york"'));
+  assert.ok(js.includes('username.required = !isYork'));
+  assert.ok(js.includes('password.required = !isYork'));
+});
+
+test("Student Portal is enabled only through the deployed Cloudflare Worker", async () => {
   const config = await read("../assets/js/student-portal-config.js");
-  assert.match(config, /enabled:\s*false/);
-  assert.match(config, /apiBaseUrl:\s*""/);
+  assert.ok(config.includes("enabled: true"));
+  assert.ok(config.includes('apiBaseUrl: "https://nepsis-student-api-proxy.nepsis-corp.workers.dev"'));
+  assert.ok(!config.includes("API_PROXY_SECRET"));
+  assert.ok(!config.includes("X-Nepsis-Proxy-Secret"));
 });
 
-test("Cloudflare proxy validates origin, institutions, payload and shared secret", async () => {
+test("Cloudflare proxy validates origin, institutions, payload, shared secret and rate limits", async () => {
   const worker = await read("../cloudflare/student-api-proxy/src/index.js");
-  assert.match(worker, /https:\/\/nepsis-focus\.github\.io/);
-  assert.doesNotMatch(worker, /nepsis-corp\.workers\.dev/);
-  assert.match(worker, /ALLOWED_UNIVERSITIES/);
-  assert.match(worker, /rawBody\.length > 16384/);
-  assert.match(worker, /API_PROXY_SECRET/);
-  assert.match(worker, /X-Nepsis-Proxy-Secret/);
-  assert.match(worker, /new URL\("\/api\/student\/" \+ match\[1\], apiOrigin\)/);
-  assert.doesNotMatch(worker, /console\.(log|error|warn)/);
+  const wrangler = await read("../cloudflare/student-api-proxy/wrangler.toml");
+  for (const expected of [
+    'https://nepsis-focus.github.io', "ALLOWED_UNIVERSITIES", "rawBody.length > 16384",
+    "API_PROXY_SECRET", "X-Nepsis-Proxy-Secret", "STUDENT_PORTAL_LIMITER.limit",
+    "CF-Connecting-IP", 'rate_limited', '}, 429,', 'new URL("/api/student/" + match[1], apiOrigin)'
+  ]) assert.ok(worker.includes(expected), `missing Worker protection: ${expected}`);
+  assert.ok(!worker.includes("nepsis-corp.workers.dev"));
+  for (const expected of ['name = "STUDENT_PORTAL_LIMITER"', 'limit = 20', 'period = 60']) {
+    assert.ok(wrangler.includes(expected), `missing Wrangler setting: ${expected}`);
+  }
+  assert.ok(!worker.includes("console.log"));
+  assert.ok(!worker.includes("console.error"));
+  assert.ok(!worker.includes("console.warn"));
 });
 
 test("Render API build pins upstream and protects API routes", async () => {
   const docker = await read("../services/unistudents-api/Dockerfile");
   const filter = await read("../services/unistudents-api/ProxySecretFilter.java");
   const logger = await read("../services/unistudents-api/Logger.java");
-  assert.match(docker, /vendor\/unistudents-api/);
-  assert.match(docker, /mvn -B clean package/);
-  assert.match(filter, /X-Nepsis-Proxy-Secret/);
-  assert.match(filter, /MessageDigest\.isEqual/);
-  assert.match(logger, /Intentionally disabled/);
+  assert.ok(docker.includes("vendor/unistudents-api"));
+  assert.ok(docker.includes("mvn -B clean package"));
+  assert.ok(filter.includes("X-Nepsis-Proxy-Secret"));
+  assert.ok(filter.includes("MessageDigest.isEqual"));
+  assert.ok(logger.includes("Intentionally disabled"));
 });

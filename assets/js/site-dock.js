@@ -1,4 +1,4 @@
-/* Nepsis compact primary navigation — four clear destinations. */
+/* Nepsis compact primary navigation — five clear destinations. */
 (() => {
   // Resolve links from the site root so nested pages use the same destinations.
   const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
@@ -6,11 +6,12 @@
     { key: "stages", href: "practice.html#stageGrid", icon: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>', tone: ["#FBE9CF", "#F0702A"] },
     { key: "progress", href: "practice.html#progress", icon: '<path d="M5 19V11M12 19V5M19 19v-8"/>', tone: ["#FBE9CF", "#F0702A"] },
     { key: "community", href: "community.html", icon: '<circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.8-3.1 2.7-4.7 5.5-4.7s4.7 1.6 5.5 4.7M14.2 15c2.8-.5 5.1.9 6 4"/>', tone: ["#FBE9CF", "#F0702A"] },
+    { key: "student", href: "my-nepsis.html#studentPortal", icon: '<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/>', tone: ["#FBE9CF", "#F0702A"] },
     { key: "account", account: true, icon: '<circle cx="12" cy="8" r="3.3"/><path d="M5.2 20c1.2-3.7 3.5-5.5 6.8-5.5s5.6 1.8 6.8 5.5"/>', tone: ["#FBE9CF", "#F0702A"] }
   ];
   const TXT = {
-    el: { dock: "Κύρια πλοήγηση", stages: "Εστίαση", progress: "Πρόοδος", community: "Κοινότητα", account: "Προφίλ" },
-    en: { dock: "Main navigation", stages: "Focus", progress: "Progress", community: "Buddies", account: "Profile" }
+    el: { dock: "Κύρια πλοήγηση", stages: "Εστίαση", progress: "Πρόοδος", community: "Κοινότητα", student: "Φοιτητές", account: "Προφίλ" },
+    en: { dock: "Main navigation", stages: "Focus", progress: "Progress", community: "Buddies", student: "Student", account: "Profile" }
   };
   const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
   const here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
@@ -97,7 +98,7 @@
   new MutationObserver(syncCover).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "open"] });
   syncCover();
 
-  // The compact four-item navigation remains visible on every page and device.
+  // The compact five-item navigation remains visible on every page and device.
   document.documentElement.classList.remove("wc-dock-away");
   window.NepsisDock = { setRunning };
 })();

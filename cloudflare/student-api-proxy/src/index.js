@@ -1,5 +1,6 @@
 const ALLOWED_ORIGINS = new Set([
   "https://nepsis-focus.github.io",
+  "https://feature-enable-student-porta.nepsis-site.pages.dev",
 ]);
 
 const ALLOWED_UNIVERSITIES = new Set([
@@ -45,7 +46,15 @@ export default {
     }
 
     if (url.pathname === "/health" && request.method === "GET") {
-      return json({ ok: true, configured: Boolean(env.API_ORIGIN && env.API_PROXY_SECRET && env.API_PROXY_SECRET.length >= 32) }, 200, headers);
+      return json({
+        ok: true,
+        configured: Boolean(
+          env.API_ORIGIN &&
+          env.API_PROXY_SECRET &&
+          env.API_PROXY_SECRET.length >= 32 &&
+          env.STUDENT_PORTAL_LIMITER
+        )
+      }, 200, headers);
     }
 
     if (request.method !== "POST") {
@@ -81,6 +90,24 @@ export default {
         !credentials.username.trim() || !credentials.password ||
         credentials.username.length > 160 || credentials.password.length > 256) {
       return json({ error: "invalid_credentials_shape" }, 400, headers);
+    }
+
+    if (!env.STUDENT_PORTAL_LIMITER) {
+      return json({ error: "rate_limiter_not_configured" }, 503, headers);
+    }
+
+    const clientIp = request.headers.get("CF-Connecting-IP");
+    if (!clientIp) {
+      return json({ error: "client_ip_unavailable" }, 503, headers);
+    }
+
+    const rateLimit = await env.STUDENT_PORTAL_LIMITER.limit({
+      key: "student-portal:" + clientIp
+    });
+    if (!rateLimit.success) {
+      return json({ error: "rate_limited" }, 429, Object.assign({}, headers, {
+        "Retry-After": "60"
+      }));
     }
 
     if (!env.API_PROXY_SECRET || env.API_PROXY_SECRET.length < 32) {

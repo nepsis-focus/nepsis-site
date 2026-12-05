@@ -16,7 +16,10 @@ try {
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
   const dockItems = await page.locator("#wcDock .wc-app").count();
-  assert.equal(dockItems, 4, "bottom navigation should contain four primary destinations");
+  assert.equal(dockItems, 5, "bottom navigation should contain five primary destinations");
+  const studentLink = page.locator('#wcDock [data-key="student"]');
+  assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
+  assert.match(await studentLink.getAttribute("href"), /my-nepsis\.html#studentPortal$/, "Student navigation should open the Student Portal section");
   assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 5, "all five standard stages should be selectable");
 
   const firstStageButton = page.locator("#stagePicker .stage-picker__button").first();

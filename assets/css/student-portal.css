@@ -4,6 +4,9 @@ body.my-nepsis-dashboard .student-portal-mark{display:grid;place-items:center;fl
 body.my-nepsis-dashboard .student-portal-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:22px;align-items:start}
 body.my-nepsis-dashboard .student-portal-form{min-width:0}
 body.my-nepsis-dashboard .student-portal-form .tool-button{width:100%}
+body.my-nepsis-dashboard .student-portal-form #studentYorkPortalLink{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+body.my-nepsis-dashboard .student-portal-form #studentYorkPortalLink[hidden]{display:none}
+
 body.my-nepsis-dashboard .student-portal-status{min-height:1.5em;margin-top:10px}
 body.my-nepsis-dashboard .student-portal-status.is-error{color:#a3392c}
 body.my-nepsis-dashboard .student-portal-status.is-success{color:#28744d}
