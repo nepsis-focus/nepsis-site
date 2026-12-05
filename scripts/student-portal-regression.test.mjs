@@ -125,7 +125,23 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(portal.includes("NepsisCourseFocus.ingestPayload"));
   assert.ok(!portal.includes("localStorage"));
   assert.ok(practice.includes('dataset.courseFocus === "1"'));
-  assert.ok(sw.includes("nepsis-v43"));
+  assert.ok(page.includes("Τα μαθήματά μου"));
+  assert.ok(page.includes("My courses"));
+  assert.ok(page.includes("Προσθήκη μαθήματος"));
+  assert.ok(page.includes("Εισαγωγή CSV"));
+  assert.ok(js.includes("Εστίαση σε αυτό"));
+  assert.ok(js.includes("Focus on this"));
+  assert.ok(js.includes("Τώρα διαβάζεις: "));
+  assert.ok(js.includes("Now studying: "));
+  assert.ok(js.includes("από "));
+  assert.ok(js.includes(" of "));
+  assert.ok(js.includes("Τι κάλυψες;"));
+  assert.ok(js.includes("What did you cover?"));
+  assert.ok(js.includes("Σταμάτησες εδώ: "));
+  assert.ok(js.includes("You left off here: "));
+  assert.ok(js.includes("Συνέχισε σε άλλο χρωστούμενο"));
+  assert.ok(js.includes("Move on to another course"));
+  assert.ok(sw.includes("nepsis-v44"));
   assert.ok(sw.includes("assets/js/course-focus.js"));
 });
 

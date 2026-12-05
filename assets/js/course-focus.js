@@ -248,6 +248,19 @@
     return course.name;
   }
 
+  function hourNumber(value) {
+    var n = Math.round(Number(value) * 10) / 10;
+    var shown = String(n);
+    if (document.documentElement.lang !== "en") shown = shown.replace(".", ",");
+    return shown;
+  }
+
+  function hoursLine(minutes, target) {
+    var x = hourNumber(minutes / 60);
+    var y = hourNumber(target);
+    return text(x + " από " + y + " ώρες", x + " of " + y + " hours");
+  }
+
   function formatMinutes(minutes) {
     var hours = Math.floor(minutes / 60);
     var rest = minutes % 60;
@@ -296,12 +309,12 @@
       bar.setAttribute("aria-valuemin", "0");
       bar.setAttribute("aria-valuemax", "100");
       bar.setAttribute("aria-valuenow", String(pct));
-      bar.setAttribute("aria-label", text("Πρόοδος προς τον στόχο ωρών", "Progress toward the hours target"));
+      bar.setAttribute("aria-label", hoursLine(course.minutes, course.targetHours));
       var fill = el("span", "course-focus-bar-fill");
       fill.style.width = pct + "%";
       bar.appendChild(fill);
       card.appendChild(bar);
-      card.appendChild(el("p", "course-focus-meta", text("Στόχος ", "Target ") + course.targetHours + text(" ώρες", " hours")));
+      card.appendChild(el("p", "course-focus-meta", hoursLine(course.minutes, course.targetHours)));
     }
     if (course.status === "owed") {
       var actions = el("div", "course-focus-actions");
@@ -312,25 +325,42 @@
         option.value = String(value);
         minutes.appendChild(option);
       });
-      var start = el("a", "tool-button course-focus-start", text("Εστίασε", "Focus"));
+      var start = el("a", "tool-button course-focus-start", text("Εστίαση σε αυτό", "Focus on this"));
       start.href = practiceUrl(course, 25);
       minutes.addEventListener("change", function () { start.href = practiceUrl(course, Number(minutes.value) || 25); });
       actions.appendChild(minutes);
       actions.appendChild(start);
       card.appendChild(actions);
     }
+    var last = null;
+    if (course.note) last = el("p", "course-focus-last", text("Σταμάτησες εδώ: ", "You left off here: ") + course.note);
+    if (last) card.appendChild(last);
+    var noteLabel = el("label", "course-focus-note-label", text("Τι κάλυψες;", "What did you cover?"));
     var note = document.createElement("input");
     note.type = "text";
     note.className = "tool-input course-focus-note";
     note.maxLength = 160;
     note.value = course.note || "";
     note.autocomplete = "off";
-    note.placeholder = text("Τι κάλυψα", "What I covered");
-    note.setAttribute("aria-label", text("Τι κάλυψα σε αυτό το μάθημα", "What I covered in this course"));
+    note.placeholder = text("π.χ. Κεφάλαιο 3, ασκήσεις 1–5", "e.g. Chapter 3, exercises 1–5");
+    note.setAttribute("aria-label", text("Τι κάλυψες;", "What did you cover?"));
+    noteLabel.setAttribute("for", "course-note-" + course.id);
+    note.id = "course-note-" + course.id;
     note.addEventListener("change", function () {
       course.note = note.value.trim().slice(0, 160);
       saveCourse(course);
+      if (!course.note) {
+        if (last) last.remove();
+        last = null;
+        return;
+      }
+      var line = text("Σταμάτησες εδώ: ", "You left off here: ") + course.note;
+      if (!last) {
+        last = el("p", "course-focus-last", line);
+        noteLabel.before(last);
+      } else last.textContent = line;
     });
+    card.appendChild(noteLabel);
     card.appendChild(note);
     var hours = document.createElement("input");
     hours.type = "number";
@@ -339,8 +369,8 @@
     hours.step = "0.5";
     hours.className = "tool-input course-focus-hours";
     hours.value = course.targetHours == null ? "" : String(course.targetHours);
-    hours.placeholder = text("Στόχος ωρών", "Hours target");
-    hours.setAttribute("aria-label", text("Προαιρετικός στόχος ωρών", "Optional hours target"));
+    hours.placeholder = text("Πόσες ώρες θέλεις να δώσεις σε αυτό;", "How many hours do you want to give it?");
+    hours.setAttribute("aria-label", text("Πόσες ώρες θέλεις να δώσεις σε αυτό;", "How many hours do you want to give it?"));
     hours.addEventListener("change", function () {
       course.targetHours = cleanNumber(hours.value, 400);
       saveCourse(course);
@@ -370,7 +400,7 @@
   function renderList(root, courses, empty) {
     root.replaceChildren();
     if (!courses.length) {
-      root.appendChild(el("p", "course-focus-empty", empty));
+      if (empty) root.appendChild(el("p", "course-focus-empty", empty));
       return;
     }
     courses.forEach(function (course) { root.appendChild(renderCourse(course)); });
@@ -381,8 +411,10 @@
     var passedRoot = document.getElementById("courseFocusPassed");
     if (!owedRoot || !passedRoot) return;
     var courses = loadVisible();
-    renderList(owedRoot, courses.filter(function (course) { return course.status !== "passed"; }), text("Δεν υπάρχουν χρωστούμενα ακόμη. Πρόσθεσε ένα μάθημα ή εισήγαγε μια λίστα.", "No owed courses yet. Add one, or import a list."));
-    renderList(passedRoot, courses.filter(function (course) { return course.status === "passed"; }), text("Δεν υπάρχουν περασμένα σε αυτή τη λίστα.", "No passed courses in this list."));
+    var owed = courses.filter(function (course) { return course.status !== "passed"; });
+    var passed = courses.filter(function (course) { return course.status === "passed"; });
+    renderList(owedRoot, owed, courses.length ? text("Δεν έχεις χρωστούμενα σε αυτή τη λίστα.", "Nothing to pass in this list.") : text("Δεν έχεις προσθέσει μαθήματα ακόμα. Πρόσθεσε το πρώτο σου ή φέρε μια λίστα από CSV.", "No courses yet. Add your first one, or import a list from CSV."));
+    renderList(passedRoot, passed, courses.length ? text("Δεν υπάρχουν περασμένα σε αυτή τη λίστα.", "No passed courses in this list.") : "");
     var demoButton = document.getElementById("courseFocusDemo");
     if (demoButton) demoButton.textContent = demoOn() ? text("Απόκρυψη δείγματος", "Hide sample data") : text("Δοκίμασε με δείγμα", "Try with sample data");
     watchClearance();
@@ -459,12 +491,11 @@
     document.documentElement.dataset.courseFocusId = course.id;
     var banner = el("section", "course-focus-banner");
     banner.id = "courseFocusBanner";
-    banner.appendChild(el("p", "course-focus-kicker", text("Εστίαση σε ένα μάθημα", "Focus on one course")));
-    banner.appendChild(el("h2", "", displayName(course)));
+    banner.appendChild(el("h2", "", text("Τώρα διαβάζεις: ", "Now studying: ") + displayName(course)));
     var time = el("p", "course-focus-time", text("Χρόνος σε αυτό το μάθημα: ", "Time on this course: ") + formatMinutes(course.minutes));
     banner.appendChild(time);
     banner.appendChild(el("p", "course-focus-meta", text("Αυτή η συνεδρία μετράει μόνο σε αυτό το μάθημα.", "This session counts only toward this course.")));
-    var back = el("a", "mini-button course-focus-switch", text("Άλλο χρωστούμενο", "Another owed course"));
+    var back = el("a", "mini-button course-focus-switch", text("Συνέχισε σε άλλο χρωστούμενο", "Move on to another course"));
     var backUrl = new URL("my-nepsis.html", location.href);
     if (params.get("demo") === "1") backUrl.searchParams.set("demo", "1");
     if (params.get("lang") === "en") backUrl.searchParams.set("lang", "en");
@@ -473,17 +504,29 @@
     banner.appendChild(back);
     var noteWrap = el("div", "course-focus-after");
     noteWrap.hidden = true;
+    if (course.note) noteWrap.appendChild(el("p", "course-focus-last", text("Σταμάτησες εδώ: ", "You left off here: ") + course.note));
+    noteWrap.appendChild(el("label", "course-focus-note-label", text("Τι κάλυψες;", "What did you cover?")));
     var note = document.createElement("input");
     note.type = "text";
     note.maxLength = 160;
     note.className = "tool-input course-focus-note";
     note.autocomplete = "off";
-    note.placeholder = text("Τι κάλυψα", "What I covered");
-    note.setAttribute("aria-label", text("Τι κάλυψα", "What I covered"));
+    note.placeholder = text("π.χ. Κεφάλαιο 3, ασκήσεις 1–5", "e.g. Chapter 3, exercises 1–5");
+    note.setAttribute("aria-label", text("Τι κάλυψες;", "What did you cover?"));
     note.value = course.note || "";
     note.addEventListener("change", function () {
       course.note = note.value.trim().slice(0, 160);
       saveCourse(course);
+      var existing = noteWrap.querySelector(".course-focus-last");
+      if (!course.note) {
+        if (existing) existing.remove();
+        return;
+      }
+      var line = text("Σταμάτησες εδώ: ", "You left off here: ") + course.note;
+      if (!existing) {
+        existing = el("p", "course-focus-last", line);
+        noteWrap.insertBefore(existing, noteWrap.firstChild);
+      } else existing.textContent = line;
     });
     noteWrap.appendChild(note);
     banner.appendChild(noteWrap);

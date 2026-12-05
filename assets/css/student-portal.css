@@ -54,7 +54,13 @@ body.my-nepsis-dashboard .course-focus-list{display:grid;gap:10px}
 body.my-nepsis-dashboard .course-focus-card{display:grid;gap:8px;padding:14px;border:1px solid var(--dash-border);border-radius:12px;background:#fff}
 body.my-nepsis-dashboard .course-focus-name{color:var(--dash-text);font-size:1rem;font-weight:800;overflow-wrap:anywhere}
 body.my-nepsis-dashboard .course-focus-time{color:var(--dash-text);font-size:.9rem}
-body.my-nepsis-dashboard .course-focus-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-right:8px}
+body.my-nepsis-dashboard .course-focus-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}
+body.my-nepsis-dashboard .course-focus-last,
+body.my-nepsis-dashboard .course-focus-note-label{color:var(--dash-text);font-size:.86rem;line-height:1.45;overflow-wrap:anywhere}
+body.my-nepsis-dashboard .course-focus-card,
+body.my-nepsis-dashboard .course-focus-form,
+body.my-nepsis-dashboard .course-focus-start,
+body.my-nepsis-dashboard .course-focus-empty{max-width:100%;overflow-wrap:anywhere}
 body.my-nepsis-dashboard .course-focus-minutes,
 body.my-nepsis-dashboard .course-focus-note,
 body.my-nepsis-dashboard .course-focus-hours{min-height:44px;width:100%}
@@ -67,7 +73,7 @@ body.course-focus-clear .cc-launcher,
 body.course-focus-clear .cc-panel{visibility:hidden;pointer-events:none}
 @media(max-width:420px){
  body.my-nepsis-dashboard .course-focus-form-row{grid-template-columns:1fr}
- body.my-nepsis-dashboard .course-focus-actions{padding-right:112px}
+ body.my-nepsis-dashboard .course-focus-start{white-space:normal;text-align:center}
 }
 @media(max-width:420px){
  body.my-nepsis-dashboard .student-portal-info-grid{grid-template-columns:1fr}
