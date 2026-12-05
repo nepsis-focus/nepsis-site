@@ -29,6 +29,19 @@ test("Student Portal never persists student credentials or sends them to analyti
   assert.ok(js.includes('cache: "no-store"'));
 });
 
+test("York University never sends credentials to the UniStudents API", async () => {
+  const html = await read("../my-nepsis.html");
+  const js = await read("../assets/js/student-portal.js");
+  assert.ok(html.includes('<option value="york"'));
+  assert.ok(html.includes('id="studentYorkPortalLink"'));
+  assert.ok(html.includes('href="https://wrem.sis.yorku.ca/Apps/WebObjects/ydml.woa/wa/DirectAction/document?name=GradeReportv1%2F"'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.ok(js.includes('university.value === "york"'));
+  assert.ok(js.includes('selectedUniversity === "york"'));
+  assert.ok(js.includes('username.required = !isYork'));
+  assert.ok(js.includes('password.required = !isYork'));
+});
+
 test("Student Portal is enabled only through the deployed Cloudflare Worker", async () => {
   const config = await read("../assets/js/student-portal-config.js");
   assert.ok(config.includes("enabled: true"));
