@@ -7,6 +7,11 @@ workers_dev = true
 name = "STUDENT_PORTAL_LIMITER"
 namespace_id = "620261205"
 
-  [ratelimits.simple]
-  limit = 20
-  period = 60
+[ratelimits.simple]
+limit = 20
+period = 60
+
+# Free-plan cron. Every 10 minutes is inside the 15-minute Render spin-down
+# window, and one trigger is within the free account limit of five.
+[triggers]
+crons = ["*/10 * * * *"]
