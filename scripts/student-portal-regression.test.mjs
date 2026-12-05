@@ -95,3 +95,9 @@ test("Student proxy does not forward the browser Origin to the API", async () =>
   const proxy = await read("../cloudflare/student-api-proxy/src/index.js");
   assert.ok(!proxy.includes('"Origin": origin'), "upstream fetch must not send the browser Origin");
 });
+
+test("Student Portal has no stale 'not yet enabled' notice", async () => {
+  const html = await read("../my-nepsis.html");
+  assert.ok(!html.includes("ασφαλής εγκατάσταση της υπηρεσίας"));
+  assert.ok(!html.includes("secure deployment is complete"));
+});
