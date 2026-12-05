@@ -62,6 +62,7 @@
     }
     minutes.addEventListener("input", () => { clampNote = ""; render(); });
     minutes.addEventListener("blur", commitMinutes);
+    watchLauncherClearance(start);
     patternButtons.forEach(button => button.addEventListener("click", () => {
       block = Number(button.dataset.customPattern) === 50 ? 50 : 25;
       rest = block === 50 ? 10 : 5;
@@ -87,6 +88,21 @@
       window.location.href = next.href;
     });
     render();
+  }
+  function watchLauncherClearance(start) {
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const rect = start.getBoundingClientRect();
+      const bandTop = window.innerHeight - 160;
+      const bandLeft = window.innerWidth - 200;
+      const cover = rect.width > 0 && rect.bottom > bandTop && rect.top < window.innerHeight - 8 && rect.right > bandLeft && rect.left < window.innerWidth;
+      document.body.classList.toggle("custom-start-clear", cover);
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(sync); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    sync();
   }
   function initRunningSession() {
     if (!customMode) return;
