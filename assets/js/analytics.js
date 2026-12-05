@@ -120,7 +120,7 @@
       .nepsis-consent-panel p{font-size:.75rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
       .nepsis-consent-actions{margin-top:6px;gap:6px}
       .nepsis-consent-actions button{min-height:36px;padding:6px 10px;font-size:.78rem}
-      .nepsis-consent-actions a{margin-left:0}
+      .nepsis-consent-actions a{flex:1 0 100%;margin-left:0;width:100%}
     }
     @media(prefers-reduced-motion:no-preference){
       .nepsis-consent-panel{animation:nepsis-consent-in .25s ease-out both}

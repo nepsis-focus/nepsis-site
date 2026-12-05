@@ -19,37 +19,48 @@
     minutes.parentElement.insertAdjacentElement("afterend", hint);
     minutes.addEventListener("invalid", event => event.preventDefault());
     minutes.setCustomValidity("");
+    let clampNote = "";
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
     function nearestMinutes(value) {
       if (!Number.isInteger(value)) return 5;
       return Math.max(5, Math.min(180, value));
     }
-    function rangeMessage() {
-      return el("Η διάρκεια είναι από 5 έως 180 λεπτά.", "Duration must be from 5 to 180 minutes.");
+    function clampMessage(low) {
+      return low
+        ? el("Το ελάχιστο είναι 5 λεπτά.", "Minimum is 5 minutes.")
+        : el("Το μέγιστο είναι 180 λεπτά.", "Maximum is 180 minutes.");
+    }
+    function liveInvalid(typed, raw) {
+      return raw !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 180);
     }
     function render() {
-      const typed = Number(minutes.value);
+      const raw = minutes.value.trim();
+      const typed = Number(raw);
       const total = nearestMinutes(Number.isInteger(typed) ? typed : 40);
       const blocks = core.buildBlocks(total, block, rest);
       const summary = blocks.map((item) => el(item.focusMinutes + "′ εστίαση", item.focusMinutes + " min focus") +
         (item.breakAfterMinutes ? " → " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")).join(" · ");
       preview.textContent = summary;
-      const invalid = minutes.value.trim() !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 180);
-      hint.textContent = invalid ? rangeMessage() : "";
-      start.disabled = false;
+      const invalid = liveInvalid(typed, raw);
+      hint.textContent = invalid ? clampMessage(!Number.isInteger(typed) || typed < 5) : clampNote;
+      start.disabled = invalid;
       start.removeAttribute("title");
     }
     function commitMinutes() {
-      const typed = Number(minutes.value);
-      const invalid = !Number.isInteger(typed) || typed < 5 || typed > 180;
-      if (!invalid) { hint.textContent = ""; return typed; }
-      minutes.value = String(nearestMinutes(typed));
+      const raw = minutes.value.trim();
+      const typed = Number(raw);
+      if (!liveInvalid(typed, raw)) {
+        clampNote = "";
+        render();
+        return typed;
+      }
+      const low = !Number.isInteger(typed) || typed < 5;
+      minutes.value = String(nearestMinutes(Number.isInteger(typed) ? typed : 5));
+      clampNote = clampMessage(low);
       render();
-      hint.textContent = rangeMessage();
       return null;
     }
-    minutes.addEventListener("input", render);
-    minutes.addEventListener("change", commitMinutes);
+    minutes.addEventListener("input", () => { clampNote = ""; render(); });
     minutes.addEventListener("blur", commitMinutes);
     patternButtons.forEach(button => button.addEventListener("click", () => {
       block = Number(button.dataset.customPattern) === 50 ? 50 : 25;

@@ -44,6 +44,12 @@ html.wc-covered .cc-panel, html.wc-dock-away .cc-panel { display: none; }
 @media (max-width: 899px) {
   body.home-page .cc-launcher { bottom: calc(var(--wc-dock-clearance, 92px) + 12px); right: 12px; }
 }
+/* Community pages do not offer the floating coach; /community.html never loads it. */
+body.community-page .cc-launcher,
+body.community-page .cc-panel { display: none !important; }
+/* A running practice session owns the bottom of the card; the launcher would cover Reset. */
+body.zen-active .cc-launcher,
+body.zen-active .cc-panel { display: none !important; }
 /* While the analytics consent banner is on screen, it takes the bottom of the page, so the chat waits. */
 html:has(.nepsis-consent-panel:not([hidden])) .cc-launcher,
 html:has(.nepsis-consent-panel:not([hidden])) .cc-panel { display: none; }
