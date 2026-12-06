@@ -293,10 +293,12 @@
     <button class="mini-button" id="courseFocusImport" type="button" data-el="Εισαγωγή CSV" data-en="Import CSV">Εισαγωγή CSV</button>
    </details>
    <button class="mini-button" id="courseFocusDemo" type="button" data-el="Δοκίμασε με δείγμα" data-en="Try with sample data">Δοκίμασε με δείγμα</button>
-   <h4 class="student-portal-subtitle" data-el="Χρωστούμενα" data-en="To pass">Χρωστούμενα</h4>
-   <div id="courseFocusOwed" class="course-focus-list"></div>
-   <h4 class="student-portal-subtitle" data-el="Περασμένα" data-en="Passed">Περασμένα</h4>
-   <div id="courseFocusPassed" class="course-focus-list"></div>
+   <div class="course-focus-tabs" role="tablist" aria-label="Μαθήματα">
+    <button class="course-focus-tab" id="courseTabOwed" type="button" role="tab" aria-selected="true" aria-controls="courseFocusOwed" tabindex="0" data-el="Χρωστούμενα" data-en="To pass">Χρωστούμενα</button>
+    <button class="course-focus-tab" id="courseTabPassed" type="button" role="tab" aria-selected="false" aria-controls="courseFocusPassed" tabindex="-1" data-el="Περασμένα" data-en="Passed">Περασμένα</button>
+   </div>
+   <div id="courseFocusOwed" class="course-focus-list" role="tabpanel" aria-labelledby="courseTabOwed"></div>
+   <div id="courseFocusPassed" class="course-focus-list" role="tabpanel" aria-labelledby="courseTabPassed" hidden></div>
   </section>
   <p class="student-portal-footnote" data-el="Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο." data-en="Availability and result fields depend on your institution's information system. Always use your university portal for official confirmation.">Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο.</p>
  </article>

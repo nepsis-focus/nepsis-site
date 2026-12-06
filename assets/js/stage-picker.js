@@ -18,7 +18,15 @@
   function language() {
     return document.documentElement.lang === "en" ? "en" : "el";
   }
-  var selected = cards.find(function (card) { return card.classList.contains("is-running"); }) || cardFromHash() || cards[0];
+  function cardFromQuery() {
+    try {
+      var focus = new URLSearchParams(location.search).get("focus");
+      return focus ? cards.find(function (card) { return minutesFor(card) === focus; }) || null : null;
+    } catch (error) {
+      return null;
+    }
+  }
+  var selected = cards.find(function (card) { return card.classList.contains("is-running"); }) || cardFromHash() || cardFromQuery() || cards[0];
 
   function minutesFor(card) {
     return card.id.slice("stage-".length);

@@ -51,6 +51,17 @@ body.my-nepsis-dashboard .course-focus-import{margin:14px 0;color:var(--dash-mut
 body.my-nepsis-dashboard .course-focus-paste{width:100%;margin:8px 0;resize:vertical}
 body.my-nepsis-dashboard #courseFocusFile{display:block;margin:8px 0;max-width:100%}
 body.my-nepsis-dashboard .course-focus-list{display:grid;gap:10px}
+body.my-nepsis-dashboard .course-focus-list[hidden]{display:none}
+body.my-nepsis-dashboard .course-focus-tabs{display:flex;gap:8px;margin:8px 0 12px}
+body.my-nepsis-dashboard .course-focus-tab{min-height:44px;padding:8px 14px;border:1px solid var(--dash-border);border-radius:999px;background:#fff;color:var(--dash-text);font:inherit;font-weight:800;cursor:pointer}
+body.my-nepsis-dashboard .course-focus-tab[aria-selected="true"]{background:#f3ece4;border-color:#d9cbbd}
+body.my-nepsis-dashboard .course-focus-pill{min-height:44px;min-width:44px;padding:8px 10px;border:1px solid var(--dash-border);border-radius:999px;background:#fff;color:var(--dash-text);font:inherit;font-weight:800;cursor:pointer}
+body.my-nepsis-dashboard .course-focus-pill.is-selected{background:#f3ece4;border-color:#d9cbbd}
+body.my-nepsis-dashboard .course-focus-custom{width:min(100%,160px);min-height:44px}
+body.my-nepsis-dashboard .course-focus-hint{flex:1 0 100%;min-height:1.2em;margin:0;color:#a3392c;font-size:.82rem}
+body.my-nepsis-dashboard #courseFocus{scroll-margin-top:76px}
+body.my-nepsis-dashboard{scroll-padding-top:72px;scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.my-nepsis-dashboard main.wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 body.my-nepsis-dashboard .course-focus-card{display:grid;gap:8px;padding:14px;border:1px solid var(--dash-border);border-radius:12px;background:#fff}
 body.my-nepsis-dashboard .course-focus-name{color:var(--dash-text);font-size:1rem;font-weight:800;overflow-wrap:anywhere}
 body.my-nepsis-dashboard .course-focus-time{color:var(--dash-text);font-size:.9rem}

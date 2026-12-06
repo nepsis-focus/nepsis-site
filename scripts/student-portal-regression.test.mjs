@@ -141,7 +141,17 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(js.includes("You left off here: "));
   assert.ok(js.includes("Συνέχισε σε άλλο χρωστούμενο"));
   assert.ok(js.includes("Move on to another course"));
-  assert.ok(sw.includes("nepsis-v44"));
+  assert.ok(page.includes('role="tablist"'));
+  assert.ok(page.includes('id="courseTabOwed"'));
+  assert.ok(page.includes('id="courseTabPassed"'));
+  assert.ok(js.includes("Το ελάχιστο είναι 5 λεπτά."));
+  assert.ok(js.includes("Minimum is 5 minutes."));
+  assert.ok(js.includes("[5, 10, 25, 45, 60]"));
+  assert.ok(js.includes("Προστέθηκε 1 μάθημα."));
+  assert.ok(js.includes("Added 1 course."));
+  assert.ok(js.includes("Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε."));
+  assert.ok(js.includes("Skipped 1 line that couldn't be read."));
+  assert.ok(sw.includes("nepsis-v46"));
   assert.ok(sw.includes("assets/js/course-focus.js"));
 });
 
@@ -161,6 +171,15 @@ test("Course import and UniStudents mapping stay local and credential-free", asy
   assert.equal(csv[0].ects, 5);
   assert.equal(csv[0].examDate, "2026-06-01");
   assert.equal(csv[0].targetHours, 4);
+  const one = api.countImport("Φυσική\n");
+  assert.equal(api.importMessage(one.added, one.skipped, "el"), "Προστέθηκε 1 μάθημα.");
+  assert.equal(api.importMessage(one.added, one.skipped, "en"), "Added 1 course.");
+  const mixed = api.countImport("name,ects,status\nGood course,4,owed\n,\n");
+  assert.equal(mixed.added, 1);
+  assert.equal(mixed.skipped, 1);
+  assert.equal(api.importMessage(3, 1, "el"), "Προστέθηκαν 3 μαθήματα. Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε.");
+  assert.equal(api.importMessage(3, 2, "en"), "Added 3 courses. Skipped 2 lines that couldn't be read.");
+  assert.equal(api.importMessage(2, 0, "en"), "Added 2 courses.");
   const rows = api.coursesFromPayload({
     username: "secret-user",
     password: "secret-pass",
@@ -174,6 +193,40 @@ test("Course import and UniStudents mapping stay local and credential-free", asy
   assert.ok(!JSON.stringify(rows).includes("secret"));
   assert.ok(api.sampleCourses().every((course) => course.id.startsWith("sample-")));
   assert.ok(!code.includes("localStorage.setItem(\"nepsis-student"));
+});
+
+test("Course note is saved from the reflection card only for a tagged course", async () => {
+  const reflection = await read("../assets/js/pages/reflection.js");
+  const focus = await read("../assets/js/course-focus.js");
+  const template = reflection.slice(reflection.indexOf("card.innerHTML"), reflection.indexOf("document.body.appendChild"));
+  assert.ok(!template.includes("Τι κάλυψες;"));
+  assert.ok(reflection.includes('dataset.courseFocus === "1"'));
+  assert.ok(reflection.includes("What did you cover?"));
+  assert.ok(reflection.includes("π.χ. Κεφάλαιο 3, ασκήσεις 1–5"));
+  assert.ok(reflection.includes("e.g. Chapter 3, exercises 1–5"));
+  assert.ok(reflection.includes("saveCoveredNote"));
+  assert.ok(focus.includes("function saveCoveredNote"));
+  const store = new Map();
+  const sandbox = {
+    window: {},
+    URL,
+    URLSearchParams,
+    localStorage: {
+      getItem: (key) => store.has(key) ? store.get(key) : null,
+      setItem: (key, value) => store.set(key, String(value))
+    }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(focus, sandbox);
+  const id = "c123abc";
+  sandbox.localStorage.setItem("nepsis-course-focus", JSON.stringify({
+    courses: [{ id: id, name: "Analysis", ects: null, status: "owed", examDate: "", targetHours: null, minutes: 25, note: "", externalId: "" }]
+  }));
+  assert.equal(sandbox.window.NepsisCourseFocus.saveCoveredNote(id, "Κεφάλαιο 3"), true);
+  assert.equal(sandbox.window.NepsisCourseFocus.noteFor(id), "Κεφάλαιο 3");
+  const saved = JSON.parse(sandbox.localStorage.getItem("nepsis-course-focus"));
+  assert.equal(saved.courses[0].note, "Κεφάλαιο 3");
+  assert.ok(!JSON.stringify(saved).includes("password"));
 });
 
 test("Student Portal has no stale 'not yet enabled' notice", async () => {

@@ -26,7 +26,12 @@
   }
   // Anything already on screen shows immediately, so the first view never flashes empty.
   const vh = window.innerHeight || 800;
-  items.forEach((el) => { if (el.getBoundingClientRect().top < vh * 0.92) el.classList.add("in"); });
+  // A section taller than the screen can never meet an 8% threshold, so it
+  // stayed invisible and the page looked like a tall blank gap.
+  items.forEach((el) => {
+    const box = el.getBoundingClientRect();
+    if (box.height > vh * 0.9 || box.top < vh * 1.5) el.classList.add("in");
+  });
   document.documentElement.classList.add("wp-motion");
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -34,6 +39,6 @@
       entry.target.classList.add("in");
       io.unobserve(entry.target);
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
   items.forEach((el) => { if (!el.classList.contains("in")) io.observe(el); });
 })();
