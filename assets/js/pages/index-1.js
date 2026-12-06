@@ -25,6 +25,7 @@ window.nepsisSupabaseClient = homepageSupabase;
   function setMenu(open) {
     if (!drawer || !menu) return;
     drawer.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
     scrim.classList.toggle("open", open);
     menu.setAttribute("aria-expanded", String(open));
     drawer.setAttribute("aria-hidden", String(!open));
