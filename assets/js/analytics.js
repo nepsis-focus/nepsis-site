@@ -6,7 +6,6 @@
   const POSTHOG_PROJECT_TOKEN = "phc_wSd6sLNCj3UjGVo82Ti8rWCdt4CS7T755jm3TKus7VKt"; // Add the public phc_ project token for the staging project. Never use a personal API key.
   const POSTHOG_API_HOST = "https://eu.i.posthog.com";
   const host = window.location.hostname.toLowerCase();
-  const isPreviewHost = /^deploy-preview-\d+--nepsis-focus\.netlify\.app$/.test(host);
   // Primary = github.io; Cloudflare Workers is a live mirror of the same site.
   const isProductionHost = (window.NepsisSite && typeof window.NepsisSite.isProductionHost === "function")
     ? window.NepsisSite.isProductionHost(host)
@@ -55,7 +54,7 @@
   // Production PostHog is OFF until a separate approval (see ANALYTICS-STAGING.md).
   const POSTHOG_PRODUCTION_ENABLED = false;
   function canLoadPostHog() {
-    return isPreviewHost || (isProductionHost && POSTHOG_PRODUCTION_ENABLED);
+    return isProductionHost && POSTHOG_PRODUCTION_ENABLED;
   }
   function startAnalytics() {
     if(readConsent()!=="granted"||posthogStarted||!canLoadPostHog()) return;

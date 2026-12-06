@@ -30,7 +30,27 @@
   <link rel="stylesheet" href="assets/css/coach-chat.css">
 </head>
 <body class="home-page">
-<header class="site-header"><div class="site-header__inner"><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</a><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div></div></div></header>
+<header class="site-header"><div class="site-header__inner"><div class="site-header__start"><button type="button" class="side-toggle" id="sideToggle" aria-label="Μενού" aria-expanded="false" aria-controls="sideNav"><span></span><span></span><span></span></button><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</a></div><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div></div></div></header>
+<nav class="side-nav" id="sideNav" aria-label="Μενού" aria-hidden="true">
+<div class="side-nav__top"><span class="side-nav__brand"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</span><button type="button" class="side-nav__close" id="sideClose" aria-label="Κλείσιμο">×</button></div>
+<p class="side-nav__group" data-el="Κύρια" data-en="Main">Κύρια</p>
+<a href="practice.html#stageGrid" data-el="Εστίαση" data-en="Focus">Εστίαση</a>
+<a href="practice.html#progress" data-el="Πρόοδος" data-en="Progress">Πρόοδος</a>
+<a href="community.html" data-el="Κοινότητα" data-en="Community">Κοινότητα</a>
+<a href="my-nepsis.html#studentPortal" data-el="Φοιτητές" data-en="Students">Φοιτητές</a>
+<a href="my-nepsis.html" data-el="Προφίλ" data-en="Profile">Προφίλ</a>
+<p class="side-nav__group" data-el="Περισσότερα" data-en="More">Περισσότερα</p>
+<a href="coach.html" data-el="AI Προπονητής" data-en="AI Coach">AI Προπονητής</a>
+<a href="diary.html" data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</a>
+<a href="library.html" data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</a>
+<a href="exams.html" data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</a>
+<a href="focus-rooms.html" data-el="Ήσυχα δωμάτια" data-en="Focus Rooms">Ήσυχα δωμάτια</a>
+<a href="premium.html" data-el="Nepsis+" data-en="Nepsis+">Nepsis+</a>
+<a href="desktop.html" data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</a>
+<a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+<a href="privacy.html" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a>
+</nav>
+<div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
 <main id="top" class="wh-main">
 <section class="wh-hero" aria-labelledby="heroTitle"><div class="wh-wrap wh-hero__grid">
 <div class="wh-hero__copy">
