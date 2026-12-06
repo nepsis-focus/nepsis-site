@@ -20,8 +20,8 @@
 - Φάκελοι με τα ίδια ονόματα (`coach/`, `diary/` κ.λπ.): πιθανώς καθαρά URLs. Δεν το έχουμε επιβεβαιώσει.
 
 ## Κώδικας στο browser
-- `assets/css/`: `theme.css` είναι τα κοινά tokens και το header. `site-dock.css` είναι η μπάρα των 5 κουμπιών. `pages/*.css` είναι το στυλ ανά σελίδα.
-- `assets/js/`: `site-dock.js` είναι η μπάρα. `pages/*.js` είναι το JS ανά σελίδα.
+- `assets/css/`: `theme.css` είναι τα κοινά tokens και το header. `site-dock.css` είναι το αριστερό μενού (τρεις γραμμές πάνω αριστερά, σε όλες τις σελίδες). `pages/*.css` είναι το στυλ ανά σελίδα.
+- `assets/js/`: `site-dock.js` φτιάχνει το αριστερό μενού και κρύβει τα παλιά κουμπιά μενού. `pages/*.js` είναι το JS ανά σελίδα.
 - `assets/js/analytics.js`: χρειάζεται έλεγχο. Ο κανόνας του project λέει ότι δεν στέλνουμε δεδομένα σε analytics.
 - `assets/icons/`, `assets/brand/`: εικονίδια και λογότυπα.
 - `sw.js`: service worker για offline cache. `manifest.json`: εγκατάσταση σαν εφαρμογή.

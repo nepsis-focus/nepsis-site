@@ -191,8 +191,6 @@ body.home-page .wh-art .arc { stroke-dasharray: 640; stroke-dashoffset: 640; ani
 
 /* Mobile header: no ☰. Every link stays in the scrollable row under the logo (rules in index.css). */
 /* First screen and room cards: leave a dock-sized gap under important content. */
-body.home-page.wc-has-dock .wh-hero { padding-bottom: calc(24px + var(--wc-dock-clearance, 96px)); }
-body.home-page.wc-has-dock #world { padding-bottom: calc(96px + var(--wc-dock-clearance, 96px)); }
 /* Desktop rooms: the first row of cards must finish above the dock when the section is in view. */
 @media (min-width: 901px) {
   body.home-page #world { padding-top: 64px; }
@@ -208,7 +206,6 @@ body.home-page.wc-has-dock #world { padding-bottom: calc(96px + var(--wc-dock-cl
   body.home-page .wh-btn b { width: 26px; height: 26px; }
   body.home-page .hero__find { margin-top: 10px; }
   body.home-page .wh-note { margin-top: 8px; }
-  body.home-page.wc-has-dock .wh-hero { padding-bottom: calc(16px + var(--wc-dock-clearance, 84px)); }
 }
 /* Very narrow phones: keep the logo row on one line (the Greek start button is too wide)
    and compact the hero so the guest note sits above the dock at 320x740. */
@@ -275,25 +272,5 @@ body.home-page .wh-prod-foot a { color: var(--accent); font-weight: 800; }
   body.home-page .wh-pc { min-height: 0; padding-top: 26px; }
 }
 
-/* Left menu: the three lines at the top left open one vertical list. Glass look,
-   no backdrop-filter, so the panel does not repaint the page on scroll. */
+/* The left menu is shared by every page (assets/js/site-dock.js). */
 body.home-page .site-header__start { display: flex; align-items: center; gap: 12px; }
-body.home-page .side-toggle { width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; }
-body.home-page .side-toggle span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s ease, opacity .2s ease; }
-body.home-page .side-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-body.home-page .side-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-body.home-page .side-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-body.home-page .side-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-body.home-page .side-nav { position: fixed; top: 0; bottom: 0; left: 0; z-index: 90; width: min(320px, 86vw); padding: 22px 18px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 250, 242, .88)), var(--paper); border-right: 1px solid rgba(255, 255, 255, .9); box-shadow: 18px 0 40px -28px rgba(104, 63, 26, .5); transform: translateX(-105%); visibility: hidden; transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility .35s; }
-body.home-page .side-nav.open { transform: none; visibility: visible; }
-body.home-page .side-nav__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-body.home-page .side-nav__brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; }
-body.home-page .side-nav__close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.3rem; cursor: pointer; }
-body.home-page .side-nav__group { margin: 14px 0 4px; font-size: .72rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-body.home-page .side-nav a { padding: 12px 14px; border-radius: 16px; color: var(--ink); text-decoration: none; font-weight: 800; background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .9); transition: transform .25s ease, background .25s ease; }
-body.home-page .side-nav a:hover, body.home-page .side-nav a:focus-visible { background: #fff; transform: translateX(4px); outline: none; }
-body.home-page .side-scrim { position: fixed; inset: 0; z-index: 85; background: rgba(40, 20, 10, .22); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-body.home-page .side-scrim.open { opacity: 1; pointer-events: auto; }
-/* The five-item bottom dock moved into the left menu on the homepage. */
-body.home-page .wc-dock { display: none !important; }
-@media (prefers-reduced-motion: reduce) { body.home-page .side-nav, body.home-page .side-scrim, body.home-page .side-toggle span { transition: none !important; } }

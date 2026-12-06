@@ -29,24 +29,3 @@
   }, { threshold: 0 });
   io.observe(hero);
 })();
-
-/* Left menu: open and close with the three lines. Escape, scrim and × also close it. */
-(() => {
-  const nav = document.getElementById("sideNav");
-  const toggle = document.getElementById("sideToggle");
-  const scrim = document.getElementById("sideScrim");
-  const closeBtn = document.getElementById("sideClose");
-  if (!nav || !toggle) return;
-  const setOpen = (open) => {
-    nav.classList.toggle("open", open);
-    nav.setAttribute("aria-hidden", String(!open));
-    toggle.setAttribute("aria-expanded", String(open));
-    scrim?.classList.toggle("open", open);
-    if (open) nav.querySelector("a")?.focus();
-    else toggle.focus();
-  };
-  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
-  closeBtn?.addEventListener("click", () => setOpen(false));
-  scrim?.addEventListener("click", () => setOpen(false));
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") setOpen(false); });
-})();
