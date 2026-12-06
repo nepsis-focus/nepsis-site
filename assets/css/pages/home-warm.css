@@ -15,7 +15,7 @@ body.home-page .wh-main em { font-family: Literata, Georgia, serif; font-style: 
 body.home-page .wh-wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
 
 /* Header: warm paper, Community always visible */
-body.home-page .site-header { background: var(--paper) !important; border-bottom: 1px solid var(--line); }
+body.home-page .site-header { background: var(--paper) !important; border-bottom: 1px solid var(--line); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 body.home-page .wordmark__mark { background: #F08A24 !important; border-radius: 50%; box-shadow: 0 0 0 5px rgba(240, 138, 36, .16); }
 @media (min-width: 900px) {
   body.home-page .home-nav { gap: 4px !important; margin-left: 22px !important; }
