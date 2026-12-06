@@ -1,1 +1,53 @@
-# nepsis-site
+# Nepsis site: χάρτης του repo
+
+Στατικό site στο GitHub Pages (`nepsis-focus.github.io/nepsis-site`). Τα backend κομμάτια είναι στο Supabase και στο Cloudflare. Αυτό το αρχείο εξηγεί τι είναι κάθε κομμάτι. Όπου δεν το έχουμε ελέγξει ακόμα, το λέει ρητά.
+
+## Σελίδες
+- `index.html`: η αρχική.
+- `practice.html`: Εστίαση (χρονόμετρο και στάδια).
+- `coach.html`: AI Coach.
+- `diary.html`: ιδιωτικό ημερολόγιο.
+- `library.html`: βιβλιοθήκη.
+- `community.html`, `community-rules.html`: κοινότητα και κανόνες της.
+- `premium.html`, `premium-success.html`: Nepsis+ και σελίδα μετά την αγορά.
+- `about.html`, `faq.html`, `how.html`: πληροφορίες για το Nepsis.
+- `privacy.html`, `terms.html`: απόρρητο και όροι.
+- `desktop.html`: χρονόμετρο για Windows.
+- `my-nepsis.html`: το δικό μου Nepsis.
+- `exams.html`: πλάνο εξετάσεων. `focus-rooms.html`: ήσυχα δωμάτια.
+- `research.html`, `reset.html`: σελίδες έρευνας και επαναφοράς.
+- `404.html`: σελίδα για άγνωστη διεύθυνση.
+- Φάκελοι με τα ίδια ονόματα (`coach/`, `diary/` κ.λπ.): πιθανώς καθαρά URLs. Δεν το έχουμε επιβεβαιώσει.
+
+## Κώδικας στο browser
+- `assets/css/`: `theme.css` είναι τα κοινά tokens και το header. `site-dock.css` είναι η μπάρα των 5 κουμπιών. `pages/*.css` είναι το στυλ ανά σελίδα.
+- `assets/js/`: `site-dock.js` είναι η μπάρα. `pages/*.js` είναι το JS ανά σελίδα.
+- `assets/js/analytics.js`: χρειάζεται έλεγχο. Ο κανόνας του project λέει ότι δεν στέλνουμε δεδομένα σε analytics.
+- `assets/icons/`, `assets/brand/`: εικονίδια και λογότυπα.
+- `sw.js`: service worker για offline cache. `manifest.json`: εγκατάσταση σαν εφαρμογή.
+- `robots.txt`, `sitemap.xml`: για τις μηχανές αναζήτησης.
+
+## Backend
+- `supabase/`: Edge Functions (`ai-coach-chat`, `ai-study-coach`, `ai-study-coach-v2`, `focus-timer`). Κανόνας του project: τα κλειδιά API μπαίνουν μόνο στα secrets των functions.
+- `cloudflare/student-api-proxy/`: Cloudflare Worker για το student portal. Το ελέγχει το `scripts/student-portal-regression.test.mjs`.
+- `firestore.rules`, `assets/js/consistency-firebase.js`: υπολείμματα Firebase. Ο μετρητής συνέπειας έφυγε από την αρχική, οπότε δεν τα χρησιμοποιεί πια η αρχική.
+
+## Φιλοξενία και deploy
+- `netlify.toml`: ρυθμίσεις Netlify (preview links). Το ελέγχει το `scripts/trailing-slash.test.mjs`.
+- `wrangler.toml`, `.assetsignore`: Cloudflare Workers. Το ελέγχει το ίδιο test.
+- `_redirects`: κανόνες ανακατεύθυνσης σε μορφή Netlify.
+- `render.yaml`: ρυθμίσεις Render. Δεν βρήκαμε πουθενά χρήση του.
+- `_config.yml`: ρυθμίσεις Jekyll (δεν το έχουμε ελέγξει ακόμα).
+
+## Δοκιμές και εργαλεία
+- `scripts/`: `full-qa.mjs` (πλήρης έλεγχος) και τα tests `*.test.mjs`.
+- `tests/`: επιπλέον δοκιμές. Δεν το έχουμε ελέγξει ακόμα.
+- `.github/workflows/`: `nepsis-pr-checks.yml` (έλεγχοι στα PR), `desktop-windows.yml` και `desktop-release.yml` (χρονόμετρο Windows). Το `nepsis-watchdog.yml` δεν το έχουμε ελέγξει ακόμα.
+- `vendor/unistudents-api`: git submodule, εξωτερικό repo.
+- `docs/`: τεχνική τεκμηρίωση, π.χ. `STUDENT-PORTAL-DEPLOY.md`, `ai-study-coach-contract.md`.
+- `DESIGN.md`: tokens σχεδίασης. `SECURITY.md`: πολιτική ασφάλειας.
+
+## Σημειώσεις που μπορούν να φύγουν
+- `plan.md`, `TODO.md`, `PROGRESS-CHART-INTEGRATION.md`, `ANALYTICS-STAGING.md`: παλιά σχέδια και σημειώσεις.
+- `manus-routes.json`: δεν βρήκαμε αναφορά πουθενά.
+- `tips.json`: μην το διαγράψεις. Το χρησιμοποιεί το `scripts/full-qa.mjs`.

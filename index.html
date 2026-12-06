@@ -30,22 +30,7 @@
   <link rel="stylesheet" href="assets/css/coach-chat.css">
 </head>
 <body class="home-page">
-<header class="site-header"><div class="site-header__inner"><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</a><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div><button type="button" class="menu-button" id="menuBtn" aria-label="Μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></div></header>
-<nav class="drawer" id="drawer" aria-label="Μενού" aria-hidden="true">
-<div class="drawer__top"><span>Nepsis</span><button type="button" id="closeBtn" aria-label="Κλείσιμο">×</button></div>
-<a href="practice.html#stageGrid" data-el="Εξάσκηση" data-en="Practice">Εξάσκηση</a>
-<a href="coach.html" data-el="AI Προπονητής" data-en="AI Coach">AI Προπονητής</a>
-<a href="focus-rooms.html" data-el="Ήσυχα δωμάτια" data-en="Focus Rooms">Ήσυχα δωμάτια</a>
-<a href="exams.html" data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</a>
-<a href="library.html" data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</a>
-<a href="my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
-<a href="diary.html" data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</a>
-<a href="community.html" data-el="Κοινότητα" data-en="Community">Κοινότητα</a>
-<a href="desktop.html" data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</a>
-<a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
-<a href="privacy.html" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a>
-</nav>
-<div class="scrim" id="scrim"></div>
+<header class="site-header"><div class="site-header__inner"><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</a><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div></div></div></header>
 <main id="top" class="wh-main">
 <section class="wh-hero" aria-labelledby="heroTitle"><div class="wh-wrap wh-hero__grid">
 <div class="wh-hero__copy">
@@ -95,7 +80,7 @@
   </div>
 </div>
 
-<footer><span class="wordmark"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</span><span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span><span>© 2026 · <a href="privacy.html" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a> · <a href="terms.html" data-el="Όροι" data-en="Terms">Όροι</a> · <a href="desktop.html" data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</a> · <a href="premium.html">Nepsis+</a> · <span data-el="€3,99/μήνα ή €29,99/έτος" data-en="€3.99/month or €29.99/year">€3,99/μήνα ή €29,99/έτος</span></span></footer>
+<footer><span class="wordmark"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</span><span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span><span>© 2026 · <a href="privacy.html" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a> · <a href="terms.html" data-el="Όροι" data-en="Terms">Όροι</a> · <a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a> · <a href="library.html" data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</a> · <a href="desktop.html" data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</a> · <a href="premium.html">Nepsis+</a> · <span data-el="€3,99/μήνα ή €29,99/έτος" data-en="€3.99/month or €29.99/year">€3,99/μήνα ή €29,99/έτος</span></span></footer>
 <script>
 /* Apply the saved language before the Supabase script. That script is render-blocking,
    so waiting for it used to paint Greek and then jump to English on a phone. */
@@ -121,7 +106,6 @@
 <script src="assets/js/coach-config.js"></script>
 <script src="assets/js/pages/coach-timer-bridge.js"></script>
 <script src="assets/js/pages/index-1.js"></script>
-<script type="module" src="assets/js/consistency-firebase.js"></script>
 <script src="assets/js/pages/home-warm.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/site-dock.js" defer></script>
