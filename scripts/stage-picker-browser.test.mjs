@@ -4,6 +4,12 @@ import { chromium } from "playwright";
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const browser = await chromium.launch({ headless: true });
 
+// The left menu is closed until the three lines are pressed.
+async function openSideMenu(page) {
+  await page.locator(".np-menu-toggle").first().click();
+  await page.waitForFunction(() => document.getElementById("wcDock")?.classList.contains("open"));
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
   const errors = [];
@@ -15,8 +21,8 @@ try {
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
-  const dockItems = await page.locator("#wcDock .wc-app").count();
-  assert.equal(dockItems, 5, "bottom navigation should contain five primary destinations");
+  const mainItems = await page.locator("#np-side-main .wc-app").count();
+  assert.equal(mainItems, 5, "the left menu should contain five primary destinations");
   const studentLink = page.locator('#wcDock [data-key="student"]');
   assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /my-nepsis\.html#studentPortal$/, "Student navigation should open the Student Portal section");
@@ -27,6 +33,7 @@ try {
   assert.ok(stageButtonBox && stageButtonBox.width >= 68 && stageButtonBox.height >= 54,
     "stage duration controls should remain large and easy to tap on mobile");
 
+  await openSideMenu(page);
   await page.locator('#wcDock [data-key="account"]').click();
   await page.waitForFunction(() => document.getElementById("accModal")?.classList.contains("open"));
   assert.equal(await page.locator("#accScrim").evaluate(el => el.classList.contains("open")), true,
@@ -47,6 +54,7 @@ try {
   assert.equal(await page.locator("#stage-45").isVisible(), true, "direct links to a stage must select that stage");
   assert.equal(await page.locator('#wcDock [data-key="stages"]').getAttribute("aria-current"), "page");
 
+  await openSideMenu(page);
   await page.locator('#wcDock [data-key="progress"]').click();
   await page.waitForFunction(() => location.hash === "#progress");
   assert.equal(await page.locator('#wcDock [data-key="progress"]').getAttribute("aria-current"), "page", "progress navigation should become active after an in-page hash change");

@@ -48,9 +48,11 @@ async function openAccountEntry(page) {
     await headerSignIn.first().click();
     return;
   }
-  const dockAccount = page.locator('#wcDock [data-key="account"]');
-  if (await dockAccount.isVisible().catch(() => false)) {
-    await dockAccount.click();
+  const sideToggle = page.locator(".np-menu-toggle").first();
+  if (await sideToggle.isVisible().catch(() => false)) {
+    await sideToggle.click();
+    await page.waitForFunction(() => document.getElementById("wcDock")?.classList.contains("open"));
+    await page.locator('#wcDock [data-key="account"]').click();
     await page.locator("#accModal.open").waitFor({ state: "visible", timeout: 5000 });
     return;
   }

@@ -113,8 +113,8 @@ try {
             const style = getComputedStyle(el);
             return style.display !== "none" && style.pointerEvents !== "none";
           }).map((el) => el.id || el.className);
-          // Prefer a visible header control — Sign in may be hidden on narrow widths.
-          const button = ["#accBtn", "#accountBtn", "#menuBtn"].map((sel) => document.querySelector(sel)).find((el) => {
+          // Prefer a visible header control (the left-menu toggle is always there) — Sign in may be hidden on narrow widths.
+          const button = [".np-menu-toggle", "#accBtn", "#accountBtn", "#menuBtn"].map((sel) => document.querySelector(sel)).find((el) => {
             if (!el) return false;
             const style = getComputedStyle(el);
             const rect = el.getBoundingClientRect();

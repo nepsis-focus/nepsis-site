@@ -34,8 +34,8 @@
 
 ## Φιλοξενία και deploy
 - `wrangler.toml`, `.assetsignore`: Cloudflare Workers. Το ελέγχει το `scripts/trailing-slash.test.mjs`.
-- `_redirects`: ένας κανόνας για το favicon, σε μορφή Netlify. Ίσως δεν χρειάζεται πια.
-- `render.yaml`: ρυθμίσεις Render. Δεν βρήκαμε πουθενά χρήση του.
+- `_redirects`: ένας κανόνας για το favicon. Το Cloudflare Workers τον διαβάζει και δίνει το `/favicon.ico` σε όσους περιηγητές το ζητούν μόνοι τους. Οι σελίδες έχουν και δικό τους link προς το SVG.
+- `render.yaml`: περιγράφει την υπηρεσία `nepsis-unistudents-api` στο Render, που είναι ενεργή. Η υπηρεσία δεν δημιουργήθηκε από αυτό το αρχείο (δεν υπάρχει blueprint στο Render), οπότε το αρχείο είναι τεκμηρίωση και δεν ενεργοποιείται μόνο του.
 - `_config.yml`: ρυθμίσεις Jekyll (δεν το έχουμε ελέγξει ακόμα).
 
 ## Δοκιμές και εργαλεία
