@@ -19,6 +19,17 @@
 })();
 
 
+/* Pause the hero's decorative loops while the hero is off screen. Only a class
+   toggle runs here, so scrolling does no extra work. */
+(() => {
+  const hero = document.querySelector(".wh-hero");
+  if (!hero || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle("wh-hero-away", !entry.isIntersecting);
+  }, { threshold: 0 });
+  io.observe(hero);
+})();
+
 /* Gentle Consistency Tracker. Guest-first; cloud sync is deliberately opt-in.
    A Firestore adapter may be attached later as window.NepsisConsistencySync.
    It must verify the existing Supabase session server-side and expose sync(record).
