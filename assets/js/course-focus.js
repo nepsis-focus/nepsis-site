@@ -207,7 +207,9 @@
     countImport: countImport,
     importMessage: importMessage,
     coursesFromPayload: coursesFromPayload,
-    sampleCourses: sampleCourses
+    sampleCourses: sampleCourses,
+    noteFor: noteFor,
+    saveCoveredNote: saveCoveredNote
   };
   if (typeof window !== "undefined") window.NepsisCourseFocus = api;
 
@@ -225,6 +227,23 @@
       writeStore(DEMO_KEY, demo);
     }
     return real.concat(demo);
+  }
+
+  function noteFor(id) {
+    var key = String(id || "").indexOf("sample-") === 0 ? DEMO_KEY : REAL_KEY;
+    var found = readStore(key).find(function (item) { return item.id === id; });
+    return found ? found.note : "";
+  }
+
+  function saveCoveredNote(id, note) {
+    var key = String(id || "").indexOf("sample-") === 0 ? DEMO_KEY : REAL_KEY;
+    if (key === DEMO_KEY && !demoOn()) return false;
+    var courses = readStore(key);
+    var found = courses.find(function (item) { return item.id === id; });
+    if (!found) return false;
+    found.note = String(note || "").trim().slice(0, 160);
+    writeStore(key, courses);
+    return true;
   }
 
   function saveCourse(course) {
@@ -621,33 +640,6 @@
     backUrl.hash = "courseFocus";
     back.href = backUrl.href;
     banner.appendChild(back);
-    var noteWrap = el("div", "course-focus-after");
-    noteWrap.hidden = true;
-    if (course.note) noteWrap.appendChild(el("p", "course-focus-last", text("Σταμάτησες εδώ: ", "You left off here: ") + course.note));
-    noteWrap.appendChild(el("label", "course-focus-note-label", text("Τι κάλυψες;", "What did you cover?")));
-    var note = document.createElement("input");
-    note.type = "text";
-    note.maxLength = 160;
-    note.className = "tool-input course-focus-note";
-    note.autocomplete = "off";
-    note.placeholder = text("π.χ. Κεφάλαιο 3, ασκήσεις 1–5", "e.g. Chapter 3, exercises 1–5");
-    note.setAttribute("aria-label", text("Τι κάλυψες;", "What did you cover?"));
-    note.value = course.note || "";
-    note.addEventListener("change", function () {
-      course.note = note.value.trim().slice(0, 160);
-      saveCourse(course);
-      var existing = noteWrap.querySelector(".course-focus-last");
-      if (!course.note) {
-        if (existing) existing.remove();
-        return;
-      }
-      var line = text("Σταμάτησες εδώ: ", "You left off here: ") + course.note;
-      if (!existing) {
-        existing = el("p", "course-focus-last", line);
-        noteWrap.insertBefore(existing, noteWrap.firstChild);
-      } else existing.textContent = line;
-    });
-    noteWrap.appendChild(note);
     grid.parentNode.insertBefore(banner, grid);
     window.addEventListener("nepsis:session-completed", function (event) {
       var minutes = event.detail && event.detail.minutes;
@@ -656,13 +648,6 @@
       course.minutes += minutes;
       saveCourse(course);
       time.textContent = text("Χρόνος σε αυτό το μάθημα: ", "Time on this course: ") + formatMinutes(course.minutes);
-      window.setTimeout(function () {
-        var overlay = document.getElementById("customSessionOverlay");
-        var host = overlay && !overlay.hidden ? overlay.querySelector(".custom-session-card") : document.querySelector("#stageGrid .stage.is-complete [data-after]");
-        if (!host || host.querySelector(".course-focus-after")) return;
-        noteWrap.hidden = false;
-        host.appendChild(noteWrap);
-      }, 0);
     });
   }
 
