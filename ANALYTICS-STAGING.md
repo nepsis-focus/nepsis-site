@@ -7,7 +7,7 @@
 - Umami has been removed from the site. The production GitHub Pages hostname loads no analytics provider.
 - Production PostHog is behind the `POSTHOG_PRODUCTION_ENABLED` flag in `assets/js/analytics.js`, which is `false`. Turning it on requires separate approval (see the verification steps below).
 - The custom Supabase `site_telemetry` sender has been removed from the browser code. PostHog is the only website analytics platform. The `site_telemetry` table and its migration are kept unchanged.
-- On Netlify deploy previews matching `deploy-preview-N--nepsis-focus.netlify.app`, PostHog is loaded only after consent and only when a public `phc_` project token is configured.
+- PostHog loads only on the production GitHub Pages host, only after consent, and only when `POSTHOG_PRODUCTION_ENABLED` is `true` and a public `phc_` project token is configured. No preview hostname is configured. Netlify is no longer used.
 - Local development and other hostnames do not load either provider.
 - Session recording/replay is disabled. PostHog autocapture and automatic pageview capture are disabled; page views are sent explicitly with a page-name value only.
 - Account identity is not sent to analytics. `setIdentity` and `clearIdentity` are no-ops.
@@ -24,7 +24,7 @@ Allowed properties: `stage`, `duration`, `result`, `section`, and `item_id`. Val
 1. Use a dedicated PostHog project for staging. Add only its **Project API Key** (the public token beginning with `phc_`) to `POSTHOG_PROJECT_TOKEN` in `assets/js/analytics.js`.
 2. Keep `POSTHOG_API_HOST` set to `https://eu.i.posthog.com` for the EU project.
 3. Never put a Personal API Key or secret API key in browser code or the repository.
-4. Restrict the staging project's authorized domains to the Netlify deploy-preview hostnames used for this repository.
+4. Restrict the staging project's authorized domains to the hostnames that will load it (the GitHub Pages host and any Cloudflare Workers preview you test on).
 
 ## Verification before production
 

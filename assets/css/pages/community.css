@@ -166,9 +166,6 @@ body.community-page header, body.community-page header > *, body.community-page 
 .cm-profile .cm-btn { white-space:normal; width:100%; }
 body.community-page > header { background: var(--cm-bg) !important; }
 
-/* Community page has its own navigation; keep the bottom section dock out of the way. */
-body.community-page .wc-dock { display: none !important; }
-body.community-page.wc-has-dock { padding-bottom: calc(24px + var(--wc-launcher-clearance, 56px) + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* Welcome copy, first steps and the sign-in gate (signed-out visitors). */
 .cm-hero { align-items:flex-start; }
