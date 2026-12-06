@@ -399,14 +399,14 @@ async function pool(items, fn, n = CONC) {
 }
 
 // ======================================================= matrix (section 1)
-const MENU_BTN = '#menuBtn, .menu-btn, .nepsis-menu-button, button[aria-controls="drawer"]';
-const CLOSE_BTN = '#drawer .close, #drawer .nepsis-drawer-close, #closeBtn, #drawer [aria-label*="ίσιμο"], #drawer [aria-label*="lose"]';
+const MENU_BTN = '.np-menu-toggle, #menuBtn, .menu-btn, .nepsis-menu-button, button[aria-controls="drawer"]';
+const CLOSE_BTN = '#wcDock .np-side__close';
 
 const drawerState = (pg) => pg.evaluate(() => {
-  const d = document.getElementById("drawer");
+  const d = document.getElementById("wcDock");
   if (!d) return null;
   const r = d.getBoundingClientRect(), cs = getComputedStyle(d), vw = document.documentElement.clientWidth;
-  const b = document.querySelector("#menuBtn, .menu-btn, .nepsis-menu-button");
+  const b = document.querySelector(".np-menu-toggle");
   return { open: r.left < vw - 40 && r.right > 0 && r.width > 0 && cs.visibility !== "hidden", left: Math.round(r.left), vw, ariaHidden: d.getAttribute("aria-hidden"), expanded: b ? b.getAttribute("aria-expanded") : null, inert: !!d.inert };
 });
 
@@ -426,15 +426,15 @@ async function openDrawer(pg) {
 }
 
 async function drawerTests(pg, ctxName, page, w, lang, other) {
-  const has = await pg.evaluate(() => !!document.getElementById("drawer"));
-  if (!check("drawer", has, ctxName, "no #drawer on the page")) return;
+  const has = await pg.evaluate(() => !!document.getElementById("wcDock"));
+  if (!check("drawer", has, ctxName, "no left menu (#wcDock) on the page")) return;
   await scrollTo(pg, 0, 250);
   const opened = await openDrawer(pg);
   if (!check("drawer", opened, ctxName, "no visible menu button")) return;
   let st = await drawerState(pg);
   if (!check("drawer", !!st && st.open, ctxName, "menu button did not open the drawer " + JSON.stringify(st))) return;
   const rep = await pg.evaluate(() => {
-    const d = document.getElementById("drawer");
+    const d = document.getElementById("wcDock");
     const vw = document.documentElement.clientWidth, vh = innerHeight;
     const norm = (h) => { try { const u = new URL(h, location.href); let p = u.pathname.split("/").pop() || "index.html"; if (p === "") p = "index.html"; let hs = u.hash === "#top" ? "" : u.hash; if (p === "practice.html" && (hs === "" || hs === "#stageGrid")) hs = ""; return p + hs; } catch (_) { return h; } };
     const links = [...d.querySelectorAll("a[href]")].filter((a) => !a.classList.contains("nav-drawer-brand") && a.getAttribute("href") !== "#" && getComputedStyle(a).display !== "none" && !a.hidden);
@@ -453,7 +453,7 @@ async function drawerTests(pg, ctxName, page, w, lang, other) {
       if (t && !d.contains(t)) covered.push(window.__qa.desc(el) + " ← " + window.__qa.desc(t));
     }
     const over = [];
-    for (const sel of ["#wcDock", ".wc-dock", ".cc-launcher", ".cc-panel", ".nepsis-consent-panel"]) {
+    for (const sel of [".cc-launcher", ".cc-panel", ".nepsis-consent-panel"]) {
       const el = document.querySelector(sel);
       if (!el || !window.__qa.rendered(el)) continue;
       const r = el.getBoundingClientRect();
@@ -472,16 +472,14 @@ async function drawerTests(pg, ctxName, page, w, lang, other) {
   check("drawer", rep.pads.length <= 1, ctxName, "top-level drawer links aligned differently: " + rep.pads.join(" | "));
   check("drawer", rep.covered.length === 0, ctxName, "drawer controls covered: " + rep.covered.join("; "));
   check("drawer", rep.over.length === 0, ctxName, rep.over.join("; "));
-  check("drawer", rep.hasLang, ctxName, "drawer has no EL/EN switch");
-  check("drawer", !rep.hasLang || rep.langInView, ctxName, "drawer EL/EN switch not in view");
   check("drawer", rep.w <= rep.vw, ctxName, "drawer wider than the viewport");
-  const da = await pg.evaluate((l) => window.__qa.audit(document.getElementById("drawer"), l), lang);
+  const da = await pg.evaluate((l) => window.__qa.audit(document.getElementById("wcDock"), l), lang);
   check("text-lang", da.length === 0, ctxName + " drawer", da.map((a) => a.kind + ": " + a.text).join(" | "));
   if (SHOTS && lang === "el") await shot(pg, `drawer/${slug(page)}-${w}`);
 
-  // runtime language switch from inside the drawer
-  if (rep.hasLang) {
-    const btn = pg.locator(`#drawer [data-lang="${other}"]`).first();
+  // runtime language switch from the page header (the menu itself has no language switch)
+  {
+    const btn = pg.locator(`header [data-lang="${other}"]`).first();
     if (await btn.isVisible().catch(() => false)) {
       await btn.click({ timeout: 3000 }).catch(() => {});
       await pg.waitForTimeout(500);
@@ -505,7 +503,8 @@ async function drawerTests(pg, ctxName, page, w, lang, other) {
   await pg.keyboard.press("Escape"); await pg.waitForTimeout(500);
   check("drawer", await closed(), ctxName, "Escape did not close the drawer");
   await openDrawer(pg);
-  await pg.mouse.click(6, Math.round((HEIGHT[w] || 800) / 2)); await pg.waitForTimeout(500);
+  const vwClick = await pg.evaluate(() => document.documentElement.clientWidth);
+  await pg.mouse.click(vwClick - 8, Math.round((HEIGHT[w] || 800) / 2)); await pg.waitForTimeout(500);
   check("drawer", await closed(), ctxName, "clicking the scrim did not close the drawer");
   if (!(await closed())) await pg.keyboard.press("Escape");
 }
@@ -756,11 +755,11 @@ async function runLinks(browser) {
     if (!r) info("external", href, "no response from " + [...rec.from].join(","));
     else if (r.status() >= 400) info("external", href, "HTTP " + r.status() + " from " + [...rec.from].join(","));
   }
-  // real clicks on the dock tiles and every drawer link, from a few pages
+  // real clicks on every left-menu link, from a few pages
   for (const p of PAGES.filter((x) => ["index", "practice", "premium-success", "reset", "community", "coach"].includes(x))) {
     const c3 = await newCtx(browser, 390, "el");
     const { pg } = await open(c3, p);
-    const hrefs = await pg.evaluate(() => [...document.querySelectorAll("#drawer a[href], #wcDock a[href]")].map((a) => a.getAttribute("href")).filter((h) => h && !h.startsWith("#") && !h.startsWith("http") && h !== "javascript:void(0)"));
+    const hrefs = await pg.evaluate(() => [...document.querySelectorAll("#wcDock a[href]")].map((a) => a.getAttribute("href")).filter((h) => h && !h.startsWith("#") && !h.startsWith("http") && h !== "javascript:void(0)"));
     for (const h of [...new Set(hrefs)]) {
       const pg2 = await c3.newPage();
       const col2 = collect(pg2);
@@ -772,16 +771,15 @@ async function runLinks(browser) {
       await pg2.waitForTimeout(350);
       await pg2.evaluate(() => window.scrollTo(0, 700));
       await pg2.waitForTimeout(450);
-      const link = pg2.locator(`#wcDock a[href="${h}"], #drawer a[href="${h}"]`).first();
-      const inDrawer = await pg2.locator(`#drawer a[href="${h}"]`).count();
+      const inDrawer = await pg2.locator(`#wcDock a[href="${h}"]`).count();
       const inDock = await pg2.locator(`#wcDock a[href="${h}"]`).count();
       if (inDock && await pg2.locator(`#wcDock a[href="${h}"]`).first().isVisible().catch(() => false)) await pg2.locator(`#wcDock a[href="${h}"]`).first().click({ timeout: 4000 }).catch(() => {});
       else {
         await openDrawer(pg2);
         // a link inside a closed menu group: open the group first, as a visitor would
-        await pg2.locator(`#drawer a[href="${h}"]`).first().evaluate((a) => { const d = a.closest("details"); if (d && !d.open) d.querySelector("summary").click(); }).catch(() => {});
+        await pg2.locator(`#wcDock a[href="${h}"]`).first().evaluate((a) => { const d = a.closest("details"); if (d && !d.open) d.querySelector("summary").click(); }).catch(() => {});
         await pg2.waitForTimeout(300);
-        await pg2.locator(`#drawer a[href="${h}"]`).first().click({ timeout: 4000 }).catch(() => {});
+        await pg2.locator(`#wcDock a[href="${h}"]`).first().click({ timeout: 4000 }).catch(() => {});
       }
       await pg2.waitForTimeout(900);
       const here = await pg2.evaluate(() => ({ path: location.pathname + location.hash, title: document.title, h1: (document.querySelector("h1") || {}).textContent }));
@@ -922,18 +920,6 @@ async function runBehaviour(browser) {
     const r = await pg.evaluate(() => [...document.querySelectorAll("a[href='premium.html'], a[href*='premium']")].map((a) => ({ d: window.__qa.desc(a), bg: getComputedStyle(a).backgroundColor, cls: a.className })));
     const btn = r.filter((a) => /wh-btn/.test(a.cls));
     check("home-plus", btn.length >= 1 && btn.every((a) => a.bg === "rgb(184, 80, 26)" && !/whop/.test(a.cls)), "home «Δες το Nepsis+»", JSON.stringify(btn));
-    const dock = await pg.evaluate(() => { const d = document.getElementById("wcDock"); return { has: !!d, away: document.documentElement.classList.contains("wc-dock-away"), op: d ? getComputedStyle(d).opacity : null }; });
-    check("dock-fold", dock.has && !dock.away && Number(dock.op) > 0.9, "home dock at the top", JSON.stringify(dock));
-    await ctx.close();
-  }
-  // ---- dock at the fold on inner pages: hidden at y=0, back after scrolling up
-  for (const p of ["practice", "reset", "diary", "library", "premium", "exams"]) {
-    const ctx = await newCtx(browser, 390, "el");
-    const { pg } = await open(ctx, p);
-    const top = await pg.evaluate(() => ({ away: document.documentElement.classList.contains("wc-dock-away"), op: getComputedStyle(document.getElementById("wcDock") || document.body).opacity }));
-    await scrollTo(pg, 1200, 500); await scrollTo(pg, 900, 700);
-    const up = await pg.evaluate(() => { const d = document.getElementById("wcDock"); return d ? Number(getComputedStyle(d).opacity) : -1; });
-    check("dock-fold", up > 0.9, `${p}@390`, `dock not shown again on scroll up (opacity ${up}); at top ${JSON.stringify(top)}`);
     await ctx.close();
   }
   // ---- newsletter iframe
@@ -987,15 +973,6 @@ async function runBehaviour(browser) {
     await ctx.close();
   }
   // ---- coach label (reflection) clears the dock at the end of the page
-  {
-    const ctx = await newCtx(browser, 1280, "el");
-    const { pg } = await open(ctx, "coach");
-    await pg.evaluate(() => { const s = document.getElementById("coachReflection"); if (s) { s.hidden = false; s.removeAttribute("hidden"); } });
-    await scrollTo(pg, await docHeight(pg), 600);
-    const r = await pg.evaluate(() => { const l = document.querySelector("#coachReflection label"); const d = document.getElementById("wcDock"); if (!l || !d) return null; const lr = l.getBoundingClientRect(), dr = d.getBoundingClientRect(); return { gap: Math.round(dr.top - lr.bottom), dockOp: getComputedStyle(d).opacity }; });
-    check("coach-label", !!r && r.gap >= 12, "coach «Μία σύντομη σκέψη» at 1280", JSON.stringify(r));
-    await ctx.close();
-  }
 }
 
 

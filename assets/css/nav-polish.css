@@ -522,10 +522,10 @@ html:not([data-theme="dark"]) body.my-nepsis-dashboard .intro {
    ------------------------------------------------------------------ */
 html, html body { background-color: #FFFDF8; }
 /* Hash targets and focused elements clear the sticky header on first paint.
-   site-dock.css only sets scroll-padding-top once body.wc-has-dock exists, which
-   is too late for the browser's initial hash scroll (privacy and other pages
-   that do not load information.css). 92px matches the dock rule and clears the
-   ~68px header. Not loaded on the home page, which has its own padding. */
+   site-dock.css sets scroll-padding-top for every page with a header, but this
+   rule also covers the browser's initial hash scroll on pages that do not load
+   information.css. 92px clears the ~68px header. Not loaded on the home page,
+   which has its own padding. */
 html { scroll-padding-top: 92px; }
 /* coach.html had the browser's default 8px body margin: a gap above the bar. */
 html body.coach-page { margin: 0; }

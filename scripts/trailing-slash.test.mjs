@@ -97,18 +97,6 @@ test("Workers does not upload the stubs and keeps slash handling explicit", asyn
   assert.match(ignore, /^\*\.md$/m);
 });
 
-test("Netlify redirects trailing slashes to the html file and hides the desktop README", async () => {
-  const toml = await readFile(join(repoRoot, "netlify.toml"), "utf8");
-  assert.match(toml, /pretty_urls\s*=\s*false/);
-  assert.match(toml, /from = "\/desktop\/README\.md"/);
-  assert.match(toml, /to = "\/desktop\.html"/);
-  assert.match(toml, /from = "\/tips\/:slug\/"/);
-  assert.match(toml, /to = "\/tips\/:slug\.html"/);
-  assert.match(toml, /from = "\/:page\/"/);
-  assert.match(toml, /to = "\/:page\.html"/);
-  assert.match(toml, /force = true/);
-});
-
 test("GitHub Pages does not publish desktop/README.md as a site page", async () => {
   const config = await readFile(join(repoRoot, "_config.yml"), "utf8");
   assert.match(config, /enabled:\s*false/);

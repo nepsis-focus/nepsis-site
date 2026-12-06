@@ -10,7 +10,6 @@
 .focus-rooms-page .fr-main{box-sizing:border-box;width:min(1160px,100%);padding-inline:16px}
 .focus-rooms-page .fr-gate{box-sizing:border-box;width:min(550px,100%);max-width:100%;margin-inline:auto;overflow:visible}
 .focus-rooms-page .fr-gate h2,.focus-rooms-page .fr-gate p,.focus-rooms-page .fr-room,.focus-rooms-page .fr-room h3,.focus-rooms-page .fr-room p{overflow-wrap:anywhere}
-body.focus-rooms-page.wc-has-dock{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 @media(max-width:420px){
   .focus-rooms-page .fr-main{padding-inline:12px}
   .focus-rooms-page .fr-gate{padding:22px 14px}

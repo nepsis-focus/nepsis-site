@@ -160,8 +160,8 @@ body {
 }
 
 
-/* The header is the only shared translucent chrome; the solid fill is the
-   fallback when backdrop-filter is unsupported. */
+/* Sticky headers stay solid. A live backdrop blur re-paints the page on every
+   wheel tick, which made scrolling stutter on desktop and phones. */
 html body header,
 html body header.top,
 html body header.coach-header,
@@ -169,17 +169,6 @@ html body > .wrap > header,
 html body.home-page header.top {
   background: var(--np-surface);
   border-bottom: 1px solid var(--np-border);
-}
-@supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
-  html body header,
-  html body header.top,
-  html body header.coach-header,
-  html body > .wrap > header,
-  html body.home-page header.top {
-    background: var(--np-glass);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
 }
 /* A menu scrim is a dimmer, not another translucent content layer. */
 html body :is(.scrim.open, .nepsis-menu-scrim.open),

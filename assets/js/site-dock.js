@@ -1,104 +1,258 @@
-/* Nepsis compact primary navigation — five clear destinations. */
+/* Nepsis left menu. One menu on every page: the three lines at the top left open it.
+   It replaces the old bottom dock and the per-page menu drawers.
+   window.NepsisDock.setRunning(key, on) still works, so timers can mark a section as running. */
 (() => {
+  if (window.NepsisDock) return;
+
   // Resolve links from the site root so nested pages use the same destinations.
   const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
-  const APPS = [
-    { key: "stages", href: "practice.html#stageGrid", icon: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>', tone: ["#FBE9CF", "#F0702A"] },
-    { key: "progress", href: "practice.html#progress", icon: '<path d="M5 19V11M12 19V5M19 19v-8"/>', tone: ["#FBE9CF", "#F0702A"] },
-    { key: "community", href: "community.html", icon: '<circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.8-3.1 2.7-4.7 5.5-4.7s4.7 1.6 5.5 4.7M14.2 15c2.8-.5 5.1.9 6 4"/>', tone: ["#FBE9CF", "#F0702A"] },
-    { key: "student", href: "my-nepsis.html#studentPortal", icon: '<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/>', tone: ["#FBE9CF", "#F0702A"] },
-    { key: "account", account: true, icon: '<circle cx="12" cy="8" r="3.3"/><path d="M5.2 20c1.2-3.7 3.5-5.5 6.8-5.5s5.6 1.8 6.8 5.5"/>', tone: ["#FBE9CF", "#F0702A"] }
-  ];
-  const TXT = {
-    el: { dock: "Κύρια πλοήγηση", stages: "Εστίαση", progress: "Πρόοδος", community: "Κοινότητα", student: "Φοιτητές", account: "Προφίλ" },
-    en: { dock: "Main navigation", stages: "Focus", progress: "Progress", community: "Buddies", student: "Student", account: "Profile" }
+  const ROOT_PATH = SITE_ROOT.pathname;
+  const pageOf = (url) => {
+    const rel = url.pathname.startsWith(ROOT_PATH) ? url.pathname.slice(ROOT_PATH.length) : url.pathname.replace(/^\/+/, "");
+    return rel.replace(/\/$/, "").replace(/\.html$/, "") || "index";
   };
+  const here = pageOf(new URL(location.href));
   const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
-  const here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
-  const hasAccountPanel = () => !!(document.getElementById("accModal") || document.getElementById("accountModal"));
+  const pick = (def) => def[lang()];
+
+  const ICON = {
+    clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+    bars: '<path d="M5 19V11M12 19V5M19 19v-8"/>',
+    people: '<circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.8-3.1 2.7-4.7 5.5-4.7s4.7 1.6 5.5 4.7M14.2 15c2.8-.5 5.1.9 6 4"/>',
+    cap: '<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/>',
+    person: '<circle cx="12" cy="8" r="3.3"/><path d="M5.2 20c1.2-3.7 3.5-5.5 6.8-5.5s5.6 1.8 6.8 5.5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4V5Z"/>',
+    book: '<path d="M6 3h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V3Z"/><path d="M6 17a2 2 0 0 1 2-2h11"/>',
+    stack: '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 6l4 1-3.5 13-4-1z"/>',
+    calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    door: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9h6M9 13h6"/>',
+    pause: '<circle cx="12" cy="12" r="8"/><path d="M10 9v6M14 9v6"/>',
+    monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>',
+    steps: '<path d="M5 6h4M5 12h4M5 18h4M12 6h7M12 12h7M12 18h7"/>',
+    question: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/>'
+  };
+
+  const SECTIONS = [
+    { id: "main", title: { el: "Κύρια", en: "Main" }, items: [
+      { key: "stages", el: "Εστίαση", en: "Focus", href: "practice.html#stageGrid", icon: ICON.clock },
+      { key: "progress", el: "Πρόοδος", en: "Progress", href: "practice.html#progress", icon: ICON.bars },
+      { key: "community", el: "Κοινότητα", en: "Buddies", href: "community.html", icon: ICON.people },
+      { key: "student", el: "Φοιτητές", en: "Students", href: "my-nepsis.html#studentPortal", icon: ICON.cap },
+      { key: "account", el: "Προφίλ", en: "Profile", account: true, icon: ICON.person }
+    ] },
+    { id: "tools", title: { el: "Εργαλεία", en: "Tools" }, fold: true, items: [
+      { key: "coach", el: "AI Coach", en: "AI Coach", href: "coach.html", icon: ICON.chat },
+      { key: "diary", el: "Ημερολόγιο", en: "Diary", href: "diary.html", icon: ICON.book },
+      { key: "library", el: "Βιβλιοθήκη γνώσης", en: "Library", href: "library.html", icon: ICON.stack },
+      { key: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner", href: "exams.html", icon: ICON.calendar },
+      { key: "focus-rooms", el: "Focus Rooms", en: "Focus Rooms", href: "focus-rooms.html", icon: ICON.door },
+      { key: "reset", el: "Μικρή παύση", en: "Short pause", href: "reset.html", icon: ICON.pause },
+      { key: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer", href: "desktop.html", icon: ICON.monitor }
+    ] },
+    { id: "learn", title: { el: "Μάθε", en: "Learn" }, fold: true, items: [
+      { key: "about", el: "Τι είναι το Nepsis", en: "What is Nepsis", href: "about.html", icon: ICON.info },
+      { key: "how", el: "Πώς δουλεύει", en: "How it works", href: "how.html", icon: ICON.steps },
+      { key: "faq", el: "Συχνές ερωτήσεις", en: "FAQ", href: "faq.html", icon: ICON.question },
+      { key: "premium", el: "Nepsis+", en: "Nepsis+", href: "premium.html", icon: ICON.spark }
+    ] }
+  ];
+  const FOOT = [
+    { el: "Απόρρητο", en: "Privacy", href: "privacy.html" },
+    { el: "Όροι χρήσης", en: "Terms", href: "terms.html" }
+  ];
+  const UI = {
+    open: { el: "Άνοιγμα μενού", en: "Open menu" },
+    close: { el: "Κλείσιμο μενού", en: "Close menu" },
+    menu: { el: "Κύρια πλοήγηση", en: "Main navigation" }
+  };
+
   const running = new Set();
-  const tiles = new Map();
+  const links = new Map();
+  const items = new Map();
+  const bindings = [];
+  let menuOpen = false;
 
-  const dock = document.createElement("nav");
-  dock.id = "wcDock";
-  dock.className = "wc-dock";
-  dock.setAttribute("aria-label", TXT[lang()].dock);
-  document.body.append(dock);
-  document.body.classList.add("wc-has-dock");
+  const el = (tag, cls) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    return node;
+  };
+  // Text that follows the page language. Attributes are set with attr.
+  const bind = (node, def, attr) => {
+    bindings.push({ node, def, attr });
+    if (attr) node.setAttribute(attr, pick(def));
+    else node.textContent = pick(def);
+    return node;
+  };
 
-  APPS.forEach(app => {
-    const isButton = !!app.account;
-    const el = document.createElement(isButton ? "button" : "a");
-    if (isButton) el.type = "button";
-    else el.href = new URL(app.href, SITE_ROOT).href;
-    el.className = "wc-app";
-    el.dataset.key = app.key;
-    el.style.setProperty("--tone-a", app.tone[0]);
-    el.style.setProperty("--tone-b", app.tone[1]);
-    el.innerHTML = '<span class="wc-tile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + app.icon + '</svg></span><span class="wc-label"></span><i class="wc-run" aria-hidden="true"></i>';
-    el.querySelector(".wc-label").textContent = TXT[lang()][app.key];
-    if (app.account) {
-      el.addEventListener("click", () => {
-        // Use the page's own account trigger so its auth state, focus handling,
-        // backdrop and sign-in UI are initialized consistently.
-        const accountTrigger = document.getElementById("accBtn") || document.getElementById("accountBtn");
-        if (accountTrigger) {
-          accountTrigger.click();
-          return;
-        }
-        if (hasAccountPanel()) {
-          document.dispatchEvent(new CustomEvent("nepsis:open-account"));
-          return;
-        }
-        location.href = new URL("my-nepsis.html", SITE_ROOT).href;
-      });
+  const isCurrent = (item) => {
+    if (!item.href) return false;
+    const target = new URL(item.href, SITE_ROOT);
+    if (pageOf(target) !== here) return false;
+    if (item.key === "stages") return location.hash !== "#progress";
+    if (item.key === "progress") return location.hash === "#progress";
+    return !target.hash || location.hash === target.hash;
+  };
+
+  const panel = el("nav", "np-side");
+  panel.id = "wcDock"; // kept so existing browser tests that look for #wcDock still find the links
+  panel.setAttribute("aria-hidden", "true");
+  panel.toggleAttribute("inert", true);
+
+  const scrim = el("div", "np-side-scrim");
+  scrim.setAttribute("aria-hidden", "true");
+
+  const toggle = el("button", "np-menu-toggle");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "wcDock");
+  toggle.append(el("span"), el("span"), el("span"));
+
+  const setOpen = (open) => {
+    const wasOpen = menuOpen;
+    menuOpen = open;
+    panel.classList.toggle("open", open);
+    scrim.classList.toggle("open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    panel.toggleAttribute("inert", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", pick(open ? UI.close : UI.open));
+    if (open) panel.querySelector("a.np-link, button.np-link")?.focus();
+    else if (wasOpen) toggle.focus();
+  };
+
+  const openAccount = () => {
+    setOpen(false);
+    // Use the page's own account trigger so its auth state, focus handling and sign-in UI stay consistent.
+    const trigger = document.getElementById("accBtn") || document.getElementById("accountBtn");
+    if (trigger) {
+      trigger.click();
+      return;
     }
-    tiles.set(app.key, el);
-    dock.append(el);
+    if (document.getElementById("accModal") || document.getElementById("accountModal")) {
+      document.dispatchEvent(new CustomEvent("nepsis:open-account"));
+      return;
+    }
+    location.href = new URL("my-nepsis.html", SITE_ROOT).href;
+  };
+
+  const makeLink = (item) => {
+    const link = el(item.account ? "button" : "a", "wc-app np-link");
+    if (item.account) {
+      link.type = "button";
+      link.addEventListener("click", openAccount);
+    } else {
+      link.href = new URL(item.href, SITE_ROOT).href;
+    }
+    link.dataset.key = item.key;
+    const tile = el("span", "wc-tile");
+    tile.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + item.icon + "</svg>";
+    const run = el("i", "wc-run");
+    run.setAttribute("aria-hidden", "true");
+    link.append(tile, bind(el("span", "wc-label"), item), run);
+    links.set(item.key, link);
+    items.set(item.key, item);
+    return link;
+  };
+
+  // Header: the menu lines sit just before the wordmark, so they never cover it.
+  const brand = el("a", "np-side__brand");
+  brand.href = new URL("index.html", SITE_ROOT).href;
+  brand.append(el("span", "np-side__mark"), document.createTextNode("Nepsis"));
+
+  const closeBtn = el("button", "np-side__close");
+  closeBtn.type = "button";
+  closeBtn.textContent = "×";
+  closeBtn.addEventListener("click", () => setOpen(false));
+  bind(closeBtn, UI.close, "aria-label");
+
+  const top = el("div", "np-side__top");
+  top.append(brand, closeBtn);
+
+  const body = el("div", "np-side__body");
+  SECTIONS.forEach((section) => {
+    const wrap = el("div", "np-side__section");
+    const list = el("div", "np-side__list");
+    list.id = "np-side-" + section.id;
+    if (section.fold) {
+      const fold = el("button", "np-side__fold");
+      fold.type = "button";
+      bind(fold, section.title);
+      fold.setAttribute("aria-controls", list.id);
+      const expanded = section.items.some(isCurrent);
+      fold.setAttribute("aria-expanded", String(expanded));
+      list.hidden = !expanded;
+      fold.addEventListener("click", () => {
+        const next = fold.getAttribute("aria-expanded") !== "true";
+        fold.setAttribute("aria-expanded", String(next));
+        list.hidden = !next;
+      });
+      wrap.append(fold);
+    } else {
+      wrap.append(bind(el("p", "np-side__title"), section.title));
+    }
+    section.items.forEach((item) => list.append(makeLink(item)));
+    wrap.append(list);
+    body.append(wrap);
   });
 
+  const foot = el("div", "np-side__foot");
+  FOOT.forEach((item) => {
+    const a = el("a");
+    a.href = new URL(item.href, SITE_ROOT).href;
+    foot.append(bind(a, item));
+  });
+
+  panel.append(top, body, foot);
+  document.body.append(scrim, panel);
+
+  const logo = document.querySelector("header .logo, header .wordmark");
+  if (logo && logo.parentNode) {
+    const start = el("span", "np-start");
+    logo.parentNode.insertBefore(start, logo);
+    start.append(toggle, logo);
+  } else {
+    toggle.classList.add("np-menu-toggle--fixed");
+    document.body.append(toggle);
+  }
+  document.documentElement.classList.add("np-side-ready");
+
   function syncCurrent() {
-    const hash = location.hash;
-    APPS.forEach(app => {
-      const el = tiles.get(app.key);
-      if (!el || app.account) return;
-      const target = new URL(app.href, SITE_ROOT);
-      const targetPage = (target.pathname.split("/").pop() || "index").replace(/\.html$/, "");
-      const isFocusView = app.key === "stages" && here === "practice" && hash !== "#progress";
-      const current = targetPage === here && (isFocusView || (!isFocusView && (!target.hash || hash === target.hash)));
-      if (current) el.setAttribute("aria-current", "page");
-      else el.removeAttribute("aria-current");
+    items.forEach((item, key) => {
+      const link = links.get(key);
+      if (!link) return;
+      if (isCurrent(item)) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
   }
 
   function applyLabels() {
-    const t = TXT[lang()];
-    dock.setAttribute("aria-label", t.dock);
-    tiles.forEach((el, key) => { el.querySelector(".wc-label").textContent = t[key]; });
-  }
-  function setRunning(key, on) {
-    if (on) running.add(key); else running.delete(key);
-    const el = tiles.get(key);
-    if (el) {
-      el.classList.toggle("is-running", !!on);
-      if (el.classList.contains("is-hidden") && on) el.classList.remove("is-hidden");
-      if (el.dataset.key === "subscribe" && !on) el.classList.add("is-hidden");
-    }
-    dock.classList.toggle("has-running", running.size > 0);
+    bindings.forEach(({ node, def, attr }) => {
+      if (attr) node.setAttribute(attr, pick(def));
+      else node.textContent = pick(def);
+    });
+    toggle.setAttribute("aria-label", pick(menuOpen ? UI.close : UI.open));
+    panel.setAttribute("aria-label", pick(UI.menu));
   }
 
-  applyLabels();
-  syncCurrent();
+  function setRunning(key, on) {
+    if (on) running.add(key); else running.delete(key);
+    const link = links.get(key);
+    if (link) link.classList.toggle("is-running", !!on);
+    toggle.classList.toggle("has-running", running.size > 0);
+  }
+
+  toggle.addEventListener("click", () => setOpen(!menuOpen));
+  scrim.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuOpen) setOpen(false);
+  });
   window.addEventListener("hashchange", syncCurrent);
   window.addEventListener("popstate", syncCurrent);
   new MutationObserver(applyLabels).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  const COVER = ".acc-modal.open, .account.open, .sub-modal.open, #drawer.open, .drawer.open, .nepsis-dialog[open]";
-  const syncCover = () => document.documentElement.classList.toggle("wc-covered", !!document.querySelector(COVER));
-  new MutationObserver(syncCover).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "open"] });
-  syncCover();
-
-  // The compact five-item navigation remains visible on every page and device.
-  document.documentElement.classList.remove("wc-dock-away");
+  applyLabels();
   window.NepsisDock = { setRunning };
 })();
