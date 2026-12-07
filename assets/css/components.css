@@ -701,3 +701,91 @@ body.zen-active .nepsis-ambient { z-index: 120; }
   .nepsis-ambient-toggle { width: 36px; height: 36px; }
   .nepsis-ambient-icon { width: 16px; height: 16px; }
 }
+
+
+/* Practice ambient player: floating, compact and reachable during Zen Mode. */
+.practice-page .nepsis-ambient {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 140;
+  margin: 0;
+  pointer-events: auto;
+}
+.practice-page .nepsis-ambient-panel {
+  top: auto;
+  bottom: calc(100% + 10px);
+  right: 0;
+  left: auto;
+}
+.practice-page .nepsis-ambient-status {
+  min-height: 1.2em;
+  margin: 0 0 8px;
+  color: var(--muted, #7A5F50);
+  font-size: .76rem;
+  font-weight: 800;
+}
+.practice-page .nepsis-ambient-pick.playing {
+  position: relative;
+  padding-right: 1.35rem;
+}
+.practice-page .nepsis-ambient-pick.playing::after {
+  content: "";
+  position: absolute;
+  right: .55rem;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange, #F0702A);
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 3px rgba(240, 112, 42, .12);
+}
+.practice-page .nepsis-ambient-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.practice-page .nepsis-ambient-mute,
+.practice-page .nepsis-ambient-stop {
+  min-height: 2.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border, #EEDCC8);
+  background: var(--np-surface, #fff);
+  color: var(--np-text, #27221f);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.practice-page .nepsis-ambient-mute[aria-pressed="true"] {
+  border-color: var(--orange, #F0702A);
+  background: var(--np-accent-soft, rgba(184, 82, 34, .1));
+}
+.practice-page .nepsis-ambient-mute:hover,
+.practice-page .nepsis-ambient-mute:focus-visible,
+.practice-page .nepsis-ambient-stop:hover:not(:disabled),
+.practice-page .nepsis-ambient-stop:focus-visible:not(:disabled) {
+  border-color: var(--orange, #F0702A);
+}
+.practice-page .nepsis-ambient-footnote {
+  margin: 9px 2px 0;
+  color: var(--muted, #7A5F50);
+  font-size: .68rem;
+  line-height: 1.4;
+}
+.practice-page.zen-active .nepsis-ambient-panel:not([hidden]) {
+  display: block;
+}
+@media (max-width: 600px) {
+  .practice-page .nepsis-ambient {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .practice-page .nepsis-ambient-panel {
+    width: min(18.5rem, calc(100vw - 24px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-page .nepsis-ambient-pick.playing::after { box-shadow: none; }
+}
