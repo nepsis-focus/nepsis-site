@@ -13,7 +13,7 @@
    Send that to coach.html (and /tips/article/ to tips/article.html) before
    the 404 page paints. The page/index.html stubs and hosts that already
    redirect do not reach here. The site root is /nepsis-site/ on GitHub Pages
-   and / on Cloudflare Workers and Netlify. */
+   and / on Cloudflare Workers. */
 function trailingSlashTarget(pathname, search, hash) {
   var path = pathname || "/";
   if (path.charAt(path.length - 1) !== "/") return "";
