@@ -171,8 +171,7 @@ html body.home-page header.top {
   border-bottom: 1px solid var(--np-border);
 }
 /* A menu scrim is a dimmer, not another translucent content layer. */
-html body :is(.scrim.open, .nepsis-menu-scrim.open),
-html body.home-page :is(.hero-country, .globe-drag-hint) {
+html body :is(.scrim.open, .nepsis-menu-scrim.open) {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

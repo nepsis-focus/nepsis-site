@@ -232,12 +232,11 @@ html.wp-motion body.wp .rv.in { opacity: 1; transform: none; }
   body.wp .wp-head__art .wp-float, body.wp .wp-breathe { animation: none !important; }
 }
 
-
 /* ---------- Page details ---------- */
 /* Stages (practice) */
 body.wp--stages main > .hero { min-height: 0 ; padding: 0 ; background: none ; border: 0 ; overflow: visible; }
 body.wp--stages main > .hero > .wrap { position: relative; z-index: 2; }
-body.wp--stages .hero-earth, body.wp--stages main > .hero canvas { display: none ; }
+
 body.wp--stages .block { padding: clamp(36px, 6vw, 80px) 0 !important; }
 body.wp--stages #stages { padding-top: clamp(10px, 2vw, 24px) !important; }
 body.wp--stages .head h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem) ; }
@@ -246,8 +245,7 @@ body.wp--stages .stage { border-radius: 26px ; border-color: var(--wp-line) ; ba
 body.wp--stages .cmp.off { background: #F4EADB ; color: var(--wp-ink) ; }
 body.wp--stages .cmp.off :is(h3, li, span, time) { color: inherit ; }
 body.wp--stages #progress:empty, body.wp--stages #quiz:empty { display: none; }
-body.wp--stages .wp-country-wrap { margin-top: 26px; }
-body.wp--stages .wp-country { position: static ; width: min(100%, 420px) ; margin: 0 ; padding: 20px 22px ; background: #fff ; }
+
 /* Newsletter card (the Brevo form itself stays as it is) */
 body.wp .sub-card { background: var(--wp-paper) ; border: 1px solid var(--wp-line) ; }
 body.wp .sub-card .eyebrow { color: var(--wp-accent); font-weight: 900; letter-spacing: .16em; text-transform: uppercase; font-size: .74rem; }
@@ -356,7 +354,6 @@ body.wp .wp-workbooks__cta .wp-btn--whop { min-height: 48px; }
   body.wp .wp-workbooks__copy strong { font-size: .95rem; }
   body.wp .wp-workbooks__copy span { font-size: .86rem; }
 }
-
 
 /* Pause (reset): breathing circle in the first screen */
 body.wp .wp-pause { grid-template-columns: minmax(0, 1fr) minmax(0, 440px) ; align-items: center; }

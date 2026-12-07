@@ -213,12 +213,15 @@
 
   function refreshTriggers() {
     const value=readConsent();
-    if(value==="granted"||value==="denied") syncAltTriggers(true);
+    if(canLoadPostHog()&&(value==="granted"||value==="denied")) syncAltTriggers(true);
     else syncAltTriggers(false);
   }
   ensureAltTriggers();
   const consent=readConsent();
-  if(consent==="granted"){settings.hidden=true;renderLanguage();syncAltTriggers(true);startAnalytics();}
+  // While PostHog cannot load on this host (flag off, or not a production host), there is nothing
+  // to consent to: show no prompt and no settings link, so the page never claims events are sent.
+  if(!canLoadPostHog()){ settings.hidden=true; syncAltTriggers(false); }
+  else if(consent==="granted"){settings.hidden=true;renderLanguage();syncAltTriggers(true);startAnalytics();}
   else if(consent==="denied"){settings.hidden=true;renderLanguage();syncAltTriggers(true);}
   else { syncAltTriggers(false); showPanel(); }
   // Drawer/footer may mount after this script — refresh a few times.

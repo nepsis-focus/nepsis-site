@@ -7,7 +7,6 @@ const DEFAULT_ORIGINS = [
   "http://localhost:4173",
   "http://127.0.0.1:4173",
 ];
-const NETLIFY_PREVIEW_ORIGIN = new RegExp("^https://deploy-preview-[0-9]+--nepsis-focus[.]netlify[.]app$");
 const FREE_MONTHLY_LIMIT = 5;
 const PREMIUM_MONTHLY_LIMIT = 50;
 const WHOP_API = "https://api.whop.com/api/v1";
@@ -87,7 +86,7 @@ async function digest(secret: string, value: string) {
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   const extra = (Deno.env.get("COACH_ALLOWED_ORIGINS") || "").split(",").map((x) => x.trim()).filter(Boolean);
-  const allowed = !origin || DEFAULT_ORIGINS.includes(origin) || extra.includes(origin) || NETLIFY_PREVIEW_ORIGIN.test(origin) || WORKERS_PREVIEW_ORIGIN.test(origin) || workersPreview(origin);
+  const allowed = !origin || DEFAULT_ORIGINS.includes(origin) || extra.includes(origin) || WORKERS_PREVIEW_ORIGIN.test(origin) || workersPreview(origin);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: allowed && origin ? { "access-control-allow-origin": origin, "access-control-allow-headers": "authorization, apikey, content-type, x-client-info", "access-control-allow-methods": "POST, OPTIONS", "access-control-max-age": "600", vary: "Origin" } : { vary: "Origin" } });
   if (!allowed) return reply(403, { error: "origin_not_allowed" }, origin, false);
   if (req.method !== "POST") return reply(405, { error: "method_not_allowed" }, origin, allowed);
