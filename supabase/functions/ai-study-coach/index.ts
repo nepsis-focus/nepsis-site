@@ -1,6 +1,6 @@
 const FOCUS = [5, 10, 25, 45, 60];
-const MAX_BODY = 8000;
-const MAX_DOC = 1000;
+const MAX_BODY = 120000;
+const MAX_DOC = 28000;
 const DEFAULT_ORIGINS = [
   "https://nepsis-focus.github.io",
   "https://nepsis-site.nepsis-corp.workers.dev",
@@ -102,7 +102,6 @@ Deno.serve(async (req: Request) => {
   const topic = clean(body.topic, 140), type = body.taskType === "study" || body.taskType === "task" ? body.taskType : "";
   const energy = Number(body.energy), available = Number(body.available), documentText = clean(body.documentText, MAX_DOC);
   if (!usageOnly && (!topic || !type || !Number.isInteger(energy) || energy < 1 || energy > 5 || !Number.isInteger(available) || available < 5 || available > 180 || (body.documentText !== undefined && typeof body.documentText !== "string"))) return reply(400, { error: "invalid_input" }, origin, allowed);
-  if (!usageOnly && Array.from([topic, documentText].filter(Boolean).join(" ")).length > MAX_DOC) return reply(413, { error: "input_too_long", maxCharacters: MAX_DOC }, origin, allowed);
   // Consent gate: nothing is sent to Gemini unless the user explicitly consented.
   // Checked before the rate limit so refused requests do not use a daily slot.
   if (!usageOnly && body.consent !== true) return reply(403, { error: "consent_required" }, origin, allowed);
