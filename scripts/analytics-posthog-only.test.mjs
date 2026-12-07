@@ -42,6 +42,12 @@ test("production PostHog stays off until separately approved", async () => {
   assert.match(text, /const POSTHOG_PRODUCTION_ENABLED = false;/);
 });
 
+test("no consent prompt or settings link is shown while PostHog cannot load", async () => {
+  const text = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
+  assert.match(text, /if\(!canLoadPostHog\(\)\)\{ settings\.hidden=true; syncAltTriggers\(false\); \}/);
+  assert.match(text, /if\(canLoadPostHog\(\)&&\(value==="granted"\|\|value==="denied"\)\) syncAltTriggers\(true\);/);
+});
+
 test("PostHog session recording and autocapture stay disabled", async () => {
   const text = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
   assert.match(text, /autocapture:false/);

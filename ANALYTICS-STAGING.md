@@ -1,36 +1,31 @@
-# Nepsis analytics staging plan
+# Nepsis analytics
 
 ## Current behavior
 
-- The consent manager is loaded through `assets/js/analytics.js` on all site pages.
-- Analytics providers are not loaded until the visitor explicitly accepts optional analytics. A rejection prevents provider loading; the visitor can reopen preferences from the persistent settings control.
-- Umami has been removed from the site. The production GitHub Pages hostname loads no analytics provider.
-- Production PostHog is behind the `POSTHOG_PRODUCTION_ENABLED` flag in `assets/js/analytics.js`, which is `false`. Turning it on requires separate approval (see the verification steps below).
-- The custom Supabase `site_telemetry` sender has been removed from the browser code. PostHog is the only website analytics platform. The `site_telemetry` table and its migration are kept unchanged.
-- PostHog loads only on the production GitHub Pages host, only after consent, and only when `POSTHOG_PRODUCTION_ENABLED` is `true` and a public `phc_` project token is configured. No preview hostname is configured. Netlify is no longer used.
-- Local development and other hostnames do not load either provider.
-- Session recording/replay is disabled. PostHog autocapture and automatic pageview capture are disabled; page views are sent explicitly with a page-name value only.
+- PostHog is the only website analytics provider. Umami has been removed, and the custom Supabase `site_telemetry` sender is no longer used by browser code. The `site_telemetry` table and its migration are unchanged.
+- The consent manager (`assets/js/analytics.js`) is loaded on all pages.
+- Production hosts are defined in `assets/js/site-config.js`: `nepsis-focus.github.io` and the Cloudflare Workers host `nepsis-site.nepsis-corp.workers.dev`. Every other hostname, including Cloudflare preview URLs and local development, is not production and never loads an analytics provider.
+- Production PostHog is behind `POSTHOG_PRODUCTION_ENABLED`, which is `false`. While it is `false`, PostHog does not load on any host, and the consent prompt and the "analytics settings" link are not shown, so no page asks for consent to send events that are not sent.
+- When enabled, PostHog loads only on production hosts, only after the visitor chooses "Allow". "Reject" prevents loading. The settings link lets the visitor change the choice later.
+- Session recording and replay are disabled. Autocapture and automatic pageview capture are disabled; page views are sent explicitly with a page-name value only.
 - Account identity is not sent to analytics. `setIdentity` and `clearIdentity` are no-ops.
-- The analytics module does not send diary text, email, account IDs, profile values, search text, quiz answers, or other free-text values.
+- Analytics never sends diary text, email, account IDs, profile values, search text, quiz answers or other free-text values.
+- Netlify is no longer used for the site. The Supabase Edge Functions still list Netlify preview origins in their CORS allowlists; those lists are not changed here because changing them needs an Edge Function deploy.
 
 ## Event schema
 
 Allowed names: `page_view`, `stage_selected`, `timer_started`, `timer_paused`, `timer_resumed`, `session_completed`, `quiz_started`, `quiz_completed`, `calendar_opened`, `login_started`, `library_searched`, `library_saved`, `whop_upsell_clicked`.
 
-Allowed properties: `stage`, `duration`, `result`, `section`, and `item_id`. Values are restricted to finite non-negative numbers, booleans, or short alphanumeric identifiers. Search terms, diary text, profile values, email, account identifiers, and quiz answers must never be passed.
+Allowed properties: `stage`, `duration`, `result`, `section`, and `item_id`. Values are restricted to finite non-negative numbers, booleans, or short alphanumeric identifiers. Search terms, diary text, profile values, email, account identifiers and quiz answers must never be passed.
 
-## PostHog configuration
+## Enabling PostHog on production (separate approval required)
 
-1. Use a dedicated PostHog project for staging. Add only its **Project API Key** (the public token beginning with `phc_`) to `POSTHOG_PROJECT_TOKEN` in `assets/js/analytics.js`.
-2. Keep `POSTHOG_API_HOST` set to `https://eu.i.posthog.com` for the EU project.
-3. Never put a Personal API Key or secret API key in browser code or the repository.
-4. Restrict the staging project's authorized domains to the hostnames that will load it (the GitHub Pages host and any Cloudflare Workers preview you test on).
+Do not enable this as part of other work. The owner must approve it first.
 
-## Verification before production
+1. Use the public `phc_` project key for the production PostHog project in `POSTHOG_PROJECT_TOKEN`. Never put a personal API key or a secret key in browser code or the repository.
+2. Keep `POSTHOG_API_HOST` at `https://eu.i.posthog.com` for the EU project.
+3. Review the provider's retention settings and the privacy notice (`privacy.html`, section 4) so they match the actual behavior.
+4. Set `POSTHOG_PRODUCTION_ENABLED` to `true` in its own reviewed change.
+5. Check on the production host in a clean browser profile: no request to PostHog before consent; "Reject" means nothing loads; "Allow" sends only the approved events; no search text, diary content, email, account ID or profile fields appear in the payloads; session recording and autocapture stay disabled.
 
-1. Open the PR deploy preview in a clean browser profile. Before consent, confirm that no requests go to PostHog.
-2. Reject analytics and confirm that neither provider loads. Reopen settings, accept, and confirm that only PostHog loads on the deploy preview.
-3. Inspect network payloads: confirm only the approved event names and properties are sent. Confirm that no search text, quiz answers, diary content, email, account ID, or profile fields appear.
-4. Confirm that session recording/replay and autocapture remain disabled.
-5. Confirm that the live GitHub Pages hostname loads no analytics provider (`POSTHOG_PRODUCTION_ENABLED` is `false`).
-6. Review provider retention settings and the bilingual privacy notice before any production PostHog activation. Production activation requires a separate approval; do not merge or deploy it as part of staging verification.
+Preview URLs never load PostHog by design, so the consent flow can only be tested on a production host after this change is approved.
