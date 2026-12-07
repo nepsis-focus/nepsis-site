@@ -12,7 +12,6 @@ const DEFAULT_ORIGINS = [
   "http://localhost:4173",
   "http://127.0.0.1:4173",
 ];
-const NETLIFY_PREVIEW_ORIGIN = new RegExp("^https://deploy-preview-[0-9]+--nepsis-focus[.]netlify[.]app$");
 const WORKERS_PREVIEW_ORIGIN = new RegExp("^https://[a-z0-9-]+-nepsis-site[.]nepsis-corp[.]workers[.]dev$");
 const SYSTEM_EL = [
   "Είσαι ο Nepsis Coach: ένας ήρεμος, σύντομος βοηθός για μελέτη, συγκέντρωση και μικρά βήματα.",
@@ -81,7 +80,7 @@ async function askGemini(language: string, history: { role: string; content: str
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   const extra = (Deno.env.get("COACH_ALLOWED_ORIGINS") || "").split(",").map((x) => x.trim()).filter(Boolean);
-  const allowed = !origin || DEFAULT_ORIGINS.includes(origin) || extra.includes(origin) || NETLIFY_PREVIEW_ORIGIN.test(origin) || WORKERS_PREVIEW_ORIGIN.test(origin) || workersPreview(origin);
+  const allowed = !origin || DEFAULT_ORIGINS.includes(origin) || extra.includes(origin) || WORKERS_PREVIEW_ORIGIN.test(origin) || workersPreview(origin);
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: allowed && origin ? { "access-control-allow-origin": origin, "access-control-allow-headers": "authorization, apikey, content-type, x-client-info", "access-control-allow-methods": "POST, OPTIONS", "access-control-max-age": "600", vary: "Origin" } : { vary: "Origin" } });
   }
