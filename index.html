@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Nepsis · Η συγκέντρωσή σου, μία μέρα τη φορά">
 <meta name="twitter:description" content="Δωρεάν εφαρμογή εστίασης για μικρά, βιώσιμα βήματα συγκέντρωσης.">
 <meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=2">
-<link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml"><link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/"><link rel="stylesheet" href="assets/css/theme.css"><link rel="stylesheet" href="assets/css/pages/index.css"><link rel="stylesheet" href="assets/css/pages/home-warm.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FFFDF8">
+<link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml"><link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/"><link rel="stylesheet" href="assets/css/theme.css"><link rel="stylesheet" href="assets/css/pages/index.css"><link rel="stylesheet" href="assets/css/pages/home-warm.css"><link rel="stylesheet" href="assets/css/pages/hero-mini-timer.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FFFDF8">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
 <link rel="stylesheet" href="assets/css/site-dock.css">
 
@@ -45,6 +45,29 @@
 <div class="wh-hero__copy">
 <span class="wh-eyebrow" data-el="Nepsis · χρονόμετρο συγκέντρωσης" data-en="Nepsis · a focus timer">Nepsis · χρονόμετρο συγκέντρωσης</span>
 <h1 id="heroTitle" data-el="Διάβασε χωρίς διακοπές.&lt;em&gt;5 έως 60 λεπτά τη φορά.&lt;/em&gt;" data-en="Study without interruptions.&lt;em&gt;5 to 60 minutes at a time.&lt;/em&gt;">Διάβασε χωρίς διακοπές.<em>5 έως 60 λεπτά τη φορά.</em></h1>
+
+<div class="mini-timer" id="heroMiniTimer" data-state="idle" aria-label="Γρήγορο χρονόμετρο συγκέντρωσης">
+  <div class="mini-timer__top">
+    <span class="mini-timer__eyebrow" data-el="ΜΙΑ ΜΙΚΡΗ ΣΥΝΕΔΡΙΑ" data-en="A SHORT FOCUS SESSION">ΜΙΑ ΜΙΚΡΗ ΣΥΝΕΔΡΙΑ</span>
+    <div class="mini-timer__presets" role="group" aria-label="Διάρκεια">
+      <button type="button" class="mini-timer__preset is-active" data-minutes="5" aria-pressed="true" data-el="5 λεπτά" data-en="5 min">5 λεπτά</button>
+      <button type="button" class="mini-timer__preset" data-minutes="15" aria-pressed="false" data-el="15 λεπτά" data-en="15 min">15 λεπτά</button>
+    </div>
+  </div>
+  <div class="mini-timer__main">
+    <div class="mini-timer__dial" role="img" aria-label="Χρόνος που απομένει">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="mini-timer__track" cx="60" cy="60" r="52"></circle>
+        <circle class="mini-timer__progress" id="heroTimerProgress" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <span class="mini-timer__time" id="heroTimerDisplay" role="timer" aria-live="off">05:00</span>
+    </div>
+    <div class="mini-timer__actions">
+      <button type="button" class="mini-timer__start" id="heroTimerStart" data-el="Έναρξη" data-en="Start">Έναρξη</button>
+      <p class="mini-timer__message" id="heroTimerMessage" role="status" aria-live="polite" data-el="Πέντε λεπτά μόνο για σένα." data-en="Five minutes, just for you.">Πέντε λεπτά μόνο για σένα.</p>
+    </div>
+  </div>
+</div>
 <p class="wh-lead" data-el="Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς." data-en="A free focus timer with Zen Mode, a private diary that stays on your device, and an AI coach for when you get stuck.">Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς.</p>
 <div class="wh-cta"><a class="wh-btn" href="practice.html#stageGrid"><span data-el="Ξεκίνα μια συνεδρία" data-en="Start a session">Ξεκίνα μια συνεδρία</span><b aria-hidden="true">→</b></a><a class="wh-btn wh-btn--ghost" href="#product"><span data-el="Δες τι περιλαμβάνει" data-en="See what is inside">Δες τι περιλαμβάνει</span><b aria-hidden="true">↓</b></a></div>
 <p class="wh-note"><span data-el="Χωρίς εγγραφή για να ξεκινήσεις." data-en="No sign-up needed to start.">Χωρίς εγγραφή για να ξεκινήσεις.</span> <span data-el="Το ημερολόγιο μένει στη συσκευή σου." data-en="Your diary stays on your device.">Το ημερολόγιο μένει στη συσκευή σου.</span></p>
@@ -116,6 +139,7 @@
 <script src="assets/js/pages/coach-timer-bridge.js"></script>
 <script src="assets/js/pages/index-1.js"></script>
 <script src="assets/js/pages/home-warm.js" defer></script>
+<script src="assets/js/pages/hero-mini-timer.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/coach-chat.js" defer></script>
