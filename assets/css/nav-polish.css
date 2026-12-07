@@ -333,9 +333,8 @@ body.practice-page #drawer #drawerAccBtn {
   /* Floating ambient/analytics overlays are retired — keep consent panel only. */
   body.home-page .bento-card,
   body.home-page .bento-focus { overflow: visible; }
-  /* Never clip the homepage globe or its atmosphere. */
-  body.home-page main .hero,
-  body.home-page main #globe.hero { overflow: visible; }
+  /* Never clip the homepage hero. */
+  body.home-page main .hero { overflow: visible; }
   .wrap, .top-in, header .top { max-width: 100%; }
 }
 

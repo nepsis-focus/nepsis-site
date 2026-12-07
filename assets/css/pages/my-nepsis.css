@@ -80,20 +80,7 @@ body.home-page .hero p.lead { max-width:32ch; font-size:clamp(1.1rem,1.5vw,1.35r
 body.home-page .hero .btns { gap:14px; margin-top:38px; }
 body.home-page .hero .btn-primary { padding:17px 25px; min-height:58px; box-shadow:0 16px 34px -20px rgba(216,57,43,.75); }
 body.home-page .hero .btn-ghost { padding:16px 12px; }
-body.home-page .hero-earth {
-  width:min(76vw,1120px); height:min(76vw,1120px); right:-4vw; top:50%;
-  transform:translateY(-50%); z-index:1;
-  filter:drop-shadow(0 34px 56px rgba(35,74,104,.2));
-}
-body.home-page .hero-earth canvas { cursor:grab; }
-body.home-page .hero-earth canvas:active { cursor:grabbing; }
-body.home-page .globe-drag-hint { left:34%; bottom:9%; z-index:4; }
-body.home-page .hero-country {
-  z-index:5; left:clamp(22px,5vw,76px); right:auto; bottom:26px;
-  width:245px; padding:15px 18px; border:1px solid rgba(58,36,24,.1);
-  background:rgba(255,253,248,.88); backdrop-filter:blur(16px);
-  box-shadow:0 18px 50px -34px rgba(58,36,24,.35);
-}
+
 body.home-page .home-discovery { padding:clamp(100px,13vw,180px) 0; }
 body.home-page .home-intro { max-width:850px; margin-bottom:70px; }
 body.home-page .home-intro h2 { max-width:12ch; font-size:clamp(3.1rem,6vw,6rem); line-height:.98; letter-spacing:-.065em; }
@@ -130,8 +117,7 @@ body.home-page footer { padding-top:42px; }
 body.practice-page main > .hero { min-height:460px; padding:68px 0 42px; }
 body.practice-page .hero-copy { max-width:760px; }
 body.practice-page .hero h1 { font-size:clamp(3.4rem,6vw,6.2rem); max-width:10ch; }
-body.practice-page .hero-earth { opacity:.34; width:min(55vw,700px); height:min(55vw,700px); right:-7vw; }
-body.practice-page .hero-country { display:none; }
+
 body.practice-page .block { padding:clamp(72px,9vw,120px) 0; }
 body.practice-page .head { max-width:800px; margin-bottom:38px; }
 body.practice-page .head h2 { font-size:clamp(2.6rem,5vw,4.8rem); letter-spacing:-.06em; line-height:1.02; }
@@ -204,7 +190,7 @@ body:not(.home-page):not(.practice-page) footer { margin-top:64px; }
 /* Responsive art direction */
 @media(max-width:900px) {
   body.home-page .hero { min-height:820px; align-items:flex-start; padding-top:48px; }
-  body.home-page .hero-earth { width:min(92vw,760px); height:min(92vw,760px); right:-25vw; top:47%; opacity:.92; }
+  
   body.home-page .hero-copy { max-width:590px; }
   body.home-page .hero h1 { font-size:clamp(3.5rem,9vw,6rem); }
   body.home-page .home-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -212,17 +198,17 @@ body:not(.home-page):not(.practice-page) footer { margin-top:64px; }
 }
 @media(max-width:600px) {
   body.home-page .hero { min-height:760px; padding:30px 0 40px; }
-  body.home-page .hero-earth { width:112vw; height:112vw; right:-38vw; top:38%; opacity:.72; }
+  
   body.home-page .hero::after { background:linear-gradient(180deg,rgba(255,248,238,.1),rgba(255,248,238,.2) 45%,var(--bg) 76%); }
   body.home-page .hero-copy { padding-top:0; }
   body.home-page .hero h1 { font-size:clamp(3.15rem,13vw,4.5rem); max-width:9ch; }
-  body.home-page .hero-country { left:22px; bottom:16px; width:min(230px,calc(100% - 44px)); }
-  body.home-page .globe-drag-hint { left:auto; right:18px; bottom:20%; }
+  
+  
   body.home-page .home-links { grid-template-columns:1fr; }
   body.home-page .home-link { min-height:174px; }
   body.home-page .calc { grid-template-columns:1fr; }
   body.practice-page main > .hero { min-height:360px; }
-  body.practice-page .hero-earth { opacity:.2; right:-36vw; }
+  
   body.practice-page .stages { grid-template-columns:repeat(2,minmax(0,1fr)); }
   body:not(.home-page):not(.practice-page) .page-heading h1,
   body:not(.home-page):not(.practice-page) .intro h1,
@@ -236,8 +222,6 @@ body:not(.home-page):not(.practice-page) footer { margin-top:64px; }
   *,*:before,*:after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 
-
-
 @media(max-width:380px){
   .wrap.top{width:calc(100% - 20px)}
   .logo{gap:6px;font-size:1.1rem}
@@ -247,7 +231,6 @@ body:not(.home-page):not(.practice-page) footer { margin-top:64px; }
   .menu-btn{width:36px;height:36px;padding:0;flex:0 0 36px}
 }
 
-
 @media(max-width:380px){
   .grid{grid-template-columns:minmax(0,1fr);min-width:0}
   .grid>.panel{min-width:0;width:100%}
@@ -255,7 +238,6 @@ body:not(.home-page):not(.practice-page) footer { margin-top:64px; }
   .calendar-head{flex-wrap:wrap;gap:6px}
   .calendar{min-width:0}
 }
-
 
 /* My Nepsis — editorial summary cards and an actionable weekly view */
 body.my-nepsis-dashboard .dashboard-stats { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:24px 0 32px; }
@@ -289,7 +271,6 @@ body.my-nepsis-dashboard .week-dashboard-chart .week-bar i { width:min(32px,78%)
 @media(max-width:850px) { body.my-nepsis-dashboard .dashboard-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } body.my-nepsis-dashboard .week-dashboard-grid { grid-template-columns:1fr; } }
 @media(max-width:560px) { body.my-nepsis-dashboard .dashboard-stats { gap:10px; } body.my-nepsis-dashboard .dashboard-stats .stat { min-height:170px; padding:16px; } body.my-nepsis-dashboard .dashboard-stats .stat-head { align-items:flex-start; flex-direction:column; margin-bottom:15px; } body.my-nepsis-dashboard .dashboard-stats .stat-tag { text-align:left; } body.my-nepsis-dashboard .week-feature-head { align-items:flex-start; flex-direction:column; gap:8px; } body.my-nepsis-dashboard .week-feature-head .tool-intro { text-align:left; } body.my-nepsis-dashboard .week-goal-box,body.my-nepsis-dashboard .week-dashboard-chart { padding:14px; } }
 @media(prefers-reduced-motion:reduce) { body.my-nepsis-dashboard .week-goal-track > span { transition:none; } }
-
 
 /* Premium, accessible account modal and passwordless states */
 body.auth-modal-open { overflow:hidden; }
@@ -346,7 +327,6 @@ body.my-nepsis-dashboard {
   color: var(--dash-text);
   font-family: Nunito, system-ui, sans-serif;
 }
-
 
 body.my-nepsis-dashboard main.wrap {
   width: min(1160px, calc(100% - 48px));
@@ -701,17 +681,6 @@ body.my-nepsis-dashboard :is(.btn, .tool-button, .mini-button):hover:not(:disabl
 /* Shared dark-theme rules use !important; explicitly keep page-specific
    surfaces, calendar states and fields consistent with the dashboard tokens. */
 
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 850px) {
   body.my-nepsis-dashboard .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.my-nepsis-dashboard .week-dashboard-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -773,7 +742,6 @@ body.my-nepsis-dashboard .headright .lang button:not(.active) {
   border-color: var(--dash-border);
   color: var(--dash-text);
 }
-
 
 @media (max-width: 480px) {
   body.my-nepsis-dashboard .headright { gap: 4px !important; }
