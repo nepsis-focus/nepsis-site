@@ -19,6 +19,9 @@ window.nepsisSupabaseClient = homepageSupabase;
   const accountEntry = document.getElementById("drawerAccBtn") || document.getElementById("accBtn");
   const LANG_KEY = "nepsis-lang";
   const PROGRESS_KEY = "nepsis-progress:guest";
+  // The identity whose progress is shown: null is the guest record on this device, otherwise the
+  // signed-in account. Set only from this device's Supabase session, never from another record.
+  let activeUserId = null;
   const circumference = 2 * Math.PI * 108;
   let currentLang = root.lang === "en" ? "en" : "el";
 
@@ -86,25 +89,38 @@ window.nepsisSupabaseClient = homepageSupabase;
   function dateKey(date) {
     return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
   }
+  function progressKey() {
+    return activeUserId ? `nepsis-progress:user:${activeUserId}` : PROGRESS_KEY;
+  }
+  // Reads only the active identity's record. Records of other accounts or of the guest on this
+  // device are never combined with it, so a shared device cannot show someone else's minutes.
   function readProgress() {
-    const records = [];
     try {
-      for (let index = 0; index < localStorage.length; index += 1) {
-        const key = localStorage.key(index) || "";
-        if (key === PROGRESS_KEY || key.startsWith(`${PROGRESS_KEY}:user:`)) {
-          const parsed = JSON.parse(localStorage.getItem(key) || "null");
-          if (parsed && parsed.days) records.push(parsed);
-        }
-      }
-    } catch (error) {}
-    return records;
+      const parsed = JSON.parse(localStorage.getItem(progressKey()) || "null");
+      return parsed && parsed.days ? [parsed] : [];
+    } catch (error) {
+      return [];
+    }
   }
   function todayMinutes() {
     const today = dateKey(new Date());
-    return readProgress().reduce((largest, record) => {
-      const minutes = Array.isArray(record.days?.[today]) ? record.days[today].reduce((sum, value) => sum + (Number(value) || 0), 0) : 0;
-      return Math.max(largest, minutes);
-    }, 0);
+    const record = readProgress()[0];
+    const day = record ? record.days[today] : null;
+    return Array.isArray(day) ? day.reduce((sum, value) => sum + (Number(value) || 0), 0) : 0;
+  }
+  function setActiveUser(session) {
+    const nextId = session && session.user && session.user.id ? session.user.id : null;
+    if (nextId === activeUserId) return;
+    activeUserId = nextId;
+    updateProgress();
+  }
+  // Sign-out or an account switch changes the identity at once. A failed token refresh (no
+  // SIGNED_OUT event) keeps the current identity and never clears or merges anything.
+  if (homepageSupabase && homepageSupabase.auth && typeof homepageSupabase.auth.onAuthStateChange === "function") {
+    homepageSupabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") setActiveUser(null);
+      else if (session) setActiveUser(session);
+    });
   }
   function updateProgress() {
     const minutes = todayMinutes();
