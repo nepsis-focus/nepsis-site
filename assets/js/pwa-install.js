@@ -54,6 +54,7 @@
   const isAndroid = /Android/i.test(ua);
   const isMobile = isIOS || isAndroid ||
     (window.matchMedia && window.matchMedia("(pointer: coarse) and (max-width: 820px)").matches);
+  const isOtherMobile = isMobile && !isIOS && !isAndroid;
   const isStandalone = () =>
     window.matchMedia("(display-mode: standalone)").matches ||
     window.matchMedia("(display-mode: fullscreen)").matches ||
@@ -88,6 +89,7 @@
       guide: "Πώς γίνεται",
       ios: "Πάτησε Κοινοποίηση στο Safari και επίλεξε «Προσθήκη στην οθόνη Αφετηρίας».",
       android: "Άνοιξε το μενού του browser (⋮) και επίλεξε «Προσθήκη στην αρχική οθόνη» ή «Εγκατάσταση εφαρμογής».",
+      other: "Άνοιξε το μενού του browser και επίλεξε «Προσθήκη στην αρχική οθόνη» ή «Εγκατάσταση».",
       close: "Κλείσιμο"
     },
     en: {
@@ -97,6 +99,7 @@
       guide: "How to add",
       ios: "In Safari, tap Share, then choose “Add to Home Screen”.",
       android: "Open your browser menu (⋮), then choose “Add to Home screen” or “Install app”.",
+      other: "Open your browser menu and choose “Add to Home Screen” or “Install”.",
       close: "Dismiss"
     }
   };
@@ -122,9 +125,9 @@
     banner.querySelector(".np-install-prompt__text").textContent = t.message;
     banner.querySelector(".np-install-prompt__close").setAttribute("aria-label", t.close);
     installButton.textContent = deferredPrompt ? t.install : t.guide;
-    installButton.hidden = !deferredPrompt && !isIOS && !isAndroid;
+    installButton.hidden = !deferredPrompt && !isMobile;
     if (steps) {
-      steps.textContent = isIOS ? t.ios : t.android;
+      steps.textContent = isIOS ? t.ios : isAndroid ? t.android : t.other;
       steps.hidden = !steps.dataset.open;
     }
   }
