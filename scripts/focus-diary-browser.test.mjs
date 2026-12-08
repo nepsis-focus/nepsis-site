@@ -17,7 +17,10 @@ try {
     hasTouch: true
   });
   await context.addInitScript(() => {
-    try { localStorage.setItem("nepsis-analytics-consent-v1", "denied"); } catch (error) {}
+    try {
+      localStorage.setItem("nepsis-analytics-consent-v1", "denied");
+      localStorage.setItem("nepsis-lang", "el");
+    } catch (error) {}
   });
   const page = await context.newPage();
   const errors = [];
