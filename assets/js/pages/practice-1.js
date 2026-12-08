@@ -655,7 +655,7 @@
       state.running = true;
       if (!state.startedAt) {
         state.startedAt = new Date().toISOString();
-        state.intention = (card.querySelector("[data-intention-input]").value || "").trim().slice(0, 200);
+        state.intention = (state.el.querySelector("[data-intention-input]").value || "").trim().slice(0, 200);
       }
       document.body.classList.add("zen-active");
       joinFocusPresence();
