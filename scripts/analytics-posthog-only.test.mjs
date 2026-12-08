@@ -54,3 +54,12 @@ test("PostHog session recording and autocapture stay disabled", async () => {
   assert.match(text, /disable_session_recording:true/);
   assert.match(text, /capture_pageview:false/);
 });
+
+
+test("focus timer and quiz emit privacy-safe PostHog events", async () => {
+  const text = await readFile(join(repoRoot, "assets/js/pages/practice-1.js"), "utf8");
+  for (const event of ["stage_selected", "timer_started", "timer_paused", "timer_resumed", "session_completed", "quiz_started", "quiz_completed"]) {
+    assert.match(text, new RegExp('track\\("' + event + '"'));
+  }
+  assert.doesNotMatch(text, /track\\(["'](?:diary|search|quiz_answer)/i);
+});
