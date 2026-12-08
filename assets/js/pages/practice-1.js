@@ -1226,6 +1226,7 @@
         state.left = Math.max(0, Number(result.remaining_seconds) || 0);
         state.running = result.active === true && state.left > 0;
         if (state.running) {
+          if (!state.startedAt) state.startedAt = new Date(Date.now() - Math.max(0, state.total - state.left) * 1000).toISOString();
           document.body.classList.add("zen-active");
           joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
@@ -1351,7 +1352,8 @@
   function openFocusDiary(state, reflection, status, button) {
     const isEl = currentLang === "el";
     const payload = {
-      timestamp: state.finishedAt || new Date().toISOString(),
+      timestamp: state.startedAt || state.finishedAt || new Date().toISOString(),
+      completedAt: state.finishedAt || new Date().toISOString(),
       durationMinutes: state.min,
       intention: String(state.intention || "").slice(0, 200),
       reflection: String(reflection || "").slice(0, 1200)
