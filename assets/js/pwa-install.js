@@ -109,8 +109,9 @@
 
   function hide() {
     if (!banner) return;
-    banner.classList.remove("is-visible");
-    window.setTimeout(() => banner && banner.remove(), 260);
+    const closingBanner = banner;
+    closingBanner.classList.remove("is-visible");
+    window.setTimeout(() => closingBanner.remove(), 260);
     banner = null;
     if (langObserver) langObserver.disconnect();
   }
@@ -139,7 +140,7 @@
     banner = document.createElement("aside");
     banner.className = "np-install-prompt";
     banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Nepsis app installation");
+    banner.setAttribute("aria-label", document.documentElement.lang === "en" ? "Install Nepsis" : "Εγκατάσταση Nepsis");
     banner.innerHTML = '<span class="np-install-prompt__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span><div class="np-install-prompt__copy"><span class="np-install-prompt__eyebrow"></span><p class="np-install-prompt__text"></p><p class="np-install-prompt__steps" hidden></p></div><div class="np-install-prompt__actions"><button class="np-install-prompt__install" type="button"></button><button class="np-install-prompt__close" type="button">×</button></div>';
     document.body.appendChild(banner);
     steps = banner.querySelector(".np-install-prompt__steps");
