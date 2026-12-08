@@ -131,6 +131,25 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Google Fonts are cross-origin, so cache them explicitly when first fetched
+  // online; subsequent offline visits can reuse the CSS and font responses.
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        try {
+          const response = await fetch(request);
+          if (response && response.ok) await cache.put(request, response.clone());
+          return response;
+        } catch (_) {
+          const cached = await cache.match(request);
+          return cached || new Response('', { status: 503, statusText: 'Font unavailable offline' });
+        }
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
