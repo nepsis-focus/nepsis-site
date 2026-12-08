@@ -73,7 +73,7 @@
   style.href = asset("assets/css/pwa-install.css");
   document.head.appendChild(style);
 
-  let deferredPrompt = null;
+  let deferredPrompt = window.__nepsisDeferredInstallPrompt || null;
   let banner = null;
   let steps = null;
   let installButton = null;
