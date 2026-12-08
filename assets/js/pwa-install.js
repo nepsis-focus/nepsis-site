@@ -42,10 +42,12 @@
 
   // Register at the project root (not the current nested route).
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", () => {
+    const registerServiceWorker = () => {
       navigator.serviceWorker.register(asset("sw.js"), { scope: siteRoot.pathname })
         .catch((error) => console.warn("Nepsis offline support could not be enabled:", error));
-    }, { once: true });
+    };
+    if (document.readyState === "complete") registerServiceWorker();
+    else window.addEventListener("load", registerServiceWorker, { once: true });
   }
 
   const ua = navigator.userAgent || "";
