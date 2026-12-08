@@ -1,0 +1,65 @@
+/* Nepsis professional-design slice 1 (homepage + practice).
+   Patterns reimplemented from the researched libraries (Cult UI paper
+   grain, Eldora Blur In; MIT ideas, no copied code). Loaded last on the
+   two pages only; never restyles shared components. */
+
+/* Paper grain over the hero surfaces: breaks the flat cream that reads
+   as AI-generated, without gradients or glass effects. */
+body.home-page .wh-hero,
+body.practice-page .hero {
+  position: relative;
+  isolation: isolate;
+}
+body.home-page .wh-hero::before,
+body.practice-page .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+/* Gentle Blur In title reveal, once on load. */
+@keyframes np-hero-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+body.home-page .wh-hero h1,
+body.practice-page .wp-head h1 {
+  animation: np-hero-blur-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.home-page .wh-hero .wh-eyebrow,
+body.practice-page .wp-head .wp-eyebrow {
+  animation: np-hero-blur-in 0.7s ease-out both;
+}
+
+/* Homepage mini-timer presets: calm animated active state. */
+body.home-page .mini-timer__preset {
+  transition: background-color 0.25s ease, color 0.25s ease,
+    transform 0.15s ease;
+}
+body.home-page .mini-timer__preset:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-page .wh-hero h1,
+  body.practice-page .wp-head h1,
+  body.home-page .wh-hero .wh-eyebrow,
+  body.practice-page .wp-head .wp-eyebrow {
+    animation: none;
+  }
+  body.home-page .mini-timer__preset {
+    transition: none;
+  }
+}
