@@ -207,6 +207,7 @@
   document.querySelectorAll("[data-lang], [data-set-lang]").forEach(button=>button.addEventListener("click",()=>window.setTimeout(renderLanguage,0)));
   document.addEventListener("click",event=>{
     if(event.target.closest("#accBtn, #accountBtn, #googleSignIn, #drawerAccBtn")) window.nepsisAnalytics.track("login_started",{section:pageSection()});
+    if(pageSection()==="practice" && event.target.closest('a[href*="#progress"]')) window.nepsisAnalytics.track("calendar_opened",{section:"practice_calendar"});
     const whop=event.target.closest("[data-whop-upsell]");
     if(whop) window.nepsisAnalytics.track("whop_upsell_clicked",{section:pageSection(),item_id:whop.getAttribute("data-whop-upsell")||"whop"});
   });
