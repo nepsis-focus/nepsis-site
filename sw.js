@@ -1,6 +1,6 @@
 ﻿// Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v46';
+const CACHE_VERSION = 'nepsis-v47';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -14,6 +14,30 @@ const CORE_ASSETS = [
   asset('index.html'),
   asset('practice.html'),
   asset('focus-rooms.html'),
+  asset('community.html'),
+  asset('community-rules.html'),
+  asset('research.html'),
+  asset('exams.html'),
+  asset('premium-success.html'),
+  asset('404.html'),
+  asset('tips/index.html'),
+  asset('about/index.html'),
+  asset('coach/index.html'),
+  asset('community/index.html'),
+  asset('desktop/index.html'),
+  asset('diary/index.html'),
+  asset('exams/index.html'),
+  asset('faq/index.html'),
+  asset('focus-rooms/index.html'),
+  asset('how/index.html'),
+  asset('library/index.html'),
+  asset('my-nepsis/index.html'),
+  asset('practice/index.html'),
+  asset('premium/index.html'),
+  asset('privacy/index.html'),
+  asset('research/index.html'),
+  asset('reset/index.html'),
+  asset('terms/index.html'),
   asset('coach.html'),
   asset('diary.html'),
   asset('my-nepsis.html'),
@@ -29,6 +53,10 @@ const CORE_ASSETS = [
   asset('manifest.json'),
   asset('icons/icon-192.png'),
   asset('assets/js/offline-sync-queue.js'),
+  asset('assets/js/site-dock.js'),
+  asset('assets/js/pwa-install.js'),
+  asset('assets/js/aria-lang.js'),
+  asset('assets/js/site-preferences.js'),
   asset('assets/js/site-config.js'),
   asset('assets/js/coach-config.js'),
   asset('assets/js/google-oauth.js'),
@@ -37,6 +65,13 @@ const CORE_ASSETS = [
   asset('assets/js/pages/custom-stage.js'),
   asset('assets/js/pages/custom-reset.js'),
   asset('assets/js/pages/coach-timer-bridge.js'),
+  asset('assets/css/theme.css'),
+  asset('assets/css/components.css'),
+  asset('assets/css/site-dock.css'),
+  asset('assets/css/pages/index.css'),
+  asset('assets/css/pages/home-warm.css'),
+  asset('assets/css/pages/hero-mini-timer.css'),
+  asset('assets/css/pwa-install.css'),
   asset('assets/css/pages/coach.css'),
   asset('assets/css/pages/practice.css'),
   asset('assets/css/pages/library.css'),
@@ -53,16 +88,25 @@ const CORE_ASSETS = [
   asset('assets/js/course-focus.js'),
   asset('assets/css/student-portal.css'),
   asset('icons/icon-512.png'),
+  asset('icons/icon-512-maskable.png'),
   asset('assets/brand/nepsis-mark.svg'),
-  asset('assets/brand/nepsis-og.png')
+  asset('assets/brand/nepsis-og.png'),
+  asset('desktop/ui/fonts/nunito.woff2'),
+  asset('desktop/ui/fonts/literata-greek-italic.woff2'),
+  asset('desktop/ui/fonts/literata-latin-italic.woff2')
 ];
 
 // Install: cache core assets, then skip waiting so new SW activates quickly
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
-      .catch((err) => console.warn('SW install cache failed (non-critical):', err))
+      // Cache each asset independently: one optional/missing file must not
+      // prevent the rest of the offline shell from being installed.
+      .then((cache) => Promise.all(CORE_ASSETS.map((url) =>
+        cache.add(url).catch((err) => {
+          console.warn('SW skipped an unavailable optional asset:', url, err);
+        })
+      )))
       .then(() => self.skipWaiting())
   );
 });
