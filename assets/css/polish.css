@@ -288,3 +288,35 @@ html body footer a { text-underline-offset: 3px; }
   :is(.np-menu-toggle, .np-side__close, .np-start):hover,
   :is(.np-menu-toggle, .np-side__close, .np-start):active { transform: none !important; }
 }
+
+/* ---------- Premium arch logo ----------
+   One mark everywhere: header, footer, drawer and homepage wordmark.
+   The arch is a doorway into a quiet focus room; the amber sphere is
+   the light / point of attention inside it. */
+html body :is(.logo, .wordmark, .nav-drawer-brand, .coach-brand) { gap: 9px; }
+html body :is(.logo, .wordmark, .nav-drawer-brand, .coach-brand) :is(.dot, .wordmark__mark) {
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  display: inline-block;
+  margin: 0;
+  border-radius: 50%;
+  background-color: #171717 !important;
+  background-image: url("../brand/nepsis-mark.svg") !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  box-shadow: 0 2px 8px rgba(55, 35, 22, .22);
+}
+html body footer :is(.logo, .wordmark) :is(.dot, .wordmark__mark) {
+  width: 32px !important;
+  height: 32px !important;
+  flex-basis: 32px !important;
+}
+@media (max-width: 480px) {
+  html body :is(.logo, .wordmark, .nav-drawer-brand, .coach-brand) :is(.dot, .wordmark__mark) {
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
+  }
+}

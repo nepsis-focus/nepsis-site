@@ -169,7 +169,7 @@ body .account.open :is(.account-card) {
   }
 }
 
-/* Simple brand mark: a flat orange dot, with Nepsis as separate text. */
+/* Premium arch brand mark (assets/brand/nepsis-mark.svg), Nepsis as separate text. */
 .logo {
   display: flex;
   align-items: center;
@@ -178,14 +178,14 @@ body .account.open :is(.account-card) {
 }
 .logo .dot,
 body.home-page .logo .dot {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
   display: inline-block;
   border-radius: 50%;
   background: none;
   background-image: url("../brand/nepsis-mark.svg");
-  background-size: contain;
+  background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   box-shadow: none;
