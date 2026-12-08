@@ -1,0 +1,461 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+
+/* Nepsis React islands.
+   These enhance the existing static pages; they never own timer, auth or
+   progress state. Homepage reads the same localStorage progress record the
+   page already uses (guest, or the signed-in account via the page's own
+   Supabase client). Practice mirrors the existing stage cards' DOM and
+   drives them through their existing buttons. */
+
+const STAGES = [
+  { min: 5, el: "Ξεκίνημα", en: "Start" },
+  { min: 10, el: "Ζέσταμα", en: "Warm-up" },
+  { min: 25, el: "Ρυθμός", en: "Rhythm" },
+  { min: 45, el: "Βάθος", en: "Depth" },
+  { min: 60, el: "Ροή", en: "Flow" },
+];
+
+function useLanguage() {
+  const [lang, setLang] = useState(() =>
+    document.documentElement.lang === "en" ? "en" : "el"
+  );
+  useEffect(() => {
+    const sync = () =>
+      setLang(document.documentElement.lang === "en" ? "en" : "el");
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+    return () => observer.disconnect();
+  }, []);
+  return lang;
+}
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(
+    () =>
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(query.matches);
+    if (query.addEventListener) query.addEventListener("change", sync);
+    return () => {
+      if (query.removeEventListener) query.removeEventListener("change", sync);
+    };
+  }, []);
+  return reduced;
+}
+
+/* Magic UI-style Number Ticker, reimplemented for Nepsis tokens. */
+function NumberTicker({ value, suffix = "" }) {
+  const reduced = useReducedMotion();
+  const [shown, setShown] = useState(reduced ? value : 0);
+  const frame = useRef(0);
+  useEffect(() => {
+    if (reduced) {
+      setShown(value);
+      return undefined;
+    }
+    const started = performance.now();
+    const duration = 900;
+    const step = (now) => {
+      const t = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setShown(Math.round(value * eased));
+      if (t < 1) frame.current = requestAnimationFrame(step);
+    };
+    frame.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame.current);
+  }, [value, reduced]);
+  return (
+    <span className="np-island-ticker">
+      {shown}
+      {suffix}
+    </span>
+  );
+}
+
+function dateKey(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
+function readProgress(userId) {
+  try {
+    const key = userId
+      ? "nepsis-progress:user:" + userId
+      : "nepsis-progress:guest";
+    const parsed = JSON.parse(localStorage.getItem(key) || "null");
+    return parsed && parsed.days ? parsed.days : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function summarize(days) {
+  const minutesOn = (key) =>
+    Array.isArray(days[key])
+      ? days[key].reduce((sum, value) => sum + (Number(value) || 0), 0)
+      : 0;
+  const today = minutesOn(dateKey(new Date()));
+  let streak = 0;
+  const cursor = new Date();
+  if (minutesOn(dateKey(cursor)) === 0) cursor.setDate(cursor.getDate() - 1);
+  while (minutesOn(dateKey(cursor)) > 0) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  const next =
+    STAGES.find((stage) => stage.min > today) || STAGES[STAGES.length - 1];
+  return { today, streak, next };
+}
+
+function HomeIsland() {
+  const lang = useLanguage();
+  const [summary, setSummary] = useState(() => summarize(readProgress(null)));
+  const userId = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const refresh = () => {
+      if (!cancelled) setSummary(summarize(readProgress(userId.current)));
+    };
+    // Follow the page's own identity: guest record until the page's Supabase
+    // client reports a signed-in account, then that account's record only.
+    const client = window.nepsisSupabaseClient;
+    if (client && client.auth && client.auth.getSession) {
+      client.auth
+        .getSession()
+        .then(({ data }) => {
+          userId.current =
+            data && data.session && data.session.user
+              ? data.session.user.id
+              : null;
+          refresh();
+        })
+        .catch(() => {});
+      if (client.auth.onAuthStateChange) {
+        client.auth.onAuthStateChange((event, session) => {
+          if (event === "SIGNED_OUT") userId.current = null;
+          else if (session && session.user) userId.current = session.user.id;
+          refresh();
+        });
+      }
+    }
+    window.addEventListener("storage", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+
+  const t =
+    lang === "el"
+      ? {
+          eyebrow: "Η ΜΕΡΑ ΣΟΥ ΣΤΟ NEPSIS",
+          title:
+            summary.today > 0
+              ? "Σήμερα επέστρεψες στη συγκέντρωση."
+              : "Η σημερινή σου συνεδρία σε περιμένει.",
+          today: "λεπτά σήμερα",
+          streak: summary.streak === 1 ? "μέρα στη σειρά" : "μέρες στη σειρά",
+          next: "επόμενο στάδιο",
+          goal: "από τον στόχο των 60 λεπτών",
+          cta: "Ξεκίνα το στάδιο",
+        }
+      : {
+          eyebrow: "YOUR DAY ON NEPSIS",
+          title:
+            summary.today > 0
+              ? "You returned to focus today."
+              : "Today's session is waiting for you.",
+          today: "minutes today",
+          streak: summary.streak === 1 ? "day in a row" : "days in a row",
+          next: "next stage",
+          goal: "of the 60-minute goal",
+          cta: "Start this stage",
+        };
+  const goalPercent = Math.min(100, Math.round((summary.today / 60) * 100));
+
+  return (
+    <section
+      className="np-island np-island-home np:flex np:flex-col np:gap-5"
+      aria-label={t.eyebrow}
+    >
+      <div className="np-island-blur-fade">
+        <span className="np-island-eyebrow">{t.eyebrow}</span>
+        <h2 className="np-island-title">{t.title}</h2>
+      </div>
+      <div className="np-island-stats np:grid np:gap-4">
+        <div className="np-island-stat np-island-blur-fade" style={{ animationDelay: "80ms" }}>
+          <NumberTicker value={summary.today} />
+          <span>{t.today}</span>
+        </div>
+        <div className="np-island-stat np-island-blur-fade" style={{ animationDelay: "160ms" }}>
+          <NumberTicker value={summary.streak} />
+          <span>{t.streak}</span>
+        </div>
+        <div className="np-island-stat np-island-blur-fade" style={{ animationDelay: "240ms" }}>
+          <NumberTicker value={summary.next.min} suffix="′" />
+          <span>
+            {t.next} · {summary.next[lang]}
+          </span>
+        </div>
+      </div>
+      <div
+        className="np-island-goal np-island-blur-fade"
+        style={{ animationDelay: "320ms" }}
+      >
+        <div
+          className="np-island-goal-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="60"
+          aria-valuenow={Math.min(60, summary.today)}
+          aria-label={t.goal}
+        >
+          <span style={{ width: goalPercent + "%" }} />
+        </div>
+        <a
+          className="np-island-cta"
+          href={"practice.html#stage-" + summary.next.min}
+        >
+          {t.cta} {summary.next.min}′ →
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/* Odometer digits: each character rolls vertically when it changes. */
+function Odometer({ text }) {
+  return (
+    <span className="np-island-odometer" aria-hidden="true">
+      {text.split("").map((char, index) =>
+        /\d/.test(char) ? (
+          <span className="np-island-digit" key={index}>
+            <span
+              className="np-island-digit-strip"
+              style={{ transform: "translateY(-" + Number(char) * 10 + "%)" }}
+            >
+              {"0123456789".split("").map((digit) => (
+                <span key={digit}>{digit}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span className="np-island-colon" key={index}>
+            {char}
+          </span>
+        )
+      )}
+    </span>
+  );
+}
+
+const RING_C = 2 * Math.PI * 66;
+
+function readPracticeState() {
+  const cards = Array.from(
+    document.querySelectorAll("#stageGrid .stage[id^='stage-']")
+  );
+  if (!cards.length) return null;
+  const card =
+    cards.find((item) => item.classList.contains("is-running")) ||
+    cards.find((item) => item.classList.contains("is-selected")) ||
+    cards[0];
+  const minutes = Number(card.id.slice("stage-".length)) || 5;
+  const timeNode = card.querySelector("[data-time]");
+  const progNode = card.querySelector(".prog");
+  const startNode = card.querySelector("[data-start]");
+  let fraction = 1;
+  if (progNode) {
+    const offset = parseFloat(
+      progNode.style.strokeDashoffset ||
+        progNode.getAttribute("stroke-dashoffset") ||
+        "0"
+    );
+    if (Number.isFinite(offset)) fraction = 1 - offset / RING_C;
+  }
+  return {
+    minutes,
+    time: timeNode ? timeNode.textContent.trim() : minutes + ":00",
+    fraction: Math.max(0, Math.min(1, fraction)),
+    running: card.classList.contains("is-running"),
+    startLabel: startNode ? startNode.textContent.trim() : "",
+    available: cards.map(
+      (item) => Number(item.id.slice("stage-".length)) || 0
+    ),
+  };
+}
+
+function PracticeIsland() {
+  const lang = useLanguage();
+  const [state, setState] = useState(() => readPracticeState());
+
+  useEffect(() => {
+    const grid = document.getElementById("stageGrid");
+    if (!grid) return undefined;
+    const refresh = () =>
+      setState((previous) => {
+        const next = readPracticeState();
+        return JSON.stringify(previous) === JSON.stringify(next)
+          ? previous
+          : next;
+      });
+    const observer = new MutationObserver(refresh);
+    observer.observe(grid, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "style"],
+      characterData: true,
+    });
+    const interval = window.setInterval(refresh, 500);
+    refresh();
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  if (!state) return null;
+  const stage =
+    STAGES.find((item) => item.min === state.minutes) || STAGES[0];
+  const t =
+    lang === "el"
+      ? {
+          eyebrow: "ΤΟ ΣΤΑΔΙΟ ΣΟΥ",
+          choose: "Διάλεξε διάρκεια",
+          running: "Η συνεδρία τρέχει. Μείνε σε αυτό που κάνεις.",
+          idle: "Διάλεξε στάδιο και πάτα έναρξη όταν είσαι έτοιμος ή έτοιμη.",
+          minutes: "λεπτά",
+        }
+      : {
+          eyebrow: "YOUR STAGE",
+          choose: "Choose a duration",
+          running: "Your session is running. Stay with what you are doing.",
+          idle: "Pick a stage and press start when you are ready.",
+          minutes: "minutes",
+        };
+
+  const choose = (minutes) => {
+    // Drive the existing stage picker so its running-timer guard and
+    // status message stay in charge.
+    const cards = Array.from(
+      document.querySelectorAll("#stageGrid .stage[id^='stage-']")
+    );
+    const index = cards.findIndex(
+      (card) => Number(card.id.slice("stage-".length)) === minutes
+    );
+    const pickerButtons = document.querySelectorAll(
+      "#stagePicker .stage-picker__button"
+    );
+    if (index >= 0 && pickerButtons[index]) pickerButtons[index].click();
+  };
+
+  const toggle = () => {
+    const card = document.getElementById("stage-" + state.minutes);
+    const start = card && card.querySelector("[data-start]");
+    if (start) start.click();
+  };
+
+  const activeIndex = Math.max(
+    0,
+    state.available.indexOf(state.minutes)
+  );
+
+  return (
+    <section
+      className="np-island np-island-practice np:flex np:items-center np:gap-6"
+      aria-label={t.eyebrow}
+    >
+      <div className="np-island-ring-wrap np-island-blur-fade">
+        <svg viewBox="0 0 150 150" aria-hidden="true">
+          <circle className="np-island-ring-track" cx="75" cy="75" r="66" />
+          <circle
+            className="np-island-ring-progress"
+            cx="75"
+            cy="75"
+            r="66"
+            strokeDasharray={RING_C}
+            strokeDashoffset={RING_C * (1 - state.fraction)}
+          />
+        </svg>
+        <div className="np-island-ring-time">
+          <Odometer text={state.time} />
+          <span className="np-island-sr-only" role="timer">
+            {state.time}
+          </span>
+        </div>
+      </div>
+      <div className="np-island-practice-copy np:flex np:flex-col np:gap-4">
+        <div className="np-island-blur-fade">
+          <span className="np-island-eyebrow">{t.eyebrow}</span>
+          <h3 className="np-island-title">
+            {stage[lang]} · {state.minutes} {t.minutes}
+          </h3>
+          <p className="np-island-note">
+            {state.running ? t.running : t.idle}
+          </p>
+        </div>
+        <div
+          className="np-island-tabs"
+          role="group"
+          aria-label={t.choose}
+          style={{ "--np-island-tab-count": state.available.length }}
+        >
+          <span
+            className="np-island-tab-thumb"
+            aria-hidden="true"
+            style={{
+              transform: "translateX(" + activeIndex * 100 + "%)",
+              width: 100 / Math.max(1, state.available.length) + "%",
+            }}
+          />
+          {state.available.map((minutes) => (
+            <button
+              key={minutes}
+              type="button"
+              className={
+                "np-island-tab" +
+                (minutes === state.minutes ? " is-active" : "")
+              }
+              aria-pressed={minutes === state.minutes}
+              aria-label={minutes + " " + t.minutes}
+              onClick={() => choose(minutes)}
+            >
+              {minutes}′
+            </button>
+          ))}
+        </div>
+        <div>
+          <button
+            type="button"
+            className="np-island-cta np-island-cta--button"
+            onClick={toggle}
+          >
+            {state.startLabel || (lang === "el" ? "Έναρξη" : "Start")}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function mount(id, component) {
+  const node = document.getElementById(id);
+  if (node) createRoot(node).render(component);
+}
+
+mount("nepsisHomeIsland", <HomeIsland />);
+mount("nepsisPracticeIsland", <PracticeIsland />);
