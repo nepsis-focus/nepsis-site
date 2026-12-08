@@ -62,6 +62,9 @@ jobs:
       - name: Run Focus Rooms regression tests
         run: node --test scripts/focus-rooms-regression.test.mjs
 
+      - name: Run Supabase security hardening regression tests
+        run: node --test scripts/supabase-security-hardening.test.mjs
+
       - name: Run AI Coach scenarios and security regression tests
         run: node --test scripts/coach-scenarios.test.mjs scripts/coach-regression.test.mjs
 
