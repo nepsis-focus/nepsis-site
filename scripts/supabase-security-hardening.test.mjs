@@ -7,13 +7,15 @@ const migration = await readFile(
   "utf8"
 );
 
-test("Community membership checks cannot inspect arbitrary user IDs", () => {
-  assert.match(migration, /CREATE OR REPLACE FUNCTION private\.community_is_member/);
-    assert.match(migration, /GRANT EXECUTE ON FUNCTION private\.community_is_member\(uuid, uuid\) TO authenticated/);
-  assert.match(migration, /REVOKE EXECUTE ON FUNCTION public\.community_is_member\(uuid, uuid\)[\s\S]*FROM PUBLIC, anon, authenticated/);
-  assert.match(migration, /ALTER POLICY "community teams: members read"[\s\S]*private\.community_is_member/);
-  assert.match(migration, /ALTER POLICY "community team members: members read"[\s\S]*private\.community_is_member/);
-  assert.match(migration, /ALTER POLICY "community messages: members read, hide blocked senders"[\\s\\S]*private\\.community_is_member\\(team_id\\)/);
+test("Community membership checks are bound to the current authenticated identity", () => {
+  assert.match(migration, /CREATE OR REPLACE FUNCTION private\\.community_is_member\\(p_team uuid\\)/);
+  assert.match(migration, /auth\\.uid\\(\\) IS NOT NULL/);
+  assert.match(migration, /m\\.user_id = auth\\.uid\\(\\)/);
+  assert.doesNotMatch(migration, /p_user/);
+  assert.match(migration, /GRANT EXECUTE ON FUNCTION private\\.community_is_member\\(uuid\\) TO authenticated/);
+  assert.match(migration, /REVOKE EXECUTE ON FUNCTION public\\.community_is_member\\(uuid, uuid\\)[\\s\\S]*FROM PUBLIC, anon, authenticated/);
+  assert.match(migration, /private\\.community_is_member\\(id\\)/);
+  assert.match(migration, /private\\.community_is_member\\(team_id\\)/);
 });
 
 test("All nine missing foreign-key indexes are added without deleting data or indexes", () => {
@@ -24,5 +26,5 @@ test("All nine missing foreign-key indexes are added without deleting data or in
 
 test("The telemetry insert policy uses a statement-stable auth.uid expression", () => {
   assert.match(migration, /ALTER POLICY "site_telemetry_insert_authenticated"/);
-  assert.match(migration, /user_id = \(SELECT auth\.uid\(\)\)/);
+  assert.match(migration, /user_id = \\(SELECT auth\\.uid\\(\\)\\)/);
 });
