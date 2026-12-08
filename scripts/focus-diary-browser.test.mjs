@@ -14,7 +14,8 @@ try {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     isMobile: true,
-    hasTouch: true
+    hasTouch: true,
+    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
   });
   await context.addInitScript(() => {
     try {
@@ -28,6 +29,38 @@ try {
 
   // Create a pre-existing encrypted diary entry first, then navigate away so the diary locks.
   await page.goto(base + "/diary.html", { waitUntil: "domcontentloaded" });
+
+  const manifestResponse = await page.request.get(base + "/manifest.json");
+  assert.equal(manifestResponse.status(), 200, "the PWA manifest should be served");
+  const manifest = await manifestResponse.json();
+  assert.equal(manifest.name, "Nepsis", "the installed app name should be Nepsis");
+  assert.equal(manifest.display, "standalone", "the PWA should launch without browser chrome");
+  assert.deepEqual(
+    manifest.icons.filter(icon => icon.sizes === "192x192" || icon.sizes === "512x512").map(icon => icon.sizes).sort(),
+    ["192x192", "512x512"],
+    "the manifest should declare 192px and 512px icons"
+  );
+  await page.waitForFunction(async () => {
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    return registrations.some(registration => registration.active && registration.active.scriptURL.endsWith("/sw.js"));
+  }, { timeout: 15000 });
+  await page.waitForFunction(async () => {
+    const names = await caches.keys();
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v47");
+    if (!cacheName) return false;
+    const cache = await caches.open(cacheName);
+    return Boolean(
+      await cache.match(new URL("assets/css/theme.css", location.href)) &&
+      await cache.match(new URL("desktop/ui/fonts/nunito.woff2", location.href))
+    );
+  }, { timeout: 20000 });
+  const installPrompt = page.locator(".np-install-prompt");
+  await installPrompt.waitFor({ state: "visible", timeout: 10000 });
+  assert.match(await installPrompt.locator(".np-install-prompt__text").textContent(), /Πρόσθεσε το Nepsis/);
+  await installPrompt.locator(".np-install-prompt__install").click();
+  assert.match(await installPrompt.locator(".np-install-prompt__steps").textContent(), /Κοινοποίηση.*Προσθήκη στην οθόνη Αφετηρίας/);
+  await installPrompt.locator(".np-install-prompt__close").click();
+
   await page.locator("#setupForm").waitFor({ state: "visible", timeout: 10000 });
   await page.locator("#newPass").fill(passphrase);
   await page.locator("#confirmPass").fill(passphrase);
