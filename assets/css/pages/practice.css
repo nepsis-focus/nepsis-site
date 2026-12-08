@@ -1537,3 +1537,135 @@ body.practice-page.course-focus-clear .cc-panel{visibility:hidden;pointer-events
   .focus-diary-prompt { padding:15px; }
   .focus-diary-prompt button { width:100%; }
 }
+
+
+/* Focus intention and diary save are styled as native parts of the Practice card */
+body.practice-page .focus-intention-field {
+  display:grid; gap:7px; margin:16px 0 12px; text-align:left;
+}
+body.practice-page .focus-intention-field span {
+  color:var(--muted); font-size:.78rem; font-weight:800; letter-spacing:.015em;
+}
+body.practice-page .focus-intention-field input {
+  width:100%; min-width:0; min-height:46px; border:1px solid var(--border);
+  border-radius:12px; padding:10px 13px; background:var(--card); color:var(--fg);
+  font:inherit; font-size:16px; transition:border-color .18s ease, box-shadow .18s ease;
+}
+body.practice-page .focus-intention-field input::placeholder,
+body.practice-page .focus-diary-prompt textarea::placeholder { color:var(--muted); opacity:.78; }
+body.practice-page .focus-intention-field input:focus,
+body.practice-page .focus-diary-prompt textarea:focus {
+  outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(240,112,42,.13);
+}
+body.practice-page .focus-intention-live {
+  max-width:100%; margin:7px auto 12px; color:var(--muted); opacity:.82;
+  font-size:.8rem; font-weight:700; line-height:1.45; text-align:center; overflow-wrap:anywhere;
+}
+body.practice-page .focus-intention-live[hidden],
+body.practice-page .focus-intention-field[hidden] { display:none !important; }
+body.practice-page .focus-diary-prompt {
+  position:relative; display:grid; gap:10px; margin:18px 0 20px; padding:19px 20px 20px;
+  overflow:hidden; border:1px solid var(--border); border-radius:18px;
+  background:linear-gradient(145deg,var(--card) 0%,var(--practice-soft,#FFF8EE) 100%);
+  box-shadow:0 8px 22px rgba(120,60,30,.07);
+}
+body.practice-page .focus-diary-prompt::before {
+  content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--grad);
+}
+body.practice-page .focus-diary-kicker {
+  display:block; margin-bottom:4px; color:var(--ember); font-size:.66rem;
+  font-weight:900; letter-spacing:.13em;
+}
+body.practice-page .focus-diary-copy strong {
+  display:block; color:var(--fg); font-size:1.04rem; line-height:1.3;
+}
+body.practice-page .focus-diary-copy p {
+  margin-top:5px; color:var(--muted); font-size:.84rem; line-height:1.55;
+}
+body.practice-page .focus-diary-prompt label {
+  margin-top:2px; color:var(--fg); font-size:.84rem; font-weight:850;
+}
+body.practice-page .focus-diary-prompt textarea {
+  display:block; width:100%; min-height:84px; resize:vertical; border:1px solid var(--border);
+  border-radius:12px; padding:11px 13px; background:var(--card); color:var(--fg);
+  font:inherit; font-size:16px; line-height:1.5;
+}
+body.practice-page .focus-diary-save {
+  justify-self:start; display:inline-flex; align-items:center; justify-content:center;
+  gap:9px; min-height:46px; margin-top:2px; padding:11px 20px;
+}
+body.practice-page .focus-diary-save span { font-size:1rem; line-height:1; opacity:.9; }
+body.practice-page .focus-diary-save:disabled { opacity:.65; cursor:wait; }
+body.practice-page .focus-diary-status {
+  min-height:1.35em; margin:0; color:var(--muted); font-size:.8rem; line-height:1.45;
+}
+@media(max-width:600px) {
+  body.practice-page .focus-diary-prompt { padding:16px 16px 17px; }
+  body.practice-page .focus-diary-save { width:100%; }
+}
+
+
+/* Focus intention and diary save are styled as native parts of the Practice card */
+body.practice-page .focus-intention-field {
+  display:grid; gap:7px; margin:16px 0 12px; text-align:left;
+}
+body.practice-page .focus-intention-field span {
+  color:var(--muted); font-size:.78rem; font-weight:800; letter-spacing:.015em;
+}
+body.practice-page .focus-intention-field input {
+  width:100%; min-width:0; min-height:46px; border:1px solid var(--border);
+  border-radius:12px; padding:10px 13px; background:var(--card); color:var(--fg);
+  font:inherit; font-size:16px; transition:border-color .18s ease, box-shadow .18s ease;
+}
+body.practice-page .focus-intention-field input::placeholder,
+body.practice-page .focus-diary-prompt textarea::placeholder { color:var(--muted); opacity:.78; }
+body.practice-page .focus-intention-field input:focus,
+body.practice-page .focus-diary-prompt textarea:focus {
+  outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(240,112,42,.13);
+}
+body.practice-page .focus-intention-live {
+  max-width:100%; margin:7px auto 12px; color:var(--muted); opacity:.82;
+  font-size:.8rem; font-weight:700; line-height:1.45; text-align:center; overflow-wrap:anywhere;
+}
+body.practice-page .focus-intention-live[hidden],
+body.practice-page .focus-intention-field[hidden] { display:none !important; }
+body.practice-page .focus-diary-prompt {
+  position:relative; display:grid; gap:10px; margin:18px 0 20px; padding:19px 20px 20px;
+  overflow:hidden; border:1px solid var(--border); border-radius:18px;
+  background:linear-gradient(145deg,var(--card) 0%,var(--practice-soft,#FFF8EE) 100%);
+  box-shadow:0 8px 22px rgba(120,60,30,.07);
+}
+body.practice-page .focus-diary-prompt::before {
+  content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--grad);
+}
+body.practice-page .focus-diary-kicker {
+  display:block; margin-bottom:4px; color:var(--ember); font-size:.66rem;
+  font-weight:900; letter-spacing:.13em;
+}
+body.practice-page .focus-diary-copy strong {
+  display:block; color:var(--fg); font-size:1.04rem; line-height:1.3;
+}
+body.practice-page .focus-diary-copy p {
+  margin-top:5px; color:var(--muted); font-size:.84rem; line-height:1.55;
+}
+body.practice-page .focus-diary-prompt label {
+  margin-top:2px; color:var(--fg); font-size:.84rem; font-weight:850;
+}
+body.practice-page .focus-diary-prompt textarea {
+  display:block; width:100%; min-height:84px; resize:vertical; border:1px solid var(--border);
+  border-radius:12px; padding:11px 13px; background:var(--card); color:var(--fg);
+  font:inherit; font-size:16px; line-height:1.5;
+}
+body.practice-page .focus-diary-save {
+  justify-self:start; display:inline-flex; align-items:center; justify-content:center;
+  gap:9px; min-height:46px; margin-top:2px; padding:11px 20px;
+}
+body.practice-page .focus-diary-save span { font-size:1rem; line-height:1; opacity:.9; }
+body.practice-page .focus-diary-save:disabled { opacity:.65; cursor:wait; }
+body.practice-page .focus-diary-status {
+  min-height:1.35em; margin:0; color:var(--muted); font-size:.8rem; line-height:1.45;
+}
+@media(max-width:600px) {
+  body.practice-page .focus-diary-prompt { padding:16px 16px 17px; }
+  body.practice-page .focus-diary-save { width:100%; }
+}
