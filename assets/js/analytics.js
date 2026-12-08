@@ -58,7 +58,15 @@
   }
   function startAnalytics() {
     if(readConsent()!=="granted"||posthogStarted||!canLoadPostHog()) return;
-    if(loadPostHog()) window.nepsisAnalytics.track("page_view",{section:pageSection()});
+    if(loadPostHog()) {
+      // Use PostHog's reserved pageview event for Web Analytics, with a sanitized URL.
+      // Query strings and fragments are excluded so user-entered task text cannot leak.
+      window.posthog.capture("$pageview", {
+        "$current_url": location.origin + location.pathname,
+        "$pathname": location.pathname
+      });
+      window.nepsisAnalytics.track("page_view",{section:pageSection()});
+    }
   }
 
   window.nepsisAnalytics=Object.freeze({
