@@ -108,6 +108,12 @@ try {
   assert.deepEqual(diaryNetworkRequests, [], "diary must not send private content to Supabase");
   assert.deepEqual(errors, [], "Practice and diary pages should not throw browser JavaScript errors");
 
+  await stage.locator("[data-start]").click();
+  await input.waitFor({ state: "visible", timeout: 10000 });
+  assert.equal(await input.inputValue(), "", "a new session should not inherit the previous intention");
+  assert.equal(await live.isVisible(), false, "the previous intention should clear when starting a new session");
+  assert.equal(await page.locator(".focus-diary-prompt").count(), 0, "the previous completion prompt should clear for the new session");
+
   await context.close();
   console.log("Focus intention and encrypted diary handoff browser test passed.");
 } finally {
