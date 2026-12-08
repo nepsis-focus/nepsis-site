@@ -39,6 +39,12 @@
     title.content = "Nepsis";
     document.head.appendChild(title);
   }
+  if (!document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) {
+    const statusBar = document.createElement("meta");
+    statusBar.name = "apple-mobile-web-app-status-bar-style";
+    statusBar.content = "default";
+    document.head.appendChild(statusBar);
+  }
 
   // Register at the project root (not the current nested route).
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
