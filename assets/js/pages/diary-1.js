@@ -37,7 +37,7 @@ window.addEventListener("message",async event=>{
     (isEl?"Διάρκεια: ":"Duration: ")+minutes+(isEl?" λεπτά":" minutes"),
     (isEl?"Κύριος στόχος: ":"Main focus: ")+(data.intention.trim()||(isEl?"Δεν ορίστηκε":"Not specified")),
     (isEl?"Ανασκόπηση: ":"Reflection: ")+(data.reflection.trim()||(isEl?"Δεν προστέθηκε":"Not added"))
-  ].join("\\n");
+  ].join("\n");
   const entry={id:(crypto.randomUUID&&crypto.randomUUID())||("focus-"+Date.now()+"-"+Math.random().toString(36).slice(2)),date,title,body,updatedAt:new Date().toISOString(),kind:"focus-session",timestamp:data.timestamp,durationMinutes:minutes,intention:data.intention.trim(),reflection:data.reflection.trim()};
   const previous=entries;
   entries=entries.concat(entry);
