@@ -164,7 +164,8 @@ try {
   await page.getByText(/αποθηκεύτηκε με ασφάλεια|securely saved to your diary/i).waitFor({ state: "visible", timeout: 15000 });
 
   const savedEntries = await secondDiary.locator("#entriesList .entry").allInnerTexts();
-  assert.equal(savedEntries.length, 2, "unlocking an existing diary should preserve the first entry and append the second");
+  assert.equal(savedEntries.length, 3, "unlocking an existing diary should preserve the original note and both focus entries");
+  assert.ok(savedEntries.some(value => value.includes(existingTitle) && value.includes(existingBody)), "the original diary entry should remain intact after both focus saves");
   assert.ok(savedEntries.some(value => value.includes(intention) && value.includes(reflection)), "the first focus entry should remain intact");
   assert.ok(savedEntries.some(value => value.includes(secondIntention) && value.includes(secondReflection)), "the second focus entry should be appended after unlocking");
   const secondEncrypted = await secondDiary.evaluate(() => localStorage.getItem("nepsis-diary-encrypted-v1"));
