@@ -18,6 +18,17 @@ try {
   page.on("pageerror", error => errors.push(error.message));
 
   await page.route("**/functions/v1/focus-timer", async route => {
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({
+        status: 204,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "POST, OPTIONS",
+          "access-control-allow-headers": "apikey, content-type"
+        }
+      });
+      return;
+    }
     const action = route.request().postDataJSON().action;
     actions.push(action);
     const result = action === "start"
@@ -28,6 +39,7 @@ try {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
       body: JSON.stringify(result)
     });
   });
