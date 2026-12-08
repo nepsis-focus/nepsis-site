@@ -1,0 +1,111 @@
+/* Nepsis install prompt — quiet, compact and brand-aligned. */
+.np-install-prompt {
+  position: fixed;
+  z-index: 980;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(520px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 13px 14px;
+  color: #25211E;
+  background: rgba(255, 253, 248, .98);
+  border: 1px solid #EDE4D8;
+  border-radius: 20px;
+  box-shadow: 0 16px 42px -20px rgba(67, 42, 24, .32), 0 2px 8px rgba(37, 33, 30, .06);
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .24s ease, transform .24s ease, visibility .24s ease;
+  font-family: var(--np-font-sans, Nunito, system-ui, sans-serif);
+}
+.np-install-prompt.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+}
+.np-install-prompt__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: #B8501A;
+  background: #FBE9D9;
+}
+.np-install-prompt__mark svg { width: 23px; height: 23px; }
+.np-install-prompt__copy { min-width: 0; }
+.np-install-prompt__eyebrow {
+  display: block;
+  margin: 0 0 2px;
+  color: #9A5735;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .11em;
+  line-height: 1.2;
+}
+.np-install-prompt__text {
+  margin: 0;
+  color: #39312B;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.np-install-prompt__steps {
+  margin: 5px 0 0;
+  color: #6E655C;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.np-install-prompt__actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.np-install-prompt__install {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  color: #2A1408;
+  background: #F0702A;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.np-install-prompt__close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #6E655C;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.np-install-prompt__close:hover { background: #F3EDE5; }
+.np-install-prompt button:focus-visible {
+  outline: 2px solid #B8501A;
+  outline-offset: 3px;
+}
+@media (max-width: 380px) {
+  .np-install-prompt {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 11px;
+  }
+  .np-install-prompt__mark { width: 36px; height: 36px; border-radius: 12px; }
+  .np-install-prompt__install { padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-install-prompt { transition: none; }
+}

@@ -94,6 +94,10 @@
       '<div class="ring"><svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="66" fill="none" stroke-width="10"/>' +
       '<circle class="prog" cx="75" cy="75" r="66" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg>' +
       '<div class="time" data-time>' + String(s.min).padStart(2, "0") + ':00</div></div>' +
+      '<label class="focus-intention-field" data-intention-field><span data-intention-label></span>' +
+        '<input type="text" maxlength="200" autocomplete="off" enterkeyhint="done" data-intention-input>' +
+      '</label>' +
+      '<p class="focus-intention-live" data-intention-live hidden></p>' +
       '<button type="button" class="btn btn-primary start" data-start></button>' +
       '<button type="button" class="btn btn-ghost stage-reset" data-reset hidden></button>' +
       '<p class="thought-park-return" data-park-return aria-live="polite"></p>' +
@@ -136,13 +140,17 @@
       sessionId: null,
       sessionToken: null,
       endAt: null,
+      intention: "",
+      startedAt: null,
+      finishedAt: null,
       el: card
     };
     timers[s.min] = state;
 
     card.querySelector("[data-start]").addEventListener("click", function () {
       if (state.busy) return;
-      if (state.running) pause(state);
+      if (state.finishedAt) resetStage(state);
+      else if (state.running) pause(state);
       else start(state);
       lastRanStage = s.min;
       renderParkReview();
@@ -528,6 +536,13 @@
       state.left = state.total;
       state.busy = false;
       state.verifying = false;
+      state.startedAt = null;
+      state.finishedAt = null;
+      state.intention = "";
+      const intentionInput = state.el.querySelector("[data-intention-input]");
+      if (intentionInput) intentionInput.value = "";
+      const afterPanel = state.el.querySelector("[data-after]");
+      if (afterPanel) afterPanel.innerHTML = "";
       state.el.classList.remove("is-complete", "is-running");
       draw(state);
       var msg = state.el.querySelector("[data-msg]");
@@ -596,6 +611,7 @@
     state.left = 0;
     state.busy = false;
     state.verifying = false;
+    state.finishedAt = new Date().toISOString();
     clearTimerCredentials(state);
     draw(state);
     markStage(state.min);
@@ -637,6 +653,10 @@
         return;
       }
       state.running = true;
+      if (!state.startedAt) {
+        state.startedAt = new Date().toISOString();
+        state.intention = (state.el.querySelector("[data-intention-input]").value || "").trim().slice(0, 200);
+      }
       document.body.classList.add("zen-active");
       joinFocusPresence();
       state.endAt = Date.now() + state.left * 1000;
@@ -1164,12 +1184,25 @@
       const card = st.el;
       card.querySelector("[data-stage-name]").textContent = currentLang === "el" ? s.el + " · " + s.min + " λεπτά" : s.en + " · " + s.min + " min";
       card.querySelector("[data-stage-desc]").textContent = currentLang === "el" ? s.d : s.de;
+      var intentionField = card.querySelector("[data-intention-field]");
+      var intentionInput = card.querySelector("[data-intention-input]");
+      var intentionLabel = card.querySelector("[data-intention-label]");
+      var intentionLive = card.querySelector("[data-intention-live]");
+      if (intentionLabel) intentionLabel.textContent = currentLang === "el" ? "Ποιος είναι ο στόχος σου;" : "What is your main focus for this session?";
+      if (intentionInput) intentionInput.placeholder = currentLang === "el" ? "Προαιρετικά · μία σύντομη πρόθεση" : "Optional · one short intention";
+      if (intentionField) intentionField.hidden = !!st.startedAt;
+      if (intentionLive) {
+        intentionLive.textContent = st.intention || "";
+        intentionLive.hidden = !st.startedAt || !st.intention;
+      }
       card.querySelector("[data-start]").disabled = st.busy;
       card.querySelector("[data-start]").textContent = st.busy
         ? (currentLang === "el" ? "Έλεγχος…" : "Checking…")
         : st.running
           ? (currentLang === "el" ? "❚❚ Παύση" : "❚❚ Pause")
-          : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
+          : st.finishedAt
+            ? (currentLang === "el" ? "Νέα συνεδρία" : "New session")
+            : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
       var resetBtn = card.querySelector("[data-reset]");
       if (resetBtn) {
         resetBtn.hidden = !st.running;
@@ -1203,6 +1236,7 @@
         state.left = Math.max(0, Number(result.remaining_seconds) || 0);
         state.running = result.active === true && state.left > 0;
         if (state.running) {
+          if (!state.startedAt) state.startedAt = new Date(Date.now() - Math.max(0, state.total - state.left) * 1000).toISOString();
           document.body.classList.add("zen-active");
           joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
@@ -1325,6 +1359,61 @@
     if (shareEl) shareEl.addEventListener('click', shareStreak);
     renderCalendar();
   }
+  function openFocusDiary(state, reflection, status, button) {
+    const isEl = currentLang === "el";
+    const payload = {
+      timestamp: state.startedAt || state.finishedAt || new Date().toISOString(),
+      completedAt: state.finishedAt || new Date().toISOString(),
+      durationMinutes: state.min,
+      intention: String(state.intention || "").slice(0, 200),
+      reflection: String(reflection || "").slice(0, 1200)
+    };
+    const diaryUrl = new URL("diary.html#focus-session", window.location.href);
+    const diaryWindow = window.open(diaryUrl.href, "_blank");
+    if (!diaryWindow) {
+      status.textContent = isEl
+        ? "Το πρόγραμμα περιήγησης μπλόκαρε τη νέα καρτέλα. Επίτρεψε τα αναδυόμενα παράθυρα και δοκίμασε ξανά."
+        : "Your browser blocked the new tab. Allow pop-ups and try again.";
+      return;
+    }
+    button.disabled = true;
+    status.textContent = isEl
+      ? "Άνοιξε ή δημιούργησε το ημερολόγιό σου και ξεκλείδωσέ το για ασφαλή αποθήκευση…"
+      : "Open or set up your diary, then unlock it to save securely…";
+    let sent = false;
+    let finished = false;
+    const origin = window.location.origin;
+    const cleanup = function () {
+      window.removeEventListener("message", onMessage);
+      clearTimeout(timeout);
+    };
+    const onMessage = function (event) {
+      if (event.origin !== origin || event.source !== diaryWindow || !event.data) return;
+      if (event.data.type === "nepsis-diary-ready" && !sent) {
+        sent = true;
+        diaryWindow.postMessage({ type: "nepsis-focus-entry", requestId: "focus-" + Date.now() + "-" + state.min, payload: payload }, origin);
+      } else if (event.data.type === "nepsis-diary-saved") {
+        finished = true;
+        cleanup();
+        status.textContent = isEl ? "Η συνεδρία αποθηκεύτηκε με ασφάλεια στο ημερολόγιό σου." : "Your session was securely saved to your diary.";
+        button.textContent = isEl ? "Αποθηκεύτηκε" : "Saved";
+      } else if (event.data.type === "nepsis-diary-save-error") {
+        cleanup();
+        button.disabled = false;
+        status.textContent = isEl ? "Δεν αποθηκεύτηκε. Έλεγξε ότι το ημερολόγιο είναι ξεκλείδωτο και δοκίμασε ξανά." : "It was not saved. Check that the diary is unlocked and try again.";
+      }
+    };
+    window.addEventListener("message", onMessage);
+    const timeout = setTimeout(function () {
+      if (finished) return;
+      cleanup();
+      button.disabled = false;
+      status.textContent = isEl
+        ? "Δεν ολοκληρώθηκε η σύνδεση. Άφησε ανοιχτό το ημερολόγιο και δοκίμασε ξανά."
+        : "The diary connection did not finish. Keep the diary tab open and try again.";
+    }, 180000);
+  }
+
   function showAfter(state) {
     const box = state.el.querySelector("[data-after]");
     const f = FACTS[state.min];
@@ -1336,10 +1425,23 @@
       : '<div class="fact"><div style="font-weight:800">' + (isEl ? "Ο χρόνος που διάλεξες" : "Your chosen focus") + '</div>' +
         '<div style="margin-top:6px">' + (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά συγκέντρωσης στον δικό σου ρυθμό." : "You completed " + state.min + " minutes of focus at your own pace.") + '</div></div>';
     box.innerHTML = finishShareHtml(state.min) + factBlock +
+      '<section class="focus-diary-prompt" data-focus-diary-prompt>' +
+        '<div class="focus-diary-copy"><span class="focus-diary-kicker">' + (isEl ? "Η ΣΥΝΕΔΡΙΑ ΣΟΥ" : "YOUR SESSION") + '</span><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
+        '<p>' + (isEl ? "Κράτησε τον στόχο και μια σύντομη σκέψη από αυτή τη συνεδρία στο ιδιωτικό σου ημερολόγιο." : "Keep your intention and a short reflection from this session in your private diary.") + '</p></div>' +
+        '<label for="focus-diary-reflection-' + state.min + '">' + (isEl ? "Πώς πήγε;" : "How did it go?") + '</label>' +
+        '<textarea id="focus-diary-reflection-' + state.min + '" data-diary-reflection maxlength="1200" rows="3" placeholder="' + (isEl ? "Μια σύντομη ανασκόπηση (προαιρετικά)…" : "A quick reflection (optional)…") + '"></textarea>' +
+        '<button type="button" class="btn btn-primary focus-diary-save" data-save-diary><span aria-hidden="true">↗</span>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</button>' +
+        '<p class="focus-diary-status" data-diary-status role="status" aria-live="polite"></p>' +
+      '</section>' +
       '<div style="font-weight:800;margin-top:14px">' + (isEl ? "Τι σε απέσπασε;" : "What distracted you?") + '</div>' +
       '<div class="chips">' + DISTRACTIONS.map(function (d) {
         return '<button type="button" data-word="' + d[0] + '">' + (isEl ? d[1] : d[2]) + '</button>';
       }).join("") + '</div><div class="saved" data-saved></div>';
+    const diaryButton = box.querySelector("[data-save-diary]");
+    if (diaryButton) diaryButton.addEventListener("click", function () {
+      const reflection = (box.querySelector("[data-diary-reflection]").value || "").trim().slice(0, 1200);
+      openFocusDiary(state, reflection, box.querySelector("[data-diary-status]"), diaryButton);
+    });
     box.querySelectorAll("[data-word]").forEach(function (b) {
       b.addEventListener("click", function () {
         const p = loadProgress(), k = fmtKey(new Date());

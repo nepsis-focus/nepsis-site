@@ -2,10 +2,24 @@
    It replaces the old bottom dock and the per-page menu drawers.
    window.NepsisDock.setRunning(key, on) still works, so timers can mark a section as running. */
 (() => {
+  // Resolve shared assets from the site root so clean URLs and GitHub Pages work.
+  const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
+
+  // Load the PWA layer from this shared entry point, so all Nepsis sections
+  // receive the same install prompt and offline registration without per-page code.
+  if (!window.__nepsisPwaLoaderStarted) {
+    window.__nepsisPwaLoaderStarted = true;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      window.__nepsisDeferredInstallPrompt = event;
+    });
+    const pwaScript = document.createElement("script");
+    pwaScript.src = new URL("assets/js/pwa-install.js", SITE_ROOT).href;
+    pwaScript.async = true;
+    document.head.appendChild(pwaScript);
+  }
   if (window.NepsisDock) return;
 
-  // Resolve links from the site root so nested pages use the same destinations.
-  const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   const ROOT_PATH = SITE_ROOT.pathname;
   const pageOf = (url) => {
     const rel = url.pathname.startsWith(ROOT_PATH) ? url.pathname.slice(ROOT_PATH.length) : url.pathname.replace(/^\/+/, "");
