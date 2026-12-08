@@ -43,15 +43,16 @@ window.addEventListener("message",async event=>{
   entries=entries.concat(entry);
   try{
     await persist();
-    render();
-    armAutoLock();
-    event.source.postMessage({type:"nepsis-diary-saved",requestId,entryId:entry.id},event.origin);
-    const message=$("entryMessage");
-    if(message)message.textContent=isEl?"Η συνεδρία εστίασης προστέθηκε στο ημερολόγιο.":"Focus session added to your diary.";
   }catch(error){
     entries=previous;
     try{event.source.postMessage({type:"nepsis-diary-save-error",requestId},event.origin)}catch(e){}
+    return;
   }
+  render();
+  armAutoLock();
+  const message=$("entryMessage");
+  if(message)message.textContent=isEl?"Η συνεδρία εστίασης προστέθηκε στο ημερολόγιο.":"Focus session added to your diary.";
+  try{event.source.postMessage({type:"nepsis-diary-saved",requestId,entryId:entry.id},event.origin)}catch(e){}
 });
 function currentDraft(){return{id:editing,date:$("entryDate").value||today(),title:$("entryTitle").value,body:$("entryBody").value}}
 function dropDraft(){draftRevision++;if(draftTimer){clearTimeout(draftTimer);draftTimer=null}try{localStorage.removeItem(DRAFT_STORE)}catch(e){}}
