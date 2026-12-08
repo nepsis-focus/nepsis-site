@@ -115,7 +115,14 @@ function summarize(days) {
   }
   const next =
     STAGES.find((stage) => stage.min > today) || STAGES[STAGES.length - 1];
-  return { today, streak, next };
+  const week = [];
+  for (let offset = 6; offset >= 0; offset -= 1) {
+    const day = new Date();
+    day.setDate(day.getDate() - offset);
+    week.push({ date: day, minutes: minutesOn(dateKey(day)) });
+  }
+  const weekTotal = week.reduce((sum, day) => sum + day.minutes, 0);
+  return { today, streak, next, week, weekTotal };
 }
 
 function HomeIsland() {
@@ -172,6 +179,8 @@ function HomeIsland() {
           next: "επόμενο στάδιο",
           goal: "από τον στόχο των 60 λεπτών",
           cta: "Ξεκίνα το στάδιο",
+          week: "λεπτά τις τελευταίες 7 μέρες",
+          weekEmpty: "Η εβδομάδα σου ξεκινά με την πρώτη συνεδρία.",
         }
       : {
           eyebrow: "YOUR DAY ON NEPSIS",
@@ -184,6 +193,8 @@ function HomeIsland() {
           next: "next stage",
           goal: "of the 60-minute goal",
           cta: "Start this stage",
+          week: "minutes in the last 7 days",
+          weekEmpty: "Your week starts with the first session.",
         };
   const goalPercent = Math.min(100, Math.round((summary.today / 60) * 100));
 
@@ -211,6 +222,41 @@ function HomeIsland() {
             {t.next} · {summary.next[lang]}
           </span>
         </div>
+      </div>
+      <div className="np-island-week np-island-blur-fade" style={{ animationDelay: "280ms" }}>
+        <div className="np-island-week-head">
+          <NumberTicker value={summary.weekTotal} />
+          <span>{t.week}</span>
+        </div>
+        {summary.weekTotal > 0 ? (
+          <div className="np-island-week-bars" aria-hidden="true">
+            {summary.week.map((day, index) => (
+              <span key={index} className="np-island-week-col">
+                <span
+                  className="np-island-week-bar"
+                  style={{
+                    height:
+                      Math.max(
+                        6,
+                        Math.round(
+                          (day.minutes /
+                            Math.max(1, ...summary.week.map((d) => d.minutes))) *
+                            100
+                        )
+                      ) + "%",
+                  }}
+                />
+                <span className="np-island-week-day">
+                  {day.date.toLocaleDateString(lang === "el" ? "el-GR" : "en-GB", {
+                    weekday: "narrow",
+                  })}
+                </span>
+              </span>
+            ))}
+          </div>
+        ) : (
+          <p className="np-island-note">{t.weekEmpty}</p>
+        )}
       </div>
       <div
         className="np-island-goal np-island-blur-fade"
@@ -338,6 +384,7 @@ function PracticeIsland() {
           choose: "Διάλεξε διάρκεια",
           running: "Η συνεδρία τρέχει. Μείνε σε αυτό που κάνεις.",
           idle: "Διάλεξε στάδιο και πάτα έναρξη όταν είσαι έτοιμος ή έτοιμη.",
+          done: "της συνεδρίας ολοκληρώθηκε",
           minutes: "λεπτά",
         }
       : {
@@ -345,6 +392,7 @@ function PracticeIsland() {
           choose: "Choose a duration",
           running: "Your session is running. Stay with what you are doing.",
           idle: "Pick a stage and press start when you are ready.",
+          done: "of the session complete",
           minutes: "minutes",
         };
 
@@ -407,6 +455,9 @@ function PracticeIsland() {
           <p className="np-island-note">
             {state.running ? t.running : t.idle}
           </p>
+          <span className="np-island-progress-chip">
+            {Math.round((1 - state.fraction) * 100)}% {t.done}
+          </span>
         </div>
         <div
           className="np-island-tabs"

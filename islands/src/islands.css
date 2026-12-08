@@ -264,3 +264,70 @@
     transition: none;
   }
 }
+
+/* Weekly live widget (real local progress, last 7 days) */
+.np-island-week {
+  border-top: 1px solid var(--np-border, #ede4d8);
+  padding-top: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.np-island-week-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.np-island-week-head > span:last-child {
+  color: var(--np-muted, #6e655c);
+  font-weight: 700;
+}
+.np-island-week-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 72px;
+}
+.np-island-week-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 100%;
+  width: 22px;
+}
+.np-island-week-bar {
+  display: block;
+  width: 100%;
+  min-height: 6px;
+  border-radius: 6px 6px 3px 3px;
+  background: var(--np-accent-ink, #b8501a);
+  opacity: 0.88;
+  transition: height 0.7s ease-out;
+}
+.np-island-week-day {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--np-muted, #6e655c);
+  text-transform: uppercase;
+}
+.np-island-progress-chip {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--np-surface-muted, #f7f0e6);
+  border: 1px solid var(--np-border, #ede4d8);
+  color: var(--np-muted, #6e655c);
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-island-week-bar {
+    transition: none;
+  }
+}
