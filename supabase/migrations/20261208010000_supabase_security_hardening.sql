@@ -37,7 +37,7 @@ ALTER POLICY "community team members: members read"
 ALTER POLICY "community messages: members read, hide blocked senders"
   ON public.community_messages
   USING (
-    private.community_is_member(team_id, (SELECT auth.uid()))
+    private.community_is_member(team_id)
     AND NOT EXISTS (
       SELECT 1
       FROM public.community_blocks AS b
