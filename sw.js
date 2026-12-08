@@ -1,6 +1,6 @@
 ﻿// Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v47';
+const CACHE_VERSION = 'nepsis-v48';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -57,6 +57,10 @@ const CORE_ASSETS = [
   asset('assets/js/pwa-install.js'),
   asset('assets/js/aria-lang.js'),
   asset('assets/js/site-preferences.js'),
+  // Ambient soundscapes and the homepage completion chime are generated with Web Audio;
+  // cache their code so these local sounds remain available without a network connection.
+  asset('assets/js/ambient-sounds.js'),
+  asset('assets/js/pages/hero-mini-timer.js'),
   asset('assets/js/site-config.js'),
   asset('assets/js/coach-config.js'),
   asset('assets/js/google-oauth.js'),
