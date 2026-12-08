@@ -202,7 +202,6 @@ body.community-page > header { background: var(--cm-bg) !important; }
 .cm-btn { border-radius:999px; }
 .cm-app .card, .community-page .card { border-radius:22px; }
 body.community-page header #communityAccountBtn, body.community-page header a.account-btn { background:var(--cm-accent) !important; color:#fff !important; border-radius:999px; }
-body.community-page .logo .dot { background:#F08A24 !important; }
 @media (max-width: 520px) { .cm-hero { padding:22px 18px 18px; border-radius:22px; } .cm-hero__art { display:none; } }
 body.community-page header.cm-hero { background:var(--nx-community, #FBE1DC) !important; border:0 !important; }
 body.community-page header.cm-hero > * { background:transparent !important; }

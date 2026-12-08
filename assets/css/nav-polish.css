@@ -80,7 +80,7 @@ body:not(.coach-page) .nepsis-menu-scrim.open { z-index: 1001; }
   font-size: 1.25rem; font-weight: 900; letter-spacing: -.045em; color: var(--fg, #3A2418);
   animation: none;
 }
-.nav-drawer-brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--orange, #F0702A); box-shadow: none; }
+.nav-drawer-brand .dot { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: url("../brand/nepsis-mark.svg") center/cover no-repeat; box-shadow: 0 2px 8px rgba(55, 35, 22, .22); }
 #drawer.drawer .nav-drawer-head .close {
   display: grid; place-items: center; align-self: center;
   position: static; margin: 0;

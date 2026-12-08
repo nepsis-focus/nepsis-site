@@ -56,7 +56,7 @@ body.wp > header, body.wp header.top, body.wp header.coach-header, body.wp > .wr
   background: color-mix(in srgb, var(--wp-paper) 90%, transparent) !important;
   border-bottom: 1px solid var(--wp-line) !important;
 }
-body.wp :is(.logo, .wordmark) :is(.dot, .wordmark__mark) { background: var(--wp-sun) ; border-radius: 50%; box-shadow: 0 0 0 4px rgba(240, 138, 36, .16); }
+body.wp :is(.logo, .wordmark) :is(.dot, .wordmark__mark) { border-radius: 50%; box-shadow: 0 2px 8px rgba(55, 35, 22, .22); }
 body.wp footer { background: transparent ; border-top: 1px solid var(--wp-line) ; color: var(--wp-muted); }
 
 /* ---------- Page head, home style ---------- */
