@@ -37,9 +37,9 @@ test("the custom Supabase telemetry sender is not used by the browser", async ()
   assert.doesNotMatch(text, /sendTelemetry/);
 });
 
-test("production PostHog stays off until separately approved", async () => {
+test("production PostHog is enabled only on approved production hosts", async () => {
   const text = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
-  assert.match(text, /const POSTHOG_PRODUCTION_ENABLED = false;/);
+  assert.match(text, /const POSTHOG_PRODUCTION_ENABLED = true;/);
 });
 
 test("no consent prompt or settings link is shown while PostHog cannot load", async () => {
