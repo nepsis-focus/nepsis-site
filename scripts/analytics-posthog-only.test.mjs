@@ -61,5 +61,5 @@ test("focus timer and quiz emit privacy-safe PostHog events", async () => {
   for (const event of ["stage_selected", "timer_started", "timer_paused", "timer_resumed", "session_completed", "quiz_started", "quiz_completed"]) {
     assert.match(text, new RegExp('track\\("' + event + '"'));
   }
-  assert.doesNotMatch(text, /track\\(["'](?:diary|search|quiz_answer)/i);
+  assert.doesNotMatch(text, /track\(["'](?:diary|search|quiz_answer)/i);
 });
