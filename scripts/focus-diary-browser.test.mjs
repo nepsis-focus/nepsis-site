@@ -5,6 +5,9 @@ const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, ""
 const browser = await chromium.launch({ headless: true });
 const intention = "Focus intention browser check 7F3A";
 const reflection = "Focus reflection browser check 9B2C";
+const existingTitle = "Existing diary entry preservation check";
+const existingBody = "Keep this earlier private note unchanged.";
+const passphrase = "x".repeat(16);
 const actions = [];
 
 try {
@@ -13,9 +16,25 @@ try {
     isMobile: true,
     hasTouch: true
   });
+  await context.addInitScript(() => {
+    try { localStorage.setItem("nepsis-analytics-consent-v1", "denied"); } catch (error) {}
+  });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+
+  // Create a pre-existing encrypted diary entry first, then navigate away so the diary locks.
+  await page.goto(base + "/diary.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#setupForm").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#newPass").fill(passphrase);
+  await page.locator("#confirmPass").fill(passphrase);
+  await page.locator("#setupForm button[type=submit]").click();
+  await page.locator("#diaryApp").waitFor({ state: "visible", timeout: 15000 });
+  await page.locator("#entryDate").fill(new Date().toISOString().slice(0, 10));
+  await page.locator("#entryTitle").fill(existingTitle);
+  await page.locator("#entryBody").fill(existingBody);
+  await page.locator("#entryForm button[type=submit]").click();
+  await page.locator("#entriesList .entry").filter({ hasText: existingTitle }).waitFor({ state: "visible", timeout: 10000 });
 
   await page.route("**/functions/v1/focus-timer", async route => {
     if (route.request().method() === "OPTIONS") {
@@ -44,11 +63,9 @@ try {
     });
   });
 
+  // Leaving the diary page locks its in-memory key; the encrypted local record remains.
   await page.goto(base + "/practice.html#stage-5", { waitUntil: "domcontentloaded" });
   await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
-  const reject = page.getByRole("button", { name: /reject|απόρριψη/i });
-  if (await reject.isVisible().catch(() => false)) await reject.click();
-
   const choice = page.locator("#stagePicker .stage-picker__button").filter({ hasText: "5" }).first();
   if (await choice.count()) await choice.click();
   const stage = page.locator("#stage-5");
@@ -86,20 +103,18 @@ try {
     }
   });
   await diary.waitForLoadState("domcontentloaded");
-  await diary.locator("#setupForm").waitFor({ state: "visible", timeout: 10000 });
-
-  const passphrase = "x".repeat(16);
-  await diary.locator("#newPass").fill(passphrase);
-  await diary.locator("#confirmPass").fill(passphrase);
-  await diary.locator("#setupForm button[type=submit]").click();
+  await diary.locator("#unlockForm").waitFor({ state: "visible", timeout: 10000 });
+  await diary.locator("#unlockPass").fill(passphrase);
+  await diary.locator("#unlockForm button[type=submit]").click();
 
   await diary.locator("#diaryApp").waitFor({ state: "visible", timeout: 15000 });
   await page.getByText(/αποθηκεύτηκε με ασφάλεια|securely saved to your diary/i).waitFor({ state: "visible", timeout: 15000 });
-  const entry = diary.locator("#entriesList .entry").first();
+  const entry = diary.locator("#entriesList .entry").filter({ hasText: intention }).first();
   await entry.waitFor({ state: "visible", timeout: 10000 });
   const entryText = await entry.innerText();
-  assert.ok(entryText.includes(intention), "diary entry should include the focus intention");
   assert.ok(entryText.includes(reflection), "diary entry should include the reflection");
+  assert.equal(await diary.locator("#entriesList .entry").count(), 2, "the focus entry should append without replacing existing diary entries");
+  assert.ok(await diary.locator("#entriesList .entry").filter({ hasText: existingTitle }).count(), "the earlier diary entry should remain intact");
 
   const encrypted = await diary.evaluate(() => localStorage.getItem("nepsis-diary-encrypted-v1"));
   assert.ok(encrypted, "diary should persist its encrypted vault");
