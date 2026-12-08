@@ -1416,11 +1416,11 @@
         '<div style="margin-top:6px">' + (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά συγκέντρωσης στον δικό σου ρυθμό." : "You completed " + state.min + " minutes of focus at your own pace.") + '</div></div>';
     box.innerHTML = finishShareHtml(state.min) + factBlock +
       '<section class="focus-diary-prompt" data-focus-diary-prompt>' +
-        '<div class="focus-diary-copy"><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
+        '<div class="focus-diary-copy"><span class="focus-diary-kicker">' + (isEl ? "Η ΣΥΝΕΔΡΙΑ ΣΟΥ" : "YOUR SESSION") + '</span><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
         '<p>' + (isEl ? "Κράτησε τον στόχο και μια σύντομη σκέψη από αυτή τη συνεδρία στο ιδιωτικό σου ημερολόγιο." : "Keep your intention and a short reflection from this session in your private diary.") + '</p></div>' +
         '<label for="focus-diary-reflection-' + state.min + '">' + (isEl ? "Πώς πήγε;" : "How did it go?") + '</label>' +
         '<textarea id="focus-diary-reflection-' + state.min + '" data-diary-reflection maxlength="1200" rows="3" placeholder="' + (isEl ? "Μια σύντομη ανασκόπηση (προαιρετικά)…" : "A quick reflection (optional)…") + '"></textarea>' +
-        '<button type="button" class="btn btn-primary" data-save-diary>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</button>' +
+        '<button type="button" class="btn btn-primary focus-diary-save" data-save-diary><span aria-hidden="true">↗</span>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</button>' +
         '<p class="focus-diary-status" data-diary-status role="status" aria-live="polite"></p>' +
       '</section>' +
       '<div style="font-weight:800;margin-top:14px">' + (isEl ? "Τι σε απέσπασε;" : "What distracted you?") + '</div>' +
