@@ -1416,7 +1416,7 @@
         '<div style="margin-top:6px">' + (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά συγκέντρωσης στον δικό σου ρυθμό." : "You completed " + state.min + " minutes of focus at your own pace.") + '</div></div>';
     box.innerHTML = finishShareHtml(state.min) + factBlock +
       '<section class="focus-diary-prompt" data-focus-diary-prompt>' +
-        '<div class="focus-diary-copy"><strong>' + (isEl ? "Save to diary" : "Save to diary") + '</strong>' +
+        '<div class="focus-diary-copy"><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
         '<p>' + (isEl ? "Κράτησε τον στόχο και μια σύντομη σκέψη από αυτή τη συνεδρία στο ιδιωτικό σου ημερολόγιο." : "Keep your intention and a short reflection from this session in your private diary.") + '</p></div>' +
         '<label for="focus-diary-reflection-' + state.min + '">' + (isEl ? "Πώς πήγε;" : "How did it go?") + '</label>' +
         '<textarea id="focus-diary-reflection-' + state.min + '" data-diary-reflection maxlength="1200" rows="3" placeholder="' + (isEl ? "Μια σύντομη ανασκόπηση (προαιρετικά)…" : "A quick reflection (optional)…") + '"></textarea>' +
