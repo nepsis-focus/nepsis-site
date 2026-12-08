@@ -43,12 +43,14 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v47");
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v48");
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
       await cache.match(new URL("assets/css/theme.css", location.href)) &&
-      await cache.match(new URL("desktop/ui/fonts/nunito.woff2", location.href))
+      await cache.match(new URL("desktop/ui/fonts/nunito.woff2", location.href)) &&
+      await cache.match(new URL("assets/js/ambient-sounds.js", location.href)) &&
+      await cache.match(new URL("assets/js/pages/hero-mini-timer.js", location.href))
     );
   }, { timeout: 20000 });
   const installPrompt = page.locator(".np-install-prompt");
