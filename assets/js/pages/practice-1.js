@@ -1722,6 +1722,7 @@
       o: [["Όχι ακόμα", "Not yet", 0], ["Μερικές φορές", "Sometimes", 1], ["Ναι, συχνά", "Yes, often", 2]] }
   ];
   let quizAns = [];
+  let quizCompletionTracked = false;
   function buildQuiz() {
     const el = $("quiz");
     if (!el) return;
@@ -1749,7 +1750,8 @@
         quizAns[Number(b.dataset.q)] = Number(b.dataset.o);
         if (window.nepsisAnalytics) {
           if (isFirstAnswer) window.nepsisAnalytics.track("quiz_started", { section: "practice_quiz" });
-          if (quizAns.length === QUIZ.length && quizAns.every(function (value) { return value !== undefined; })) {
+          if (!quizCompletionTracked && quizAns.length === QUIZ.length && quizAns.every(function (value) { return value !== undefined; })) {
+            quizCompletionTracked = true;
             const score = quizAns.reduce(function (sum, answer, index) { return sum + QUIZ[index].o[answer][2]; }, 0);
             const recommendedStage = score <= 1 ? 5 : score === 2 ? 10 : score === 3 ? 25 : score === 4 ? 45 : 60;
             window.nepsisAnalytics.track("quiz_completed", { stage: recommendedStage, section: "practice_quiz" });
