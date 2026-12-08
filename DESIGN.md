@@ -52,6 +52,11 @@ used on cards and panels. `--np-modal-shadow` is used on dialogs.
 - **Header**: solid white, translucent with blur where supported.
 - **Focus**: 2px copper outline on all interactive elements.
 - **Touch targets**: at most 480px wide, header controls are at least 44px.
+- **Button polish** (`assets/css/polish.css`, loaded last on every page):
+  one pill radius, hover lift, press scale, disabled and focus states for
+  every button family, plus the header sign-in pill, segmented language
+  toggle, coach send button and input focus ring. Page CSS keeps layout;
+  polish only unifies control look and reaction.
 
 ## Motion
 

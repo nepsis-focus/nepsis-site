@@ -1,0 +1,290 @@
+/* Nepsis design polish — one button/interaction system for every page.
+   Loaded last on purpose: page styles keep their layout, this file only
+   unifies how controls look and react (hover lift, press, focus, disabled).
+   Tokens come from theme.css («Ζεστό Φως»); no new colours are introduced.
+   Ideas adapted from the researched component libraries (Animate UI /
+   Motion Primitives press + sliding states, Uiverse tactile buttons),
+   re-skinned to copper-on-paper. */
+
+:root {
+  --np-btn-radius: 999px;
+  --np-btn-shadow: 0 10px 22px -12px rgba(126, 45, 10, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+  --np-btn-shadow-hover: 0 16px 30px -14px rgba(126, 45, 10, .6), inset 0 1px 0 rgba(255, 255, 255, .35);
+  --np-btn-shadow-press: 0 4px 10px -6px rgba(126, 45, 10, .55), inset 0 1px 0 rgba(255, 255, 255, .2);
+  --np-soft-shadow: 0 6px 16px -12px rgba(55, 35, 22, .45);
+  --np-soft-shadow-hover: 0 12px 24px -14px rgba(55, 35, 22, .5);
+  --np-press: translateY(1px) scale(.975);
+  --np-lift: translateY(-2px);
+  --np-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Shared control behaviour ---------- */
+:is(.btn, .btn-primary, .btn-ghost, .primary, .secondary, .tool-button,
+    .coach-btn, .button, .mini-button, .cm-btn, .fr-button, .wh-btn,
+    .cc-send, .cc-launcher, .acc-btn, .account-btn, #accBtn, #accountBtn,
+    #communityAccountBtn, .menu-btn, .menu-button, .nepsis-menu-button,
+    .filter, .course-focus-tab, .nepsis-dialog-actions button) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform .18s var(--np-ease), box-shadow .18s var(--np-ease),
+    background-color .18s ease, border-color .18s ease, color .18s ease,
+    filter .18s ease, opacity .18s ease;
+}
+:is(.btn, .btn-primary, .primary, .tool-button, .coach-btn, .button,
+    .cm-btn, .fr-button, .wh-btn, .cc-send):not(:disabled):active,
+:is(.btn-ghost, .secondary, .mini-button, .acc-btn, .account-btn,
+    #accBtn, #accountBtn, #communityAccountBtn, .menu-btn, .menu-button,
+    .nepsis-menu-button, .filter, .course-focus-tab):not(:disabled):active {
+  transform: var(--np-press);
+}
+:is(button, .btn, .primary, .secondary, .tool-button, .coach-btn, .button,
+    .cm-btn, .fr-button, .wh-btn, .cc-send):disabled,
+:is(.btn, .button, .cm-btn, .fr-button)[aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: saturate(.6);
+}
+
+/* ---------- Primary: copper fill, tactile depth ---------- */
+:is(.btn-primary, .primary, .tool-button, .button--primary, .cm-btn--accent,
+    .fr-button--primary, .wh-btn:not(.wh-btn--ghost),
+    .coach-btn:not(.coach-btn-secondary), .cc-send) {
+  border-radius: var(--np-btn-radius);
+  box-shadow: var(--np-btn-shadow);
+  font-weight: 850;
+  letter-spacing: -.01em;
+}
+:is(.btn-primary, .primary, .tool-button, .button--primary, .cm-btn--accent,
+    .fr-button--primary, .wh-btn:not(.wh-btn--ghost),
+    .coach-btn:not(.coach-btn-secondary), .cc-send):not(:disabled):hover {
+  transform: var(--np-lift);
+  box-shadow: var(--np-btn-shadow-hover);
+  filter: brightness(1.03);
+}
+:is(.btn-primary, .primary, .tool-button, .button--primary, .cm-btn--accent,
+    .fr-button--primary, .wh-btn:not(.wh-btn--ghost),
+    .coach-btn:not(.coach-btn-secondary), .cc-send):not(:disabled):active {
+  box-shadow: var(--np-btn-shadow-press);
+  filter: brightness(.97);
+}
+/* Whop purchase buttons keep their reserved orange + dark text. */
+.wp-btn--whop {
+  border-radius: var(--np-btn-radius);
+  box-shadow: 0 10px 22px -12px rgba(146, 90, 6, .65), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.wp-btn--whop:not(:disabled):hover { transform: var(--np-lift); filter: brightness(1.04); }
+.wp-btn--whop:not(:disabled):active { transform: var(--np-press); }
+
+/* ---------- Secondary / ghost: warm paper outline ---------- */
+:is(.btn-ghost, .secondary, .button--secondary, .coach-btn-secondary,
+    .cm-btn--ghost, .fr-button--soft, .wh-btn--ghost, .mini-button) {
+  border-radius: var(--np-btn-radius);
+  box-shadow: var(--np-soft-shadow);
+  font-weight: 800;
+}
+:is(.btn-ghost, .secondary, .button--secondary, .coach-btn-secondary,
+    .cm-btn--ghost, .fr-button--soft, .wh-btn--ghost,
+    .mini-button):not(:disabled):hover {
+  transform: var(--np-lift);
+  border-color: var(--np-accent-border, rgba(240, 112, 42, .38));
+  background-color: var(--np-accent-soft, rgba(240, 112, 42, .12));
+  box-shadow: var(--np-soft-shadow-hover);
+}
+:is(.btn-ghost, .secondary, .button--secondary, .coach-btn-secondary,
+    .cm-btn--ghost, .fr-button--soft, .wh-btn--ghost,
+    .mini-button):not(:disabled):active { box-shadow: var(--np-soft-shadow); }
+
+/* Plain .btn / .button without a variant still get the pill + press feel. */
+:is(.btn, .button, .cm-btn, .fr-button) { border-radius: var(--np-btn-radius); }
+
+/* ---------- Header: sign-in (top right) + language + menu ---------- */
+/* The homepage #accBtn had no styling at all — a bare text link next to
+   pill controls. Give every sign-in control the same finished pill. */
+@media (min-width: 768px) {
+  html body header :is(#accBtn, #accountBtn, #communityAccountBtn, .acc-btn, .account-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1.5px solid var(--np-border, #EDE4D8);
+    border-radius: var(--np-btn-radius);
+    background: var(--np-surface, #fff);
+    color: var(--np-accent-ink, #B8501A);
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 850;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--np-soft-shadow);
+    cursor: pointer;
+  }
+  html body header :is(#accBtn, #accountBtn, #communityAccountBtn, .acc-btn, .account-btn):hover {
+    transform: var(--np-lift);
+    border-color: var(--np-accent-border, rgba(240, 112, 42, .38));
+    background: var(--np-accent-soft, rgba(240, 112, 42, .12));
+    box-shadow: var(--np-soft-shadow-hover);
+  }
+  html body header :is(#accBtn, #accountBtn, #communityAccountBtn, .acc-btn, .account-btn):active {
+    transform: var(--np-press);
+    box-shadow: var(--np-soft-shadow);
+  }
+  /* Signed-in state reads as a calm confirmation, not an alert. */
+  html body header :is(#accBtn, #accountBtn)[data-nepsis-signed-in="true"] {
+    border-color: rgba(78, 143, 107, .45);
+    color: #35684a;
+    background: rgba(78, 143, 107, .1);
+  }
+}
+html body :is(.site-header__actions, .head-right, .headright, .controls, .top-actions, .coach-controls) {
+  align-items: center;
+  gap: 10px;
+}
+/* Language toggle: one segmented pill instead of loose text buttons. */
+html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--np-border, #EDE4D8);
+  border-radius: var(--np-btn-radius);
+  background: var(--np-surface-muted, #F7F0E6);
+}
+html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button {
+  border: 0 !important;
+  border-radius: var(--np-btn-radius) !important;
+  background: transparent;
+  color: var(--np-muted, #6E655C);
+  font-weight: 850;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, transform .18s var(--np-ease), box-shadow .18s ease;
+}
+html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button:hover {
+  color: var(--np-text, #25211E);
+}
+html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button:active {
+  transform: scale(.94);
+}
+html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button.active,
+html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button[aria-pressed="true"] {
+  background: var(--np-surface, #fff);
+  color: var(--np-accent-ink, #B8501A);
+  box-shadow: 0 2px 8px -3px rgba(55, 35, 22, .35);
+}
+/* Menu buttons match the other header pills. */
+html body :is(.menu-btn, .menu-button, .nepsis-menu-button) {
+  border: 1.5px solid var(--np-border, #EDE4D8);
+  background: var(--np-surface, #fff);
+  box-shadow: var(--np-soft-shadow);
+  cursor: pointer;
+}
+html body :is(.menu-btn, .menu-button, .nepsis-menu-button):hover {
+  border-color: var(--np-accent-border, rgba(240, 112, 42, .38));
+  background: var(--np-accent-soft, rgba(240, 112, 42, .12));
+  transform: var(--np-lift);
+  box-shadow: var(--np-soft-shadow-hover);
+}
+html body :is(.menu-btn, .menu-button, .nepsis-menu-button):active { transform: var(--np-press); }
+
+/* ---------- Coach send + launcher ---------- */
+.cc-send {
+  min-height: 46px;
+  padding: 0 20px;
+  background: var(--np-accent-ink, #B8501A);
+  color: #fff;
+  font-size: .95rem;
+}
+.cc-send:not(:disabled):hover { background: #a34726; }
+.cc-send:disabled { background: var(--np-accent-ink, #B8501A); }
+.cc-launcher:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 20px 34px -16px rgba(126, 45, 10, .8); }
+.cc-launcher:not(:disabled):active { transform: var(--np-press); }
+.cc-close { transition: transform .18s var(--np-ease), background-color .18s ease, border-color .18s ease; cursor: pointer; }
+.cc-close:hover { background: var(--np-accent-soft, rgba(240, 112, 42, .12)); border-color: var(--np-accent-border, rgba(240, 112, 42, .38)); transform: rotate(90deg); }
+.cc-close:active { transform: rotate(90deg) scale(.92); }
+#coachSend { min-height: 48px; padding-inline: 26px; }
+
+/* ---------- Chips, filters, tabs ---------- */
+:is(.filter, .course-focus-tab) {
+  border-radius: var(--np-btn-radius);
+  font-weight: 800;
+  cursor: pointer;
+}
+:is(.filter, .course-focus-tab):not(:disabled):hover {
+  border-color: var(--np-accent-border, rgba(240, 112, 42, .38));
+  background-color: var(--np-accent-soft, rgba(240, 112, 42, .12));
+}
+:is(.filter.active, .filter[aria-pressed="true"],
+    .course-focus-tab.active, .course-focus-tab[aria-selected="true"]) {
+  background: var(--np-accent-ink, #B8501A);
+  border-color: var(--np-accent-ink, #B8501A);
+  color: #fff;
+  box-shadow: var(--np-btn-shadow);
+}
+
+/* ---------- Inputs ---------- */
+html body :is(input[type="text"], input[type="email"], input[type="password"],
+    input[type="search"], input[type="number"], textarea, select, .cc-input) {
+  border-radius: 14px;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+html body :is(input[type="text"], input[type="email"], input[type="password"],
+    input[type="search"], input[type="number"], textarea, select, .cc-input):focus {
+  border-color: var(--np-accent-ink, #B8501A);
+  box-shadow: 0 0 0 4px var(--np-accent-soft, rgba(240, 112, 42, .12));
+  outline: none;
+}
+
+/* ---------- Cards & links: quiet consistency ---------- */
+a:is(.card, .stage-card, .tool-panel) {
+  transition: transform .22s var(--np-ease), box-shadow .22s var(--np-ease), border-color .22s ease;
+}
+a:is(.card, .tool-panel):hover {
+  transform: translateY(-3px);
+  border-color: var(--np-accent-border, rgba(240, 112, 42, .38));
+  box-shadow: 0 22px 44px -30px rgba(126, 45, 10, .45);
+}
+a:is(.card, .stage-card, .tool-panel):active { transform: translateY(-1px) scale(.995); }
+::selection { background: rgba(240, 112, 42, .28); color: var(--np-text, #25211E); }
+html body footer a { text-underline-offset: 3px; }
+
+/* ---------- Touch targets & motion preferences ---------- */
+@media (max-width: 767px) {
+  :is(.btn, .btn-primary, .btn-ghost, .primary, .secondary, .tool-button,
+      .coach-btn, .button, .cm-btn, .fr-button, .wh-btn, .cc-send, #coachSend) {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .btn-primary, .btn-ghost, .primary, .secondary, .tool-button,
+      .coach-btn, .button, .mini-button, .cm-btn, .fr-button, .wh-btn,
+      .cc-send, .cc-launcher, .cc-close, .acc-btn, .account-btn, #accBtn,
+      #accountBtn, .menu-btn, .menu-button, .nepsis-menu-button, .filter,
+      .course-focus-tab) {
+    transition: none !important;
+  }
+  :is(.btn, .button, .coach-btn, .cc-send, .cc-launcher, .cc-close,
+      #accBtn, #accountBtn, .menu-btn, .menu-button):hover,
+  :is(.btn, .button, .coach-btn, .cc-send, .cc-launcher, .cc-close,
+      #accBtn, #accountBtn, .menu-btn, .menu-button):active {
+    transform: none !important;
+  }
+}
+
+/* Side dock controls react like every other button. */
+:is(.np-menu-toggle, .np-side__close, .np-start) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform .18s var(--np-ease), box-shadow .18s var(--np-ease),
+    background-color .18s ease, border-color .18s ease;
+}
+:is(.np-menu-toggle, .np-side__close, .np-start):not(:disabled):hover { transform: var(--np-lift); }
+:is(.np-menu-toggle, .np-side__close, .np-start):not(:disabled):active { transform: var(--np-press); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.np-menu-toggle, .np-side__close, .np-start) { transition: none !important; }
+  :is(.np-menu-toggle, .np-side__close, .np-start):hover,
+  :is(.np-menu-toggle, .np-side__close, .np-start):active { transform: none !important; }
+}

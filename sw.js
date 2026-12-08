@@ -63,6 +63,7 @@ const CORE_ASSETS = [
   asset('assets/js/pages/hero-mini-timer.js'),
   asset('assets/js/islands.js'),
   asset('assets/css/islands.css'),
+  asset('assets/css/polish.css'),
   asset('assets/js/site-config.js'),
   asset('assets/js/coach-config.js'),
   asset('assets/js/google-oauth.js'),
