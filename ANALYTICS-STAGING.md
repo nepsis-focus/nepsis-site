@@ -29,4 +29,4 @@ Allowed properties: `stage`, `duration`, `result`, `section`, and `item_id`. Val
 
 ## Event coverage note
 
-The event allowlist is a privacy boundary, not a guarantee that every listed event is currently emitted. Page views, sign-in starts, Whop upsell clicks, library searches and saved items are wired. The practice page also emits stage selection, timer start/pause/resume/completion, and quiz start/completion events. Calendar-open tracking remains to be added. Quiz answers and search terms are never sent; quiz completion sends only the recommended stage.
+The event allowlist is a privacy boundary, not a guarantee that every listed event is currently emitted. Page views, sign-in starts, Whop upsell clicks, library searches and saved items are wired. The practice page also emits stage selection, timer start/pause/resume/completion, and quiz start/completion events. Calendar-open tracking is wired from the practice progress links. Quiz answers and search terms are never sent; quiz completion sends only the recommended stage.
