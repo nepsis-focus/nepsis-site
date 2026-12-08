@@ -33,7 +33,7 @@ try{
  assert.ok(actions.includes("start")&&actions.includes("complete"));
  await prompt.locator("textarea[data-diary-reflection]").fill(reflection);
  const popupPromise=page.waitForEvent("popup"); await prompt.locator("[data-save-diary]").click();
- const diary=await popupPromise; diary.on("pageerror",e=>errors.push(e.message)); await diary.waitForLoadState("domcontentloaded");
+ const diary=await popupPromise; const diaryNetworkRequests=[]; diary.on("pageerror",e=>errors.push(e.message)); diary.on("request",request=>{if(/supabase\\.co\\/(?:rest|functions|auth)/i.test(request.url()))diaryNetworkRequests.push(request.url());}); await diary.waitForLoadState("domcontentloaded");
  await diary.locator("#setupForm").waitFor({state:"visible",timeout:10000});
  const pass="x".repeat(16);
  await diary.locator("#newPass").fill(pass); await diary.locator("#confirmPass").fill(pass);
