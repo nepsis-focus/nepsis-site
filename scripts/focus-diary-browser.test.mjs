@@ -75,9 +75,9 @@ try {
   await stage.waitFor({ state: "visible", timeout: 10000 });
 
   const input = stage.locator("[data-intention-input]");
-  await page.locator('.lang button[data-lang="en"]').first().click();
+  await page.locator('header.top .head-right > .lang button[data-lang="en"]').first().click();
   assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "What is your main focus for this session?", "intention label should localize to English");
-  await page.locator('.lang button[data-lang="el"]').first().click();
+  await page.locator('header.top .head-right > .lang button[data-lang="el"]').first().click();
   assert.equal(await input.isVisible(), true, "intention field should appear before the timer starts");
   assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "Ποιος είναι ο στόχος σου;", "intention label should localize to Greek");
   await input.fill(intention);
