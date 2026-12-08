@@ -54,7 +54,7 @@ test("Focus Rooms are discoverable and their assets are cached", () => {
   assert.match(dock, /href: "community\.html"/);
   assert.match(practicePage, /href="focus-rooms\.html"/);
   assert.match(navigation, /focus-rooms\.html/);
-  assert.match(serviceWorker, /nepsis-v50/);
+  assert.match(serviceWorker, /nepsis-v51/);
   assert.match(serviceWorker, /asset\('focus-rooms\.html'\)/);
   assert.match(serviceWorker, /asset\('assets\/js\/pages\/focus-rooms\.js'\)/);
   assert.match(serviceWorker, /asset\('assets\/css\/pages\/focus-rooms\.css'\)/);
