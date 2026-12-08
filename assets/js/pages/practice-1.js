@@ -535,6 +535,11 @@
       state.left = state.total;
       state.busy = false;
       state.verifying = false;
+      state.startedAt = null;
+      state.finishedAt = null;
+      state.intention = "";
+      const intentionInput = state.el.querySelector("[data-intention-input]");
+      if (intentionInput) intentionInput.value = "";
       state.el.classList.remove("is-complete", "is-running");
       draw(state);
       var msg = state.el.querySelector("[data-msg]");
