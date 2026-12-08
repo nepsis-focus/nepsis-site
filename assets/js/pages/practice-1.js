@@ -149,7 +149,8 @@
 
     card.querySelector("[data-start]").addEventListener("click", function () {
       if (state.busy) return;
-      if (state.running) pause(state);
+      if (state.finishedAt) resetStage(state);
+      else if (state.running) pause(state);
       else start(state);
       lastRanStage = s.min;
       renderParkReview();
@@ -1197,7 +1198,9 @@
         ? (currentLang === "el" ? "Έλεγχος…" : "Checking…")
         : st.running
           ? (currentLang === "el" ? "❚❚ Παύση" : "❚❚ Pause")
-          : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
+          : st.finishedAt
+            ? (currentLang === "el" ? "Νέα συνεδρία" : "New session")
+            : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
       var resetBtn = card.querySelector("[data-reset]");
       if (resetBtn) {
         resetBtn.hidden = !st.running;
