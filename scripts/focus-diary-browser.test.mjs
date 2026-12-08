@@ -129,14 +129,53 @@ try {
   assert.deepEqual(diaryNetworkRequests, [], "diary must not send private content to Supabase");
   assert.deepEqual(errors, [], "Practice and diary pages should not throw browser JavaScript errors");
 
+  await diary.close();
+  await page.bringToFront();
   await stage.locator("[data-start]").click();
   await input.waitFor({ state: "visible", timeout: 10000 });
   assert.equal(await input.inputValue(), "", "a new session should not inherit the previous intention");
   assert.equal(await live.isVisible(), false, "the previous intention should clear when starting a new session");
   assert.equal(await page.locator(".focus-diary-prompt").count(), 0, "the previous completion prompt should clear for the new session");
 
+  const secondIntention = "Second focus intention unlock check 4D8E";
+  const secondReflection = "Second focus reflection unlock check 6A1F";
+  await input.fill(secondIntention);
+  await stage.locator("[data-start]").click();
+  const secondPrompt = page.locator(".focus-diary-prompt");
+  await secondPrompt.waitFor({ state: "visible", timeout: 15000 });
+  await secondPrompt.locator("textarea[data-diary-reflection]").fill(secondReflection);
+
+  const secondPopupPromise = page.waitForEvent("popup");
+  await secondPrompt.locator("[data-save-diary]").click();
+  const secondDiary = await secondPopupPromise;
+  const secondDiaryNetworkRequests = [];
+  secondDiary.on("pageerror", error => errors.push(error.message));
+  secondDiary.on("request", request => {
+    const url = request.url();
+    if (url.includes("supabase.co/rest") || url.includes("supabase.co/functions") || url.includes("supabase.co/auth")) {
+      secondDiaryNetworkRequests.push(url);
+    }
+  });
+  await secondDiary.waitForLoadState("domcontentloaded");
+  await secondDiary.locator("#unlockForm").waitFor({ state: "visible", timeout: 10000 });
+  await secondDiary.locator("#unlockPass").fill(passphrase);
+  await secondDiary.locator("#unlockForm button[type=submit]").click();
+  await secondDiary.locator("#diaryApp").waitFor({ state: "visible", timeout: 15000 });
+  await page.getByText(/αποθηκεύτηκε με ασφάλεια|securely saved to your diary/i).waitFor({ state: "visible", timeout: 15000 });
+
+  const savedEntries = await secondDiary.locator("#entriesList .entry").allInnerTexts();
+  assert.equal(savedEntries.length, 2, "unlocking an existing diary should preserve the first entry and append the second");
+  assert.ok(savedEntries.some(value => value.includes(intention) && value.includes(reflection)), "the first focus entry should remain intact");
+  assert.ok(savedEntries.some(value => value.includes(secondIntention) && value.includes(secondReflection)), "the second focus entry should be appended after unlocking");
+  const secondEncrypted = await secondDiary.evaluate(() => localStorage.getItem("nepsis-diary-encrypted-v1"));
+  assert.ok(secondEncrypted, "the existing diary should remain encrypted after appending");
+  assert.ok(!secondEncrypted.includes(secondIntention), "the second intention must not appear in plaintext in localStorage");
+  assert.ok(!secondEncrypted.includes(secondReflection), "the second reflection must not appear in plaintext in localStorage");
+  assert.deepEqual(secondDiaryNetworkRequests, [], "unlocking and saving must not send private content to Supabase");
+  assert.deepEqual(errors, [], "Practice and diary pages should not throw browser JavaScript errors");
+
   await context.close();
-  console.log("Focus intention and encrypted diary handoff browser test passed.");
+  console.log("Focus intention and encrypted diary setup/unlock browser tests passed.");
 } finally {
   await browser.close();
 }
