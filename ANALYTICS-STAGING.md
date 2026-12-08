@@ -7,7 +7,7 @@
 - Production hosts are defined in `assets/js/site-config.js`: `nepsis-focus.github.io` and the Cloudflare Workers host `nepsis-site.nepsis-corp.workers.dev`. Every other hostname, including Cloudflare preview URLs and local development, is not production and never loads an analytics provider.
 - Production PostHog is enabled by `POSTHOG_PRODUCTION_ENABLED = true` for the two production hosts listed above. It loads only after the visitor chooses "Allow". "Reject" prevents loading. The settings link lets the visitor change the choice later.
 - Other hosts, including preview URLs and local development, never load PostHog.
-- Session recording and replay are disabled. Autocapture and automatic pageview capture are disabled; page views are sent explicitly with a page-name value only.
+- Session recording and replay are disabled. Autocapture and automatic pageview capture are disabled; the site sends PostHog's `$pageview` event explicitly with a sanitized URL containing only the origin and pathname (no query string or fragment), plus a separate `page_view` event with the page name.
 - Account identity is not sent to analytics. `setIdentity` and `clearIdentity` are no-ops.
 - Analytics never sends diary text, email, account IDs, profile values, search text, quiz answers or other free-text values.
 - Netlify is no longer used for the site. The Supabase Edge Functions still list Netlify preview origins in their CORS allowlists; those lists are not changed here because changing them needs an Edge Function deploy.
