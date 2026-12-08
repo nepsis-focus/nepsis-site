@@ -61,6 +61,8 @@ const CORE_ASSETS = [
   // cache their code so these local sounds remain available without a network connection.
   asset('assets/js/ambient-sounds.js'),
   asset('assets/js/pages/hero-mini-timer.js'),
+  asset('assets/js/islands.js'),
+  asset('assets/css/islands.css'),
   asset('assets/js/site-config.js'),
   asset('assets/js/coach-config.js'),
   asset('assets/js/google-oauth.js'),

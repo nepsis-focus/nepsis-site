@@ -1,0 +1,266 @@
+/* Tailwind v4 utilities only, prefixed np: and with no preflight, so the
+   islands can never reset or restyle the existing static site. */
+@import "tailwindcss/theme.css" layer(theme) prefix(np);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(np);
+@source "./main.jsx";
+
+/* Nepsis React islands — scoped component styles.
+   Tokens follow DESIGN.md: warm paper, copper #B8501A, Nunito, light only. */
+.np-island {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--np-border, #ede4d8);
+  border-radius: 24px;
+  background: var(--np-surface, #fff);
+  box-shadow: var(--np-shadow, 0 18px 40px -28px rgba(126, 45, 10, 0.28));
+  color: var(--np-text, #25211e);
+  font-family: Nunito, ui-rounded, system-ui, sans-serif;
+  padding: 28px;
+  margin: 0 0 28px;
+}
+/* Paper grain: breaks the flat cream that reads as AI-generated. */
+.np-island::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+}
+.np-island-eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--np-accent-ink, #b8501a);
+  margin-bottom: 6px;
+}
+.np-island-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  line-height: 1.15;
+  font-weight: 900;
+  margin: 0;
+}
+.np-island-note {
+  color: var(--np-muted, #6e655c);
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+@keyframes np-island-blur-fade {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+.np-island-blur-fade {
+  animation: np-island-blur-fade 0.7s ease-out both;
+}
+
+/* Homepage widget strip */
+.np-island-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.np-island-stat {
+  border-top: 3px solid var(--np-accent-ink, #b8501a);
+  background: var(--np-surface-muted, #f7f0e6);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.np-island-ticker {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--np-text, #25211e);
+}
+.np-island-stat > span:last-child {
+  color: var(--np-muted, #6e655c);
+  font-weight: 700;
+}
+.np-island-goal {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.np-island-goal-track {
+  flex: 1 1 220px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--np-surface-muted, #f7f0e6);
+  border: 1px solid var(--np-border, #ede4d8);
+  overflow: hidden;
+}
+.np-island-goal-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--np-accent-ink, #b8501a);
+  transition: width 0.9s ease-out;
+}
+.np-island-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--np-accent-ink, #b8501a);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.np-island-cta:hover {
+  filter: brightness(0.94);
+}
+.np-island-cta:focus-visible,
+.np-island-tab:focus-visible {
+  outline: 2px solid var(--np-focus, #b8501a);
+  outline-offset: 2px;
+}
+
+/* Practice stage panel */
+.np-island-ring-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(190px, 52vw);
+  aspect-ratio: 1;
+}
+.np-island-ring-wrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.np-island-ring-track,
+.np-island-ring-progress {
+  fill: none;
+  stroke-width: 10;
+}
+.np-island-ring-track {
+  stroke: var(--np-surface-muted, #f7f0e6);
+}
+.np-island-ring-progress {
+  stroke: var(--np-accent-ink, #b8501a);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear;
+}
+.np-island-ring-time {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.np-island-odometer {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 1;
+}
+.np-island-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+.np-island-digit-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.np-island-digit-strip > span {
+  height: 1em;
+  line-height: 1;
+}
+.np-island-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.np-island-practice-copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.np-island-tabs {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--np-surface-muted, #f7f0e6);
+  border: 1px solid var(--np-border, #ede4d8);
+  border-radius: 999px;
+  padding: 4px;
+  max-width: 460px;
+}
+.np-island-tab-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--np-accent-ink, #b8501a);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.np-island-tab {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--np-muted, #6e655c);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 10px 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.np-island-tab.is-active {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .np-island {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .np-island-stats {
+    grid-template-columns: 1fr;
+  }
+  .np-island-practice {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .np-island-ring-wrap {
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-island-blur-fade {
+    animation: none;
+  }
+  .np-island-digit-strip,
+  .np-island-tab-thumb,
+  .np-island-ring-progress,
+  .np-island-goal-track > span {
+    transition: none;
+  }
+}
