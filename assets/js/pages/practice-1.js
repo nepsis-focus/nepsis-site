@@ -1373,8 +1373,8 @@
     }
     button.disabled = true;
     status.textContent = isEl
-      ? "Άνοιξε το ημερολόγιο και ξεκλείδωσέ το για ασφαλή αποθήκευση…"
-      : "Open the diary and unlock it to save securely…";
+      ? "Άνοιξε ή δημιούργησε το ημερολόγιό σου και ξεκλείδωσέ το για ασφαλή αποθήκευση…"
+      : "Open or set up your diary, then unlock it to save securely…";
     let sent = false;
     let finished = false;
     const origin = window.location.origin;
@@ -1395,7 +1395,7 @@
       } else if (event.data.type === "nepsis-diary-save-error") {
         cleanup();
         button.disabled = false;
-        status.textContent = isEl ? "Δεν αποθηκεύτηκε. Ξεκλείδωσε το ημερολόγιο και δοκίμασε ξανά." : "It was not saved. Unlock the diary and try again.";
+        status.textContent = isEl ? "Δεν αποθηκεύτηκε. Έλεγξε ότι το ημερολόγιο είναι ξεκλείδωτο και δοκίμασε ξανά." : "It was not saved. Check that the diary is unlocked and try again.";
       }
     };
     window.addEventListener("message", onMessage);
@@ -1404,8 +1404,8 @@
       cleanup();
       button.disabled = false;
       status.textContent = isEl
-        ? "Δεν ολοκληρώθηκε η σύνδεση με το ημερολόγιο. Έλεγξε ότι είναι ξεκλείδωτο και δοκίμασε ξανά."
-        : "The diary connection did not finish. Check that it is unlocked and try again.";
+        ? "Δεν ολοκληρώθηκε η σύνδεση. Άφησε ανοιχτό το ημερολόγιο και δοκίμασε ξανά."
+        : "The diary connection did not finish. Keep the diary tab open and try again.";
     }, 180000);
   }
 
