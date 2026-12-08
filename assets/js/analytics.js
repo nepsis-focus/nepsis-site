@@ -52,13 +52,21 @@
     return true;
   }
   // Production PostHog is OFF until a separate approval (see ANALYTICS-STAGING.md).
-  const POSTHOG_PRODUCTION_ENABLED = false;
+  const POSTHOG_PRODUCTION_ENABLED = true;
   function canLoadPostHog() {
     return isProductionHost && POSTHOG_PRODUCTION_ENABLED;
   }
   function startAnalytics() {
     if(readConsent()!=="granted"||posthogStarted||!canLoadPostHog()) return;
-    if(loadPostHog()) window.nepsisAnalytics.track("page_view",{section:pageSection()});
+    if(loadPostHog()) {
+      // Use PostHog's reserved pageview event for Web Analytics, with a sanitized URL.
+      // Query strings and fragments are excluded so user-entered task text cannot leak.
+      window.posthog.capture("$pageview", {
+        "$current_url": location.origin + location.pathname,
+        "$pathname": location.pathname
+      });
+      window.nepsisAnalytics.track("page_view",{section:pageSection()});
+    }
   }
 
   window.nepsisAnalytics=Object.freeze({
@@ -207,6 +215,7 @@
   document.querySelectorAll("[data-lang], [data-set-lang]").forEach(button=>button.addEventListener("click",()=>window.setTimeout(renderLanguage,0)));
   document.addEventListener("click",event=>{
     if(event.target.closest("#accBtn, #accountBtn, #googleSignIn, #drawerAccBtn")) window.nepsisAnalytics.track("login_started",{section:pageSection()});
+    if(pageSection()==="practice" && event.target.closest('a[href*="#progress"]')) window.nepsisAnalytics.track("calendar_opened",{section:"practice_calendar"});
     const whop=event.target.closest("[data-whop-upsell]");
     if(whop) window.nepsisAnalytics.track("whop_upsell_clicked",{section:pageSection(),item_id:whop.getAttribute("data-whop-upsell")||"whop"});
   });

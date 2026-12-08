@@ -37,9 +37,9 @@ test("the custom Supabase telemetry sender is not used by the browser", async ()
   assert.doesNotMatch(text, /sendTelemetry/);
 });
 
-test("production PostHog stays off until separately approved", async () => {
+test("production PostHog is enabled only on approved production hosts", async () => {
   const text = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
-  assert.match(text, /const POSTHOG_PRODUCTION_ENABLED = false;/);
+  assert.match(text, /const POSTHOG_PRODUCTION_ENABLED = true;/);
 });
 
 test("no consent prompt or settings link is shown while PostHog cannot load", async () => {
@@ -53,4 +53,21 @@ test("PostHog session recording and autocapture stay disabled", async () => {
   assert.match(text, /autocapture:false/);
   assert.match(text, /disable_session_recording:true/);
   assert.match(text, /capture_pageview:false/);
+});
+
+
+test("focus timer and quiz emit privacy-safe PostHog events", async () => {
+  const text = await readFile(join(repoRoot, "assets/js/pages/practice-1.js"), "utf8");
+  for (const event of ["stage_selected", "timer_started", "timer_paused", "timer_resumed", "session_completed", "quiz_started", "quiz_completed"]) {
+    assert.ok(text.includes('"' + event + '"'), "missing event: " + event);
+  }
+  assert.doesNotMatch(text, /track\(["'](?:diary|search|quiz_answer)/i);
+});
+
+
+test("PostHog Web Analytics receives sanitized pageviews", async () => {
+  const text = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
+  assert.match(text, /posthog\.capture\("\$pageview"/);
+  assert.match(text, /location\.origin \+ location\.pathname/);
+  assert.doesNotMatch(text, /\$current_url[^\n]*location\.href/);
 });

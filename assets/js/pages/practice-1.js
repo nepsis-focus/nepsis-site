@@ -612,6 +612,7 @@
     state.busy = false;
     state.verifying = false;
     state.finishedAt = new Date().toISOString();
+    if (window.nepsisAnalytics) window.nepsisAnalytics.track("session_completed", { stage: state.min, duration: state.min });
     clearTimerCredentials(state);
     draw(state);
     markStage(state.min);
@@ -651,6 +652,11 @@
         draw(state);
         state.el.querySelector("[data-msg]").textContent = timerErrorText();
         return;
+      }
+      const isResume = !!state.startedAt;
+      if (window.nepsisAnalytics) {
+        if (!isResume) window.nepsisAnalytics.track("stage_selected", { stage: state.min, duration: state.min });
+        window.nepsisAnalytics.track(isResume ? "timer_resumed" : "timer_started", { stage: state.min, duration: state.min });
       }
       state.running = true;
       if (!state.startedAt) {
@@ -693,6 +699,7 @@
         return;
       }
       state.left = Math.max(0, Number(result.remaining_seconds) || 0);
+      if (window.nepsisAnalytics) window.nepsisAnalytics.track("timer_paused", { stage: state.min, duration: state.min });
       stopTimerLocally(state);
       draw(state);
       verifyAfterPause = state.left === 0;
@@ -1715,6 +1722,7 @@
       o: [["Όχι ακόμα", "Not yet", 0], ["Μερικές φορές", "Sometimes", 1], ["Ναι, συχνά", "Yes, often", 2]] }
   ];
   let quizAns = [];
+  let quizCompletionTracked = false;
   function buildQuiz() {
     const el = $("quiz");
     if (!el) return;
@@ -1737,7 +1745,20 @@
     }
     el.innerHTML = html;
     el.querySelectorAll("[data-o]").forEach(function (b) {
-      b.addEventListener("click", function () { quizAns[Number(b.dataset.q)] = Number(b.dataset.o); buildQuiz(); });
+      b.addEventListener("click", function () {
+        const isFirstAnswer = quizAns.every(function (value) { return value === undefined; });
+        quizAns[Number(b.dataset.q)] = Number(b.dataset.o);
+        if (window.nepsisAnalytics) {
+          if (isFirstAnswer) window.nepsisAnalytics.track("quiz_started", { section: "practice_quiz" });
+          if (!quizCompletionTracked && quizAns.length === QUIZ.length && quizAns.every(function (value) { return value !== undefined; })) {
+            quizCompletionTracked = true;
+            const score = quizAns.reduce(function (sum, answer, index) { return sum + QUIZ[index].o[answer][2]; }, 0);
+            const recommendedStage = score <= 1 ? 5 : score === 2 ? 10 : score === 3 ? 25 : score === 4 ? 45 : 60;
+            window.nepsisAnalytics.track("quiz_completed", { stage: recommendedStage, section: "practice_quiz" });
+          }
+        }
+        buildQuiz();
+      });
     });
     const go = el.querySelector("[data-goto]");
     if (go) go.addEventListener("click", function () {
