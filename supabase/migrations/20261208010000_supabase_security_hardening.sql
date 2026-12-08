@@ -4,15 +4,14 @@ BEGIN;
 
 -- Keep the membership predicate out of the exposed public API schema. The helper
 -- can only answer for the identity in the current JWT, never an arbitrary user ID.
-CREATE OR REPLACE FUNCTION private.community_is_member(p_team uuid, p_user uuid)
+CREATE OR REPLACE FUNCTION private.community_is_member(p_team uuid)
 RETURNS boolean
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
 SET search_path = ''
 AS $function$
-  SELECT p_user IS NOT DISTINCT FROM auth.uid()
-     AND auth.uid() IS NOT NULL
+  SELECT auth.uid() IS NOT NULL
      AND EXISTS (
        SELECT 1
        FROM public.community_team_members AS m
@@ -21,19 +20,19 @@ AS $function$
      );
 $function$;
 
-REVOKE ALL ON FUNCTION private.community_is_member(uuid, uuid) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION private.community_is_member(uuid) FROM PUBLIC, anon, authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-GRANT EXECUTE ON FUNCTION private.community_is_member(uuid, uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION private.community_is_member(uuid) TO authenticated;
 
 -- RLS policies use the private helper. Existing RPC functions retain their
 -- SECURITY DEFINER ownership and continue to call the original helper internally.
 ALTER POLICY "community teams: members read"
   ON public.community_teams
-  USING (private.community_is_member(id, (SELECT auth.uid())));
+  USING (private.community_is_member(id));
 
 ALTER POLICY "community team members: members read"
   ON public.community_team_members
-  USING (private.community_is_member(team_id, (SELECT auth.uid())));
+  USING (private.community_is_member(team_id));
 
 ALTER POLICY "community messages: members read, hide blocked senders"
   ON public.community_messages
