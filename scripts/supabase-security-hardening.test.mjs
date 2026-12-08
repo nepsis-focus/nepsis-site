@@ -13,7 +13,7 @@ test("Community membership checks cannot inspect arbitrary user IDs", () => {
   assert.match(migration, /REVOKE EXECUTE ON FUNCTION public\.community_is_member\(uuid, uuid\)[\s\S]*FROM PUBLIC, anon, authenticated/);
   assert.match(migration, /ALTER POLICY "community teams: members read"[\s\S]*private\.community_is_member/);
   assert.match(migration, /ALTER POLICY "community team members: members read"[\s\S]*private\.community_is_member/);
-  assert.match(migration, /ALTER POLICY "community messages: members read, hide blocked senders"[\s\S]*private\.community_is_member/);
+  assert.match(migration, /ALTER POLICY "community messages: members read, hide blocked senders"[\\s\\S]*private\\.community_is_member\\(team_id\\)/);
 });
 
 test("All nine missing foreign-key indexes are added without deleting data or indexes", () => {
