@@ -63,3 +63,224 @@ body.home-page .mini-timer__preset:active {
     transition: none;
   }
 }
+
+/* Slice 2: clearly visible professional treatment + steady timer.
+   The running ring previously used an 8s scale "breath" animation and
+   hover transforms; on touch devices that reads as periodic shaking
+   and broken pixels. Timers now never move. */
+body.practice-page .stage,
+body.practice-page .stage .ring,
+body.practice-page .stage:hover,
+body.practice-page .stage:focus-within,
+body.practice-page .stage:hover .ring,
+body.practice-page .stage:focus-within .ring,
+body.practice-page .stage:active,
+body.practice-page .stage .start:hover,
+body.practice-page .stage .start:active {
+  transform: none !important;
+}
+body.practice-page .stage.is-running .ring::before {
+  animation: none !important;
+  transform: none !important;
+  opacity: 0.35;
+}
+body.practice-page .stage.is-running .ring .prog {
+  animation: none !important;
+}
+body.practice-page .np-island-ring-wrap,
+body.practice-page .np-island-ring-time {
+  animation: none !important;
+  transform: none !important;
+}
+body.practice-page .np-island-digit-strip,
+body.practice-page .np-island-ring-progress {
+  transition: none !important;
+}
+body.home-page .mini-timer,
+body.home-page .mini-timer__dial,
+body.home-page .mini-timer__time {
+  transform: none !important;
+}
+
+/* Arch motif: the premium logo shape, echoed large and quiet. */
+body.home-page .wh-hero::after,
+body.practice-page .hero::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: 24px;
+  width: 340px;
+  height: 500px;
+  border: 2px solid rgba(184, 80, 26, 0.22);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+body.home-page .wh-hero {
+  padding: 56px 0 76px;
+  border-bottom: 1px solid rgba(184, 80, 26, 0.18);
+}
+body.home-page .wh-hero h1 {
+  font-size: clamp(2.9rem, 6vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+body.home-page .wh-eyebrow,
+body.practice-page .wp-eyebrow {
+  display: inline-flex;
+  padding: 7px 14px;
+  border: 1px solid rgba(184, 80, 26, 0.35);
+  border-radius: 999px;
+  background: #fffdf8;
+}
+
+/* Homepage mini-timer becomes a dark, deliberate product panel. */
+body.home-page .mini-timer {
+  background: #25211e;
+  color: #fff6e8;
+  border: 1px solid rgba(240, 138, 36, 0.45);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 30px 60px -32px rgba(37, 33, 30, 0.65);
+}
+body.home-page .mini-timer__eyebrow,
+body.home-page .mini-timer__message {
+  color: #f4c99b;
+}
+body.home-page .mini-timer__time {
+  color: #fff6e8;
+  font-variant-numeric: tabular-nums;
+}
+body.home-page .mini-timer__preset {
+  background: rgba(255, 246, 232, 0.1);
+  color: #fff6e8;
+  border: 1px solid rgba(255, 246, 232, 0.28);
+}
+body.home-page .mini-timer__preset.is-active {
+  background: #f08a24;
+  color: #25211e;
+}
+body.home-page .mini-timer__start {
+  background: #f08a24;
+  color: #25211e;
+  border-radius: 999px;
+  font-weight: 900;
+}
+body.home-page .wh-card {
+  border-top: 6px solid #b8501a;
+  border-radius: 28px;
+  box-shadow: 0 24px 48px -34px rgba(80, 50, 20, 0.55);
+}
+body.home-page .wh-tag {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #25211e;
+  color: #fff6e8;
+  font-weight: 800;
+}
+
+/* Islands: stronger frame, designed weekly empty state. */
+.np-island {
+  border: 2px solid rgba(184, 80, 26, 0.28);
+  border-radius: 32px;
+  padding: 34px;
+  box-shadow: 0 32px 64px -40px rgba(80, 50, 20, 0.6);
+}
+.np-island-stat {
+  background: #fff;
+  border: 1px solid rgba(184, 80, 26, 0.18);
+  box-shadow: 0 16px 32px -28px rgba(80, 50, 20, 0.7);
+}
+.np-island-week {
+  background: #f7f0e6;
+  border: 1px solid rgba(184, 80, 26, 0.16);
+  border-radius: 24px;
+  padding: 20px;
+}
+.np-island-week-col {
+  background: rgba(184, 80, 26, 0.08);
+  border-radius: 999px;
+  padding: 6px 0;
+  width: 30px;
+}
+.np-island-week-bar {
+  width: 14px;
+}
+
+/* Practice: dark stage panel, arch art, unmistakable running state. */
+body.practice-page .wp-head h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+body.practice-page .wp-head__art {
+  border: 2px solid rgba(184, 80, 26, 0.25);
+  border-radius: 999px 999px 28px 28px;
+  background: #fffdf8;
+  padding: 18px;
+  box-shadow: 0 30px 60px -40px rgba(80, 50, 20, 0.65);
+}
+body.practice-page .np-island-practice {
+  background: #25211e;
+  color: #fff6e8;
+  border-color: rgba(240, 138, 36, 0.5);
+}
+body.practice-page .np-island-practice .np-island-title,
+body.practice-page .np-island-practice .np-island-ring-time {
+  color: #fff6e8;
+}
+body.practice-page .np-island-practice .np-island-note {
+  color: #e8d9c8;
+}
+body.practice-page .np-island-practice .np-island-eyebrow {
+  color: #f4c99b;
+}
+body.practice-page .np-island-practice .np-island-ring-track {
+  stroke: rgba(255, 246, 232, 0.18);
+}
+body.practice-page .np-island-practice .np-island-ring-progress {
+  stroke: #f08a24;
+}
+body.practice-page .np-island-practice .np-island-tabs {
+  background: rgba(255, 246, 232, 0.1);
+  border-color: rgba(255, 246, 232, 0.25);
+}
+body.practice-page .np-island-practice .np-island-tab {
+  color: #e8d9c8;
+}
+body.practice-page .np-island-practice .np-island-progress-chip {
+  background: rgba(255, 246, 232, 0.12);
+  border-color: rgba(255, 246, 232, 0.3);
+  color: #fff6e8;
+}
+body.practice-page .stage {
+  border-top: 6px solid rgba(184, 80, 26, 0.55);
+  border-radius: 24px;
+}
+body.practice-page .stage.is-running {
+  border-top-color: #f08a24;
+  box-shadow: 0 0 0 2px #f08a24, 0 28px 54px -38px rgba(80, 50, 20, 0.7);
+}
+body.practice-page .stage .start {
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+@media (max-width: 640px) {
+  body.home-page .wh-hero { padding: 32px 0 52px; }
+  body.home-page .wh-hero::after,
+  body.practice-page .hero::after {
+    right: -150px;
+    width: 260px;
+    height: 380px;
+  }
+  .np-island { padding: 22px; border-radius: 24px; }
+  body.home-page .mini-timer { padding: 18px; border-radius: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page .wh-card,
+  body.practice-page .stage {
+    transition: none !important;
+  }
+}

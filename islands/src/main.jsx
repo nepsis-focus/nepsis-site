@@ -228,7 +228,7 @@ function HomeIsland() {
           <NumberTicker value={summary.weekTotal} />
           <span>{t.week}</span>
         </div>
-        {summary.weekTotal > 0 ? (
+        <div>
           <div className="np-island-week-bars" aria-hidden="true">
             {summary.week.map((day, index) => (
               <span key={index} className="np-island-week-col">
@@ -254,9 +254,10 @@ function HomeIsland() {
               </span>
             ))}
           </div>
-        ) : (
-          <p className="np-island-note">{t.weekEmpty}</p>
-        )}
+          {summary.weekTotal === 0 ? (
+            <p className="np-island-note">{t.weekEmpty}</p>
+          ) : null}
+        </div>
       </div>
       <div
         className="np-island-goal np-island-blur-fade"
