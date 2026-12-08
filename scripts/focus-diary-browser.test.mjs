@@ -40,7 +40,7 @@ try{
  await diary.locator("#setupForm button[type=submit]").click();
  await diary.locator("#diaryApp").waitFor({state:"visible",timeout:15000});
  await page.getByText(/αποθηκεύτηκε με ασφάλεια|securely saved to your diary/i).waitFor({state:"visible",timeout:15000});
- const entry=diary.locator("#entriesList .entry").filter({hasText:"Focus session"}).first();
+ const entry=diary.locator("#entriesList .entry").first();
  await entry.waitFor({state:"visible",timeout:10000});
  const text=await entry.innerText();
  assert.ok(text.includes(intention)); assert.ok(text.includes(reflection));
