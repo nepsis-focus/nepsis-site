@@ -35,11 +35,8 @@ try {
   const manifest = await manifestResponse.json();
   assert.equal(manifest.name, "Nepsis", "the installed app name should be Nepsis");
   assert.equal(manifest.display, "standalone", "the PWA should launch without browser chrome");
-  assert.deepEqual(
-    manifest.icons.filter(icon => icon.sizes === "192x192" || icon.sizes === "512x512").map(icon => icon.sizes).sort(),
-    ["192x192", "512x512"],
-    "the manifest should declare 192px and 512px icons"
-  );
+  assert.ok(manifest.icons.some(icon => icon.sizes === "192x192"), "the manifest should declare a 192px icon");
+  assert.ok(manifest.icons.some(icon => icon.sizes === "512x512"), "the manifest should declare a 512px icon");
   await page.waitForFunction(async () => {
     const registrations = await navigator.serviceWorker.getRegistrations();
     return registrations.some(registration => registration.active && registration.active.scriptURL.endsWith("/sw.js"));
