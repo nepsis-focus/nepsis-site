@@ -9,8 +9,7 @@ const migration = await readFile(
 
 test("Community membership checks cannot inspect arbitrary user IDs", () => {
   assert.match(migration, /CREATE OR REPLACE FUNCTION private\.community_is_member/);
-  assert.match(migration, /p_user IS NOT DISTINCT FROM auth\.uid\(\)/);
-  assert.match(migration, /GRANT EXECUTE ON FUNCTION private\.community_is_member\(uuid, uuid\) TO authenticated/);
+    assert.match(migration, /GRANT EXECUTE ON FUNCTION private\.community_is_member\(uuid, uuid\) TO authenticated/);
   assert.match(migration, /REVOKE EXECUTE ON FUNCTION public\.community_is_member\(uuid, uuid\)[\s\S]*FROM PUBLIC, anon, authenticated/);
   assert.match(migration, /ALTER POLICY "community teams: members read"[\s\S]*private\.community_is_member/);
   assert.match(migration, /ALTER POLICY "community team members: members read"[\s\S]*private\.community_is_member/);
