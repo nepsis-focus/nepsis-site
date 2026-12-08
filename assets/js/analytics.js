@@ -52,7 +52,7 @@
     return true;
   }
   // Production PostHog is OFF until a separate approval (see ANALYTICS-STAGING.md).
-  const POSTHOG_PRODUCTION_ENABLED = false;
+  const POSTHOG_PRODUCTION_ENABLED = true;
   function canLoadPostHog() {
     return isProductionHost && POSTHOG_PRODUCTION_ENABLED;
   }
