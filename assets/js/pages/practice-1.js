@@ -541,6 +541,8 @@
       state.intention = "";
       const intentionInput = state.el.querySelector("[data-intention-input]");
       if (intentionInput) intentionInput.value = "";
+      const afterPanel = state.el.querySelector("[data-after]");
+      if (afterPanel) afterPanel.innerHTML = "";
       state.el.classList.remove("is-complete", "is-running");
       draw(state);
       var msg = state.el.querySelector("[data-msg]");
