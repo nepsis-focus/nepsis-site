@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, root), "utf8");
 const [coach, html, core, edge, legacyEdge, timer, migration, library, reset, sw, home, scenarios, practice, customStage, customReset, practiceJs, libraryJs, googleOauth, dock] = await Promise.all([
   read("assets/js/pages/coach.js"), read("coach.html"), read("assets/js/coach-core.js"),
   read("supabase/functions/ai-study-coach-v2/index.ts"), read("supabase/functions/ai-study-coach/index.ts"), read("supabase/functions/focus-timer/index.ts"),
-  read("supabase/migrations/20261124130000_coach_ip_rate_limit_and_custom_stage.sql"),
+  read("supabase/migrations/20261125114917_coach_ip_rate_limit_and_custom_stage.sql"),
   read("library.html"), read("reset.html"), read("sw.js"), read("index.html"), read("tests/coach-scenarios.md"),
   read("practice.html"), read("assets/js/pages/custom-stage.js"), read("assets/js/pages/custom-reset.js"),
   read("assets/js/pages/practice-1.js"), read("assets/js/pages/library-1.js"), read("assets/js/google-oauth.js"),

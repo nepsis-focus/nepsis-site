@@ -204,6 +204,19 @@ try {
   await hashPage.waitForFunction(() => !location.hash.includes("error="), null, { timeout: 5000 });
 
   const codePage = await returned.newPage();
+  // This is a deliberately invalid PKCE callback. Keep the failure simulation local
+  // so the browser smoke test does not send synthetic auth errors to production logs.
+  await codePage.route("https://emhukqvetlhjgadgskbl.supabase.co/auth/v1/token**", (route) =>
+    route.fulfill({
+      status: 400,
+      contentType: "application/json",
+      body: JSON.stringify({
+        code: 400,
+        error_code: "validation_failed",
+        msg: "both auth code and code verifier should be non-empty"
+      })
+    })
+  );
   await codePage.goto(base + "/my-nepsis.html?code=not-a-real-code", { waitUntil: "domcontentloaded", timeout: 30000 });
   await settle(codePage);
   await codePage.locator("#nepsis-auth-notice").waitFor({ state: "visible", timeout: 20000 });

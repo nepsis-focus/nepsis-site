@@ -9,7 +9,7 @@ const [coach, html, edge, custom, practice, library, reset, migration, libraryJs
   read("assets/js/pages/coach.js"), read("coach.html"), read("supabase/functions/ai-study-coach-v2/index.ts"),
   read("assets/js/pages/custom-stage.js"), read("assets/js/pages/practice-1.js"),
   read("library.html"), read("reset.html"),
-  read("supabase/migrations/20261124130000_coach_ip_rate_limit_and_custom_stage.sql"),
+  read("supabase/migrations/20261125114917_coach_ip_rate_limit_and_custom_stage.sql"),
   read("assets/js/pages/library-1.js")
 ]);
 test("1. normal study plan uses 25/5 blocks and a real Library ID", () => {
