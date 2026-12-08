@@ -63,3 +63,11 @@ test("focus timer and quiz emit privacy-safe PostHog events", async () => {
   }
   assert.doesNotMatch(text, /track\(["'](?:diary|search|quiz_answer)/i);
 });
+
+
+test("PostHog Web Analytics receives sanitized pageviews", async () => {
+  const text = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
+  assert.match(text, /posthog\.capture\("\$pageview"/);
+  assert.match(text, /location\.origin \+ location\.pathname/);
+  assert.doesNotMatch(text, /\$current_url[^\n]*location\.href/);
+});
