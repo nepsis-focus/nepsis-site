@@ -110,6 +110,11 @@ jobs:
           SITE_URL: http://127.0.0.1:4173
         run: node scripts/stage-picker-browser.test.mjs
 
+      - name: Test focus intention and encrypted diary handoff in a browser
+        env:
+          SITE_URL: http://127.0.0.1:4173
+        run: node scripts/focus-diary-browser.test.mjs
+
       - name: Test this pull request in a browser
         if: always()
         env:
