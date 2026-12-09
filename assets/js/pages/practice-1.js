@@ -127,6 +127,7 @@
       '<div class="msg" data-msg aria-live="polite"></div>' +
       '<div class="after" data-after></div>';
     grid.appendChild(card);
+    renderTime(card.querySelector("[data-time]"), String(s.min).padStart(2, "0") + ":00");
 
     const state = {
       min: s.min,
@@ -331,9 +332,53 @@
     return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
   }
 
+  // Smooth rolling (odometer) digits inside the original circular timer.
+  // Only the digit strips move (transform); the ring itself never moves,
+  // so there is no jitter. A visually-hidden copy keeps the exact time
+  // readable for screen readers and tests.
+  function renderTime(el, text) {
+    if (!el._odo) {
+      el.textContent = "";
+      const sr = document.createElement("span");
+      sr.className = "time-sr";
+      el.appendChild(sr);
+      el._odo = { sr: sr, strips: [] };
+      text.split("").forEach(function (ch) {
+        if (ch === ":") {
+          const colon = document.createElement("span");
+          colon.className = "odo-colon";
+          colon.setAttribute("aria-hidden", "true");
+          colon.textContent = ":";
+          el.appendChild(colon);
+          el._odo.strips.push(null);
+          return;
+        }
+        const digit = document.createElement("span");
+        digit.className = "odo-digit";
+        digit.setAttribute("aria-hidden", "true");
+        const strip = document.createElement("span");
+        strip.className = "odo-strip";
+        for (let d = 0; d <= 9; d++) {
+          const cell = document.createElement("span");
+          cell.textContent = String(d);
+          strip.appendChild(cell);
+        }
+        digit.appendChild(strip);
+        el.appendChild(digit);
+        el._odo.strips.push(strip);
+      });
+    }
+    el._odo.sr.textContent = text;
+    el.setAttribute("aria-label", text);
+    text.split("").forEach(function (ch, i) {
+      const strip = el._odo.strips[i];
+      if (strip) strip.style.transform = "translateY(-" + ch + "em)";
+    });
+  }
+
   function draw(state) {
     const ring = state.el.querySelector(".prog");
-    state.el.querySelector("[data-time]").textContent = fmt(state.left);
+    renderTime(state.el.querySelector("[data-time]"), fmt(state.left));
     ring.setAttribute("stroke-dashoffset", String(C * (1 - state.left / state.total)));
     if (pipState === state) renderPip();
   }
