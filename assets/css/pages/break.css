@@ -1,5 +1,25 @@
 /* «Το Διάλειμμα» — five calm mini-games. Scoped to body.wp--break so no
    other page changes. Palette follows the site's sage / peach / orange. */
+/* Base header: break.css is the only page stylesheet here, so it must carry
+   the same header/wrap rules the other warm pages get from their page CSS
+   (library.css, reset.css). Without these the EL/EN switch and the
+   «Πίσω στην εξάσκηση» link render unstyled. Scoped to this page only. */
+body.wp--break{font-family:Nunito,system-ui,sans-serif;color:var(--np-text,#26332a);line-height:1.6}
+body.wp--break .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+body.wp--break>header{position:sticky;top:0;z-index:20;height:68px}
+body.wp--break .top{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+body.wp--break .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.25rem;font-weight:900}
+body.wp--break .logo .dot{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7d8b6,#f08a24 55%,#d96c2c)}
+body.wp--break .controls{display:flex;gap:9px;align-items:center}
+body.wp--break .lang{display:flex;gap:6px;align-items:center}
+body.wp--break .lang button,body.wp--break .back{border:1.5px solid var(--np-border,#b9cba4);background:var(--np-surface,#fdfaf0);border-radius:999px;padding:8px 12px;font:inherit;font-size:.82rem;font-weight:900;color:var(--np-text,#26332a);text-decoration:none;cursor:pointer;white-space:nowrap}
+body.wp--break .lang button:hover,body.wp--break .back:hover{border-color:#d96c2c}
+@media (max-width:767px){body.wp--break>header{height:56px}}
+@media (max-width:560px){
+  body.wp--break .wrap{width:calc(100% - 24px)}
+  body.wp--break .controls{gap:5px}
+  body.wp--break .lang button,body.wp--break .back{padding:6px 9px;font-size:.72rem}
+}
 body.wp--break .break-wrap{max-width:640px;margin:0 auto;padding:8px 16px 56px}
 body.wp--break .break-hero{text-align:center;padding:18px 0 6px}
 body.wp--break .break-arch{width:96px;height:60px;margin:0 auto 14px;border:11px solid #d96c2c;border-bottom:0;border-radius:72px 72px 0 0;position:relative}
