@@ -7,3 +7,9 @@ desktop/target/
 desktop/src-tauri/target/
 desktop/src-tauri/gen/
 desktop/timer-core/target/
+
+# Secrets — never commit
+.env*
+!.env.example
+*.pem
+*service-account*.json
