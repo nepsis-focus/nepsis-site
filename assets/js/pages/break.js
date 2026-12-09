@@ -11,10 +11,13 @@
   const end = document.getElementById("breakEnd");
   if (!home || !menu || !stage) return;
 
-  const DIFF_NAMES = ["Εύκολο", "Μεσαίο", "Δύσκολο"];
+  const EN = document.documentElement.lang === "en";
+  const L = (el, en) => (EN ? en : el);
+  const DIFF_NAMES = EN ? ["Easy", "Medium", "Hard"] : ["Εύκολο", "Μεσαίο", "Δύσκολο"];
   let difficulty = 1;
   try {
-    const saved = Number(localStorage.getItem("nepsis-break-difficulty"));
+    const raw = localStorage.getItem("nepsis-break-difficulty");
+    const saved = raw === null ? NaN : Number(raw);
     if (saved === 0 || saved === 1 || saved === 2) difficulty = saved;
   } catch (_) {}
 
@@ -35,13 +38,14 @@
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let currentGame = null;
+  let sessionToken = 0;
 
   const games = [
-    ["Μνήμη Καμάρας", "Θυμήσου τη σειρά που φωτίζεται", memoryGame],
-    ["Λέξεις", "Αναγραμματισμοί και σημασίες", wordsGame],
-    ["Χρώματα", "Πάτα το χρώμα, όχι τη λέξη", stroopGame],
-    ["Κυνήγι Αριθμών", "Βρες τους αριθμούς με σειρά", numbersGame],
-    ["Μοτίβα", "Βρες τι ακολουθεί στη σειρά", patternsGame]
+    [L("Μνήμη Καμάρας", "Arch Memory"), L("Θυμήσου τη σειρά που φωτίζεται", "Remember the sequence that lights up"), memoryGame],
+    [L("Λέξεις", "Words"), L("Αναγραμματισμοί και σημασίες", "Anagrams and meanings"), wordsGame],
+    [L("Χρώματα", "Colors"), L("Πάτα το χρώμα, όχι τη λέξη", "Tap the color, not the word"), stroopGame],
+    [L("Κυνήγι Αριθμών", "Number Hunt"), L("Βρες τους αριθμούς με σειρά", "Find the numbers in order"), numbersGame],
+    [L("Μοτίβα", "Patterns"), L("Βρες τι ακολουθεί στη σειρά", "Find what comes next"), patternsGame]
   ];
 
   games.forEach((game, index) => {
@@ -67,6 +71,7 @@
   });
 
   function openGame(game) {
+    sessionToken += 1;
     currentGame = game;
     home.hidden = true;
     stage.hidden = false;
@@ -78,6 +83,7 @@
   }
 
   document.getElementById("breakBack").addEventListener("click", () => {
+    sessionToken += 1;
     stage.hidden = true;
     home.hidden = false;
   });
@@ -88,12 +94,12 @@
     end.innerHTML = "";
     const heading = document.createElement("div");
     heading.className = "break-end-title";
-    heading.textContent = "Τέλος διαλείμματος. Επόμενο βήμα;";
+    heading.textContent = L("Τέλος διαλείμματος. Επόμενο βήμα;", "Break over. Next step?");
     const row = document.createElement("div");
     row.className = "break-next";
-    [["Επόμενο χρονόμετρο", "practice.html", true],
+    [[L("Επόμενο χρονόμετρο", "Next timer"), "practice.html", true],
      ["AI Coach", "coach.html", false],
-     ["Βιβλιοθήκη", "library.html", false]].forEach(([label, href, primary]) => {
+     [L("Βιβλιοθήκη", "Library"), "library.html", false]].forEach(([label, href, primary]) => {
       const a = document.createElement("a");
       a.className = "break-pill" + (primary ? " break-pill--primary" : "");
       a.href = href;
@@ -103,7 +109,7 @@
     const again = document.createElement("button");
     again.type = "button";
     again.className = "break-pill";
-    again.textContent = "Ξανά το ίδιο παιχνίδι";
+    again.textContent = L("Ξανά το ίδιο παιχνίδι", "Play this game again");
     again.addEventListener("click", () => { if (currentGame) openGame(currentGame); });
     row.append(again);
     end.append(heading, row);
@@ -122,15 +128,21 @@
   function quiz(questions) {
     let index = 0;
     let score = 0;
+    let locked = false;
     function show() {
       if (index >= questions.length) {
-        finish("Έκανες " + score + " από " + questions.length + " σωστά στο " +
-          DIFF_NAMES[difficulty].toLowerCase() + ". Μυαλό ζεστό, πίσω στη δουλειά.");
+        finish(L("Έκανες " + score + " από " + questions.length + " σωστά στο " +
+          DIFF_NAMES[difficulty].toLowerCase() + ". Μυαλό ζεστό, πίσω στη δουλειά.",
+          "You got " + score + " of " + questions.length + " right on " +
+          DIFF_NAMES[difficulty].toLowerCase() + ". Mind warmed up, back to work."));
         return;
       }
+      locked = false;
       msg.textContent = questions[index].q;
       play.innerHTML = "";
       questions[index].o.forEach((label, j) => optionButton(label, () => {
+        if (locked) return;
+        locked = true;
         if (j === questions[index].a) score += 1;
         index += 1;
         show();
@@ -149,7 +161,7 @@
        { q: "Τι σημαίνει “habit”;", o: ["Συνήθεια", "Εξέταση", "Κούραση"], a: 0 },
        { q: "Ποια δεν ταιριάζει; βιβλίο · σημειώσεις · επανάληψη · ειδοποιήσεις", o: ["σημειώσεις", "επανάληψη", "ειδοποιήσεις"], a: 2 },
        { q: "Τι σημαίνει “achieve”;", o: ["Καταφέρνω", "Ξεχνάω", "Αναβάλλω"], a: 0 },
-       { q: "Ποια λέξη κρύβεται; Ρ Ω Θ Μ Υ Σ", o: ["Ρυθμός", "Θρύμος", "Μύρθος"], a: 0 }],
+       { q: "Ποια λέξη κρύβεται; Ρ Υ Θ Μ Ο Σ", o: ["Ρυθμός", "Θρύμος", "Μύρθος"], a: 0 }],
       [{ q: "Ποια λέξη κρύβεται; Ν Ω Σ Υ Γ Κ Ε Τ Ρ Σ Η", o: ["Συγκέντρωση", "Συγκρότηση", "Συνεκρότηση"], a: 0 },
        { q: "Τι σημαίνει “perseverance”;", o: ["Επιμονή", "Αδιαφορία", "Βιασύνη", "Τύχη"], a: 0 },
        { q: "Ποια είναι αντίθετη του “distraction”;", o: ["Focus", "Noise", "Delay", "Pressure"], a: 0 },
@@ -157,6 +169,27 @@
        { q: "Τι σημαίνει “deadline”;", o: ["Προθεσμία", "Διάλειμμα", "Στόχος", "Πρόγραμμα"], a: 0 },
        { q: "Ποια δεν ταιριάζει; ανάλυση · σύνθεση · αξιολόγηση · αντιγραφή", o: ["ανάλυση", "σύνθεση", "αξιολόγηση", "αντιγραφή"], a: 3 }]
     ];
+    if (EN) {
+      const enSets = [
+        [{ q: "Which word is hidden? C A L M", o: ["Calm", "Clam"], a: 0 },
+         { q: "What does “focus” mean?", o: ["Concentration", "Noise"], a: 0 },
+         { q: "Which word is hidden? B O O K", o: ["Book", "Boko"], a: 0 },
+         { q: "What does “rest” mean?", o: ["A break", "A test"], a: 0 }],
+        [{ q: "Which word is hidden? S I L E N C E", o: ["Silence", "License", "Science"], a: 0 },
+         { q: "What does “habit” mean?", o: ["A routine", "An exam", "Tiredness"], a: 0 },
+         { q: "Which does not belong? book · notes · review · notifications", o: ["notes", "review", "notifications"], a: 2 },
+         { q: "What does “achieve” mean?", o: ["To succeed", "To forget", "To delay"], a: 0 },
+         { q: "Which word is hidden? R H Y T H M", o: ["Rhythm", "Thyrhm", "Mythrr"], a: 0 }],
+        [{ q: "Which word is hidden? C O N C E N T R A T I O N", o: ["Concentration", "Contraception", "Concertation"], a: 0 },
+         { q: "What does “perseverance” mean?", o: ["Persistence", "Indifference", "Haste", "Luck"], a: 0 },
+         { q: "What is the opposite of “distraction”?", o: ["Focus", "Noise", "Delay", "Pressure"], a: 0 },
+         { q: "Which word is hidden? R E P E T I T I O N", o: ["Repetition", "Petitionre", "Repetiiton"], a: 0 },
+         { q: "What does “deadline” mean?", o: ["A due date", "A break", "A goal", "A schedule"], a: 0 },
+         { q: "Which does not belong? analysis · synthesis · evaluation · copying", o: ["analysis", "synthesis", "evaluation", "copying"], a: 3 }]
+      ];
+      quiz(enSets[difficulty]);
+      return;
+    }
     quiz(sets[difficulty]);
   }
 
@@ -169,7 +202,7 @@
       [{ q: "2 · 4 · 7 · 11 · ?", o: ["14", "16", "15"], a: 1 },
        { q: "● ○ ● ● ○ ● ● ● ?", o: ["○", "●", "◆"], a: 0 },
        { q: "3 · 6 · 12 · 24 · ?", o: ["36", "48", "30"], a: 1 },
-       { q: "Α · Γ · Ε · Η · ?", o: ["Θ", "Κ", "Ι"], a: 1 },
+       { q: "Α · Γ · Ε · Η · ?", o: ["Θ", "Κ", "Ι"], a: 2 },
        { q: "1 · 1 · 2 · 3 · 5 · ?", o: ["7", "8", "10"], a: 1 }],
       [{ q: "2 · 3 · 5 · 8 · 13 · ?", o: ["18", "21", "20", "24"], a: 1 },
        { q: "4 · 9 · 16 · 25 · ?", o: ["32", "36", "49", "30"], a: 1 },
@@ -182,21 +215,26 @@
   }
 
   function stroopGame() {
-    const colors = [["ΚΟΚΚΙΝΟ", "#c0392b"], ["ΠΡΑΣΙΝΟ", "#2e7d4f"], ["ΜΠΛΕ", "#2764a5"],
-                    ["ΠΟΡΤΟΚΑΛΙ", "#d96c2c"], ["ΜΩΒ", "#7d4fa5"]];
+    const colors = EN
+      ? [["RED", "#c0392b"], ["GREEN", "#2e7d4f"], ["BLUE", "#2764a5"], ["ORANGE", "#d96c2c"], ["PURPLE", "#7d4fa5"]]
+      : [["ΚΟΚΚΙΝΟ", "#c0392b"], ["ΠΡΑΣΙΝΟ", "#2e7d4f"], ["ΜΠΛΕ", "#2764a5"],
+         ["ΠΟΡΤΟΚΑΛΙ", "#d96c2c"], ["ΜΩΒ", "#7d4fa5"]];
     const total = [6, 8, 12][difficulty];
     const pool = colors.slice(0, [3, 4, 5][difficulty]);
     let index = 0;
     let score = 0;
+    let locked = false;
     function show() {
       if (index >= total) {
-        finish("Έκανες " + score + " από " + total + " σωστά. Αυτό είναι καθαρή συγκέντρωση.");
+        finish(L("Έκανες " + score + " από " + total + " σωστά. Αυτό είναι καθαρή συγκέντρωση.",
+          "You got " + score + " of " + total + " right. That is pure concentration."));
         return;
       }
       const word = pool[Math.floor(Math.random() * pool.length)];
       let ink = pool[Math.floor(Math.random() * pool.length)];
       if (ink === word) ink = pool[(pool.indexOf(word) + 1) % pool.length];
-      msg.textContent = "Πάτα το χρώμα των γραμμάτων, όχι τη λέξη. (" + (index + 1) + "/" + total + ")";
+      locked = false;
+      msg.textContent = L("Πάτα το χρώμα των γραμμάτων, όχι τη λέξη. (", "Tap the color of the letters, not the word. (") + (index + 1) + "/" + total + ")";
       play.innerHTML = "";
       const big = document.createElement("div");
       big.className = "break-stroop";
@@ -204,6 +242,8 @@
       big.textContent = word[0];
       play.append(big);
       pool.forEach((color) => optionButton(color[0], () => {
+        if (locked) return;
+        locked = true;
         if (color === ink) score += 1;
         index += 1;
         show();
@@ -217,7 +257,7 @@
     const total = side * side;
     let next = 1;
     const started = Date.now();
-    msg.textContent = "Πάτα τους αριθμούς από το 1 έως το " + total + ", με σειρά.";
+    msg.textContent = L("Πάτα τους αριθμούς από το 1 έως το " + total + ", με σειρά.", "Tap the numbers from 1 to " + total + ", in order.");
     const grid = document.createElement("div");
     grid.className = "break-grid";
     grid.style.gridTemplateColumns = "repeat(" + side + ", 1fr)";
@@ -235,10 +275,12 @@
           cell.disabled = true;
           next += 1;
           if (next > total) {
-            finish("Τέλος σε " + Math.round((Date.now() - started) / 1000) +
-              " δευτερόλεπτα στο " + DIFF_NAMES[difficulty].toLowerCase() + ". Μάτι και μυαλό ξύπνια.");
+            finish(L("Τέλος σε " + Math.round((Date.now() - started) / 1000) +
+              " δευτερόλεπτα στο " + DIFF_NAMES[difficulty].toLowerCase() + ". Μάτι και μυαλό ξύπνια.",
+              "Done in " + Math.round((Date.now() - started) / 1000) +
+              " seconds on " + DIFF_NAMES[difficulty].toLowerCase() + ". Eyes and mind awake."));
           } else {
-            msg.textContent = "Επόμενος αριθμός: " + next;
+            msg.textContent = L("Επόμενος αριθμός: ", "Next number: ") + next;
           }
         } else {
           cell.classList.add("wrong");
@@ -250,6 +292,8 @@
   }
 
   async function memoryGame() {
+    const token = sessionToken;
+    const alive = () => token === sessionToken;
     const rounds = [3, 5, 7][difficulty];
     const speed = [800, 620, 450][difficulty];
     let sequence = [];
@@ -265,24 +309,25 @@
       stone.type = "button";
       stone.className = "break-stone";
       stone.textContent = String(i + 1);
-      stone.setAttribute("aria-label", "Πέτρα " + (i + 1));
+      stone.setAttribute("aria-label", L("Πέτρα ", "Stone ") + (i + 1));
       stone.addEventListener("click", async () => {
-        if (!accepting) return;
+        if (!accepting || !alive()) return;
         light(i);
         input.push(i);
         if (input[input.length - 1] !== sequence[input.length - 1]) {
           accepting = false;
-          msg.textContent = "Κανένα πρόβλημα, δες τη σειρά ξανά.";
+          msg.textContent = L("Κανένα πρόβλημα, δες τη σειρά ξανά.", "No problem, watch the sequence again.");
           await wait(750);
-          showSequence();
+          if (alive()) showSequence();
         } else if (input.length === sequence.length) {
           accepting = false;
           if (round >= rounds) {
-            finish("Η καμάρα χτίστηκε στο " + DIFF_NAMES[difficulty].toLowerCase() + ". Μυαλό καθαρό.");
+            finish(L("Η καμάρα χτίστηκε στο " + DIFF_NAMES[difficulty].toLowerCase() + ". Μυαλό καθαρό.",
+              "The arch is built on " + DIFF_NAMES[difficulty].toLowerCase() + ". Mind clear."));
           } else {
-            msg.textContent = "Ωραία, μια πέτρα ακόμα.";
+            msg.textContent = L("Ωραία, μια πέτρα ακόμα.", "Nice, one more stone.");
             await wait(650);
-            nextRound();
+            if (alive()) nextRound();
           }
         }
       });
@@ -295,15 +340,18 @@
     }
     async function showSequence() {
       accepting = false;
-      msg.textContent = "Κοίτα τη σειρά…";
+      msg.textContent = L("Κοίτα τη σειρά…", "Watch the sequence…");
       await wait(450);
       for (const i of sequence) {
+        if (!alive()) return;
         light(i);
         await wait(speed);
       }
+      if (!alive()) return;
       input = [];
       accepting = true;
-      msg.textContent = "Τώρα εσύ, γύρος " + round + " από " + rounds + ".";
+      msg.textContent = L("Τώρα εσύ, γύρος " + round + " από " + rounds + ".",
+        "Your turn, round " + round + " of " + rounds + ".");
     }
     function nextRound() {
       round += 1;
