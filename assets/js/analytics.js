@@ -51,7 +51,7 @@
     window.posthog.opt_in_capturing({captureEventName:false});
     return true;
   }
-  // Production PostHog is OFF until a separate approval (see ANALYTICS-STAGING.md).
+  // Production PostHog loads only after analytics consent (see privacy.html#analytics-consent).
   const POSTHOG_PRODUCTION_ENABLED = true;
   function canLoadPostHog() {
     return isProductionHost && POSTHOG_PRODUCTION_ENABLED;
@@ -84,8 +84,8 @@
   });
 
   const copy={
-    el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει ανώνυμα συμβάντα στο PostHog (σελίδες, χρονόμετρο, συνεδρίες). Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο"},
-    en:{title:"Optional analytics",body:"Allow sends anonymous events to PostHog (pages, timer, sessions). No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy"}
+    el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει συμβάντα χρήσης στο PostHog (σελίδες, χρονόμετρο, συνεδρίες). Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο"},
+    en:{title:"Optional analytics",body:"Allow sends usage events to PostHog (pages, timer, sessions). No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy"}
   };
   function language() {
     try { if(localStorage.getItem("nepsis-lang")==="en") return "en"; } catch (_) {}
