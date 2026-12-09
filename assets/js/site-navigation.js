@@ -27,7 +27,7 @@
     ["my-nepsis.html", "Το Nepsis μου", "My Nepsis"], ["diary.html", "Ημερολόγιο", "Diary"],
     ["library.html", "Βιβλιοθήκη", "Library"], ["community.html", "Κοινότητα", "Community"], ["focus-rooms.html", "Focus Rooms", "Focus Rooms"],
     ["exams.html", "Εξετάσεις", "Exams"], ["practice.html#newsletter", "Newsletter", "Newsletter"],
-    ["reset.html", "Μικρή παύση", "Reset"],
+    ["reset.html", "Μικρή παύση", "Reset"], ["break.html", "Το Διάλειμμα", "The Break"],
     ["about.html", "Σχετικά", "About"], ["how.html", "Πώς λειτουργεί", "How it works"],
     ["faq.html", "Συχνές ερωτήσεις", "FAQ"], ["privacy.html", "Απόρρητο", "Privacy"],
     ["terms.html", "Όροι χρήσης", "Terms"]
