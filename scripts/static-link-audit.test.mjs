@@ -71,3 +71,9 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
   assert.match(nav, /\["break\.html", "Το Διάλειμμα", "The Break"\]/);
   assert.match(sw, /asset\('break\.html'\)/);
 });
+
+test("practice ambient panel is not forced into page flow on mobile", async () => {
+  const nav = await readFile(join(repoRoot, "assets/css/nav-polish.css"), "utf8");
+  assert.match(nav, /html body:not\(\.practice-page\) \.nepsis-ambient/);
+  assert.doesNotMatch(nav, /html body \.nepsis-ambient \{\s*position: relative !important;/);
+});

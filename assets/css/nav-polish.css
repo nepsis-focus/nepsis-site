@@ -410,7 +410,9 @@ body.practice-page #drawer #drawerAccBtn {
     box-sizing: border-box;
   }
   html body .theme-toggle { display: none !important; }
-  html body .nepsis-ambient {
+  /* Practice keeps its floating bottom control (components.css); forcing it
+     relative here dropped it to the page bottom and clipped its panel. */
+  html body:not(.practice-page) .nepsis-ambient {
     position: relative !important;
     inset: auto !important;
     flex: 0 0 auto !important;
