@@ -111,3 +111,22 @@
     });
   });
 })();
+
+/* Draw the three-step connecting line when the steps arrive. The reveal and
+   stagger are CSS on the existing IntersectionObserver classes; this only
+   toggles the line. Reduced motion shows the line at once. */
+(() => {
+  const steps = document.querySelector(".wh-steps");
+  if (!steps) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+    steps.classList.add("wh-steps--in");
+    return;
+  }
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    steps.classList.add("wh-steps--in");
+    io.unobserve(steps);
+  }, { threshold: 0.25 });
+  io.observe(steps);
+})();
