@@ -429,3 +429,21 @@ body footer .footer-social a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   body footer .footer-social a { transition: none; }
 }
+
+/* Restore original practice timer (user request): the circular timer
+   stands on its own again — no box/panel around it. Duration is chosen
+   by tapping a number in the picker above, as before the redesigns.
+   Palette stays calm sage/peach/orange; steady/no-jitter rules in
+   professional.css are untouched. */
+body.practice-page .stage-picker-shell {
+  background: transparent !important; border: 0 !important;
+  box-shadow: none !important; padding-inline: 0;
+}
+body.practice-page #stageGrid .stage.is-selected {
+  background: transparent !important; border: 0 !important;
+  border-top: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.practice-page #stageGrid .stage.is-selected.is-running {
+  box-shadow: none !important;
+}
