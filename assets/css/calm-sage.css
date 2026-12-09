@@ -430,6 +430,23 @@ body footer .footer-social a:focus-visible {
   body footer .footer-social a { transition: none; }
 }
 
+/* Restore original practice timer (user request): the circular timer
+   stands on its own again — no box/panel around it. Duration is chosen
+   by tapping a number in the picker above, as before the redesigns.
+   Palette stays calm sage/peach/orange; steady/no-jitter rules in
+   professional.css are untouched. */
+body.practice-page .stage-picker-shell {
+  background: transparent !important; border: 0 !important;
+  box-shadow: none !important; padding-inline: 0;
+}
+body.practice-page #stageGrid .stage.is-selected {
+  background: transparent !important; border: 0 !important;
+  border-top: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.practice-page #stageGrid .stage.is-selected.is-running {
+  box-shadow: none !important;
+}
 /* P1 «Σήμερα / Συνέχισε από εκεί που σταμάτησες» */
 body.home-sage .wh-continue { padding: 56px 0 0; }
 body.home-sage .wh-continue__card {
@@ -463,3 +480,32 @@ body.practice-page .next-step-row input:focus-visible {
 }
 body.practice-page .next-step-status { font-weight: 700; color: #26332a !important; margin: 10px 0 0 !important; }
 body.practice-page .next-step-status:empty { margin: 0 !important; }
+
+/* Smooth rolling timer numbers, inside the circle with a little gap
+   around them (user request). Only digit strips transform; ring steady. */
+body.practice-page .stage .ring .time {
+  display: flex; align-items: center; justify-content: center;
+  padding-inline: 14%; box-sizing: border-box;
+  font-size: clamp(1.85rem, 19cqi, 2.4rem); letter-spacing: 0;
+}
+body.practice-page .stage .ring .time .time-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+body.practice-page .stage .ring .time .odo-digit {
+  display: block; width: .6em; height: 1em; overflow: hidden;
+}
+body.practice-page .stage .ring .time .odo-strip {
+  display: flex; flex-direction: column;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+body.practice-page .stage .ring .time .odo-strip > span {
+  display: block; height: 1em; line-height: 1; text-align: center;
+}
+body.practice-page .stage .ring .time .odo-colon {
+  display: block; width: .32em; height: 1em; line-height: 1; text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.practice-page .stage .ring .time .odo-strip { transition: none; }
+}
