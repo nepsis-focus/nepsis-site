@@ -130,3 +130,5 @@
   }, { threshold: 0.25 });
   io.observe(steps);
 })();
+
+/* Homepage motion effects above respect prefers-reduced-motion. */
