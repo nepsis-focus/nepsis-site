@@ -80,6 +80,7 @@ try {
       stage: box("#stage-45"), ring: box("#stage-45 .ring"), time: box("#stage-45 .ring .time"),
       start: box("#stage-45 .start") };
   });
+  console.log("RUNNING_TIMER", JSON.stringify(running));
   for (const [name,b] of Object.entries(running).filter(([k])=>["stage","ring","time","start"].includes(k))) {
     assert.ok(b && b.left >= -1 && b.right <= running.viewport + 1, `running ${name} must fit viewport: ${JSON.stringify(running)}`);
   }
