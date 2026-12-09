@@ -284,3 +284,16 @@ body.home-page .site-header__start { display: flex; align-items: center; gap: 12
 @media (prefers-reduced-motion: reduce) {
   body.home-page.home-sage .wh-cta .wh-btn { transform: none !important; transition: none !important; }
 }
+
+/* Homepage motion: card tilt replaces the hover lift on «Τι βρίσκεις μέσα».
+   Specificity here beats the later shared calm-sage lift, so the two never
+   stack; the cards keep their resting ±0.7deg rotation. */
+body.home-page.home-sage .wh-prod { perspective: 900px; }
+body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd):hover { transform: rotate(-.7deg); }
+body.home-page.home-sage .wh-prod .wh-pc:nth-child(even):hover { transform: rotate(.7deg); }
+@media (hover: hover) and (pointer: fine) {
+  body.home-page.home-sage .wh-prod .wh-pc.wh-tilting { transition: transform .12s ease-out, opacity .8s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.home-sage .wh-prod .wh-pc { transition: none !important; }
+}

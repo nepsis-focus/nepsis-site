@@ -69,3 +69,45 @@
     });
   });
 })();
+
+/* Card tilt for «Τι βρίσκεις μέσα»: at most 4deg toward a precise pointer,
+   replacing the hover lift. The resting ±0.7deg rotation is kept as the base
+   so cards never snap straight. Transform only, rAF-throttled. */
+(() => {
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!finePointer.matches || reduceMotion.matches) return;
+  document.querySelectorAll(".wh-prod .wh-pc").forEach((card, index) => {
+    const base = index % 2 ? 0.7 : -0.7;
+    let frame = 0;
+    let rect = null;
+    let rotateX = 0;
+    let rotateY = 0;
+    const apply = () => {
+      frame = 0;
+      card.style.transform =
+        "rotate(" + base + "deg) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+    };
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      rect = card.getBoundingClientRect();
+      card.classList.add("wh-tilting");
+    });
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" || reduceMotion.matches) return;
+      if (!rect) rect = card.getBoundingClientRect();
+      const relX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      const relY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+      rotateY = relX * 4;
+      rotateX = -relY * 4;
+      if (!frame) frame = window.requestAnimationFrame(apply);
+    });
+    card.addEventListener("pointerleave", () => {
+      rect = null;
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      card.classList.remove("wh-tilting");
+      card.style.transform = "";
+    });
+  });
+})();
