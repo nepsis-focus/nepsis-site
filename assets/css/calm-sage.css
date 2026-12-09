@@ -429,3 +429,37 @@ body footer .footer-social a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   body footer .footer-social a { transition: none; }
 }
+
+/* P1 «Σήμερα / Συνέχισε από εκεί που σταμάτησες» */
+body.home-sage .wh-continue { padding: 56px 0 0; }
+body.home-sage .wh-continue__card {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  background: #fdfaf0; border: 2.5px solid rgba(58, 42, 32, .55); border-radius: 28px;
+  box-shadow: 10px 10px 0 rgba(221, 100, 28, .24); padding: 30px 34px;
+}
+body.home-sage .wh-continue__copy h2 {
+  text-transform: none; font-size: clamp(1.6rem, 3.2vw, 2.4rem); margin: 10px 0 8px;
+}
+body.home-sage .wh-continue__copy p { color: #4c5e4a; margin: 0; font-size: 1.02rem; }
+body.home-sage .wh-continue__next { color: #26332a !important; font-weight: 800; margin-top: 8px !important; }
+body.home-sage .wh-continue__cta { flex: none; text-decoration: none; }
+@media (max-width: 700px) {
+  body.home-sage .wh-continue__card { flex-direction: column; align-items: stretch; padding: 24px 22px; }
+  body.home-sage .wh-continue__cta { text-align: center; justify-content: center; }
+}
+body.practice-page .next-step-prompt {
+  background: #fbe0ba; border: 2.5px solid rgba(58, 42, 32, .5); border-radius: 22px;
+  box-shadow: 6px 6px 0 rgba(221, 100, 28, .22); padding: 18px 20px; margin-bottom: 16px;
+}
+body.practice-page .next-step-prompt label { font-weight: 800; font-size: 1.08rem; color: #26332a; }
+body.practice-page .next-step-prompt p { color: #4c5e4a; margin: 6px 0 12px; }
+body.practice-page .next-step-row { display: flex; flex-wrap: wrap; gap: 10px; }
+body.practice-page .next-step-row input {
+  flex: 1 1 220px; min-height: 48px; padding: 10px 14px; border-radius: 14px;
+  border: 2px solid rgba(58, 42, 32, .45); background: #fdfaf0; color: #26332a; font: inherit;
+}
+body.practice-page .next-step-row input:focus-visible {
+  outline: 3px solid #a84a0d; outline-offset: 2px;
+}
+body.practice-page .next-step-status { font-weight: 700; color: #26332a !important; margin: 10px 0 0 !important; }
+body.practice-page .next-step-status:empty { margin: 0 !important; }
