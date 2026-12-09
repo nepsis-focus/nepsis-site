@@ -274,3 +274,13 @@ body.home-page .wh-prod-foot a { color: var(--accent); font-weight: 800; }
 
 /* The left menu is shared by every page (assets/js/site-dock.js). */
 body.home-page .site-header__start { display: flex; align-items: center; gap: 12px; }
+
+/* Homepage motion: magnetic hero CTA (transform only). The JS sets an inline
+   translate of at most 6px; this keeps the return smooth and fully still
+   under reduced motion. */
+@media (hover: hover) and (pointer: fine) {
+  body.home-page.home-sage .wh-cta .wh-btn { transition: transform .18s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.home-sage .wh-cta .wh-btn { transform: none !important; transition: none !important; }
+}
