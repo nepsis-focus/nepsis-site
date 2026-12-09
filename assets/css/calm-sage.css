@@ -559,8 +559,13 @@ body.practice-page.zen-active #stageGrid > .stage.is-running .ring {
   margin-inline: auto !important;
 }
 body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time {
-  font-size: clamp(1.65rem, 16.5cqi, 2.1rem) !important;
-  padding-inline: 16%; box-sizing: border-box;
+  padding-inline: 8%; box-sizing: border-box;
+}
+@media (max-width: 700px) {
+  body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time {
+    font-size: clamp(1.65rem, 16.5cqi, 2.1rem) !important;
+    padding-inline: 16%;
+  }
 }
 body.practice-page.zen-active #stageGrid > .stage.is-running .start,
 body.practice-page.zen-active #stageGrid > .stage.is-running .stage-reset {
