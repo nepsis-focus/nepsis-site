@@ -49,3 +49,25 @@ test("every relative link and asset in the HTML pages resolves to a repository f
   }
   assert.equal(problems.length, 0, "Broken or root-absolute links:\n" + problems.join("\n"));
 });
+
+test("«Το Διάλειμμα» has five games, three difficulties and next steps", async () => {
+  const [html, js, nav, sw] = await Promise.all([
+    readFile(join(repoRoot, "break.html"), "utf8"),
+    readFile(join(repoRoot, "assets/js/pages/break.js"), "utf8"),
+    readFile(join(repoRoot, "assets/js/site-navigation.js"), "utf8"),
+    readFile(join(repoRoot, "sw.js"), "utf8")
+  ]);
+  for (const name of ["Μνήμη Καμάρας", "Λέξεις", "Χρώματα", "Κυνήγι Αριθμών", "Μοτίβα"]) {
+    assert.match(js, new RegExp(name));
+  }
+  for (const label of ["Εύκολο", "Μεσαίο", "Δύσκολο"]) assert.match(html, new RegExp(label));
+  assert.match(js, /const rounds = \[3, 5, 7\]\[difficulty\]/);
+  assert.match(js, /const total = \[6, 8, 12\]\[difficulty\]/);
+  assert.match(js, /const side = \[3, 4, 5\]\[difficulty\]/);
+  assert.equal((js.match(/quiz\(sets\[difficulty\]\)/g) || []).length, 2);
+  assert.match(js, /"Επόμενο χρονόμετρο", "practice\.html"/);
+  assert.match(js, /"AI Coach", "coach\.html"/);
+  assert.match(js, /"Βιβλιοθήκη", "library\.html"/);
+  assert.match(nav, /\["break\.html", "Το Διάλειμμα", "The Break"\]/);
+  assert.match(sw, /asset\('break\.html'\)/);
+});
