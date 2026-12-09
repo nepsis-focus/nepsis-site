@@ -274,3 +274,84 @@ body.home-page .wh-prod-foot a { color: var(--accent); font-weight: 800; }
 
 /* The left menu is shared by every page (assets/js/site-dock.js). */
 body.home-page .site-header__start { display: flex; align-items: center; gap: 12px; }
+
+/* Homepage motion: magnetic hero CTA (transform only). The JS sets an inline
+   translate of at most 6px; this keeps the return smooth and fully still
+   under reduced motion. */
+@media (hover: hover) and (pointer: fine) {
+  body.home-page.home-sage .wh-cta .wh-btn { transition: transform .18s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.home-sage .wh-cta .wh-btn { transform: none !important; transition: none !important; }
+}
+
+/* Homepage motion: card tilt replaces the hover lift on «Τι βρίσκεις μέσα».
+   Specificity here beats the later shared calm-sage lift, so the two never
+   stack; the cards keep their resting ±0.7deg rotation. */
+body.home-page.home-sage .wh-prod { perspective: 900px; }
+body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd):hover { transform: rotate(-.7deg); }
+body.home-page.home-sage .wh-prod .wh-pc:nth-child(even):hover { transform: rotate(.7deg); }
+@media (hover: hover) and (pointer: fine) {
+  body.home-page.home-sage .wh-prod .wh-pc.wh-tilting { transition: transform .12s ease-out, opacity .8s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.home-sage .wh-prod .wh-pc { transition: none !important; }
+}
+
+/* Homepage motion: gentle float for the current hero decorations, keeping
+   their resting rotations. Paused by the existing hero-away observer. */
+@keyframes wh-sage-float-burst {
+  0%, 100% { transform: rotate(12deg) translateY(-4px); }
+  50% { transform: rotate(12deg) translateY(4px); }
+}
+@keyframes wh-sage-float-tag {
+  0%, 100% { transform: rotate(-4deg) translateY(4px); }
+  50% { transform: rotate(-4deg) translateY(-4px); }
+}
+body.home-page.home-sage .home-sage-burst { animation: wh-sage-float-burst 7s ease-in-out infinite; }
+body.home-page.home-sage .home-sage-tag { animation: wh-sage-float-tag 8s ease-in-out -2s infinite; }
+body.home-page.home-sage.wh-hero-away .home-sage-burst,
+body.home-page.home-sage.wh-hero-away .home-sage-tag { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.home-sage .home-sage-burst { animation: none !important; transform: rotate(12deg); }
+  body.home-page.home-sage .home-sage-tag { animation: none !important; transform: rotate(-4deg); }
+}
+
+/* Homepage motion: stagger the existing three-step reveal by 100ms and draw
+   a connecting line with scaleX. Resting rotations are preserved through the
+   reveal and the hover lift, so steps never snap straight. */
+body.home-page.home-sage .wh-steps { position: relative; }
+body.home-page.home-sage .wh-steps::before {
+  content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 26px; height: 2px;
+  background: var(--accent); opacity: .45; border-radius: 2px;
+  transform: scaleX(1); transform-origin: left center; pointer-events: none;
+}
+html.wh-motion body.home-page.home-sage .wh-steps::before {
+  transform: scaleX(0); transition: transform 1s cubic-bezier(.2, .8, .2, 1) .1s;
+}
+html.wh-motion body.home-page.home-sage .wh-steps.wh-steps--in::before { transform: scaleX(1); }
+html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(1):not(.in) { transform: rotate(-.8deg) translateY(26px); }
+html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(2):not(.in) { transform: rotate(.8deg) translateY(26px); }
+html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(3):not(.in) { transform: rotate(-.8deg) translateY(26px); }
+html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(1).in { transform: rotate(-.8deg); }
+html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(2).in { transform: rotate(.8deg); transition-delay: 100ms; }
+html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(3).in { transform: rotate(-.8deg); transition-delay: 200ms; }
+@media (hover: hover) and (pointer: fine) {
+  html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(1).in:hover { transform: rotate(-.8deg) translateY(-4px); }
+  html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(2).in:hover { transform: rotate(.8deg) translateY(-4px); }
+  html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(3).in:hover { transform: rotate(-.8deg) translateY(-4px); }
+}
+@media (max-width: 900px) {
+  body.home-page.home-sage .wh-steps::before { left: 8%; right: 8%; top: -14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.home-sage .wh-steps::before { transform: scaleX(1) !important; transition: none !important; }
+  body.home-page.home-sage .wh-steps .wh-step { transition: none !important; }
+}
+
+/* Keep the cards' resting rotation through the scroll reveal as well:
+   the shared .rv.in transform would otherwise leave them straight. */
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd):not(.in) { transform: rotate(-.7deg) translateY(26px); }
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(even):not(.in) { transform: rotate(.7deg) translateY(26px); }
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd).in { transform: rotate(-.7deg); }
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(even).in { transform: rotate(.7deg); }
