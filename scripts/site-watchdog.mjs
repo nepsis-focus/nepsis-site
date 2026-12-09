@@ -173,7 +173,7 @@ try {
 
         if (route === "/practice.html") {
           const stageCount = await page.locator("#stageGrid .stage").count();
-          const stageTimes = (await page.locator("#stageGrid .stage [data-time]").allTextContents())
+          const stageTimes = (await page.locator("#stageGrid .stage [data-time] .time-sr").allTextContents())
             .map(value => value.trim());
           const expectedTimes = ["05:00", "10:00", "25:00", "45:00", "60:00"];
           if (stageCount !== 5) {
@@ -195,7 +195,7 @@ try {
             contentType: "application/json",
             body: JSON.stringify({ ok: true, active: true, remaining_seconds: 300, session_id: "00000000-0000-4000-8000-000000000001", token: "watchdog-mock", state: "running" })
           }));
-          const firstTime = page.locator("#stageGrid .stage [data-time]").first();
+          const firstTime = page.locator("#stageGrid .stage [data-time] .time-sr").first();
           const timeBefore = (await firstTime.textContent())?.trim();
           try {
             await page.locator("#stageGrid .stage [data-start]").first().click({ timeout: 5000 });

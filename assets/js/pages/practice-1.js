@@ -127,6 +127,7 @@
       '<div class="msg" data-msg aria-live="polite"></div>' +
       '<div class="after" data-after></div>';
     grid.appendChild(card);
+    renderTime(card.querySelector("[data-time]"), String(s.min).padStart(2, "0") + ":00");
 
     const state = {
       min: s.min,
@@ -331,9 +332,53 @@
     return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
   }
 
+  // Smooth rolling (odometer) digits inside the original circular timer.
+  // Only the digit strips move (transform); the ring itself never moves,
+  // so there is no jitter. A visually-hidden copy keeps the exact time
+  // readable for screen readers and tests.
+  function renderTime(el, text) {
+    if (!el._odo) {
+      el.textContent = "";
+      const sr = document.createElement("span");
+      sr.className = "time-sr";
+      el.appendChild(sr);
+      el._odo = { sr: sr, strips: [] };
+      text.split("").forEach(function (ch) {
+        if (ch === ":") {
+          const colon = document.createElement("span");
+          colon.className = "odo-colon";
+          colon.setAttribute("aria-hidden", "true");
+          colon.textContent = ":";
+          el.appendChild(colon);
+          el._odo.strips.push(null);
+          return;
+        }
+        const digit = document.createElement("span");
+        digit.className = "odo-digit";
+        digit.setAttribute("aria-hidden", "true");
+        const strip = document.createElement("span");
+        strip.className = "odo-strip";
+        for (let d = 0; d <= 9; d++) {
+          const cell = document.createElement("span");
+          cell.textContent = String(d);
+          strip.appendChild(cell);
+        }
+        digit.appendChild(strip);
+        el.appendChild(digit);
+        el._odo.strips.push(strip);
+      });
+    }
+    el._odo.sr.textContent = text;
+    el.setAttribute("aria-label", text);
+    text.split("").forEach(function (ch, i) {
+      const strip = el._odo.strips[i];
+      if (strip) strip.style.transform = "translateY(-" + ch + "em)";
+    });
+  }
+
   function draw(state) {
     const ring = state.el.querySelector(".prog");
-    state.el.querySelector("[data-time]").textContent = fmt(state.left);
+    renderTime(state.el.querySelector("[data-time]"), fmt(state.left));
     ring.setAttribute("stroke-dashoffset", String(C * (1 - state.left / state.total)));
     if (pipState === state) renderPip();
   }
@@ -616,6 +661,7 @@
     clearTimerCredentials(state);
     draw(state);
     markStage(state.min);
+    saveContinueRecord(state, "");
     window.dispatchEvent(new CustomEvent("nepsis:session-completed", { detail: { minutes: state.min, stage: state.customSession ? "custom" : "standard" } }));
     playStageChime();
     showStageDoneToast(state.min);
@@ -1421,6 +1467,25 @@
     }, 180000);
   }
 
+  // P1 «Σήμερα / Συνέχισε»: the last finished session and the user's own next step,
+  // kept only on this device under the active identity (guest or signed-in account),
+  // so the homepage card never shows another account's note on a shared device.
+  function continueStorageKey() {
+    return (typeof sbUser !== "undefined" && sbUser && sbUser.id)
+      ? "nepsis-continue:user:" + sbUser.id
+      : "nepsis-continue:guest";
+  }
+  function saveContinueRecord(state, nextStep) {
+    if (document.documentElement.dataset.courseFocus === "1") return;
+    try {
+      localStorage.setItem(continueStorageKey(), JSON.stringify({
+        minutes: state.min,
+        at: state.finishedAt || new Date().toISOString(),
+        intention: String(state.intention || "").slice(0, 200),
+        nextStep: String(nextStep || "").trim().slice(0, 160)
+      }));
+    } catch (e) {}
+  }
   function showAfter(state) {
     const box = state.el.querySelector("[data-after]");
     const f = FACTS[state.min];
@@ -1431,7 +1496,18 @@
         '<div class="src">' + (isEl ? "Πηγή: " : "Source: ") + f.src + '</div></div>'
       : '<div class="fact"><div style="font-weight:800">' + (isEl ? "Ο χρόνος που διάλεξες" : "Your chosen focus") + '</div>' +
         '<div style="margin-top:6px">' + (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά συγκέντρωσης στον δικό σου ρυθμό." : "You completed " + state.min + " minutes of focus at your own pace.") + '</div></div>';
-    box.innerHTML = finishShareHtml(state.min) + factBlock +
+    box.innerHTML =
+      '<section class="next-step-prompt" data-next-step-prompt>' +
+        '<label for="next-step-' + state.min + '">' + (isEl ? "Ποιο είναι το επόμενο βήμα;" : "What is your next step?") + '</label>' +
+        '<p>' + (isEl ? "Γράψε το σε 10 δευτερόλεπτα. Θα το δεις στην αρχική όταν επιστρέψεις." : "Write it in 10 seconds. You will see it on the homepage when you return.") + '</p>' +
+        '<div class="next-step-row">' +
+          '<input type="text" id="next-step-' + state.min + '" data-next-step-input maxlength="160" autocomplete="off" enterkeyhint="done" placeholder="' + (isEl ? "π.χ. Ασκήσεις 3–5, σελίδα 42" : "e.g. Exercises 3–5, page 42") + '">' +
+          '<button type="button" class="btn btn-primary" data-next-step-save>' + (isEl ? "Κράτησέ το" : "Keep it") + '</button>' +
+          '<button type="button" class="btn btn-ghost" data-next-step-skip>' + (isEl ? "Παράλειψη" : "Skip") + '</button>' +
+        '</div>' +
+        '<p class="next-step-status" data-next-step-status role="status" aria-live="polite"></p>' +
+      '</section>' +
+      finishShareHtml(state.min) + factBlock +
       '<section class="focus-diary-prompt" data-focus-diary-prompt>' +
         '<div class="focus-diary-copy"><span class="focus-diary-kicker">' + (isEl ? "Η ΣΥΝΕΔΡΙΑ ΣΟΥ" : "YOUR SESSION") + '</span><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
         '<p>' + (isEl ? "Κράτησε τον στόχο και μια σύντομη σκέψη από αυτή τη συνεδρία στο ιδιωτικό σου ημερολόγιο." : "Keep your intention and a short reflection from this session in your private diary.") + '</p></div>' +
@@ -1444,6 +1520,28 @@
       '<div class="chips">' + DISTRACTIONS.map(function (d) {
         return '<button type="button" data-word="' + d[0] + '">' + (isEl ? d[1] : d[2]) + '</button>';
       }).join("") + '</div><div class="saved" data-saved></div>';
+    const nextPrompt = box.querySelector("[data-next-step-prompt]");
+    if (nextPrompt) {
+      const nextInput = nextPrompt.querySelector("[data-next-step-input]");
+      const nextSave = nextPrompt.querySelector("[data-next-step-save]");
+      const keepNext = function () {
+        const next = (nextInput.value || "").trim().slice(0, 160);
+        if (!next) { nextInput.focus(); return; }
+        saveContinueRecord(state, next);
+        nextInput.disabled = true;
+        nextSave.disabled = true;
+        nextPrompt.querySelector("[data-next-step-status]").textContent = isEl
+          ? "Το κράτησα. Θα το δεις στην αρχική."
+          : "Kept. You will see it on the homepage.";
+      };
+      nextSave.addEventListener("click", keepNext);
+      nextInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); keepNext(); }
+      });
+      nextPrompt.querySelector("[data-next-step-skip]").addEventListener("click", function () {
+        nextPrompt.hidden = true;
+      });
+    }
     const diaryButton = box.querySelector("[data-save-diary]");
     if (diaryButton) diaryButton.addEventListener("click", function () {
       const reflection = (box.querySelector("[data-diary-reflection]").value || "").trim().slice(0, 1200);
