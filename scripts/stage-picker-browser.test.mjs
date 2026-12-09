@@ -69,6 +69,25 @@ try {
     assert.ok(dimensions.document <= dimensions.viewport + 2, `bottom navigation/stage picker must not cause horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
   }
 
+  // Running timer must stay centred and fully visible on mobile.
+  await page.setViewportSize({ width: 375, height: 800 });
+  // Timer start needs the backend; simulate its running-state classes.
+  await page.evaluate(() => {
+    document.body.classList.add("zen-active");
+    document.querySelector("#stage-45").classList.add("is-running");
+  });
+  await page.waitForTimeout(600);
+  const running = await page.evaluate(() => {
+    const box = sel => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r && {left:r.left,right:r.right,width:r.width}; };
+    return { viewport: innerWidth, scrollWidth: document.documentElement.scrollWidth,
+      stage: box("#stage-45"), ring: box("#stage-45 .ring"), time: box("#stage-45 .ring .time"),
+      start: box("#stage-45 .start") };
+  });
+  for (const [name,b] of Object.entries(running).filter(([k])=>["stage","ring","time","start"].includes(k))) {
+    assert.ok(b && b.left >= -1 && b.right <= running.viewport + 1, `running ${name} must fit viewport: ${JSON.stringify(running)}`);
+  }
+  assert.ok(running.scrollWidth <= running.viewport + 2, `running timer must not overflow horizontally: ${JSON.stringify(running)}`);
+
   assert.deepEqual(errors, [], "practice page should not throw browser JavaScript errors");
   console.log("Stage picker and bottom navigation browser checks passed.");
 } finally {
