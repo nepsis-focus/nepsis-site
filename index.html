@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Nepsis · Η συγκέντρωσή σου, μία μέρα τη φορά">
 <meta name="twitter:description" content="Δωρεάν εφαρμογή εστίασης για μικρά, βιώσιμα βήματα συγκέντρωσης.">
 <meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=2">
-<link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml"><link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/"><link rel="stylesheet" href="assets/css/theme.css"><link rel="stylesheet" href="assets/css/pages/index.css"><link rel="stylesheet" href="assets/css/pages/home-warm.css"><link rel="stylesheet" href="assets/css/pages/hero-mini-timer.css"><link rel="stylesheet" href="assets/css/islands.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FFFDF8">
+<link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml"><link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/"><link rel="stylesheet" href="assets/css/theme.css"><link rel="stylesheet" href="assets/css/pages/index.css"><link rel="stylesheet" href="assets/css/pages/home-warm.css"><link rel="stylesheet" href="assets/css/pages/hero-mini-timer.css"><link rel="stylesheet" href="assets/css/islands.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#dbe5cf">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
 <link rel="stylesheet" href="assets/css/site-dock.css">
 
@@ -30,9 +30,11 @@
   <link rel="stylesheet" href="assets/css/coach-chat.css">
 <link rel="stylesheet" href="assets/css/polish.css">
 <link rel="stylesheet" href="assets/css/professional.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/calm-sage.css">
 </head>
-<body class="home-page">
-<header class="site-header"><div class="site-header__inner"><div class="site-header__start"><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</a></div><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div><button type="button" class="menu-button" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></div></header>
+<body class="home-page home-sage">
+<header class="site-header"><div class="site-header__inner"><div class="site-header__start"><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</a></div><nav class="home-sage-nav" aria-label="Κύριες σελίδες" data-aria-el="Κύριες σελίδες" data-aria-en="Main pages"><a href="practice.html#stageGrid" data-el="Εστίαση" data-en="Focus">Εστίαση</a><a href="coach.html">AI Coach</a><a href="library.html" data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</a><a href="community.html" data-el="Κοινότητα" data-en="Community">Κοινότητα</a><a class="is-plus" href="premium.html">Nepsis+</a></nav><button type="button" class="home-sage-signin" data-header-signin data-el="Σύνδεση" data-en="Sign in">Σύνδεση</button><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div><button type="button" class="menu-button" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></div></header>
 <nav class="drawer" id="drawer" aria-label="Κύριο μενού" aria-hidden="true">
   <div class="drawer__top"><strong>Nepsis</strong><button type="button" id="closeBtn" aria-label="Κλείσιμο">×</button></div>
   <div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div>
@@ -46,8 +48,13 @@
 <section class="wh-hero" aria-labelledby="heroTitle"><div class="wh-wrap wh-hero__grid">
 <div class="wh-hero__copy">
 <span class="wh-eyebrow" data-el="Nepsis · χρονόμετρο συγκέντρωσης" data-en="Nepsis · a focus timer">Nepsis · χρονόμετρο συγκέντρωσης</span>
-<h1 id="heroTitle" data-el="Διάβασε χωρίς διακοπές.&lt;em&gt;5 έως 60 λεπτά τη φορά.&lt;/em&gt;" data-en="Study without interruptions.&lt;em&gt;5 to 60 minutes at a time.&lt;/em&gt;">Διάβασε χωρίς διακοπές.<em>5 έως 60 λεπτά τη φορά.</em></h1>
+<h1 id="heroTitle" data-el="Διάβασε &lt;span class=&quot;out&quot;&gt;χωρίς&lt;/span&gt; διακοπές.&lt;em&gt;5 έως 60 λεπτά τη φορά.&lt;/em&gt;" data-en="Study &lt;span class=&quot;out&quot;&gt;without&lt;/span&gt; interruptions.&lt;em&gt;5 to 60 minutes at a time.&lt;/em&gt;">Διάβασε <span class="out">χωρίς</span> διακοπές.<em>5 έως 60 λεπτά τη φορά.</em></h1>
 
+<p class="wh-lead" data-el="Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς." data-en="A free focus timer with Zen Mode, a private diary that stays on your device, and an AI coach for when you get stuck.">Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς.</p>
+<div class="wh-cta"><a class="wh-btn" href="practice.html#stageGrid"><span data-el="Ξεκίνα μια συνεδρία" data-en="Start a session">Ξεκίνα μια συνεδρία</span><b aria-hidden="true">→</b></a><a class="wh-btn wh-btn--ghost" href="#product"><span data-el="Δες τι περιλαμβάνει" data-en="See what is inside">Δες τι περιλαμβάνει</span><b aria-hidden="true">↓</b></a></div>
+<p class="wh-note"><span data-el="Χωρίς εγγραφή για να ξεκινήσεις." data-en="No sign-up needed to start.">Χωρίς εγγραφή για να ξεκινήσεις.</span> <span data-el="Το ημερολόγιο μένει στη συσκευή σου." data-en="Your diary stays on your device.">Το ημερολόγιο μένει στη συσκευή σου.</span></p>
+</div>
+<div class="home-sage-stage"><div class="home-sage-burst" aria-hidden="true">5′–60′<br><span data-el="τη φορά!" data-en="at a time!">τη φορά!</span></div>
 <div class="mini-timer" id="heroMiniTimer" data-state="idle" aria-label="Γρήγορο χρονόμετρο συγκέντρωσης">
   <div class="mini-timer__top">
     <span class="mini-timer__eyebrow" data-el="ΜΙΑ ΜΙΚΡΗ ΣΥΝΕΔΡΙΑ" data-en="A SHORT FOCUS SESSION">ΜΙΑ ΜΙΚΡΗ ΣΥΝΕΔΡΙΑ</span>
@@ -70,25 +77,8 @@
     </div>
   </div>
 </div>
-<p class="wh-lead" data-el="Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς." data-en="A free focus timer with Zen Mode, a private diary that stays on your device, and an AI coach for when you get stuck.">Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς.</p>
-<div class="wh-cta"><a class="wh-btn" href="practice.html#stageGrid"><span data-el="Ξεκίνα μια συνεδρία" data-en="Start a session">Ξεκίνα μια συνεδρία</span><b aria-hidden="true">→</b></a><a class="wh-btn wh-btn--ghost" href="#product"><span data-el="Δες τι περιλαμβάνει" data-en="See what is inside">Δες τι περιλαμβάνει</span><b aria-hidden="true">↓</b></a></div>
-<p class="wh-note"><span data-el="Χωρίς εγγραφή για να ξεκινήσεις." data-en="No sign-up needed to start.">Χωρίς εγγραφή για να ξεκινήσεις.</span> <span data-el="Το ημερολόγιο μένει στη συσκευή σου." data-en="Your diary stays on your device.">Το ημερολόγιο μένει στη συσκευή σου.</span></p>
-</div>
-<div class="wh-art" aria-hidden="true"><svg viewBox="0 0 520 520">
-        <defs>
-          <radialGradient id="sunG" cx="35%" cy="30%"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".55" stop-color="#FFD9A8"/><stop offset="1" stop-color="#FDBA72"/></radialGradient>
-        </defs>
-        <g class="blob"><path d="M96 300C50 200 120 90 250 80s230 70 210 190-110 200-220 190S140 400 96 300Z" fill="#FFE6CF"/></g>
-        <g class="blob" style="animation-delay:-6s;animation-direction:alternate-reverse"><circle cx="400" cy="120" r="70" fill="#FFF0B8"/><circle cx="110" cy="420" r="56" fill="#FBE1DC"/><circle cx="440" cy="400" r="40" fill="#E1EEDA"/></g>
-        <circle cx="260" cy="260" r="166" fill="none" stroke="#fff" stroke-width="18"/>
-        <circle class="arc" cx="260" cy="260" r="166" fill="none" stroke="#F08A24" stroke-width="18" stroke-linecap="round" transform="rotate(-90 260 260)"/>
-        <g class="ring-run"><circle cx="260" cy="94" r="15" fill="#F08A24" stroke="#fff" stroke-width="5"/></g>
-        <g class="breathe"><circle cx="260" cy="260" r="122" fill="url(#sunG)"/></g>
-        <text x="260" y="262" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#25211E" letter-spacing="-3">25:00</text>
-        <text x="260" y="296" text-anchor="middle" font-family="Literata" font-style="italic" font-size="19" fill="#B8501A" class="wh-art__word" data-el="ρυθμός" data-en="rhythm">ρυθμός</text>
-        <g fill="#F08A24"><path d="M430 210l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M80 170l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F0C94F"/></g>
-      </svg>
-</div></div></section>
+<div class="home-sage-tag" aria-hidden="true">Zen Mode <b>ON</b> · <span data-el="χωρίς ειδοποιήσεις" data-en="no notifications">χωρίς ειδοποιήσεις</span></div></div></div><div class="home-sage-ticker" aria-hidden="true"><span data-el="ΕΣΤΙΑΣΗ" data-en="FOCUS">ΕΣΤΙΑΣΗ</span> <b>★</b> ZEN MODE <span class="p">★</span> AI COACH <b>★</b> <span data-el="ΗΜΕΡΟΛΟΓΙΟ" data-en="DIARY">ΗΜΕΡΟΛΟΓΙΟ</span> <span class="p">★</span> <span data-el="ΚΟΙΝΟΤΗΤΑ" data-en="COMMUNITY">ΚΟΙΝΟΤΗΤΑ</span> <b>★</b> <span data-el="ΒΙΒΛΙΟΘΗΚΗ" data-en="LIBRARY">ΒΙΒΛΙΟΘΗΚΗ</span></div>
+</section>
 <div class="wh-wrap"><div id="nepsisHomeIsland"></div></div>
 <section id="product" class="wh-sec" aria-labelledby="productTitle"><div class="wh-wrap">
 <div class="wh-sh rv"><span class="wh-eyebrow" data-el="Τι περιλαμβάνει" data-en="What is inside">Τι περιλαμβάνει</span><h2 id="productTitle" data-el="Τι βρίσκεις &lt;em&gt;μέσα.&lt;/em&gt;" data-en="What you find &lt;em&gt;inside.&lt;/em&gt;">Τι βρίσκεις <em>μέσα.</em></h2><p data-el="Όλα όσα χρειάζεσαι για μια συνεδρία, σε ένα μέρος." data-en="Everything you need for a session, in one place.">Όλα όσα χρειάζεσαι για μια συνεδρία, σε ένα μέρος.</p></div>
