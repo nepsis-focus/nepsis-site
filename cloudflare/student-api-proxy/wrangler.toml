@@ -15,3 +15,13 @@ period = 60
 # window, and one trigger is within the free account limit of five.
 [triggers]
 crons = ["*/10 * * * *"]
+
+# Required by `npx wrangler preview` (PR / non-production branch builds).
+# Separate namespace so preview traffic cannot rate-limit production.
+[[previews.ratelimits]]
+name = "STUDENT_PORTAL_LIMITER"
+namespace_id = "620261206"
+
+[previews.ratelimits.simple]
+limit = 20
+period = 60
