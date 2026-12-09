@@ -348,3 +348,10 @@ html.wh-motion body.home-page.home-sage .wh-steps .wh-step:nth-child(3).in { tra
   body.home-page.home-sage .wh-steps::before { transform: scaleX(1) !important; transition: none !important; }
   body.home-page.home-sage .wh-steps .wh-step { transition: none !important; }
 }
+
+/* Keep the cards' resting rotation through the scroll reveal as well:
+   the shared .rv.in transform would otherwise leave them straight. */
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd):not(.in) { transform: rotate(-.7deg) translateY(26px); }
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(even):not(.in) { transform: rotate(.7deg) translateY(26px); }
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd).in { transform: rotate(-.7deg); }
+html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(even).in { transform: rotate(.7deg); }
