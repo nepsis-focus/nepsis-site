@@ -400,3 +400,32 @@ html body.wp[class] header.coach-header, html body.wp[class] > .wrap > header,
 html body[class][class] > header, html body[class][class] header.top {
   background: rgba(219, 229, 207, .94) !important;
 }
+
+/* Footer social links */
+body footer .footer-social {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px; margin-top: 18px; padding-top: 18px;
+  border-top: 1px solid rgba(247, 243, 230, .22); box-sizing: border-box;
+}
+body footer .footer-social a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px;
+  border: 1.5px solid rgba(255, 208, 168, .55);
+  color: #ffd0a8 !important; font-weight: 700; font-size: .92rem;
+  line-height: 1; text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+body footer .footer-social a svg {
+  width: 18px; height: 18px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+body footer .footer-social a:hover {
+  background: #b84e14; border-color: #b84e14; color: #fff !important;
+}
+body footer .footer-social a:focus-visible {
+  outline: 3px solid #f3c79c; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body footer .footer-social a { transition: none; }
+}
