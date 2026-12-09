@@ -37,6 +37,7 @@ const CORE_ASSETS = [
   asset('privacy/index.html'),
   asset('research/index.html'),
   asset('reset/index.html'),
+  asset('break/index.html'),
   asset('terms/index.html'),
   asset('coach.html'),
   asset('diary.html'),
