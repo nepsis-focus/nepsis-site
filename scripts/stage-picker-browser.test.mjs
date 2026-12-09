@@ -71,8 +71,11 @@ try {
 
   // Running timer must stay centred and fully visible on mobile.
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.locator("#stage-45 .start").click();
-  await page.waitForFunction(() => document.body.classList.contains("zen-active"));
+  // Timer start needs the backend; simulate its running-state classes.
+  await page.evaluate(() => {
+    document.body.classList.add("zen-active");
+    document.querySelector("#stage-45").classList.add("is-running");
+  });
   await page.waitForTimeout(600);
   const running = await page.evaluate(() => {
     const box = sel => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r && {left:r.left,right:r.right,width:r.width}; };
@@ -80,7 +83,6 @@ try {
       stage: box("#stage-45"), ring: box("#stage-45 .ring"), time: box("#stage-45 .ring .time"),
       start: box("#stage-45 .start") };
   });
-  console.log("RUNNING_TIMER", JSON.stringify(running));
   for (const [name,b] of Object.entries(running).filter(([k])=>["stage","ring","time","start"].includes(k))) {
     assert.ok(b && b.left >= -1 && b.right <= running.viewport + 1, `running ${name} must fit viewport: ${JSON.stringify(running)}`);
   }
