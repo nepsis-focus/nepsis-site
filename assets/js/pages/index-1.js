@@ -102,6 +102,56 @@ window.nepsisSupabaseClient = homepageSupabase;
       return [];
     }
   }
+  function continueKey() {
+    return activeUserId ? `nepsis-continue:user:${activeUserId}` : "nepsis-continue:guest";
+  }
+  // The continue card reads only the active identity's record (same scoping as progress),
+  // falling back to that identity's progress days for people who practised before this card.
+  function lastSession() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(continueKey()) || "null");
+      if (saved && Number(saved.minutes) > 0 && saved.at) {
+        return {
+          minutes: Math.min(600, Math.round(Number(saved.minutes))),
+          at: new Date(saved.at),
+          intention: String(saved.intention || "").slice(0, 200),
+          nextStep: String(saved.nextStep || "").slice(0, 160)
+        };
+      }
+    } catch (error) {}
+    const record = readProgress()[0];
+    if (!record || !record.days) return null;
+    const today = dateKey(new Date());
+    const days = Object.keys(record.days).filter((day) => day <= today && Array.isArray(record.days[day]) && record.days[day].length).sort();
+    if (!days.length) return null;
+    const day = days[days.length - 1];
+    const minutes = record.days[day].reduce((sum, value) => sum + (Number(value) || 0), 0);
+    if (!minutes) return null;
+    return { minutes, at: new Date(day + "T12:00:00"), intention: "", nextStep: "" };
+  }
+  function renderContinue() {
+    const card = document.getElementById("continueToday");
+    if (!card) return;
+    const last = lastSession();
+    if (!last || isNaN(last.at)) { card.hidden = true; return; }
+    const el = currentLang === "el";
+    let when = "";
+    try { when = last.at.toLocaleDateString(el ? "el-GR" : "en-GB", { day: "numeric", month: "short" }); } catch (error) {}
+    const lastNode = document.getElementById("continueLast");
+    if (lastNode) {
+      lastNode.textContent = (el
+        ? "Τελευταία συνεδρία: " + last.minutes + " λεπτά"
+        : "Last session: " + last.minutes + " minutes")
+        + (when ? " · " + when : "")
+        + (last.intention ? " · «" + last.intention + "»" : "");
+    }
+    const nextNode = document.getElementById("continueNext");
+    if (nextNode) {
+      nextNode.hidden = !last.nextStep;
+      nextNode.textContent = last.nextStep ? (el ? "Επόμενο βήμα: " : "Next step: ") + last.nextStep : "";
+    }
+    card.hidden = false;
+  }
   function todayMinutes() {
     const today = dateKey(new Date());
     const record = readProgress()[0];
@@ -133,6 +183,7 @@ window.nepsisSupabaseClient = homepageSupabase;
     if (summary) summary.textContent = String(minutes);
     if (ring) ring.style.strokeDashoffset = String(circumference * (1 - progress));
     if (copy) copy.innerHTML = currentLang === "el" ? (minutes ? "Σήμερα επέστρεψες στη συγκέντρωση." : "Κάθε μικρή προσπάθεια μετράει.") : (minutes ? "You returned to focus today." : "Every small effort counts.");
+    renderContinue();
     const orbit = document.querySelector(".focus-orbit");
     if (orbit) orbit.setAttribute("aria-label", (orbit.dataset[`aria${currentLang === "el" ? "El" : "En"}`] || "").replace("{minutes}", minutes));
     if (minutes === 0 && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) orbit?.classList.add("is-idle");
