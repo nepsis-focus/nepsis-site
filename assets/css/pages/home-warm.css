@@ -297,3 +297,22 @@ body.home-page.home-sage .wh-prod .wh-pc:nth-child(even):hover { transform: rota
 @media (prefers-reduced-motion: reduce) {
   body.home-page.home-sage .wh-prod .wh-pc { transition: none !important; }
 }
+
+/* Homepage motion: gentle float for the current hero decorations, keeping
+   their resting rotations. Paused by the existing hero-away observer. */
+@keyframes wh-sage-float-burst {
+  0%, 100% { transform: rotate(12deg) translateY(-4px); }
+  50% { transform: rotate(12deg) translateY(4px); }
+}
+@keyframes wh-sage-float-tag {
+  0%, 100% { transform: rotate(-4deg) translateY(4px); }
+  50% { transform: rotate(-4deg) translateY(-4px); }
+}
+body.home-page.home-sage .home-sage-burst { animation: wh-sage-float-burst 7s ease-in-out infinite; }
+body.home-page.home-sage .home-sage-tag { animation: wh-sage-float-tag 8s ease-in-out -2s infinite; }
+body.home-page.home-sage.wh-hero-away .home-sage-burst,
+body.home-page.home-sage.wh-hero-away .home-sage-tag { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.home-sage .home-sage-burst { animation: none !important; transform: rotate(12deg); }
+  body.home-page.home-sage .home-sage-tag { animation: none !important; transform: rotate(-4deg); }
+}
