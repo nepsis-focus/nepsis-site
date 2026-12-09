@@ -509,3 +509,32 @@ body.practice-page .stage .ring .time .odo-colon {
 @media (prefers-reduced-motion: reduce) {
   body.practice-page .stage .ring .time .odo-strip { transition: none; }
 }
+
+/* Practice mobile fixes (user screenshot): opaque header so headings do
+   not show through while scrolling, no leftover box remnants around the
+   stage area, and cleaner/lighter timer numbers inside the circle.
+   Only these — timer behaviour, palette and everything else unchanged. */
+body.practice-page > header, body.practice-page header.top,
+body.practice-page .site-header {
+  background: #dbe5cf !important;
+}
+body.practice-page #stageGrid .stage.is-selected,
+body.practice-page #stageGrid .stage.is-selected:hover,
+body.practice-page #stageGrid .stage.is-selected:focus-within,
+body.practice-page .stage-picker-shell {
+  background: transparent !important; border: 0 !important;
+  outline: 0 !important; box-shadow: none !important;
+}
+body.practice-page #stageGrid .stage.is-selected .stage-folder-tab,
+body.practice-page #stageGrid .stage.is-selected::after {
+  display: none !important; content: none !important;
+}
+body.practice-page .stage .ring .time {
+  padding-inline: 16%;
+  font-family: Nunito, Manrope, system-ui, sans-serif;
+  font-size: clamp(1.65rem, 16.5cqi, 2.1rem);
+  font-weight: 600; letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+}
+body.practice-page .stage .ring .time .odo-digit { width: .57em; }
+body.practice-page .stage .ring .time .odo-colon { width: .27em; }
