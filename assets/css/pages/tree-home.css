@@ -1,0 +1,20 @@
+.tree-home{text-align:center;animation:treeRise .9s ease both}
+.tree-home svg{width:min(420px,88vw);height:auto;overflow:visible}
+.tree-ground{fill:#b9cda6}
+.tree-trunk,.tree-branch{fill:none;stroke:#7a4a2b;stroke-linecap:round}
+.tree-trunk{stroke-width:16}.tree-branch{stroke-width:9;opacity:0;transition:opacity .6s}
+.tree-canopy circle{fill:#5d8a4a;opacity:.92;transform-origin:160px 180px;transition:transform .8s ease}
+.tree-canopy circle:nth-child(2n){fill:#74a75c}
+.tree-fruit circle{fill:#e8762d;opacity:0;transition:opacity .6s}
+.tree-face circle{fill:#24351f}.tree-face path{fill:none;stroke:#24351f;stroke-width:4;stroke-linecap:round}
+.tree-sway{transform-origin:160px 330px;animation:treeSway 5s ease-in-out infinite}
+.tree-home[data-stage="1"] .tree-canopy{transform:scale(.45);transform-origin:160px 200px}
+.tree-home[data-stage="1"] .tree-face{opacity:0}
+.tree-home[data-stage="2"] .tree-canopy{transform:scale(.72);transform-origin:160px 190px}
+.tree-home[data-stage="2"] .b1,.tree-home[data-stage="3"] .tree-branch{opacity:1}
+.tree-home[data-stage="3"] .tree-fruit circle{opacity:1}
+.tree-caption{font-weight:800;color:#3d5a34;margin-top:.4rem}
+.tree-timer-sec{padding-top:1rem}
+@keyframes treeSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes treeRise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tree-sway,.tree-home{animation:none}}
