@@ -38,6 +38,13 @@ test("Edge Function accepts integers in range and still verifies on the server",
   assert.match(edge, /invalid_session_token/);
 });
 
+test("timer request retries transient connection failures with a timeout", () => {
+  assert.match(practice, /const TIMER_REQUEST_ATTEMPTS = 4;/);
+  assert.match(practice, /new AbortController\(\)/);
+  assert.match(practice, /signal: controller \? controller\.signal : undefined/);
+  assert.match(practice, /response\.status >= 500/);
+});
+
 test("practice adds only bounded custom stages and reuses verified timer actions", () => {
   assert.match(practice, /function isValidFocusMinutes\(value\) \{ return Number\.isInteger\(value\) && value >= 5 && value <= 180; \}/);
   assert.match(practice, /nepsis-timer-session-\(\[0-9\]\+\)/);

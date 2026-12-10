@@ -463,27 +463,49 @@
     }
   }
 
+  const TIMER_REQUEST_ATTEMPTS = 4;
   async function timerRequest(action, state) {
     const credentials = timerCredentials(state);
-    const response = await fetch(SB_URL + "/functions/v1/focus-timer", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SB_KEY
-      },
-      body: JSON.stringify({
-        action: action,
-        stage_minutes: state.min,
-        stage_type: state.customSession ? "custom" : "standard",
-        session_id: credentials.session_id,
-        token: credentials.token
-      })
+    const requestBody = JSON.stringify({
+      action: action,
+      stage_minutes: state.min,
+      stage_type: state.customSession ? "custom" : "standard",
+      session_id: credentials.session_id,
+      token: credentials.token
     });
+    // Timer actions are token-bound and idempotent on the server, so a
+    // transient connection drop can safely be retried with the same body.
     let result = null;
-    try { result = await response.json(); } catch (e) {}
-    if (!response.ok || !result || result.ok !== true) {
-      throw new Error(result && result.error ? result.error : "timer_request_failed");
+    let lastError = null;
+    for (let attempt = 0; attempt < TIMER_REQUEST_ATTEMPTS; attempt++) {
+      if (attempt > 0) await new Promise(function (resolve) { setTimeout(resolve, 600 * attempt * attempt); });
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+      try {
+        const response = await fetch(SB_URL + "/functions/v1/focus-timer", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SB_KEY
+          },
+          body: requestBody,
+          signal: controller ? controller.signal : undefined
+        });
+        result = null;
+        try { result = await response.json(); } catch (e) {}
+        if (response.ok && result && result.ok === true) break;
+        lastError = new Error(result && result.error ? result.error : "timer_request_failed");
+        result = null;
+        if (!(response.status >= 500)) throw lastError;
+      } catch (err) {
+        if (err === lastError) throw err;
+        lastError = err;
+        result = null;
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+      }
     }
+    if (!result) throw lastError || new Error("timer_request_failed");
     const sessionId = typeof result.session_id === "string"
       ? result.session_id
       : (state.sessionId || credentials.session_id);
