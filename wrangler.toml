@@ -14,3 +14,15 @@ directory = "."
 html_handling = "auto-trailing-slash"
 # Η σελίδα 404.html εμφανίζεται για διευθύνσεις που δεν υπάρχουν.
 not_found_handling = "404-page"
+
+# Workers Logs: declared here so deploys keep observability on
+# (enabling only in the dashboard was reset by later deploys).
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
