@@ -79,8 +79,18 @@
   const UI = {
     open: { el: "Άνοιγμα μενού", en: "Open menu" },
     close: { el: "Κλείσιμο μενού", en: "Close menu" },
-    menu: { el: "Κύρια πλοήγηση", en: "Main navigation" }
+    menu: { el: "Κύρια πλοήγηση", en: "Main navigation" },
+    search: { el: "Αναζήτηση στο Nepsis…", en: "Search Nepsis…" },
+    searchLabel: { el: "Αναζήτηση στο site", en: "Search the site" },
+    noResults: { el: "Δεν βρέθηκε κάτι", en: "Nothing found" }
   };
+  // Extra search entries for things people look for by other names (Greek + English).
+  const SEARCH_EXTRA = [
+    { el: "Study Room · Discord", en: "Study Room · Discord", href: "community.html", words: "study room study rooms co-working coworking pomodoro δωματιο μελετης κοινοτητα discord" },
+    { el: "Χρονόμετρο · Στάδια", en: "Timer · Stages", href: "practice.html#stageGrid", words: "timer chronometro χρονόμετρο σταδια εστιαση focus practice" },
+    { el: "Παιχνίδια διαλείμματος", en: "Break games", href: "break.html", words: "games παιχνιδια διαλειμμα break" },
+    { el: "Σύνδεση · Προφίλ", en: "Sign in · Profile", href: "my-nepsis.html", words: "sign in login συνδεση προφιλ λογαριασμος account" }
+  ];
 
   const running = new Set();
   const links = new Map();
@@ -185,6 +195,54 @@
   const top = el("div", "np-side__top");
   top.append(brand, closeBtn);
 
+  // Small search bar inside the menu: type e.g. "study room", tap a result to go there.
+  const searchWrap = el("div", "np-side__search");
+  const searchInput = el("input", "np-side__search-input");
+  searchInput.type = "search";
+  searchInput.autocomplete = "off";
+  bind(searchInput, UI.search, "placeholder");
+  bind(searchInput, UI.searchLabel, "aria-label");
+  const searchResults = el("div", "np-side__search-results");
+  searchResults.hidden = true;
+  searchWrap.append(searchInput, searchResults);
+
+  const foldText = (value) => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const searchIndex = [];
+  SECTIONS.forEach((section) => section.items.forEach((item) => {
+    if (item.href) searchIndex.push({ el: item.el, en: item.en, href: item.href, words: item.el + " " + item.en + " " + item.key });
+  }));
+  SEARCH_EXTRA.forEach((item) => searchIndex.push(item));
+
+  const renderSearch = () => {
+    const query = foldText(searchInput.value.trim());
+    searchResults.replaceChildren();
+    if (!query) { searchResults.hidden = true; return; }
+    const terms = query.split(/\s+/);
+    const matches = searchIndex.filter((item) => {
+      const haystack = foldText(item.el + " " + item.en + " " + item.words);
+      return terms.every((term) => haystack.includes(term));
+    }).slice(0, 6);
+    if (!matches.length) {
+      const empty = bind(el("p", "np-side__search-empty"), UI.noResults);
+      searchResults.append(empty);
+    } else {
+      matches.forEach((item) => {
+        const a = el("a", "np-side__search-result");
+        a.href = new URL(item.href, SITE_ROOT).href;
+        bind(a, item);
+        searchResults.append(a);
+      });
+    }
+    searchResults.hidden = false;
+  };
+  searchInput.addEventListener("input", renderSearch);
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      const first = searchResults.querySelector("a");
+      if (first) location.href = first.href;
+    }
+  });
+
   const body = el("div", "np-side__body");
   SECTIONS.forEach((section) => {
     const wrap = el("div", "np-side__section");
@@ -219,7 +277,7 @@
     foot.append(bind(a, item));
   });
 
-  panel.append(top, body, foot);
+  panel.append(top, searchWrap, body, foot);
   document.body.append(scrim, panel);
 
   const logo = document.querySelector("header .logo, header .wordmark");
