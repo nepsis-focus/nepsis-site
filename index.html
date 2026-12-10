@@ -32,7 +32,6 @@
 <link rel="stylesheet" href="assets/css/professional.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/calm-sage.css">
-<link rel="stylesheet" href="assets/css/pages/tree-home.css">
 </head>
 <body class="home-page home-sage">
 <header class="site-header"><div class="site-header__inner"><div class="site-header__start"><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span>Nepsis</a></div><nav class="home-sage-nav" aria-label="Κύριες σελίδες" data-aria-el="Κύριες σελίδες" data-aria-en="Main pages"><a href="practice.html#stageGrid" data-el="Εστίαση" data-en="Focus">Εστίαση</a><a href="coach.html">AI Coach</a><a href="library.html" data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</a><a href="community.html">Discord</a><a class="is-plus" href="premium.html">Nepsis+</a></nav><button type="button" class="home-sage-signin" data-header-signin data-el="Σύνδεση" data-en="Sign in">Σύνδεση</button><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div><button type="button" class="menu-button" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></div></header>
@@ -46,18 +45,17 @@
 </nav>
 <div class="scrim" id="scrim"></div>
 <main id="top" class="wh-main">
-<section class="tree-hero" aria-labelledby="heroTitle"><div class="tree-hero__panel">
-<h1 id="heroTitle" data-el="Μεγάλωσε τη συνήθεια του διαβάσματος" data-en="Grow your study habit">Μεγάλωσε τη συνήθεια του διαβάσματος</h1>
-<p class="tree-hero__sub" data-el="Ένας μικρός φίλος μεγαλώνει μαζί σου — βήμα βήμα, σελίδα σελίδα" data-en="A little friend grows with you — step by step, page by page">Ένας μικρός φίλος μεγαλώνει μαζί σου — βήμα βήμα, σελίδα σελίδα</p>
-<div class="tree-cards" id="treeHome" data-stage="1">
-<article class="tree-card"><h2 data-el="Σπορόφυτο" data-en="Seedling">Σπορόφυτο</h2><div class="tree-img tree-img--1" role="img" aria-label="Δεντράκι στάδιο 1"></div><h3 data-el="Διάβασε χωρίς διακοπές" data-en="Study without interruptions">Διάβασε χωρίς διακοπές</h3><p data-el="Ξεκίνα μικρά, σταθερά βήματα κάθε μέρα" data-en="Start small, steady steps every day">Ξεκίνα μικρά, σταθερά βήματα κάθε μέρα</p></article>
-<article class="tree-card"><h2 data-el="Νεαρό δέντρο" data-en="Young tree">Νεαρό δέντρο</h2><div class="tree-img tree-img--2" role="img" aria-label="Δεντράκι στάδιο 2"></div><h3 data-el="5–60 λεπτά τη φορά" data-en="5–60 minutes at a time">5–60 λεπτά τη φορά</h3><p data-el="Ευέλικτες συνεδρίες που προσαρμόζονται στον ρυθμό σου" data-en="Flexible sessions that fit your pace">Ευέλικτες συνεδρίες που προσαρμόζονται στον ρυθμό σου</p></article>
-<article class="tree-card tree-card--big"><h2 data-el="Μεγάλο δέντρο" data-en="Big tree">Μεγάλο δέντρο</h2><div class="tree-img tree-img--3" role="img" aria-label="Δεντράκι στάδιο 3"></div><h3 data-el="Δες τι περιλαμβάνει" data-en="See what is inside">Δες τι περιλαμβάνει</h3><p data-el="Προσωπική πρόοδο, συμβουλές &amp; ανταμοιβές για κάθε στάδιο" data-en="Personal progress, tips &amp; rewards for every stage">Προσωπική πρόοδο, συμβουλές &amp; ανταμοιβές για κάθε στάδιο</p></article>
+<section class="wh-hero" aria-labelledby="heroTitle"><div class="wh-wrap wh-hero__grid">
+<div class="wh-hero__copy">
+<span class="wh-eyebrow" data-el="Nepsis · χρονόμετρο συγκέντρωσης" data-en="Nepsis · a focus timer">Nepsis · χρονόμετρο συγκέντρωσης</span>
+<h1 id="heroTitle" data-el="Διάβασε &lt;span class=&quot;out&quot;&gt;χωρίς&lt;/span&gt; διακοπές.&lt;em&gt;5 έως 60 λεπτά τη φορά.&lt;/em&gt;" data-en="Study &lt;span class=&quot;out&quot;&gt;without&lt;/span&gt; interruptions.&lt;em&gt;5 to 60 minutes at a time.&lt;/em&gt;">Διάβασε <span class="out">χωρίς</span> διακοπές.<em>5 έως 60 λεπτά τη φορά.</em></h1>
+
+<p class="wh-lead" data-el="Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς." data-en="A free focus timer with Zen Mode, a private diary that stays on your device, and an AI coach for when you get stuck.">Ένα δωρεάν χρονόμετρο εστίασης με Zen Mode, ένα ιδιωτικό ημερολόγιο που μένει στη συσκευή σου και έναν AI coach για όταν κολλάς.</p>
+<div class="wh-cta"><a class="wh-btn" href="practice.html#stageGrid"><span data-el="Ξεκίνα μια συνεδρία" data-en="Start a session">Ξεκίνα μια συνεδρία</span><b aria-hidden="true">→</b></a><a class="wh-btn wh-btn--ghost" href="#product"><span data-el="Δες τι περιλαμβάνει" data-en="See what is inside">Δες τι περιλαμβάνει</span><b aria-hidden="true">↓</b></a></div>
+<p class="wh-note"><span data-el="Χωρίς εγγραφή για να ξεκινήσεις." data-en="No sign-up needed to start.">Χωρίς εγγραφή για να ξεκινήσεις.</span> <span data-el="Το ημερολόγιο μένει στη συσκευή σου." data-en="Your diary stays on your device.">Το ημερολόγιο μένει στη συσκευή σου.</span></p>
 </div>
-<a class="tree-cta" href="#product"><span data-el="🍃 Ξεκίνα την πορεία σου — Δωρεάν" data-en="🍃 Start your journey — Free">🍃 Ξεκίνα την πορεία σου — Δωρεάν</span></a>
-<p class="tree-hero__foot">Premium · <span data-el="Χωρίς διαφημίσεις" data-en="No ads">Χωρίς διαφημίσεις</span> · <span data-el="Συγχρονισμός σε όλες τις συσκευές" data-en="Sync across devices">Συγχρονισμός σε όλες τις συσκευές</span></p>
-</div></section>
-<section class="wh-sec tree-timer-sec"><div class="wh-wrap"><div class="mini-timer" id="heroMiniTimer" data-state="idle" aria-label="Γρήγορο χρονόμετρο συγκέντρωσης">
+<div class="home-sage-stage"><div class="home-sage-burst" aria-hidden="true">5′–60′<br><span data-el="τη φορά!" data-en="at a time!">τη φορά!</span></div>
+<div class="mini-timer" id="heroMiniTimer" data-state="idle" aria-label="Γρήγορο χρονόμετρο συγκέντρωσης">
   <div class="mini-timer__top">
     <span class="mini-timer__eyebrow" data-el="ΜΙΑ ΜΙΚΡΗ ΣΥΝΕΔΡΙΑ" data-en="A SHORT FOCUS SESSION">ΜΙΑ ΜΙΚΡΗ ΣΥΝΕΔΡΙΑ</span>
     <div class="mini-timer__presets" role="group" aria-label="Διάρκεια">
@@ -79,7 +77,8 @@
     </div>
   </div>
 </div>
-</div></section>
+<div class="home-sage-tag" aria-hidden="true">Zen Mode <b>ON</b> · <span data-el="χωρίς ειδοποιήσεις" data-en="no notifications">χωρίς ειδοποιήσεις</span></div></div></div><div class="home-sage-ticker" aria-hidden="true"><span data-el="ΕΣΤΙΑΣΗ" data-en="FOCUS">ΕΣΤΙΑΣΗ</span> <b>★</b> ZEN MODE <span class="p">★</span> AI COACH <b>★</b> <span data-el="ΗΜΕΡΟΛΟΓΙΟ" data-en="DIARY">ΗΜΕΡΟΛΟΓΙΟ</span> <span class="p">★</span> <span data-el="ΚΟΙΝΟΤΗΤΑ" data-en="COMMUNITY">ΚΟΙΝΟΤΗΤΑ</span> <b>★</b> <span data-el="ΒΙΒΛΙΟΘΗΚΗ" data-en="LIBRARY">ΒΙΒΛΙΟΘΗΚΗ</span></div>
+</section>
 <section class="wh-continue" id="continueToday" hidden aria-labelledby="continueTitle"><div class="wh-wrap"><div class="wh-continue__card">
 <div class="wh-continue__copy"><span class="wh-eyebrow" data-el="Σήμερα" data-en="Today">Σήμερα</span><h2 id="continueTitle" data-el="Συνέχισε από εκεί που σταμάτησες" data-en="Continue where you left off">Συνέχισε από εκεί που σταμάτησες</h2><p id="continueLast"></p><p id="continueNext" class="wh-continue__next" hidden></p></div>
 <a class="wh-btn wh-continue__cta" href="practice.html#stageGrid"><span data-el="Ξεκίνα συνεδρία" data-en="Start a session">Ξεκίνα συνεδρία</span><b aria-hidden="true">→</b></a>
@@ -138,7 +137,6 @@
 <script src="assets/js/pages/index-1.js"></script>
 <script src="assets/js/pages/home-warm.js" defer></script>
 <script src="assets/js/pages/hero-mini-timer.js" defer></script>
-<script src="assets/js/pages/tree-home.js" defer></script>
 <script src="assets/js/islands.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/site-dock.js" defer></script>
