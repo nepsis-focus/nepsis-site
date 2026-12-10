@@ -161,3 +161,12 @@ body.home-page .mini-timer__time {
   body.home-page .mini-timer__dial { flex-basis: 104px; width: 104px; }
   body.home-page .mini-timer__time { font-size: 1.38rem; }
 }
+
+/* Mini timer digits: clear padding inside the thin ring. */
+body.home-page .mini-timer__time { font-size: 1.38rem; }
+@media (max-width: 600px) {
+  body.home-page .mini-timer__time { font-size: 1.3rem; }
+}
+@media (max-width: 359px) {
+  body.home-page .mini-timer__time { font-size: 1.2rem; }
+}
