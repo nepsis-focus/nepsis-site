@@ -145,10 +145,9 @@
 
   function ensureDrawerSignIn(target) {
     if (!target || target.querySelector("#drawerAccBtn, [data-drawer-signin]")) return;
-    const acc = document.getElementById("accBtn") || document.getElementById("accountBtn");
-    if (!acc) return;
+    const acc = document.getElementById("accBtn") || document.getElementById("accountBtn") || document.getElementById("communityAccountBtn");
     const a = document.createElement("a");
-    a.href = "#";
+    a.href = acc ? "#" : new URL("my-nepsis.html", SITE_ROOT).href;
     a.id = "drawerAccBtn";
     a.className = "menu-home drawer-signin";
     a.dataset.drawerSignin = "1";
@@ -169,7 +168,7 @@
         target.setAttribute("aria-hidden", "true");
         target.inert = true;
       }
-      acc.click();
+      if (acc) acc.click(); else location.href = a.href;
     });
     const anchor = target.querySelector("a, details");
     if (anchor) target.insertBefore(a, anchor);

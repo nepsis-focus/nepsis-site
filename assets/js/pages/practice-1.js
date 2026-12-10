@@ -966,7 +966,7 @@
       ".pip-top { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }",
       ".pip-dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; background: radial-gradient(circle at 35% 30%, #FFE58A 0%, #F7B232 35%, #F0702A 70%, #D8392B 100%); box-shadow: 0 0 0 4px rgba(240,112,42,.16); }",
       ".pip-stage { margin: 0; font-size: .95rem; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }",
-      ".pip-time { margin: 0; font-size: clamp(2.4rem, 18vw, 3.4rem); font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: 1; }",
+      ".pip-time { margin: 0; max-width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(2.4rem, 18vw, 3.4rem); font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: 1; }",
       ".pip-done { margin: 0; font-weight: 800; color: var(--orange); }",
       ".pip-done[hidden] { display: none; }",
       ".pip-action { margin-top: 4px; max-width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #fff; font: inherit; font-weight: 800; font-size: .92rem; padding: 8px 18px; cursor: pointer; }",
@@ -1052,10 +1052,9 @@
     if (!root) return;
     var finished = pipIsFinished(state);
     var copy = pipCopy();
-    var mainTime = state.el.querySelector("[data-time]");
     win.document.documentElement.lang = currentLang;
     root.querySelector(".pip-stage").textContent = state.el.querySelector("[data-stage-name]").textContent;
-    root.querySelector(".pip-time").textContent = finished ? fmt(0) : (mainTime ? mainTime.textContent : fmt(state.left));
+    root.querySelector(".pip-time").textContent = finished ? fmt(0) : fmt(state.left);
     var done = root.querySelector(".pip-done");
     done.hidden = !finished;
     done.textContent = copy.done;

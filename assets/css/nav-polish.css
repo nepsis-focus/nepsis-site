@@ -700,3 +700,11 @@ dialog { margin: auto; }
 @media (max-width: 899px) {
   html body :is(#accBtn, #accountBtn, #communityAccountBtn, .acc-btn, .account-btn) { min-height: 40px ; min-width: 40px; box-sizing: border-box; }
 }
+
+/* Navigation lives in the hamburger drawer only: no top links or visible sign-in. */
+header .home-sage-nav,
+header [data-header-signin],
+header .acc-btn,
+header .account-btn,
+header #communityAccountBtn,
+header a.back { display: none !important; }

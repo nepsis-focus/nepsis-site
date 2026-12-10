@@ -6,8 +6,8 @@
  const WHOP_EN='Want the full handbook and printable workbooks? See the course on Whop →';
  const cards=[...document.querySelectorAll('article.card[data-save-id]')],search=document.getElementById('search'),empty=document.getElementById('empty');
  function updateSaveButton(card,button){const isSaved=saved.has(card.dataset.saveId);button.textContent=isSaved?(lang==='el'?'Αποθηκεύτηκε ★':'Saved ★'):(lang==='el'?'Αποθήκευση ☆':'Save ☆');button.setAttribute('aria-pressed',String(isSaved));button.setAttribute('aria-label',isSaved?(lang==='el'?'Αφαίρεση από τα αποθηκευμένα':'Remove from saved'):(lang==='el'?'Αποθήκευση άρθρου':'Save article'));}
- function attachWhopUpsell(card){
-  if(card.querySelector('.whop-upsell'))return;
+ function attachWhopUpsell(){
+  if(document.querySelector('.whop-upsell')||!cards.length)return;
   const banner=document.createElement('div');
   banner.className='whop-upsell';
   const link=document.createElement('a');
@@ -16,12 +16,13 @@
   link.rel='noopener noreferrer';
   link.dataset.el=WHOP_EL;
   link.dataset.en=WHOP_EN;
-  link.dataset.whopUpsell=card.dataset.saveId||'library_card';
+  link.dataset.whopUpsell='library';
   link.textContent=lang==='en'?WHOP_EN:WHOP_EL;
   banner.appendChild(link);
-  card.appendChild(banner);
+  cards[0].parentNode.insertAdjacentElement('afterend',banner);
  }
- cards.forEach(card=>{const button=document.createElement('button');button.type='button';button.className='save-article';button.addEventListener('click',()=>{const id=card.dataset.saveId;if(saved.has(id))saved.delete(id);else{saved.add(id);if(window.nepsisAnalytics)window.nepsisAnalytics.track('library_saved',{item_id:id});}try{localStorage.setItem('nepsis-saved-knowledge',JSON.stringify([...saved]));}catch(e){}updateSaveButton(card,button);filter();});card.querySelector('.meta').append(button);updateSaveButton(card,button);attachWhopUpsell(card);});
+ cards.forEach(card=>{const button=document.createElement('button');button.type='button';button.className='save-article';button.addEventListener('click',()=>{const id=card.dataset.saveId;if(saved.has(id))saved.delete(id);else{saved.add(id);if(window.nepsisAnalytics)window.nepsisAnalytics.track('library_saved',{item_id:id});}try{localStorage.setItem('nepsis-saved-knowledge',JSON.stringify([...saved]));}catch(e){}updateSaveButton(card,button);filter();});card.querySelector('.meta').append(button);updateSaveButton(card,button);});
+ attachWhopUpsell();
  function filter(){const q=search.value.trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const okCat=active==='all'||(active==='saved'?saved.has(card.dataset.saveId):card.dataset.category===active);const searchable=card.dataset.search+' '+[...card.querySelectorAll('h2,p,.try,.source')].map(el=>el.textContent).join(' ');const okText=!q||searchable.toLocaleLowerCase().includes(q);card.hidden=!(okCat&&okText);if(!card.hidden)visible++;});empty.hidden=visible!==0;}
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));filter();}));
  search.addEventListener('input',filter);search.addEventListener('change',()=>{if(window.nepsisAnalytics&&search.value.trim())window.nepsisAnalytics.track('library_searched',{section:'knowledge_library'});});
