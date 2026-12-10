@@ -1,4 +1,4 @@
-/* «Το Διάλειμμα» — five calm mini-games. Scoped to body.wp--break so no
+/* «Το Διάλειμμα» — ten calm mini-games. Scoped to body.wp--break so no
    other page changes. Palette follows the site's sage / peach / orange. */
 /* Base header: break.css is the only page stylesheet here, so it must carry
    the same header/wrap rules the other warm pages get from their page CSS
@@ -72,3 +72,57 @@ body.wp--break button:focus-visible,body.wp--break a:focus-visible{outline:3px s
 @media (prefers-reduced-motion:reduce){
   body.wp--break *{transition:none!important}
 }
+
+/* New games: boards, word groups, tools. Scoped to break page. */
+body.wp--break .break-board{display:grid;gap:5px;max-width:420px;margin:0 auto}
+body.wp--break .break-bcell{position:relative;aspect-ratio:1;border:1.5px solid #cbd6c6;background:#fff;border-radius:12px;font:inherit;font-size:clamp(18px,5vw,26px);font-weight:900;color:#a84a0d;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .12s;padding:0}
+body.wp--break .break-bcell:active{transform:scale(.95)}
+body.wp--break .break-bcell.has-arch{background:#f2a65a!important;color:#fff;box-shadow:inset 0 0 0 2px #d96c2c}
+body.wp--break .break-bcell.is-sun{color:#d96c2c;background:#fdf3e3}
+body.wp--break .break-bcell.is-moon{color:#3d5c3a;background:#e7eee4}
+body.wp--break .break-bcell.is-given{cursor:default;box-shadow:inset 0 0 0 2px #b9cba4}
+body.wp--break .break-bcell[data-sign-r]::after{content:attr(data-sign-r);position:absolute;right:-9px;top:50%;transform:translateY(-50%);z-index:2;font-size:13px;font-weight:900;color:#4c5e4a;background:var(--np-surface,#fdfaf0);border-radius:50%;width:16px;height:16px;display:grid;place-items:center}
+body.wp--break .break-bcell[data-sign-b]::before{content:attr(data-sign-b);position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);z-index:2;font-size:13px;font-weight:900;color:#4c5e4a;background:var(--np-surface,#fdfaf0);border-radius:50%;width:16px;height:16px;display:grid;place-items:center}
+body.wp--break .break-bcell.on-path{background:#dcebd8;border-color:#7fa37a;color:#3d5c3a}
+body.wp--break .break-bcell.path-head{background:#f2a65a;border-color:#d96c2c;color:#fff}
+body.wp--break .break-tools{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
+body.wp--break .break-words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+body.wp--break .break-word{border:1.5px solid #cbd6c6;background:#fff;border-radius:14px;padding:13px 6px;font:inherit;font-size:15px;font-weight:800;color:var(--np-text,#26332a);cursor:pointer;transition:border-color .15s,background .15s,transform .12s;overflow-wrap:anywhere}
+body.wp--break .break-word.on{background:#f2a65a;border-color:#d96c2c;color:#fff}
+body.wp--break .break-word:active{transform:scale(.97)}
+body.wp--break .break-solved{display:grid;gap:8px;margin-bottom:12px}
+body.wp--break .break-solved-row{background:#dcebd8;border:1.5px solid #7fa37a;border-radius:14px;padding:11px 14px;font-weight:800;color:#3d5c3a;font-size:15px}
+@media (max-width:420px){body.wp--break .break-words{grid-template-columns:repeat(2,1fr)}}
+
+/* Premium polish: icons, boards, animations, celebration. */
+body.wp--break .break-icon{font-size:21px;background:linear-gradient(145deg,#f7e3c8,#dcebd8);box-shadow:inset 0 0 0 1.5px rgba(217,108,44,.25),0 4px 10px rgba(58,42,32,.12)}
+body.wp--break .break-card{animation:break-rise .45s ease both}
+body.wp--break .break-card:nth-child(2){animation-delay:.04s}body.wp--break .break-card:nth-child(3){animation-delay:.08s}
+body.wp--break .break-card:nth-child(4){animation-delay:.12s}body.wp--break .break-card:nth-child(5){animation-delay:.16s}
+body.wp--break .break-card:nth-child(6){animation-delay:.2s}body.wp--break .break-card:nth-child(7){animation-delay:.24s}
+body.wp--break .break-card:nth-child(8){animation-delay:.28s}body.wp--break .break-card:nth-child(9){animation-delay:.32s}
+body.wp--break .break-card:nth-child(10){animation-delay:.36s}
+@keyframes break-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.wp--break .break-stage{animation:break-rise .4s ease both;background:linear-gradient(180deg,#fffdf6,var(--np-surface,#fdfaf0))}
+body.wp--break .break-board{background:#f4efe5;border:1.5px solid #d8cdb8;border-radius:20px;padding:10px;box-shadow:inset 0 2px 10px rgba(58,42,32,.08),0 10px 24px rgba(58,42,32,.12)}
+body.wp--break .break-bcell{box-shadow:0 2px 5px rgba(58,42,32,.10)}
+body.wp--break .break-bcell.has-arch{animation:break-pop .3s ease}
+body.wp--break .break-bcell.hinted{outline:3px solid #7fa37a;outline-offset:-3px}
+body.wp--break .break-bcell.conflict{background:#f6c9bd!important;color:#8c2f12;animation:break-shake .35s ease}
+body.wp--break .break-bcell.hint-pulse{animation:break-pulse 0.7s ease 2;border-color:#d96c2c}
+@keyframes break-pop{0%{transform:scale(.7)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes break-shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes break-pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,108,44,.0)}50%{box-shadow:0 0 0 7px rgba(217,108,44,.35)}}
+body.wp--break .break-word{box-shadow:0 3px 8px rgba(58,42,32,.10)}
+body.wp--break .break-word.on{transform:translateY(-3px) scale(1.03);box-shadow:0 9px 18px rgba(217,108,44,.35)}
+body.wp--break .break-solved-row{animation:break-rise .4s ease both}
+body.wp--break .break-chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:4px 0 18px}
+body.wp--break .break-chip{background:linear-gradient(145deg,#fff8f1,#f7e3c8);border:1.5px solid #e5b98a;color:#7a3c0d;border-radius:999px;padding:10px 18px;font-weight:900;font-size:17px;box-shadow:0 5px 12px rgba(58,42,32,.12);animation:break-pop .4s ease both}
+body.wp--break .break-party{position:relative;height:54px;overflow:hidden;pointer-events:none}
+body.wp--break .break-party span{position:absolute;top:-8px;color:#d96c2c;font-weight:900;animation:break-fall 1.6s ease-in both}
+body.wp--break .break-party span:nth-child(3n){color:#7fa37a}
+body.wp--break .break-party span:nth-child(4n){color:#e9a13b}
+@keyframes break-fall{from{transform:translateY(-10px) rotate(0);opacity:0}25%{opacity:1}to{transform:translateY(58px) rotate(160deg);opacity:0}}
+body.wp--break .break-opt{animation:break-rise .35s ease both}
+body.wp--break .break-stone.lit{animation:break-pop .3s ease}
+@media (prefers-reduced-motion:reduce){body.wp--break .break-party{display:none}}
