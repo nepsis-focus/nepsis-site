@@ -47,10 +47,45 @@
   }
 
   // Register at the project root (not the current nested route).
+  // Home-screen apps can stay alive for days on mobile, so explicitly check
+  // for a new service worker whenever the app returns to the foreground and
+  // reload once when that update takes control. This makes site changes
+  // appear without deleting/re-adding the home-screen icon.
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      window.location.reload();
+    });
+
     const registerServiceWorker = () => {
-      navigator.serviceWorker.register(asset("sw.js"), { scope: siteRoot.pathname })
-        .catch((error) => console.warn("Nepsis offline support could not be enabled:", error));
+      navigator.serviceWorker.register(asset("sw.js"), {
+        scope: siteRoot.pathname,
+        updateViaCache: "none"
+      }).then((registration) => {
+        const checkForUpdate = () => registration.update().catch(() => {});
+        const activateWaiting = () => {
+          if (registration.waiting && navigator.serviceWorker.controller) {
+            registration.waiting.postMessage({ type: "SKIP_WAITING" });
+          }
+        };
+        registration.addEventListener("updatefound", () => {
+          const worker = registration.installing;
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed") activateWaiting();
+          });
+        });
+        activateWaiting();
+        checkForUpdate();
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") checkForUpdate();
+        });
+        window.addEventListener("pageshow", checkForUpdate);
+        window.addEventListener("focus", checkForUpdate);
+      }).catch((error) => console.warn("Nepsis offline support could not be enabled:", error));
     };
     if (document.readyState === "complete") registerServiceWorker();
     else window.addEventListener("load", registerServiceWorker, { once: true });

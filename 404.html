@@ -104,7 +104,7 @@ function trailingSlashTarget(pathname, search, hash) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     var root = window.__nepsisRoot || "/";
-    navigator.serviceWorker.register(root + "sw.js", { scope: root })
+    navigator.serviceWorker.register(root + "sw.js", { scope: root, updateViaCache: "none" })
       .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
       .catch(function (err) { console.warn("SW registration failed:", err); });
   });
