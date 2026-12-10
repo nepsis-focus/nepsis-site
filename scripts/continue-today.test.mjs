@@ -42,5 +42,5 @@ test("practice saves the finished session and asks for the next step", () => {
 test("card and prompt are styled and the cache version moved", () => {
   assert.match(css, /\.wh-continue__card/);
   assert.match(css, /\.next-step-prompt/);
-  assert.match(sw, /nepsis-v63/);
+  assert.match(sw, /nepsis-v65/);
 });
