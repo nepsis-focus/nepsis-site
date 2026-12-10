@@ -39,7 +39,7 @@
     $("coachInput").inputMode=step===1?"numeric":"text";
     if(step===2) renderChoices();
     else $("coachChoices").innerHTML="";
-    $("coachInput").focus();
+    if(step>0)$("coachInput").focus({preventScroll:true});
     updateCount();
   }
   function renderChoices(){
@@ -47,7 +47,7 @@
     choices[lang].forEach(item=>{
       const button=document.createElement("button");button.type="button";button.className="coach-choice-pill";button.textContent=item.t;
       button.setAttribute("aria-pressed",String(choice===item.v));
-      button.addEventListener("click",()=>{choice=item.v;box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));button.setAttribute("aria-pressed","true");$("coachInput").focus();});
+      button.addEventListener("click",()=>{choice=item.v;box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));button.setAttribute("aria-pressed","true");$("coachInput").focus({preventScroll:true});});
       box.appendChild(button);
     });
   }

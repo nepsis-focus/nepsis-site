@@ -127,3 +127,19 @@ html body #stagePicker .stage-picker__button {
   .break-option { flex-direction: column; align-items: stretch; text-align: center; padding: 20px 18px; }
   .break-option p { margin-inline: auto; }
 }
+
+/* Selected stage must span the picker width, not one column of the old 5-stage grid. */
+body.practice-page #stageGrid.stages { display: block; }
+body.practice-page #stageGrid .stage.is-selected {
+  width: min(100%, 620px);
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+body.practice-page #stageGrid .stage.is-selected .ring { max-width: 100%; }
+body.practice-page #stageGrid .stage.is-selected .thought-park-input {
+  flex: 1 1 220px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
