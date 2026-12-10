@@ -91,8 +91,8 @@ body.wp > header, body.wp header.top, body.wp header.coach-header, body.wp .site
 }
 body :is(.logo, .wordmark) { color: #26332a; font-weight: 800; letter-spacing: -.02em; }
 body :is(.wordmark__mark, .logo .dot) {
-  border-radius: 12px !important; border: 2.5px solid #33402f;
-  box-shadow: 4px 4px 0 rgba(58, 42, 32, .22) !important;
+  border-radius: 0 !important; border: 0 !important;
+  box-shadow: none !important; background-color: transparent !important;
 }
 body .menu-button, body .menu-btn, body .np-menu-toggle {
   background: #fdfaf0 !important; border: 2px solid rgba(58, 42, 32, .55) !important;
