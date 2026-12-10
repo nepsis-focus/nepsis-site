@@ -410,8 +410,8 @@ body footer .footer-social {
 body footer .footer-social a {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 16px; border-radius: 999px;
-  border: 1.5px solid rgba(255, 208, 168, .55);
-  color: #ffd0a8 !important; font-weight: 700; font-size: .92rem;
+  border: 1.5px solid #fa6400; background: #fa6400;
+  color: #fff8ee !important; font-weight: 700; font-size: .92rem;
   line-height: 1; text-decoration: none;
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
