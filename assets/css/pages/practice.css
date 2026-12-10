@@ -1521,3 +1521,78 @@ body.practice-page .focus-diary-status {
   body.practice-page .focus-diary-prompt { padding:16px 16px 17px; }
   body.practice-page .focus-diary-save { width:100%; }
 }
+
+
+/* Newsletter modal — calm premium card (Brevo form redesign) */
+body.practice-page.wp .sub-card {
+  width: min(540px, 100%);
+  padding: 34px 34px 26px;
+  background: linear-gradient(180deg, #fdfaf0 0%, #f7ecd7 100%);
+  border: 1.5px solid #26332a !important;
+  border-radius: 34px !important;
+  box-shadow: 12px 12px 0 rgba(38, 51, 42, .28) !important;
+  text-align: left;
+}
+body.practice-page.wp .sub-arch {
+  width: 74px; height: 92px; margin: 0 auto 18px;
+  border: 2px solid #26332a; border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, #f7d8b6 0%, #dbe5cf 100%);
+  display: grid; place-items: end center;
+}
+body.practice-page.wp .sub-arch span {
+  width: 34px; height: 46px; margin-bottom: 0;
+  border: 2px solid #b84e14; border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: #fdfaf0;
+}
+body.practice-page.wp .sub-card .sub-eyebrow {
+  display: inline-block; padding: 6px 12px; border-radius: 999px;
+  background: #dbe5cf; border: 1.5px solid #26332a;
+  color: #26332a; font-size: .72rem; font-weight: 900;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+body.practice-page.wp .sub-card h2 {
+  margin: 16px 0 0; color: #26332a;
+  font-size: clamp(1.7rem, 5vw, 2.25rem); line-height: 1.08; letter-spacing: -.02em;
+}
+body.practice-page.wp .sub-lead {
+  margin: 12px 0 0; color: #4c5e4a; font-size: 1rem; line-height: 1.55;
+}
+body.practice-page.wp .sub-benefits {
+  list-style: none; margin: 20px 0 4px; padding: 0;
+  display: grid; gap: 10px;
+}
+body.practice-page.wp .sub-benefits li {
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px 14px; border-radius: 16px;
+  background: rgba(219, 229, 207, .55); border: 1px solid #b9cba4;
+  color: #26332a; font-weight: 750; line-height: 1.35;
+}
+body.practice-page.wp .sub-dot {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #b84e14; color: #fff; font-size: .85rem; font-weight: 900;
+}
+body.practice-page.wp .sub-card .sub-frame {
+  height: 400px; margin-top: 18px;
+  border: 1.5px solid #26332a; border-radius: 22px; background: #fff;
+}
+body.practice-page.wp .sub-note {
+  margin: 14px 2px 0; color: #4c5e4a;
+  font-size: .84rem; line-height: 1.5; text-align: center;
+}
+body.practice-page.wp .sub-card .close {
+  top: 16px; right: 16px; width: 42px; height: 42px;
+  border: 1.5px solid #26332a; background: #fdfaf0; color: #26332a;
+  font-weight: 900; box-shadow: 3px 3px 0 rgba(38, 51, 42, .25);
+}
+body.practice-page.wp .sub-card .close:hover { background: #f7d8b6; }
+body.practice-page.wp .sub-card .close:focus-visible {
+  outline: 3px solid #b84e14; outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  body.practice-page.wp .sub-card { padding: 26px 20px 20px; border-radius: 28px !important; }
+  body.practice-page.wp .sub-arch { width: 60px; height: 74px; margin-bottom: 14px; }
+  body.practice-page.wp .sub-card .sub-frame { height: 380px; }
+}
