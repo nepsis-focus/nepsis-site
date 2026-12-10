@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
 
 const base = (process.env.SITE_URL || "https://nepsis-focus.github.io/nepsis-site/").replace(/\/$/, "");
 const routes = [
@@ -242,7 +243,21 @@ await writeFile("nepsis-watchdog-report.json", JSON.stringify(report, null, 2), 
 console.log("NEPSIS RESPONSIVE HEALTH REPORT");
 console.log(JSON.stringify(report, null, 2));
 
-if (failures.length) {
+if (failures.length && !process.env.NEPSIS_WATCHDOG_RETRIED) {
+  // On push this check can race the GitHub Pages deploy and inspect a
+  // half-updated site. Wait for the deploy to settle and retry once;
+  // only a second failure counts as unhealthy.
+  console.error("Site watchdog first pass FAILED with " + failures.length + " problem(s); retrying once in 60s.");
+  await new Promise(resolve => setTimeout(resolve, 60000));
+  const retryCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [process.argv[1]], {
+      env: { ...process.env, NEPSIS_WATCHDOG_RETRIED: "1" }
+    }, error => resolve(error ? (error.code ?? 1) : 0));
+    child.stdout?.pipe(process.stdout);
+    child.stderr?.pipe(process.stderr);
+  });
+  process.exitCode = retryCode;
+} else if (failures.length) {
   console.error("Site watchdog FAILED with " + failures.length + " problem(s):");
   for (const failure of failures) console.error(" - " + failure);
   process.exitCode = 1;
