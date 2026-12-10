@@ -289,10 +289,9 @@ html body footer a { text-underline-offset: 3px; }
   :is(.np-menu-toggle, .np-side__close, .np-start):active { transform: none !important; }
 }
 
-/* ---------- Premium arch logo ----------
+/* ---------- Orange triple-knot logo (option F) ----------
    One mark everywhere: header, footer, drawer and homepage wordmark.
-   The arch is a doorway into a quiet focus room; the amber sphere is
-   the light / point of attention inside it. */
+   Pure orange mark on the page background; no dark disc behind it. */
 html body :is(.logo, .wordmark, .nav-drawer-brand, .coach-brand) { gap: 9px; }
 html body :is(.logo, .wordmark, .nav-drawer-brand, .coach-brand) :is(.dot, .wordmark__mark) {
   width: 38px !important;
@@ -301,7 +300,7 @@ html body :is(.logo, .wordmark, .nav-drawer-brand, .coach-brand) :is(.dot, .word
   display: inline-block;
   margin: 0;
   border-radius: 50%;
-  background-color: #171717 !important;
+  background-color: transparent !important;
   background-image: url("../brand/nepsis-mark.svg") !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
