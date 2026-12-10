@@ -155,3 +155,6 @@ body.wp--break .break-board{border-radius:26px;padding:14px}
 body.wp--break .break-bcell{border-radius:16px}
 body.wp--break .break-opt,body.wp--break .break-word,body.wp--break .break-cell{border-radius:18px;box-shadow:0 6px 14px rgba(58,42,32,.10)}
 @media(max-width:680px){body.wp--break .break-menu{grid-template-columns:1fr}body.wp--break .break-hero{padding:34px 24px 32px}body.wp--break .break-hero::before{right:-120px;opacity:.55}body.wp--break .break-hero::after{right:26px;top:34px;width:38px;height:38px}body.wp--break .break-stage{padding:22px 16px}}
+body.wp--break .break-tree{position:absolute;right:34px;bottom:0;width:118px;z-index:1;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));animation:break-sway 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes break-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@media(max-width:680px){body.wp--break .break-tree{width:76px;right:12px;opacity:.9}}
