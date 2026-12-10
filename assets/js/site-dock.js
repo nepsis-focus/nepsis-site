@@ -52,7 +52,7 @@
     { id: "main", title: { el: "Κύρια", en: "Main" }, items: [
       { key: "stages", el: "Εστίαση", en: "Focus", href: "practice.html#stageGrid", icon: ICON.clock },
       { key: "progress", el: "Πρόοδος", en: "Progress", href: "practice.html#progress", icon: ICON.bars },
-      { key: "community", el: "Κοινότητα", en: "Buddies", href: "community.html", icon: ICON.people },
+      { key: "community", el: "Discord", en: "Discord", href: "community.html", icon: ICON.people },
       { key: "student", el: "Φοιτητές", en: "Students", href: "my-nepsis.html#studentPortal", icon: ICON.cap },
       { key: "account", el: "Προφίλ", en: "Profile", account: true, icon: ICON.person }
     ] },
@@ -61,7 +61,6 @@
       { key: "diary", el: "Ημερολόγιο", en: "Diary", href: "diary.html", icon: ICON.book },
       { key: "library", el: "Βιβλιοθήκη γνώσης", en: "Library", href: "library.html", icon: ICON.stack },
       { key: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner", href: "exams.html", icon: ICON.calendar },
-      { key: "focus-rooms", el: "Focus Rooms", en: "Focus Rooms", href: "focus-rooms.html", icon: ICON.door },
       { key: "reset", el: "Μικρή παύση", en: "Short pause", href: "reset.html", icon: ICON.pause },
       { key: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer", href: "desktop.html", icon: ICON.monitor }
     ] },

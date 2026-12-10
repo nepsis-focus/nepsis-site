@@ -25,7 +25,7 @@
     ["index.html", "Αρχική", "Home"], ["practice.html", "Εξάσκηση", "Practice"],
     ["desktop.html", "Χρονόμετρο για Windows", "Windows timer"],
     ["my-nepsis.html", "Το Nepsis μου", "My Nepsis"], ["diary.html", "Ημερολόγιο", "Diary"],
-    ["library.html", "Βιβλιοθήκη", "Library"], ["community.html", "Κοινότητα", "Community"], ["focus-rooms.html", "Focus Rooms", "Focus Rooms"],
+    ["library.html", "Βιβλιοθήκη", "Library"], ["community.html", "Discord", "Discord"],
     ["exams.html", "Εξετάσεις", "Exams"], ["practice.html#newsletter", "Newsletter", "Newsletter"],
     ["reset.html", "Μικρή παύση", "Reset"], ["break.html", "Το Διάλειμμα", "The Break"],
     ["about.html", "Σχετικά", "About"], ["how.html", "Πώς λειτουργεί", "How it works"],
@@ -208,4 +208,17 @@
     });
     document.addEventListener("keydown", event => { if (event.key === "Escape" && drawer.classList.contains("open")) setOpen(false); });
   }
+})();
+
+/* Discord link in the shared footer social row (next to Instagram/TikTok/YouTube). */
+(() => {
+  const row = document.querySelector(".footer-social");
+  if (!row || row.querySelector('a[href*="discord.gg"]')) return;
+  const a = document.createElement("a");
+  a.href = "https://discord.gg/aqcTJFuMac";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.setAttribute("aria-label", "Discord");
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5Z"/><circle cx="9" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg><span>Discord</span>';
+  row.append(a);
 })();

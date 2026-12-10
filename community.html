@@ -17,8 +17,8 @@
   document.documentElement.style.colorScheme = "light";
 })();
 </script>
-<title data-el="Nepsis · Κοινότητα" data-en="Nepsis · Community">Nepsis · Κοινότητα</title>
-<meta name="description" content="Η κοινότητα του Nepsis: φίλοι, ομάδες και συζήτηση.">
+<title data-el="Nepsis · Κοινότητα στο Discord" data-en="Nepsis · Community on Discord">Nepsis · Κοινότητα στο Discord</title>
+<meta name="description" content="Η κοινότητα του Nepsis στο Discord: study rooms, στόχοι ημέρας, wins, playlist και βοήθεια για εξετάσεις.">
 <link rel="icon" href="assets/brand/nepsis-mark.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#dbe5cf">
@@ -45,9 +45,26 @@
 <link rel="stylesheet" href="assets/css/polish.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/calm-sage.css">
+<style>
+.dc-wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+.dc-hero{margin-top:28px}
+.dc-join{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:16px 30px;border-radius:999px;background:var(--np-accent,#b84e14);color:#fff;font-weight:800;font-size:1.08rem;text-decoration:none;box-shadow:var(--np-shadow-sm,3px 3px 0 rgba(58,42,32,.16));transition:transform .15s ease,background .15s ease}
+.dc-join:hover{background:var(--np-accent-hover,#a84a0d);transform:translateY(-1px)}
+.dc-join:focus-visible{outline:3px solid var(--np-focus,#a84a0d);outline-offset:3px}
+.dc-note{margin-top:14px;color:var(--np-muted,#4c5e4a);font-weight:600}
+.dc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.dc-card{background:var(--np-surface,#fdfaf0);border:1px solid var(--np-border,#b9cba4);border-radius:22px;padding:24px;box-shadow:var(--np-shadow-sm,3px 3px 0 rgba(58,42,32,.16))}
+.dc-card h2{margin:0 0 8px;font-size:1.18rem;color:var(--np-text,#26332a)}
+.dc-card p{margin:0;color:var(--np-muted,#4c5e4a);line-height:1.55;font-weight:600}
+.dc-tag{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;background:var(--np-community,#f3c79c);color:var(--np-text,#26332a);font-size:.82rem;font-weight:800}
+.dc-steps{margin-top:34px;background:var(--np-surface-muted,#e6edd8);border:1px solid var(--np-border,#b9cba4);border-radius:22px;padding:26px}
+.dc-steps h2{margin:0 0 14px;color:var(--np-text,#26332a)}
+.dc-steps ol{margin:0;padding-left:22px;color:var(--np-soft,#3d4c3e);line-height:1.7;font-weight:600}
+@media (max-width:560px){.dc-join{width:100%;justify-content:center}.dc-wrap{padding:0 14px 56px}}
+</style>
 </head>
 <body class="community-page wp wp--community">
-<header><div class="wrap top"><a class="logo" href="index.html"><span class="dot"></span>Nepsis</a><div class="headright"><a class="account-btn" id="communityAccountBtn" href="#communityGate" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
+<header><div class="wrap top"><a class="logo" href="index.html"><span class="dot"></span>Nepsis</a><div class="headright"><a class="account-btn" id="communityAccountBtn" href="my-nepsis.html" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
 <script src="assets/js/nav-polish.js"></script>
 <nav class="drawer" id="drawer" aria-label="Κύριο μενού">
   <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
@@ -62,139 +79,49 @@
   <a href="library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
   <a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
   <a href="how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
-  <a href="focus-rooms.html" data-el="Focus Rooms" data-en="Focus Rooms">Focus Rooms</a>
+  <a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer">Discord</a>
   <a href="faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
   <a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
 </nav><div class="scrim" id="scrim"></div>
-<main class="cm-app">
-<aside class="cm-side" id="communitySide" aria-label="Κοινότητα" hidden>
-  <div id="profileBlock" class="cm-profile card" hidden>
-    <div class="cm-avatar cm-avatar--lg" id="myAvatar" aria-hidden="true">NP</div>
-    <div class="cm-profile-meta">
-      <div class="cm-kicker" data-el="Το tag σου" data-en="Your tag">Το tag σου</div>
-      <div id="myHandle" class="cm-handle"></div>
-      <div class="cm-row"><button id="copyHandle" class="cm-btn cm-btn--ghost" type="button" data-el="Αντιγραφή" data-en="Copy">Αντιγραφή</button><button id="copyInviteLink" class="cm-btn cm-btn--ghost" type="button" data-el="Σύνδεσμος φιλίας" data-en="Friend link">Σύνδεσμος φιλίας</button></div>
-    </div>
-  </div>
-  <nav class="cm-nav" id="communityNav" aria-label="Ενότητες" hidden>
-    <a href="#friendsSection" data-el="Φίλοι" data-en="Friends">Φίλοι</a>
-    <a href="#teamsSection" data-el="Ομάδες" data-en="Teams">Ομάδες</a>
-    <a href="#teamView" data-el="Συζήτηση" data-en="Chat">Συζήτηση</a>
-  </nav>
-  <div class="cm-note card">
-    <strong data-el="Μόνο με πρόσκληση" data-en="By invitation only">Μόνο με πρόσκληση</strong>
-    <span data-el="Κάθε ομάδα είναι ξεχωριστή. Μπαίνεις μόνο με σύνδεσμο που σου στέλνει μέλος της." data-en="Each team is separate. You join only with a link from a member.">Κάθε ομάδα είναι ξεχωριστή. Μπαίνεις μόνο με σύνδεσμο που σου στέλνει μέλος της.</span>
-  </div>
-</aside>
-
-<div class="cm-main">
-  <header class="cm-head cm-hero wp-head">
+<main class="dc-wrap">
+  <header class="cm-head cm-hero wp-head dc-hero">
     <div class="cm-hero__copy wp-head__copy">
-      <span class="wp-eyebrow" data-el="Κοινότητα · φίλοι και ομάδες" data-en="Community · friends and teams">Κοινότητα · φίλοι και ομάδες</span>
+      <span class="wp-eyebrow" data-el="Κοινότητα · Discord" data-en="Community · Discord">Κοινότητα · Discord</span>
       <h1><span data-el="Μαζί," data-en="Together,">Μαζί,</span> <em data-el="αλλά ήσυχα." data-en="quietly.">αλλά ήσυχα.</em></h1>
-      <p class="cm-lead wp-sub" data-el="Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση." data-en="A quiet space for friends and teams, by invitation only.">Ένας ήσυχος χώρος για φίλους και ομάδες, μόνο με πρόσκληση.</p>
-      <ol class="cm-steps" aria-label="Πρώτα">
-        <li><span class="cm-steps__label" data-el="Πρώτα:" data-en="Start here:">Πρώτα:</span></li>
-        <li><b>1</b> <span data-el="Βάλε το tag σου" data-en="Get your tag">Βάλε το tag σου</span></li>
-        <li><b>2</b> <span data-el="Πρόσθεσε φίλους" data-en="Add friends">Πρόσθεσε φίλους</span></li>
-        <li><b>3</b> <span data-el="Φτιάξε ομάδα" data-en="Create a team">Φτιάξε ομάδα</span></li>
-      </ol>
+      <p class="cm-lead wp-sub" data-el="Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά." data-en="The Nepsis community now lives on Discord: study rooms, daily goals, wins, playlists, a weekly programme and exam help — all in one place, in Greek and English.">Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά.</p>
+      <a class="dc-join" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span data-el="Μπες στο Discord του Nepsis" data-en="Join the Nepsis Discord">Μπες στο Discord του Nepsis</span><span aria-hidden="true">→</span></a>
+      <p class="dc-note" data-el="Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord." data-en="Free. You only need a Discord account.">Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord.</p>
     </div>
     <svg class="cm-hero__art wp-head__art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="58" cy="58" r="34" fill="#fff" opacity=".9"/><circle cx="102" cy="58" r="34" fill="#E88F83" opacity=".55"/><circle class="wp-float" cx="80" cy="80" r="30" fill="#F7B7AB"/><circle cx="71" cy="74" r="3" fill="#25211E"/><circle cx="89" cy="74" r="3" fill="#25211E"/><path d="M73 85q7 5 14 0" stroke="#25211E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-    <button id="newTeamBtn" class="cm-btn cm-btn--accent" type="button" data-el="Νέα ομάδα" data-en="New team" hidden>Νέα ομάδα</button>
   </header>
 
-  <div id="communityGate" class="card cm-gate" hidden>
-    <svg class="cm-gate__art" viewBox="0 0 240 160" aria-hidden="true"><circle cx="92" cy="78" r="44" fill="#FFE6CF"/><circle cx="148" cy="78" r="44" fill="#FBE1DC"/><circle cx="120" cy="104" r="40" fill="#F7B7AB" opacity=".8"/><circle cx="108" cy="96" r="3.5" fill="#25211E"/><circle cx="132" cy="96" r="3.5" fill="#25211E"/><path d="M111 110q9 7 18 0" stroke="#25211E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-    <h2 data-el="Συνδέσου για να δεις φίλους και ομάδες." data-en="Sign in to see friends and teams.">Συνδέσου για να δεις φίλους και ομάδες.</h2>
-    <p class="cm-muted" data-el="Μετά τη σύνδεση επιστρέφεις εδώ, στην κοινότητα." data-en="After signing in you come straight back here, to the community.">Μετά τη σύνδεση επιστρέφεις εδώ, στην κοινότητα.</p>
-    <p><button type="button" id="communitySignIn" class="cm-btn cm-btn--accent" aria-busy="false"><span data-oauth-label data-el="Συνέχεια με Google" data-en="Continue with Google">Συνέχεια με Google</span></button></p>
-    <p id="communityGateMsg" class="cm-muted" role="status" aria-live="polite"></p>
-  </div>
+  <section class="dc-grid" aria-label="Τι θα βρεις στο Discord" data-aria-el="Τι θα βρεις στο Discord" data-aria-en="What you will find on Discord">
+      <article class="dc-card"><span class="dc-tag">Study Rooms</span><h2 data-el="Δωμάτια μελέτης" data-en="Study rooms">Δωμάτια μελέτης</h2><p data-el="Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study." data-en="Quiet rooms to study alongside others: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint and Night Study.">Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study.</p></article>
+      <article class="dc-card"><span class="dc-tag">#στόχοι-ημέρας</span><h2 data-el="Στόχοι ημέρας" data-en="Daily goals">Στόχοι ημέρας</h2><p data-el="Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ." data-en="Pick a ready-made goal for today or write your own, then check in in the evening.">Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ.</p></article>
+      <article class="dc-card"><span class="dc-tag">#wins</span><h2 data-el="Wins" data-en="Wins">Wins</h2><p data-el="Μικρές και μεγάλες νίκες από τα χρονόμετρα και τη μελέτη σου. Κάθε βήμα μετράει." data-en="Small and big wins from your timers and study sessions. Every step counts.">Μικρές και μεγάλες νίκες από τα χρονόμετρα και τη μελέτη σου. Κάθε βήμα μετράει.</p></article>
+      <article class="dc-card"><span class="dc-tag">#playlist</span><h2 data-el="Playlist" data-en="Playlist">Playlist</h2><p data-el="Μουσική για συγκέντρωση: πιάνο, lo-fi, ambient και brown noise για κάθε διάθεση." data-en="Music for focus: piano, lo-fi, ambient and brown noise for every mood.">Μουσική για συγκέντρωση: πιάνο, lo-fi, ambient και brown noise για κάθε διάθεση.</p></article>
+      <article class="dc-card"><span class="dc-tag">#βοήθεια-εξετάσεις</span><h2 data-el="Βοήθεια εξετάσεων" data-en="Exam help">Βοήθεια εξετάσεων</h2><p data-el="Σχέδιο ανάποδα από την εξέταση, active recall, εξάσκηση με χρονόμετρο και checklist ημέρας εξέτασης." data-en="Plan backwards from the exam, active recall, timed practice and an exam-day checklist.">Σχέδιο ανάποδα από την εξέταση, active recall, εξάσκηση με χρονόμετρο και checklist ημέρας εξέτασης.</p></article>
+      <article class="dc-card"><span class="dc-tag">#πρόγραμμα</span><h2 data-el="Πρόγραμμα" data-en="Programme">Πρόγραμμα</h2><p data-el="Καθημερινό challenge στις 12:00, co-working και εβδομαδιαίος ρυθμός για να μένεις σε τροχιά." data-en="A daily challenge at 12:00, co-working and a weekly rhythm to stay on track.">Καθημερινό challenge στις 12:00, co-working και εβδομαδιαίος ρυθμός για να μένεις σε τροχιά.</p></article>
+  </section>
 
-  <div id="communityApp" hidden>
-    <p id="communityMessage" class="cm-message" role="status" aria-live="polite"></p>
-
-    <section class="cm-stats" aria-label="Σύνοψη">
-      <div class="card cm-stat"><span class="cm-kicker" data-el="Φίλοι" data-en="Friends">Φίλοι</span><strong id="statFriends">0</strong></div>
-      <div class="card cm-stat"><span class="cm-kicker" data-el="Ομάδες" data-en="Teams">Ομάδες</span><strong id="statTeams">0</strong></div>
-      <div class="card cm-stat"><span class="cm-kicker" data-el="Αιτήματα" data-en="Requests">Αιτήματα</span><strong id="statRequests">0</strong></div>
-    </section>
-
-    <section id="claimBlock" class="card" hidden>
-      <h2 data-el="Πάρε το tag σου" data-en="Get your tag">Πάρε το tag σου</h2>
-      <p class="cm-muted" data-el="Ένα tag με τη μορφή όνομα#0000. Οι φίλοι σου θα σε βρίσκουν μόνο με αυτό." data-en="A tag in the form name#0000. Friends find you only with this tag.">Ένα tag με τη μορφή όνομα#0000. Οι φίλοι σου θα σε βρίσκουν μόνο με αυτό.</p>
-      <form id="claimForm" class="cm-row">
-        <input id="claimName" type="text" maxlength="40" placeholder="Όνομα (π.χ. Μαρία)" data-placeholder-el="Όνομα (π.χ. Μαρία)" data-placeholder-en="Name (e.g. Maria)" aria-label="Όνομα">
-        <button class="cm-btn cm-btn--accent" type="submit" data-el="Πάρε το tag σου" data-en="Get your tag">Πάρε το tag σου</button>
-      </form>
-    </section>
-
-    <section id="friendsSection" class="card" aria-labelledby="friendsTitle">
-      <div class="cm-head cm-head--tight">
-        <h2 id="friendsTitle" data-el="Φίλοι" data-en="Friends">Φίλοι</h2>
-      </div>
-      <form id="addFriendForm" class="cm-row">
-        <input id="friendHandle" type="text" maxlength="25" placeholder="tag φίλου, π.χ. maria#4821" data-placeholder-el="tag φίλου, π.χ. maria#4821" data-placeholder-en="friend's tag, e.g. maria#4821" aria-label="Tag φίλου">
-        <button class="cm-btn cm-btn--accent" type="submit" data-el="Στείλε αίτημα" data-en="Send request">Στείλε αίτημα</button>
-      </form>
-      <div id="incomingBlock" hidden>
-        <h3 class="cm-kicker" data-el="Αιτήματα" data-en="Requests">Αιτήματα</h3>
-        <ul id="incomingList" class="cm-list"></ul>
-      </div>
-      <ul id="friendList" class="cm-list"></ul>
-    </section>
-
-    <section id="teamForm-wrap" class="card cm-composer" aria-labelledby="composerTitle">
-      <form id="teamForm" hidden>
-        <h2 id="composerTitle" data-el="Νέα ομάδα" data-en="New team">Νέα ομάδα</h2>
-        <p class="cm-muted" data-el="Σύρε φίλους στο πλαίσιο ή πάτα «Στην ομάδα». Μέχρι 34 μέλη." data-en="Drag friends into the box, or tap “To the team”. Up to 34 members.">Σύρε φίλους στο πλαίσιο ή πάτα «Στην ομάδα». Μέχρι 34 μέλη.</p>
-        <input id="teamName" type="text" maxlength="40" placeholder="Όνομα ομάδας" data-placeholder-el="Όνομα ομάδας" data-placeholder-en="Team name" aria-label="Όνομα ομάδας">
-        <div id="teamDrop" class="cm-drop" data-el="Σύρε φίλους εδώ" data-en="Drop friends here"></div>
-        <div id="teamSelected" class="cm-row"></div>
-        <div class="cm-row cm-row--end"><button class="cm-btn cm-btn--ghost" type="button" id="cancelTeam" data-el="Άκυρο" data-en="Cancel">Άκυρο</button><button class="cm-btn cm-btn--accent" type="submit" data-el="Δημιούργησε την ομάδα" data-en="Create the team">Δημιούργησε την ομάδα</button></div>
-      </form>
-    </section>
-
-    <section id="teamsSection" class="card" aria-labelledby="teamsTitle">
-      <h2 id="teamsTitle" data-el="Οι ομάδες σου" data-en="Your teams">Οι ομάδες σου</h2>
-      <ul id="teamList" class="cm-cards"></ul>
-    </section>
-
-    <section id="teamView" class="card" aria-labelledby="teamTitle" hidden>
-      <div class="cm-head cm-head--tight">
-        <h2 id="teamTitle"></h2>
-        <button id="inviteBtn" class="cm-btn cm-btn--ghost" type="button" data-el="Πρόσκληση με σύνδεσμο" data-en="Invite with a link">Πρόσκληση με σύνδεσμο</button>
-      </div>
-      <div id="inviteOut" hidden>
-        <input id="inviteLink" type="text" readonly aria-label="Σύνδεσμος πρόσκλησης">
-        <p><button id="copyInvite" class="cm-btn cm-btn--ghost" type="button" data-el="Αντιγραφή πρόσκλησης" data-en="Copy invitation">Αντιγραφή πρόσκλησης</button></p>
-      </div>
-      <div class="cm-kicker" data-el="Μέλη" data-en="Members">Μέλη</div>
-      <div id="memberList" class="cm-row"></div>
-      <div class="cm-chat">
-        <div id="messages" class="cm-messages" aria-live="polite"></div>
-        <form id="chatForm" class="cm-row">
-          <input id="chatBody" type="text" maxlength="2000" placeholder="Γράψε ένα μήνυμα" data-placeholder-el="Γράψε ένα μήνυμα" data-placeholder-en="Write a message" aria-label="Μήνυμα">
-          <button class="cm-btn cm-btn--accent" type="submit" data-el="Στείλε" data-en="Send">Στείλε</button>
-        </form>
-      </div>
-    </section>
-  </div>
-</div>
+  <section class="dc-steps">
+    <h2 data-el="Πώς ξεκινάς" data-en="How to start">Πώς ξεκινάς</h2>
+    <ol>
+      <li data-el="Πάτα «Μπες στο Discord του Nepsis» και δέξου την πρόσκληση." data-en="Tap “Join the Nepsis Discord” and accept the invite.">Πάτα «Μπες στο Discord του Nepsis» και δέξου την πρόσκληση.</li>
+      <li data-el="Διάβασε το #καλωσόρισμα και διάλεξε πώς θέλεις να μελετήσεις σήμερα." data-en="Read #καλωσόρισμα (welcome) and choose how you want to study today.">Διάβασε το #καλωσόρισμα και διάλεξε πώς θέλεις να μελετήσεις σήμερα.</li>
+      <li data-el="Βάλε τον στόχο σου στο #στόχοι-ημέρας και μπες σε ένα study room." data-en="Post your goal in #στόχοι-ημέρας (daily goals) and join a study room.">Βάλε τον στόχο σου στο #στόχοι-ημέρας και μπες σε ένα study room.</li>
+    </ol>
+  </section>
 </main>
 <footer><div class="wrap">Nepsis · <a href="privacy.html" style="color:inherit" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span></div><span><a href="mailto:nepsis.corp@gmail.com" data-el="Κάτι δεν λειτουργεί;" data-en="Something wrong?">Κάτι δεν λειτουργεί;</a></span>
 <span><a href="research.html" data-el="Η έρευνα" data-en="Research">Η έρευνα</a> · <a href="community-rules.html" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></span>
 <nav class="footer-social" aria-label="Κοινωνικά δίκτυα Nepsis" data-aria-el="Κοινωνικά δίκτυα Nepsis" data-aria-en="Nepsis on social media"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nepsis.io" data-aria-el="Instagram @nepsis.io" data-aria-en="Instagram @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nepsis.io" data-aria-el="TikTok @nepsis.io" data-aria-en="TikTok @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 4c.4 2.6 2 4.4 5 4.8"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nepsisio" data-aria-el="YouTube @nepsisio" data-aria-en="YouTube @nepsisio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.8v4.4L14.5 12z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a></nav></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="assets/js/google-oauth.js"></script>
 <script src="assets/js/site-config.js"></script>
 <script src="assets/js/site-navigation.js"></script>
 <script src="assets/js/site-preferences.js"></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/site-dock.js" defer></script>
-<script src="assets/js/pages/community-1.js"></script>
 <script src="assets/js/warm-pages.js" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
 </body>
