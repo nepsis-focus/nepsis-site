@@ -151,7 +151,7 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(js.includes("Added 1 course."));
   assert.ok(js.includes("Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε."));
   assert.ok(js.includes("Skipped 1 line that couldn't be read."));
-  assert.ok(sw.includes("nepsis-v60"));
+  assert.ok(sw.includes("nepsis-v61"));
   assert.ok(sw.includes("assets/js/course-focus.js"));
 });
 
