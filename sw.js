@@ -1,6 +1,6 @@
-﻿// Nepsis Service Worker — lightweight, update-friendly
+// Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v67';
+const CACHE_VERSION = 'nepsis-v68';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -114,7 +114,7 @@ self.addEventListener('install', (event) => {
       // Cache each asset independently: one optional/missing file must not
       // prevent the rest of the offline shell from being installed.
       .then((cache) => Promise.all(CORE_ASSETS.map((url) =>
-        cache.add(url).catch((err) => {
+        cache.add(new Request(url, { cache: 'reload' })).catch((err) => {
           console.warn('SW skipped an unavailable optional asset:', url, err);
         })
       )))
@@ -133,6 +133,11 @@ self.addEventListener('activate', (event) => {
       )
     ).then(() => self.clients.claim())
   );
+});
+
+// Allow an open home-screen app to activate a waiting update immediately.
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 // Fetch: network-first for HTML (so updates appear immediately),
@@ -165,7 +170,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
-      fetch(request)
+      fetch(new Request(request, { cache: 'no-store' }))
         .then((response) => {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});

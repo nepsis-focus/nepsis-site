@@ -63,7 +63,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     var scopeUrl = new URL("../", location.href);
     var swUrl = new URL("../sw.js", location.href);
-    navigator.serviceWorker.register(swUrl, { scope: scopeUrl.pathname })
+    navigator.serviceWorker.register(swUrl, { scope: scopeUrl.pathname, updateViaCache: "none" })
       .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
       .catch(function (err) { console.warn("SW registration failed:", err); });
   });
