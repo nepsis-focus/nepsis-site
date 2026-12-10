@@ -16,7 +16,7 @@ window.nepsisSupabaseClient = homepageSupabase;
   const accountScrim = document.getElementById("accScrim");
   const accountGoogle = document.getElementById("accGoogle");
   const accountClose = document.getElementById("accClose");
-  const accountEntry = document.getElementById("drawerAccBtn") || document.getElementById("accBtn");
+  const accountEntries = document.querySelectorAll("#drawerAccBtn, #accBtn");
   const LANG_KEY = "nepsis-lang";
   const PROGRESS_KEY = "nepsis-progress:guest";
   // The identity whose progress is shown: null is the guest record on this device, otherwise the
@@ -50,7 +50,7 @@ window.nepsisSupabaseClient = homepageSupabase;
     accountScrim?.setAttribute("aria-hidden", String(!open));
     if (open) accountGoogle?.focus();
   }
-  accountEntry?.addEventListener("click", (event) => { event.preventDefault(); setMenu(false); setAccount(true); });
+  accountEntries.forEach((entry) => entry.addEventListener("click", (event) => { event.preventDefault(); setMenu(false); setAccount(true); }));
   accountClose?.addEventListener("click", () => setAccount(false));
   accountScrim?.addEventListener("click", () => setAccount(false));
   document.querySelectorAll("[data-header-signin]").forEach((el) => el.addEventListener("click", (event) => { event.preventDefault(); setAccount(true); }));

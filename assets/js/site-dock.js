@@ -62,6 +62,7 @@
       { key: "library", el: "Βιβλιοθήκη γνώσης", en: "Library", href: "library.html", icon: ICON.stack },
       { key: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner", href: "exams.html", icon: ICON.calendar },
       { key: "reset", el: "Μικρή παύση", en: "Short pause", href: "reset.html", icon: ICON.pause },
+      { key: "break", el: "Το Διάλειμμα · 10 παιχνίδια", en: "The Break · 10 games", href: "break.html", icon: ICON.spark },
       { key: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer", href: "desktop.html", icon: ICON.monitor }
     ] },
     { id: "learn", title: { el: "Μάθε", en: "Learn" }, fold: true, items: [
