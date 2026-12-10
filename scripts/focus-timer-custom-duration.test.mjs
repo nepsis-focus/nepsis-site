@@ -39,10 +39,10 @@ test("Edge Function accepts integers in range and still verifies on the server",
 });
 
 test("timer request retries transient connection failures with a timeout", () => {
-  assert.match(practice, /const TIMER_REQUEST_ATTEMPTS = 4;/);
+  assert.match(practice, /const TIMER_REQUEST_ATTEMPTS = 5;/);
   assert.match(practice, /new AbortController\(\)/);
   assert.match(practice, /signal: controller \? controller\.signal : undefined/);
-  assert.match(practice, /response\.status >= 500/);
+  assert.match(practice, /bodyReadFailed \|\| response\.status === 429 \|\| response\.status >= 500/);
 });
 
 test("practice adds only bounded custom stages and reuses verified timer actions", () => {
@@ -51,4 +51,10 @@ test("practice adds only bounded custom stages and reuses verified timer actions
   assert.match(practice, /stage_minutes: state\.min/);
   assert.match(bridge, /minutes < 5 \|\| minutes > 180/);
   assert.match(bridge, /start\.click\(\)/);
+});
+
+test("timer start recovers once from a stale saved session and Pages origin is allowed", () => {
+  assert.match(practice, /lastError\.message === "invalid_session"/);
+  assert.match(practice, /clearTimerCredentials\(state\);\s+continue;/);
+  assert.match(edge, /https:\/\/nepsis-site\.pages\.dev/);
 });

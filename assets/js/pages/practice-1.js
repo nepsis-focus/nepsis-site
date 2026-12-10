@@ -463,22 +463,27 @@
     }
   }
 
-  const TIMER_REQUEST_ATTEMPTS = 4;
+  const TIMER_REQUEST_ATTEMPTS = 5;
   async function timerRequest(action, state) {
-    const credentials = timerCredentials(state);
-    const requestBody = JSON.stringify({
-      action: action,
-      stage_minutes: state.min,
-      stage_type: state.customSession ? "custom" : "standard",
-      session_id: credentials.session_id,
-      token: credentials.token
-    });
     // Timer actions are token-bound and idempotent on the server, so a
     // transient connection drop can safely be retried with the same body.
+    // A drop can also happen mid-response: fetch resolves but reading the
+    // JSON body fails. That is transient too and must be retried, not
+    // treated as a final error just because the status was 200.
     let result = null;
     let lastError = null;
+    let credentials = null;
+    let recoveredStaleSession = false;
     for (let attempt = 0; attempt < TIMER_REQUEST_ATTEMPTS; attempt++) {
-      if (attempt > 0) await new Promise(function (resolve) { setTimeout(resolve, 600 * attempt * attempt); });
+      if (attempt > 0) await new Promise(function (resolve) { setTimeout(resolve, 400 * attempt * attempt); });
+      credentials = timerCredentials(state);
+      const requestBody = JSON.stringify({
+        action: action,
+        stage_minutes: state.min,
+        stage_type: state.customSession ? "custom" : "standard",
+        session_id: credentials.session_id,
+        token: credentials.token
+      });
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
       try {
@@ -492,11 +497,20 @@
           signal: controller ? controller.signal : undefined
         });
         result = null;
-        try { result = await response.json(); } catch (e) {}
+        let bodyReadFailed = false;
+        try { result = await response.json(); } catch (e) { bodyReadFailed = true; }
         if (response.ok && result && result.ok === true) break;
         lastError = new Error(result && result.error ? result.error : "timer_request_failed");
         result = null;
-        if (!(response.status >= 500)) throw lastError;
+        // A saved session can be stale (expired, deleted, or for another
+        // stage). Retrying it forever can never succeed: drop it once and
+        // start again with fresh credentials, still server-verified.
+        if (action === "start" && !recoveredStaleSession && lastError.message === "invalid_session") {
+          recoveredStaleSession = true;
+          clearTimerCredentials(state);
+          continue;
+        }
+        if (!(bodyReadFailed || response.status === 429 || response.status >= 500)) throw lastError;
       } catch (err) {
         if (err === lastError) throw err;
         lastError = err;

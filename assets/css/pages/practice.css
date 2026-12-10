@@ -1632,3 +1632,19 @@ body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time {
   body.practice-page .stage .ring { width: min(100%, 208px); }
   body.practice-page .stage .ring .time { font-size: 3rem; }
 }
+
+/* Timer digits must sit comfortably inside the ring at every size:
+   font is tied to the ring, not the viewport alone. */
+body.practice-page #stageGrid .stage .ring .time {
+  font-size: clamp(1.9rem, 8vw, 2.35rem);
+  letter-spacing: -.04em;
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time {
+  font-size: clamp(2.4rem, 10.5vw, 3.1rem);
+}
+@media (max-width: 560px) {
+  body.practice-page #stageGrid .stage .ring .time { font-size: 2.3rem; }
+  body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time {
+    font-size: clamp(2.3rem, 11vw, 2.9rem);
+  }
+}
