@@ -1596,3 +1596,39 @@ body.practice-page.wp .sub-card .close:focus-visible {
   body.practice-page.wp .sub-arch { width: 60px; height: 74px; margin-bottom: 14px; }
   body.practice-page.wp .sub-card .sub-frame { height: 380px; }
 }
+
+/* Main timer: calm Flocus-inspired scene adapted to Nepsis identity.
+   Single circular ring, inner gap kept, rolling digits unchanged. */
+body.practice-page .stage .ring {
+  width: min(100%, 198px);
+  margin: 16px auto 18px;
+}
+body.practice-page .stage .ring::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 78%, rgba(250, 100, 0, .28) 0 18%, rgba(250, 100, 0, 0) 42%),
+    linear-gradient(180deg, #dfe8d8 0%, #f3e7d3 58%, #f8dcc4 100%);
+  box-shadow: inset 0 0 0 1px rgba(78, 122, 82, .14);
+}
+body.practice-page .stage .ring svg { position: relative; z-index: 1; }
+body.practice-page .stage .ring .track { stroke: rgba(78, 122, 82, .22); stroke-width: 7; }
+body.practice-page .stage .ring .prog { stroke: #fa6400; stroke-width: 7; }
+body.practice-page .stage .ring .time {
+  z-index: 2;
+  font-size: clamp(2.5rem, 26cqi, 3.15rem);
+  font-weight: 900;
+  letter-spacing: -.05em;
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running .ring {
+  width: min(264px, 72vw);
+}
+body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time {
+  font-size: clamp(3.2rem, 14vw, 4.4rem);
+}
+@media (max-width: 560px) {
+  body.practice-page .stage .ring { width: min(100%, 208px); }
+  body.practice-page .stage .ring .time { font-size: 3rem; }
+}

@@ -132,3 +132,32 @@ body.home-page .wh-hero__copy > :not(.mini-timer) { transition: opacity .3s ease
   body.home-page .wh-art, body.home-page .wh-sec,
   body.home-page .wh-hero__copy > :not(.mini-timer) { transition: none !important; }
 }
+
+/* Mini timer: minimalist direction, different from the main timer.
+   No box; plain large digits in a thin ring, fully inside the dial. */
+body.home-page .mini-timer {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 10px 2px 6px;
+}
+body.home-page.hero-focus-active .mini-timer { border-color: transparent; box-shadow: none; }
+body.home-page .mini-timer__dial { flex-basis: 122px; width: 122px; }
+body.home-page .mini-timer__track { stroke: rgba(78, 122, 82, .25); }
+body.home-page .mini-timer__progress { stroke: #fa6400; }
+body.home-page .mini-timer__time {
+  font-size: 1.62rem;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  body.home-page .mini-timer { padding: 8px 0 4px; border-radius: 0; }
+  body.home-page .mini-timer__dial { flex-basis: 112px; width: 112px; }
+  body.home-page .mini-timer__time { font-size: 1.5rem; }
+}
+@media (max-width: 359px) {
+  body.home-page .mini-timer__dial { flex-basis: 104px; width: 104px; }
+  body.home-page .mini-timer__time { font-size: 1.38rem; }
+}
