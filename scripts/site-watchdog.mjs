@@ -64,7 +64,7 @@ try {
           await page.click("#welcomeSplash");
           await page.waitForTimeout(450);
         }
-        if (route === "/focus-rooms.html") await page.locator("#roomGate").waitFor({ state: "visible", timeout: 8000 });
+        if (route === "/focus-rooms.html") await page.locator(".dc-join").waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
 
         if (!response || status >= 400) failures.push(`${viewport.name} ${route}: HTTP ${status ?? "no response"}`);
