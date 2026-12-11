@@ -380,6 +380,7 @@
     const ring = state.el.querySelector(".prog");
     renderTime(state.el.querySelector("[data-time]"), fmt(state.left));
     ring.setAttribute("stroke-dashoffset", String(C * (1 - state.left / state.total)));
+    state.el.style.setProperty("--timer-progress", String(state.total ? (1 - state.left / state.total) : 0));
     if (pipState === state) renderPip();
   }
 
