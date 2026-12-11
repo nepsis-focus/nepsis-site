@@ -68,16 +68,16 @@ if ("serviceWorker" in navigator) {
 </section>
 
 <div id="breakHome">
-<div class="break-diff" role="group" aria-label="Βαθμός δυσκολίας">
-<button type="button" data-difficulty="0">Εύκολο</button>
-<button type="button" data-difficulty="1" class="on">Μεσαίο</button>
-<button type="button" data-difficulty="2">Δύσκολο</button>
+<div class="break-diff" role="group" aria-label="Βαθμός δυσκολίας" data-aria-el="Βαθμός δυσκολίας" data-aria-en="Difficulty level">
+<button type="button" data-difficulty="0" data-el="Εύκολο" data-en="Easy">Εύκολο</button>
+<button type="button" data-difficulty="1" class="on" data-el="Μεσαίο" data-en="Medium">Μεσαίο</button>
+<button type="button" data-difficulty="2" data-el="Δύσκολο" data-en="Hard">Δύσκολο</button>
 </div>
 <div class="break-menu" id="breakMenu"></div>
 </div>
 
-<section class="break-stage" id="breakStage" hidden aria-label="Παιχνίδι">
-<button type="button" class="break-back" id="breakBack">← Όλα τα παιχνίδια</button>
+<section class="break-stage" id="breakStage" hidden aria-label="Παιχνίδι" data-aria-el="Παιχνίδι" data-aria-en="Game">
+<button type="button" class="break-back" id="breakBack" data-el="← Όλα τα παιχνίδια" data-en="← All games">← Όλα τα παιχνίδια</button>
 <h2 id="breakTitle"></h2>
 <p class="break-msg" id="breakMsg" aria-live="polite"></p>
 <div id="breakPlay"></div>

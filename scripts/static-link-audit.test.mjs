@@ -61,6 +61,10 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
     assert.match(js, new RegExp(name));
   }
   for (const label of ["Εύκολο", "Μεσαίο", "Δύσκολο"]) assert.match(html, new RegExp(label));
+  // Difficulty buttons must translate too (EN page showed Greek labels, 2026-12-11).
+  for (const pair of ['data-el="Εύκολο" data-en="Easy"', 'data-el="Μεσαίο" data-en="Medium"', 'data-el="Δύσκολο" data-en="Hard"', 'data-aria-en="Difficulty level"', 'data-en="← All games"']) {
+    assert.ok(html.includes(pair), `break.html missing ${pair}`);
+  }
   assert.match(js, /const rounds = \[3, 5, 7\]\[difficulty\]/);
   assert.match(js, /const total = \[6, 8, 12\]\[difficulty\]/);
   assert.match(js, /const side = \[3, 4, 5\]\[difficulty\]/);
