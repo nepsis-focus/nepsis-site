@@ -146,7 +146,7 @@
       close: "Dismiss"
     }
   };
-  const strings = () => copy[document.documentElement.lang === "en" ? "en" : "el"];
+  const strings = () => copy[document.documentElement.lang === "el" ? "el" : "en"];
 
   function hide() {
     if (!banner) return;

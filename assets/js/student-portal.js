@@ -14,7 +14,7 @@
   var submit = document.getElementById("studentPortalSubmit");
   var status = document.getElementById("studentPortalStatus");
   var results = document.getElementById("studentPortalResults");
-  var lang = document.documentElement.lang === "en" ? "en" : "el";
+  var lang = document.documentElement.lang === "el" ? "el" : "en";
   var lastResult = null;
   var busy = false;
 
@@ -203,7 +203,7 @@
   }
 
   function setLanguage() {
-    lang = document.documentElement.lang === "en" ? "en" : "el";
+    lang = document.documentElement.lang === "el" ? "el" : "en";
     if (lastResult && !results.hidden) renderResult(lastResult);
     setUniversityMode();
   }

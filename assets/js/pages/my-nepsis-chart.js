@@ -14,7 +14,7 @@
   var summary;
 
   function language() {
-    return document.documentElement.lang === "en" ? "en" : "el";
+    return document.documentElement.lang === "el" ? "el" : "en";
   }
 
   function text() {

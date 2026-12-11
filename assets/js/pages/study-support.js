@@ -2,7 +2,7 @@
   "use strict";
   const GOAL_KEY = "nepsis-study-goal";
   let dialog;
-  function lang() { return document.documentElement.lang === "en" ? "en" : "el"; }
+  function lang() { return document.documentElement.lang === "el" ? "el" : "en"; }
   function ensureDialog() {
     if (dialog) return dialog;
     dialog = document.createElement("dialog");

@@ -33,6 +33,19 @@ const SYSTEM_EN = [
 ].join(" ");
 const CRISIS_EL = "Είμαι AI, όχι υπηρεσία έκτακτης ανάγκης. Σταματάω τη συζήτηση εδώ επειδή μπορεί να χρειάζεσαι υποστήριξη τώρα. Στην Ελλάδα μπορείς να καλέσεις το 1018 (ΚΛΙΜΑΚΑ, 24/7) ή το 112 αν είσαι σε άμεσο κίνδυνο. Μίλα με κάποιον που εμπιστεύεσαι και ζήτα του να μείνει μαζί σου.";
 const CRISIS_EN = "I’m an AI, not an emergency service. I’m stopping the chat here because you may need support now. In Greece, call 1018 (Klimaka, 24/7), or 112 if you are in immediate danger. Please contact someone you trust and ask them to stay with you.";
+const LANG_NAMES: Record<string,string> = { el:"Greek", en:"English", es:"Spanish", it:"Italian", fr:"French", de:"German", pt:"Portuguese" };
+const CRISIS: Record<string,string> = {
+  el: CRISIS_EL, en: CRISIS_EN,
+  es: "Soy una IA, no un servicio de emergencias. Detengo la conversación aquí porque quizá necesitas apoyo ahora. Llama al 112 si estás en peligro inmediato y contacta con alguien de confianza para que se quede contigo.",
+  it: "Sono un'IA, non un servizio di emergenza. Interrompo la conversazione qui perché potresti aver bisogno di supporto ora. Chiama il 112 se sei in pericolo immediato e contatta una persona di fiducia perché resti con te.",
+  fr: "Je suis une IA, pas un service d'urgence. J'arrête la conversation ici car tu as peut-être besoin de soutien maintenant. Appelle le 112 en cas de danger immédiat et contacte une personne de confiance pour rester avec toi.",
+  de: "Ich bin eine KI, kein Notdienst. Ich beende das Gespräch hier, weil du jetzt vielleicht Unterstützung brauchst. Rufe im Notfall die 112 an und bitte eine vertraute Person, bei dir zu bleiben.",
+  pt: "Sou uma IA, não um serviço de emergência. Paro a conversa aqui porque talvez precises de apoio agora. Liga 112 em caso de perigo imediato e contacta alguém de confiança para ficar contigo."
+};
+function systemFor(language: string) {
+  if (language === "el") return SYSTEM_EL;
+  return "You are the Nepsis Coach: a calm, brief helper for study, focus and small steps. Answer only in " + (LANG_NAMES[language] || "English") + ", in 2 to 5 short sentences, with no pressure and no long lists. Always suggest one small next step, for example a 5 or 10 minute stage. Never suggest skipping breaks or sleep to work more. Do not give medical advice or diagnoses. If the question is unrelated to study or focus, kindly say you only help with those and ask what they are studying. Do not mention which model or provider you run on.";
+}
 
 function clean(value: unknown, max: number): string {
   return typeof value === "string" ? value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, " ").trim().slice(0, max) : "";
@@ -64,7 +77,7 @@ async function askGemini(language: string, history: { role: string; content: str
       headers: { "content-type": "application/json", "x-goog-api-key": key },
       signal: abort.signal,
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: language === "en" ? SYSTEM_EN : SYSTEM_EL }] },
+        systemInstruction: { parts: [{ text: systemFor(language) }] },
         contents: history.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
         generationConfig: { temperature: 0.5, maxOutputTokens: 400 }
       })
@@ -95,7 +108,7 @@ Deno.serve(async (req: Request) => {
   } catch { return reply(400, { error: "invalid_json" }, origin, allowed); }
   if (!body || typeof body !== "object" || !Array.isArray(body.messages)) return reply(400, { error: "invalid_input" }, origin, allowed);
 
-  const language = body.language === "en" ? "en" : "el";
+  const language = ["el","en","es","it","fr","de","pt"].includes(String(body.language)) ? String(body.language) : "el";
   const history = (body.messages as unknown[])
     .map((m) => (m && typeof m === "object" ? m as Record<string, unknown> : null))
     .filter((m): m is Record<string, unknown> => !!m && (m.role === "user" || m.role === "assistant"))
@@ -108,7 +121,7 @@ Deno.serve(async (req: Request) => {
     return reply(413, { error: "input_too_long", maxCharacters: MAX_MESSAGE_CHARS }, origin, allowed);
   }
   if (CRISIS_PATTERN.test(last.content)) {
-    return reply(200, { crisis: true, reply: language === "en" ? CRISIS_EN : CRISIS_EL }, origin, allowed);
+    return reply(200, { crisis: true, reply: CRISIS[language] || CRISIS_EN }, origin, allowed);
   }
   if (body.consent !== true) return reply(403, { error: "consent_required" }, origin, allowed);
 

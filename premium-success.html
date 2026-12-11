@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <script>/* nepsisLangBoot */
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
 </script>
 
 <meta charset="UTF-8">
@@ -60,6 +60,7 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/polish.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/calm-sage.css">
+<link rel="stylesheet" href="assets/css/i18n.css"><script src="assets/js/i18n.js"></script>
 </head>
 <body class="wp wp--plus">
 <header class="top">

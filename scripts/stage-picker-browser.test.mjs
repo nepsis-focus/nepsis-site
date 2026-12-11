@@ -45,14 +45,15 @@ try {
   assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
   assert.equal(await page.locator("#stage-5").isVisible(), false, "unselected timer cards should be hidden");
 
-  await page.locator('.lang button[data-lang="en"]').first().click();
+  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('.nepsis-lang-select').first().selectOption('en')]);
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
   assert.equal(await page.locator('#stagePicker .stage-picker__button[aria-pressed="true"]').getAttribute("aria-label"), "25 minutes");
 
   await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#stage-45").isVisible(), true, "direct links to a stage must select that stage");
-  assert.equal(await page.locator('#wcDock [data-key="stages"]').getAttribute("aria-current"), "page");
+  await page.waitForFunction(() => document.querySelector('#wcDock [data-key="stages"]')?.getAttribute("aria-current") === "page", null, { timeout: 10000 });
 
   await openSideMenu(page);
   await page.locator('#wcDock [data-key="progress"]').click();

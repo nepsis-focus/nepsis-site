@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <script>/* nepsisLangBoot */
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
 </script>
 
 <meta charset="UTF-8">
@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/practice.css">
 <link rel="stylesheet" href="assets/css/stage-picker.css">
 <link rel="stylesheet" href="assets/css/pages/reflection.css">
@@ -83,6 +83,8 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/professional.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/calm-sage.css">
+<link rel="stylesheet" href="assets/css/voice-intention.css">
+<link rel="stylesheet" href="assets/css/i18n.css"><script src="assets/js/i18n.js"></script>
 </head>
 <body class="practice-page wp wp--stages">
 
@@ -262,6 +264,21 @@ if ("serviceWorker" in navigator) {
           <span class="pill" data-el="50 λεπτά συγκέντρωσης" data-en="50 minutes of focus">50 λεπτά συγκέντρωσης</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- VOICE INTENTION ENTRY -->
+  <section class="vi-entry-section">
+    <div class="wrap">
+      <button type="button" class="vi-entry" id="voiceIntentionEntry" aria-haspopup="dialog">
+        <span class="vi-entry__arch" aria-hidden="true"><span class="vi-entry__sun"></span><span class="vi-entry__wave"><i></i><i></i><i></i><i></i><i></i></span></span>
+        <span class="vi-entry__copy">
+          <span class="vi-entry__eyebrow" data-el="Πες το, ξεκίνα το" data-en="Say it, start it">Πες το, ξεκίνα το</span>
+          <span class="vi-entry__title" data-el="Ξεκίνα με μία πρόθεση" data-en="Start with one intention">Ξεκίνα με μία πρόθεση</span>
+          <span class="vi-entry__sub" data-el="Πες με φωνή τι θέλεις να τελειώσεις και γιατί. Το Nepsis το βάζει στο χρονόμετρο." data-en="Say out loud what you want to finish, and why. Nepsis puts it on your timer.">Πες με φωνή τι θέλεις να τελειώσεις και γιατί. Το Nepsis το βάζει στο χρονόμετρο.</span>
+        </span>
+        <span class="vi-entry__cta" data-el="Μίλα →" data-en="Speak →">Μίλα →</span>
+      </button>
     </div>
   </section>
 
@@ -453,6 +470,49 @@ if ("serviceWorker" in navigator) {
     <p class="acc-msg" id="accMsg" aria-live="polite"></p>
   </div>
 </div>
+<div class="vi-modal" id="voiceIntentionModal" hidden>
+  <div class="vi-backdrop" data-vi-close></div>
+  <div class="vi-card" role="dialog" aria-modal="true" aria-labelledby="voiceIntentionTitle" aria-describedby="voiceIntentionPrivacy">
+    <button type="button" class="vi-close" id="voiceIntentionClose" aria-label="Κλείσιμο">✕</button>
+    <div class="vi-arch" aria-hidden="true">
+      <span class="vi-arch__sun"></span>
+      <span class="vi-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <span class="vi-eyebrow" data-el="Μία πρόθεση, ένας ρυθμός" data-en="One intention, one rhythm">Μία πρόθεση, ένας ρυθμός</span>
+    <h2 id="voiceIntentionTitle" data-el="Τι θέλεις να τελειώσεις τώρα και γιατί;" data-en="What do you want to finish now, and why?">Τι θέλεις να τελειώσεις τώρα και γιατί;</h2>
+    <p class="vi-status" id="voiceIntentionStatus" role="status" aria-live="polite"></p>
+    <div class="vi-voice-row">
+      <button type="button" class="vi-speak" id="voiceIntentionSpeak" aria-pressed="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect class="vi-mic__capsule" x="18" y="5" width="12" height="22" rx="6"/>
+          <path class="vi-mic__grille" d="M21.5 11h5M21.5 15h5M21.5 19h5"/>
+          <path class="vi-mic__cradle" d="M11 20v3a13 13 0 0 0 26 0v-3"/>
+          <path class="vi-mic__stem" d="M24 36v6M16.5 42.5h15"/>
+          <path class="vi-mic__arc" d="M7.5 14.5a19 19 0 0 0 0 9M40.5 14.5a19 19 0 0 1 0 9"/>
+        </svg>
+        <span data-el="Μίλα" data-en="Speak">Μίλα</span>
+      </button>
+      <span class="vi-live-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <button type="button" class="vi-ghost" id="voiceIntentionStop" hidden><span data-el="Σταμάτα" data-en="Stop">Σταμάτα</span></button>
+      <button type="button" class="vi-ghost" id="voiceIntentionClear"><span data-el="Καθάρισε" data-en="Clear">Καθάρισε</span></button>
+    </div>
+    <label class="vi-label" for="voiceIntentionText" data-el="Η πρόθεσή σου — διόρθωσέ την όπως θες" data-en="Your intention — edit it however you like">Η πρόθεσή σου — διόρθωσέ την όπως θες</label>
+    <textarea class="vi-text" id="voiceIntentionText" rows="3" maxlength="200" autocomplete="off"></textarea>
+    <div class="vi-count"><span id="voiceIntentionCount">0 / 200</span></div>
+    <button type="button" class="vi-ghost vi-ai" id="voiceIntentionAi"><span data-el="Πρότεινέ μου διάρκεια με AI" data-en="Suggest a duration with AI">Πρότεινέ μου διάρκεια με AI</span></button>
+    <p class="vi-ai-result" id="voiceIntentionAiResult" role="status" aria-live="polite" hidden></p>
+    <p class="vi-label" id="voiceIntentionDurationLabel" data-el="Για πόσα λεπτά;" data-en="For how many minutes?">Για πόσα λεπτά;</p>
+    <div class="vi-durations" role="group" aria-labelledby="voiceIntentionDurationLabel">
+      <button type="button" data-voice-duration="5" aria-pressed="false">5′</button>
+      <button type="button" data-voice-duration="10" aria-pressed="false">10′</button>
+      <button type="button" data-voice-duration="25" aria-pressed="true">25′</button>
+      <button type="button" data-voice-duration="45" aria-pressed="false">45′</button>
+      <button type="button" data-voice-duration="60" aria-pressed="false">60′</button>
+    </div>
+    <button type="button" class="vi-start" id="voiceIntentionStart"><span data-el="Ξεκίνα τη συγκέντρωση" data-en="Start focusing">Ξεκίνα τη συγκέντρωση</span></button>
+    <p class="vi-privacy" id="voiceIntentionPrivacy" data-el="Το μικρόφωνο ανοίγει μόνο όταν πατήσεις «Μίλα». Το Nepsis δεν αποθηκεύει ήχο· η μεταγραφή γίνεται από τον browser σου, ο οποίος μπορεί να επεξεργαστεί τον ήχο στις υπηρεσίες του. Μπορείς πάντα να γράψεις αντί να μιλήσεις." data-en="The microphone opens only when you tap “Speak”. Nepsis does not store audio; transcription is done by your browser, which may process the audio through its own services. You can always type instead of speaking.">Το μικρόφωνο ανοίγει μόνο όταν πατήσεις «Μίλα». Το Nepsis δεν αποθηκεύει ήχο· η μεταγραφή γίνεται από τον browser σου, ο οποίος μπορεί να επεξεργαστεί τον ήχο στις υπηρεσίες του. Μπορείς πάντα να γράψεις αντί να μιλήσεις.</p>
+  </div>
+</div>
 <footer>
   <div class="wrap foot">
     <span class="logo" style="font-size:1rem"><span class="dot"></span>Nepsis</span>
@@ -471,6 +531,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/course-focus.js"></script>
 <script src="assets/js/pages/practice-1.js"></script>
 <script src="assets/js/stage-picker.js"></script>
+<script src="assets/js/voice-intention.js"></script>
 <script src="assets/js/coach-core.js"></script>
 <script src="assets/js/pages/custom-stage.js"></script>
 <script src="assets/js/pages/reflection.js"></script>

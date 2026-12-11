@@ -2,32 +2,38 @@
   const LANG_KEY = "nepsis-lang";
   const THEME_KEY = "nepsis-theme";
 
+  const SUPPORTED = ["el", "en", "es", "it", "fr", "de", "pt"];
   function resolveLang() {
     try {
       const query = new URLSearchParams(location.search).get("lang");
-      if (query === "en" || query === "el") return query;
+      if (SUPPORTED.includes(query)) return query;
       const stored = localStorage.getItem(LANG_KEY);
-      if (stored === "en" || stored === "el") return stored;
+      if (SUPPORTED.includes(stored)) return stored;
     } catch (_) {}
-    const browser = (navigator.languages && navigator.languages[0]) || navigator.language || "el";
-    return /^el\b/i.test(browser) ? "el" : "en";
+    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (const pref of prefs) {
+      const base = String(pref || "").toLowerCase().split("-")[0];
+      if (SUPPORTED.includes(base)) return base;
+    }
+    return "en";
   }
 
   function applyPageLanguage(lang) {
-    const next = lang === "en" ? "en" : "el";
+    const next = SUPPORTED.includes(lang) ? lang : "en";
+    const ui = next === "el" ? "el" : "en";
     document.documentElement.lang = next;
     try { localStorage.setItem(LANG_KEY, next); } catch (_) {}
     document.querySelectorAll("[data-el][data-en]").forEach((el) => {
-      const value = next === "en" ? el.dataset.en : el.dataset.el;
+      const value = ui === "en" ? el.dataset.en : el.dataset.el;
       if (value == null) return;
       if (el.innerHTML !== value) el.innerHTML = value;
     });
     document.querySelectorAll("[data-placeholder-el][data-placeholder-en]").forEach((el) => {
-      el.placeholder = next === "en" ? el.dataset.placeholderEn : el.dataset.placeholderEl;
+      el.placeholder = ui === "en" ? el.dataset.placeholderEn : el.dataset.placeholderEl;
     });
     const title = document.querySelector("title");
     if (title && title.dataset.el && title.dataset.en) {
-      document.title = next === "en" ? title.dataset.en : title.dataset.el;
+      document.title = ui === "en" ? title.dataset.en : title.dataset.el;
     }
     document.querySelectorAll("[data-lang]").forEach((button) => {
       button.classList.toggle("active", button.dataset.lang === next);
@@ -36,7 +42,7 @@
   }
 
   function currentLang() {
-    return document.documentElement.lang === "en" ? "en" : "el";
+    return SUPPORTED.includes(document.documentElement.lang) ? document.documentElement.lang : "en";
   }
 
   function forceLightTheme() {

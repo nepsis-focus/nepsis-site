@@ -23,7 +23,7 @@ window.nepsisSupabaseClient = homepageSupabase;
   // signed-in account. Set only from this device's Supabase session, never from another record.
   let activeUserId = null;
   const circumference = 2 * Math.PI * 108;
-  let currentLang = root.lang === "en" ? "en" : "el";
+  let currentLang = ["el","en","es","it","fr","de","pt"].includes(root.lang) ? root.lang : "en";
 
   function setMenu(open) {
     if (!drawer || !menu) return;
@@ -69,11 +69,12 @@ window.nepsisSupabaseClient = homepageSupabase;
   if (homepageSupabase && window.NepsisGoogleAuth) window.NepsisGoogleAuth.watchPopupCompletion(homepageSupabase);
 
   function applyLanguage(lang) {
-    currentLang = lang === "en" ? "en" : "el";
+    currentLang = ["el","en","es","it","fr","de","pt"].includes(lang) ? lang : "en";
     root.lang = currentLang;
+    const uiLang = currentLang === "el" ? "el" : "en";
     try { localStorage.setItem(LANG_KEY, currentLang); } catch (error) {}
     document.querySelectorAll("[data-el]").forEach((node) => {
-      const value = node.dataset[currentLang] || node.dataset.el;
+      const value = node.dataset[uiLang] || node.dataset.el;
       if (value == null) return;
       const rich = node.tagName === "H1" || node.tagName === "H2" || node.tagName === "H3" || node.tagName === "P";
       // Rewriting identical markup still moves the first screen, so leave it alone.
@@ -214,5 +215,5 @@ window.nepsisSupabaseClient = homepageSupabase;
       footerObserver.observe(footer);
     }
   }
-  try { applyLanguage(localStorage.getItem(LANG_KEY) === "en" ? "en" : "el"); } catch (error) { applyLanguage("el"); }
+  try { applyLanguage(localStorage.getItem(LANG_KEY) || "el"); } catch (error) { applyLanguage("el"); }
 })();

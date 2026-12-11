@@ -81,21 +81,22 @@
   }
 
   function applyLang(code) {
-    const lang = code === "en" ? "en" : "el";
+    const lang = ["el","en","es","it","fr","de","pt"].includes(code) ? code : "en";
+    const ui = lang === "el" ? "el" : "en";
     document.documentElement.lang = lang;
     try { localStorage.setItem("nepsis-lang", lang); } catch (_) {}
     document.querySelectorAll("[data-el][data-en]").forEach((el) => {
-      const next = lang === "en" ? el.dataset.en : el.dataset.el;
+      const next = ui === "en" ? el.dataset.en : el.dataset.el;
       if (next != null) el.innerHTML = next;
     });
     document.querySelectorAll("[data-placeholder-el][data-placeholder-en]").forEach((el) => {
-      el.placeholder = lang === "en" ? el.dataset.placeholderEn : el.dataset.placeholderEl;
+      el.placeholder = ui === "en" ? el.dataset.placeholderEn : el.dataset.placeholderEl;
     });
     document.querySelectorAll("[data-lang]").forEach((button) => {
       button.classList.toggle("active", button.dataset.lang === lang);
     });
     const close = drawer && drawer.querySelector(".close, .nepsis-drawer-close");
-    if (close) close.setAttribute("aria-label", lang === "en" ? "Close" : "Κλείσιμο");
+    if (close) close.setAttribute("aria-label", ui === "en" ? "Close" : "Κλείσιμο");
   }
 
   if (drawer) {
@@ -121,7 +122,7 @@
     group.className = "lang drawer-lang";
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", "Language");
-    const current = document.documentElement.lang === "en" ? "en" : "el";
+    const current = document.documentElement.lang === "el" ? "el" : "en";
     [["el", "ΕΛ"], ["en", "EN"]].forEach(([code, label]) => {
       const button = document.createElement("button");
       button.type = "button";

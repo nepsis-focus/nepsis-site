@@ -16,7 +16,8 @@
     el: [{v:"notifications",t:"Ειδοποιήσεις ή κινητό"},{v:"exam_anxiety",t:"Άγχος εξετάσεων"},{v:"starting",t:"Δεν ξέρω από πού να αρχίσω"},{v:"energy",t:"Χαμηλή ενέργεια"},{v:"other",t:"Κάτι άλλο"}],
     en: [{v:"notifications",t:"Notifications or phone"},{v:"exam_anxiety",t:"Exam anxiety"},{v:"starting",t:"I do not know where to start"},{v:"energy",t:"Low energy"},{v:"other",t:"Something else"}]
   };
-  function tr(elText,enText){return lang==="en"?enText:elText;}
+  function uiLang(){return lang==="el"?"el":"en";}
+  function tr(elText,enText){if(lang==="el")return elText;if(lang==="en")return enText;return window.NepsisI18n?window.NepsisI18n.t(enText):enText;}
   function addMessage(text, who) {
     const item=document.createElement("div"); item.className="coach-chat-message "+(who==="user"?"is-user":"is-coach");
     const label=document.createElement("span"); label.className="coach-chat-speaker"; label.textContent=who==="user"?tr("Εσύ","You"):tr("AI Coach","AI Coach");
@@ -32,7 +33,7 @@
     $("coachInput").value="";
     $("coachInput").placeholder=step===1?tr("π.χ. 40","e.g. 40"):tr("Γράψε την απάντησή σου…","Write your answer…");
     $("coachInputLabel").textContent=tr("Η απάντησή σου","Your answer");
-    $("coachInput").setAttribute("aria-label",q[lang][step]);
+    $("coachInput").setAttribute("aria-label",q[uiLang()][step]);
     $("coachInput").setAttribute("maxlength","1000");
     $("coachInput").rows=step===1?1:2;
     $("coachSend").textContent=tr("Συνέχεια","Continue");
@@ -44,17 +45,17 @@
   }
   function renderChoices(){
     const box=$("coachChoices");box.innerHTML="";
-    choices[lang].forEach(item=>{
+    choices[uiLang()].forEach(item=>{
       const button=document.createElement("button");button.type="button";button.className="coach-choice-pill";button.textContent=item.t;
       button.setAttribute("aria-pressed",String(choice===item.v));
       button.addEventListener("click",()=>{choice=item.v;box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));button.setAttribute("aria-pressed","true");$("coachInput").focus({preventScroll:true});});
       box.appendChild(button);
     });
   }
-  function addPrompt(){addMessage(q[lang][step],"coach");showPrompt();}
+  function addPrompt(){addMessage(q[uiLang()][step],"coach");showPrompt();}
   function stopForCrisis(){
     $("coachChatCard").hidden=true;$("coachPlan").hidden=true;$("coachOffTopic").hidden=true;$("coachReflection").hidden=true;
-    $("coachCrisis").hidden=false;$("coachCrisisText").textContent=lang==="en"?CRISIS_EN:CRISIS_EL;
+    $("coachCrisis").hidden=false;$("coachCrisisText").textContent=lang==="el"?CRISIS_EL:(window.NepsisI18n?window.NepsisI18n.t(CRISIS_EN):CRISIS_EN);
   }
   function stopOffTopic(){
     $("coachChatCard").hidden=true;$("coachPlan").hidden=true;$("coachOffTopic").hidden=false;
@@ -165,7 +166,7 @@
       if(!Number.isInteger(value)||value<5||value>180){$("coachStatus").textContent=tr("Γράψε έναν ακέραιο αριθμό από 5 έως 180 λεπτά.","Enter a whole number from 5 to 180 minutes.");return;}
       answers.timeMinutes=value;addMessage(value+" "+tr("λεπτά","minutes"),"user");step=2;addPrompt();return;
     }
-    const selected=choices[lang].find(item=>item.v===choice);
+    const selected=choices[uiLang()].find(item=>item.v===choice);
     if(!selected&&!raw){$("coachStatus").textContent=tr("Διάλεξε μια επιλογή ή γράψε τι σε δυσκολεύει.","Choose an option or describe what is getting in the way.");return;}
     if(!$("coachConsent").checked){$("coachStatus").textContent=tr("Χρειάζεται η συγκατάθεσή σου πριν σταλούν οι απαντήσεις.","Your consent is required before your answers are sent.");return;}
     const nextObstacle=(selected?selected.t:"")+(selected&&raw?" — ":"")+raw;
@@ -174,17 +175,19 @@
     addMessage(answers.obstacle,"user");requestPlan();
   }
   function setLanguage(next){
-    const changed=lang!==(next==="en"?"en":"el");
-    lang=next==="en"?"en":"el";document.documentElement.lang=lang;
+    const supported=["el","en","es","it","fr","de","pt"];
+    const resolved=supported.includes(next)?next:((window.NepsisI18n&&window.NepsisI18n.lang)||"el");
+    const changed=lang!==resolved;
+    lang=resolved;document.documentElement.lang=lang;
     try{localStorage.setItem("nepsis-lang",lang);}catch(e){}
-    document.querySelectorAll("[data-el][data-en]").forEach(el=>{el.textContent=lang==="en"?el.dataset.en:el.dataset.el;});
+    document.querySelectorAll("[data-el][data-en]").forEach(el=>{el.textContent=lang==="el"?el.dataset.el:el.dataset.en;});
     document.querySelectorAll("[data-set-lang]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.setLang===lang));b.classList.toggle("active",b.dataset.setLang===lang);});
-    $("coachInput").placeholder=lang==="en"?"Write your answer…":"Γράψε την απάντησή σου…";
+    $("coachInput").placeholder=tr("Γράψε την απάντησή σου…","Write your answer…");
     renderAccountStatus();
     if(changed&&step<3&&!$("coachChatCard").hidden){$("chatMessages").innerHTML="";addPrompt();}
   }
   // The shared menu's EL/EN buttons change <html lang> without going through this page's own buttons.
-  new MutationObserver(function(){const next=document.documentElement.lang==="en"?"en":"el";if(next!==lang)setLanguage(next);}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  new MutationObserver(function(){const next=document.documentElement.lang;if(next!==lang)setLanguage(next);}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   function initReflection(){
     const params=new URLSearchParams(window.location.search);if(params.get("reflect")!=="1")return;
     $("coachChatCard").hidden=true;$("coachPlan").hidden=true;$("coachReflection").hidden=false;
@@ -197,7 +200,7 @@
     $("coachForm").addEventListener("submit",sendAnswer);
     $("coachAdjustForm").addEventListener("submit",adjustPlan);
     $("coachRestart").addEventListener("click",()=>window.location.href="coach.html");
-    try{const saved=localStorage.getItem("nepsis-lang");if(saved==="en"||document.documentElement.lang==="en")lang="en";}catch(e){}
+    try{const saved=localStorage.getItem("nepsis-lang");if(saved)lang=saved;}catch(e){}
     setLanguage(lang);
     authReady=initAuth();
     initReflection();

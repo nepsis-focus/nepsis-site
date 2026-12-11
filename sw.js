@@ -1,6 +1,6 @@
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v77';
+const CACHE_VERSION = 'nepsis-v79';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -61,6 +61,14 @@ const CORE_ASSETS = [
   asset('assets/js/pwa-install.js'),
   asset('assets/js/aria-lang.js'),
   asset('assets/js/site-preferences.js'),
+  asset('assets/js/i18n.js'),
+  asset('assets/css/i18n.css'),
+  asset('assets/i18n/el-en.json'),
+  asset('assets/i18n/es.json'),
+  asset('assets/i18n/it.json'),
+  asset('assets/i18n/fr.json'),
+  asset('assets/i18n/de.json'),
+  asset('assets/i18n/pt.json'),
   // Ambient soundscapes and the homepage completion chime are generated with Web Audio;
   // cache their code so these local sounds remain available without a network connection.
   asset('assets/js/ambient-sounds.js'),
@@ -93,6 +101,8 @@ const CORE_ASSETS = [
   asset('assets/js/pages/library-1.js'),
   asset('assets/js/pages/diary-1.js'),
   asset('assets/js/pages/practice-1.js'),
+  asset('assets/js/voice-intention.js'),
+  asset('assets/css/voice-intention.css'),
   asset('assets/js/pages/study-support.js'),
   asset('assets/css/pages/study-support.css'),
   asset('assets/js/pages/my-nepsis-1.js'),
