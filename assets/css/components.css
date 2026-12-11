@@ -184,7 +184,7 @@ body.home-page .logo .dot {
   display: inline-block;
   border-radius: 50%;
   background: none;
-  background-image: url("../brand/nepsis-mark.svg");
+  background-image: url("../brand/nepsis-mark.svg?v=2");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;

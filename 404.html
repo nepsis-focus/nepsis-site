@@ -63,12 +63,12 @@ function trailingSlashTarget(pathname, search, hash) {
   ];
   document.write(
     '<base href="' + root + '">' +
-    '<link rel="icon" href="' + root + 'assets/brand/nepsis-mark.svg" type="image/svg+xml">' +
+    '<link rel="icon" href="' + root + 'assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">' +
     files.map(function (file) {
       return '<link rel="stylesheet" href="' + root + file + '">';
     }).join("") +
     '<link rel="manifest" href="' + root + 'manifest.json">' +
-    '<link rel="apple-touch-icon" href="' + root + 'icons/icon-192.png">'
+    '<link rel="apple-touch-icon" href="' + root + 'icons/icon-192.png?v=2">'
   );
 })();
 </script>
