@@ -44,9 +44,11 @@ async function openAccountEntry(page) {
     await welcomeSplash.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
   }
   const headerSignIn = page.locator(".v11-profile, [data-header-signin], #accBtn, #accountBtn");
-  if (await headerSignIn.first().isVisible().catch(() => false)) {
-    await headerSignIn.first().click();
-    return;
+  for (let i = 0; i < await headerSignIn.count(); i++) {
+    if (await headerSignIn.nth(i).isVisible().catch(() => false)) {
+      await headerSignIn.nth(i).click();
+      return;
+    }
   }
   const sideToggle = page.locator(".np-menu-toggle").first();
   if (await sideToggle.isVisible().catch(() => false)) {
