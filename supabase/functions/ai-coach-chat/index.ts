@@ -69,7 +69,7 @@ async function digest(secret: string, value: string) {
 async function askGemini(language: string, history: { role: string; content: string }[]) {
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("provider_not_configured");
-  const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+  const model = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
   const abort = new AbortController(), timeout = setTimeout(() => abort.abort(), 20000);
   try {
     const result = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {

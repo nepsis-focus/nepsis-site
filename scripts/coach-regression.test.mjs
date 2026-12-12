@@ -54,6 +54,9 @@ test("client code contains no Gemini provider key or endpoint", () => {
   assert.ok(edge.includes("const PROVIDERS"));
   assert.ok(edge.includes('Deno.env.get("AI_PROVIDER") || "gemini"'));
   assert.ok(!edge.toLowerCase().includes("grok"));
+  // gemini-3.5-flash-lite rejects thinkingBudget 0 with HTTP 400; intention fell back.
+  assert.ok(!edge.includes("thinkingBudget:"));
+  assert.ok(edge.includes('"gemini-3.5-flash-lite"'));
 });
 
 test("the server enforces 1000 characters and per-IP rate limiting", () => {
