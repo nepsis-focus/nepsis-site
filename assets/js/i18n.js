@@ -136,34 +136,74 @@
   }
 
   function buildSelector() {
-    var groups = document.querySelectorAll(".home-nav__lang,.language-switch,.lang,.drawer-lang");
-    var made = false;
+    // One language button only (the first group in the header); any other
+    // legacy EL/EN groups (e.g. inside the old drawer) are removed so the
+    // header never shows two language boxes. Tapping it opens our own
+    // sheet with native language names — never the native dropdown.
+    var groups = document.querySelectorAll(".home-nav__lang,.language-switch,.lang,.drawer-lang,.coach-lang");
+    var host = null;
     groups.forEach(function (group) {
-      if (group.querySelector(".nepsis-lang-select")) { made = true; return; }
-      var select = document.createElement("select");
-      select.className = "nepsis-lang-select";
-      select.setAttribute("aria-label", "Language");
-      LANGS.forEach(function (code) {
-        var opt = document.createElement("option");
-        opt.value = code;
-        opt.textContent = LABELS[code];
-        if (code === lang) opt.selected = true;
-        select.appendChild(opt);
-      });
-      select.addEventListener("change", function () { setLang(select.value); });
-      group.innerHTML = "";
-      group.appendChild(select);
-      made = true;
+      if (!host && !group.closest("#drawer,.drawer")) host = group;
+      else if (group !== host) group.remove();
     });
-    if (!made) {
-      var header = document.querySelector(".site-header__actions,header .actions,header");
-      if (header) {
-        var wrap = document.createElement("div");
-        wrap.className = "language-switch";
-        header.appendChild(wrap);
-        buildSelector();
+    if (!host) {
+      var header = document.querySelector("header .top-actions,header .head-right,header .headright,header .controls,header .top-actions,header .site-header__actions,header .coach-controls,header .top-in,header .top,header");
+      if (!header) return;
+      host = document.createElement("div");
+      host.className = "language-switch";
+      header.appendChild(host);
+    }
+    if (host.querySelector(".nepsis-lang-btn")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nepsis-lang-select nepsis-lang-btn";
+    btn.setAttribute("aria-label", "Language");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = "<span>" + LABELS[lang] + '</span><span aria-hidden="true">\u2304</span>';
+    host.innerHTML = "";
+    host.appendChild(btn);
+
+    var bg = document.createElement("div");
+    bg.className = "nepsis-lang-bg";
+    bg.hidden = true;
+    var sheet = document.createElement("div");
+    sheet.className = "nepsis-lang-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-label", "Language");
+    sheet.hidden = true;
+    sheet.innerHTML = '<div class="nepsis-lang-sheet__head"><strong>Language</strong>' +
+      '<button type="button" class="nepsis-lang-close" aria-label="Close">\u2715</button></div>' +
+      '<div class="nepsis-lang-list">' + LANGS.map(function (code) {
+        return '<button type="button" class="nepsis-lang-option' + (code === lang ? " is-current" : "") +
+          '" data-lang-option="' + code + '" lang="' + code + '"><span>' + LABELS[code] + "</span>" +
+          (code === lang ? '<span aria-hidden="true">\u2713</span>' : "") + "</button>";
+      }).join("") + "</div>";
+    document.body.append(bg, sheet);
+    function setOpen(open) {
+      sheet.hidden = !open;
+      bg.hidden = !open;
+      requestAnimationFrame(function () {
+        sheet.classList.toggle("open", open);
+        bg.classList.toggle("open", open);
+      });
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        var cur = sheet.querySelector(".is-current");
+        if (cur) cur.focus();
       }
     }
+    btn.addEventListener("click", function () { setOpen(sheet.hidden); });
+    bg.addEventListener("click", function () { setOpen(false); });
+    sheet.querySelector(".nepsis-lang-close").addEventListener("click", function () { setOpen(false); btn.focus(); });
+    sheet.querySelectorAll("[data-lang-option]").forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        setLang(opt.dataset.langOption);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !sheet.hidden) setOpen(false);
+    });
   }
 
   // Intercept legacy EL/EN toggle clicks so they route through the same store.
@@ -179,7 +219,7 @@
 
   function init() {
     buildSelector();
-    if (lang === "el" || lang === "en") { readyResolve(lang); return; }
+    if (lang === "el" || lang === "en") { applyAll(); readyResolve(lang); return; }
     var base = basePath();
     Promise.all([
       fetch(base + "assets/i18n/" + lang + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),

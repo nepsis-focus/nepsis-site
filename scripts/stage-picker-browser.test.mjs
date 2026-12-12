@@ -44,7 +44,7 @@ try {
   assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
   assert.equal(await page.locator("#stage-5").isVisible(), false, "unselected timer cards should be hidden");
 
-  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('.nepsis-lang-select').first().selectOption('en')]);
+  await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
   await page.waitForFunction(() => document.documentElement.lang === "en");
   await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
   assert.equal(await page.locator('#stagePicker .stage-picker__button[aria-pressed="true"]').getAttribute("aria-label"), "25 minutes");
