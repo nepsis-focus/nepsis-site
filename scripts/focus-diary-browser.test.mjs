@@ -49,7 +49,7 @@ try {
     return Boolean(
       await cache.match(new URL("assets/css/theme.css", location.href)) &&
       await cache.match(new URL("desktop/ui/fonts/nunito.woff2", location.href)) &&
-      await cache.match(new URL("assets/js/ambient-sounds.js", location.href)) &&
+      await cache.match(new URL("assets/js/ambient-sounds.js", location.href))
     );
   }, { timeout: 20000 });
   const installPrompt = page.locator(".np-install-prompt");
