@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const intention = "Focus intention browser check 7F3A";
 const reflection = "Focus reflection browser check 9B2C";
 const existingTitle = "Existing diary entry preservation check";
@@ -43,7 +43,7 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v79");
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v80");
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(

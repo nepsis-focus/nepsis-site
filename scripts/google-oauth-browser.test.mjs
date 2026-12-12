@@ -64,7 +64,7 @@ async function openAccountEntry(page) {
   await drawerSignIn.first().click();
 }
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
 try {
   await mkdir(artifacts, { recursive: true });

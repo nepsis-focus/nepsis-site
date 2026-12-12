@@ -7,7 +7,7 @@ const LANGS = ["es", "it", "fr", "de", "pt"];
 
 // Dictionary completeness: every English source string in data-en attributes
 // must exist in every language dictionary.
-const pages = ["index", "practice", "coach", "premium", "privacy", "terms", "community", "exams", "library", "diary", "my-nepsis", "about", "how", "faq", "desktop", "break", "reset", "404", "premium-success", "community-rules", "research"];
+const pages = ["index", "practice", "coach", "premium", "privacy", "terms", "community", "exams", "library", "diary", "my-nepsis", "about", "how", "faq", "desktop", "break", "reset", "404", "premium-success", "community-rules", "research", "contact"];
 const sourceKeys = new Set();
 for (const page of pages) {
   const html = await readFile(new URL("../" + page + ".html", import.meta.url), "utf8");
