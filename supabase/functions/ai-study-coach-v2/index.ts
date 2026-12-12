@@ -94,17 +94,18 @@ function firstSentence(value: unknown, fallback: string) {
   const parts = text.match(/[^.!?。！？]+[.!?。！？]?/g) || [];
   return (parts[0] || fallback).trim();
 }
+// No thinkingConfig: gemini-3.5-flash-lite rejects thinkingBudget 0 with HTTP 400.
 async function geminiAdapter(prompt: string) {
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("provider_not_configured");
-  const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+  const model = Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite";
   const abort = new AbortController(), timeout = setTimeout(() => abort.abort(), 20000);
   try {
     const result = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": key },
       signal: abort.signal,
-      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.25, maxOutputTokens: 2048, responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } } })
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.25, maxOutputTokens: 2048, responseMimeType: "application/json" } })
     });
     if (!result.ok) throw new Error("gemini_http_" + result.status);
     const raw = await result.json();
