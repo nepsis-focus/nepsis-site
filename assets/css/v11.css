@@ -427,3 +427,29 @@ body.v11 #top .wh-cta .wh-btn{border:0!important;box-shadow:0 14px 30px rgba(216
 body.v11 #top .wh-cta .wh-btn--ghost{border:1px solid var(--v11-line)!important;box-shadow:none!important;background:rgba(255,255,255,.85)!important}
 body.v11.zen-active #stageGrid>.stage.is-running .ring .time{font-size:clamp(60px,13vw,104px)!important;padding-inline:0!important}
 body.v11.zen-active #stageGrid>.stage.is-running .ring{width:auto!important;max-width:100%}
+
+/* ===== Health-check fixes 2026-12-12 ===== */
+/* body.v11>*{position:relative} was overriding fixed modals (voice dialog
+   opened at page bottom, close unreachable). Restore fixed layers. */
+body.v11>.vi-modal{position:fixed!important;inset:0;z-index:1200}
+body.v11>.drawer,body.v11>nav.drawer{position:fixed!important;z-index:1100}
+body.v11>.scrim{position:fixed!important;z-index:1090}
+body.v11>.acc-modal{position:fixed!important;z-index:1200}
+body.v11>.acc-scrim{position:fixed!important;z-index:1190}
+body.v11>.nepsis-lang-bg{position:fixed!important;z-index:96}
+body.v11>.nepsis-lang-sheet{position:fixed!important;z-index:97;max-height:min(72dvh,360px);overflow-y:auto}
+.vi-close{pointer-events:auto!important;z-index:10!important}
+/* Timer stage: never collapse into a narrow vertical strip (user screenshot).
+   Force full-width selected card regardless of legacy 5-column grid/cache. */
+body.v11 #stageGrid.stages{display:block!important;width:100%;max-width:100%;box-sizing:border-box;scroll-margin-top:120px}
+body.v11 #stageGrid .stage.is-selected{display:flex!important;flex-direction:column;width:min(100%,640px)!important;max-width:100%!important;min-width:min(100%,300px);margin:26px auto 0!important;box-sizing:border-box}
+body.v11 #stageGrid .stage.is-selected h3,body.v11 #stageGrid .stage.is-selected .desc{white-space:normal!important;overflow-wrap:break-word;word-break:normal;max-width:100%}
+body.v11 #stageGrid .stage.is-selected .ring{width:min(100%,320px)!important;height:auto!important;max-width:100%;margin-inline:auto}
+body.v11 #stageGrid .stage.is-selected .time{white-space:nowrap}
+/* Home hero without the removed five-minute element: single calm column. */
+body.v11 .wh-hero__grid{grid-template-columns:minmax(0,780px)!important;justify-content:center}
+body.v11 .wh-hero h1{overflow-wrap:normal!important;word-break:normal}
+@media(max-width:560px){body.v11 .wh-hero h1{font-size:clamp(34px,9.4vw,44px)!important}}
+/* Footer readable on every page, clear of the bottom pill. */
+body.v11 footer{color:var(--v11-ink);padding-bottom:110px}
+body.v11 footer .logo,body.v11 footer .wordmark{color:var(--v11-ink)}
