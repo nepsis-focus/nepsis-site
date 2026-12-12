@@ -64,6 +64,8 @@ try {
           return Math.max(0, Math.min(r.right, touch.right) - Math.max(r.left, touch.left)) === 0 ||
                  Math.max(0, Math.min(r.bottom, touch.bottom) - Math.max(r.top, touch.top)) === 0; });
     }), true, "footer overlap");
+    assert.equal(await page.locator(".mini-timer").count(), 0, "home five-minute element removed");
+    assert.doesNotMatch(await page.locator(".wh-hero").innerText(), /SHORT FOCUS SESSION|See what is inside|ΜΙΚΡΗ ΣΥΝΕΔΡΙΑ|Δες τι περιλαμβάνει/);
     // Top profile opens the sign-in modal (home) instead of leaving the page.
     const profile = page.locator(".v11-profile").first();
     if (await profile.isVisible().catch(() => false)) {
@@ -99,6 +101,23 @@ try {
       return pos === "static" && pill !== "none";
     }), true, "zen overlay still present");
     assert.equal(await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth)), 0);
+    // Health-check regressions: stage card never a narrow vertical strip,
+    // voice dialog is a fixed modal whose ✕ really closes it.
+    assert.ok(await page.evaluate(() =>
+      document.querySelector(".stage.is-selected").getBoundingClientRect().width >= Math.min(560, innerWidth - 40)),
+      "stage card collapsed into a strip");
+    await page.locator("#voiceIntentionEntry").scrollIntoViewIfNeeded();
+    await page.locator("#voiceIntentionEntry").click();
+    await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => {
+      const m = document.querySelector("#voiceIntentionModal");
+      const r = m.getBoundingClientRect();
+      return getComputedStyle(m).position === "fixed" && r.top === 0 && r.height >= innerHeight - 2;
+    }), true, "voice modal not fixed to viewport");
+    await page.locator("#voiceIntentionClose").click();
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() =>
+      document.querySelector("#voiceIntentionModal").hidden), true, "voice modal ✕ did not close");
 
     await page.goto(base + "/library.html", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".v11-folder");

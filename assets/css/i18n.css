@@ -27,7 +27,7 @@ body .nepsis-lang-bg{position:fixed!important;inset:0;z-index:96;background:tran
 .nepsis-lang-bg.open{opacity:1;pointer-events:auto}
 body .nepsis-lang-sheet{position:fixed!important;z-index:97;width:184px;max-width:calc(100vw - 16px);box-sizing:border-box;background:rgba(255,252,246,.98);border:1px solid rgba(46,74,59,.14);border-radius:18px;padding:6px;box-shadow:0 18px 44px rgba(60,32,10,.22);opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .18s,transform .18s;font-family:"Comfortaa",ui-rounded,system-ui,sans-serif}
 .nepsis-lang-sheet.open{opacity:1;pointer-events:auto;transform:translateY(0)}
-.nepsis-lang-list{display:grid;gap:2px}
+.nepsis-lang-list{display:grid;gap:2px;max-height:min(68dvh,340px);overflow-y:auto}
 .nepsis-lang-option{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:14px;color:#1B2620;background:transparent;border:0;border-radius:12px;padding:9px 12px;cursor:pointer;text-align:left}
 .nepsis-lang-option:hover,.nepsis-lang-option:focus-visible{background:rgba(242,198,160,.35);outline:none}
 .nepsis-lang-option.is-current{background:linear-gradient(150deg,#FFF3E2,#FBD9B4);color:#2E4A3B}

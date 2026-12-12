@@ -49,12 +49,40 @@
     }
     return dict[en] || en;
   }
+  var PATTERNS = [
+    [/^(\d+) από (\d+) συνήθειες ολοκληρωμένες σήμερα\.$/, "$1 of $2 habits completed today."],
+    [/^Επίπεδο (\d+)$/, "Level $1"],
+    [/^(\d+) \/ (\d+) λεπτά$/, "$1 / $2 minutes"],
+    [/^(\d+) \/ (\d+) ημέρες$/, "$1 / $2 days"],
+    [/^Στόχος: ολοκλήρωσε στάδιο (\d+) λεπτών ή περισσότερο σήμερα\.$/, "Goal: complete a stage of $1 minutes or more today."],
+    [/^Στόχος: εξάσκηση σε (\d+) διαφορετικές ημέρες\.$/, "Goal: practise on $1 different days."],
+    [/^Στόχος: εξασκήσου σε (\d+) διαφορετικές ημέρες αυτόν τον μήνα\.$/, "Goal: practise on $1 different days this month."],
+    [/^Οι στόχοι προσαρμόζονται στο επίπεδό σου · Επίπεδο (\d+)$/, "Goals adapt to your level · Level $1"],
+    [/^Σε σχέση με τις ίδιες ημέρες της προηγούμενης εβδομάδας: ([+-]?\d+) λεπτά · ίδιος χρόνος\.$/, "Compared with the same days last week: $1 minutes · same time."],
+    [/^Σε σχέση με τις ίδιες ημέρες της προηγούμενης εβδομάδας: ([+-]?\d+) λεπτά\.$/, "Compared with the same days last week: $1 minutes."],
+    [/^Σε σχέση με τις ίδιες ημέρες του προηγούμενου μήνα: ([+-]?\d+) λεπτά\.$/, "Compared with the same days last month: $1 minutes."]
+  ];
+  var MONTHS = { "Ιανουάριος":"January","Φεβρουάριος":"February","Μάρτιος":"March","Απρίλιος":"April","Μάιος":"May","Ιούνιος":"June","Ιούλιος":"July","Αύγουστος":"August","Σεπτέμβριος":"September","Οκτώβριος":"October","Νοέμβριος":"November","Δεκέμβριος":"December",
+    "Ιαν":"Jan","Φεβ":"Feb","Μαρ":"Mar","Απρ":"Apr","Μαΐ":"May","Ιουν":"Jun","Ιουλ":"Jul","Αυγ":"Aug","Σεπ":"Sep","Οκτ":"Oct","Νοε":"Nov","Δεκ":"Dec" };
+  function bridgeString(trimmed) {
+    if (elEn && elEn[trimmed]) return elEn[trimmed];
+    for (var i = 0; i < PATTERNS.length; i++) {
+      if (PATTERNS[i][0].test(trimmed)) return trimmed.replace(PATTERNS[i][0], PATTERNS[i][1]);
+    }
+    var m = trimmed.match(/^(.+?) (\d{4})$/);
+    if (m && MONTHS[m[1]]) return MONTHS[m[1]] + " " + m[2];
+    m = trimmed.match(/^(\d+) (\S+) – (\d+) (\S+)$/);
+    if (m && MONTHS[m[2]] && MONTHS[m[4]]) return m[1] + " " + MONTHS[m[2]] + " – " + m[3] + " " + MONTHS[m[4]];
+    return null;
+  }
   function translateString(s) {
-    if (!dict || lang === "el" || lang === "en" || !s) return s;
+    if (lang === "el" || !s) return s;
     var trimmed = s.trim();
     if (!trimmed) return s;
-    var hit = dict[trimmed];
-    if (!hit && elEn && elEn[trimmed]) hit = dict[elEn[trimmed]];
+    var en = bridgeString(trimmed);
+    if (lang === "en") return en ? s.replace(trimmed, en) : s;
+    if (!dict) return s;
+    var hit = dict[trimmed] || (en && dict[en]) || en;
     if (!hit) return s;
     return s.replace(trimmed, hit);
   }
@@ -101,7 +129,7 @@
     if (root.nodeType !== 1) return;
     translateElement(root);
     root.querySelectorAll("[data-en],[data-placeholder-en],[data-aria-en]").forEach(translateElement);
-    if (lang !== "el" && lang !== "en") {
+    if (lang !== "el") {
       var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       var nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -226,10 +254,10 @@
 
   function init() {
     buildSelector();
-    if (lang === "el" || lang === "en") { applyAll(); readyResolve(lang); return; }
+    if (lang === "el") { applyAll(); readyResolve(lang); return; }
     var base = basePath();
     Promise.all([
-      fetch(base + "assets/i18n/" + lang + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      lang === "en" ? Promise.resolve({}) : fetch(base + "assets/i18n/" + lang + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
       fetch(base + "assets/i18n/el-en.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (parts) {
       dict = parts[0] || {};

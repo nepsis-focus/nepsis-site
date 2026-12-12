@@ -168,7 +168,7 @@
       var st = document.createElement("div");
       st.className = "v11-stickers";
       st.setAttribute("aria-hidden", "true");
-      [t("μία πρόθεση", "one intention"), t("πέντε λεπτά", "five minutes"),
+      [t("μία πρόθεση", "one intention"), t("ήρεμος ρυθμός", "a calm rhythm"),
        t("χωρίς scroll", "no scroll")].forEach(function (w) {
         var s = document.createElement("span");
         s.className = "v11-sticker"; s.textContent = w; st.appendChild(s);
