@@ -1,3 +1,4 @@
+// Nepsis AI study coach: intention, plan and fallback replies in the user's language.
 const FOCUS = [5, 10, 25, 45, 60];
 const MAX_BODY = 8000;
 const MAX_INPUT_CHARS = 1000;
