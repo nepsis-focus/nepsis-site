@@ -377,7 +377,7 @@
     el.setAttribute("aria-label", text);
     text.split("").forEach(function (ch, i) {
       const strip = el._odo.strips[i];
-      if (strip) strip.style.transform = "translateY(-" + ch + "em)";
+      if (strip) strip.style.transform = "translateY(-" + (Number(ch) * 1.12) + "em)";
     });
   }
 
@@ -758,7 +758,7 @@
       updateTabTitle();
       startTicker(state);
       draw(state);
-      revealRunningTimer(state);
+      // Timer stays where it is: no scroll jump, no zen overlay.
       state.el.querySelector("[data-msg]").textContent = "";
       if (state.left === 0) {
         state.busy = false;
@@ -1335,7 +1335,7 @@
           joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
           startTicker(state);
-          revealRunningTimer(state);
+          // Timer stays where it is: no scroll jump, no zen overlay.
         } else {
           stopTimerLocally(state);
         }

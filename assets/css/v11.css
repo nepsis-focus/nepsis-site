@@ -69,7 +69,7 @@ body.v11 .nepsis-lang-select,body.v11 .coach-lang select{
   background:rgba(255,255,255,.75); border:1px solid var(--v11-line);
   border-radius:999px; padding:9px 30px 9px 14px; max-width:150px; cursor:pointer;
 }
-body.v11 .lang button,body.v11 .coach-lang button{display:none}
+body.v11 .lang button:not(.nepsis-lang-btn),body.v11 .coach-lang button:not(.nepsis-lang-btn){display:none}
 body.v11 #accBtn,body.v11 #accountBtn,body.v11 .acc-btn,body.v11 .account-btn,
 body.v11 .v11-profile{
   display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:13px;
@@ -358,3 +358,72 @@ body.v11 #accBtn,body.v11 #accountBtn,body.v11 .acc-btn,body.v11 .account-btn{ba
 body.v11.home-sage .wh-hero,body.v11 .wh-hero{background:transparent!important}
 body.v11 .mini-timer{transform:none!important}
 @media(max-width:560px){.v11-pill a,.v11-pill button{padding:9px 9px;font-size:11.5px}}
+
+/* ===== Live regression fixes (user screenshots) ===== */
+/* Nothing overlaps: footer links and Get in touch get their own rows. */
+body.v11 footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;box-sizing:border-box;max-width:100%}
+body.v11 footer>*{min-width:0;max-width:100%}
+body.v11 footer .v11-touch{flex:0 0 auto;order:99;margin:6px 0 2px;clear:both}
+body.v11 footer a{text-decoration:none}
+/* Hero CTAs: clean pills, no underline-like border/shadow line. */
+body.v11 .wh-cta .wh-btn,body.v11 .wh-btn{text-decoration:none!important;border-bottom:0!important;box-shadow:0 14px 30px rgba(216,98,42,.20)!important}
+body.v11 .wh-cta .wh-btn--ghost{background:rgba(255,255,255,.85)!important;color:var(--v11-sage)!important;border:1px solid var(--v11-line)!important;box-shadow:none!important}
+/* Home: old sticker/tag/ticker gone, mini timer is a clean V11 card. */
+body.v11 .home-sage-burst,body.v11 .home-sage-tag,body.v11 .home-sage-ticker{display:none!important}
+body.v11 .mini-timer{box-sizing:border-box;padding:30px 26px 28px;text-align:center}
+body.v11 .mini-timer__top{flex-direction:column;gap:14px;align-items:center}
+body.v11 .mini-timer__eyebrow{letter-spacing:.18em;font-weight:700;color:var(--v11-sage)}
+body.v11 .mini-timer__presets{display:flex;gap:8px;justify-content:center}
+body.v11 .mini-timer__preset{font:inherit;font-weight:700;border:1px solid rgba(46,74,59,.2);background:rgba(255,255,255,.8);border-radius:999px;padding:9px 18px;cursor:pointer}
+body.v11 .mini-timer__preset.is-active{background:var(--v11-sage);color:#FFF8EC;border-color:var(--v11-sage)}
+body.v11 .mini-timer__main{flex-direction:column;gap:10px;align-items:center;margin-top:8px}
+body.v11 .mini-timer__dial{width:auto;height:auto;flex:none}
+body.v11 .mini-timer__time{position:static;transform:none;display:block;line-height:1.15;padding:.06em 0;font-variant-numeric:tabular-nums;color:var(--v11-ink)}
+body.v11 .mini-timer__actions{align-items:center;width:100%}
+body.v11 .mini-timer__start{font:inherit;font-weight:700;background:var(--v11-ember);color:#fff;border:0;border-radius:999px;padding:15px 42px;cursor:pointer;box-shadow:0 14px 30px rgba(216,98,42,.28)}
+body.v11 .mini-timer__message{color:var(--v11-sage);font-weight:600;text-align:center;margin:4px 0 0}
+/* Contact: no cut-off text on the right, email is a styled pill. */
+.v11-contact{box-sizing:border-box;width:100%}
+.v11-contact>*{min-width:0}
+.v11-contact h1,.v11-contact .lead{overflow-wrap:break-word;max-width:100%}
+.v11-contact .lead a[href^="mailto:"]{display:inline-block;max-width:100%;overflow-wrap:anywhere;color:var(--v11-sage);font-weight:700;text-decoration:none;background:rgba(255,255,255,.8);border:1px solid var(--v11-line);border-radius:999px;padding:10px 18px}
+.v11-reason{width:100%;box-sizing:border-box;min-width:0}
+.v11-reason>span{min-width:0;overflow-wrap:break-word}
+.v11-form{min-width:0;box-sizing:border-box}
+/* Timer numbers: rolling digits with room to breathe, no mask clipping. */
+body.v11 .stages .stage .ring{overflow:visible;max-width:100%}
+body.v11 .stages .stage .ring svg{display:none!important}
+body.v11 .stages .stage .time{-webkit-mask-image:none!important;mask-image:none!important;padding:.08em 0!important;font-size:clamp(60px,13vw,104px)!important;line-height:1.12!important;overflow:visible;max-width:100%}
+body.v11 .stages .stage .time .odo-digit{display:inline-block;width:.64em;height:1.12em;overflow:hidden;vertical-align:top}
+body.v11 .stages .stage .time .odo-strip{display:flex;flex-direction:column}
+body.v11 .stages .stage .time .odo-strip>span{display:block;height:1.12em;line-height:1.12;text-align:center}
+body.v11 .stages .stage .time .odo-colon{display:inline-block;width:.3em;height:1.12em;line-height:1.12;text-align:center}
+/* No zen overlay: running timer stays in place, page stays as it was. */
+body.v11.zen-active{overflow:visible!important;overflow-x:clip!important}
+body.v11.zen-active .v11-pill{display:flex!important}
+body.v11.zen-active header,body.v11.zen-active footer,body.v11.zen-active .hero,
+body.v11.zen-active .home-discovery,body.v11.zen-active .knowledge-note,body.v11.zen-active .stage-note,
+body.v11.zen-active section.block>.wrap>*:not(#stageGrid){opacity:1!important;pointer-events:auto!important}
+body.v11.zen-active #stageGrid{position:static!important;inset:auto!important}
+body.v11.zen-active #stageGrid>.stage.is-running{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;height:auto!important;transform:none!important;width:auto!important;max-width:640px!important;margin:26px auto 0!important;overflow:visible!important;display:block!important;box-shadow:none!important}
+body.v11.zen-active .stage.is-selected .desc,body.v11.zen-active .stage.is-selected .top,
+body.v11.zen-active .stage.is-selected h3{display:block!important}
+body.v11.zen-active .stage-picker-shell,body.v11.zen-active .vi-entry-section{opacity:1!important;pointer-events:auto!important}
+/* General overflow guard */
+body.v11 main,body.v11 section,body.v11 .wrap{max-width:100%;box-sizing:border-box}
+body.v11 .stage-picker-shell{max-width:100%;overflow-x:auto}
+
+body.v11 .wh-cta .wh-btn:not(.wh-btn--ghost){border:0!important}
+body.v11 main.v11-contact{max-width:1080px;margin:auto}
+body.v11 button[data-lang]{display:none!important}
+body.v11 .wh-hero h1{font-size:clamp(38px,10.5vw,72px)!important;overflow-wrap:break-word;max-width:100%}
+@media(min-width:821px){body.v11 .wh-hero h1{font-size:clamp(52px,5.2vw,76px)!important}}
+body.v11 #stageGrid .stage .ring .time{font-size:clamp(60px,13vw,104px)!important;padding-inline:0!important}
+body.v11 header,body.v11 .site-header,body.v11 .coach-header{background:rgba(255,249,240,.94)!important}
+body.v11 svg{max-width:100%}
+body.v11 footer .v11-touch{color:var(--v11-sage)!important;background:#FFF9F0}
+body.v11 .mini-timer{padding-top:56px}
+body.v11 #top .wh-cta .wh-btn{border:0!important;box-shadow:0 14px 30px rgba(216,98,42,.22)!important;text-decoration:none!important}
+body.v11 #top .wh-cta .wh-btn--ghost{border:1px solid var(--v11-line)!important;box-shadow:none!important;background:rgba(255,255,255,.85)!important}
+body.v11.zen-active #stageGrid>.stage.is-running .ring .time{font-size:clamp(60px,13vw,104px)!important;padding-inline:0!important}
+body.v11.zen-active #stageGrid>.stage.is-running .ring{width:auto!important;max-width:100%}

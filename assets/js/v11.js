@@ -26,22 +26,7 @@
       logo.appendChild(s);
     }
   });
-  // Coach page keeps its own EL/EN buttons; give it the same 7-language select.
-  var coachLang = document.querySelector(".coach-lang");
-  if (coachLang && window.NepsisI18n && !coachLang.querySelector("select")) {
-    var sel = document.createElement("select");
-    sel.className = "nepsis-lang-select";
-    sel.setAttribute("aria-label", "Language");
-    window.NepsisI18n.langs.forEach(function (code) {
-      var o = document.createElement("option");
-      o.value = code; o.textContent = window.NepsisI18n.labels[code];
-      if (code === lang) o.selected = true;
-      sel.appendChild(o);
-    });
-    sel.addEventListener("change", function () { window.NepsisI18n.setLang(sel.value); });
-    coachLang.innerHTML = "";
-    coachLang.appendChild(sel);
-  }
+  // Language button + sheet are built by i18n.js (one box, native names).
   var header = document.querySelector("header");
   var visibleProfile = header && header.querySelector("#accBtn:not([hidden]),#accountBtn,.account-btn");
   if (header && !visibleProfile && !header.querySelector(".v11-profile")) {
@@ -129,10 +114,10 @@
 
   function setMenu(open) {
     sheet.hidden = !open;
-    requestAnimationFrame(function () {
-      sheet.classList.toggle("open", open);
-      bg.classList.toggle("open", open);
-    });
+    // Synchronous open: the sheet content is visible immediately, never an
+    // empty shell waiting on an animation frame.
+    sheet.classList.toggle("open", open);
+    bg.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
     if (open) { var f = sheet.querySelector(".v11-menuitem"); if (f) f.focus(); }
   }

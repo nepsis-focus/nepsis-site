@@ -53,7 +53,7 @@
       : state === "paused" ? copy[language()].paused
       : copy[language()].ready;
     message.classList.toggle("is-complete", state === "complete");
-    document.body.classList.toggle("hero-focus-active", state === "running" || state === "paused");
+    document.body.classList.remove("hero-focus-active");
     presets.forEach((button) => {
       const active = Number(button.dataset.minutes) === selectedMinutes;
       button.classList.toggle("is-active", active);

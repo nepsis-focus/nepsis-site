@@ -41,6 +41,29 @@ try {
       assert.ok(menuHrefs.some(h => h.includes(needed)), "menu missing " + needed);
     }
     await page.keyboard.press("Escape");
+    // Regressions: one language box + custom sheet, no old sticker/Zen card,
+    // clean CTA (no underline line), footer links never overlap Get in touch.
+    assert.equal(await page.locator(".nepsis-lang-btn").count(), 1);
+    assert.equal(await page.locator("select.nepsis-lang-select").count(), 0);
+    await page.locator(".nepsis-lang-btn").click();
+    await page.waitForSelector(".nepsis-lang-sheet.open");
+    assert.match(await page.locator(".nepsis-lang-sheet").innerText(), /English/);
+    assert.match(await page.locator(".nepsis-lang-sheet").innerText(), /Ελληνικά/);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".home-sage-burst,.home-sage-tag").count(), 0);
+    assert.doesNotMatch(await page.locator(".wh-hero").innerText(), /Zen Mode/);
+    assert.equal(await page.evaluate(() => {
+      const a = document.querySelector(".wh-cta .wh-btn");
+      const cs = getComputedStyle(a);
+      return cs.textDecorationLine === "none" && !cs.boxShadow.includes("5px 5px 0px");
+    }), true);
+    assert.equal(await page.evaluate(() => {
+      const touch = document.querySelector(".v11-touch").getBoundingClientRect();
+      return [...document.querySelectorAll("footer a")].filter(a => !a.classList.contains("v11-touch"))
+        .every(a => { const r = a.getBoundingClientRect();
+          return Math.max(0, Math.min(r.right, touch.right) - Math.max(r.left, touch.left)) === 0 ||
+                 Math.max(0, Math.min(r.bottom, touch.bottom) - Math.max(r.top, touch.top)) === 0; });
+    }), true, "footer overlap");
     // Top profile opens the sign-in modal (home) instead of leaving the page.
     const profile = page.locator(".v11-profile").first();
     if (await profile.isVisible().catch(() => false)) {
@@ -56,6 +79,25 @@ try {
     assert.equal(await page.locator(".stage-picker__button").count(), 5);
     assert.equal(await page.evaluate(() =>
       getComputedStyle(document.querySelector(".stage.is-selected .ring svg")).display), "none");
+    // Rolling digits are not clipped: no mask, digit window taller than 1em.
+    assert.equal(await page.evaluate(() => {
+      const time = document.querySelector(".stage.is-selected .time");
+      const digit = time.querySelector(".odo-digit");
+      const cs = getComputedStyle(time);
+      return (cs.maskImage === "none" || cs.webkitMaskImage === "none") &&
+        digit.getBoundingClientRect().height >= parseFloat(cs.fontSize) * 1.1;
+    }), true, "timer digits clipped");
+    // No zen overlay: even with zen-active the stage stays in place.
+    assert.equal(await page.evaluate(() => {
+      document.body.classList.add("zen-active");
+      const stage = document.querySelector(".stage.is-selected");
+      stage.classList.add("is-running");
+      const pos = getComputedStyle(stage).position;
+      const pill = getComputedStyle(document.querySelector(".v11-pill")).display;
+      document.body.classList.remove("zen-active");
+      stage.classList.remove("is-running");
+      return pos === "static" && pill !== "none";
+    }), true, "zen overlay still present");
     assert.equal(await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth)), 0);
 
     await page.goto(base + "/library.html", { waitUntil: "domcontentloaded" });
@@ -85,6 +127,8 @@ try {
     await page.goto(base + "/contact.html", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#v11ContactForm");
     assert.match(await page.locator("main").innerText(), /Get in touch/);
+    assert.notEqual(await page.evaluate(() =>
+      getComputedStyle(document.querySelector('a[href^="mailto:"]')).color), "rgb(0, 0, 238)");
     assert.equal(await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth)), 0);
     await page.close();
   }

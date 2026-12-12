@@ -37,8 +37,13 @@ try {
   assert.doesNotMatch(homeText, /Ξεκίνα μια συνεδρία|Start a session/, "home CTA translated");
   assert.equal(await page.evaluate(() => document.documentElement.lang), "it");
 
-  // Selector persists choice.
-  await page.locator(".nepsis-lang-select").first().selectOption("de");
+  // One language button only; our sheet (native names) persists choice.
+  assert.equal(await page.locator(".nepsis-lang-btn").count(), 1, "exactly one language box");
+  assert.equal(await page.locator("select.nepsis-lang-select").count(), 0, "no native dropdown");
+  await page.locator(".nepsis-lang-btn").click();
+  await page.waitForSelector(".nepsis-lang-sheet.open");
+  assert.match(await page.locator(".nepsis-lang-sheet").innerText(), /Deutsch/);
+  await page.locator('[data-lang-option="de"]').click();
   await page.waitForFunction(() => window.NepsisI18n && window.NepsisI18n.lang === "de", null, { timeout: 15000 });
   assert.equal(await page.evaluate(() => localStorage.getItem("nepsis-lang")), "de");
 
