@@ -1,0 +1,357 @@
+/* Nepsis guardrails — Αλέξανδρος' standing rules, enforced in code.
+ *
+ * Every change must keep ALL of these green on mobile AND desktop:
+ *  - no horizontal overflow / sideways clipping on any page
+ *  - no modal/panel overlapping or showing content through it
+ *  - every control tappable (>=44px, not covered by pill/decor/backdrop)
+ *  - modals scrollable with every action reachable
+ *  - bottom pill never covers footer/content; no huge empty gaps
+ *  - readable contrast (no white low-contrast footer box)
+ *  - fields >=16px so iOS Safari never focus-zooms the page sideways
+ * Named regressions below map 1:1 to his 2026-12-12 phone screenshots.
+ * A red check blocks merge until fixed green. See AGENTS.md.
+ */
+import { chromium } from "playwright";
+
+const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
+const PAGES = [
+  "index.html", "practice.html", "coach.html", "my-nepsis.html", "premium.html",
+  "library.html", "community.html", "contact.html", "about.html", "how.html",
+  "faq.html", "exams.html", "break.html", "diary.html", "desktop.html",
+  "privacy.html", "terms.html", "community-rules.html", "focus-rooms.html",
+  "premium-success.html", "reset.html", "404.html",
+  "tips/index.html", "tips/ai-in-studying.html"
+];
+const VIEWPORTS = [
+  { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
+  { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false }
+];
+const failures = [];
+function check(name, ok, detail = "") {
+  if (!ok) failures.push(`${name}${detail ? " — " + detail : ""}`);
+  return ok;
+}
+
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.CHROME_PATH || undefined,
+  args: ["--no-sandbox"]
+});
+
+async function newPage(vp, lang = "en") {
+  const ctx = await browser.newContext({
+    viewport: { width: vp.width, height: vp.height },
+    isMobile: vp.isMobile, hasTouch: vp.hasTouch
+  });
+  await ctx.addInitScript(l => {
+    try {
+      localStorage.setItem("nepsis-lang", l);
+      localStorage.setItem("nepsis-analytics-consent-v1", "denied");
+    } catch (e) {}
+  }, lang);
+  const page = await ctx.newPage();
+  // Hermetic: only this site's own assets; third parties must not flake CI.
+  await page.route("**/*", route => {
+    const u = route.request().url();
+    if (u.startsWith(base) || u.startsWith("data:") || u.startsWith("blob:")) {
+      if (u.includes("/sw.js")) return route.abort();
+      return route.continue();
+    }
+    return route.abort();
+  });
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message.slice(0, 200)));
+  page._errors = errors;
+  page._ctx = ctx;
+  return page;
+}
+async function goto(page, path) {
+  const resp = await page.goto(`${base}/${path}`, { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForTimeout(650);
+  const splash = page.locator("#welcomeSplash:visible");
+  if (await splash.count()) { await splash.first().click().catch(() => {}); await page.waitForTimeout(350); }
+  return resp?.status();
+}
+
+/* ---------- every page, mobile + desktop ---------- */
+for (const vp of VIEWPORTS) {
+  for (const path of PAGES) {
+    const page = await newPage(vp);
+    const status = await goto(page, path);
+    check(`[${vp.name}] ${path} loads`, status === 200, `HTTP ${status}`);
+    const d = await page.evaluate(() => {
+      const vw = innerWidth;
+      const vis = e => {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect();
+        return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0;
+      };
+      const clipped = [];
+      for (const e of document.querySelectorAll("body *")) {
+        if (!vis(e)) continue;
+        const r = e.getBoundingClientRect();
+        if ((r.left < -2 || r.right > vw + 2) && r.width <= vw * 1.6) {
+          let a = e.parentElement, byAncestor = false;
+          while (a && a !== document.body) {
+            const as = getComputedStyle(a), ar = a.getBoundingClientRect();
+            if ((as.overflowX === "hidden" || as.overflowX === "clip") && ar.left >= -2 && ar.right <= vw + 2) { byAncestor = true; break; }
+            a = a.parentElement;
+          }
+          if (byAncestor) continue;
+          const txt = (e.innerText || "").trim();
+          if (txt || /^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) {
+            clipped.push(`${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]} "${txt.slice(0, 30)}" [${Math.round(r.left)}..${Math.round(r.right)}]`);
+            if (clipped.length >= 4) break;
+          }
+        }
+      }
+      const smallFields = [...document.querySelectorAll("input,select,textarea")]
+        .filter(e => vis(e) && !["checkbox", "radio", "range", "hidden", "file"].includes(e.type))
+        .filter(e => parseFloat(getComputedStyle(e).fontSize) < 16)
+        .map(e => `${e.tagName.toLowerCase()}#${e.id} ${getComputedStyle(e).fontSize}`);
+      const pill = document.querySelector(".v11-pill");
+      let pillInfo = null;
+      if (pill && vis(pill)) {
+        const r = pill.getBoundingClientRect();
+        const items = [...pill.querySelectorAll("a,button")].filter(vis);
+        pillInfo = {
+          h: Math.round(r.height), l: Math.round(r.left), r: Math.round(r.right),
+          fonts: [...new Set(items.map(e => getComputedStyle(e).fontSize))],
+          minItemH: Math.min(...items.map(e => e.getBoundingClientRect().height))
+        };
+      }
+      const footer = document.querySelector("footer");
+      let footerInfo = null;
+      if (footer) {
+        const wrap = footer.querySelector(".wrap");
+        const fr = footer.getBoundingClientRect();
+        const prev = document.querySelector("main");
+        footerInfo = {
+          bg: getComputedStyle(footer).backgroundColor,
+          wrapBg: wrap ? getComputedStyle(wrap).backgroundColor : null,
+          wrapColor: wrap ? getComputedStyle(wrap).color : null,
+          gapAbove: prev ? Math.round(fr.top - prev.getBoundingClientRect().bottom) : 0
+        };
+      }
+      return {
+        vw, scrollW: document.documentElement.scrollWidth, clipped, smallFields, pillInfo, footerInfo
+      };
+    });
+    check(`[${vp.name}] ${path} no-horizontal-overflow`, d.scrollW <= d.vw + 1, `scrollWidth ${d.scrollW} > ${d.vw}`);
+    check(`REGRESSION no-sideways-clipping [${vp.name}] ${path}`, d.clipped.length === 0, d.clipped.join("; "));
+    check(`[${vp.name}] ${path} fields-16px-no-ios-zoom`, d.smallFields.length === 0, d.smallFields.join("; "));
+    if (d.pillInfo) {
+      check(`[${vp.name}] ${path} pill-height-sane`, d.pillInfo.h <= 64, `pill ${d.pillInfo.h}px tall`);
+      check(`REGRESSION pill-menu-same-size [${vp.name}] ${path}`, d.pillInfo.fonts.length === 1, `font sizes ${d.pillInfo.fonts.join(",")}`);
+      check(`[${vp.name}] ${path} pill-items-tappable`, d.pillInfo.minItemH >= 44, `min item ${Math.round(d.pillInfo.minItemH)}px`);
+      check(`[${vp.name}] ${path} pill-inside-viewport`, d.pillInfo.l >= 0 && d.pillInfo.r <= d.vw, `[${d.pillInfo.l}..${d.pillInfo.r}]`);
+    }
+    if (d.footerInfo) {
+      check(`REGRESSION footer-no-white-box [${vp.name}] ${path}`,
+        !/rgb\(255, 255, 255\)|rgba\(255, 255, 255, 1\)/.test(d.footerInfo.wrapBg || ""),
+        `footer .wrap background ${d.footerInfo.wrapBg} on footer ${d.footerInfo.bg}`);
+      check(`REGRESSION no-huge-empty-gap-above-footer [${vp.name}] ${path}`,
+        d.footerInfo.gapAbove <= 96, `gap ${d.footerInfo.gapAbove}px`);
+    }
+    // Pill must not cover footer/last content when scrolled to the very bottom.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(300);
+    const covered = await page.evaluate(() => {
+      const pill = document.querySelector(".v11-pill");
+      if (!pill) return [];
+      const pr = pill.getBoundingClientRect(), out = [];
+      for (const e of document.querySelectorAll("footer a,footer button")) {
+        const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+        if (s.display === "none" || r.width === 0) continue;
+        if (r.bottom > pr.top && r.top < pr.bottom && r.right > pr.left && r.left < pr.right) {
+          const top = document.elementFromPoint((r.left + r.right) / 2, Math.min(Math.max((r.top + r.bottom) / 2, 0), innerHeight - 1));
+          if (top?.closest?.(".v11-pill")) out.push((e.innerText || "").trim().slice(0, 30));
+        }
+      }
+      return out;
+    });
+    check(`REGRESSION pill-not-covering-footer-buttons [${vp.name}] ${path}`, covered.length === 0, covered.join(", "));
+    check(`[${vp.name}] ${path} no-page-errors`, page._errors.length === 0, page._errors.join("; "));
+    await page._ctx.close();
+  }
+}
+
+/* ---------- key pages in Greek too (long words must wrap) ---------- */
+for (const vp of VIEWPORTS) {
+  for (const path of ["index.html", "practice.html", "community.html", "contact.html", "premium.html", "coach.html"]) {
+    const page = await newPage(vp, "el");
+    await goto(page, path);
+    const d = await page.evaluate(() => ({ vw: innerWidth, scrollW: document.documentElement.scrollWidth }));
+    check(`[el ${vp.name}] ${path} no-horizontal-overflow`, d.scrollW <= d.vw + 1, `scrollWidth ${d.scrollW} > ${d.vw}`);
+    await page._ctx.close();
+  }
+}
+
+/* ---------- interactions: menu, language, sounds, coach, voice, account ---------- */
+async function rectOf(page, sel) {
+  return page.evaluate(s => {
+    const e = document.querySelector(s);
+    if (!e) return null;
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    const cx = Math.min(Math.max(r.left + r.width / 2, 1), innerWidth - 1);
+    const cy = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1);
+    const top = document.elementFromPoint(cx, cy);
+    return {
+      l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height,
+      bg: cs.backgroundColor, display: cs.display, hidden: e.hidden,
+      scrollH: e.scrollHeight, clientH: e.clientHeight, vw: innerWidth, vh: innerHeight,
+      centerInside: top ? (e.contains(top) || top === e) : false
+    };
+  }, sel);
+}
+const opaque = bg => {
+  if (bg === "transparent") return false;
+  const m = bg.match(/rgba\([^)]*,\s*([0-9.]+)\)/);
+  return !m || parseFloat(m[1]) >= 0.9;
+};
+
+async function tap(page, sel, name) {
+  try { await page.click(sel, { timeout: 6000 }); return true; }
+  catch (e) { check(name, false, String(e.message || e).split("\n")[0].slice(0, 160)); return false; }
+}
+for (const vp of VIEWPORTS) {
+  // Menu sheet + language selector (home)
+  {
+    const page = await newPage(vp);
+    await goto(page, "index.html");
+    await tap(page, "#v11MenuBtn", `[${vp.name}] tap #v11MenuBtn`);
+    await page.waitForTimeout(450);
+    const sheet = await rectOf(page, ".v11-sheet");
+    check(`[${vp.name}] menu-sheet-opens-inside-viewport`,
+      sheet && sheet.l >= 0 && sheet.r <= sheet.vw && sheet.t >= 0 && sheet.b <= sheet.vh + 1,
+      JSON.stringify(sheet));
+    check(`[${vp.name}] menu-sheet-opaque`, sheet && opaque(sheet.bg), sheet?.bg);
+    await tap(page, ".v11-sheet .v11-close", `[${vp.name}] tap .v11-sheet .v11-close`);
+    await page.waitForTimeout(300);
+    check(`[${vp.name}] menu-sheet-closes`, await page.evaluate(() => document.querySelector(".v11-sheet").hidden));
+    const langBtn = page.locator(".nepsis-lang-btn").first();
+    if (await langBtn.count()) {
+      await langBtn.click();
+      await page.waitForTimeout(400);
+      const ls = await rectOf(page, ".nepsis-lang-sheet");
+      const opts = await page.evaluate(() =>
+        [...document.querySelectorAll(".nepsis-lang-option")].map(e => e.getBoundingClientRect().height));
+      check(`[${vp.name}] language-sheet-7-options-inside-viewport`,
+        ls && ls.l >= 0 && ls.r <= ls.vw && opts.length === 7, `options ${opts.length}, ${JSON.stringify(ls)}`);
+      check(`[${vp.name}] language-options-tappable`, opts.every(h => h >= 44), opts.join(","));
+      await page.keyboard.press("Escape").catch(() => {});
+      await page.mouse.click(5, Math.floor(vp.height / 2)).catch(() => {});
+    }
+    await page._ctx.close();
+  }
+  // REGRESSION: Focus sounds must not overlap the Get-in-touch email form.
+  {
+    const page = await newPage(vp);
+    await goto(page, "contact.html");
+    await tap(page, "#v11MenuBtn", `[${vp.name}] tap #v11MenuBtn`);
+    await page.waitForTimeout(400);
+    await tap(page, "#v11Music", `[${vp.name}] tap #v11Music`);
+    await page.waitForTimeout(600);
+    const panel = await rectOf(page, ".nepsis-ambient-panel");
+    check(`REGRESSION sounds-panel-opaque-sheet [${vp.name}]`,
+      panel && !panel.hidden && panel.h > 200 && opaque(panel.bg),
+      JSON.stringify(panel));
+    check(`REGRESSION sounds-panel-inside-viewport [${vp.name}]`,
+      panel && panel.l >= 0 && panel.r <= panel.vw && panel.t >= 0 && panel.b <= panel.vh + 1,
+      JSON.stringify(panel));
+    const pick = await rectOf(page, ".nepsis-ambient-pick");
+    check(`REGRESSION sounds-picks-tappable-not-over-form [${vp.name}]`,
+      pick && pick.h >= 44 && pick.centerInside, JSON.stringify(pick));
+    const close = await rectOf(page, ".nepsis-ambient-close");
+    check(`[${vp.name}] sounds-close-tappable`, close && close.h >= 44 && close.centerInside, JSON.stringify(close));
+    await tap(page, ".nepsis-ambient-close", `[${vp.name}] tap .nepsis-ambient-close`);
+    await page.waitForTimeout(300);
+    check(`[${vp.name}] sounds-panel-closes`,
+      await page.evaluate(() => document.getElementById("nepsisAmbientPanel").hidden));
+    await page._ctx.close();
+  }
+  // Coach chat panel (home, via menu)
+  {
+    const page = await newPage(vp);
+    await goto(page, "index.html");
+    await tap(page, "#v11MenuBtn", `[${vp.name}] tap #v11MenuBtn`);
+    await page.waitForTimeout(400);
+    await tap(page, "#v11CoachChat", `[${vp.name}] tap #v11CoachChat`);
+    await page.waitForTimeout(600);
+    const panel = await rectOf(page, ".cc-panel");
+    if (panel && !panel.hidden) {
+      check(`[${vp.name}] coach-panel-opaque-inside-viewport`,
+        opaque(panel.bg) && panel.l >= 0 && panel.r <= panel.vw && panel.b <= panel.vh + 1,
+        JSON.stringify(panel));
+    }
+    await page._ctx.close();
+  }
+  // REGRESSION: voice-intention dialog tappable, centred, scrollable, reachable.
+  {
+    const page = await newPage(vp);
+    await goto(page, "practice.html");
+    const entry = page.locator("#voiceIntentionEntry");
+    await entry.scrollIntoViewIfNeeded();
+    await entry.click();
+    await page.waitForTimeout(700);
+    const card = await rectOf(page, ".vi-card");
+    check(`REGRESSION voice-card-centred-not-stuck-left [${vp.name}]`,
+      card && card.l >= 8 && card.r <= card.vw - 8, JSON.stringify(card));
+    check(`[${vp.name}] voice-card-inside-viewport`,
+      card && card.t >= 0 && card.b <= card.vh + 1, JSON.stringify(card));
+    const close = await rectOf(page, ".vi-close");
+    check(`REGRESSION voice-close-tappable [${vp.name}]`,
+      close && close.w >= 44 && close.h >= 44 && close.centerInside, JSON.stringify(close));
+    check(`[${vp.name}] pill-hidden-under-voice-modal`,
+      await page.evaluate(() => getComputedStyle(document.querySelector(".v11-pill")).display === "none"));
+    // Scroll the card to the bottom: Start must become reachable + tappable.
+    await page.evaluate(() => { const c = document.querySelector(".vi-card"); c.scrollTop = c.scrollHeight; });
+    await page.waitForTimeout(350);
+    const start = await rectOf(page, ".vi-start");
+    check(`REGRESSION voice-start-reachable-after-scroll [${vp.name}]`,
+      start && start.t >= 0 && start.b <= start.vh + 1 && start.centerInside, JSON.stringify(start));
+    const ai = await page.evaluate(() => {
+      const e = document.querySelector(".vi-ai");
+      if (!e) return null;
+      e.scrollIntoView({ block: "center" });
+      const r = e.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { h: r.height, inside: top ? (e.contains(top) || top === e) : false };
+    });
+    await page.waitForTimeout(250);
+    check(`[${vp.name}] voice-ai-button-tappable`, !ai || (ai.h >= 44 && ai.inside), JSON.stringify(ai));
+    await page.evaluate(() => { const c = document.querySelector(".vi-card"); c.scrollTop = 0; });
+    await page.waitForTimeout(250);
+    await tap(page, ".vi-close", `[${vp.name}] tap .vi-close`);
+    await page.waitForTimeout(400);
+    check(`[${vp.name}] voice-dialog-closes`,
+      await page.evaluate(() => document.querySelector(".vi-modal").hidden));
+    await page._ctx.close();
+  }
+  // Account / sign-in modal (my-nepsis)
+  {
+    const page = await newPage(vp);
+    await goto(page, "my-nepsis.html");
+    const btn = page.locator("#accountBtn:visible, #accBtn:visible, .v11-profile:visible").first();
+    if (await btn.count()) {
+      const bb = await btn.boundingBox();
+      check(`[${vp.name}] sign-in-button-not-clipped`, bb && bb.width >= 44 && bb.height >= 44,
+        JSON.stringify(bb));
+      await btn.click().catch(() => {});
+      await page.waitForTimeout(700);
+      const modal = await rectOf(page, ".acc-modal.open .acc-card, .acc-card");
+      if (modal && modal.display !== "none" && modal.h > 0) {
+        check(`[${vp.name}] account-card-inside-viewport`,
+          modal.l >= 0 && modal.r <= modal.vw && modal.b <= modal.vh + 1, JSON.stringify(modal));
+      }
+    }
+    await page._ctx.close();
+  }
+}
+
+await browser.close();
+if (failures.length) {
+  console.error(`GUARDRAILS FAILED (${failures.length}):`);
+  for (const f of failures) console.error(" ✗ " + f);
+  process.exit(1);
+}
+console.log("GUARDRAILS GREEN: all pages mobile+desktop, menu/language/sounds/coach/voice/account interactions OK.");

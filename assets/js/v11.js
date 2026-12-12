@@ -128,14 +128,29 @@
     if (e.key === "Escape" && !sheet.hidden) setMenu(false);
   });
   // Music + coach live in the menu, not as floating buttons over content.
+  function closeOtherPanels(except) {
+    // One panel at a time: sounds, coach chat and language never overlap.
+    if (except !== "sounds") {
+      var sp = document.getElementById("nepsisAmbientPanel");
+      if (sp && !sp.hidden) { var tg = document.getElementById("nepsisAmbientToggle"); if (tg) tg.click(); else sp.hidden = true; }
+    }
+    if (except !== "coach") {
+      var cp = document.querySelector(".cc-panel");
+      if (cp && !cp.hidden) cp.hidden = true;
+    }
+    document.querySelectorAll(".nepsis-lang-sheet.open,.nepsis-lang-bg.open")
+      .forEach(function (n) { n.classList.remove("open"); });
+  }
   sheet.querySelector("#v11Music").addEventListener("click", function () {
     setMenu(false);
+    closeOtherPanels("sounds");
     var toggle = document.getElementById("nepsisAmbientToggle");
     if (toggle) toggle.click();
     else location.href = url("practice.html#stageGrid");
   });
   sheet.querySelector("#v11CoachChat").addEventListener("click", function () {
     setMenu(false);
+    closeOtherPanels("coach");
     var launcher = document.getElementById("coachChatLauncher");
     if (launcher) launcher.click();
     else location.href = url("coach.html");
@@ -160,6 +175,10 @@
     touch.innerHTML = '<span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span>' +
       '<span class="eye"><span class="pupil"></span></span></span>Get in touch';
     footer.appendChild(touch);
+    var build = document.createElement("span");
+    build.className = "v11-build";
+    build.textContent = "Nepsis v85";
+    footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
         var r = eye.getBoundingClientRect();

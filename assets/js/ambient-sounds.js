@@ -290,22 +290,11 @@
       picks.appendChild(btn);
     });
 
-    if (IS_PRACTICE) {
-      // Keep the control outside the header so it remains reachable when Zen Mode hides page chrome.
-      document.body.appendChild(root);
-    } else {
-      const host =
-        document.querySelector(".head-right, .coach-controls, .controls, .top-actions") ||
-        document.querySelector("header .lang")?.parentElement ||
-        null;
-      const before = (host && host.querySelector(".menu-btn, .nepsis-menu-button, #menuBtn")) || null;
-      if (host) {
-        if (before) host.insertBefore(root, before);
-        else host.appendChild(root);
-      } else {
-        document.body.appendChild(root);
-      }
-    }
+    // Always on <body>: inside the header (backdrop-filter) a position:fixed
+    // panel is contained by the header box and spills over the page — the
+    // 2026-12-12 "sounds overlapping the email form" bug. The toggle is
+    // hidden by the V11 shell; sounds open from the menu.
+    document.body.appendChild(root);
     return root;
   }
 

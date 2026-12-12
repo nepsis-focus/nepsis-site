@@ -134,7 +134,7 @@
   }
 
   function startRecognition() {
-    if (!Recognition) { setStatus("unsupported", false); textEl.focus(); return; }
+    if (!Recognition) { setStatus("unsupported", false); return; }
     baseText = textEl.value.trim();
     finalText = "";
     noSpeechCount = 0;
@@ -166,7 +166,6 @@
         wantListening = false;
         setListeningUi(false);
         setStatus("denied", true);
-        textEl.focus();
       } else if (error === "no-speech") {
         noSpeechCount += 1;
         if (noSpeechCount >= 3) {

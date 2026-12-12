@@ -460,3 +460,128 @@ body.v11 .wh-hero h1{overflow-wrap:normal!important;word-break:normal}
 /* Footer readable on every page, clear of the bottom pill. */
 body.v11 footer{color:var(--v11-ink);padding-bottom:110px}
 body.v11 footer .logo,body.v11 footer .wordmark{color:var(--v11-ink)}
+
+/* ===== Guardrails layer 2026-12-12 (user screenshots, root causes) =====
+   One modal/panel system: opaque, correctly sized, iOS-scrollable,
+   tappable, never covered by the pill/decor, no iOS focus-zoom. */
+/* iOS Safari zooms (page looks clipped sideways) when a focused field is
+   under 16px. Every text field is 16px. */
+body.v11 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.v11 select,body.v11 textarea{font-size:16px!important}
+/* Pill: exact height, Menu same size as the rest, border-box targets. */
+body.v11>.v11-pill{align-items:center}
+body.v11>.v11-pill a,body.v11>.v11-pill button{
+  box-sizing:border-box;height:44px;min-height:44px;padding:0 13px;
+  font-size:12.5px!important;line-height:1;justify-content:center}
+@media(max-width:560px){body.v11>.v11-pill a,body.v11>.v11-pill button{padding:0 9px;font-size:11.5px!important}}
+/* Header controls: never clipped, always tappable. */
+body.v11 header .nepsis-lang-btn,body.v11 header .nepsis-lang-select,
+body.v11 header #accBtn,body.v11 header #accountBtn,body.v11 header .acc-btn,
+body.v11 header .account-btn,body.v11 header .v11-profile{
+  box-sizing:border-box;min-height:44px;flex:none;white-space:nowrap;
+  display:inline-flex;align-items:center}
+body.v11 header .head-right,body.v11 header .headright,body.v11 header .controls,
+body.v11 header .top-actions,body.v11 header .site-header__actions,
+body.v11 header .coach-controls{gap:8px;min-width:0}
+@media(max-width:430px){
+  body.v11 .logo,body.v11 .wordmark,body.v11 .coach-brand{letter-spacing:.1em;font-size:13px;gap:7px}
+  body.v11 header .nepsis-lang-btn{padding:0 10px}
+  body.v11 header #accBtn,body.v11 header #accountBtn,body.v11 header .v11-profile{padding:0 12px}
+}
+/* Language sheet above everything except true modals; 48px options. */
+body.v11>.nepsis-lang-bg{z-index:1099!important}
+body.v11>.nepsis-lang-sheet{z-index:1100!important;touch-action:pan-y;overscroll-behavior:contain}
+body.v11 .nepsis-lang-option{min-height:48px;box-sizing:border-box}
+/* Menu sheet: clear of the pill, scrollable on iOS, 44px close. */
+body.v11>.v11-sheet{bottom:calc(78px + env(safe-area-inset-bottom));
+  max-height:calc(100dvh - 98px);overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+body.v11 .v11-close{width:44px;height:44px;flex:0 0 44px}
+/* Focus sounds: was a 28px strip (top+bottom both set) with its content
+   spilling transparent over the page/form. Now one opaque sheet. */
+body.v11 .nepsis-ambient-panel{
+  position:fixed!important;top:auto!important;left:12px!important;right:12px!important;
+  bottom:calc(78px + env(safe-area-inset-bottom))!important;z-index:1100!important;
+  width:auto!important;max-width:380px;margin-left:auto;box-sizing:border-box;
+  max-height:calc(100dvh - 110px);overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:#FFFDF8!important;color:#1B2620!important;padding:18px;border-radius:26px;
+  border:1px solid rgba(46,74,59,.16);box-shadow:0 30px 70px rgba(60,32,10,.30)}
+body.v11 .nepsis-ambient-panel[hidden]{display:none!important}
+body.v11 .nepsis-ambient-pick{min-height:48px}
+body.v11 .nepsis-ambient-close{width:44px;height:44px;flex:none}
+body.v11 .nepsis-ambient-mute,body.v11 .nepsis-ambient-stop{min-height:48px}
+body.v11 .nepsis-ambient-vol input[type="range"]{min-height:44px}
+/* Coach chat panel: same sheet rules, opaque, above the pill. */
+body.v11 .cc-panel{
+  position:fixed!important;left:12px!important;right:12px!important;
+  bottom:calc(78px + env(safe-area-inset-bottom))!important;z-index:1100!important;
+  width:auto!important;max-width:400px;margin-left:auto;box-sizing:border-box;
+  max-height:calc(100dvh - 110px);overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:contain;background:#FFFDF8!important}
+body.v11 .cc-panel[hidden]{display:none!important}
+body.v11 .cc-close{width:44px;height:44px;flex:none}
+/* Voice intention: centred card with margin on every side (was stuck to
+   the left with a backdrop strip), scrollable, all actions reachable. */
+body.v11 .vi-modal{z-index:1200!important}
+body.v11 .vi-card{
+  width:min(560px,calc(100% - 24px))!important;max-width:calc(100% - 24px)!important;
+  height:auto!important;max-height:calc(100dvh - 24px)!important;
+  margin:12px auto!important;box-sizing:border-box;overflow-y:auto!important;
+  touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.v11 .vi-close{width:48px!important;height:48px!important;top:12px;right:12px}
+body.v11 .vi-ai,body.v11 .vi-ghost,body.v11 .vi-durations button{
+  position:relative;z-index:2;min-height:48px}
+body.v11 .vi-start{position:relative;z-index:2;min-height:56px}
+body.v11 .vi-text{font-size:16px!important}
+/* While a true modal is open the pill must not sit over/under it. */
+body.v11.vi-open>.v11-pill,body.v11:has(.acc-modal.open)>.v11-pill,
+body.v11:has(.nepsis-dialog[open])>.v11-pill{display:none!important}
+/* Account modal card scrolls within the viewport. */
+body.v11 .acc-card{max-height:calc(100dvh - 32px);overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:contain;box-sizing:border-box;max-width:calc(100% - 24px)}
+/* Footer: no white low-contrast box, readable links with real tap
+   targets, pill never covers footer content, no peach void after it. */
+body.v11:has(footer){padding-bottom:0}
+body.v11:not(:has(footer)){padding-bottom:104px}
+body.v11 footer{margin-top:36px;padding-bottom:118px;color:#F3EFE0}
+body.v11 footer .wrap{background:transparent!important;color:#F3EFE0!important;
+  box-shadow:none!important;border:0!important}
+body.v11 footer a{display:inline-flex;align-items:center;min-height:44px;
+  color:#FFD0A8!important}
+body.v11 footer .footer-social a{min-height:48px;color:#FFF8EE!important}
+body.v11 footer .v11-touch{min-height:48px;color:#2E4A3B!important}
+body.v11 .v11-build{font-size:11px;opacity:.55;font-weight:600}
+/* Nothing may push the page sideways; long words/URLs wrap. */
+body.v11 main,body.v11 section,body.v11 footer,body.v11 header{max-width:100%}
+body.v11 h1,body.v11 h2,body.v11 h3,body.v11 p,body.v11 li{overflow-wrap:break-word}
+@media(max-width:640px){
+  body.v11 header :is(#accBtn,#accountBtn){
+    width:44px!important;height:44px!important;min-width:44px!important;
+    min-height:44px!important;flex:0 0 44px!important}
+}
+body.v11 .nepsis-ambient-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.v11 .nepsis-ambient-mute,body.v11 .nepsis-ambient-stop{
+  font:inherit;font-weight:700;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(46,74,59,.25);background:#fff;color:#1B2620;padding:0 16px}
+body.v11 .nepsis-ambient-mute[aria-pressed="true"]{background:#FBD9B4;border-color:#D8622A}
+body.v11 .vi-status{max-width:min(66%,calc(100% - 150px))}
+@media(max-width:640px){body.v11 .vi-status{max-width:calc(100% - 138px)}}
+body.v11 footer{padding-bottom:142px}
+/* Root cause of the huge empty gaps: body.v11>*{position:relative} was
+   overriding position:fixed on modal layers that are direct children of
+   body, leaving an invisible 650-844px block in the page flow between
+   main and footer. Every overlay layer stays fixed, out of flow. */
+body.v11>.sub-modal,body.v11>.modal,body.v11>.acc-modal,body.v11>.vi-modal,
+body.v11>.drawer,body.v11>.scrim,body.v11>.acc-scrim,
+body.v11>.nepsis-consent-panel{
+  position:fixed!important;z-index:1200}
+body.v11>.sub-modal:not(.open),body.v11>.modal:not(.open),
+body.v11>.acc-modal:not(.open){
+  opacity:0!important;pointer-events:none!important;visibility:hidden}
+body.v11 footer{padding-bottom:142px!important}
+body.v11 .nepsis-consent-actions button,body.v11 .nepsis-consent-settings{min-height:44px}
+body.v11>.reflection-card{position:fixed!important;z-index:1100;
+  bottom:calc(84px + env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 110px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+body.v11 .reflection-close{width:44px;height:44px}
