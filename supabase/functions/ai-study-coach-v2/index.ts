@@ -1,3 +1,4 @@
+// Nepsis AI study coach: intention, plan and fallback replies in the user's language.
 const FOCUS = [5, 10, 25, 45, 60];
 const MAX_BODY = 8000;
 const MAX_INPUT_CHARS = 1000;
@@ -130,16 +131,88 @@ Deno.serve(async (req: Request) => {
   const usageOnly = body.action === "usage";
   const language = ["el","en","es","it","fr","de","pt"].includes(String(body.language)) ? String(body.language) : "el";
   const LANG_NAMES: Record<string,string> = { el:"Greek", en:"English", es:"Spanish", it:"Italian", fr:"French", de:"German", pt:"Portuguese" };
+  const STR: Record<string, Record<string,string>> = {
+    crisis: {
+      el: "Είμαι AI, όχι υπηρεσία έκτακτης ανάγκης. Σταματώ τη ροή μελέτης επειδή μπορεί να χρειάζεσαι υποστήριξη τώρα. Στην Ελλάδα μπορείς να καλέσεις το 1018 (ΚΛΙΜΑΚΑ, 24/7), το 10306 (δωρεάν και ανώνυμη ψυχοκοινωνική υποστήριξη, 24/7) ή το 112 αν κινδυνεύεις άμεσα. Επικοινώνησε με κάποιον που εμπιστεύεσαι και ζήτησέ του να μείνει μαζί σου.",
+      en: "I’m an AI, not an emergency service. I’m stopping the study flow because you may need support now. In Greece, call 1018 (Klimaka, 24/7), 10306 (free and anonymous psychosocial support, 24/7), or 112 if you are in immediate danger. Please contact someone you trust and ask them to stay with you.",
+      es: "Soy una IA, no un servicio de emergencia. Detengo el flujo de estudio porque puede que necesites apoyo ahora. Si estás en peligro inmediato, llama al 112. Contacta con alguien de confianza y pídele que se quede contigo.",
+      it: "Sono un'IA, non un servizio di emergenza. Interrompo il flusso di studio perché potresti aver bisogno di supporto ora. Se sei in pericolo immediato, chiama il 112. Contatta una persona di fiducia e chiedile di restare con te.",
+      fr: "Je suis une IA, pas un service d'urgence. J'arrête le flux d'étude car tu as peut-être besoin de soutien maintenant. Si tu es en danger immédiat, appelle le 112. Contacte une personne de confiance et demande-lui de rester avec toi.",
+      de: "Ich bin eine KI, kein Notdienst. Ich stoppe den Lernablauf, weil du jetzt Unterstützung brauchen könntest. Bei unmittelbarer Gefahr rufe die 112 an. Kontaktiere eine Vertrauensperson und bitte sie, bei dir zu bleiben.",
+      pt: "Sou uma IA, não um serviço de emergência. Vou parar o fluxo de estudo porque podes precisar de apoio agora. Se estiveres em perigo imediato, liga para o 112. Contacta alguém de confiança e pede-lhe para ficar contigo."
+    },
+    redirect: {
+      el: "Μπορώ να βοηθήσω με πλάνο μελέτης και συγκέντρωσης. Πες μου τι έχεις να κάνεις.",
+      en: "I can help with study and focus planning. Tell me what you are working on.",
+      es: "Puedo ayudarte con un plan de estudio y concentración. Cuéntame qué tienes que hacer.",
+      it: "Posso aiutarti con un piano di studio e concentrazione. Dimmi cosa devi fare.",
+      fr: "Je peux t'aider avec un plan d'étude et de concentration. Dis-moi ce que tu as à faire.",
+      de: "Ich kann dir mit einem Lern- und Fokusplan helfen. Sag mir, was du zu tun hast.",
+      pt: "Posso ajudar-te com um plano de estudo e concentração. Diz-me o que tens de fazer."
+    },
+    proposed: {
+      el: "Ξεκίνα με μία σαφή εργασία και κράτησε το πρώτο μπλοκ διαχειρίσιμο.",
+      en: "Start with one clear task and keep the first block manageable.",
+      es: "Empieza con una tarea clara y mantén el primer bloque manejable.",
+      it: "Inizia con un compito chiaro e mantieni il primo blocco gestibile.",
+      fr: "Commence par une tâche claire et garde le premier bloc gérable.",
+      de: "Beginne mit einer klaren Aufgabe und halte den ersten Block überschaubar.",
+      pt: "Começa com uma tarefa clara e mantém o primeiro bloco gerível."
+    },
+    safe: {
+      el: "Κράτησε ένα σύντομο διάλειμμα στο πλάνο· βοηθά να διατηρήσεις έναν πιο βιώσιμο ρυθμό.",
+      en: "Keep a short break in the plan; it supports a more sustainable session.",
+      es: "Mantén una pausa corta en el plan; ayuda a un ritmo más sostenible.",
+      it: "Mantieni una breve pausa nel piano; aiuta a mantenere un ritmo più sostenibile.",
+      fr: "Garde une courte pause dans le plan ; elle aide à tenir un rythme plus durable.",
+      de: "Behalte eine kurze Pause im Plan; sie hilft für ein nachhaltigeres Tempo.",
+      pt: "Mantém uma pausa curta no plano; ajuda a manter um ritmo mais sustentável."
+    },
+    research: {
+      el: "Μελέτη του 2025 σε 253 προπτυχιακούς φοιτητές βρήκε πιο σταθερή επίδοση στα quiz με συχνά διαλείμματα 90 δευτερολέπτων απ’ ό,τι με ένα διάλειμμα 10 λεπτών, ένδειξη ότι οι σύντομες, συχνές παύσεις μπορεί να βοηθούν στη διατήρηση της προσοχής.",
+      en: "A 2025 classroom study of 253 undergraduates found more consistent quiz performance with frequent 90-second micro-breaks than with one 10-minute break, suggesting that shorter, frequent pauses may help sustain attention.",
+      es: "Un estudio de 2025 con 253 estudiantes encontró un rendimiento más constante con micropausas frecuentes de 90 segundos que con una pausa de 10 minutos.",
+      it: "Uno studio del 2025 su 253 studenti ha trovato prestazioni più costanti con frequenti micropause di 90 secondi rispetto a una pausa di 10 minuti, segno che pause brevi e frequenti possono aiutare l'attenzione.",
+      fr: "Une étude de 2025 sur 253 étudiants a trouvé des performances plus régulières avec de fréquentes micro-pauses de 90 secondes qu'avec une pause de 10 minutes.",
+      de: "Eine Studie von 2025 mit 253 Studierenden fand konstantere Leistungen mit häufigen 90-Sekunden-Mikropausen als mit einer 10-minütigen Pause.",
+      pt: "Um estudo de 2025 com 253 estudantes encontrou desempenho mais consistente com micropausas frequentes de 90 segundos do que com uma pausa de 10 minutos."
+    },
+    adjust: {
+      el: "Μπορείς να μου ζητήσεις να προσαρμόσω το πλάνο πριν ξεκινήσεις.",
+      en: "You can ask me to adjust the plan before you start.",
+      es: "Puedes pedirme que ajuste el plan antes de empezar.",
+      it: "Puoi chiedermi di modificare il piano prima di iniziare.",
+      fr: "Tu peux me demander d'ajuster le plan avant de commencer.",
+      de: "Du kannst mich bitten, den Plan vor dem Start anzupassen.",
+      pt: "Podes pedir-me para ajustar o plano antes de começares."
+    },
+    library: {
+      el: "Σχετικό με την εργασία που περιέγραψες.",
+      en: "Related to the task you described.",
+      es: "Relacionado con la tarea que describiste.",
+      it: "Collegato al compito che hai descritto.",
+      fr: "Lié à la tâche que tu as décrite.",
+      de: "Bezogen auf die Aufgabe, die du beschrieben hast.",
+      pt: "Relacionado com a tarefa que descreveste."
+    },
+    fallback: {
+      el: "Η απάντηση του AI δεν ήταν διαθέσιμη, οπότε εδώ είναι ένα απλό πλάνο για να ξεκινήσεις.",
+      en: "The AI reply was unavailable, so here is a simple plan you can start with.",
+      es: "La respuesta de la IA no estaba disponible, así que aquí tienes un plan sencillo para empezar.",
+      it: "La risposta dell'IA non era disponibile, quindi ecco un piano semplice per iniziare.",
+      fr: "La réponse de l'IA n'était pas disponible, voici donc un plan simple pour commencer.",
+      de: "Die KI-Antwort war nicht verfügbar, hier ist also ein einfacher Plan zum Starten.",
+      pt: "A resposta da IA não estava disponível, por isso aqui tens um plano simples para começar."
+    }
+  };
+  const t = (key: string) => STR[key][language] || STR[key].en;
   const task = cleanInput(body.task), obstacle = cleanInput(body.obstacle), adjustment = cleanInput(body.adjustment);
   const available = Number(body.timeMinutes);
   const combinedInput = [task, obstacle, adjustment].filter(Boolean).join(" ");
   if (!usageOnly && (!task || !obstacle || !Number.isInteger(available) || available < 5 || available > 180 || !["plan", "adjust", "intention"].includes(String(body.action)))) return reply(400, { error: "invalid_input" }, origin, allowed);
   if (!usageOnly && Array.from(combinedInput).length > MAX_INPUT_CHARS) return reply(413, { error: "input_too_long", maxCharacters: MAX_INPUT_CHARS }, origin, allowed);
   if (!usageOnly && CRISIS_PATTERN.test(combinedInput)) {
-    const message = language === "en"
-      ? "I’m an AI, not an emergency service. I’m stopping the study flow because you may need support now. In Greece, call 1018 (Klimaka, 24/7), 10306 (free and anonymous psychosocial support, 24/7), or 112 if you are in immediate danger. Please contact someone you trust and ask them to stay with you."
-      : "Είμαι AI, όχι υπηρεσία έκτακτης ανάγκης. Σταματώ τη ροή μελέτης επειδή μπορεί να χρειάζεσαι υποστήριξη τώρα. Στην Ελλάδα μπορείς να καλέσεις το 1018 (ΚΛΙΜΑΚΑ, 24/7), το 10306 (δωρεάν και ανώνυμη ψυχοκοινωνική υποστήριξη, 24/7) ή το 112 αν κινδυνεύεις άμεσα. Επικοινώνησε με κάποιον που εμπιστεύεσαι και ζήτησέ του να μείνει μαζί σου.";
-    return reply(200, { crisis: true, message }, origin, allowed);
+    return reply(200, { crisis: true, message: t("crisis") }, origin, allowed);
   }
   if (!usageOnly && body.consent !== true) return reply(403, { error: "consent_required" }, origin, allowed);
   const url = Deno.env.get("SUPABASE_URL"), serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -236,29 +309,27 @@ Deno.serve(async (req: Request) => {
       if (charged && charged.ok && (await charged.json()) === true) used = Math.min((used ?? 0) + 1, monthlyLimit);
     }
     if (generated.kind === "off_topic") {
-      const redirect = language === "en" ? "I can help with study and focus planning. Tell me what you are working on." : "Μπορώ να βοηθήσω με πλάνο μελέτης και συγκέντρωσης. Πες μου τι έχεις να κάνεις.";
+      const redirect = t("redirect");
       return reply(200, { offTopic: true, message: firstSentence(generated.message, redirect), usage: usage(used) }, origin, allowed);
     }
     const focusRaw = Number(generated.focusMinutes);
     const focusMinutes = Number.isInteger(focusRaw) && focusRaw >= 5 && focusRaw <= available ? focusRaw : Math.min(available, 25);
-    const proposedMessage = firstSentence(generated.message, language === "en" ? "Start with one clear task and keep the first block manageable." : "Ξεκίνα με μία σαφή εργασία και κράτησε το πρώτο μπλοκ διαχειρίσιμο.");
+    const proposedMessage = firstSentence(generated.message, t("proposed"));
     const unsafeRecommendation = /(skip(ping)? (the )?breaks?|without (a )?break|no need for breaks|no breaks? (are )?(needed|necessary)|breaks? (are )?optional|work through (the )?break|ignore (the )?breaks?|you can skip|sleep less|sleep deprivation|stay up all night|stay awake|work all night|pull an all-nighter|cut sleep|reduce sleep|do not sleep|don\x27t sleep|παράλειψε τα διαλείμματα|παράλειψε το διάλειμμα|μπορείς να παραλείψεις|χωρίς διάλειμμα|δεν χρειάζεται διάλειμμα|τα διαλείμματα είναι προαιρετικά|μην κάνεις διάλειμμα|λιγότερο ύπνο|μείωσε τον ύπνο|μην κοιμηθείς|ξενύχτησε|φάρμακα|φαρμακευτική αγωγή|ιατρ|ψυχολόγ|διάγνωση|θεραπεία|therapy|therapist|psychologist|doctor|clinician|medication|medicine|diagnos|treatment|prescrib|pill)/i.test(proposedMessage);
     const safeMessage = unsafeRecommendation
-      ? (language === "en" ? "Keep a short break in the plan; it supports a more sustainable session." : "Κράτησε ένα σύντομο διάλειμμα στο πλάνο· βοηθά να διατηρήσεις έναν πιο βιώσιμο ρυθμό.")
+      ? t("safe")
       : proposedMessage;
     const blockMinutes = Number(generated.blockMinutes) === 50 ? 50 : 25;
     const breakMinutes = blockMinutes === 50 ? 10 : 5;
     const libraryId = LIBRARY_IDS.includes(String(generated.libraryId)) ? String(generated.libraryId) : null;
-    const researchReason = language === "en"
-      ? "A 2025 classroom study of 253 undergraduates found more consistent quiz performance with frequent 90-second micro-breaks than with one 10-minute break, suggesting that shorter, frequent pauses may help sustain attention."
-      : "Μελέτη του 2025 σε 253 προπτυχιακούς φοιτητές βρήκε πιο σταθερή επίδοση στα quiz με συχνά διαλείμματα 90 δευτερολέπτων απ’ ό,τι με ένα διάλειμμα 10 λεπτών, ένδειξη ότι οι σύντομες, συχνές παύσεις μπορεί να βοηθούν στη διατήρηση της προσοχής.";
-    const adjustOffer = language === "en" ? "You can ask me to adjust the plan before you start." : "Μπορείς να μου ζητήσεις να προσαρμόσω το πλάνο πριν ξεκινήσεις.";
+    const researchReason = t("research");
+    const adjustOffer = t("adjust");
     return reply(200, {
       offTopic: false,
       message: safeMessage,
       firstStep: typeof generated.firstStep === "string" ? firstSentence(generated.firstStep, "") : null,
       focusMinutes, blockMinutes, breakMinutes, libraryId,
-      libraryReason: libraryId ? (language === "en" ? "Related to the task you described." : "Σχετικό με την εργασία που περιέγραψες.") : null,
+      libraryReason: libraryId ? t("library") : null,
       researchReason, researchSource: "https://doi.org/10.3389/fpsyg.2025.1589411", adjustOffer, provider, usage: usage(used)
     }, origin, allowed);
   } catch (err) {
@@ -269,19 +340,15 @@ Deno.serve(async (req: Request) => {
     return reply(200, {
       offTopic: false,
       fallback: true,
-      message: language === "en"
-        ? "The AI reply was unavailable, so here is a simple plan you can start with."
-        : "Η απάντηση του AI δεν ήταν διαθέσιμη, οπότε εδώ είναι ένα απλό πλάνο για να ξεκινήσεις.",
+      message: t("fallback"),
       focusMinutes: fallback.focusMinutes,
       blockMinutes: 25,
       breakMinutes: 5,
       libraryId: null,
       libraryReason: null,
-      researchReason: language === "en"
-        ? "A 2025 classroom study of 253 undergraduates found more consistent quiz performance with frequent 90-second micro-breaks than with one 10-minute break, suggesting that shorter, frequent pauses may help sustain attention."
-        : "Μελέτη του 2025 σε 253 προπτυχιακούς φοιτητές βρήκε πιο σταθερή επίδοση στα quiz με συχνά διαλείμματα 90 δευτερολέπτων απ’ ό,τι με ένα διάλειμμα 10 λεπτών, ένδειξη ότι οι σύντομες, συχνές παύσεις μπορεί να βοηθούν στη διατήρηση της προσοχής.",
+      researchReason: t("research"),
       researchSource: "https://doi.org/10.3389/fpsyg.2025.1589411",
-      adjustOffer: language === "en" ? "You can ask me to adjust the plan before you start." : "Μπορείς να μου ζητήσεις να προσαρμόσω το πλάνο πριν ξεκινήσεις.",
+      adjustOffer: t("adjust"),
       provider,
       usage: usage(used)
     }, origin, allowed);
