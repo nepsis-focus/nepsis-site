@@ -141,6 +141,16 @@
     else location.href = url("coach.html");
   });
 
+  /* Anchor landing: stageGrid sits below the sticky header, not under it. */
+  if (location.hash === "#stageGrid") {
+    var land = function () {
+      var target = document.getElementById("stageGrid");
+      if (target) target.scrollIntoView({ block: "start" });
+    };
+    requestAnimationFrame(function () { setTimeout(land, 450); });
+    window.addEventListener("load", function () { setTimeout(land, 450); });
+  }
+
   /* ---- Get in touch (small, no arrow) in the footer ---- */
   var footer = document.querySelector("footer");
   if (footer && !footer.querySelector(".v11-touch")) {

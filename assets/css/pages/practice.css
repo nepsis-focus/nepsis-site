@@ -1105,7 +1105,7 @@ body.practice-page .btn:disabled { opacity: .62; cursor: wait; transform: none; 
 
 /* Timer cards: consistent geometry, a single strong readout, and room for
    the generated parking, messages and completion content to expand. */
-body.practice-page #stageGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0; align-items: stretch; scroll-margin-top: 86px; }
+body.practice-page #stageGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0; align-items: stretch; scroll-margin-top: calc(96px + env(safe-area-inset-top)); }
 body.practice-page .stage {
   min-width: 0; min-height: 0; padding: 25px 20px 20px; gap: 8px;
   border: 1px solid var(--border); border-radius: 20px; overflow: visible;
@@ -1674,3 +1674,6 @@ body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time { font-
 }
 /* Sign-in: no X top-right (close via red dot / tap outside / Esc). */
 #accClose, #accountClose { display: none !important; }
+
+body.practice-page #stageGrid{scroll-margin-top:calc(96px + env(safe-area-inset-top))}
+html{scroll-padding-top:calc(88px + env(safe-area-inset-top))}
