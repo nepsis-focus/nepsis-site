@@ -1,6 +1,27 @@
 import { chromium } from "playwright";
 import { writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+/* Guardrails gate (AGENTS.md): Αλέξανδρος' standing rules run FIRST, on
+   every PR, via this CI step — the GitHub App cannot edit workflow files
+   (no `workflows` permission), so the gate lives here until it can move
+   to its own workflow step. A red guardrail stops this check. */
+if (!process.env.NEPSIS_GUARDRAILS_DONE) {
+  const guardrails = fileURLToPath(new URL("./guardrails-browser.test.mjs", import.meta.url));
+  const code = await new Promise(resolve => {
+    const child = execFile(process.execPath, [guardrails], {
+      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (code !== 0) {
+    console.error("GUARDRAILS RED — fix until green before anything else (AGENTS.md).");
+    process.exit(code);
+  }
+}
 
 const base = (process.env.SITE_URL || "https://nepsis-focus.github.io/nepsis-site/").replace(/\/$/, "");
 const routes = [

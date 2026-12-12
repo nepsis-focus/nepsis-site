@@ -2,8 +2,11 @@
 
 These rules come from Αλέξανδρος (2026-12-12). They are enforced by
 automated checks, not by memory: `scripts/guardrails-browser.test.mjs`
-runs in CI on every pull request (`.github/workflows/nepsis-pr-checks.yml`,
-browser-smoke job). **A red guardrail check blocks merge until green.**
+runs in CI on every pull request, as the first step of the browser-smoke
+watchdog (`scripts/site-watchdog.mjs` invokes it — the GitHub App lacks
+`workflows` permission to add a dedicated workflow step; move it there if
+that permission is ever granted). **A red guardrail check blocks merge
+until green.**
 
 ## The 4-check rule
 
