@@ -43,6 +43,9 @@ try {
   await page.locator(".nepsis-lang-btn").click();
   await page.waitForSelector(".nepsis-lang-sheet.open");
   assert.match(await page.locator(".nepsis-lang-sheet").innerText(), /Deutsch/);
+  const drop = await page.evaluate(() => { const b=document.querySelector(".nepsis-lang-btn").getBoundingClientRect(); const s=document.querySelector(".nepsis-lang-sheet").getBoundingClientRect(); return {btnBottom:b.bottom, top:s.top, width:s.width, right:s.right, vw:innerWidth, overflow:document.documentElement.scrollWidth-innerWidth}; });
+  assert.ok(drop.top >= drop.btnBottom && drop.top - drop.btnBottom < 24, "small dropdown directly under top button");
+  assert.ok(drop.width <= 200 && drop.right <= drop.vw && drop.overflow <= 0, "dropdown small, no overflow");
   await page.locator('[data-lang-option="de"]').click();
   await page.waitForFunction(() => window.NepsisI18n && window.NepsisI18n.lang === "de", null, { timeout: 15000 });
   assert.equal(await page.evaluate(() => localStorage.getItem("nepsis-lang")), "de");

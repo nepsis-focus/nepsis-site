@@ -31,7 +31,7 @@ test("Old Focus Rooms links land on the Discord page", () => {
 
 test("Discord is discoverable and the new pages are cached", () => {
   assert.match(navigation, /discord\.gg/);
-  assert.match(serviceWorker, /nepsis-v81/);
+  assert.match(serviceWorker, /nepsis-v82/);
   assert.match(serviceWorker, /asset\('community\.html'\)/);
   assert.match(serviceWorker, /asset\('focus-rooms\.html'\)/);
   assert.doesNotMatch(serviceWorker, /pages\/focus-rooms\.(js|css)/);
