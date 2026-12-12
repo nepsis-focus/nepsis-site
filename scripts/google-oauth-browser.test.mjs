@@ -43,10 +43,12 @@ async function openAccountEntry(page) {
     await welcomeSplash.click();
     await welcomeSplash.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
   }
-  const headerSignIn = page.locator("[data-header-signin], #accBtn, #accountBtn");
-  if (await headerSignIn.first().isVisible().catch(() => false)) {
-    await headerSignIn.first().click();
-    return;
+  const headerSignIn = page.locator(".v11-profile, [data-header-signin], #accBtn, #accountBtn");
+  for (let i = 0; i < await headerSignIn.count(); i++) {
+    if (await headerSignIn.nth(i).isVisible().catch(() => false)) {
+      await headerSignIn.nth(i).click();
+      return;
+    }
   }
   const sideToggle = page.locator(".np-menu-toggle").first();
   if (await sideToggle.isVisible().catch(() => false)) {
@@ -64,7 +66,7 @@ async function openAccountEntry(page) {
   await drawerSignIn.first().click();
 }
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
 try {
   await mkdir(artifacts, { recursive: true });

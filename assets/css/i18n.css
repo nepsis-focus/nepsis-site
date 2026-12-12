@@ -1,0 +1,22 @@
+/* Language selector (Nepsis i18n) */
+.nepsis-lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: 700 13px/1 Manrope, Nunito, system-ui, sans-serif;
+  color: #21301f;
+  background: rgba(255, 252, 245, .92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2321301f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid rgba(33, 48, 31, .22);
+  border-radius: 999px;
+  padding: 9px 28px 9px 13px;
+  cursor: pointer;
+  max-width: 148px;
+  text-overflow: ellipsis;
+}
+.nepsis-lang-select:focus-visible {
+  outline: 3px solid rgba(232, 116, 42, .55);
+  outline-offset: 2px;
+}
+.drawer .nepsis-lang-select, .language-switch .nepsis-lang-select { margin: 4px 0; }
+@media (max-width: 430px) {
+  .nepsis-lang-select { max-width: 104px; padding: 8px 24px 8px 10px; font-size: 12px; }
+}

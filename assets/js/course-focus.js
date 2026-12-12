@@ -595,7 +595,7 @@
     var counted = countImport(value);
     var rows = parseImport(value);
     var message = document.getElementById("courseFocusMessage");
-    if (message) message.textContent = importMessage(counted.added, counted.skipped, document.documentElement.lang === "en" ? "en" : "el");
+    if (message) message.textContent = importMessage(counted.added, counted.skipped, document.documentElement.lang === "el" ? "el" : "en");
     if (!rows.length) return;
     mergeIncoming(rows.map(function (row) {
       return { name: row.name, ects: row.ects, status: row.status, externalId: "", examDate: row.examDate, targetHours: row.targetHours };

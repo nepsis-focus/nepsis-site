@@ -13,7 +13,7 @@
   var isHome = here === clean(root.pathname);
   function lang() {
     try { if (localStorage.getItem("nepsis-lang") === "en") return "en"; } catch (e) {}
-    return document.documentElement.lang === "en" ? "en" : "el";
+    return document.documentElement.lang === "el" ? "el" : "en";
   }
 
   /* 1. Back-to-home arrow */

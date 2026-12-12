@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-el="Nepsis · Επικοινωνία" data-en="Nepsis · Get in touch">Nepsis · Επικοινωνία</title>
+<meta name="description" content="Get in touch with Nepsis. Write to us about an idea, a problem, a collaboration or Nepsis+.">
+<link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/contact.html">
+<meta property="og:title" content="Nepsis · Get in touch">
+<meta property="og:description" content="Write to us about an idea, a problem, a collaboration or Nepsis+.">
+<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFF3E2">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/site-dock.css">
+<link rel="stylesheet" href="assets/css/i18n.css"><script src="assets/js/i18n.js"></script>
+<link rel="stylesheet" href="assets/css/v11.css">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var base = location.pathname.replace(/[^/]*$/, "");
+    navigator.serviceWorker.register(base + "sw.js", { scope: base, updateViaCache: "none" }).catch(function () {});
+  });
+}
+</script>
+</head>
+<body class="wp wp--contact">
+<header class="top">
+  <div class="wrap top-in" style="display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:0 20px">
+    <a class="logo" href="index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="v11-contact">
+  <div>
+    <span class="eyebrow" data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span>
+    <h1>Get in <em>touch</em></h1>
+    <p class="lead" data-el="Γράψε μας τι χρειάζεσαι, τι δεν δούλεψε, ή τι θέλεις να δεις στο Nepsis. Το μήνυμα πάει κατευθείαν στο email μας."
+       data-en="Write to us about what you need, what did not work, or what you would like to see in Nepsis. Your message goes straight to our inbox.">Γράψε μας τι χρειάζεσαι, τι δεν δούλεψε, ή τι θέλεις να δεις στο Nepsis. Το μήνυμα πάει κατευθείαν στο email μας.</p>
+    <p class="lead"><a href="mailto:nepsis.corp@gmail.com">nepsis.corp@gmail.com</a></p>
+    <p class="lead" data-el="Απαντάμε συνήθως μέσα σε 1–2 εργάσιμες μέρες. Χωρίς spam, χωρίς πίεση."
+       data-en="We usually reply within 1–2 working days. No spam, no pressure.">Απαντάμε συνήθως μέσα σε 1–2 εργάσιμες μέρες. Χωρίς spam, χωρίς πίεση.</p>
+  </div>
+  <div>
+    <div class="v11-reasons" role="group" aria-label="Topic">
+      <button type="button" class="v11-reason on" data-topic="Ερώτηση για το Nepsis"><span aria-hidden="true">💬</span><span><strong data-el="Ιδέα ή πρόταση" data-en="Idea or suggestion">Ιδέα ή πρόταση</strong><small data-el="Τι θα ήθελες να δεις στο Nepsis;" data-en="What would you like to see in Nepsis?">Τι θα ήθελες να δεις στο Nepsis;</small></span></button>
+      <button type="button" class="v11-reason" data-topic="Πρόβλημα / bug"><span aria-hidden="true">🛠️</span><span><strong data-el="Κάτι δεν δουλεύει" data-en="Something is not working">Κάτι δεν δουλεύει</strong><small data-el="Πες μας τι πάτησες και τι έγινε." data-en="Tell us what you tapped and what happened.">Πες μας τι πάτησες και τι έγινε.</small></span></button>
+      <button type="button" class="v11-reason" data-topic="Συνεργασία"><span aria-hidden="true">🤝</span><span><strong data-el="Συνεργασία" data-en="Collaboration">Συνεργασία</strong><small data-el="Σχολείο, πανεπιστήμιο, κοινότητα ή creator." data-en="School, university, community or creator.">Σχολείο, πανεπιστήμιο, κοινότητα ή creator.</small></span></button>
+      <button type="button" class="v11-reason" data-topic="Nepsis+"><span aria-hidden="true">☀️</span><span><strong>Nepsis+</strong><small data-el="Ερώτηση για συνδρομή ή πρόσβαση." data-en="A question about your subscription or access.">Ερώτηση για συνδρομή ή πρόσβαση.</small></span></button>
+    </div>
+    <form class="v11-form" id="v11ContactForm">
+      <label><span data-el="Το όνομά σου" data-en="Your name">Το όνομά σου</span>
+        <input id="v11Name" name="name" autocomplete="name" required></label>
+      <label><span data-el="Το email σου" data-en="Your email">Το email σου</span>
+        <input id="v11Email" name="email" type="email" autocomplete="email" required></label>
+      <label><span data-el="Θέμα" data-en="Topic">Θέμα</span>
+        <select id="v11Topic" name="topic">
+          <option value="Ερώτηση για το Nepsis" data-el="Ερώτηση για το Nepsis" data-en="Question about Nepsis">Ερώτηση για το Nepsis</option>
+          <option value="Πρόβλημα / bug" data-el="Πρόβλημα / bug" data-en="Problem / bug">Πρόβλημα / bug</option>
+          <option value="Συνεργασία" data-el="Συνεργασία" data-en="Collaboration">Συνεργασία</option>
+          <option value="Nepsis+">Nepsis+</option>
+        </select></label>
+      <label><span data-el="Το μήνυμά σου" data-en="Your message">Το μήνυμά σου</span>
+        <textarea id="v11Msg" name="message" rows="5" required></textarea></label>
+      <button type="submit" data-el="Στείλε email" data-en="Send email">Στείλε email</button>
+    </form>
+  </div>
+</main>
+<footer>
+  <span><strong>NEPSIS</strong> · <span data-el="ήρεμα, κάθε μέρα" data-en="calmly, every day">ήρεμα, κάθε μέρα</span></span>
+  <span><a href="privacy.html" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a> · <a href="terms.html" data-el="Όροι" data-en="Terms">Όροι</a></span>
+</footer>
+<script src="assets/js/site-dock.js" defer></script>
+<script src="assets/js/ambient-sounds.js" defer></script>
+<script src="assets/js/v11.js" defer></script>
+</body>
+</html>

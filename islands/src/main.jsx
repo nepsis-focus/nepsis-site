@@ -18,11 +18,11 @@ const STAGES = [
 
 function useLanguage() {
   const [lang, setLang] = useState(() =>
-    document.documentElement.lang === "en" ? "en" : "el"
+    document.documentElement.lang === "el" ? "el" : "en"
   );
   useEffect(() => {
     const sync = () =>
-      setLang(document.documentElement.lang === "en" ? "en" : "el");
+      setLang(document.documentElement.lang === "el" ? "el" : "en");
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, {
       attributes: true,

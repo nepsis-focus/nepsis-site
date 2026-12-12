@@ -35,7 +35,7 @@
   let state = "idle";
   let audioContext = null;
 
-  const language = () => document.documentElement.lang === "en" ? "en" : "el";
+  const language = () => document.documentElement.lang === "el" ? "el" : "en";
   const format = (seconds) => {
     const safe = Math.max(0, Math.ceil(seconds));
     return String(Math.floor(safe / 60)).padStart(2, "0") + ":" + String(safe % 60).padStart(2, "0");

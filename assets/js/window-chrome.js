@@ -10,7 +10,7 @@
     el: { close: "Κλείσιμο", minimize: "Ελαχιστοποίηση", zoom: "Μεγέθυνση", account: "Λογαριασμός", subscribe: "Συνδρομή" },
     en: { close: "Close", minimize: "Minimize", zoom: "Zoom", account: "Account", subscribe: "Plans" }
   };
-  const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
+  const lang = () => (document.documentElement.lang === "el" ? "el" : "en");
   const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const running = new Map();
 

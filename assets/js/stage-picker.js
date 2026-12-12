@@ -16,7 +16,7 @@
     return match ? cards.find(function (card) { return card.id === "stage-" + match[1]; }) || null : null;
   }
   function language() {
-    return document.documentElement.lang === "en" ? "en" : "el";
+    return document.documentElement.lang === "el" ? "el" : "en";
   }
   function cardFromQuery() {
     try {

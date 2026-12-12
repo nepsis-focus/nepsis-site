@@ -32,8 +32,14 @@
       you: "You", coach: "Coach"
     }
   };
-  const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
-  const tx = () => T[lang()];
+  const lang = () => (window.NepsisI18n ? window.NepsisI18n.lang : document.documentElement.lang || "el");
+  const tx = () => {
+    const l = lang();
+    if (T[l]) return T[l];
+    const out = {};
+    Object.keys(T.en).forEach((k) => { out[k] = window.NepsisI18n ? window.NepsisI18n.t(T.en[k]) : T.en[k]; });
+    return out;
+  };
   const here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
   if (here === "coach") return; // the full coach is already on this page
 

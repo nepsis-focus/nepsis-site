@@ -16,6 +16,7 @@ netlify.toml
 # Uploading a stub would turn /page into a directory and replace that redirect.
 # desktop/index.html is already covered by the desktop directory rule above.
 about/index.html
+contact/index.html
 coach/index.html
 community/index.html
 community-rules/index.html

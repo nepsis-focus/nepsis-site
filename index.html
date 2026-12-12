@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('nepsis-lang'),b=(navigator.languages&&navigator.languages[0])||navigator.language||'el',l=(q==='en'||q==='el')?q:s;if(l!=='en'&&l!=='el')l=/^el\b/i.test(b)?'el':'en';localStorage.setItem('nepsis-lang',l);document.documentElement.lang=l;}catch(e){}document.documentElement.dataset.theme='light';})();</script>
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('nepsis-lang'),b=(navigator.languages&&navigator.languages[0])||navigator.language||'el',l=['el','en','es','it','fr','de','pt'].indexOf(q)>=0?q:s;if(['el','en','es','it','fr','de','pt'].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:'en'};localStorage.setItem('nepsis-lang',l);document.documentElement.lang=l;}catch(e){}document.documentElement.dataset.theme='light';})();</script>
 <title data-el="Nepsis · Η συγκέντρωσή σου, μία μέρα τη φορά" data-en="Nepsis · Your focus, one day at a time.">Nepsis · Η συγκέντρωσή σου, μία μέρα τη φορά</title>
 <meta name="description" content="Δωρεάν εφαρμογή εστίασης για μικρά, βιώσιμα βήματα συγκέντρωσης.">
 <meta property="og:type" content="website">
@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="assets/css/professional.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/calm-sage.css">
+<link rel="stylesheet" href="assets/css/i18n.css"><script src="assets/js/i18n.js"></script>
+<link rel="stylesheet" href="assets/css/v11.css">
 </head>
 <body class="home-page home-sage">
 <header class="site-header"><div class="site-header__inner"><div class="site-header__start"><a class="wordmark" href="#top" aria-label="Nepsis home"><span class="wordmark__mark" aria-hidden="true"></span></a></div><div class="site-header__actions"><a id="accBtn" hidden href="#accModal" aria-hidden="true">Σύνδεση</a><div class="home-nav__lang" role="group" aria-label="Language"><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div><button type="button" class="menu-button" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div></div></header>
@@ -153,4 +155,5 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<script src="assets/js/v11.js" defer></script>
 </body></html>

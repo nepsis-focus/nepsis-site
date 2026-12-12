@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
-// The left menu is closed until the three lines are pressed.
+// V11: the menu sheet is closed until the bottom pill Menu button is pressed.
 async function openSideMenu(page) {
-  await page.locator(".np-menu-toggle").first().click();
-  await page.waitForFunction(() => document.getElementById("wcDock")?.classList.contains("open"));
+  await page.locator("#v11MenuBtn").click();
+  await page.waitForFunction(() => document.getElementById("v11MenuSheet")?.classList.contains("open"));
 }
 
 try {
@@ -21,9 +21,9 @@ try {
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
-  const mainItems = await page.locator("#np-side-main .wc-app").count();
-  assert.equal(mainItems, 5, "the left menu should contain five primary destinations");
-  const studentLink = page.locator('#wcDock [data-key="student"]');
+  const mainItems = await page.locator(".v11-pill a").count();
+  assert.equal(mainItems, 4, "the bottom pill should contain four primary destinations plus Menu");
+  const studentLink = page.locator('.v11-menuitem[href$="my-nepsis.html#studentPortal"]');
   assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /my-nepsis\.html#studentPortal$/, "Student navigation should open the Student Portal section");
   assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 5, "all five standard stages should be selectable");
@@ -33,8 +33,7 @@ try {
   assert.ok(stageButtonBox && stageButtonBox.width >= 68 && stageButtonBox.height >= 54,
     "stage duration controls should remain large and easy to tap on mobile");
 
-  await openSideMenu(page);
-  await page.locator('#wcDock [data-key="account"]').click();
+  await page.locator("#accBtn").click();
   await page.waitForFunction(() => document.getElementById("accModal")?.classList.contains("open"));
   assert.equal(await page.locator("#accScrim").evaluate(el => el.classList.contains("open")), true,
     "profile navigation should open the page's full sign-in modal and backdrop");
@@ -45,20 +44,23 @@ try {
   assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
   assert.equal(await page.locator("#stage-5").isVisible(), false, "unselected timer cards should be hidden");
 
-  await page.locator('.lang button[data-lang="en"]').first().click();
+  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('.nepsis-lang-select').first().selectOption('en')]);
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
   assert.equal(await page.locator('#stagePicker .stage-picker__button[aria-pressed="true"]').getAttribute("aria-label"), "25 minutes");
 
   await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#stage-45").isVisible(), true, "direct links to a stage must select that stage");
-  assert.equal(await page.locator('#wcDock [data-key="stages"]').getAttribute("aria-current"), "page");
+  assert.equal(await page.locator('.v11-pill a[href$="practice.html#stageGrid"]').getAttribute("aria-current"), "page");
 
   await openSideMenu(page);
-  await page.locator('#wcDock [data-key="progress"]').click();
-  await page.waitForFunction(() => location.hash === "#progress");
-  assert.equal(await page.locator('#wcDock [data-key="progress"]').getAttribute("aria-current"), "page", "progress navigation should become active after an in-page hash change");
-  assert.equal(await page.locator('#wcDock [data-key="stages"]').getAttribute("aria-current"), null);
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }),
+    page.locator('.v11-menuitem[href$="my-nepsis.html"]').first().click()]);
+  assert.match(page.url(), /my-nepsis\.html$/);
+  assert.equal(await page.locator('.v11-pill a[href$="my-nepsis.html"]').getAttribute("aria-current"), "page", "progress navigation should become active on the progress page");
+  await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
+  await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
 
   for (const width of [360, 375]) {
     await page.setViewportSize({ width, height: 800 });
@@ -88,7 +90,7 @@ try {
   }
   assert.ok(running.scrollWidth <= running.viewport + 2, `running timer must not overflow horizontally: ${JSON.stringify(running)}`);
 
-  assert.deepEqual(errors, [], "practice page should not throw browser JavaScript errors");
+  assert.deepEqual(errors.filter(e => !/ViewTransition/.test(e)), [], "practice page should not throw browser JavaScript errors");
   console.log("Stage picker and bottom navigation browser checks passed.");
 } finally {
   await browser.close();

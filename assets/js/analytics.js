@@ -89,7 +89,7 @@
   };
   function language() {
     try { if(localStorage.getItem("nepsis-lang")==="en") return "en"; } catch (_) {}
-    return document.documentElement.lang==="en"?"en":"el";
+    return document.documentElement.lang==="el"?"el":"en";
   }
 
   const style=document.createElement("style");

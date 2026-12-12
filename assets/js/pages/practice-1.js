@@ -3,14 +3,19 @@
 
   // ---------- language ----------
   function setLang(l) {
-    currentLang = l;
-    document.documentElement.lang = l;
+    // UI strings are authored el/en; other languages render English source
+    // strings and assets/js/i18n.js translates them via dictionary.
+    currentLang = (window.NepsisI18n && window.NepsisI18n.lang) || l;
+    var uiLang = currentLang === "el" ? "el" : "en";
+    document.documentElement.lang = currentLang;
+    l = uiLang;
     document.querySelectorAll("[data-el]").forEach(function (el) {
       const v = el.dataset[l] || el.dataset.el;
       if (el.tagName === "H1" || el.classList.contains("hero-h1")) el.innerHTML = v; else el.textContent = v;
     });
     document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("active", b.dataset.lang === l); });
     renderCalc(); renderStageLabels(); renderParkLabels(); renderParkReview(); renderProgress(); buildQuiz(); if (currentMusicIdx !== null) playMusic(currentMusicIdx); if (currentAmbientIdx !== null) playAmbientPlaylist(currentAmbientIdx); renderAcc(""); updateTabTitle();
+    if (window.NepsisVoiceIntention && window.NepsisVoiceIntention.onLanguageChange) window.NepsisVoiceIntention.onLanguageChange(l);
   }
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.dataset.lang); });
@@ -2425,7 +2430,47 @@
     }, 350);
   }
 
+  // ---------- voice intention bridge ----------
+  // The voice-intention flow (assets/js/voice-intention.js) starts the
+  // existing stage timers through here; it never runs a second timer.
+  window.NepsisVoiceIntentionBridge = {
+    getLang: function () { return currentLang; },
+    stageState: function (minutes) {
+      var st = timers[minutes];
+      if (!st) return null;
+      return { running: !!st.running, started: !!st.startedAt, busy: !!st.busy, finished: !!st.finishedAt };
+    },
+    startWithIntention: async function (minutes, text) {
+      var st = timers[minutes];
+      if (!st) return { ok: false, reason: "missing" };
+      var otherRunning = Object.keys(timers).some(function (k) { return timers[k] !== st && timers[k].running; });
+      if (otherRunning) return { ok: false, reason: "other-running" };
+      if (st.running || (st.startedAt && !st.finishedAt)) return { ok: false, reason: "already-started" };
+      if (st.busy) return { ok: false, reason: "busy" };
+      if (st.finishedAt) await resetStage(st);
+      // Select the card in the stage picker so the timer is the visible one.
+      document.querySelectorAll("#stagePicker .stage-picker__button").forEach(function (b) {
+        if (b.textContent.trim() === minutes + "′") b.click();
+      });
+      var input = st.el.querySelector("[data-intention-input]");
+      if (input) {
+        input.value = String(text || "").trim().slice(0, 200);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      // The voice flow already collected the intention, so the generic
+      // study-prep dialog would only ask the same question again.
+      st._studySupportReady = true;
+      try { localStorage.setItem("nepsis-study-goal", String(text || "").trim().slice(0, 120)); } catch (e) {}
+      lastRanStage = minutes;
+      renderParkReview();
+      try { st.el.scrollIntoView({ block: "center", behavior: REDUCE ? "auto" : "smooth" }); } catch (e) {}
+      start(st);
+      return { ok: true };
+    }
+  };
+
   // ---------- start ----------
   renderCalc(); renderStageLabels();
-  try { setLang(localStorage.getItem("nepsis-lang") === "en" ? "en" : "el"); } catch (e) { setLang("el"); }
+  try { setLang(localStorage.getItem("nepsis-lang") || "el"); } catch (e) { setLang("el"); }
   if (document.body.classList.contains("practice-page")) { restoreTimers(); handleChallengeLink(); armIdle(); }

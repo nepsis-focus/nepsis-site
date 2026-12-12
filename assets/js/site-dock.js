@@ -26,7 +26,7 @@
     return rel.replace(/\/$/, "").replace(/\.html$/, "") || "index";
   };
   const here = pageOf(new URL(location.href));
-  const lang = () => (document.documentElement.lang === "en" ? "en" : "el");
+  const lang = () => (document.documentElement.lang === "el" ? "el" : "en");
   const pick = (def) => def[lang()];
 
   const ICON = {
@@ -321,6 +321,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menuOpen) setOpen(false);
   });
+  syncCurrent();
   window.addEventListener("hashchange", syncCurrent);
   window.addEventListener("popstate", syncCurrent);
   new MutationObserver(applyLabels).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
