@@ -43,7 +43,7 @@ async function openAccountEntry(page) {
     await welcomeSplash.click();
     await welcomeSplash.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
   }
-  const headerSignIn = page.locator("[data-header-signin], #accBtn, #accountBtn");
+  const headerSignIn = page.locator(".v11-profile, [data-header-signin], #accBtn, #accountBtn");
   if (await headerSignIn.first().isVisible().catch(() => false)) {
     await headerSignIn.first().click();
     return;

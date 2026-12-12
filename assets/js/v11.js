@@ -46,9 +46,15 @@
   var visibleProfile = header && header.querySelector("#accBtn:not([hidden]),#accountBtn,.account-btn");
   if (header && !visibleProfile && !header.querySelector(".v11-profile")) {
     var actions = header.querySelector(".head-right,.headright,.controls,.top-actions,.site-header__actions,.coach-controls") || header;
-    var prof = document.createElement("a");
+    var acc = document.getElementById("accBtn");
+    var prof = document.createElement(acc ? "button" : "a");
     prof.className = "v11-profile";
-    prof.href = url("my-nepsis.html");
+    if (acc) {
+      prof.type = "button";
+      prof.addEventListener("click", function () { acc.click(); });
+    } else {
+      prof.href = url("my-nepsis.html");
+    }
     prof.textContent = t("Προφίλ", "Profile");
     actions.appendChild(prof);
   }
