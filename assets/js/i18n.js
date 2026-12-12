@@ -139,7 +139,7 @@
     // One language button only (the first group in the header); any other
     // legacy EL/EN groups (e.g. inside the old drawer) are removed so the
     // header never shows two language boxes. Tapping it opens our own
-    // sheet with native language names — never the native dropdown.
+    // small dropdown under the button, native names — never native select.
     var groups = document.querySelectorAll(".home-nav__lang,.language-switch,.lang,.drawer-lang,.coach-lang");
     var host = null;
     groups.forEach(function (group) {
@@ -158,7 +158,7 @@
     btn.type = "button";
     btn.className = "nepsis-lang-select nepsis-lang-btn";
     btn.setAttribute("aria-label", "Language");
-    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-haspopup", "menu");
     btn.setAttribute("aria-expanded", "false");
     btn.innerHTML = "<span>" + LABELS[lang] + '</span><span aria-hidden="true">\u2304</span>';
     host.innerHTML = "";
@@ -169,18 +169,24 @@
     bg.hidden = true;
     var sheet = document.createElement("div");
     sheet.className = "nepsis-lang-sheet";
-    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("role", "menu");
     sheet.setAttribute("aria-label", "Language");
     sheet.hidden = true;
-    sheet.innerHTML = '<div class="nepsis-lang-sheet__head"><strong>Language</strong>' +
-      '<button type="button" class="nepsis-lang-close" aria-label="Close">\u2715</button></div>' +
-      '<div class="nepsis-lang-list">' + LANGS.map(function (code) {
+    sheet.innerHTML = '<div class="nepsis-lang-list">' + LANGS.map(function (code) {
         return '<button type="button" class="nepsis-lang-option' + (code === lang ? " is-current" : "") +
           '" data-lang-option="' + code + '" lang="' + code + '"><span>' + LABELS[code] + "</span>" +
           (code === lang ? '<span aria-hidden="true">\u2713</span>' : "") + "</button>";
       }).join("") + "</div>";
     document.body.append(bg, sheet);
+    function positionSheet() {
+      var r = btn.getBoundingClientRect();
+      var w = Math.min(184, window.innerWidth - 16);
+      sheet.style.width = w + "px";
+      sheet.style.top = (r.bottom + 8) + "px";
+      sheet.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + "px";
+    }
     function setOpen(open) {
+      if (open) positionSheet();
       sheet.hidden = !open;
       bg.hidden = !open;
       requestAnimationFrame(function () {
@@ -195,15 +201,16 @@
     }
     btn.addEventListener("click", function () { setOpen(sheet.hidden); });
     bg.addEventListener("click", function () { setOpen(false); });
-    sheet.querySelector(".nepsis-lang-close").addEventListener("click", function () { setOpen(false); btn.focus(); });
     sheet.querySelectorAll("[data-lang-option]").forEach(function (opt) {
       opt.addEventListener("click", function () {
         setLang(opt.dataset.langOption);
       });
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !sheet.hidden) setOpen(false);
+      if (e.key === "Escape" && !sheet.hidden) { setOpen(false); btn.focus(); }
     });
+    window.addEventListener("resize", function () { if (!sheet.hidden) positionSheet(); });
+    window.addEventListener("scroll", function () { if (!sheet.hidden) positionSheet(); }, true);
   }
 
   // Intercept legacy EL/EN toggle clicks so they route through the same store.
