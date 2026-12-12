@@ -41,6 +41,15 @@ try {
       assert.ok(menuHrefs.some(h => h.includes(needed)), "menu missing " + needed);
     }
     await page.keyboard.press("Escape");
+    // Top profile opens the sign-in modal (home) instead of leaving the page.
+    const profile = page.locator(".v11-profile").first();
+    if (await profile.isVisible().catch(() => false)) {
+      await profile.click();
+      await page.waitForTimeout(500);
+      const modalOpen = await page.evaluate(() =>
+        document.getElementById("accModal")?.classList.contains("open"));
+      if (modalOpen) await page.keyboard.press("Escape");
+    }
 
     await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".stage.is-selected .time .odo-digit");
