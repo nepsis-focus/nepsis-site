@@ -81,16 +81,8 @@ if ("serviceWorker" in navigator) {
   .article-sources { max-width: 68ch; margin: 0; padding-left: 1.4em; color: var(--muted); font-size: .95rem; line-height: 1.65; }
   .article-sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
   .article-sources a { color: var(--ember); font-weight: 800; overflow-wrap: anywhere; }
-  .article-newsletter { max-width: 68ch; margin-top: 48px; padding: 30px 30px 24px; background: linear-gradient(180deg, #fdfaf0 0%, #f7ecd7 100%); border: 1.5px solid #26332a; border-radius: 30px; box-shadow: 10px 10px 0 rgba(38, 51, 42, .22); }
-  .article-newsletter h2 { margin: 10px 0 8px; }
-  .article-newsletter .sub-lead { margin: 0; line-height: 1.6; }
-  .article-newsletter .sub-frame { width: 100%; height: 400px; border: 1.5px solid #26332a; border-radius: 22px; background: #fff; margin-top: 18px; }
-  .article-newsletter .sub-note { margin: 14px 2px 0; color: #4c5e4a; font-size: .84rem; line-height: 1.5; text-align: center; }
-  @media (max-width: 560px) {
-    .article-newsletter { padding: 24px 18px 18px; border-radius: 24px; }
-    .article-newsletter .sub-frame { height: 380px; }
-  }
 </style>
+<link rel="stylesheet" href="../assets/css/newsletter-form.css?v=88">
 </head>
 
 <body class="tip-page wp wp--library">
@@ -164,11 +156,24 @@ if ("serviceWorker" in navigator) {
       <li>Kushlev, Proulx &amp; Dunn (2016), CHI '16 — <a href="https://dl.acm.org/doi/10.1145/2858036.2858359" target="_blank" rel="noopener">ACM Digital Library</a></li>
       <li>Ruiz Pardo &amp; Minda (2022), <em>Acta Psychologica</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/36007374/" target="_blank" rel="noopener">PubMed</a></li>
     </ol>
-    <section class="article-newsletter" id="newsletter" aria-labelledby="articleNewsletterTitle">
+    <section class="article-newsletter np-newsletter-card" id="newsletter" aria-labelledby="articleNewsletterTitle">
       <span class="eyebrow sub-eyebrow" data-el="Newsletter Nepsis" data-en="Nepsis newsletter">Newsletter Nepsis</span>
       <h2 id="articleNewsletterTitle" data-el="Δύο ήρεμα email την εβδομάδα" data-en="Two calm emails a week">Δύο ήρεμα email την εβδομάδα</h2>
-      <p class="sub-lead" data-el="Ένα πρακτικό tip, ό,τι νέο έγινε στο Nepsis, χωρίς spam." data-en="One practical tip, what's new at Nepsis, no spam.">Ένα πρακτικό tip, ό,τι νέο έγινε στο Nepsis, χωρίς spam.</p>
-      <iframe class="sub-frame" src="https://19473cf2.sibforms.com/serve/MUIFAMkEqB9sSChSnDcr0Ftuut57yfIjc5IBYBylavwDyffcmiktOmVfqpSm5xXFTr0Ov3cexf_Kk-igMieqlbLcXEAa03kF1ax4ExUerD2nfQ7q84j5b6Y2Xe_02L1juc-zD8Hpnw0-7ZJuKCeJOiFOXqlkNYe23UNpmwfrep-MPrw6ngkbz7F-r1ZBSYDJtDrgPKXLSIQIGr8quA==" title="Subscribe" loading="lazy"></iframe>
+      <p class="sub-lead" data-el="Ένα πρακτικό focus tip και τα νέα άρθρα του Nepsis. Χωρίς spam, χωρίς πίεση." data-en="One practical focus tip and the newest Nepsis articles. No spam, no pressure.">Ένα πρακτικό focus tip και τα νέα άρθρα του Nepsis. Χωρίς spam, χωρίς πίεση.</p>
+      <ul class="sub-benefits">
+        <li><span class="sub-dot" aria-hidden="true">✓</span><span data-el="Μία συμβουλή και μία μικρή πρόκληση συγκέντρωσης" data-en="One focus tip and one small challenge">Μία συμβουλή και μία μικρή πρόκληση συγκέντρωσης</span></li>
+        <li><span class="sub-dot" aria-hidden="true">✓</span><span data-el="Ένα email με τα νέα άρθρα του Nepsis" data-en="One email with new Nepsis articles">Ένα email με τα νέα άρθρα του Nepsis</span></li>
+      </ul>
+      <form class="np-newsletter-form" data-newsletter-form action="https://19473cf2.sibforms.com/serve/MUIFAMkEqB9sSChSnDcr0Ftuut57yfIjc5IBYBylavwDyffcmiktOmVfqpSm5xXFTr0Ov3cexf_Kk-igMieqlbLcXEAa03kF1ax4ExUerD2nfQ7q84j5b6Y2Xe_02L1juc-zD8Hpnw0-7ZJuKCeJOiFOXqlkNYe23UNpmwfrep-MPrw6ngkbz7F-r1ZBSYDJtDrgPKXLSIQIGr8quA==" method="post" novalidate>
+      <label class="np-newsletter-label" for="articleNewsletterEmail" data-el="Το email σου" data-en="Your email address">Το email σου</label>
+      <div class="np-newsletter-row">
+        <input class="np-newsletter-input" id="articleNewsletterEmail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="το email σου" data-placeholder-el="το email σου" data-placeholder-en="your email address">
+        <button class="np-newsletter-button" type="submit"><span data-newsletter-button-label data-el="Εγγραφή" data-en="Subscribe">Εγγραφή</span><span class="np-newsletter-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="np-newsletter-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="locale" value="el">
+      <p class="np-newsletter-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
+    </form>
       <p class="sub-note" data-el="Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες." data-en="You will first receive a confirmation email. Unsubscribe in one click, anytime.">Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες.</p>
     </section>
   </section>
@@ -203,5 +208,6 @@ if ("serviceWorker" in navigator) {
 <script src="../assets/js/warm-pages.js" defer></script>
 <script src="../assets/js/aria-lang.js" defer></script>
 <script src="../assets/js/v11.js?v=5" defer></script>
+<script src="../assets/js/newsletter-form.js?v=88" defer></script>
 </body>
 </html>
