@@ -8,6 +8,15 @@
   if (window.__nepsisV11) return;
   window.__nepsisV11 = true;
   document.body.classList.add("v11");
+  // No-zoom rule (2026-12-13): block pinch/gesture zoom that shifts the
+  // layout on mobile (iOS Safari ignores user-scalable=no). Single-finger
+  // scrolling and tapping are untouched.
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (type) {
+    document.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
 
   var SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   var lang = document.documentElement.lang || "el";

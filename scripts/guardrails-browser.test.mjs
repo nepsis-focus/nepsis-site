@@ -8,6 +8,7 @@
  *  - bottom pill never covers footer/content; no huge empty gaps
  *  - readable contrast (no white low-contrast footer box)
  *  - fields >=16px so iOS Safari never focus-zooms the page sideways
+ *  - no mobile zoom (2026-12-13): viewport locks scale, touch-action manipulation
  * Named regressions below map 1:1 to his 2026-12-12 phone screenshots.
  * A red check blocks merge until fixed green. See AGENTS.md.
  */
@@ -132,13 +133,18 @@ for (const vp of VIEWPORTS) {
           gapAbove: prev ? Math.round(fr.top - prev.getBoundingClientRect().bottom) : 0
         };
       }
+      const viewportMeta = document.querySelector('meta[name="viewport"]')?.content || "";
       return {
-        vw, scrollW: document.documentElement.scrollWidth, clipped, smallFields, pillInfo, footerInfo
+        vw, scrollW: document.documentElement.scrollWidth, clipped, smallFields, pillInfo, footerInfo,
+        viewportMeta, bodyTouchAction: getComputedStyle(document.body).touchAction
       };
     });
     check(`[${vp.name}] ${path} no-horizontal-overflow`, d.scrollW <= d.vw + 1, `scrollWidth ${d.scrollW} > ${d.vw}`);
     check(`REGRESSION no-sideways-clipping [${vp.name}] ${path}`, d.clipped.length === 0, d.clipped.join("; "));
     check(`[${vp.name}] ${path} fields-16px-no-ios-zoom`, d.smallFields.length === 0, d.smallFields.join("; "));
+    check(`REGRESSION no-mobile-zoom [${vp.name}] ${path}`,
+      /maximum-scale=1/.test(d.viewportMeta) && /user-scalable=no/.test(d.viewportMeta) && d.bodyTouchAction === "manipulation",
+      `viewport "${d.viewportMeta}", touch-action ${d.bodyTouchAction}`);
     if (d.pillInfo) {
       check(`[${vp.name}] ${path} pill-height-sane`, d.pillInfo.h <= 64, `pill ${d.pillInfo.h}px tall`);
       check(`REGRESSION pill-menu-same-size [${vp.name}] ${path}`, d.pillInfo.fonts.length === 1, `font sizes ${d.pillInfo.fonts.join(",")}`);
