@@ -61,6 +61,7 @@ const CORE_ASSETS = [
   asset('assets/js/site-dock.js'),
   asset('assets/js/v11.js'),
   asset('assets/css/v11.css'),
+  asset('assets/css/design-skills-preview.css'),
   asset('assets/js/pwa-install.js'),
   asset('assets/js/aria-lang.js'),
   asset('assets/js/site-preferences.js'),
