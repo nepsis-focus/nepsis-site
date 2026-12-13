@@ -79,6 +79,15 @@
   var pill = document.createElement("nav");
   pill.className = "v11-pill";
   pill.setAttribute("aria-label", t("Κύρια πλοήγηση", "Main navigation"));
+  // One sliding highlight behind the pill items. It moves to the tapped
+  // item on pointerdown, so the pressed/active state is visible while the
+  // finger is still down and while the next page is on its way — not only
+  // after that page loads (Αλέξανδρος, 2026-12-14).
+  var pillIndicator = document.createElement("span");
+  pillIndicator.className = "v11-pill__indicator";
+  pillIndicator.setAttribute("aria-hidden", "true");
+  pill.appendChild(pillIndicator);
+  var pillItems = [];
   [["index.html", t("Αρχική", "Home"), "index"],
    ["practice.html#stageGrid", "Timer", "practice"],
    ["my-nepsis.html", t("Πρόοδος", "Progress"), "my-nepsis"],
@@ -88,6 +97,7 @@
     a.textContent = item[1];
     if (page === item[2]) a.setAttribute("aria-current", "page");
     pill.appendChild(a);
+    pillItems.push(a);
   });
   var menuBtn = document.createElement("button");
   menuBtn.type = "button";
@@ -96,6 +106,84 @@
   menuBtn.setAttribute("aria-expanded", "false");
   menuBtn.setAttribute("aria-controls", "v11MenuSheet");
   pill.appendChild(menuBtn);
+  pillItems.push(menuBtn);
+
+  var currentPillItem = pill.querySelector('[aria-current="page"]');
+  var activePillItem = currentPillItem;
+  var pillNavigating = false;
+  var pillReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function movePillIndicator(item, instant) {
+    activePillItem = item || null;
+    pillItems.forEach(function (x) {
+      x.classList.toggle("is-active-visual", x === activePillItem);
+    });
+    if (!item) { pillIndicator.classList.remove("is-visible"); return; }
+    if (instant) pillIndicator.classList.add("no-transition");
+    pillIndicator.style.width = item.offsetWidth + "px";
+    pillIndicator.style.height = item.offsetHeight + "px";
+    pillIndicator.style.transform =
+      "translate(" + item.offsetLeft + "px," + item.offsetTop + "px)";
+    pillIndicator.classList.add("is-visible");
+    if (instant) {
+      void pillIndicator.offsetWidth; // commit the jump before transitions return
+      pillIndicator.classList.remove("no-transition");
+    }
+  }
+  function pressPillItem(item) {
+    pillItems.forEach(function (x) { x.classList.toggle("is-pressed", x === item); });
+    pillIndicator.classList.add("is-pressed");
+    movePillIndicator(item, false);
+  }
+  function releasePillPress() {
+    pillItems.forEach(function (x) { x.classList.remove("is-pressed"); });
+    pillIndicator.classList.remove("is-pressed");
+  }
+  function restorePillIndicator() {
+    if (pillNavigating) return;
+    releasePillPress();
+    movePillIndicator(sheet.hidden ? currentPillItem : menuBtn, false);
+  }
+  pillItems.forEach(function (item) {
+    item.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button > 0) return;
+      pressPillItem(item);
+    });
+    item.addEventListener("pointerup", releasePillPress);
+    item.addEventListener("pointercancel", restorePillIndicator);
+    item.addEventListener("pointerleave", function (e) {
+      // Finger/mouse slid off before the tap completed: slide back.
+      if (e.buttons) restorePillIndicator();
+    });
+    item.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") pressPillItem(item);
+    });
+    item.addEventListener("keyup", releasePillPress);
+    item.addEventListener("blur", releasePillPress);
+  });
+  // Links: let the highlight visibly travel to the tapped item first,
+  // then navigate. Modified clicks (new tab etc.) keep native behaviour.
+  pillItems.slice(0, 4).forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+      if (a === currentPillItem) return; // already here: no artificial wait
+      e.preventDefault();
+      if (pillNavigating) return;
+      pillNavigating = true;
+      pressPillItem(a);
+      var go = function () { location.href = a.href; };
+      if (pillReducedMotion.matches) go();
+      else setTimeout(go, 320);
+    });
+  });
+  window.addEventListener("resize", function () {
+    movePillIndicator(activePillItem, true);
+  });
+  window.addEventListener("orientationchange", function () {
+    setTimeout(function () { movePillIndicator(activePillItem, true); }, 60);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { movePillIndicator(activePillItem, true); });
+  }
 
   var bg = document.createElement("div");
   bg.className = "v11-sheetbg";
@@ -120,6 +208,7 @@
     '<button type="button" class="v11-menuitem" id="v11CoachChat"><span class="ic" aria-hidden="true">💬</span><strong>AI Coach chat</strong><small>' +
     t("Ρώτα κάτι γρήγορα", "Ask something quickly") + "</small></button></div>";
   document.body.append(bg, sheet, pill);
+  movePillIndicator(currentPillItem, true);
 
   function setMenu(open) {
     sheet.hidden = !open;
@@ -128,6 +217,7 @@
     sheet.classList.toggle("open", open);
     bg.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
+    movePillIndicator(open ? menuBtn : currentPillItem, false);
     if (open) { var f = sheet.querySelector(".v11-menuitem"); if (f) f.focus(); }
   }
   menuBtn.addEventListener("click", function () { setMenu(sheet.hidden); });
@@ -186,7 +276,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v87";
+    build.textContent = "Nepsis v88";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

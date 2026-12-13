@@ -94,15 +94,37 @@ body.v11 .site-header__actions,body.v11 .coach-controls{
   max-width:calc(100vw - 20px); overflow-x:auto; scrollbar-width:none;
 }
 .v11-pill::-webkit-scrollbar{display:none}
+/* Sliding active/pressed highlight: travels to the tapped item on
+   pointerdown (see v11.js), clearly visible during the transition. */
+.v11-pill__indicator{
+  position:absolute; left:0; top:0; z-index:0; border-radius:999px;
+  background:rgba(255,255,255,.18);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  opacity:0; pointer-events:none; will-change:transform,width;
+  transition:transform .38s var(--v11-ease),width .38s var(--v11-ease),
+    height .38s var(--v11-ease),opacity .2s ease,background .15s ease;
+}
+.v11-pill__indicator.is-visible{opacity:1}
+.v11-pill__indicator.is-pressed{background:rgba(255,255,255,.30)}
+.v11-pill__indicator.no-transition{transition:none}
 .v11-pill a,.v11-pill button{
+  position:relative; z-index:1;
   font:inherit; font-weight:700; font-size:13.5px; color:rgba(255,255,255,.72);
   background:none; border:0; border-radius:999px; padding:10px 15px;
+  min-height:44px; box-sizing:border-box;
   text-decoration:none; white-space:nowrap; cursor:pointer;
-  transition:background .3s var(--v11-ease),color .3s;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:color .25s ease,transform .15s ease;
 }
 .v11-pill a:hover,.v11-pill button:hover{color:#fff}
-.v11-pill a[aria-current="page"],.v11-pill button[aria-expanded="true"]{
-  background:rgba(255,255,255,.16); color:#fff;
+.v11-pill a[aria-current="page"],.v11-pill button[aria-expanded="true"],
+.v11-pill a.is-active-visual,.v11-pill button.is-active-visual{color:#fff}
+.v11-pill a.is-pressed,.v11-pill button.is-pressed,
+.v11-pill a:active,.v11-pill button:active{color:#fff; transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){
+  .v11-pill__indicator,.v11-pill a,.v11-pill button{transition:none}
+  .v11-pill a.is-pressed,.v11-pill button.is-pressed,
+  .v11-pill a:active,.v11-pill button:active{transform:none}
 }
 .v11-sheetbg{position:fixed; inset:0; z-index:93; background:rgba(27,20,12,.34);
   opacity:0; pointer-events:none; transition:opacity .3s}
@@ -350,11 +372,15 @@ body.v11 .wp-btn--whop{border-radius:999px!important; background:var(--v11-ember
   body.v11 .nepsis-lang-select{max-width:112px}
 }
 @media(prefers-reduced-motion:reduce){
-  .v11-pill a,.v11-sheet,.v11-menuitem,body.v11 .odo-strip,body.v11 .bar{transition:none!important}
+  .v11-pill a,.v11-pill button,.v11-pill__indicator,.v11-sheet,.v11-menuitem,body.v11 .odo-strip,body.v11 .bar{transition:none!important}
 }
 
 body.v11>.v11-pill a,body.v11>.v11-pill button{color:rgba(255,255,255,.78)!important}
-body.v11>.v11-pill a[aria-current="page"],body.v11>.v11-pill button[aria-expanded="true"]{color:#fff!important;background:rgba(255,255,255,.16)}
+/* Active look comes from the sliding indicator only, so exactly one item
+   is highlighted at a time — including mid-tap and while Menu is open. */
+body.v11>.v11-pill a[aria-current="page"],body.v11>.v11-pill button[aria-expanded="true"],
+body.v11>.v11-pill a.is-active-visual,body.v11>.v11-pill button.is-active-visual,
+body.v11>.v11-pill a.is-pressed,body.v11>.v11-pill button.is-pressed{color:#fff!important;background:none}
 body.v11 #accBtn,body.v11 #accountBtn,body.v11 .acc-btn,body.v11 .account-btn{background:var(--v11-sage)!important;color:#fff!important}
 .v11-sheet,.v11-folder{box-sizing:border-box}
 @media(max-width:560px){body.v11 .nepsis-lang-select{max-width:104px;font-size:12px;padding:8px 24px 8px 10px}body.v11 .v11-profile,body.v11 #accountBtn,body.v11 #accBtn{padding:9px 12px;font-size:12.5px}}
