@@ -5,7 +5,7 @@
 (function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title data-el="Nepsis · Επικοινωνία" data-en="Nepsis · Get in touch">Nepsis · Επικοινωνία</title>
 <meta name="description" content="Get in touch with Nepsis. Write to us about an idea, a problem, a collaboration or Nepsis+.">
 <link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/v11.css?v=4">
+<link rel="stylesheet" href="assets/css/v11.css?v=5">
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
@@ -83,6 +83,6 @@ if ("serviceWorker" in navigator) {
 </footer>
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/ambient-sounds.js" defer></script>
-<script src="assets/js/v11.js?v=4" defer></script>
+<script src="assets/js/v11.js?v=5" defer></script>
 </body>
 </html>
