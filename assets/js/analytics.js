@@ -11,6 +11,12 @@
     ? window.NepsisSite.isProductionHost(host)
     : (host === "nepsis-focus.github.io" || host === "nepsis-site.nepsis-corp.workers.dev");
   let posthogStarted = false;
+  // Sentry DSN is a public client identifier (not a secret); events are sent
+  // only after the same consent as analytics, scrubbed, with no user identification.
+  const SENTRY_DSN = "https://60222116c5837e227d0c5979c5599f27@o4512596687978496.ingest.de.sentry.io/4512596830191696";
+  let sentryStarted = false;
+  let sentrySent = 0;
+  const sentrySeen = new Set();
 
   function readConsent() {
     try { const value=localStorage.getItem(CONSENT_KEY); return value==="granted"||value==="denied"?value:null; }
@@ -56,7 +62,65 @@
   function canLoadPostHog() {
     return isProductionHost && POSTHOG_PRODUCTION_ENABLED;
   }
+
+  function scrubText(value) {
+    return String(value == null ? "" : value)
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+      .replace(/https?:\/\/[^\s"')]+/gi, (url) => { try { const u = new URL(url); return u.origin + u.pathname; } catch (_) { return "[url]"; } })
+      .replace(/\b[A-Za-z0-9_-]{32,}\b/g, "[token]")
+      .slice(0, 300);
+  }
+  function sentryFrames(stack) {
+    const frames = [];
+    for (const line of String(stack || "").split("\n").slice(0, 20)) {
+      const match = line.match(/(https?:\/\/[^\s)]+):(\d+):(\d+)/);
+      if (!match) continue;
+      let filename = match[1];
+      try { const u = new URL(filename); filename = u.origin + u.pathname; } catch (_) { continue; }
+      const fn = line.replace(/^\s*at\s+/, "").split(" (")[0].slice(0, 80);
+      frames.push({ filename, function: scrubText(fn) || "?", lineno: Number(match[2]), colno: Number(match[3]), in_app: filename.includes(location.hostname) });
+    }
+    return frames.reverse();
+  }
+  function reportSentryError(error, type) {
+    if (!sentryStarted || readConsent() !== "granted" || sentrySent >= 5) return;
+    const message = scrubText(error && error.message ? error.message : error) || "Unknown error";
+    const key = type + ":" + message;
+    if (sentrySeen.has(key)) return;
+    sentrySeen.add(key); sentrySent += 1;
+    let dsn;
+    try { dsn = new URL(SENTRY_DSN); } catch (_) { return; }
+    const eventId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(16) + Math.random().toString(16).slice(2)).replace(/-/g, "");
+    const payload = {
+      event_id: eventId,
+      timestamp: new Date().toISOString(),
+      platform: "javascript",
+      level: "error",
+      logger: "nepsis",
+      environment: "production",
+      release: "nepsis-v88",
+      tags: { section: pageSection() },
+      request: { url: location.origin + location.pathname },
+      exception: { values: [{ type: scrubText(type) || "Error", value: message, stacktrace: { frames: sentryFrames(error && error.stack) } }] }
+    };
+    const envelope = [
+      JSON.stringify({ event_id: eventId, sent_at: new Date().toISOString(), dsn: SENTRY_DSN }),
+      JSON.stringify({ type: "event" }),
+      JSON.stringify(payload)
+    ].join("\n");
+    const endpoint = dsn.origin + "/api" + dsn.pathname + "/envelope/?sentry_key=" + encodeURIComponent(dsn.username) + "&sentry_version=7&sentry_client=nepsis/1.0";
+    try {
+      fetch(endpoint, { method: "POST", body: envelope, keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {});
+    } catch (_) {}
+  }
+  function startSentry() {
+    if (sentryStarted || readConsent() !== "granted" || !isProductionHost) return;
+    sentryStarted = true;
+    window.addEventListener("error", (event) => reportSentryError(event.error || event.message, "Error"));
+    window.addEventListener("unhandledrejection", (event) => reportSentryError(event.reason, "UnhandledRejection"));
+  }
   function startAnalytics() {
+    startSentry();
     if(readConsent()!=="granted"||posthogStarted||!canLoadPostHog()) return;
     if(loadPostHog()) {
       // Use PostHog's reserved pageview event for Web Analytics, with a sanitized URL.
@@ -84,8 +148,8 @@
   });
 
   const copy={
-    el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει συμβάντα χρήσης στο PostHog (σελίδες, χρονόμετρο, συνεδρίες). Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο"},
-    en:{title:"Optional analytics",body:"Allow sends usage events to PostHog (pages, timer, sessions). No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy"}
+    el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει συμβάντα χρήσης στο PostHog και καθαρισμένες αναφορές σφαλμάτων στο Sentry. Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο"},
+    en:{title:"Optional analytics",body:"Allow sends usage events to PostHog and scrubbed error reports to Sentry. No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy"}
   };
   function language() {
     try { if(localStorage.getItem("nepsis-lang")==="en") return "en"; } catch (_) {}
