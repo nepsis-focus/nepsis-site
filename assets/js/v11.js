@@ -53,28 +53,58 @@
     actions.appendChild(prof);
   }
 
+  /* Lucide icons (ISC) — one icon system site-wide, approved 2026-12-14. */
+  var ICONS = {
+    "book-open": '<path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />',
+    "calendar-days": '<path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" />',
+    "chart-column": '<path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" />',
+    "circle-help": '<circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" />',
+    "crown": '<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" />',
+    "file-text": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" />',
+    "flask-conical": '<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" />',
+    "gamepad-2": '<line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" />',
+    "graduation-cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />',
+    "house": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
+    "leaf": '<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /> <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" />',
+    "lock": '<rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" />',
+    "mail": '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" />',
+    "menu": '<path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" />',
+    "message-circle": '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />',
+    "mic": '<path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" />',
+    "monitor": '<rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" />',
+    "music": '<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" />',
+    "route": '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" />',
+    "sparkles": '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" />',
+    "sun": '<circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" />',
+    "timer": '<line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" />',
+    "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" />',
+    "x": '<path d="M18 6 6 18" /> <path d="m6 6 12 12" />'
+  };
+  function icon(name, cls) {
+    return '<svg class="' + (cls || "v11-ic") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+  }
   /* ---- bottom pill + menu sheet (all pages) ---- */
   var MENU = [
-    ["index.html", "🏠", t("Αρχική", "Home"), t("Ξεκίνα από εδώ", "Start here"), 1],
-    ["practice.html#stageGrid", "⏱️", "Timer / Practice", t("Πρόθεση και συνεδρία", "Intention and session")],
-    ["coach.html", "🎙️", "Coach", t("Πες τι έχεις μπροστά σου", "Say what is in front of you")],
-    ["my-nepsis.html", "📈", t("Πρόοδος", "Progress"), t("Charts και σερί", "Charts and streak")],
-    ["diary.html", "🗓️", t("Ημερολόγιο", "Diary"), t("Οι μέρες σου", "Your days")],
-    ["library.html", "📖", t("Βιβλιοθήκη / Άρθρα", "Library / Articles"), t("Διάβασε ήρεμα", "Read calmly")],
-    ["exams.html", "📚", t("Εξετάσεις", "Exams"), t("Πλάνο χωρίς πανικό", "A plan without panic")],
-    ["community.html", "💬", t("Κοινότητα / Discord", "Community / Discord"), t("Μαζί με άλλους", "Together with others")],
-    ["reset.html", "🌿", t("Μικρή παύση", "Short pause"), t("Ανάσα και επιστροφή", "Breathe and return")],
-    ["break.html", "🎮", t("Το Διάλειμμα", "The Break"), t("10 μικρά παιχνίδια", "10 small games")],
-    ["desktop.html", "🖥️", t("Χρονόμετρο Windows", "Windows timer"), t("Στη γραμμή εργασιών", "In the taskbar")],
-    ["about.html", "☀️", t("Τι είναι το Nepsis", "What is Nepsis"), t("Η ιδέα πίσω από αυτό", "The idea behind it")],
-    ["how.html", "🪜", t("Πώς δουλεύει", "How it works"), t("Στάδια και ρυθμός", "Stages and rhythm")],
-    ["faq.html", "❓", t("Συχνές ερωτήσεις", "FAQ"), t("Απαντήσεις γρήγορα", "Quick answers")],
-    ["research.html", "🔎", t("Έρευνα", "Research"), t("Τι λέει η επιστήμη", "What the science says")],
-    ["premium.html", "✨", "Nepsis+", "€3.99 / €29.99", 1],
-    ["my-nepsis.html#studentPortal", "🎓", t("Φοιτητές", "Students"), t("Ο χώρος σου", "Your space")],
-    ["contact.html", "✉️", t("Επικοινωνία", "Contact"), "Get in touch"],
-    ["privacy.html", "🔒", t("Απόρρητο", "Privacy"), ""],
-    ["terms.html", "📄", t("Όροι χρήσης", "Terms"), ""]
+    ["index.html", "house", t("Αρχική", "Home"), t("Ξεκίνα από εδώ", "Start here"), 1],
+    ["practice.html#stageGrid", "timer", "Timer / Practice", t("Πρόθεση και συνεδρία", "Intention and session")],
+    ["coach.html", "mic", "Coach", t("Πες τι έχεις μπροστά σου", "Say what is in front of you")],
+    ["my-nepsis.html", "chart-column", t("Πρόοδος", "Progress"), t("Charts και σερί", "Charts and streak")],
+    ["diary.html", "calendar-days", t("Ημερολόγιο", "Diary"), t("Οι μέρες σου", "Your days")],
+    ["library.html", "book-open", t("Βιβλιοθήκη / Άρθρα", "Library / Articles"), t("Διάβασε ήρεμα", "Read calmly")],
+    ["exams.html", "graduation-cap", t("Εξετάσεις", "Exams"), t("Πλάνο χωρίς πανικό", "A plan without panic")],
+    ["community.html", "users", t("Κοινότητα / Discord", "Community / Discord"), t("Μαζί με άλλους", "Together with others")],
+    ["reset.html", "leaf", t("Μικρή παύση", "Short pause"), t("Ανάσα και επιστροφή", "Breathe and return")],
+    ["break.html", "gamepad-2", t("Το Διάλειμμα", "The Break"), t("10 μικρά παιχνίδια", "10 small games")],
+    ["desktop.html", "monitor", t("Χρονόμετρο Windows", "Windows timer"), t("Στη γραμμή εργασιών", "In the taskbar")],
+    ["about.html", "sun", t("Τι είναι το Nepsis", "What is Nepsis"), t("Η ιδέα πίσω από αυτό", "The idea behind it")],
+    ["how.html", "route", t("Πώς δουλεύει", "How it works"), t("Στάδια και ρυθμός", "Stages and rhythm")],
+    ["faq.html", "circle-help", t("Συχνές ερωτήσεις", "FAQ"), t("Απαντήσεις γρήγορα", "Quick answers")],
+    ["research.html", "flask-conical", t("Έρευνα", "Research"), t("Τι λέει η επιστήμη", "What the science says")],
+    ["premium.html", "crown", "Nepsis+", "€3.99 / €29.99", 1],
+    ["my-nepsis.html#studentPortal", "graduation-cap", t("Φοιτητές", "Students"), t("Ο χώρος σου", "Your space")],
+    ["contact.html", "mail", t("Επικοινωνία", "Contact"), "Get in touch"],
+    ["privacy.html", "lock", t("Απόρρητο", "Privacy"), ""],
+    ["terms.html", "file-text", t("Όροι χρήσης", "Terms"), ""]
   ];
   var pill = document.createElement("nav");
   pill.className = "v11-pill";
@@ -88,13 +118,13 @@
   pillIndicator.setAttribute("aria-hidden", "true");
   pill.appendChild(pillIndicator);
   var pillItems = [];
-  [["index.html", t("Αρχική", "Home"), "index"],
-   ["practice.html#stageGrid", "Timer", "practice"],
-   ["my-nepsis.html", t("Πρόοδος", "Progress"), "my-nepsis"],
-   ["premium.html", "Nepsis+", "premium"]].forEach(function (item) {
+  [["index.html", t("Αρχική", "Home"), "index", "house"],
+   ["practice.html#stageGrid", "Timer", "practice", "timer"],
+   ["my-nepsis.html", t("Πρόοδος", "Progress"), "my-nepsis", "chart-column"],
+   ["premium.html", "Nepsis+", "premium", "crown"]].forEach(function (item) {
     var a = document.createElement("a");
     a.href = url(item[0]);
-    a.textContent = item[1];
+    a.innerHTML = icon(item[3], "v11-pill-ic") + "<span>" + item[1] + "</span>";
     if (page === item[2]) a.setAttribute("aria-current", "page");
     pill.appendChild(a);
     pillItems.push(a);
@@ -102,7 +132,7 @@
   var menuBtn = document.createElement("button");
   menuBtn.type = "button";
   menuBtn.id = "v11MenuBtn";
-  menuBtn.innerHTML = '<span class="v11-menu-icon" aria-hidden="true">☰</span> ' + t("Μενού", "Menu");
+  menuBtn.innerHTML = '<span class="v11-menu-icon" aria-hidden="true">' + icon("menu", "v11-pill-ic") + '</span><span>' + t("Μενού", "Menu") + "</span>";
   menuBtn.setAttribute("aria-expanded", "false");
   menuBtn.setAttribute("aria-controls", "v11MenuSheet");
   pill.appendChild(menuBtn);
@@ -195,7 +225,7 @@
   sheet.hidden = true;
   var grid = MENU.map(function (m) {
     return '<a class="v11-menuitem' + (m[4] ? " hot" : "") + '" href="' + url(m[0]) + '">' +
-      '<span class="ic" aria-hidden="true">' + m[1] + "</span><strong>" + m[2] + "</strong>" +
+      '<span class="ic" aria-hidden="true">' + icon(m[1]) + "</span><strong>" + m[2] + "</strong>" +
       (m[3] ? "<small>" + m[3] + "</small>" : "") + "</a>";
   }).join("");
   sheet.innerHTML =
@@ -203,9 +233,9 @@
     '<p class="v11-sub">' + t("Όλες οι σελίδες, από ένα σημείο.", "Every page, from one place.") + "</p></div>" +
     '<button type="button" class="v11-close" aria-label="' + t("Κλείσιμο", "Close") + '">✕</button></div>' +
     '<div class="v11-menugrid">' + grid +
-    '<button type="button" class="v11-menuitem" id="v11Music"><span class="ic" aria-hidden="true">🎵</span><strong>' +
+    '<button type="button" class="v11-menuitem" id="v11Music"><span class="ic" aria-hidden="true">' + icon("music") + '</span><strong>' +
     t("Μουσική / ήχοι", "Music / sounds") + "</strong><small>" + t("Διακριτικά, από εδώ", "Discreetly, from here") + "</small></button>" +
-    '<button type="button" class="v11-menuitem" id="v11CoachChat"><span class="ic" aria-hidden="true">💬</span><strong>AI Coach chat</strong><small>' +
+    '<button type="button" class="v11-menuitem" id="v11CoachChat"><span class="ic" aria-hidden="true">' + icon("message-circle") + '</span><strong>AI Coach chat</strong><small>' +
     t("Ρώτα κάτι γρήγορα", "Ask something quickly") + "</small></button></div>";
   document.body.append(bg, sheet, pill);
   movePillIndicator(currentPillItem, true);
@@ -217,7 +247,7 @@
     sheet.classList.toggle("open", open);
     var menuIcon = menuBtn.querySelector('.v11-menu-icon');
     if (menuIcon) {
-      menuIcon.textContent = open ? '✕' : '☰';
+      menuIcon.innerHTML = icon(open ? "x" : "menu", "v11-pill-ic");
       menuIcon.classList.remove('v11-swap'); void menuIcon.offsetWidth; menuIcon.classList.add('v11-swap');
     }
     bg.classList.toggle("open", open);
@@ -286,7 +316,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v89";
+    build.textContent = "Nepsis v90";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

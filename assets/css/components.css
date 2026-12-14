@@ -246,11 +246,11 @@ body.home-page .hero h1 .hero-kicker {
 }
 .whop-upsell a:hover,
 .whop-upsell a:focus-visible {
-  color: var(--orange, #F0702A);
+  color: var(--orange, #CA5310);
   text-decoration: underline;
 }
 .whop-upsell a:focus-visible {
-  outline: 3px solid #F0702A55;
+  outline: 3px solid #CA531055;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -374,7 +374,7 @@ body.home-page .hero-copy .knowledge-note {
 .practice-page .thought-park-input:focus {
   outline: 2px solid rgba(240, 138, 36, 0.45);
   outline-offset: 1px;
-  border-color: #F08A24;
+  border-color: #CA5310;
 }
 .practice-page .thought-park-save {
   flex: 0 0 auto;
@@ -557,8 +557,8 @@ button.is-oauth-loading > svg,
   pointer-events: none;
 }
 .nepsis-ambient.is-playing .nepsis-ambient-toggle {
-  border-color: var(--orange, #F0702A);
-  color: var(--orange, #F0702A);
+  border-color: var(--orange, #CA5310);
+  color: var(--orange, #CA5310);
 }
 .nepsis-ambient.is-playing .nepsis-ambient-pulse {
   animation: nepsis-ambient-pulse 1.8s ease-out infinite;
@@ -604,8 +604,8 @@ button.is-oauth-loading > svg,
 }
 .nepsis-ambient-close:hover,
 .nepsis-ambient-close:focus-visible {
-  border-color: var(--orange, #F0702A);
-  color: var(--ember, #D8392B);
+  border-color: var(--orange, #CA5310);
+  color: var(--ember, #8F250C);
 }
 .nepsis-ambient-hint {
   margin: 6px 0 12px;
@@ -634,7 +634,7 @@ button.is-oauth-loading > svg,
 .nepsis-ambient-pick:hover,
 .nepsis-ambient-pick:focus-visible {
   transform: translateY(-1px);
-  border-color: var(--orange, #F0702A);
+  border-color: var(--orange, #CA5310);
 }
 .nepsis-ambient-pick.active {
   background: var(--np-accent-soft, rgba(184, 82, 34, .1));
@@ -651,7 +651,7 @@ button.is-oauth-loading > svg,
 }
 .nepsis-ambient-vol input[type="range"] {
   width: 100%;
-  accent-color: var(--orange, #F0702A);
+  accent-color: var(--orange, #CA5310);
 }
 .nepsis-ambient-stop {
   width: 100%;
@@ -667,8 +667,8 @@ button.is-oauth-loading > svg,
 }
 .nepsis-ambient-stop:hover:not(:disabled),
 .nepsis-ambient-stop:focus-visible:not(:disabled) {
-  border-color: var(--orange, #F0702A);
-  color: var(--ember, #D8392B);
+  border-color: var(--orange, #CA5310);
+  color: var(--ember, #8F250C);
 }
 .nepsis-ambient-stop:disabled {
   opacity: 0.55;
@@ -737,7 +737,7 @@ body.zen-active .nepsis-ambient { z-index: 120; }
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--orange, #F0702A);
+  background: var(--orange, #CA5310);
   transform: translateY(-50%);
   box-shadow: 0 0 0 3px rgba(240, 112, 42, .12);
 }
@@ -759,14 +759,14 @@ body.zen-active .nepsis-ambient { z-index: 120; }
   cursor: pointer;
 }
 .practice-page .nepsis-ambient-mute[aria-pressed="true"] {
-  border-color: var(--orange, #F0702A);
+  border-color: var(--orange, #CA5310);
   background: var(--np-accent-soft, rgba(184, 82, 34, .1));
 }
 .practice-page .nepsis-ambient-mute:hover,
 .practice-page .nepsis-ambient-mute:focus-visible,
 .practice-page .nepsis-ambient-stop:hover:not(:disabled),
 .practice-page .nepsis-ambient-stop:focus-visible:not(:disabled) {
-  border-color: var(--orange, #F0702A);
+  border-color: var(--orange, #CA5310);
 }
 .practice-page .nepsis-ambient-footnote {
   margin: 9px 2px 0;

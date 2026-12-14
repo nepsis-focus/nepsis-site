@@ -270,10 +270,10 @@ for (const vp of VIEWPORTS) {
     await goto(page, "index.html");
     const micro = await page.evaluate(() => ({
       emAnim: getComputedStyle(document.querySelector("h1 em")).animationName,
-      icon: document.querySelector(".v11-menu-icon")?.textContent
+      icon: document.querySelector(".v11-menu-icon svg") ? "svg" : ""
     }));
     check(`micro heading-second-line-reveal [${vp.name}]`, micro.emAnim === "v11-line-in", JSON.stringify(micro));
-    check(`micro menu-icon-present [${vp.name}]`, micro.icon === "\u2630", JSON.stringify(micro));
+    check(`micro menu-icon-present [${vp.name}]`, micro.icon === "svg", JSON.stringify(micro));
     await goto(page, "practice.html");
     await page.waitForTimeout(600);
     const prac = await page.evaluate(() => ({

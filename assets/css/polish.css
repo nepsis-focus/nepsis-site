@@ -135,9 +135,9 @@
   }
   /* Signed-in state reads as a calm confirmation, not an alert. */
   html body header :is(#accBtn, #accountBtn)[data-nepsis-signed-in="true"] {
-    border-color: rgba(78, 143, 107, .45);
-    color: #35684a;
-    background: rgba(78, 143, 107, .1);
+    border-color: rgba(202, 83, 16, .45);
+    color: #CA5310;
+    background: rgba(202, 83, 16, .1);
   }
 }
 html body :is(.site-header__actions, .head-right, .headright, .controls, .top-actions, .coach-controls) {

@@ -117,7 +117,7 @@ html body #stagePicker .stage-picker__button {
 .break-option {
   display: flex; align-items: center; justify-content: space-between; gap: 18px;
   margin: 22px auto 0; padding: 22px 24px;
-  border: 1.5px solid var(--np-border, #b9cba4); border-radius: 24px;
+  border: 1.5px solid var(--np-border, #FBBA72); border-radius: 24px;
   background: linear-gradient(160deg, #f7d8b6 0%, #f3e3cb 100%);
 }
 .break-option h3 { margin: 2px 0 4px; font-size: 1.35rem; }
