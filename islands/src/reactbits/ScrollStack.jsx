@@ -2,7 +2,6 @@
 'use client';
 
 import { Children, Fragment, isValidElement, useLayoutEffect, useRef } from 'react';
-import './ScrollStack.css';
 
 const resolveOffset = (value, size) => {
   if (typeof value === 'number') return value;

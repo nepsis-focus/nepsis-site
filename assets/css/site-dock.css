@@ -41,13 +41,13 @@ html.np-side-ready .fr-menu-button {
   padding: 0;
   background: var(--np-surface);
   border: 1px solid var(--np-border);
-  border-radius: 14px;
+  border-radius: var(--ds-radius-control);
   box-shadow: var(--np-shadow-sm);
   color: var(--np-text);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background .2s ease;
+  transition: background var(--ds-duration-fast) var(--ds-ease);
 }
 .np-menu-toggle:hover { background: var(--np-surface-muted); }
 .np-menu-toggle span {
@@ -56,7 +56,7 @@ html.np-side-ready .fr-menu-button {
   height: 2px;
   border-radius: 2px;
   background: currentColor;
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .2s ease;
+  transition: transform var(--ds-duration-base) var(--ds-ease), opacity var(--ds-duration-fast) var(--ds-ease);
 }
 /* 7px apart (2px line + 5px gap), so the three lines close into an X. */
 .np-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -100,7 +100,7 @@ html.np-side-ready .fr-menu-button {
   box-shadow: 1px 0 0 var(--np-border), 24px 0 48px -28px rgba(126, 45, 10, .38), inset 0 1px 0 rgba(255, 255, 255, .95);
   transform: translateX(-105%);
   visibility: hidden;
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1), visibility .35s;
+  transition: transform var(--ds-duration-base) var(--ds-ease), visibility var(--ds-duration-base);
 }
 .np-side.open {
   transform: none;
@@ -129,7 +129,7 @@ html.np-side-ready .fr-menu-button {
   height: 12px;
   border-radius: 50%;
   background: var(--np-accent);
-  box-shadow: 0 0 0 4px rgba(240, 112, 42, .16);
+  box-shadow: var(--ds-shadow-sm);
 }
 .np-side__close {
   display: grid;
@@ -155,13 +155,13 @@ html.np-side-ready .fr-menu-button {
   padding: 0 14px;
   background: var(--np-surface);
   border: 1px solid var(--np-border);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   color: var(--np-text);
   font: inherit;
   font-size: .95rem;
   outline: none;
 }
-.np-side__search-input:focus { border-color: var(--np-accent); box-shadow: 0 0 0 3px rgba(240, 112, 42, .15); }
+.np-side__search-input:focus { border-color: var(--np-accent); box-shadow: var(--ds-shadow-sm); }
 .np-side__search-results {
   display: flex;
   flex-direction: column;
@@ -170,11 +170,11 @@ html.np-side-ready .fr-menu-button {
   padding: 6px;
   background: var(--np-surface);
   border: 1px solid var(--np-border);
-  border-radius: 16px;
+  border-radius: var(--ds-radius-control);
 }
 .np-side__search-result {
   padding: 9px 10px;
-  border-radius: 10px;
+  border-radius: var(--ds-radius-control);
   color: var(--np-text);
   font-size: .95rem;
   font-weight: 700;
@@ -206,7 +206,7 @@ html.np-side-ready .fr-menu-button {
   padding: 10px;
   background: transparent;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--ds-radius-control);
   color: var(--np-muted);
   font: inherit;
   font-size: .72rem;
@@ -225,7 +225,7 @@ html.np-side-ready .fr-menu-button {
   border-bottom: 2px solid currentColor;
   content: "";
   transform: rotate(45deg) translateY(-2px);
-  transition: transform .3s ease;
+  transition: transform var(--ds-duration-base) var(--ds-ease);
 }
 .np-side__fold[aria-expanded="true"]::after { transform: rotate(225deg) translateY(-2px); }
 .np-side__list { display: flex; flex-direction: column; gap: 2px; }
@@ -242,7 +242,7 @@ html.np-side-ready .fr-menu-button {
   padding: 6px 10px;
   background: transparent;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--ds-radius-control);
   color: var(--np-soft);
   font: inherit;
   font-size: 1rem;
@@ -252,12 +252,12 @@ html.np-side-ready .fr-menu-button {
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background .2s ease, color .2s ease, transform .2s ease;
+  transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease), transform var(--ds-duration-fast) var(--ds-ease);
 }
 .np-side .wc-app:hover { background: rgba(240, 112, 42, .07); color: var(--np-text); }
 .np-side .wc-app:active { transform: scale(.985); }
 .np-side .wc-app[aria-current="page"] {
-  background: #FFF8EE;
+  background: var(--ds-surface-soft);
   box-shadow: inset 3px 0 0 var(--np-accent);
   color: var(--np-accent-ink);
   font-weight: 800;
@@ -269,11 +269,11 @@ html.np-side-ready .fr-menu-button {
   width: 34px;
   height: 34px;
   place-items: center;
-  background: #F6EEE4;
-  border: 1px solid #EADCCB;
-  border-radius: 11px;
-  color: #8A6F5E;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  background: var(--ds-surface-soft);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-control);
+  color: var(--ds-muted);
+  transition: background var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease), border-color var(--ds-duration-fast) var(--ds-ease);
 }
 .np-side .wc-tile svg { width: 18px; height: 18px; }
 .np-side .wc-app[aria-current="page"] .wc-tile,
@@ -325,7 +325,7 @@ html.np-side-ready .fr-menu-button {
   background: rgba(37, 33, 30, .28);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .35s ease;
+  transition: opacity var(--ds-duration-base) var(--ds-ease);
 }
 .np-side-scrim.open {
   opacity: 1;

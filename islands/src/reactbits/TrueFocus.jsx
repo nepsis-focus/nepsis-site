@@ -3,7 +3,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import './TrueFocus.css';
 
 const CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
 const FRAME_GAP = 10;

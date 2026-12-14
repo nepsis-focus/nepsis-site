@@ -7,7 +7,7 @@ body .wc-card { padding-top: 62px !important; }
   position: absolute; top: 0; left: 0; right: 0; z-index: 2;
   height: 46px; display: flex; align-items: center; padding: 0 18px; gap: 8px;
   border-bottom: 1px solid rgba(0, 0, 0, .06); box-sizing: border-box;
-  border-radius: 28px 28px 0 0;
+  border-radius: var(--ds-radius-card) var(--ds-radius-card) 0 0;
 }
 .wc-lights button {
   position: relative; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%;
@@ -15,18 +15,18 @@ body .wc-card { padding-top: 62px !important; }
 }
 .wc-lights button > span {
   width: 12px; height: 12px; border-radius: 50%; background: var(--wc-dot);
-  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .16); transition: filter .15s ease, transform .15s ease;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .16); transition: filter var(--ds-duration-fast) var(--ds-ease), transform var(--ds-duration-fast) var(--ds-ease);
 }
 .wc-lights button:hover > span, .wc-lights button:focus-visible > span { filter: brightness(.94); }
 .wc-lights button:active > span { transform: scale(.9); }
 .wc-lights button:focus-visible { outline: 2px solid rgba(0, 0, 0, .3); outline-offset: 1px; }
 .wc-red { --wc-dot: #ff5f57; }
 .wc-yellow { --wc-dot: #febc2e; }
-.wc-green { --wc-dot: #CA5310; }
+.wc-green { --wc-dot: var(--ds-bronze); }
 /* Symbols show when the pointer is over the group, as on macOS. */
 .wc-lights button::after {
   content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px;
-  opacity: 0; transition: opacity .12s ease; pointer-events: none;
+  opacity: 0; transition: opacity var(--ds-duration-fast) var(--ds-ease); pointer-events: none;
   background-position: center; background-size: contain; background-repeat: no-repeat;
 }
 .wc-lights:hover button::after, .wc-lights:focus-within button::after { opacity: 1; }
@@ -53,7 +53,7 @@ body .wc-card.wc-zoomed { width: min(680px, 94vw) ; max-width: none ; }
 /* Minimizing: the card shrinks toward the dock, then the overlay closes */
 body .wc-card.wc-to-dock {
   transform: translate(0, 46vh) scale(.12) ; opacity: 0 ;
-  transition: transform .34s cubic-bezier(.5, 0, .75, 0), opacity .3s ease ;
+  transition: transform var(--ds-duration-base) var(--ds-ease), opacity var(--ds-duration-base) var(--ds-ease) ;
 }
 
 @media (prefers-reduced-motion: reduce) {

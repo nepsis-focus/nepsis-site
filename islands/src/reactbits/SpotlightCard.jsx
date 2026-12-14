@@ -3,7 +3,6 @@
 
 import { useEffect, useRef } from 'react';
 
-import './SpotlightCard.css';
 
 const THEMES = {
   dark: {

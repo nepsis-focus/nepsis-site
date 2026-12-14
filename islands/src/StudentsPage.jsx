@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Dial from "./Dial.jsx";
+import { Button } from "./components/ui/button.jsx";
 
 /* UniStudents study programme (spec 2026-12-14).
    Free for everyone. Courses stay on this device. The UniStudents
@@ -440,9 +441,9 @@ export default function StudentsPage() {
             </button>
           ))}
         </div>
-        <button type="button" className="uni-btn uni-btn-primary uni-start" onClick={startTimer}>
+        <Button type="button" size="lg" className="uni-start" onClick={startTimer}>
           {t("Ξεκίνα το χρονόμετρο", "Start the timer")}
-        </button>
+        </Button>
         <p className="uni-sub">{t(
           "Μεγάλες συνεδρίες σπάνε αυτόματα σε μπλοκ 25′ με διαλείμματα 5′.",
           "Long sessions split automatically into 25-minute blocks with 5-minute breaks."

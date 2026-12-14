@@ -1,6 +1,6 @@
 /* Voice intention: say what you will finish, start the existing timer.
    Dark Editorial direction chosen by Αλέξανδρος: deep sage green, peach arch,
-   orange sun, cream Literata type, fine grain. Nepsis identity only. */
+   orange sun, cream Nunito type, fine grain. Nepsis identity only. */
 
 .vi-entry {
   grid-column: 1 / -1;
@@ -16,16 +16,16 @@
   padding: 24px 26px;
   overflow: hidden;
   text-align: left;
-  font-family: Manrope, Nunito, system-ui, sans-serif;
-  color: #fdf3df;
+  font-family: var(--ds-font-sans);
+  color: var(--ds-surface-warm);
   background:
     radial-gradient(420px 240px at 92% -30%, rgba(242, 199, 155, .28), transparent 65%),
-    linear-gradient(120deg, #8F250C 0%, #8F250C 58%, #8F250C 100%);
-  border: 1px solid #8F250C;
-  border-radius: 30px;
+    linear-gradient(120deg, var(--ds-brandy) 0%, var(--ds-brandy) 58%, var(--ds-brandy) 100%);
+  border: 1px solid var(--ds-brandy);
+  border-radius: var(--ds-radius-card);
   cursor: pointer;
   box-shadow: 0 24px 50px rgba(143, 37, 12, .34), inset 0 1px 0 rgba(253, 243, 223, .08);
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+  transition: transform var(--ds-duration-base) var(--ds-ease), box-shadow var(--ds-duration-base) var(--ds-ease);
 }
 /* Fine paper grain over the dark surfaces. */
 .vi-entry::before, .vi-card::before {
@@ -59,7 +59,7 @@
   flex: 0 0 auto;
   width: 96px;
   height: 124px;
-  border-radius: 999px 999px 24px 24px;
+  border-radius: var(--ds-radius-pill) var(--ds-radius-pill) var(--ds-radius-card) var(--ds-radius-card);
   background: linear-gradient(180deg, #f7d3a4, #eeb98a);
   border: 1px solid #d99f68;
   box-shadow: inset 0 0 0 6px rgba(253, 243, 223, .18), 0 14px 28px rgba(0, 0, 0, .28);
@@ -71,7 +71,7 @@
   inset: 9px 9px 0;
   border: 1.5px solid rgba(143, 37, 12, .28);
   border-bottom: 0;
-  border-radius: 999px 999px 0 0;
+  border-radius: var(--ds-radius-pill) var(--ds-radius-pill) 0 0;
 }
 .vi-entry__sun {
   position: absolute;
@@ -80,8 +80,8 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 32%, #ffb066, #e86f12 68%);
-  box-shadow: 0 0 30px rgba(232, 111, 18, .55);
+  background: radial-gradient(circle at 36% 32%, #ffb066, var(--ds-bronze-400) 68%);
+  box-shadow: var(--ds-shadow-md);
   transform: translateX(-50%);
 }
 .vi-entry__wave, .vi-wave {
@@ -97,8 +97,8 @@
 .vi-entry__wave i, .vi-wave i {
   display: block;
   width: 4px;
-  border-radius: 999px;
-  background: #8F250C;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-brandy);
 }
 .vi-entry__wave i:nth-child(1), .vi-wave i:nth-child(1) { height: 9px; }
 .vi-entry__wave i:nth-child(2), .vi-wave i:nth-child(2) { height: 17px; }
@@ -109,7 +109,7 @@
 .vi-wave i:nth-child(7) { height: 8px; }
 .vi-entry__copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1 1 auto; }
 .vi-entry__eyebrow, .vi-eyebrow {
-  font-family: Manrope, Nunito, system-ui, sans-serif;
+  font-family: var(--ds-font-sans);
   font-size: .74rem;
   font-weight: 800;
   letter-spacing: .22em;
@@ -117,23 +117,23 @@
   color: #f0b27a;
 }
 .vi-entry__title {
-  font-family: Literata, Georgia, serif;
+  font-family: var(--ds-font-sans);
   font-style: italic;
   font-weight: 560;
   font-size: clamp(1.65rem, 3.6vw, 2.45rem);
   line-height: 1.08;
   letter-spacing: -.015em;
-  color: #fdf3df;
+  color: var(--ds-surface-warm);
 }
 .vi-entry__title, .vi-entry__sub { overflow-wrap: normal; word-break: normal; hyphens: none; }
-.vi-entry__sub { color: #FDF0DC; font-size: .98rem; line-height: 1.55; max-width: 52ch; text-wrap: pretty; }
+.vi-entry__sub { color: var(--ds-surface-warm); font-size: .98rem; line-height: 1.55; max-width: 52ch; text-wrap: pretty; }
 .vi-entry__cta {
   position: relative;
   z-index: 1;
   flex: 0 0 auto;
   padding: 14px 24px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #f07d1a, #e86f12);
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(180deg, #f07d1a, var(--ds-bronze-400));
   color: #2a1503;
   font-weight: 800;
   box-shadow: 0 12px 26px rgba(232, 111, 18, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
@@ -157,11 +157,11 @@
   padding: 36px 36px calc(30px + env(safe-area-inset-bottom));
   background:
     radial-gradient(520px 340px at 108% -12%, rgba(242, 199, 155, .16), transparent 62%),
-    linear-gradient(165deg, #8F250C 0%, #8F250C 55%, #8F250C 100%);
-  border: 1px solid #8F250C;
-  border-radius: 34px;
-  color: #fdf3df;
-  font-family: Manrope, Nunito, system-ui, sans-serif;
+    linear-gradient(165deg, var(--ds-brandy) 0%, var(--ds-brandy) 55%, var(--ds-brandy) 100%);
+  border: 1px solid var(--ds-brandy);
+  border-radius: var(--ds-radius-card);
+  color: var(--ds-surface-warm);
+  font-family: var(--ds-font-sans);
   box-shadow: 0 38px 90px rgba(143, 37, 12, .6), inset 0 1px 0 rgba(253, 243, 223, .08);
   animation: vi-rise .45s cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -176,10 +176,10 @@
   border-radius: 50%;
   border: 1px solid rgba(143, 37, 12, .35);
   background: rgba(143, 37, 12, .55);
-  color: #fdf3df;
+  color: var(--ds-surface-warm);
   font-size: 1rem;
   cursor: pointer;
-  transition: background .25s ease, transform .25s ease;
+  transition: background var(--ds-duration-base) var(--ds-ease), transform var(--ds-duration-base) var(--ds-ease);
 }
 .vi-close:hover { background: rgba(143, 37, 12, .8); transform: rotate(90deg); }
 /* Peach arch panel anchored to the top-right corner, sun inside it.
@@ -191,9 +191,9 @@
   z-index: 0;
   width: clamp(118px, 34vw, 204px);
   height: clamp(238px, 38dvh, 326px);
-  border-radius: 999px 0 0 30px;
+  border-radius: var(--ds-radius-pill) 0 0 var(--ds-radius-card);
   background: linear-gradient(180deg, #f6cd9c, #eeb98a);
-  box-shadow: -18px 24px 44px rgba(0, 0, 0, .22);
+  box-shadow: var(--ds-shadow-lg);
   overflow: hidden;
   pointer-events: none;
 }
@@ -203,7 +203,7 @@
   border: 1.5px solid rgba(143, 37, 12, .26);
   border-right: 0;
   border-bottom: 0;
-  border-radius: 999px 0 0 0;
+  border-radius: var(--ds-radius-pill) 0 0 0;
 }
 .vi-arch::before { inset: 14px 0 14px 14px; }
 .vi-arch::after { inset: 30px 0 30px 30px; border-color: rgba(143, 37, 12, .16); }
@@ -215,10 +215,10 @@
   width: clamp(58px, 17vw, 92px);
   height: clamp(58px, 17vw, 92px);
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 32%, #ffb066, #e86f12 68%);
-  box-shadow: 0 0 46px rgba(232, 111, 18, .6);
+  background: radial-gradient(circle at 36% 32%, #ffb066, var(--ds-bronze-400) 68%);
+  box-shadow: var(--ds-shadow-lg);
   transform: translateX(-50%);
-  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+  transition: transform var(--ds-duration-slow) var(--ds-ease);
 }
 .vi-wave { z-index: 1; bottom: 22px; gap: 5px; }
 .vi-wave i { width: 5px; transform-origin: center; }
@@ -239,19 +239,19 @@
 body.practice-page .vi-card h2 {
   margin: 14px 0 10px;
   max-width: min(68%, calc(100% - 112px));
-  font-family: Literata, Georgia, serif;
+  font-family: var(--ds-font-sans);
   font-weight: 560;
   font-size: clamp(2.1rem, 10.5vw, 3.5rem);
   line-height: 1.05;
   letter-spacing: -.02em;
-  color: #fdf3df;
+  color: var(--ds-surface-warm);
   text-wrap: balance;
 }
 .vi-status {
   max-width: 66%;
   min-height: 1.5em;
   margin: 12px 0 18px;
-  color: #FDF0DC;
+  color: var(--ds-surface-warm);
   font-weight: 700;
   letter-spacing: .01em;
 }
@@ -262,8 +262,8 @@ body.practice-page .vi-card h2 {
   height: 10px;
   margin-right: 10px;
   border-radius: 50%;
-  background: #e86f12;
-  box-shadow: 0 0 0 4px rgba(232, 111, 18, .25);
+  background: var(--ds-bronze-400);
+  box-shadow: var(--ds-shadow-sm);
 }
 .vi-status.is-error { color: #ffb59d; }
 
@@ -281,9 +281,9 @@ body.practice-page .vi-card h2 {
   padding: 8px 0 6px;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #ffa257, #e86f12 72%);
+  background: radial-gradient(circle at 36% 30%, #ffa257, var(--ds-bronze-400) 72%);
   color: #2a1503;
-  font-family: Manrope, Nunito, system-ui, sans-serif;
+  font-family: var(--ds-font-sans);
   font-weight: 800;
   font-size: .72rem;
   letter-spacing: .02em;
@@ -295,7 +295,7 @@ body.practice-page .vi-card h2 {
     0 0 0 6px rgba(232, 111, 18, .16),
     0 0 0 7.5px rgba(253, 243, 223, .22),
     inset 0 1.5px 0 rgba(255, 255, 255, .45);
-  transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+  transition: transform var(--ds-duration-base) var(--ds-ease), box-shadow var(--ds-duration-base) var(--ds-ease);
 }
 .vi-speak:hover { transform: translateY(-2px); }
 .vi-speak:active { transform: scale(.96); }
@@ -325,13 +325,13 @@ body.practice-page .vi-card h2 {
   gap: 3.5px;
   height: 40px;
   opacity: .32;
-  transition: opacity .3s ease;
+  transition: opacity var(--ds-duration-base) var(--ds-ease);
 }
 .vi-live-wave i {
   display: block;
   width: 4px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #f2c79b, #e86f12);
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(180deg, #f2c79b, var(--ds-bronze-400));
   transform-origin: center;
 }
 .vi-live-wave i:nth-child(1) { height: 10px; }
@@ -356,15 +356,15 @@ body.practice-page .vi-card h2 {
 @keyframes vi-wave-dance { from { transform: scaleY(.38); } to { transform: scaleY(1.12); } }
 .vi-ghost {
   padding: 11px 17px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   border: 1.5px solid rgba(253, 243, 223, .45);
   background: transparent;
-  color: #fdf3df;
-  font-family: Manrope, Nunito, system-ui, sans-serif;
+  color: var(--ds-surface-warm);
+  font-family: var(--ds-font-sans);
   font-weight: 800;
   font-size: .95rem;
   cursor: pointer;
-  transition: background .25s ease, transform .25s ease;
+  transition: background var(--ds-duration-base) var(--ds-ease), transform var(--ds-duration-base) var(--ds-ease);
 }
 .vi-ghost:hover { background: rgba(253, 243, 223, .1); transform: translateY(-1px); }
 .vi-ghost:active { transform: scale(.97); }
@@ -385,12 +385,12 @@ body.practice-page .vi-card textarea.vi-text {
   box-sizing: border-box;
   padding: 8px 6px 14px 20px;
   border: 0 !important;
-  border-left: 3px solid #e86f12 !important;
+  border-left: 3px solid var(--ds-bronze-400) !important;
   border-bottom: 1.5px solid rgba(253, 243, 223, .22) !important;
-  border-radius: 0 18px 18px 0 !important;
+  border-radius: 0 var(--ds-radius-card) var(--ds-radius-card) 0 !important;
   background: linear-gradient(90deg, rgba(242, 199, 155, .09), transparent 70%) !important;
-  color: #fdf3df !important;
-  font-family: Literata, Georgia, serif;
+  color: var(--ds-surface-warm) !important;
+  font-family: var(--ds-font-sans);
   font-style: italic;
   font-weight: 500;
   font-size: 1.32rem;
@@ -398,7 +398,7 @@ body.practice-page .vi-card textarea.vi-text {
   letter-spacing: .002em;
   caret-color: #f07d1a;
   resize: vertical;
-  transition: color .35s ease, border-color .3s ease;
+  transition: color var(--ds-duration-base) var(--ds-ease), border-color var(--ds-duration-base) var(--ds-ease);
 }
 body.practice-page .vi-card.has-interim textarea.vi-text { color: rgba(253, 243, 223, .62) !important; }
 body.practice-page .vi-card textarea.vi-text:focus {
@@ -406,45 +406,45 @@ body.practice-page .vi-card textarea.vi-text:focus {
   border-bottom-color: rgba(242, 199, 155, .55) !important;
 }
 .vi-text::placeholder { color: rgba(253, 240, 220, .55); }
-.vi-count { text-align: right; font-size: .8rem; color: #FBE3C8; margin: 6px 2px 18px; font-variant-numeric: tabular-nums; }
+.vi-count { text-align: right; font-size: .8rem; color: var(--ds-caramel-100); margin: 6px 2px 18px; font-variant-numeric: tabular-nums; }
 .vi-durations { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
 .vi-durations button {
   flex: 1 1 0;
   min-width: 58px;
   padding: 13px 6px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   border: 1.5px solid rgba(253, 243, 223, .45);
   background: transparent;
-  color: #fdf3df;
-  font-family: Manrope, Nunito, system-ui, sans-serif;
+  color: var(--ds-surface-warm);
+  font-family: var(--ds-font-sans);
   font-weight: 800;
   font-size: 1.02rem;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background .25s ease, color .25s ease, transform .25s ease;
+  transition: background var(--ds-duration-base) var(--ds-ease), color var(--ds-duration-base) var(--ds-ease), transform var(--ds-duration-base) var(--ds-ease);
 }
 .vi-durations button:hover { background: rgba(253, 243, 223, .1); transform: translateY(-1px); }
 .vi-durations button:active { transform: scale(.96); }
 .vi-durations button[aria-pressed="true"] {
   background: linear-gradient(180deg, #f7d3a4, #f2c79b);
   border-color: #f2c79b;
-  color: #8F250C;
-  box-shadow: 0 10px 22px rgba(242, 199, 155, .25);
+  color: var(--ds-brandy);
+  box-shadow: var(--ds-shadow-md);
 }
 .vi-start {
   width: 100%;
   padding: 18px 22px;
   border: 0;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fff8ea, #fdf3df);
-  color: #8F250C;
-  font-family: Literata, Georgia, serif;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(180deg, #fff8ea, var(--ds-surface-warm));
+  color: var(--ds-brandy);
+  font-family: var(--ds-font-sans);
   font-weight: 650;
   font-size: 1.22rem;
   letter-spacing: .005em;
   cursor: pointer;
   box-shadow: 0 18px 38px rgba(0, 0, 0, .38), inset 0 1.5px 0 #fff;
-  transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+  transition: transform var(--ds-duration-base) var(--ds-ease), box-shadow var(--ds-duration-base) var(--ds-ease);
 }
 .vi-start:hover { transform: translateY(-2px); box-shadow: 0 24px 46px rgba(0, 0, 0, .42), inset 0 1.5px 0 #fff; }
 .vi-start:active { transform: scale(.985); }
@@ -454,13 +454,13 @@ body.practice-page .vi-card textarea.vi-text:focus {
   max-width: 48ch;
   font-size: .85rem;
   line-height: 1.65;
-  color: #FBE3C8;
+  color: var(--ds-caramel-100);
   text-align: center;
 }
 body.vi-open { overflow: hidden; }
 
 @media (max-width: 640px) {
-  .vi-entry { gap: 15px; padding: 19px; border-radius: 26px; }
+  .vi-entry { gap: 15px; padding: 19px; border-radius: var(--ds-radius-card); }
   .vi-entry__arch { width: 66px; height: 92px; }
   .vi-entry__sun { width: 33px; height: 33px; bottom: 29px; }
   .vi-entry__cta { display: none; }

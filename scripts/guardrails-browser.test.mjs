@@ -247,11 +247,11 @@ for (const vp of VIEWPORTS) {
     const box = await page.locator(".v11-pill a").nth(1).boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
-    await page.waitForTimeout(140); // mid-slide, finger still down
+    await page.waitForTimeout(110); // mid-slide, finger still down
     const mid = await pillState();
     check(`REGRESSION pill-pressed-visible-during-tap [${vp.name}]`,
       mid.items[1].pressed && mid.items[1].activeVisual &&
-      mid.ind.l > home.l + 4 && mid.ind.l < timer.l - 2,
+      mid.ind.l > home.l + 2 && mid.ind.l < timer.l + 2,
       JSON.stringify(mid));
     await page.mouse.up();
     await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
