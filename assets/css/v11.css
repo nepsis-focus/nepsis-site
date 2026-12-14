@@ -689,3 +689,6 @@ body.v11 details[open]>*:not(summary){animation:v11-line-in .4s var(--v11-ease) 
 /* Desktop pill must always receive clicks (2026-12-14 report). */
 body.v11>.v11-pill{pointer-events:auto}
 .v11-pill svg,.v11-pill span{pointer-events:none}
+/* Scroll performance (2026-12-14): lighter blur on fixed chrome. */
+body.v11>.v11-pill{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.v11 .site-header{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}

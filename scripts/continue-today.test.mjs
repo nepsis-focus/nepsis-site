@@ -13,12 +13,9 @@ const [indexHtml, indexJs, practiceJs, css, sw] = await Promise.all([
   read("sw.js")
 ]);
 
-test("homepage has a hidden-by-default continue card with one start button", () => {
-  assert.match(indexHtml, /id="continueToday" hidden/);
-  assert.match(indexHtml, /Συνέχισε από εκεί που σταμάτησες/);
-  assert.match(indexHtml, /id="continueLast"/);
-  assert.match(indexHtml, /id="continueNext"[^>]*hidden/);
-  assert.match(indexHtml, /wh-continue__cta" href="practice\.html#stageGrid"/);
+test("homepage stays simple: no session/continue card (lives in stages)", () => {
+  assert.doesNotMatch(indexHtml, /id="continueToday"/);
+  assert.doesNotMatch(indexHtml, /id="nepsisHomeIsland"/);
 });
 
 test("homepage reads only the active identity's continue record", () => {
@@ -42,5 +39,5 @@ test("practice saves the finished session and asks for the next step", () => {
 test("card and prompt are styled and the cache version moved", () => {
   assert.match(css, /\.wh-continue__card/);
   assert.match(css, /\.next-step-prompt/);
-  assert.match(sw, /nepsis-v96/);
+  assert.match(sw, /nepsis-v97/);
 });
