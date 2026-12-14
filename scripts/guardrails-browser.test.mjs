@@ -403,6 +403,43 @@ for (const vp of VIEWPORTS) {
       await page.evaluate(() => document.querySelector(".vi-modal").hidden));
     await page._ctx.close();
   }
+  // Newsletter: premium custom Brevo form (never the plain iframe again).
+  for (const path of ["practice.html#newsletter", "tips/phone-in-another-room.html#newsletter"]) {
+    const page = await newPage(vp, "el");
+    await goto(page, path);
+    await page.locator("[data-newsletter-form]").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(350);
+    const form = await page.evaluate(() => {
+      const f = document.querySelector("[data-newsletter-form]");
+      const input = f?.querySelector('input[name="EMAIL"]');
+      const button = f?.querySelector('button[type="submit"]');
+      const card = f?.closest(".np-newsletter-card");
+      const ir = input?.getBoundingClientRect(), br = button?.getBoundingClientRect(), cr = card?.getBoundingClientRect();
+      return {
+        exists: !!f, iframe: !!document.querySelector(".sub-frame"),
+        actionOk: !!f && f.action.includes(".sibforms.com/serve/"),
+        honeypot: !!f?.querySelector('input[name="email_address_check"]'),
+        locale: !!f?.querySelector('input[name="locale"]'),
+        inputH: ir?.height || 0, buttonH: br?.height || 0,
+        inputFont: input ? parseFloat(getComputedStyle(input).fontSize) : 0,
+        cardL: cr?.left || -1, cardR: cr?.right || 9999, vw: innerWidth
+      };
+    });
+    check(`[${vp.name}] newsletter-custom-form ${path}`,
+      form.exists && !form.iframe && form.actionOk && form.honeypot && form.locale, JSON.stringify(form));
+    check(`[${vp.name}] newsletter-controls-tappable ${path}`,
+      form.inputH >= 44 && form.buttonH >= 44 && form.inputFont >= 16 && form.cardL >= 0 && form.cardR <= form.vw + 1,
+      JSON.stringify(form));
+    await page.fill('[data-newsletter-form] input[name="EMAIL"]', "not-an-email");
+    await page.click('[data-newsletter-form] button[type="submit"]');
+    await page.waitForTimeout(250);
+    check(`[${vp.name}] newsletter-invalid-email-state ${path}`,
+      await page.evaluate(() => {
+        const st = document.querySelector("[data-newsletter-status]");
+        return !!st && !st.hidden && st.classList.contains("is-error") && st.textContent.trim().length > 0;
+      }));
+    await page._ctx.close();
+  }
   // Account / sign-in modal (my-nepsis)
   {
     const page = await newPage(vp);
