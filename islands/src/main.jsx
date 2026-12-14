@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import CoachPage from "./CoachPage.jsx";
 import DiaryPage from "./DiaryPage.jsx";
 import StaticPage from "./StaticPage.jsx";
+import StudentsPage from "./StudentsPage.jsx";
 import TrueFocus from "./reactbits/TrueFocus.jsx";
 import BlurText from "./reactbits/BlurText.jsx";
 import CountUp from "./reactbits/CountUp.jsx";
@@ -709,6 +710,7 @@ mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
 mount("nepsisDiaryRoot", <DiaryPage />);
 mount("coachReactRoot", <CoachPage />);
+mount("nepsisStudentsRoot", <StudentsPage />);
 
 const STATIC_PAGE_SCRIPTS = {
   "library.html": ["assets/js/pages/library-1.js"],
@@ -728,7 +730,8 @@ function mountRemainingStaticPages() {
     document.getElementById("coachReactRoot") ||
     document.getElementById("nepsisHomeIsland") ||
     document.getElementById("nepsisPracticeIsland") ||
-    document.getElementById("nepsisStagePicker")
+    document.getElementById("nepsisStagePicker") ||
+    document.getElementById("nepsisStudentsRoot")
   ) {
     return;
   }
