@@ -737,4 +737,94 @@ function mountRemainingStaticPages() {
   );
 }
 
+
+/* ===== Framer-alive: marquee, library deck, global reveals ===== */
+function AliveMarquee() {
+  const lang = useLanguage();
+  const words = lang === "el"
+    ? ["Συγκέντρωση", "5 λεπτά", "Ένα πράγμα", "Ρυθμός", "Ηρεμία", "Ροή", "Επιστροφή", "Βάθος"]
+    : ["Focus", "5 minutes", "One thing", "Rhythm", "Calm", "Flow", "Return", "Depth"];
+  const row = [...words, ...words];
+  return (
+    <div className="alive-marquee" aria-hidden="true">
+      <div className="alive-marquee-track">
+        {row.map((w, i) => (<span key={i}>{w}<i /></span>))}
+      </div>
+    </div>
+  );
+}
+
+function AliveDeck() {
+  const lang = useLanguage();
+  const [cards] = useState(() =>
+    Array.from(document.querySelectorAll("#cards .card")).slice(0, 6).map((c) => ({
+      tag: c.querySelector(".tag")?.textContent || "",
+      title: c.querySelector("h2")?.textContent || "",
+      text: c.querySelector("p")?.textContent || "",
+    })).filter((c) => c.title)
+  );
+  const [top, setTop] = useState(0);
+  if (!cards.length) return null;
+  return (
+    <div className="alive-deck" role="group" aria-label={lang === "el" ? "Προτεινόμενα άρθρα" : "Featured articles"}>
+      {cards.map((c, i) => {
+        const depth = (i - top + cards.length) % cards.length;
+        if (depth > 3) return null;
+        return (
+          <article key={i} className="alive-deck-card"
+            style={{ transform: `translateY(${depth * 14}px) scale(${1 - depth * 0.045}) rotate(${depth * 1.6 - 1.6}deg)`,
+                     opacity: 1 - depth * 0.18, zIndex: 10 - depth }}
+            onClick={() => setTop((top + 1) % cards.length)}>
+            <span className="alive-deck-tag">{c.tag}</span>
+            <h3>{c.title}</h3><p>{c.text}</p>
+          </article>
+        );
+      })}
+      <p className="alive-deck-hint">{lang === "el" ? "Πάτα την κάρτα για την επόμενη" : "Tap the card for the next one"} · {top + 1}/{cards.length}</p>
+    </div>
+  );
+}
+
+function mountAlive() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  if (page === "index.html" || page === "") {
+    const product = document.getElementById("product");
+    if (product && !document.getElementById("aliveMarquee")) {
+      const host = document.createElement("div"); host.id = "aliveMarquee";
+      product.parentNode.insertBefore(host, product);
+      createRoot(host).render(<AliveMarquee />);
+    }
+  }
+  if (page === "library.html") {
+    // StaticPage re-renders <main> first; wait until it settles, then mount.
+    let tries = 0;
+    const tryDeck = () => {
+      const grid = document.getElementById("cards");
+      if (grid && grid.querySelector(".card") && !document.getElementById("aliveDeck")) {
+        const host = document.createElement("div"); host.id = "aliveDeck";
+        grid.parentNode.insertBefore(host, grid);
+        createRoot(host).render(<AliveDeck />);
+      } else if (!document.getElementById("aliveDeck") && tries++ < 8) {
+        setTimeout(tryDeck, 400);
+      }
+    };
+    setTimeout(tryDeck, 500);
+  }
+  // Global scroll reveals, one system on every page.
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) return;
+  const targets = document.querySelectorAll(
+    "main section, main .wh-card, main .card, main .info-card, main .wp-plan, main .stage"
+  );
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("alive-in"); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+  targets.forEach((el, i) => {
+    if (el.closest(".v11-sheet")) return;
+    el.classList.add("alive-reveal");
+    el.style.transitionDelay = (i % 4) * 60 + "ms";
+    io.observe(el);
+  });
+}
 mountRemainingStaticPages();
+mountAlive();
