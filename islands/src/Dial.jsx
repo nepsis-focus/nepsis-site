@@ -20,9 +20,10 @@ function Ring({ r, frac, width, gradId }) {
   );
 }
 
-export default function Dial({ minutes, setMinutes, lang, max = 1440, idPrefix = "uni" }) {
+export default function Dial({ minutes, setMinutes, lang, max = 720, idPrefix = "uni" }) {
   const ref = useRef(null);
   const lastAngle = useRef(null);
+  const fracRef = useRef(0); // fractional minutes, so slow turns are not rounded away
   const angleOf = (event) => {
     const rect = ref.current.getBoundingClientRect();
     const x = event.clientX - (rect.left + rect.width / 2);
@@ -41,7 +42,13 @@ export default function Dial({ minutes, setMinutes, lang, max = 1440, idPrefix =
     if (delta < -Math.PI) delta += 2 * Math.PI;
     lastAngle.current = angle;
     // One full turn = 60 minutes. Keep rotating to add more; no visible limit.
-    setMinutes((m) => Math.max(5, Math.min(max, Math.round(m + (delta / (2 * Math.PI)) * 60))));
+    // Accumulate fractions: rounding each move would lose slow rotations.
+    fracRef.current += (delta / (2 * Math.PI)) * 60;
+    const whole = Math.trunc(fracRef.current);
+    if (whole !== 0) {
+      fracRef.current -= whole;
+      setMinutes((m) => Math.max(5, Math.min(max, m + whole)));
+    }
   };
   const end = () => { lastAngle.current = null; };
   const label = minutes >= 60
@@ -55,7 +62,7 @@ export default function Dial({ minutes, setMinutes, lang, max = 1440, idPrefix =
       <svg
         ref={ref} className="uni-dial" viewBox="0 0 220 220" role="slider"
         aria-label={lang === "el" ? "Διάρκεια μελέτης σε λεπτά" : "Study duration in minutes"}
-        aria-valuemin="5" aria-valuenow={minutes} tabIndex="0"
+        aria-valuemin="5" aria-valuemax={max} aria-valuenow={minutes} tabIndex="0"
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={end} onPointerCancel={end}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowUp") setMinutes((m) => Math.min(max, m + 5));

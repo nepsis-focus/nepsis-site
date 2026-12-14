@@ -8,6 +8,12 @@ import Dial from "./Dial.jsx";
 
 const PLAN_KEY = "nepsis-study-plan";
 const COURSE_KEY = "nepsis-course-focus";
+const PROGRESS_KEY = "nepsis-study-plan-progress";
+
+function validEcts(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
 
 function readCourses() {
   try {
@@ -18,7 +24,7 @@ function readCourses() {
       .map((c) => ({
         id: String(c.id || c.name),
         name: String(c.name).slice(0, 120),
-        ects: Number(c.ects) || null,
+        ects: validEcts(c.ects),
         examDate: /^\d{4}-\d{2}-\d{2}$/.test(c.examDate || "") ? c.examDate : "",
       }));
   } catch (e) {
@@ -28,9 +34,24 @@ function readCourses() {
 
 function readPlan() {
   try {
-    return JSON.parse(localStorage.getItem(PLAN_KEY) || "null");
+    const plan = JSON.parse(localStorage.getItem(PLAN_KEY) || "null");
+    if (!plan || !Array.isArray(plan.items) || !plan.items.length) return null;
+    if (!plan.items.every((i) => i && i.course && i.course.id && i.course.name && i.est)) return null;
+    return plan;
   } catch (e) {
     return null;
+  }
+}
+
+function readProgress() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+    return {
+      done: parsed && parsed.done && typeof parsed.done === "object" ? parsed.done : {},
+      readiness: parsed && parsed.readiness && typeof parsed.readiness === "object" ? parsed.readiness : {},
+    };
+  } catch (e) {
+    return { done: {}, readiness: {} };
   }
 }
 
@@ -71,17 +92,51 @@ export default function StudentsPage() {
   }, []);
   const t = (el, en) => (lang === "el" ? el : en);
 
-  const [courses, setCourses] = useState(readCourses);
+  const [savedPlan] = useState(readPlan);
+  const [initialProgress] = useState(readProgress);
+  const [courses, setCourses] = useState(() => {
+    const local = readCourses();
+    if (!savedPlan) return local;
+    const known = new Set(local.map((c) => c.id));
+    const fromPlan = savedPlan.items
+      .map((i) => i.course)
+      .filter((c) => !known.has(c.id))
+      .map((c) => ({ ...c, ects: validEcts(c.ects) }));
+    return [...local, ...fromPlan];
+  });
   const [newName, setNewName] = useState("");
   const [newEcts, setNewEcts] = useState("");
-  const [selected, setSelected] = useState([]);
-  const [step, setStep] = useState(0); // 0 pick, 1..n questions, n+1 hours, n+2 plan
-  const [answers, setAnswers] = useState({});
-  const [hoursPerDay, setHoursPerDay] = useState(2);
-  const [saved, setSaved] = useState(readPlan);
+  // Reload restores the saved programme instead of restarting the wizard.
+  const [selected, setSelected] = useState(() =>
+    savedPlan ? savedPlan.items.map((i) => i.course.id) : []
+  );
+  const [step, setStep] = useState(() => (savedPlan ? savedPlan.items.length + 2 : 0)); // 0 pick, 1..n questions, n+1 hours, n+2 plan
+  const [answers, setAnswers] = useState(() =>
+    savedPlan
+      ? Object.fromEntries(savedPlan.items.map((i) => [i.course.id, i.answer || {}]))
+      : {}
+  );
+  const [hoursPerDay, setHoursPerDay] = useState(() =>
+    savedPlan && savedPlan.hoursPerDay ? savedPlan.hoursPerDay : 2
+  );
+  const [saved, setSaved] = useState(savedPlan);
   const [dialMinutes, setDialMinutes] = useState(25);
-  const [doneState, setDoneState] = useState({}); // courseId -> "done"
-  const [readiness, setReadiness] = useState({});
+  const [doneState, setDoneState] = useState(initialProgress.done); // courseId -> "done"
+  const [readiness, setReadiness] = useState(initialProgress.readiness);
+
+  const saveProgress = (done, ready) => {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ done, readiness: ready })); } catch (e) {}
+  };
+  const markDone = (id) => {
+    const done = { ...doneState, [id]: "done" };
+    setDoneState(done);
+    saveProgress(done, readiness);
+  };
+  const markReadiness = (id, n) => {
+    const ready = { ...readiness, [id]: n };
+    setReadiness(ready);
+    saveProgress(doneState, ready);
+  };
 
   const chosen = useMemo(
     () => courses.filter((c) => selected.includes(c.id)),
@@ -97,7 +152,7 @@ export default function StudentsPage() {
     const course = {
       id: "m" + Date.now().toString(36),
       name: name.slice(0, 120),
-      ects: Number(newEcts) || null,
+      ects: validEcts(newEcts),
       examDate: "",
     };
     const next = [...courses, course];
@@ -120,25 +175,39 @@ export default function StudentsPage() {
       const answer = { goal: "good", knowledge: "little", examDate: course.examDate || "", ...(answers[course.id] || {}) };
       const est = estimateHours(course, answer);
       const days = daysUntil(answer.examDate);
-      const studyDays = days == null ? null : Math.max(1, days - 2);
-      const perDay = studyDays ? est.mid / studyDays : null;
+      // Past exam: no per-day hours, the date has already gone.
+      const studyDays = days == null || days < 0 ? null : Math.max(1, days - 2);
+      // perDay is hours/day (est.mid is total hours).
+      const perDay = days != null && days < 0 ? null : studyDays ? est.mid / studyDays : null;
       return { course, answer, est, days, perDay };
     });
+    // totalPerDay (hours/day) only counts courses with a future exam date;
+    // undated/past courses are flagged so the total is never read as complete.
     const totalPerDay = items.reduce((sum, i) => sum + (i.perDay || 0), 0);
-    const plan = { createdAt: new Date().toISOString(), hoursPerDay, items, totalPerDay };
+    const partialPerDay = items.some((i) => i.perDay == null);
+    const plan = { createdAt: new Date().toISOString(), hoursPerDay, items, totalPerDay, partialPerDay };
     setSaved(plan);
     try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) {}
     setStep(chosen.length + 2);
   };
 
   const deleteData = () => {
+    const ok = window.confirm(t(
+      "Θα διαγραφούν το πρόγραμμα ΚΑΙ όλα τα μαθήματά σου από αυτή τη συσκευή. Συνέχεια;",
+      "This deletes your programme AND all your courses from this device. Continue?"
+    ));
+    if (!ok) return;
     try {
       localStorage.removeItem(PLAN_KEY);
       localStorage.removeItem(COURSE_KEY);
+      localStorage.removeItem(PROGRESS_KEY);
     } catch (e) {}
     setSaved(null);
     setCourses([]);
     setSelected([]);
+    setAnswers({});
+    setDoneState({});
+    setReadiness({});
     setStep(0);
   };
 
@@ -293,6 +362,12 @@ export default function StudentsPage() {
       {plan && (
         <section className="uni-card" aria-label={t("Το πρόγραμμά σου", "Your programme")}>
           <h2>{t("Το πρόγραμμά σου", "Your programme")}</h2>
+          {(plan.partialPerDay || plan.items.some((i) => i.perDay == null)) && (
+            <p className="uni-sub">{t(
+              "Οι ώρες/μέρα υπολογίζονται μόνο για μαθήματα με μελλοντική ημερομηνία εξέτασης.",
+              "Hours/day are only calculated for courses with a future exam date."
+            )}</p>
+          )}
           {plan.totalPerDay > plan.hoursPerDay && (
             <p className="uni-warn">{t(
               `Οι ώρες δεν βγαίνουν με ${plan.hoursPerDay} ώρες/μέρα. Χρειάζεσαι περίπου ${plan.totalPerDay.toFixed(1)} ώρες/μέρα, ή λιγότερα μαθήματα, ή πιο ρεαλιστικό στόχο.`,
@@ -304,7 +379,9 @@ export default function StudentsPage() {
               <h3>{course.name}</h3>
               <p>
                 {t(`Περίπου ${est.low}–${est.high} ώρες συνολικά`, `About ${est.low}–${est.high} hours in total`)}
-                {days != null && days >= 0
+                {days != null && days < 0
+                  ? t(" · η εξέταση πέρασε", " · exam date has passed")
+                  : days != null
                   ? t(` · εξέταση σε ${days} μέρες`, ` · exam in ${days} days`)
                   : t(" · χωρίς ημερομηνία ακόμα", " · no exam date yet")}
                 {perDay
@@ -323,7 +400,7 @@ export default function StudentsPage() {
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button key={n} type="button" aria-pressed={readiness[course.id] === n}
                         className={"uni-chip" + (readiness[course.id] === n ? " is-on" : "")}
-                        onClick={() => setReadiness((r) => ({ ...r, [course.id]: n }))}>
+                        onClick={() => markReadiness(course.id, n)}>
                         {n}
                       </button>
                     ))}
@@ -331,7 +408,7 @@ export default function StudentsPage() {
                 </div>
               ) : (
                 <button type="button" className="uni-btn uni-btn-primary"
-                  onClick={() => setDoneState((d) => ({ ...d, [course.id]: "done" }))}>
+                  onClick={() => markDone(course.id)}>
                   {t("Το διάβασα", "I studied it")}
                 </button>
               )}
@@ -353,7 +430,7 @@ export default function StudentsPage() {
           "Γύρνα τον κύκλο. Συνέχισε να γυρνάς για περισσότερες ώρες.",
           "Turn the dial. Keep turning for more hours."
         )}</p>
-        <Dial minutes={dialMinutes} setMinutes={setDialMinutes} lang={lang} />
+        <Dial minutes={dialMinutes} setMinutes={setDialMinutes} lang={lang} max={720} />
         <div className="uni-chips">
           {[5, 10, 25, 45, 60, 90, 120, 180].map((m) => (
             <button key={m} type="button" aria-pressed={dialMinutes === m}

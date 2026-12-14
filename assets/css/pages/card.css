@@ -1,0 +1,44 @@
+/* Nepsis wallet-style card + QR. Palette only: #FBBA72 #CA5310 #BB4D00 #8F250C. */
+.card-page{padding:28px 0 120px}
+.card-wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.card-hero{text-align:center;margin-bottom:22px}
+.card-eyebrow{font-weight:900;letter-spacing:.14em;font-size:.78rem;color:#BB4D00;margin:0 0 8px}
+.card-hero h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.12;margin:0 0 10px;color:#8F250C}
+.card-lead{margin:0;color:#5b3a2a;font-weight:600;line-height:1.5}
+.wallet-card{position:relative;border-radius:28px;padding:24px;color:#fff7ee;background:linear-gradient(135deg,#8F250C 0%,#BB4D00 45%,#CA5310 78%,#FBBA72 135%);box-shadow:0 24px 50px rgba(143,37,12,.35);overflow:hidden;transition:transform .35s ease}
+.wallet-card::after{content:"";position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(251,186,114,.55),transparent 70%);pointer-events:none}
+@media (hover:hover){.wallet-card:hover{transform:translateY(-3px) rotate(-.4deg)}}
+.wc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wc-logo{font-weight:900;font-size:1.35rem;display:flex;align-items:center;gap:9px}
+.wc-dot{width:16px;height:16px;border-radius:50%;background:#FBBA72;box-shadow:0 0 0 5px rgba(251,186,114,.3)}
+.wc-chip{font-size:.68rem;font-weight:900;letter-spacing:.16em;border:1.5px solid rgba(255,247,238,.65);padding:6px 10px;border-radius:999px}
+.wc-name{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:900;margin:26px 0 4px;overflow-wrap:anywhere}
+.wc-stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px;min-height:64px}
+.wc-stat{background:rgba(255,247,238,.16);border:1px solid rgba(255,247,238,.35);border-radius:16px;padding:10px 14px;min-width:92px}
+.wc-stat strong{display:block;font-size:1.45rem;line-height:1}
+.wc-stat span{font-size:.78rem;font-weight:700;opacity:.92}
+.wc-bottom{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.wc-qr{background:#fff;border-radius:16px;padding:9px;width:132px;height:132px;flex:0 0 auto}
+.wc-qr svg{width:100%;height:100%;display:block}
+.wc-scan strong{display:block;font-size:1.15rem;margin-bottom:5px}
+.wc-scan span{font-weight:600;line-height:1.45;opacity:.95}
+.card-builder{margin-top:26px;background:#fff8f1;border:1px solid #f3d9c2;border-radius:24px;padding:20px}
+.card-label{font-weight:900;color:#8F250C;display:block;margin-bottom:8px}
+#cardName{width:100%;box-sizing:border-box;font-size:16px;font-weight:700;padding:14px 16px;border-radius:14px;border:2px solid #f0c9a8;background:#fff;color:#4a2413}
+#cardName:focus{outline:3px solid rgba(202,83,16,.35);border-color:#CA5310}
+.card-toggles{border:0;padding:0;margin:18px 0 6px;display:flex;flex-direction:column;gap:10px}
+.card-toggles legend{font-weight:900;color:#8F250C;margin-bottom:10px}
+.card-toggles label{display:flex;align-items:center;gap:12px;font-weight:700;color:#5b3a2a;min-height:44px;cursor:pointer}
+.card-toggles input{width:24px;height:24px;accent-color:#BB4D00;flex:0 0 auto}
+.card-privacy{font-size:.92rem;line-height:1.5;color:#7a4a33;font-weight:600}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.card-btn{flex:1 1 200px;min-height:52px;border-radius:16px;border:2px solid #CA5310;background:#fff;color:#8F250C;font:inherit;font-weight:900;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 16px;transition:transform .15s ease,background .2s ease}
+.card-btn:active{transform:scale(.98)}
+.card-btn--main{background:linear-gradient(135deg,#BB4D00,#CA5310);color:#fff7ee;border-color:#BB4D00}
+.card-btn--wallet{background:#3d1c0d;color:#FBBA72;border-color:#3d1c0d}
+.card-note{margin-top:16px;background:#fdf0e2;border:1px solid #f3d9c2;border-radius:16px;padding:16px;line-height:1.55;color:#5b3a2a;font-weight:600}
+.card-note strong{color:#8F250C}
+.card-note button{margin-top:10px}
+.card-public{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.card-public[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.wallet-card,.card-btn{transition:none}}

@@ -75,7 +75,7 @@
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(90deg, var(--bg) 0%, rgba(255,248,238,.96) 27%, rgba(255,248,238,.78) 41%, rgba(255,248,238,0) 69%);
   }
-  .hero .wrap { position: relative; z-index: 3; width: 100%; pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 3; width: 100%; pointer-events: auto; }
   .hero-copy { position: relative; z-index: 3; max-width: 535px; pointer-events: auto; }
   .hero h1 { font-size: clamp(2.7rem, 5vw, 4.65rem); font-weight: 800; line-height: 1.02; letter-spacing: -.02em; margin: 22px 0 0; max-width: 12ch; }
   .hero h1 em { font-family: "Literata", Georgia, serif; font-style: italic; font-weight: 500; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }

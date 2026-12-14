@@ -18,7 +18,7 @@ const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, ""
 const PAGES = [
   "index.html", "practice.html", "coach.html", "my-nepsis.html", "premium.html",
   "library.html", "community.html", "contact.html", "about.html", "how.html",
-  "faq.html", "exams.html", "students.html", "break.html", "diary.html", "desktop.html",
+  "faq.html", "exams.html", "students.html", "card.html", "break.html", "diary.html", "desktop.html",
   "privacy.html", "terms.html", "community-rules.html", "focus-rooms.html",
   "premium-success.html", "reset.html", "404.html",
   "tips/index.html", "tips/ai-in-studying.html", "tips/phone-in-another-room.html"

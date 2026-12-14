@@ -1,6 +1,6 @@
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v99';
+const CACHE_VERSION = 'nepsis-v102';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -19,6 +19,8 @@ const CORE_ASSETS = [
   asset('community-rules.html'),
   asset('research.html'),
   asset('exams.html'),
+  asset('students.html'),
+  asset('card.html'),
   asset('premium-success.html'),
   asset('404.html'),
   asset('tips/index.html'),
