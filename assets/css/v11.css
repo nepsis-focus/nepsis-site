@@ -49,7 +49,7 @@ body.v11 .wrap{max-width:min(1180px,100%)}
 /* ---------- top: logo + language + profile only, no top nav ---------- */
 body.v11 header,body.v11 .site-header,body.v11 .coach-header{
   position:sticky; top:0; z-index:60; background:rgba(255,249,240,.72)!important;
-  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(216,98,42,.14)!important; box-shadow:none!important;
 }
 body.v11 #menuBtn,body.v11 .menu-btn,body.v11 .menu-button,body.v11 .nepsis-menu-button,
@@ -133,7 +133,7 @@ body.v11 .site-header__actions,body.v11 .coach-controls{
   position:fixed; left:50%; transform:translate(-50%,24px);
   bottom:calc(84px + env(safe-area-inset-bottom)); z-index:94;
   width:min(720px,calc(100vw - 24px)); max-height:min(72dvh,640px); overflow:auto;
-  background:rgba(255,252,246,.94); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+  background:rgba(255,252,246,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.8); border-radius:var(--ds-radius-card); padding:26px;
   box-shadow:var(--ds-shadow-lg); opacity:0; pointer-events:none;
   transition:opacity var(--ds-duration-base) var(--v11-ease),transform var(--ds-duration-base) var(--v11-ease);
@@ -174,7 +174,7 @@ body.v11 .card,body.v11 .panel,body.v11 .tool-panel,body.v11 .info-card,
 body.v11 .wh-card,body.v11 .coach-card,body.v11 .stat{
   background:var(--v11-paper)!important; border:1px solid rgba(255,255,255,.75)!important;
   border-radius:var(--ds-radius-card)!important; box-shadow:var(--ds-shadow-lg) !important;
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
 }
 body.v11 .btn,body.v11 .wh-btn,body.v11 .coach-btn,body.v11 .tool-button{
   border-radius:var(--ds-radius-pill)!important; font-weight:700!important;
@@ -291,7 +291,7 @@ body.v11 #coachSend{background:var(--v11-ember)!important; color:#fff!important;
   max-width:860px; margin:34px auto 10px; text-align:left; width:100%; font:inherit; cursor:pointer;
   background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(242,198,160,.5));
   border:1px solid rgba(255,255,255,.85); border-radius:var(--ds-radius-card); padding:34px;
-  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   box-shadow:var(--ds-shadow-lg); color:var(--v11-ink);
 }
 .v11-folder .tab{display:inline-block; background:var(--v11-peach); color:var(--v11-sage);
