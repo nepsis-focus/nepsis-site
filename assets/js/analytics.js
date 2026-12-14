@@ -158,12 +158,12 @@
 
   const style=document.createElement("style");
   style.textContent=`
-    .nepsis-consent-panel{position:fixed;z-index:30;left:50%;bottom:calc(var(--wc-dock-clearance, 84px) + 8px);transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:min(42vh,280px);overflow:auto;padding:14px 16px;background:var(--card,#fffaf3);color:var(--fg,#3a2418);border:1px solid var(--border,#eadccb);border-radius:16px;box-shadow:0 12px 36px rgba(40,28,20,.16);font:inherit}
+    .nepsis-consent-panel{position:fixed;z-index:30;pointer-events:none;left:50%;bottom:calc(var(--wc-dock-clearance, 84px) + 8px);transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:min(42vh,280px);overflow:auto;padding:14px 16px;background:var(--card,#fffaf3);color:var(--fg,#3a2418);border:1px solid var(--border,#eadccb);border-radius:16px;box-shadow:0 12px 36px rgba(40,28,20,.16);font:inherit}
     .nepsis-consent-panel[hidden],.nepsis-consent-settings[hidden]{display:none}
     .nepsis-consent-panel h2{margin:0 0 4px;font-size:.95rem;line-height:1.3}
     .nepsis-consent-panel p{margin:0;font-size:.82rem;line-height:1.4}
     .nepsis-consent-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-    .nepsis-consent-actions button,.nepsis-consent-settings{min-height:40px;padding:8px 14px;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+    .nepsis-consent-actions button,.nepsis-consent-actions a,.nepsis-consent-settings{pointer-events:auto;min-height:40px;padding:8px 14px;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
     .nepsis-consent-actions .primary{background:var(--np-accent,#F0702A);border-color:var(--np-accent,#F0702A);color:var(--np-on-accent,#2A1408)}
     .nepsis-consent-actions a{margin-left:auto;color:#B8501A;font-size:.82rem;text-underline-offset:3px}
     .nepsis-consent-actions button:focus-visible,.nepsis-consent-settings:focus-visible,.nepsis-consent-actions a:focus-visible,.nepsis-analytics-link:focus-visible{outline:3px solid #9A3F14;outline-offset:3px}

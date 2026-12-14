@@ -443,12 +443,13 @@
 .uni-card{background:linear-gradient(150deg,#FFFDF8,#FBE3C8);border:1px solid rgba(143,37,12,.18);border-radius:28px;padding:28px;margin:24px 0;box-shadow:0 24px 44px -28px rgba(143,37,12,.55);animation:uni-in .45s ease both}
 @keyframes uni-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.uni-card{animation:none}}
-.uni-card h2{margin:0 0 8px;color:#8F250C;font-size:clamp(24px,4.5vw,34px)}
+.uni-card h2{margin:0 0 8px;color:#8F250C;font-size:clamp(24px,4.5vw,34px);overflow-wrap:break-word;word-break:break-word}
 .uni-sub{color:#5b4636;line-height:1.55}
 .uni-empty{background:rgba(251,186,114,.35);border-radius:16px;padding:14px 16px;line-height:1.55}
 .uni-course-list{display:grid;gap:10px;margin:16px 0}
 .uni-course{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;min-height:56px;padding:14px 18px;border-radius:18px;border:2px solid rgba(202,83,16,.35);background:#FFFDF8;font:inherit;font-weight:800;color:#4A1E0A;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease}
-.uni-course small{color:#BB4D00;font-weight:900}
+.uni-course span{min-width:0;overflow-wrap:break-word;word-break:break-word}
+.uni-course small{color:#BB4D00;font-weight:900;flex-shrink:0}
 .uni-course.is-on{background:linear-gradient(135deg,#FBBA72,#CA5310);border-color:#8F250C;color:#FFF7EC}
 .uni-course.is-on small{color:#FFF7EC}
 .uni-course:active,.uni-chip:active,.uni-btn:active{transform:scale(.97)}
@@ -468,7 +469,7 @@
 .uni-btn-ghost{background:#FFFDF8;color:#8F250C;border:2px solid rgba(202,83,16,.4)}
 .uni-warn{background:rgba(187,77,0,.14);border:1px solid rgba(187,77,0,.45);border-radius:16px;padding:14px 16px;line-height:1.55;font-weight:700}
 .uni-plan-item{border-top:1px solid rgba(143,37,12,.18);padding:18px 0}
-.uni-plan-item h3{margin:0 0 6px;color:#8F250C;font-size:22px}
+.uni-plan-item h3{margin:0 0 6px;color:#8F250C;font-size:22px;overflow-wrap:break-word;word-break:break-word}
 .uni-done{background:linear-gradient(135deg,rgba(251,186,114,.55),rgba(202,83,16,.18));border-radius:18px;padding:16px;display:grid;gap:8px}
 .uni-done strong{font-size:22px;color:#8F250C}
 .uni-timer-card{text-align:center}

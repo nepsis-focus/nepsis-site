@@ -732,7 +732,8 @@ function mountRemainingStaticPages() {
     document.getElementById("nepsisHomeIsland") ||
     document.getElementById("nepsisPracticeIsland") ||
     document.getElementById("nepsisStagePicker") ||
-    document.getElementById("nepsisStudentsRoot")
+    document.getElementById("nepsisStudentsRoot") ||
+    document.getElementById("nepsisCardRoot")
   ) {
     return;
   }
