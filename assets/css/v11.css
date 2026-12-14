@@ -689,3 +689,9 @@ body.v11 details[open]>*:not(summary){animation:v11-line-in .4s var(--v11-ease) 
 /* Desktop pill must always receive clicks (2026-12-14 report). */
 body.v11>.v11-pill{pointer-events:auto}
 .v11-pill svg,.v11-pill span{pointer-events:none}
+
+/* 2026-12-14 health-check fixes: footer wordmark always cream on the dark
+   footer strip (was barely legible), stat icons are inline SVG now. */
+body.v11 footer{background:#4A1E0A!important}
+body.v11 footer :is(.wordmark,.logo){color:#F7F3E6!important}
+body.v11 .stat-icon svg{width:19px;height:19px;display:block}

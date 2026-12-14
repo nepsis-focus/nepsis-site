@@ -81,3 +81,23 @@ test("practice ambient panel is not forced into page flow on mobile", async () =
   assert.match(nav, /html body:not\(\.practice-page\) \.nepsis-ambient/);
   assert.doesNotMatch(nav, /html body \.nepsis-ambient \{\s*position: relative !important;/);
 });
+
+test("no missing-glyph icons; Progress follows page language (2026-12-14)", async () => {
+  const [i18n, mine, mineJs, v11] = await Promise.all([
+    readFile(join(repoRoot, "assets/js/i18n.js"), "utf8"),
+    readFile(join(repoRoot, "my-nepsis.html"), "utf8"),
+    readFile(join(repoRoot, "assets/js/pages/my-nepsis-1.js"), "utf8"),
+    readFile(join(repoRoot, "assets/css/v11.css"), "utf8")
+  ]);
+  // ⌄ (U+2304) rendered as ▯ in the site font; chevron/check are SVG now.
+  assert.ok(!i18n.includes("\\u2304"), "i18n.js still uses U+2304 chevron glyph");
+  assert.match(i18n, /nepsis-lang-chevron/);
+  assert.match(i18n, /nepsis-lang-check/);
+  for (const glyph of ["◌", "↗", "◷", "✦"]) {
+    assert.ok(!mine.includes(`stat-icon" aria-hidden="true">${glyph}<`), `my-nepsis.html still uses ${glyph} stat glyph`);
+  }
+  assert.equal((mine.match(/class="stat-icon" aria-hidden="true"><svg/g) || []).length, 4);
+  // Weekday initials stayed Greek in EN because lang defaulted to "el".
+  assert.match(mineJs, /lang=\(document\.documentElement\.lang==="el"\?"el":"en"\)/);
+  assert.match(v11, /body\.v11 footer :is\(\.wordmark,\.logo\)\{color:#F7F3E6!important\}/);
+});
