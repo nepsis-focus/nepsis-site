@@ -686,3 +686,6 @@ body.v11 details[open]>*:not(summary){animation:v11-line-in .4s var(--v11-ease) 
   body.v11 button:active,body.v11 .btn:active{transform:none}
   body.v11 dialog[open],body.v11 details[open]>*:not(summary){animation:none}
 }
+/* Desktop pill must always receive clicks (2026-12-14 report). */
+body.v11>.v11-pill{pointer-events:auto}
+.v11-pill svg,.v11-pill span{pointer-events:none}
