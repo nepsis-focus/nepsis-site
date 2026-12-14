@@ -23,15 +23,15 @@
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
     function nearestMinutes(value) {
       if (!Number.isInteger(value)) return 5;
-      return Math.max(5, Math.min(180, value));
+      return Math.max(5, Math.min(720, value));
     }
     function clampMessage(low) {
       return low
         ? el("Το ελάχιστο είναι 5 λεπτά.", "Minimum is 5 minutes.")
-        : el("Το μέγιστο είναι 180 λεπτά.", "Maximum is 180 minutes.");
+        : el("Το μέγιστο είναι 720 λεπτά.", "Maximum is 720 minutes.");
     }
     function liveInvalid(typed, raw) {
-      return raw !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 180);
+      return raw !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 720);
     }
     function render() {
       const raw = minutes.value.trim();
@@ -121,7 +121,7 @@
     const remaining = Number(params.get("customRemaining"));
     const block = Number(params.get("customBlock"));
     const rest = Number(params.get("customBreak"));
-    if (![current, total, remaining, block, rest].every(Number.isInteger) || current < 5 || total < 5 || total > 180 || remaining < 0 || remaining > total || !((block === 25 && rest === 5) || (block === 50 && rest === 10))) return;
+    if (![current, total, remaining, block, rest].every(Number.isInteger) || current < 5 || total < 5 || total > 720 || remaining < 0 || remaining > total || !((block === 25 && rest === 5) || (block === 50 && rest === 10))) return;
     let handled = false;
     window.addEventListener("nepsis:session-completed", function (event) {
       if (handled || !event.detail || event.detail.stage !== "custom") return;

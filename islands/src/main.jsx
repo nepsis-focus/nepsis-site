@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import CoachPage from "./CoachPage.jsx";
 import DiaryPage from "./DiaryPage.jsx";
 import StaticPage from "./StaticPage.jsx";
+import StudentsPage from "./StudentsPage.jsx";
+import Dial from "./Dial.jsx";
 import TrueFocus from "./reactbits/TrueFocus.jsx";
 import BlurText from "./reactbits/BlurText.jsx";
 import CountUp from "./reactbits/CountUp.jsx";
@@ -709,6 +711,7 @@ mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
 mount("nepsisDiaryRoot", <DiaryPage />);
 mount("coachReactRoot", <CoachPage />);
+mount("nepsisStudentsRoot", <StudentsPage />);
 
 const STATIC_PAGE_SCRIPTS = {
   "library.html": ["assets/js/pages/library-1.js"],
@@ -728,7 +731,8 @@ function mountRemainingStaticPages() {
     document.getElementById("coachReactRoot") ||
     document.getElementById("nepsisHomeIsland") ||
     document.getElementById("nepsisPracticeIsland") ||
-    document.getElementById("nepsisStagePicker")
+    document.getElementById("nepsisStagePicker") ||
+    document.getElementById("nepsisStudentsRoot")
   ) {
     return;
   }
@@ -982,6 +986,51 @@ function RbPremium() {
   );
 }
 
+/* Same circular dial as UniStudents, as the custom-time picker of the
+   general timer. Synced both ways with the existing #customMinutes
+   field, so stages/plan/start keep working exactly as before. */
+function CustomDial() {
+  const input = () => document.getElementById("customMinutes");
+  const [lang, setLang] = useState(() => (document.documentElement.lang === "el" ? "el" : "en"));
+  const [minutes, setMinutesState] = useState(() => {
+    const v = Number(input() && input().value);
+    return Number.isInteger(v) && v >= 5 ? Math.min(720, v) : 40;
+  });
+  useEffect(() => {
+    const syncLang = () => setLang(document.documentElement.lang === "el" ? "el" : "en");
+    const observer = new MutationObserver(syncLang);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    const el = input();
+    const onInput = () => {
+      const v = Number(el.value);
+      if (Number.isInteger(v) && v >= 5 && v <= 720) setMinutesState(v);
+    };
+    if (el) el.addEventListener("input", onInput);
+    return () => { observer.disconnect(); if (el) el.removeEventListener("input", onInput); };
+  }, []);
+  const setMinutes = (updater) => {
+    setMinutesState((m) => {
+      const next = typeof updater === "function" ? updater(m) : updater;
+      const el = input();
+      if (el && Number(el.value) !== next) {
+        el.value = String(next);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      return next;
+    });
+  };
+  return (
+    <div className="custom-dial">
+      <Dial minutes={minutes} setMinutes={setMinutes} lang={lang} max={720} idPrefix="timer" />
+      <p className="custom-dial-hint">
+        {lang === "el"
+          ? "Γύρνα το ρολόι. Συνέχισε να γυρνάς για περισσότερες ώρες."
+          : "Turn the dial. Keep turning for more hours."}
+      </p>
+    </div>
+  );
+}
+
 function mountReactBits() {
   const page = location.pathname.split("/").pop() || "index.html";
   const insert = (id, anchor, position, component) => {
@@ -1001,6 +1050,8 @@ function mountReactBits() {
     const grid = document.getElementById("stageGrid");
     insert("rbStages", grid, "afterend", <RbStages />);
     insert("rbFirstSession", document.getElementById("rbStages"), "afterend", <RbFirstSession />);
+    const customLabel = document.querySelector('label[for="customMinutes"]');
+    insert("customDial", customLabel, "beforebegin", <CustomDial />);
   }
   if (page === "library.html" || page === "premium.html") {
     let tries = 0;
