@@ -79,7 +79,11 @@
   } catch (e) {}
   const baseStages = customSessionMode && isValidFocusMinutes(requestedCustomMinutes) ? [] : DEFAULT_STAGES;
   const STAGES = baseStages.concat(Array.from(customMinutes).sort(function (a, b) { return a - b; }).map(function (min) {
-    return { min: min, el: "Δικός σου χρόνος", en: "Your timer", d: "Η διάρκεια που επέλεξες.", de: "The duration you chose.", custom: true };
+    const chosenTotal = customSessionMode ? Number(timerParams.get("customTotal")) : NaN;
+    const totalNote = Number.isInteger(chosenTotal) && chosenTotal > min
+      ? { d: "Σύνολο " + chosenTotal + "′ · πρώτο μπλοκ " + min + "′ με διαλείμματα.", de: "Total " + chosenTotal + " min · first block " + min + " min with breaks." }
+      : { d: "Η διάρκεια που επέλεξες: " + min + "′.", de: "The duration you chose: " + min + " min." };
+    return { min: min, el: "Δικός σου χρόνος", en: "Your timer", d: totalNote.d, de: totalNote.de, custom: true };
   }));
   const C = 2 * Math.PI * 66;
   const TIMER_STORAGE_PREFIX = "nepsis-timer-session-";
