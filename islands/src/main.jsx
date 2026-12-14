@@ -705,7 +705,6 @@ function mount(id, component) {
   if (node) createRoot(node).render(component);
 }
 
-mount("nepsisHomeIsland", <HomeIsland />);
 mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
 mount("nepsisDiaryRoot", <DiaryPage />);
@@ -735,6 +734,7 @@ function mountRemainingStaticPages() {
   }
 
   const page = location.pathname.split("/").pop() || "index.html";
+  if (page === "index.html" || page === "") return;
   const scripts = STATIC_PAGE_SCRIPTS[page] || [];
   scripts.forEach((src) => {
     document.querySelectorAll(`script[src="${src}"]`).forEach((node) => node.remove());
@@ -796,14 +796,6 @@ function AliveDeck() {
 
 function mountAlive() {
   const page = location.pathname.split("/").pop() || "index.html";
-  if (page === "index.html" || page === "") {
-    const product = document.getElementById("product");
-    if (product && !document.getElementById("aliveMarquee")) {
-      const host = document.createElement("div"); host.id = "aliveMarquee";
-      product.parentNode.insertBefore(host, product);
-      createRoot(host).render(<AliveMarquee />);
-    }
-  }
   if (page === "library.html") {
     // StaticPage re-renders <main> first; wait until it settles, then mount.
     let tries = 0;
@@ -840,20 +832,37 @@ mountAlive();
 
 /* ===== React Bits (verbatim components, Nepsis colours/text only) ===== */
 function RbHero() {
-  const lang = useLanguage();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setReady(true), 2500);
+    return () => clearTimeout(id);
+  }, []);
+  if (!ready) return <div className="rb-aurora" aria-hidden="true" />;
   return (
-    <div className="rb-hero">
-      <div className="rb-aurora" aria-hidden="true">
-        <SoftAurora color1="#FBBA72" color2="#CA5310" speed={0.5} brightness={1.15}
-          enableMouseInteraction={false} clickPulse={false} lightMode opacity={0.55} spectrum={0} />
-      </div>
-      <BlurText className="rb-blurtext"
-        text={lang === "el" ? "Μικρά στάδια. Μεγάλη επιστροφή." : "Small stages. A big return."}
-        delay={140} animateBy="words" direction="top" />
+    <div className="rb-aurora" aria-hidden="true">
+      <SoftAurora color1="#FBBA72" color2="#CA5310" speed={0.12} brightness={1.15}
+        enableMouseInteraction={false} clickPulse={false} lightMode opacity={0.5} spectrum={0} />
+    </div>
+  );
+}
+
+function RbPromise() {
+  const lang = useLanguage();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setReady(true), 2500);
+    return () => clearTimeout(id);
+  }, []);
+  if (!ready) return null;
+  return (
+    <div className="rb-promise">
       <TrueFocus
         sentence={lang === "el" ? "Ένα πράγμα κάθε φορά" : "One thing at a time"}
         borderColor="#CA5310" glowColor="rgba(251,186,114,.55)" blurAmount={4}
         animationDuration={0.6} pauseBetweenAnimations={1.1} />
+      <p>{lang === "el"
+        ? "Μικρά στάδια. Μεγάλη επιστροφή. Χωρίς βιασύνη, χωρίς θόρυβο."
+        : "Small stages. A big return. No rush, no noise."}</p>
     </div>
   );
 }
@@ -984,8 +993,9 @@ function mountReactBits() {
     return true;
   };
   if (page === "index.html" || page === "") {
-    insert("rbHero", document.querySelector(".wh-hero__copy"), "beforeend", <RbHero />);
-    insert("rbBento", document.getElementById("product"), "afterend", <RbBento />);
+    insert("rbHero", document.querySelector(".wh-hero"), "afterbegin", <RbHero />);
+    const promise = document.getElementById("rbPromise");
+    if (promise) createRoot(promise).render(<RbPromise />);
   }
   if (page === "practice.html") {
     const grid = document.getElementById("stageGrid");

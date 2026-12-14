@@ -413,3 +413,21 @@
 .rb-spotlight-inner{display:flex;flex-direction:column;gap:6px;padding:10px}
 .rb-spotlight-inner>span:first-child{font-size:46px;font-weight:900;color:#CA5310;line-height:1}
 .rb-spotlight-inner span:last-child{font-weight:800;color:#8F250C}
+/* Simple home (2026-12-14): aurora hero + one calm promise, nothing else. */
+.wh-hero{position:relative;overflow:hidden}
+.wh-hero .rb-aurora{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.wh-hero .wh-wrap{position:relative;z-index:1}
+.wh-promise{padding:72px 0 88px;text-align:center}
+.rb-promise .true-focus-container{font-size:clamp(26px,4.5vw,44px);font-weight:800;color:#4A1E0A;justify-content:center}
+.rb-promise p{margin:18px auto 0;max-width:520px;color:#8F250C;font-size:18px;line-height:1.6}
+/* Folde-like home: bright minimal hero that unfolds on scroll. */
+@keyframes folde-unfold{from{transform:scale(.965) translateY(14px);border-radius:44px}to{transform:scale(1) translateY(0);border-radius:28px}}
+@keyframes folde-promise{from{opacity:.25;transform:perspective(900px) rotateX(10deg) translateY(36px) scale(.94)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) scale(.97)}}
+@supports (animation-timeline: scroll()){
+  .wh-hero{margin:14px;border-radius:28px;animation:folde-unfold linear both;animation-timeline:scroll(root);animation-range:0 420px}
+  .wh-promise{animation:folde-promise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+@media (prefers-reduced-motion:reduce){.wh-hero,.wh-promise{animation:none}}
+.wh-promise{overflow:hidden;width:calc(100% - 24px);margin:0 auto}
+.wh-hero .rb-aurora canvas{width:50%!important;height:50%!important;transform:scale(2);transform-origin:top left}
+.wh-hero .rb-aurora{background:radial-gradient(60% 90% at 80% 20%,rgba(251,186,114,.65),transparent 70%),radial-gradient(50% 80% at 15% 85%,rgba(202,83,16,.28),transparent 70%)}
