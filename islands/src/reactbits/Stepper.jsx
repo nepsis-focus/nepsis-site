@@ -2,10 +2,8 @@
 'use client';
 
 import { Children, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowLeft01Icon, ArrowRight01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { ArrowLeft, ArrowRight, Check as CheckIcon } from 'lucide-react';
 
-import './Stepper.css';
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -97,7 +95,7 @@ function Check() {
 
   return (
     <span ref={ref} className="stepper__check">
-      <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.4} />
+      <CheckIcon size={16} strokeWidth={2.4} />
     </span>
   );
 }
@@ -478,7 +476,7 @@ export default function Stepper({
                     if (!event.defaultPrevented) go(current - 1);
                   }}
                 >
-                  <HugeiconsIcon icon={ArrowLeft01Icon} size={16} strokeWidth={2} />
+                  <ArrowLeft size={16} strokeWidth={2} />
                   <span>{backButtonText}</span>
                 </button>
                 <button
@@ -492,7 +490,7 @@ export default function Stepper({
                   }}
                 >
                   <span>{nextLabel}</span>
-                  <HugeiconsIcon icon={isLast ? Tick02Icon : ArrowRight01Icon} size={16} strokeWidth={2} />
+                  {(() => { const LucideIcon = isLast ? CheckIcon : ArrowRight; return <LucideIcon size={16} strokeWidth={2} />; })()}
                 </button>
               </div>
             </div>

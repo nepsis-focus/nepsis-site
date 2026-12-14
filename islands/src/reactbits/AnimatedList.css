@@ -5,7 +5,7 @@
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  border-radius: calc(var(--al-radius) + 12px);
+  border-radius: calc(var(--al-radius) + var(--ds-radius-control));
   color: var(--al-ink);
   -webkit-tap-highlight-color: transparent;
 }
@@ -43,7 +43,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: calc(var(--al-radius) + 6px);
+  border-radius: calc(var(--al-radius) + var(--ds-radius-sm));
   outline: none;
   scrollbar-width: thin;
   scrollbar-color: var(--al-thumb) transparent;
@@ -119,7 +119,7 @@
   width: 36px;
   height: 36px;
   overflow: hidden;
-  border-radius: max(8px, calc(var(--al-radius) - 4px));
+  border-radius: max(var(--ds-radius-sm), calc(var(--al-radius) - 4px));
   background: var(--al-well);
   color: var(--al-ink);
 }
@@ -184,7 +184,7 @@
   height: 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--ds-duration-fast) var(--ds-ease);
 }
 
 .animated-list__ring {

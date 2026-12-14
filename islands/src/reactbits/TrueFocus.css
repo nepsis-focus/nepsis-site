@@ -16,8 +16,8 @@
   font-weight: 900;
   cursor: pointer;
   transition:
-    filter 0.3s ease,
-    color 0.3s ease;
+    filter var(--ds-duration-base) var(--ds-ease),
+    color var(--ds-duration-base) var(--ds-ease);
   outline: none;
   user-select: none;
 }
@@ -37,7 +37,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: 6px;
+  border-radius: var(--ds-radius-sm);
   background-color: var(--highlight-color);
   pointer-events: none;
 }
@@ -48,7 +48,7 @@
   left: 0;
   box-sizing: border-box;
   border: var(--border-width, 3px) solid var(--border-color, currentColor);
-  border-radius: 6px;
+  border-radius: var(--ds-radius-sm);
   filter: drop-shadow(0 0 4px var(--glow-color, transparent));
 }
 

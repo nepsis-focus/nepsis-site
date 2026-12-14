@@ -11,8 +11,8 @@
   --np-btn-shadow: 0 10px 22px -12px rgba(126, 45, 10, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
   --np-btn-shadow-hover: 0 16px 30px -14px rgba(126, 45, 10, .6), inset 0 1px 0 rgba(255, 255, 255, .35);
   --np-btn-shadow-press: 0 4px 10px -6px rgba(126, 45, 10, .55), inset 0 1px 0 rgba(255, 255, 255, .2);
-  --np-soft-shadow: 0 6px 16px -12px rgba(55, 35, 22, .45);
-  --np-soft-shadow-hover: 0 12px 24px -14px rgba(55, 35, 22, .5);
+  --np-soft-shadow: var(--ds-shadow-sm);
+  --np-soft-shadow-hover: var(--ds-shadow-md);
   --np-press: translateY(1px) scale(.975);
   --np-lift: translateY(-2px);
   --np-ease: cubic-bezier(.2, .8, .2, 1);
@@ -26,9 +26,9 @@
     .filter, .course-focus-tab, .nepsis-dialog-actions button) {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: transform .18s var(--np-ease), box-shadow .18s var(--np-ease),
-    background-color .18s ease, border-color .18s ease, color .18s ease,
-    filter .18s ease, opacity .18s ease;
+  transition: transform var(--ds-duration-fast) var(--np-ease), box-shadow var(--ds-duration-fast) var(--np-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease), border-color var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease),
+    filter var(--ds-duration-fast) var(--ds-ease), opacity var(--ds-duration-fast) var(--ds-ease);
 }
 :is(.btn, .btn-primary, .primary, .tool-button, .coach-btn, .button,
     .cm-btn, .fr-button, .wh-btn, .cc-send):not(:disabled):active,
@@ -110,10 +110,10 @@
     gap: 8px;
     min-height: 42px;
     padding: 0 18px;
-    border: 1.5px solid var(--np-border, #EDE4D8);
+    border: 1.5px solid var(--np-border, var(--ds-border));
     border-radius: var(--np-btn-radius);
     background: var(--np-surface, #fff);
-    color: var(--np-accent-ink, #B8501A);
+    color: var(--np-accent-ink, var(--ds-bronze));
     font: inherit;
     font-size: .92rem;
     font-weight: 850;
@@ -136,7 +136,7 @@
   /* Signed-in state reads as a calm confirmation, not an alert. */
   html body header :is(#accBtn, #accountBtn)[data-nepsis-signed-in="true"] {
     border-color: rgba(202, 83, 16, .45);
-    color: #CA5310;
+    color: var(--ds-bronze);
     background: rgba(202, 83, 16, .1);
   }
 }
@@ -150,21 +150,21 @@ html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) {
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--np-border, #EDE4D8);
+  border: 1px solid var(--np-border, var(--ds-border));
   border-radius: var(--np-btn-radius);
-  background: var(--np-surface-muted, #F7F0E6);
+  background: var(--np-surface-muted, var(--ds-surface-soft));
 }
 html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button {
   border: 0 !important;
   border-radius: var(--np-btn-radius) !important;
   background: transparent;
-  color: var(--np-muted, #6E655C);
+  color: var(--np-muted, var(--ds-muted));
   font-weight: 850;
   cursor: pointer;
-  transition: background-color .18s ease, color .18s ease, transform .18s var(--np-ease), box-shadow .18s ease;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease), transform var(--ds-duration-fast) var(--np-ease), box-shadow var(--ds-duration-fast) var(--ds-ease);
 }
 html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button:hover {
-  color: var(--np-text, #25211E);
+  color: var(--np-text, var(--ds-ink));
 }
 html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button:active {
   transform: scale(.94);
@@ -172,12 +172,12 @@ html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button:acti
 html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button.active,
 html body :is(.lang, .coach-lang, .home-nav__lang, .language-switch) button[aria-pressed="true"] {
   background: var(--np-surface, #fff);
-  color: var(--np-accent-ink, #B8501A);
-  box-shadow: 0 2px 8px -3px rgba(55, 35, 22, .35);
+  color: var(--np-accent-ink, var(--ds-bronze));
+  box-shadow: var(--ds-shadow-sm);
 }
 /* Menu buttons match the other header pills. */
 html body :is(.menu-btn, .menu-button, .nepsis-menu-button) {
-  border: 1.5px solid var(--np-border, #EDE4D8);
+  border: 1.5px solid var(--np-border, var(--ds-border));
   background: var(--np-surface, #fff);
   box-shadow: var(--np-soft-shadow);
   cursor: pointer;
@@ -194,15 +194,15 @@ html body :is(.menu-btn, .menu-button, .nepsis-menu-button):active { transform: 
 .cc-send {
   min-height: 46px;
   padding: 0 20px;
-  background: var(--np-accent-ink, #B8501A);
+  background: var(--np-accent-ink, var(--ds-bronze));
   color: #fff;
   font-size: .95rem;
 }
 .cc-send:not(:disabled):hover { background: #a34726; }
-.cc-send:disabled { background: var(--np-accent-ink, #B8501A); }
-.cc-launcher:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 20px 34px -16px rgba(126, 45, 10, .8); }
+.cc-send:disabled { background: var(--np-accent-ink, var(--ds-bronze)); }
+.cc-launcher:not(:disabled):hover { transform: translateY(-3px); box-shadow: var(--ds-shadow-md); }
 .cc-launcher:not(:disabled):active { transform: var(--np-press); }
-.cc-close { transition: transform .18s var(--np-ease), background-color .18s ease, border-color .18s ease; cursor: pointer; }
+.cc-close { transition: transform var(--ds-duration-fast) var(--np-ease), background-color var(--ds-duration-fast) var(--ds-ease), border-color var(--ds-duration-fast) var(--ds-ease); cursor: pointer; }
 .cc-close:hover { background: var(--np-accent-soft, rgba(240, 112, 42, .12)); border-color: var(--np-accent-border, rgba(240, 112, 42, .38)); transform: rotate(90deg); }
 .cc-close:active { transform: rotate(90deg) scale(.92); }
 #coachSend { min-height: 48px; padding-inline: 26px; }
@@ -219,8 +219,8 @@ html body :is(.menu-btn, .menu-button, .nepsis-menu-button):active { transform: 
 }
 :is(.filter.active, .filter[aria-pressed="true"],
     .course-focus-tab.active, .course-focus-tab[aria-selected="true"]) {
-  background: var(--np-accent-ink, #B8501A);
-  border-color: var(--np-accent-ink, #B8501A);
+  background: var(--np-accent-ink, var(--ds-bronze));
+  border-color: var(--np-accent-ink, var(--ds-bronze));
   color: #fff;
   box-shadow: var(--np-btn-shadow);
 }
@@ -228,27 +228,27 @@ html body :is(.menu-btn, .menu-button, .nepsis-menu-button):active { transform: 
 /* ---------- Inputs ---------- */
 html body :is(input[type="text"], input[type="email"], input[type="password"],
     input[type="search"], input[type="number"], textarea, select, .cc-input) {
-  border-radius: 14px;
-  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  border-radius: var(--ds-radius-control);
+  transition: border-color var(--ds-duration-fast) var(--ds-ease), box-shadow var(--ds-duration-fast) var(--ds-ease), background-color var(--ds-duration-fast) var(--ds-ease);
 }
 html body :is(input[type="text"], input[type="email"], input[type="password"],
     input[type="search"], input[type="number"], textarea, select, .cc-input):focus {
-  border-color: var(--np-accent-ink, #B8501A);
+  border-color: var(--np-accent-ink, var(--ds-bronze));
   box-shadow: 0 0 0 4px var(--np-accent-soft, rgba(240, 112, 42, .12));
   outline: none;
 }
 
 /* ---------- Cards & links: quiet consistency ---------- */
 a:is(.card, .stage-card, .tool-panel) {
-  transition: transform .22s var(--np-ease), box-shadow .22s var(--np-ease), border-color .22s ease;
+  transition: transform var(--ds-duration-fast) var(--np-ease), box-shadow var(--ds-duration-fast) var(--np-ease), border-color var(--ds-duration-fast) var(--ds-ease);
 }
 a:is(.card, .tool-panel):hover {
   transform: translateY(-3px);
   border-color: var(--np-accent-border, rgba(240, 112, 42, .38));
-  box-shadow: 0 22px 44px -30px rgba(126, 45, 10, .45);
+  box-shadow: var(--ds-shadow-lg);
 }
 a:is(.card, .stage-card, .tool-panel):active { transform: translateY(-1px) scale(.995); }
-::selection { background: rgba(240, 112, 42, .28); color: var(--np-text, #25211E); }
+::selection { background: rgba(240, 112, 42, .28); color: var(--np-text, var(--ds-ink)); }
 html body footer a { text-underline-offset: 3px; }
 
 /* ---------- Touch targets & motion preferences ---------- */
@@ -278,8 +278,8 @@ html body footer a { text-underline-offset: 3px; }
 :is(.np-menu-toggle, .np-side__close, .np-start) {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: transform .18s var(--np-ease), box-shadow .18s var(--np-ease),
-    background-color .18s ease, border-color .18s ease;
+  transition: transform var(--ds-duration-fast) var(--np-ease), box-shadow var(--ds-duration-fast) var(--np-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease), border-color var(--ds-duration-fast) var(--ds-ease);
 }
 :is(.np-menu-toggle, .np-side__close, .np-start):not(:disabled):hover { transform: var(--np-lift); }
 :is(.np-menu-toggle, .np-side__close, .np-start):not(:disabled):active { transform: var(--np-press); }
@@ -305,7 +305,7 @@ html body :is(.logo, .wordmark, .nav-drawer-brand, .coach-brand) :is(.dot, .word
   background-size: cover !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
-  box-shadow: 0 2px 8px rgba(55, 35, 22, .22);
+  box-shadow: var(--ds-shadow-sm);
 }
 html body footer :is(.logo, .wordmark) :is(.dot, .wordmark__mark) {
   width: 32px !important;

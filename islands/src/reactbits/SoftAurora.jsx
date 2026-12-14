@@ -2,7 +2,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import './SoftAurora.css';
 
 const MAX_PULSES = 4;
 

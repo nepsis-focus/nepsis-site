@@ -45,8 +45,8 @@ body.practice-page .wp-head .wp-eyebrow {
 
 /* Homepage mini-timer presets: calm animated active state. */
 body.home-page .mini-timer__preset {
-  transition: background-color 0.25s ease, color 0.25s ease,
-    transform 0.15s ease;
+  transition: background-color var(--ds-duration-base) var(--ds-ease), color var(--ds-duration-base) var(--ds-ease),
+    transform var(--ds-duration-fast) var(--ds-ease);
 }
 body.home-page .mini-timer__preset:active {
   transform: scale(0.96);
@@ -113,7 +113,7 @@ body.practice-page .hero::after {
   height: 500px;
   border: 2px solid rgba(184, 80, 26, 0.22);
   border-bottom: 0;
-  border-radius: 999px 999px 0 0;
+  border-radius: var(--ds-radius-pill) var(--ds-radius-pill) 0 0;
   pointer-events: none;
 }
 body.home-page .wh-hero {
@@ -130,77 +130,77 @@ body.practice-page .wp-eyebrow {
   display: inline-flex;
   padding: 7px 14px;
   border: 1px solid rgba(184, 80, 26, 0.35);
-  border-radius: 999px;
-  background: #fffdf8;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-canvas);
 }
 
 /* Homepage mini-timer becomes a dark, deliberate product panel. */
 body.home-page .mini-timer {
-  background: #25211e;
-  color: #fff6e8;
+  background: var(--ds-ink);
+  color: var(--ds-surface-soft);
   border: 1px solid rgba(240, 138, 36, 0.45);
-  border-radius: 28px;
+  border-radius: var(--ds-radius-card);
   padding: 22px;
-  box-shadow: 0 30px 60px -32px rgba(37, 33, 30, 0.65);
+  box-shadow: var(--ds-shadow-lg);
 }
 body.home-page .mini-timer__eyebrow,
 body.home-page .mini-timer__message {
   color: #f4c99b;
 }
 body.home-page .mini-timer__time {
-  color: #fff6e8;
+  color: var(--ds-surface-soft);
   font-variant-numeric: tabular-nums;
 }
 body.home-page .mini-timer__preset {
   background: rgba(255, 246, 232, 0.1);
-  color: #fff6e8;
+  color: var(--ds-surface-soft);
   border: 1px solid rgba(255, 246, 232, 0.28);
 }
 body.home-page .mini-timer__preset.is-active {
-  background: #CA5310;
-  color: #25211e;
+  background: var(--ds-bronze);
+  color: var(--ds-ink);
 }
 body.home-page .mini-timer__start {
-  background: #CA5310;
-  color: #25211e;
-  border-radius: 999px;
+  background: var(--ds-bronze);
+  color: var(--ds-ink);
+  border-radius: var(--ds-radius-pill);
   font-weight: 900;
 }
 body.home-page .wh-card {
-  border-top: 6px solid #b8501a;
-  border-radius: 28px;
-  box-shadow: 0 24px 48px -34px rgba(80, 50, 20, 0.55);
+  border-top: 6px solid var(--ds-bronze);
+  border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-shadow-lg);
 }
 body.home-page .wh-tag {
   align-self: flex-start;
   padding: 5px 12px;
-  border-radius: 999px;
-  background: #25211e;
-  color: #fff6e8;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-ink);
+  color: var(--ds-surface-soft);
   font-weight: 800;
 }
 
 /* Islands: stronger frame, designed weekly empty state. */
 .np-island {
   border: 2px solid rgba(184, 80, 26, 0.28);
-  border-radius: 32px;
+  border-radius: var(--ds-radius-card);
   padding: 34px;
-  box-shadow: 0 32px 64px -40px rgba(80, 50, 20, 0.6);
+  box-shadow: var(--ds-shadow-lg);
 }
 .np-island-stat {
   background: #fff;
   border: 1px solid rgba(184, 80, 26, 0.18);
-  box-shadow: 0 16px 32px -28px rgba(80, 50, 20, 0.7);
+  box-shadow: var(--ds-shadow-md);
 }
 .np-island-week {
-  background: #f7f0e6;
+  background: var(--ds-surface-soft);
   border: 1px solid rgba(184, 80, 26, 0.16);
-  border-radius: 24px;
+  border-radius: var(--ds-radius-card);
   padding: 20px;
 }
 .np-island-week-col {
   background: rgba(184, 80, 26, 0.08);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   padding: 6px 0;
   width: 30px;
 }
@@ -216,19 +216,19 @@ body.practice-page .wp-head h1 {
 }
 body.practice-page .wp-head__art {
   border: 2px solid rgba(184, 80, 26, 0.25);
-  border-radius: 999px 999px 28px 28px;
-  background: #fffdf8;
+  border-radius: var(--ds-radius-pill) var(--ds-radius-pill) var(--ds-radius-card) var(--ds-radius-card);
+  background: var(--ds-canvas);
   padding: 18px;
-  box-shadow: 0 30px 60px -40px rgba(80, 50, 20, 0.65);
+  box-shadow: var(--ds-shadow-lg);
 }
 body.practice-page .np-island-practice {
-  background: #25211e;
-  color: #fff6e8;
+  background: var(--ds-ink);
+  color: var(--ds-surface-soft);
   border-color: rgba(240, 138, 36, 0.5);
 }
 body.practice-page .np-island-practice .np-island-title,
 body.practice-page .np-island-practice .np-island-ring-time {
-  color: #fff6e8;
+  color: var(--ds-surface-soft);
 }
 body.practice-page .np-island-practice .np-island-note {
   color: #e8d9c8;
@@ -240,7 +240,7 @@ body.practice-page .np-island-practice .np-island-ring-track {
   stroke: rgba(255, 246, 232, 0.18);
 }
 body.practice-page .np-island-practice .np-island-ring-progress {
-  stroke: #CA5310;
+  stroke: var(--ds-bronze);
 }
 body.practice-page .np-island-practice .np-island-tabs {
   background: rgba(255, 246, 232, 0.1);
@@ -252,18 +252,18 @@ body.practice-page .np-island-practice .np-island-tab {
 body.practice-page .np-island-practice .np-island-progress-chip {
   background: rgba(255, 246, 232, 0.12);
   border-color: rgba(255, 246, 232, 0.3);
-  color: #fff6e8;
+  color: var(--ds-surface-soft);
 }
 body.practice-page .stage {
   border-top: 6px solid rgba(184, 80, 26, 0.55);
-  border-radius: 24px;
+  border-radius: var(--ds-radius-card);
 }
 body.practice-page .stage.is-running {
-  border-top-color: #CA5310;
-  box-shadow: 0 0 0 2px #CA5310, 0 28px 54px -38px rgba(80, 50, 20, 0.7);
+  border-top-color: var(--ds-bronze);
+  box-shadow: 0 0 0 2px var(--ds-bronze), 0 28px 54px -38px rgba(80, 50, 20, 0.7);
 }
 body.practice-page .stage .start {
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   font-weight: 900;
 }
 
@@ -275,8 +275,8 @@ body.practice-page .stage .start {
     width: 260px;
     height: 380px;
   }
-  .np-island { padding: 22px; border-radius: 24px; }
-  body.home-page .mini-timer { padding: 18px; border-radius: 24px; }
+  .np-island { padding: 22px; border-radius: var(--ds-radius-card); }
+  body.home-page .mini-timer { padding: 18px; border-radius: var(--ds-radius-card); }
 }
 @media (prefers-reduced-motion: reduce) {
   body.home-page .wh-card,

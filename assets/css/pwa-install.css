@@ -11,16 +11,16 @@
   width: min(520px, calc(100vw - 24px));
   box-sizing: border-box;
   padding: 13px 14px;
-  color: #25211E;
+  color: var(--ds-ink);
   background: rgba(255, 253, 248, .98);
-  border: 1px solid #EDE4D8;
-  border-radius: 20px;
-  box-shadow: 0 16px 42px -20px rgba(67, 42, 24, .32), 0 2px 8px rgba(37, 33, 30, .06);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-shadow-lg);
   transform: translate(-50%, 16px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity .24s ease, transform .24s ease, visibility .24s ease;
-  font-family: var(--np-font-sans, Nunito, system-ui, sans-serif);
+  transition: opacity var(--ds-duration-base) var(--ds-ease), transform var(--ds-duration-base) var(--ds-ease), visibility var(--ds-duration-base) var(--ds-ease);
+  font-family: var(--ds-font-sans);
 }
 .np-install-prompt.is-visible {
   transform: translate(-50%, 0);
@@ -32,8 +32,8 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 14px;
-  color: #B8501A;
+  border-radius: var(--ds-radius-control);
+  color: var(--ds-bronze);
   background: #FBE9D9;
 }
 .np-install-prompt__mark svg { width: 23px; height: 23px; }
@@ -56,7 +56,7 @@
 }
 .np-install-prompt__steps {
   margin: 5px 0 0;
-  color: #6E655C;
+  color: var(--ds-muted);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -69,9 +69,9 @@
   min-height: 38px;
   padding: 8px 12px;
   border: 0;
-  border-radius: 12px;
-  color: #2A1408;
-  background: #CA5310;
+  border-radius: var(--ds-radius-control);
+  color: var(--ds-ink);
+  background: var(--ds-bronze);
   font: inherit;
   font-size: 12px;
   font-weight: 900;
@@ -86,7 +86,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #6E655C;
+  color: var(--ds-muted);
   background: transparent;
   font-size: 20px;
   line-height: 1;
@@ -94,7 +94,7 @@
 }
 .np-install-prompt__close:hover { background: #F3EDE5; }
 .np-install-prompt button:focus-visible {
-  outline: 2px solid #B8501A;
+  outline: 2px solid var(--ds-bronze);
   outline-offset: 3px;
 }
 @media (max-width: 380px) {
@@ -103,7 +103,7 @@
     gap: 9px;
     padding: 11px;
   }
-  .np-install-prompt__mark { width: 36px; height: 36px; border-radius: 12px; }
+  .np-install-prompt__mark { width: 36px; height: 36px; border-radius: var(--ds-radius-control); }
   .np-install-prompt__install { padding-inline: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {

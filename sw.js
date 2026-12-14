@@ -1,6 +1,6 @@
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v102';
+const CACHE_VERSION = 'nepsis-v103';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -91,6 +91,7 @@ const CORE_ASSETS = [
   asset('assets/js/pages/custom-stage.js'),
   asset('assets/js/pages/custom-reset.js'),
   asset('assets/js/pages/coach-timer-bridge.js'),
+  asset('assets/css/tokens.css'),
   asset('assets/css/theme.css'),
   asset('assets/css/newsletter-form.css'),
   asset('assets/js/newsletter-form.js'),
