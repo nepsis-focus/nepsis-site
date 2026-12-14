@@ -1,0 +1,3 @@
+/* React shell only: #root must not create a layout box, so the copied
+   site CSS sees the same structure as the live pages. */
+#root{display:contents}

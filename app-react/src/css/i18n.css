@@ -1,0 +1,33 @@
+/* Language selector (Nepsis i18n) */
+.nepsis-lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: 700 13px/1 Manrope, Nunito, system-ui, sans-serif;
+  color: #8F250C;
+  background: rgba(255, 252, 245, .92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2321301f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid rgba(143, 37, 12, .22);
+  border-radius: 999px;
+  padding: 9px 28px 9px 13px;
+  cursor: pointer;
+  max-width: 148px;
+  text-overflow: ellipsis;
+}
+.nepsis-lang-select:focus-visible {
+  outline: 3px solid rgba(232, 116, 42, .55);
+  outline-offset: 2px;
+}
+.drawer .nepsis-lang-select, .language-switch .nepsis-lang-select { margin: 4px 0; }
+@media (max-width: 430px) {
+  .nepsis-lang-select { max-width: 104px; padding: 8px 24px 8px 10px; font-size: 12px; }
+}
+
+/* Small language dropdown under the top button (native names) */
+.nepsis-lang-btn{display:inline-flex;align-items:center;gap:7px;background-image:none;padding:9px 14px;font-family:"Comfortaa",ui-rounded,system-ui,sans-serif}
+body .nepsis-lang-bg{position:fixed!important;inset:0;z-index:96;background:transparent;opacity:0;pointer-events:none}
+.nepsis-lang-bg.open{opacity:1;pointer-events:auto}
+body .nepsis-lang-sheet{position:fixed!important;z-index:97;width:184px;max-width:calc(100vw - 16px);box-sizing:border-box;background:rgba(255,252,246,.98);border:1px solid rgba(143,37,12,.14);border-radius:18px;padding:6px;box-shadow:0 18px 44px rgba(60,32,10,.22);opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .18s,transform .18s;font-family:"Comfortaa",ui-rounded,system-ui,sans-serif}
+.nepsis-lang-sheet.open{opacity:1;pointer-events:auto;transform:translateY(0)}
+.nepsis-lang-list{display:grid;gap:2px;max-height:min(68dvh,340px);overflow-y:auto}
+.nepsis-lang-option{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:14px;color:#3D1808;background:transparent;border:0;border-radius:12px;padding:9px 12px;cursor:pointer;text-align:left}
+.nepsis-lang-option:hover,.nepsis-lang-option:focus-visible{background:rgba(242,198,160,.35);outline:none}
+.nepsis-lang-option.is-current{background:linear-gradient(150deg,#FFF3E2,#FBD9B4);color:#8F250C}
