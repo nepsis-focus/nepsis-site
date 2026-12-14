@@ -97,6 +97,8 @@ test("no missing-glyph icons; Progress follows page language (2026-12-14)", asyn
     assert.ok(!mine.includes(`stat-icon" aria-hidden="true">${glyph}<`), `my-nepsis.html still uses ${glyph} stat glyph`);
   }
   assert.equal((mine.match(/class="stat-icon" aria-hidden="true"><svg/g) || []).length, 4);
+  assert.ok(!mine.includes("<span>◉ <span"), "my-nepsis.html still uses ◉ legend glyph");
+  assert.match(mine, /auth-signed-mark" aria-hidden="true"><svg/);
   // Weekday initials stayed Greek in EN because lang defaulted to "el".
   assert.match(mineJs, /lang=\(document\.documentElement\.lang==="el"\?"el":"en"\)/);
   assert.match(v11, /body\.v11 footer :is\(\.wordmark,\.logo\)\{color:#F7F3E6!important\}/);
