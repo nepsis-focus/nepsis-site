@@ -144,7 +144,7 @@ body.home-page .mini-timer {
 }
 body.home-page.hero-focus-active .mini-timer { border-color: transparent; box-shadow: none; }
 body.home-page .mini-timer__dial { flex-basis: 122px; width: 122px; }
-body.home-page .mini-timer__track { stroke: rgba(78, 122, 82, .25); }
+body.home-page .mini-timer__track { stroke: rgba(202, 83, 16, .25); }
 body.home-page .mini-timer__progress { stroke: #fa6400; }
 body.home-page .mini-timer__time {
   font-size: 1.62rem;

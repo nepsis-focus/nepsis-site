@@ -1,4 +1,4 @@
-:root{--bg:#FFF8EE;--fg:#3A2418;--muted:#7A5F50;--card:#FFFDF8;--orange:#F0702A;--ember:#D8392B;--sun:#F7D15A;--border:#EEDCC8;--green:#78917A;--grad:linear-gradient(120deg,#F7D15A,#F0702A 55%,#D8392B)}
+:root{--bg:#FFF8EE;--fg:#3A2418;--muted:#7A5F50;--card:#FFFDF8;--orange:#CA5310;--ember:#8F250C;--sun:#FBBA72;--border:#EEDCC8;--green:#FBBA72;--grad:linear-gradient(120deg,#FBBA72,#CA5310 55%,#8F250C)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font-family:Nunito,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
@@ -6,15 +6,15 @@ header{position:sticky;top:0;z-index:20;height:68px;border-bottom:1px solid var(
 @media (max-width:767px){header{height:56px}}
 .top{height:100%;display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.25rem;font-weight:900}
-.dot{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE58A,#F7B232 35%,#F0702A 70%,#D8392B);box-shadow:0 0 0 5px #F0702A20}
+.dot{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE58A,#F7B232 35%,#CA5310 70%,#8F250C);box-shadow:0 0 0 5px #CA531020}
 .controls{display:flex;gap:9px;align-items:center}.lang button,.back{border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:.82rem;font-weight:900;text-decoration:none;cursor:pointer}.lang button.active{background:var(--orange);color:#fff}
 main{padding:clamp(42px,7vw,78px) 0 88px}
 .hero{max-width:760px;margin:0 auto 34px;text-align:center}.eyebrow{color:var(--green);font-size:.75rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
 h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.04;letter-spacing:-.045em;margin:12px 0}h1 em{font-family:Literata,Georgia,serif;font-weight:500;color:var(--orange)}
 .hero p{font-size:1.05rem;color:var(--muted);max-width:60ch;margin:auto}
-.search{display:flex;gap:10px;max-width:640px;margin:24px auto 0}.search input{min-width:0;flex:1;border:1px solid var(--border);border-radius:999px;background:#fff;padding:13px 18px;font:inherit;color:var(--fg);outline:none}.search input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #F0702A22}
+.search{display:flex;gap:10px;max-width:640px;margin:24px auto 0}.search input{min-width:0;flex:1;border:1px solid var(--border);border-radius:999px;background:#fff;padding:13px 18px;font:inherit;color:var(--fg);outline:none}.search input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #CA531022}
 .filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px auto 32px}.filter{border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font:inherit;font-size:.84rem;font-weight:900;cursor:pointer}.filter.active{background:var(--fg);border-color:var(--fg);color:#fff}
-.save-article{border:1px solid var(--border);background:#fffaf4;color:var(--muted);border-radius:999px;padding:6px 10px;font:inherit;font-size:.74rem;font-weight:900;cursor:pointer;white-space:nowrap}.save-article[aria-pressed="true"]{background:#F7EFE3;border-color:#D8B68F;color:var(--fg)}.save-article:focus-visible,.filter:focus-visible{outline:3px solid #F0702A55;outline-offset:2px}
+.save-article{border:1px solid var(--border);background:#fffaf4;color:var(--muted);border-radius:999px;padding:6px 10px;font:inherit;font-size:.74rem;font-weight:900;cursor:pointer;white-space:nowrap}.save-article[aria-pressed="true"]{background:#F7EFE3;border-color:#D8B68F;color:var(--fg)}.save-article:focus-visible,.filter:focus-visible{outline:3px solid #CA531055;outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:25px;box-shadow:0 1px 0 #fff inset,0 18px 34px -27px #78462866;display:flex;flex-direction:column;min-height:260px;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 35px -24px #78462888}

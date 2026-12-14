@@ -193,7 +193,7 @@ body.community-page > header { background: var(--cm-bg) !important; }
 .cm-hero h1 { font-size:clamp(2rem,4.2vw,3.1rem); line-height:1.02; letter-spacing:-.05em; font-weight:900; margin:6px 0 6px; }
 .cm-hero h1 em { font-family:Literata, Georgia, serif; font-style:italic; font-weight:500; color:var(--cm-accent) !important; letter-spacing:-.02em; }
 .cm-hero .cm-kicker { display:inline-flex; align-items:center; gap:10px; font-size:.74rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; color:var(--cm-accent) !important; }
-.cm-hero .cm-kicker::before { content:""; width:26px; height:2px; border-radius:2px; background:var(--nx-sun, #F08A24); }
+.cm-hero .cm-kicker::before { content:""; width:26px; height:2px; border-radius:2px; background:var(--nx-sun, #CA5310); }
 .cm-hero .cm-lead { color:#5a5148 !important; }
 .cm-hero__art { width:130px; height:auto; flex:0 0 auto; }
 .cm-steps b { background:var(--cm-accent); color:#fff; }

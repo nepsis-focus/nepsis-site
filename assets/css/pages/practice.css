@@ -1,7 +1,7 @@
 :root {
     --bg: #FFF8EE; --fg: #3A2418; --card: #FFFDF8; --muted: #7A5F50;
-    --orange: #F0702A; --ember: #D8392B; --sun: #F7D15A; --border: #EEDCC8;
-    --grad: linear-gradient(120deg, #F7D15A 0%, #F0702A 55%, #D8392B 100%);
+    --orange: #CA5310; --ember: #8F250C; --sun: #FBBA72; --border: #EEDCC8;
+    --grad: linear-gradient(120deg, #FBBA72 0%, #CA5310 55%, #8F250C 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   /* showModal() centres with margin:auto; the reset above would pin dialogs to the corner. */
@@ -32,7 +32,7 @@
 }
   .top-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.3rem; letter-spacing: -.01em; color: var(--fg); text-decoration: none; }
-  .dot { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE58A 0%, #F7B232 35%, #F0702A 70%, #D8392B 100%); box-shadow: 0 0 0 5px rgba(240,112,42,.16), 0 8px 16px -4px rgba(216,57,43,.65); display: inline-block; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE58A 0%, #F7B232 35%, #CA5310 70%, #8F250C 100%); box-shadow: 0 0 0 5px rgba(240,112,42,.16), 0 8px 16px -4px rgba(216,57,43,.65); display: inline-block; }
   .head-right { display: flex; align-items: center; gap: 12px; }
   .lang { display: inline-flex; border: 1.5px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff; }
   .lang button { background: none; border: 0; padding: 6px 12px; font: inherit; font-weight: 800; font-size: .8rem; cursor: pointer; color: var(--fg); }
@@ -232,8 +232,8 @@
   .day { aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; font-size: .8rem; font-weight: 800; background: #F6EBDD; color: var(--muted); }
   .day.lvl1 { background: #FBE3B4; color: var(--fg); }
   .day.lvl2 { background: #F7C978; color: var(--fg); }
-  .day.lvl3 { background: #F0702A; color: #fff; }
-  .day.lvl4 { background: #D8392B; color: #fff; }
+  .day.lvl3 { background: #CA5310; color: #fff; }
+  .day.lvl4 { background: #8F250C; color: #fff; }
   .day.today { outline: 2px solid var(--fg); }
   .qbox { margin-top: 16px; }
   .qtext { font-weight: 800; }
@@ -267,7 +267,7 @@
   .medals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 18px; }
   .medal-wrap { text-align: center; }
   .medal { width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 36px; color: #fff; position: relative;
-    background: radial-gradient(circle at 34% 28%, #FFF6D6 0%, #F7D15A 30%, #F0702A 72%, #B8441F 100%);
+    background: radial-gradient(circle at 34% 28%, #FFF6D6 0%, #FBBA72 30%, #CA5310 72%, #B8441F 100%);
     box-shadow: inset -8px -12px 20px rgba(120,40,10,.45), inset 6px 8px 14px rgba(255,255,255,.55), 0 18px 26px -10px rgba(120,40,10,.6), 0 4px 0 rgba(120,40,10,.25);
     transform-style: preserve-3d; transition: transform .35s ease; }
   .medal::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,.45); }
@@ -278,7 +278,7 @@
   .dayline { margin-top: 16px; display: grid; gap: 8px; }
   .dayrow { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; font-size: .85rem; font-weight: 800; }
   .daybar { height: 22px; border-radius: 999px; background: #F3E6D4; overflow: hidden; box-shadow: inset 0 2px 4px rgba(120,60,30,.15); }
-  .daybar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #F7D15A, #F0702A, #D8392B); box-shadow: 0 4px 10px -4px rgba(216,57,43,.6); }
+  .daybar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FBBA72, #CA5310, #8F250C); box-shadow: 0 4px 10px -4px rgba(216,57,43,.6); }
   .music-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
   .music-row button { border: 2px solid var(--fg); background: transparent; color: var(--fg); padding: 9px 16px; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer; }
   .music-row button.active { background: var(--fg); color: #FFF8EE; }
@@ -370,7 +370,7 @@
   .page-heading h1, .wrap > h1 { text-wrap: balance; }
   .page-heading h1::after, .wrap > h1::after {
     content: ""; display: block; width: min(150px, 42%); height: 4px; margin-top: 15px;
-    border-radius: 99px; background: linear-gradient(90deg,#F7D15A 0%,#F0702A 58%,#D8392B 100%);
+    border-radius: 99px; background: linear-gradient(90deg,#FBBA72 0%,#CA5310 58%,#8F250C 100%);
     transform-origin: left center;
   }
   .motion-spotlight {
@@ -877,7 +877,7 @@ body.practice-page .challenge-invite {
 }
 body.practice-page .challenge-invite[hidden] { display: none; }
 body.practice-page .invite-dot, .focus-nudge .nudge-dot, .welcome-back .nudge-dot {
-  width: 14px; height: 14px; border-radius: 50%; background: #F08A24; flex: 0 0 auto;
+  width: 14px; height: 14px; border-radius: 50%; background: #CA5310; flex: 0 0 auto;
 }
 body.practice-page .invite-copy { flex: 1 1 260px; display: grid; gap: 4px; }
 body.practice-page .invite-copy span { color: var(--muted, #7A5F50); font-size: .92rem; }
@@ -994,7 +994,7 @@ body.practice-page .pip-timer-btn .pip-dot {
   height: 10px;
   border-radius: 50%;
   flex: 0 0 auto;
-  background: radial-gradient(circle at 35% 30%, #FFE58A 0%, #F7B232 35%, #F0702A 70%, #D8392B 100%);
+  background: radial-gradient(circle at 35% 30%, #FFE58A 0%, #F7B232 35%, #CA5310 70%, #8F250C 100%);
   box-shadow: 0 0 0 3px rgba(240, 112, 42, .16);
 }
 body.practice-page .pip-timer-btn span[data-el] { min-width: 0; overflow-wrap: anywhere; }
@@ -1528,16 +1528,16 @@ body.practice-page.wp .sub-card {
   width: min(540px, 100%);
   padding: 34px 34px 26px;
   background: linear-gradient(180deg, #fdfaf0 0%, #f7ecd7 100%);
-  border: 1.5px solid #26332a !important;
+  border: 1.5px solid #4A1E0A !important;
   border-radius: 34px !important;
-  box-shadow: 12px 12px 0 rgba(38, 51, 42, .28) !important;
+  box-shadow: 12px 12px 0 rgba(74, 30, 10, .28) !important;
   text-align: left;
 }
 body.practice-page.wp .sub-arch {
   width: 74px; height: 92px; margin: 0 auto 18px;
-  border: 2px solid #26332a; border-bottom: 0;
+  border: 2px solid #4A1E0A; border-bottom: 0;
   border-radius: 999px 999px 0 0;
-  background: linear-gradient(180deg, #f7d8b6 0%, #dbe5cf 100%);
+  background: linear-gradient(180deg, #f7d8b6 0%, #FBE3C8 100%);
   display: grid; place-items: end center;
 }
 body.practice-page.wp .sub-arch span {
@@ -1548,16 +1548,16 @@ body.practice-page.wp .sub-arch span {
 }
 body.practice-page.wp .sub-card .sub-eyebrow {
   display: inline-block; padding: 6px 12px; border-radius: 999px;
-  background: #dbe5cf; border: 1.5px solid #26332a;
-  color: #26332a; font-size: .72rem; font-weight: 900;
+  background: #FBE3C8; border: 1.5px solid #4A1E0A;
+  color: #4A1E0A; font-size: .72rem; font-weight: 900;
   letter-spacing: .14em; text-transform: uppercase;
 }
 body.practice-page.wp .sub-card h2 {
-  margin: 16px 0 0; color: #26332a;
+  margin: 16px 0 0; color: #4A1E0A;
   font-size: clamp(1.7rem, 5vw, 2.25rem); line-height: 1.08; letter-spacing: -.02em;
 }
 body.practice-page.wp .sub-lead {
-  margin: 12px 0 0; color: #4c5e4a; font-size: 1rem; line-height: 1.55;
+  margin: 12px 0 0; color: #A84A12; font-size: 1rem; line-height: 1.55;
 }
 body.practice-page.wp .sub-benefits {
   list-style: none; margin: 20px 0 4px; padding: 0;
@@ -1566,8 +1566,8 @@ body.practice-page.wp .sub-benefits {
 body.practice-page.wp .sub-benefits li {
   display: flex; align-items: center; gap: 11px;
   padding: 12px 14px; border-radius: 16px;
-  background: rgba(219, 229, 207, .55); border: 1px solid #b9cba4;
-  color: #26332a; font-weight: 750; line-height: 1.35;
+  background: rgba(253, 240, 220, .55); border: 1px solid #FBBA72;
+  color: #4A1E0A; font-weight: 750; line-height: 1.35;
 }
 body.practice-page.wp .sub-dot {
   flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
@@ -1576,16 +1576,16 @@ body.practice-page.wp .sub-dot {
 }
 body.practice-page.wp .sub-card .sub-frame {
   height: 400px; margin-top: 18px;
-  border: 1.5px solid #26332a; border-radius: 22px; background: #fff;
+  border: 1.5px solid #4A1E0A; border-radius: 22px; background: #fff;
 }
 body.practice-page.wp .sub-note {
-  margin: 14px 2px 0; color: #4c5e4a;
+  margin: 14px 2px 0; color: #A84A12;
   font-size: .84rem; line-height: 1.5; text-align: center;
 }
 body.practice-page.wp .sub-card .close {
   top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%;
-  border: 1.5px solid #26332a; background: #fdfaf0; color: #26332a;
-  font-weight: 900; box-shadow: 3px 3px 0 rgba(38, 51, 42, .25);
+  border: 1.5px solid #4A1E0A; background: #fdfaf0; color: #4A1E0A;
+  font-weight: 900; box-shadow: 3px 3px 0 rgba(74, 30, 10, .25);
 }
 body.practice-page.wp .sub-card .close:hover { background: #f7d8b6; }
 body.practice-page.wp .sub-card .close:focus-visible {
@@ -1610,11 +1610,11 @@ body.practice-page .stage .ring::before {
   border-radius: 50%;
   background:
     radial-gradient(circle at 50% 78%, rgba(250, 100, 0, .28) 0 18%, rgba(250, 100, 0, 0) 42%),
-    linear-gradient(180deg, #dfe8d8 0%, #f3e7d3 58%, #f8dcc4 100%);
-  box-shadow: inset 0 0 0 1px rgba(78, 122, 82, .14);
+    linear-gradient(180deg, #FDF0DC 0%, #f3e7d3 58%, #f8dcc4 100%);
+  box-shadow: inset 0 0 0 1px rgba(202, 83, 16, .14);
 }
 body.practice-page .stage .ring svg { position: relative; z-index: 1; }
-body.practice-page .stage .ring .track { stroke: rgba(78, 122, 82, .22); stroke-width: 7; }
+body.practice-page .stage .ring .track { stroke: rgba(202, 83, 16, .22); stroke-width: 7; }
 body.practice-page .stage .ring .prog { stroke: #fa6400; stroke-width: 7; }
 body.practice-page .stage .ring .time {
   z-index: 2;
@@ -1659,12 +1659,12 @@ body.practice-page #stageGrid .stage .ring svg { display: none; }
 body.practice-page #stageGrid .stage .ring .time {
   position: static; display: flex; justify-content: center; align-items: baseline;
   font-size: clamp(4.2rem, 18vw, 6.2rem); line-height: .95; font-weight: 900;
-  letter-spacing: -.06em; color: #223528; font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em; color: #8F250C; font-variant-numeric: tabular-nums;
 }
 body.practice-page #stageGrid .stage .ring::after {
   content: ""; position: absolute; left: 8%; right: 8%; bottom: 4px; height: 9px;
   border-radius: 99px;
-  background: linear-gradient(90deg, #fa6400 calc(var(--timer-progress, 0) * 100%), rgba(78,122,82,.18) 0);
+  background: linear-gradient(90deg, #fa6400 calc(var(--timer-progress, 0) * 100%), rgba(202, 83, 16,.18) 0);
   transition: background .9s linear;
 }
 body.practice-page.zen-active #stageGrid > .stage.is-running .ring { width: min(100%, 420px); }
@@ -1677,3 +1677,19 @@ body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time { font-
 
 body.practice-page #stageGrid{scroll-margin-top:calc(96px + env(safe-area-inset-top))}
 html{scroll-padding-top:calc(88px + env(safe-area-inset-top))}
+
+/* Toast enters gently, exits faster than it entered. */
+.welcome-back{transition:opacity .18s ease,transform .18s ease}
+body.practice-page .stage-done-toast{position:fixed;width:max-content;max-width:calc(100vw - 32px);bottom:calc(96px + env(safe-area-inset-bottom));z-index:96}
+.welcome-back.show{transition:opacity .45s ease,transform .45s var(--v11-ease,cubic-bezier(.22,1,.36,1))}
+/* Success check draws itself when the session ends. */
+.stage-done-check{width:36px;height:36px;flex:0 0 auto;fill:none;stroke:#CA5310;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.stage-done-check circle{stroke-dasharray:63;stroke-dashoffset:63}
+.stage-done-check path{stroke-dasharray:14;stroke-dashoffset:14}
+.welcome-back.show .stage-done-check circle{animation:stage-check-draw .5s ease forwards}
+.welcome-back.show .stage-done-check path{animation:stage-check-draw .35s ease .32s forwards}
+@keyframes stage-check-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){
+  .welcome-back,.welcome-back.show{transition:none!important}
+  .stage-done-check circle,.stage-done-check path{stroke-dashoffset:0;animation:none!important}
+}

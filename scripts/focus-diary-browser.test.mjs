@@ -43,7 +43,7 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v87");
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v91");
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
@@ -107,10 +107,10 @@ try {
 
   const input = stage.locator("[data-intention-input]");
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
-  assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "What is your main focus for this session?", "intention label should localize to English");
+  assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "What is the ONE thing you will do now?", "intention label should localize to English");
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="el"]').click()]);
   assert.equal(await input.isVisible(), true, "intention field should appear before the timer starts");
-  assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "Ποιος είναι ο στόχος σου;", "intention label should localize to Greek");
+  assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;", "intention label should localize to Greek");
   await input.fill(intention);
   await stage.locator("[data-start]").click();
 

@@ -8,10 +8,10 @@
 
 
 :root{
-  --v11-cream:#FFF9F0; --v11-paper:rgba(255,255,255,.78); --v11-ink:#1B2620;
-  --v11-sage:#2E4A3B; --v11-sage2:#476653; --v11-peach:#F2C6A0;
-  --v11-ember:#D8622A; --v11-orange:#F08A45; --v11-muted:#68736B;
-  --v11-line:rgba(46,74,59,.14); --v11-ease:cubic-bezier(.22,.8,.24,1);
+  --v11-cream:#FFF9F0; --v11-paper:rgba(255,255,255,.78); --v11-ink:#3D1808;
+  --v11-sage:#8F250C; --v11-sage2:#BB4D00; --v11-peach:#F2C6A0;
+  --v11-ember:#D8622A; --v11-orange:#F08A45; --v11-muted:#CA5310;
+  --v11-line:rgba(143,37,12,.14); --v11-ease:cubic-bezier(.22,.8,.24,1);
 }
 html{overflow-x:clip}
 body.v11{
@@ -94,15 +94,37 @@ body.v11 .site-header__actions,body.v11 .coach-controls{
   max-width:calc(100vw - 20px); overflow-x:auto; scrollbar-width:none;
 }
 .v11-pill::-webkit-scrollbar{display:none}
+/* Sliding active/pressed highlight: travels to the tapped item on
+   pointerdown (see v11.js), clearly visible during the transition. */
+.v11-pill__indicator{
+  position:absolute; left:0; top:0; z-index:0; border-radius:999px;
+  background:rgba(255,255,255,.18);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  opacity:0; pointer-events:none; will-change:transform,width;
+  transition:transform .38s var(--v11-ease),width .38s var(--v11-ease),
+    height .38s var(--v11-ease),opacity .2s ease,background .15s ease;
+}
+.v11-pill__indicator.is-visible{opacity:1}
+.v11-pill__indicator.is-pressed{background:rgba(255,255,255,.30)}
+.v11-pill__indicator.no-transition{transition:none}
 .v11-pill a,.v11-pill button{
+  position:relative; z-index:1;
   font:inherit; font-weight:700; font-size:13.5px; color:rgba(255,255,255,.72);
   background:none; border:0; border-radius:999px; padding:10px 15px;
+  min-height:44px; box-sizing:border-box;
   text-decoration:none; white-space:nowrap; cursor:pointer;
-  transition:background .3s var(--v11-ease),color .3s;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:color .25s ease,transform .15s ease;
 }
 .v11-pill a:hover,.v11-pill button:hover{color:#fff}
-.v11-pill a[aria-current="page"],.v11-pill button[aria-expanded="true"]{
-  background:rgba(255,255,255,.16); color:#fff;
+.v11-pill a[aria-current="page"],.v11-pill button[aria-expanded="true"],
+.v11-pill a.is-active-visual,.v11-pill button.is-active-visual{color:#fff}
+.v11-pill a.is-pressed,.v11-pill button.is-pressed,
+.v11-pill a:active,.v11-pill button:active{color:#fff; transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){
+  .v11-pill__indicator,.v11-pill a,.v11-pill button{transition:none}
+  .v11-pill a.is-pressed,.v11-pill button.is-pressed,
+  .v11-pill a:active,.v11-pill button:active{transform:none}
 }
 .v11-sheetbg{position:fixed; inset:0; z-index:93; background:rgba(27,20,12,.34);
   opacity:0; pointer-events:none; transition:opacity .3s}
@@ -159,7 +181,7 @@ body.v11 .btn,body.v11 .wh-btn,body.v11 .coach-btn,body.v11 .tool-button{
 }
 body.v11 .btn-primary,body.v11 .wh-btn:not(.wh-btn--ghost){
   background:var(--v11-sage)!important; color:#FFF8EC!important; border:0!important;
-  box-shadow:0 14px 30px rgba(46,74,59,.22);
+  box-shadow:0 14px 30px rgba(143,37,12,.22);
 }
 body.v11 .eyebrow,body.v11 .wp-eyebrow,body.v11 .wh-eyebrow{
   color:var(--v11-ember)!important; letter-spacing:.16em; text-transform:uppercase; font-weight:700;
@@ -193,7 +215,7 @@ body.v11 .mini-timer__time{font-size:clamp(52px,7vw,84px); font-weight:700; lett
   transform:rotate(-2deg);
 }
 .v11-sticker:nth-child(2){background:var(--v11-peach); transform:rotate(1.6deg)}
-.v11-sticker:nth-child(3){background:#DCE8D8; transform:rotate(-1deg)}
+.v11-sticker:nth-child(3){background:#FBE3C8; transform:rotate(-1deg)}
 
 /* ---------- practice / timer: rolling mm:ss, no circle, intention first ---------- */
 body.v11 .stage-picker{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
@@ -295,7 +317,7 @@ body.v11 .grid#cards .card{border-radius:26px!important}
 .v11-barcol .mon{font-weight:700; color:var(--v11-muted); font-size:12.5px;
   text-transform:capitalize; white-space:nowrap}
 .v11-barcol .bar{width:min(72px,100%); min-height:6px; border-radius:16px 16px 7px 7px;
-  background:linear-gradient(#A9BFA9,var(--v11-sage2)); transition:height .7s var(--v11-ease)}
+  background:linear-gradient(#FBE3C8,var(--v11-sage2)); transition:height .7s var(--v11-ease)}
 .v11-barcol.now .bar{background:linear-gradient(#F5B97E,var(--v11-ember))}
 .v11-barcol .stage{display:flex; flex-direction:column; align-items:center; gap:2px}
 .v11-barcol .snum{width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
@@ -350,11 +372,15 @@ body.v11 .wp-btn--whop{border-radius:999px!important; background:var(--v11-ember
   body.v11 .nepsis-lang-select{max-width:112px}
 }
 @media(prefers-reduced-motion:reduce){
-  .v11-pill a,.v11-sheet,.v11-menuitem,body.v11 .odo-strip,body.v11 .bar{transition:none!important}
+  .v11-pill a,.v11-pill button,.v11-pill__indicator,.v11-sheet,.v11-menuitem,body.v11 .odo-strip,body.v11 .bar{transition:none!important}
 }
 
 body.v11>.v11-pill a,body.v11>.v11-pill button{color:rgba(255,255,255,.78)!important}
-body.v11>.v11-pill a[aria-current="page"],body.v11>.v11-pill button[aria-expanded="true"]{color:#fff!important;background:rgba(255,255,255,.16)}
+/* Active look comes from the sliding indicator only, so exactly one item
+   is highlighted at a time — including mid-tap and while Menu is open. */
+body.v11>.v11-pill a[aria-current="page"],body.v11>.v11-pill button[aria-expanded="true"],
+body.v11>.v11-pill a.is-active-visual,body.v11>.v11-pill button.is-active-visual,
+body.v11>.v11-pill a.is-pressed,body.v11>.v11-pill button.is-pressed{color:#fff!important;background:none}
 body.v11 #accBtn,body.v11 #accountBtn,body.v11 .acc-btn,body.v11 .account-btn{background:var(--v11-sage)!important;color:#fff!important}
 .v11-sheet,.v11-folder{box-sizing:border-box}
 @media(max-width:560px){body.v11 .nepsis-lang-select{max-width:104px;font-size:12px;padding:8px 24px 8px 10px}body.v11 .v11-profile,body.v11 #accountBtn,body.v11 #accBtn{padding:9px 12px;font-size:12.5px}}
@@ -377,7 +403,7 @@ body.v11 .mini-timer{box-sizing:border-box;padding:30px 26px 28px;text-align:cen
 body.v11 .mini-timer__top{flex-direction:column;gap:14px;align-items:center}
 body.v11 .mini-timer__eyebrow{letter-spacing:.18em;font-weight:700;color:var(--v11-sage)}
 body.v11 .mini-timer__presets{display:flex;gap:8px;justify-content:center}
-body.v11 .mini-timer__preset{font:inherit;font-weight:700;border:1px solid rgba(46,74,59,.2);background:rgba(255,255,255,.8);border-radius:999px;padding:9px 18px;cursor:pointer}
+body.v11 .mini-timer__preset{font:inherit;font-weight:700;border:1px solid rgba(143,37,12,.2);background:rgba(255,255,255,.8);border-radius:999px;padding:9px 18px;cursor:pointer}
 body.v11 .mini-timer__preset.is-active{background:var(--v11-sage);color:#FFF8EC;border-color:var(--v11-sage)}
 body.v11 .mini-timer__main{flex-direction:column;gap:10px;align-items:center;margin-top:8px}
 body.v11 .mini-timer__dial{width:auto;height:auto;flex:none}
@@ -508,8 +534,8 @@ body.v11 .nepsis-ambient-panel{
   width:auto!important;max-width:380px;margin-left:auto;box-sizing:border-box;
   max-height:calc(100dvh - 110px);overflow-y:auto;touch-action:pan-y;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  background:#FFFDF8!important;color:#1B2620!important;padding:18px;border-radius:26px;
-  border:1px solid rgba(46,74,59,.16);box-shadow:0 30px 70px rgba(60,32,10,.30)}
+  background:#FFFDF8!important;color:#3D1808!important;padding:18px;border-radius:26px;
+  border:1px solid rgba(143,37,12,.16);box-shadow:0 30px 70px rgba(60,32,10,.30)}
 body.v11 .nepsis-ambient-panel[hidden]{display:none!important}
 body.v11 .nepsis-ambient-pick{min-height:48px}
 body.v11 .nepsis-ambient-close{width:44px;height:44px;flex:none}
@@ -553,7 +579,7 @@ body.v11 footer .wrap{background:transparent!important;color:#F3EFE0!important;
 body.v11 footer a{display:inline-flex;align-items:center;min-height:44px;
   color:#FFD0A8!important}
 body.v11 footer .footer-social a{min-height:48px;color:#FFF8EE!important}
-body.v11 footer .v11-touch{min-height:48px;color:#2E4A3B!important}
+body.v11 footer .v11-touch{min-height:48px;color:#8F250C!important}
 body.v11 .v11-build{font-size:11px;opacity:.55;font-weight:600}
 /* Nothing may push the page sideways; long words/URLs wrap. */
 body.v11 main,body.v11 section,body.v11 footer,body.v11 header{max-width:100%}
@@ -566,7 +592,7 @@ body.v11 h1,body.v11 h2,body.v11 h3,body.v11 p,body.v11 li{overflow-wrap:break-w
 body.v11 .nepsis-ambient-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 body.v11 .nepsis-ambient-mute,body.v11 .nepsis-ambient-stop{
   font:inherit;font-weight:700;border-radius:999px;cursor:pointer;
-  border:1.5px solid rgba(46,74,59,.25);background:#fff;color:#1B2620;padding:0 16px}
+  border:1.5px solid rgba(143,37,12,.25);background:#fff;color:#3D1808;padding:0 16px}
 body.v11 .nepsis-ambient-mute[aria-pressed="true"]{background:#FBD9B4;border-color:#D8622A}
 body.v11 .vi-status{max-width:min(66%,calc(100% - 150px))}
 @media(max-width:640px){body.v11 .vi-status{max-width:calc(100% - 138px)}}
@@ -588,3 +614,78 @@ body.v11>.reflection-card{position:fixed!important;z-index:1100;
   bottom:calc(84px + env(safe-area-inset-bottom))!important;
   max-height:calc(100dvh - 110px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
 body.v11 .reflection-close{width:44px;height:44px}
+
+/* ===== micro-interactions (2026-12-14, saved-collection ideas) ===== */
+/* Timer digits enter with stagger; the odometer roll stays as it was. */
+@keyframes v11-digit-in{from{opacity:0;transform:translateY(.9em) scale(.85);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+body.v11 .odo-digit{animation:v11-digit-in .7s var(--v11-ease) both}
+body.v11 .odo-digit:nth-of-type(2){animation-delay:.09s}
+body.v11 .odo-digit:nth-of-type(3){animation-delay:.18s}
+body.v11 .odo-digit:nth-of-type(4){animation-delay:.27s}
+body.v11 .odo-digit:nth-of-type(5){animation-delay:.36s}
+body.v11 .odo-colon{animation:v11-digit-in .55s var(--v11-ease) .14s both}
+/* Key heading: first line reveals, second line (em) follows. */
+@keyframes v11-line-in{from{opacity:0;transform:translateY(30px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+body.v11 h1{animation:v11-line-in .75s var(--v11-ease) both}
+body.v11 h1 em{display:inline-block;animation:v11-line-in .75s var(--v11-ease) .3s both}
+/* Menu sheet morphs up from the bottom pill instead of just fading. */
+.v11-sheet{transform-origin:50% 100%}
+.v11-sheet:not(.open){transform:translate(-50%,30px) scale(.93);border-radius:48px}
+.v11-sheet.open{transform:translate(-50%,0) scale(1);animation:v11-sheet-morph .55s var(--v11-ease)}
+@keyframes v11-sheet-morph{from{transform:translate(-50%,70px) scale(.8);border-radius:64px;opacity:.25}to{transform:translate(-50%,0) scale(1);opacity:1}}
+/* Checkbox: rounded box, tick draws itself in. */
+body.v11 input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:28px;height:28px;flex:0 0 auto;margin:0;border:2px solid var(--v11-line,#E4D5C3);border-radius:8px;background:#fff;cursor:pointer;position:relative;transition:background .2s ease,border-color .2s ease,transform .15s ease}
+body.v11 input[type="checkbox"]:active{transform:scale(.9)}
+body.v11 input[type="checkbox"]::after{content:"";position:absolute;left:8px;top:4px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transform-origin:50% 60%;transition:transform .28s var(--v11-ease)}
+body.v11 input[type="checkbox"]:checked{background:var(--v11-accent,#CA5310);border-color:var(--v11-accent,#CA5310)}
+body.v11 input[type="checkbox"]:checked::after{transform:rotate(45deg) scale(1)}
+body.v11 input[type="checkbox"]:focus-visible{outline:3px solid rgba(240,138,36,.45);outline-offset:2px}
+/* Icon/state swap: scale + blur pulse when a control changes state. */
+@keyframes v11-swap{0%{transform:scale(1);filter:none}40%{transform:scale(.6) rotate(-8deg);filter:blur(6px)}100%{transform:scale(1);filter:none}}
+.v11-swap{animation:v11-swap .34s var(--v11-ease)}
+.v11-menu-icon{display:inline-block}
+@media (prefers-reduced-motion: reduce){
+  body.v11 .odo-digit,body.v11 .odo-colon,body.v11 h1,body.v11 h1 em,.v11-swap{animation:none!important}
+  body.v11 input[type="checkbox"],body.v11 input[type="checkbox"]::after{transition:none!important}
+}
+
+/* Stage cards enter visibly, one after another. */
+@keyframes v11-card-in{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+body.v11 .stages .stage{animation:v11-card-in .65s var(--v11-ease) both}
+body.v11 .stages .stage:nth-child(2){animation-delay:.1s}
+body.v11 .stages .stage:nth-child(3){animation-delay:.2s}
+body.v11 .stages .stage:nth-child(4){animation-delay:.3s}
+body.v11 .stages .stage:nth-child(5){animation-delay:.4s}
+body.v11 .stages .stage:nth-child(6){animation-delay:.5s}
+@media (prefers-reduced-motion: reduce){body.v11 .stages .stage{animation:none!important}}
+
+/* ===== Lucide icons + smooth everywhere (2026-12-14) ===== */
+.v11-pill a,.v11-pill button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 14px 6px;font-size:11px;line-height:1.1}
+.v11-pill-ic{width:22px;height:22px;display:block}
+.v11-menu-icon{display:block;line-height:0}
+.v11-menuitem .ic{display:grid;place-items:center;color:var(--v11-ember,#D8622A)}
+.v11-menuitem .ic .v11-ic{width:25px;height:25px}
+/* Page-to-page: cross-fade instead of a white flash (where supported). */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:v11-page-out .22s ease both}
+::view-transition-new(root){animation:v11-page-in .34s var(--v11-ease) both}
+@keyframes v11-page-out{to{opacity:0}}
+@keyframes v11-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html{scroll-behavior:smooth}
+/* Every button visibly presses and springs back. */
+body.v11 button,body.v11 .btn,body.v11 a[class*="btn"]{transition:transform .18s var(--v11-ease),background-color .25s ease,color .25s ease,box-shadow .25s ease,opacity .25s ease}
+body.v11 button:active,body.v11 .btn:active{transform:scale(.96)}
+/* Sheets, dialogs and accordions open with motion, never pop. */
+body.v11 dialog[open]{animation:v11-dialog-in .38s var(--v11-ease)}
+@keyframes v11-dialog-in{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+body.v11 details>summary{cursor:pointer;transition:color .2s ease}
+body.v11 details[open]>*:not(summary){animation:v11-line-in .4s var(--v11-ease) both}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  body.v11 button:active,body.v11 .btn:active{transform:none}
+  body.v11 dialog[open],body.v11 details[open]>*:not(summary){animation:none}
+}
+/* Desktop pill must always receive clicks (2026-12-14 report). */
+body.v11>.v11-pill{pointer-events:auto}
+.v11-pill svg,.v11-pill span{pointer-events:none}

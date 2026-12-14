@@ -220,6 +220,70 @@ async function tap(page, sel, name) {
   catch (e) { check(name, false, String(e.message || e).split("\n")[0].slice(0, 160)); return false; }
 }
 for (const vp of VIEWPORTS) {
+  // REGRESSION (2026-12-14): bottom-pill pressed/active highlight must move
+  // smoothly to the tapped item during the tap/transition, not only appear
+  // after the next page loads.
+  {
+    const page = await newPage(vp);
+    await goto(page, "index.html");
+    const pillState = () => page.evaluate(() => {
+      const ind = document.querySelector(".v11-pill__indicator");
+      const items = [...document.querySelectorAll(".v11-pill a, .v11-pill button")];
+      const r = e => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, w: b.width }; };
+      return {
+        ind: ind ? { ...r(ind), opacity: getComputedStyle(ind).opacity } : null,
+        items: items.map(e => ({ text: e.textContent.trim(), ...r(e),
+          pressed: e.classList.contains("is-pressed"),
+          activeVisual: e.classList.contains("is-active-visual"),
+          current: e.getAttribute("aria-current") }))
+      };
+    });
+    const before = await pillState();
+    const home = before.items[0], timer = before.items[1];
+    check(`REGRESSION pill-indicator-on-current [${vp.name}]`,
+      before.ind && before.ind.opacity === "1" &&
+      Math.abs(before.ind.l - home.l) <= 2 && Math.abs(before.ind.w - home.w) <= 2,
+      JSON.stringify(before));
+    const box = await page.locator(".v11-pill a").nth(1).boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(140); // mid-slide, finger still down
+    const mid = await pillState();
+    check(`REGRESSION pill-pressed-visible-during-tap [${vp.name}]`,
+      mid.items[1].pressed && mid.items[1].activeVisual &&
+      mid.ind.l > home.l + 4 && mid.ind.l < timer.l - 2,
+      JSON.stringify(mid));
+    await page.mouse.up();
+    await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    const after = await pillState();
+    check(`REGRESSION pill-indicator-lands-on-timer [${vp.name}]`,
+      /practice\.html/.test(page.url()) && after.items[1].current === "page" &&
+      Math.abs(after.ind.l - after.items[1].l) <= 2,
+      page.url() + " " + JSON.stringify(after));
+    await page._ctx.close();
+  }
+  // Micro-interactions (2026-12-14): heading second line follows, timer
+  // digits stagger in, menu icon swaps, checkbox is custom-drawn.
+  {
+    const page = await newPage(vp);
+    await goto(page, "index.html");
+    const micro = await page.evaluate(() => ({
+      emAnim: getComputedStyle(document.querySelector("h1 em")).animationName,
+      icon: document.querySelector(".v11-menu-icon svg") ? "svg" : ""
+    }));
+    check(`micro heading-second-line-reveal [${vp.name}]`, micro.emAnim === "v11-line-in", JSON.stringify(micro));
+    check(`micro menu-icon-present [${vp.name}]`, micro.icon === "svg", JSON.stringify(micro));
+    await goto(page, "practice.html");
+    await page.waitForTimeout(600);
+    const prac = await page.evaluate(() => ({
+      digitAnim: getComputedStyle(document.querySelector(".odo-digit")).animationName,
+      label: document.querySelector("[data-intention-label]")?.textContent || ""
+    }));
+    check(`micro timer-digits-stagger [${vp.name}]`, prac.digitAnim === "v11-digit-in", JSON.stringify(prac));
+    check(`micro one-thing-label [${vp.name}]`, /\u0395\u039d\u0391|ONE/.test(prac.label), prac.label);
+    await page._ctx.close();
+  }
   // Menu sheet + language selector (home)
   {
     const page = await newPage(vp);
@@ -298,7 +362,13 @@ for (const vp of VIEWPORTS) {
     const entry = page.locator("#voiceIntentionEntry");
     await entry.scrollIntoViewIfNeeded();
     await entry.click();
-    await page.waitForTimeout(700);
+    // Wait for the rise animation to actually finish (fixed sleeps flake
+    // under load and measure the card mid-transform, below the viewport).
+    await page.waitForFunction(() => {
+      const c = document.querySelector(".vi-card");
+      return c && c.getAnimations().every(a => a.playState === "finished");
+    }, null, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(150);
     const card = await rectOf(page, ".vi-card");
     check(`REGRESSION voice-card-centred-not-stuck-left [${vp.name}]`,
       card && card.l >= 8 && card.r <= card.vw - 8, JSON.stringify(card));

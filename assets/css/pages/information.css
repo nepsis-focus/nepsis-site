@@ -1,6 +1,6 @@
 :root {
   --bg:#FFF8EE; --fg:#3A2418; --card:#FFFDF8; --muted:#7A5F50;
-  --orange:#F0702A; --ember:#D8392B; --sun:#F7D15A; --border:#EEDCC8;
+  --orange:#CA5310; --ember:#8F250C; --sun:#FBBA72; --border:#EEDCC8;
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; scroll-padding-top:84px; }
@@ -10,7 +10,7 @@ a { color:inherit; }
 header.top { position:sticky; top:0; z-index:20; background:rgba(255,248,238,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
 .top-in { display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:68px; }
 .logo { display:flex; align-items:center; gap:11px; color:var(--fg); text-decoration:none; font-weight:900; font-size:1.35rem; letter-spacing:-.02em; }
-.dot { width:19px; height:19px; flex:0 0 19px; display:inline-block; border-radius:50%; background:radial-gradient(circle at 35% 30%,#FFE58A 0%,#F7B232 35%,#F0702A 70%,#D8392B 100%); box-shadow:0 0 0 4px rgba(240,112,42,.13); }
+.dot { width:19px; height:19px; flex:0 0 19px; display:inline-block; border-radius:50%; background:radial-gradient(circle at 35% 30%,#FFE58A 0%,#F7B232 35%,#CA5310 70%,#8F250C 100%); box-shadow:0 0 0 4px rgba(240,112,42,.13); }
 .head-right { display:flex; align-items:center; gap:12px; }
 .lang { display:inline-flex; overflow:hidden; border:1.5px solid var(--border); border-radius:999px; background:#fff; }
 .lang button { border:0; padding:7px 11px; background:transparent; color:var(--fg); font:inherit; font-size:.8rem; font-weight:900; cursor:pointer; }
@@ -115,7 +115,7 @@ footer { margin-top:auto; border-top:1px solid var(--border); padding:25px 0 30p
   .page-heading h1, .wrap > h1 { text-wrap: balance; }
   .page-heading h1::after, .wrap > h1::after {
     content: ""; display: block; width: min(150px, 42%); height: 4px; margin-top: 15px;
-    border-radius: 99px; background: linear-gradient(90deg,#F7D15A 0%,#F0702A 58%,#D8392B 100%);
+    border-radius: 99px; background: linear-gradient(90deg,#FBBA72 0%,#CA5310 58%,#8F250C 100%);
     transform-origin: left center;
   }
   .motion-spotlight {
