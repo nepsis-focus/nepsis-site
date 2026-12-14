@@ -102,7 +102,7 @@
   var menuBtn = document.createElement("button");
   menuBtn.type = "button";
   menuBtn.id = "v11MenuBtn";
-  menuBtn.textContent = "☰ " + t("Μενού", "Menu");
+  menuBtn.innerHTML = '<span class="v11-menu-icon" aria-hidden="true">☰</span> ' + t("Μενού", "Menu");
   menuBtn.setAttribute("aria-expanded", "false");
   menuBtn.setAttribute("aria-controls", "v11MenuSheet");
   pill.appendChild(menuBtn);
@@ -215,6 +215,11 @@
     // Synchronous open: the sheet content is visible immediately, never an
     // empty shell waiting on an animation frame.
     sheet.classList.toggle("open", open);
+    var menuIcon = menuBtn.querySelector('.v11-menu-icon');
+    if (menuIcon) {
+      menuIcon.textContent = open ? '✕' : '☰';
+      menuIcon.classList.remove('v11-swap'); void menuIcon.offsetWidth; menuIcon.classList.add('v11-swap');
+    }
     bg.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
     movePillIndicator(open ? menuBtn : currentPillItem, false);
@@ -222,6 +227,11 @@
   }
   menuBtn.addEventListener("click", function () { setMenu(sheet.hidden); });
   bg.addEventListener("click", function () { setMenu(false); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-start]');
+    if (!b) return;
+    b.classList.remove('v11-swap'); void b.offsetWidth; b.classList.add('v11-swap');
+  });
   sheet.querySelector(".v11-close").addEventListener("click", function () { setMenu(false); menuBtn.focus(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !sheet.hidden) setMenu(false);
@@ -276,7 +286,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v88";
+    build.textContent = "Nepsis v89";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

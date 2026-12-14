@@ -614,3 +614,47 @@ body.v11>.reflection-card{position:fixed!important;z-index:1100;
   bottom:calc(84px + env(safe-area-inset-bottom))!important;
   max-height:calc(100dvh - 110px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
 body.v11 .reflection-close{width:44px;height:44px}
+
+/* ===== micro-interactions (2026-12-14, saved-collection ideas) ===== */
+/* Timer digits enter with stagger; the odometer roll stays as it was. */
+@keyframes v11-digit-in{from{opacity:0;transform:translateY(.9em) scale(.85);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+body.v11 .odo-digit{animation:v11-digit-in .7s var(--v11-ease) both}
+body.v11 .odo-digit:nth-of-type(2){animation-delay:.09s}
+body.v11 .odo-digit:nth-of-type(3){animation-delay:.18s}
+body.v11 .odo-digit:nth-of-type(4){animation-delay:.27s}
+body.v11 .odo-digit:nth-of-type(5){animation-delay:.36s}
+body.v11 .odo-colon{animation:v11-digit-in .55s var(--v11-ease) .14s both}
+/* Key heading: first line reveals, second line (em) follows. */
+@keyframes v11-line-in{from{opacity:0;transform:translateY(30px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+body.v11 h1{animation:v11-line-in .75s var(--v11-ease) both}
+body.v11 h1 em{display:inline-block;animation:v11-line-in .75s var(--v11-ease) .3s both}
+/* Menu sheet morphs up from the bottom pill instead of just fading. */
+.v11-sheet{transform-origin:50% 100%}
+.v11-sheet:not(.open){transform:translate(-50%,30px) scale(.93);border-radius:48px}
+.v11-sheet.open{transform:translate(-50%,0) scale(1);animation:v11-sheet-morph .55s var(--v11-ease)}
+@keyframes v11-sheet-morph{from{transform:translate(-50%,70px) scale(.8);border-radius:64px;opacity:.25}to{transform:translate(-50%,0) scale(1);opacity:1}}
+/* Checkbox: rounded box, tick draws itself in. */
+body.v11 input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:28px;height:28px;flex:0 0 auto;margin:0;border:2px solid var(--v11-line,#E4D5C3);border-radius:8px;background:#fff;cursor:pointer;position:relative;transition:background .2s ease,border-color .2s ease,transform .15s ease}
+body.v11 input[type="checkbox"]:active{transform:scale(.9)}
+body.v11 input[type="checkbox"]::after{content:"";position:absolute;left:8px;top:4px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transform-origin:50% 60%;transition:transform .28s var(--v11-ease)}
+body.v11 input[type="checkbox"]:checked{background:var(--v11-accent,#F08A24);border-color:var(--v11-accent,#F08A24)}
+body.v11 input[type="checkbox"]:checked::after{transform:rotate(45deg) scale(1)}
+body.v11 input[type="checkbox"]:focus-visible{outline:3px solid rgba(240,138,36,.45);outline-offset:2px}
+/* Icon/state swap: scale + blur pulse when a control changes state. */
+@keyframes v11-swap{0%{transform:scale(1);filter:none}40%{transform:scale(.6) rotate(-8deg);filter:blur(6px)}100%{transform:scale(1);filter:none}}
+.v11-swap{animation:v11-swap .34s var(--v11-ease)}
+.v11-menu-icon{display:inline-block}
+@media (prefers-reduced-motion: reduce){
+  body.v11 .odo-digit,body.v11 .odo-colon,body.v11 h1,body.v11 h1 em,.v11-swap{animation:none!important}
+  body.v11 input[type="checkbox"],body.v11 input[type="checkbox"]::after{transition:none!important}
+}
+
+/* Stage cards enter visibly, one after another. */
+@keyframes v11-card-in{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+body.v11 .stages .stage{animation:v11-card-in .65s var(--v11-ease) both}
+body.v11 .stages .stage:nth-child(2){animation-delay:.1s}
+body.v11 .stages .stage:nth-child(3){animation-delay:.2s}
+body.v11 .stages .stage:nth-child(4){animation-delay:.3s}
+body.v11 .stages .stage:nth-child(5){animation-delay:.4s}
+body.v11 .stages .stage:nth-child(6){animation-delay:.5s}
+@media (prefers-reduced-motion: reduce){body.v11 .stages .stage{animation:none!important}}

@@ -1677,3 +1677,19 @@ body.practice-page.zen-active #stageGrid > .stage.is-running .ring .time { font-
 
 body.practice-page #stageGrid{scroll-margin-top:calc(96px + env(safe-area-inset-top))}
 html{scroll-padding-top:calc(88px + env(safe-area-inset-top))}
+
+/* Toast enters gently, exits faster than it entered. */
+.welcome-back{transition:opacity .18s ease,transform .18s ease}
+body.practice-page .stage-done-toast{position:fixed;width:max-content;max-width:calc(100vw - 32px);bottom:calc(96px + env(safe-area-inset-bottom));z-index:96}
+.welcome-back.show{transition:opacity .45s ease,transform .45s var(--v11-ease,cubic-bezier(.22,1,.36,1))}
+/* Success check draws itself when the session ends. */
+.stage-done-check{width:36px;height:36px;flex:0 0 auto;fill:none;stroke:#F08A24;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.stage-done-check circle{stroke-dasharray:63;stroke-dashoffset:63}
+.stage-done-check path{stroke-dasharray:14;stroke-dashoffset:14}
+.welcome-back.show .stage-done-check circle{animation:stage-check-draw .5s ease forwards}
+.welcome-back.show .stage-done-check path{animation:stage-check-draw .35s ease .32s forwards}
+@keyframes stage-check-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){
+  .welcome-back,.welcome-back.show{transition:none!important}
+  .stage-done-check circle,.stage-done-check path{stroke-dashoffset:0;animation:none!important}
+}

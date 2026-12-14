@@ -675,7 +675,7 @@
       toast.setAttribute("role", "status");
       toast.setAttribute("aria-live", "polite");
       toast.hidden = true;
-      toast.innerHTML = '<span class="nudge-dot" aria-hidden="true"></span><span data-toast-text></span>';
+      toast.innerHTML = '<svg class="stage-done-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.6 2.6L16 9.5"></path></svg><span data-toast-text></span>';
       document.body.appendChild(toast);
     }
     const label = toast.querySelector("[data-toast-text]");
@@ -689,7 +689,7 @@
     clearTimeout(showStageDoneToast._timer);
     showStageDoneToast._timer = setTimeout(function () {
       toast.classList.remove("show");
-      setTimeout(function () { toast.hidden = true; }, 600);
+      setTimeout(function () { toast.hidden = true; }, 220);
     }, 4500);
   }
   function finishTimer(state) {
@@ -1282,7 +1282,7 @@
       var intentionInput = card.querySelector("[data-intention-input]");
       var intentionLabel = card.querySelector("[data-intention-label]");
       var intentionLive = card.querySelector("[data-intention-live]");
-      if (intentionLabel) intentionLabel.textContent = currentLang === "el" ? "Ποιος είναι ο στόχος σου;" : "What is your main focus for this session?";
+      if (intentionLabel) intentionLabel.textContent = currentLang === "el" ? "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;" : "What is the ONE thing you will do now?";
       if (intentionInput) intentionInput.placeholder = currentLang === "el" ? "Προαιρετικά · μία σύντομη πρόθεση" : "Optional · one short intention";
       if (intentionField) intentionField.hidden = !!st.startedAt;
       if (intentionLive) {
