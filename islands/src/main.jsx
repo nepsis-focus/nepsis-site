@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import CoachPage from "./CoachPage.jsx";
 import DiaryPage from "./DiaryPage.jsx";
 
 /* Nepsis React islands.
@@ -698,3 +699,4 @@ mount("nepsisHomeIsland", <HomeIsland />);
 mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
 mount("nepsisDiaryRoot", <DiaryPage />);
+mount("coachReactRoot", <CoachPage />);

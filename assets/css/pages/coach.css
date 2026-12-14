@@ -315,3 +315,7 @@ body.coach-page #coachReflection:not([hidden]) {
 }
 body.coach-page .coach-foot { padding-bottom: 20px; margin-bottom: 12px; }
 body.coach-page main { padding-bottom: 16px; }
+.coach-page [hidden] { display: none !important; }
+.coach-page .coach-lang button { min-height: 44px; }
+.coach-page .menu-btn { width: 44px; height: 44px; flex-basis: 44px; }
+.coach-choice-pill { min-height: 44px; }
