@@ -263,6 +263,27 @@ for (const vp of VIEWPORTS) {
       page.url() + " " + JSON.stringify(after));
     await page._ctx.close();
   }
+  // Micro-interactions (2026-12-14): heading second line follows, timer
+  // digits stagger in, menu icon swaps, checkbox is custom-drawn.
+  {
+    const page = await newPage(vp);
+    await goto(page, "index.html");
+    const micro = await page.evaluate(() => ({
+      emAnim: getComputedStyle(document.querySelector("h1 em")).animationName,
+      icon: document.querySelector(".v11-menu-icon")?.textContent
+    }));
+    check(`micro heading-second-line-reveal [${vp.name}]`, micro.emAnim === "v11-line-in", JSON.stringify(micro));
+    check(`micro menu-icon-present [${vp.name}]`, micro.icon === "\u2630", JSON.stringify(micro));
+    await goto(page, "practice.html");
+    await page.waitForTimeout(600);
+    const prac = await page.evaluate(() => ({
+      digitAnim: getComputedStyle(document.querySelector(".odo-digit")).animationName,
+      label: document.querySelector("[data-intention-label]")?.textContent || ""
+    }));
+    check(`micro timer-digits-stagger [${vp.name}]`, prac.digitAnim === "v11-digit-in", JSON.stringify(prac));
+    check(`micro one-thing-label [${vp.name}]`, /\u0395\u039d\u0391|ONE/.test(prac.label), prac.label);
+    await page._ctx.close();
+  }
   // Menu sheet + language selector (home)
   {
     const page = await newPage(vp);
