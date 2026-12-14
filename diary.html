@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages/diary.css">
+<link rel="stylesheet" href="assets/css/pages/diary.css?v=2">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/theme.css">
 
@@ -52,50 +52,8 @@
 <div class="top-actions"><a class="back" href="my-nepsis.html" data-el="Πίσω στο Nepsis μου" data-en="Back to My Nepsis">Πίσω στο Nepsis μου</a><button type="button" data-lang="el" class="active">ΕΛ</button><button type="button" data-lang="en">EN</button></div>
 </div></header>
 <script src="assets/js/nav-polish.js"></script>
-<main class="wrap">
-<section class="hero wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Ημερολόγιο · μόνο για σένα" data-en="Diary · just for you">Ημερολόγιο · μόνο για σένα</span>
-<h1><span data-el="Ο προσωπικός σου" data-en="Your personal">Ο προσωπικός σου</span> <em data-el="χώρος." data-en="space.">χώρος.</em></h1>
-<p class="wp-sub" data-el="Γράψε ελεύθερα, χωρίς βαθμολογία, στόχους ή πίεση. Αυτός ο χώρος ανήκει μόνο σε σένα." data-en="Write freely, without scores, goals or pressure. This space belongs only to you.">Γράψε ελεύθερα, χωρίς βαθμολογία, στόχους ή πίεση. Αυτός ο χώρος ανήκει μόνο σε σένα.</p>
-<div class="privacy"><span aria-hidden="true">🔒</span><div><strong data-el="Ξεχωριστό από το Nepsis AI" data-en="Separate from Nepsis AI">Ξεχωριστό από το Nepsis AI</strong><span data-el="Οι καταχωρίσεις κρυπτογραφούνται στη συσκευή σου. Δεν ανεβαίνουν στο Supabase, δεν συγχρονίζονται με λογαριασμό και δεν διαβάζονται από λειτουργίες AI. Χρειάζεσαι τη φράση πρόσβασης για να τις ανοίξεις. Το ημερολόγιο κλειδώνει μετά από 5 λεπτά αδράνειας ή όταν φύγεις από τη σελίδα." data-en="Entries are encrypted on your device. They are not uploaded to Supabase, are not synced to an account, and are not read by AI features. You need your passphrase to open them. The diary locks after 5 minutes of inactivity or when you leave the page.">Οι καταχωρίσεις κρυπτογραφούνται στη συσκευή σου. Δεν ανεβαίνουν στο Supabase, δεν συγχρονίζονται με λογαριασμό και δεν διαβάζονται από λειτουργίες AI. Χρειάζεσαι τη φράση πρόσβασης για να τις ανοίξεις. Το ημερολόγιο κλειδώνει μετά από 5 λεπτά αδράνειας ή όταν φύγεις από τη σελίδα.</span></div></div></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="34" y="20" width="118" height="146" rx="18" fill="#fff"/><rect x="34" y="20" width="22" height="146" rx="10" fill="#C9A673"/><g fill="#EADBC4"><rect x="72" y="52" width="62" height="7" rx="3.5"/><rect x="72" y="72" width="54" height="7" rx="3.5"/><rect x="72" y="92" width="64" height="7" rx="3.5"/><rect x="72" y="112" width="40" height="7" rx="3.5"/></g><g class="wp-float"><path d="M168 56l14 14-58 58-18 4 4-18z" fill="#B8501A"/><path d="M168 56l14 14 6-6-14-14z" fill="#CA5310"/></g></svg></section>
-<section class="panel lock-panel" id="setupPanel" hidden>
-<h2 data-el="Δημιούργησε τη φράση πρόσβασης" data-en="Create your passphrase">Δημιούργησε τη φράση πρόσβασης</h2>
-<p class="muted" data-el="Χρησιμοποίησε τουλάχιστον 10 χαρακτήρες. Δεν αποθηκεύουμε τη φράση σου. Αν τη χάσεις, δεν υπάρχει τρόπος ανάκτησης των καταχωρίσεων — κράτησε ασφαλές αντίγραφο." data-en="Use at least 10 characters. We do not store your passphrase. If you lose it, your entries cannot be recovered — keep a safe backup.">Χρησιμοποίησε τουλάχιστον 10 χαρακτήρες. Δεν αποθηκεύουμε τη φράση σου. Αν τη χάσεις, δεν υπάρχει τρόπος ανάκτησης των καταχωρίσεων — κράτησε ασφαλές αντίγραφο.</p>
-<form id="setupForm">
-<label class="field" for="newPass" data-el="Φράση πρόσβασης" data-en="Passphrase">Φράση πρόσβασης</label><input id="newPass" type="password" minlength="10" autocomplete="new-password" required>
-<label class="field" for="confirmPass" data-el="Επανάλαβε τη φράση" data-en="Confirm passphrase">Επανάλαβε τη φράση</label><input id="confirmPass" type="password" minlength="10" autocomplete="new-password" required>
-<div class="actions"><button class="primary" type="submit" data-el="Δημιουργία ημερολογίου" data-en="Create diary">Δημιουργία ημερολογίου</button></div><p class="message" id="setupMessage" aria-live="polite"></p>
-</form>
-</section>
-<section class="panel lock-panel" id="unlockPanel" hidden>
-<h2 data-el="Καλώς επέστρεψες" data-en="Welcome back">Καλώς επέστρεψες</h2>
-<p class="muted" data-el="Βάλε τη φράση πρόσβασης για να ανοίξεις το ημερολόγιό σου." data-en="Enter your passphrase to unlock your diary.">Βάλε τη φράση πρόσβασης για να ανοίξεις το ημερολόγιό σου.</p>
-<form id="unlockForm"><label class="field" for="unlockPass" data-el="Φράση πρόσβασης" data-en="Passphrase">Φράση πρόσβασης</label><input id="unlockPass" type="password" autocomplete="current-password" required><div class="actions"><button class="primary" type="submit" data-el="Άνοιγμα" data-en="Unlock">Άνοιγμα</button></div><p class="message" id="unlockMessage" aria-live="polite"></p></form>
-</section>
-<section id="diaryApp" hidden>
-<div class="app-grid">
-<article class="panel">
-<h2 id="editorHeading" data-el="Μια νέα καταχώριση" data-en="A new entry">Μια νέα καταχώριση</h2>
-<p class="muted" data-el="Δεν χρειάζεται να είναι τέλειο. Αρκεί να είναι δικό σου." data-en="It does not need to be perfect. It only needs to be yours.">Δεν χρειάζεται να είναι τέλειο. Αρκεί να είναι δικό σου.</p>
-<form id="entryForm">
-<label class="field" for="entryDate" data-el="Ημερομηνία" data-en="Date">Ημερομηνία</label><input id="entryDate" type="date" required>
-<label class="field" for="entryTitle" data-el="Τίτλος (προαιρετικά)" data-en="Title (optional)">Τίτλος (προαιρετικά)</label><input id="entryTitle" maxlength="90" data-placeholder-el="Μια σκέψη, μια στιγμή…" data-placeholder-en="A thought, a moment…" placeholder="Μια σκέψη, μια στιγμή…">
-<label class="field" for="entryBody" data-el="Οι σκέψεις σου" data-en="Your thoughts">Οι σκέψεις σου</label><textarea id="entryBody" maxlength="12000" required data-placeholder-el="Γράψε ό,τι θέλεις. Αυτός ο χώρος είναι δικός σου." data-placeholder-en="Write whatever you like. This space is yours." placeholder="Γράψε ό,τι θέλεις. Αυτός ο χώρος είναι δικός σου."></textarea>
-<div class="actions"><button class="primary" type="submit" data-el="Αποθήκευση" data-en="Save entry">Αποθήκευση</button><button class="secondary" type="button" id="cancelEdit" hidden data-el="Ακύρωση επεξεργασίας" data-en="Cancel edit">Ακύρωση επεξεργασίας</button></div><p class="message" id="entryMessage" aria-live="polite"></p>
-</form>
-</article>
-<aside class="panel">
-<div class="entries-head"><div><h2 data-el="Οι καταχωρίσεις μου" data-en="My entries">Οι καταχωρίσεις μου</h2><p class="muted" id="entryCount">0</p></div></div>
-<label class="field" for="searchEntries" data-el="Αναζήτηση" data-en="Search">Αναζήτηση</label><input id="searchEntries" type="search" data-placeholder-el="Αναζήτησε στις σκέψεις σου…" data-placeholder-en="Search your entries…" placeholder="Αναζήτησε στις σκέψεις σου…">
-<div class="entries" id="entriesList" style="margin-top:12px"></div>
-<div class="toolbar"><button type="button" id="exportBackup" data-el="Εξαγωγή κρυπτογραφημένου backup" data-en="Export encrypted backup">Εξαγωγή κρυπτογραφημένου backup</button><label for="importBackup" data-el="Εισαγωγή backup" data-en="Import backup">Εισαγωγή backup</label><input id="importBackup" type="file" accept="application/json,.json"><button type="button" id="lockDiary" data-el="Κλείδωμα" data-en="Lock diary">Κλείδωμα</button></div>
-<p class="message" id="backupMessage" aria-live="polite"></p>
-</aside>
-</div>
-</section>
-</main>
+<div id="nepsisDiaryRoot"></div>
 <footer><div class="wrap" data-el="Οι σκέψεις σου παραμένουν δικές σου." data-en="Your thoughts remain yours.">Οι σκέψεις σου παραμένουν δικές σου.</div><nav class="footer-social" aria-label="Κοινωνικά δίκτυα Nepsis" data-aria-el="Κοινωνικά δίκτυα Nepsis" data-aria-en="Nepsis on social media"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nepsis.io" data-aria-el="Instagram @nepsis.io" data-aria-en="Instagram @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nepsis.io" data-aria-el="TikTok @nepsis.io" data-aria-en="TikTok @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 4c.4 2.6 2 4.4 5 4.8"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nepsisio" data-aria-el="YouTube @nepsisio" data-aria-en="YouTube @nepsisio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.8v4.4L14.5 12z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer" aria-label="Discord Nepsis" data-aria-el="Discord Nepsis" data-aria-en="Nepsis on Discord"><span>Discord</span></a></nav></footer>
-<script src="assets/js/pages/diary-1.js"></script>
-
 <script src="assets/js/dialogs.js"></script>
 <script src="assets/js/site-config.js"></script>
 <script src="assets/js/analytics.js"></script>
@@ -107,6 +65,7 @@
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/warm-pages.js" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
+<script src="assets/js/islands.js?v=3" defer></script>
 <script src="assets/js/v11.js?v=8" defer></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import DiaryPage from "./DiaryPage.jsx";
 
 /* Nepsis React islands.
    These enhance the existing static pages; they never own timer, auth or
@@ -696,3 +697,4 @@ function mount(id, component) {
 mount("nepsisHomeIsland", <HomeIsland />);
 mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
+mount("nepsisDiaryRoot", <DiaryPage />);

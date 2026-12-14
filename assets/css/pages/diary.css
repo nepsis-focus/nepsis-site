@@ -19,6 +19,7 @@ input,textarea{width:100%;border:1px solid var(--border);border-radius:12px;back
 footer{text-align:center;padding:22px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
 [hidden]{display:none!important}
 @media(max-width:760px){.app-grid{grid-template-columns:1fr}.entries-head{align-items:flex-start}.top a.back{font-size:.74rem;padding:7px 10px}.top button{padding:7px 9px}}
+.wp--diary button,.wp--diary .toolbar label,.wp--diary .top a.back{min-height:44px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* NEPSIS SIGNATURE REDESIGN — strong editorial layout, original palette preserved */
