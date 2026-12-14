@@ -331,3 +331,103 @@
     transition: none;
   }
 }
+
+/* ===== Framer-alive unified motion system (2026-12-14) =====
+   One system everywhere: same easing, palette, transform/opacity only. */
+:root{--alive-ease:cubic-bezier(.22,1,.36,1);--alive-spring:cubic-bezier(.34,1.56,.64,1);
+--alive-caramel:#FBBA72;--alive-bronze:#CA5310;--alive-ember:#BB4D00;--alive-brandy:#8F250C}
+/* Scroll reveals */
+.alive-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--alive-ease),transform .7s var(--alive-ease)}
+.alive-reveal.alive-in{opacity:1;transform:none}
+/* Marquee ticker */
+.alive-marquee{overflow:hidden;padding:18px 0;margin:6px 0 2px;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.alive-marquee-track{display:flex;gap:14px;width:max-content;animation:alive-scroll 28s linear infinite}
+.alive-marquee:hover .alive-marquee-track{animation-play-state:paused}
+.alive-marquee span{display:inline-flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(20px,3.4vw,34px);
+ color:var(--alive-brandy);white-space:nowrap}
+.alive-marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--alive-bronze)}
+.alive-marquee i{width:9px;height:9px;border-radius:50%;background:var(--alive-caramel);flex:none}
+@keyframes alive-scroll{to{transform:translateX(-50%)}}
+/* Feature cards expand (home) */
+@media(hover:hover) and (min-width:900px){
+ .wh-prod{display:flex!important;gap:14px}
+ .wh-prod .wh-card{flex:1 1 0;transition:flex .55s var(--alive-ease),transform .45s var(--alive-spring),box-shadow .45s}
+ .wh-prod .wh-card:hover{flex:1.7 1 0;transform:translateY(-6px)}
+}
+.wh-card{transition:transform .45s var(--alive-spring),box-shadow .45s}
+.wh-card:active{transform:scale(.98)}
+/* Interactive process stage cards */
+#stageGrid .stage{transition:transform .5s var(--alive-spring),box-shadow .5s,opacity .5s}
+#stageGrid .stage.is-selected{transform:translateY(-8px) scale(1.02)}
+#stageGrid .stage:not(.is-selected){opacity:.82}
+@media(hover:hover){#stageGrid .stage:hover{transform:translateY(-6px);opacity:1}}
+/* Library deck */
+.alive-deck{position:relative;max-width:560px;margin:8px auto 30px;min-height:360px}
+.alive-deck-card{position:absolute;inset:0;border-radius:26px;padding:26px;cursor:pointer;
+ background:linear-gradient(150deg,#FFFDF8,#FBE3C8);border:1px solid rgba(143,37,12,.18);
+ box-shadow:0 24px 44px -24px rgba(143,37,12,.45);transition:transform .55s var(--alive-spring),opacity .45s;
+ display:flex;flex-direction:column;gap:10px}
+.alive-deck-card h3{margin:0;color:var(--alive-brandy);font-size:24px;line-height:1.2}
+.alive-deck-card p{margin:0;color:#5b4636;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.alive-deck-card .alive-deck-tag{align-self:flex-start;background:var(--alive-caramel);color:var(--alive-brandy);
+ font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 12px;border-radius:999px}
+.alive-deck-hint{text-align:center;font-weight:800;color:var(--alive-ember);margin-top:372px}
+/* Spring cards (premium + generic cards) */
+.wp-plan,.nepsis-feature-list li,.info-card{transition:transform .5s var(--alive-spring),box-shadow .5s}
+@media(hover:hover){
+ .wp-plan:hover,.info-card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 28px 48px -26px rgba(143,37,12,.5)}
+ .nepsis-feature-list li:hover{transform:translateX(8px) scale(1.015)}
+}
+.wp-plan:active,.info-card:active{transform:scale(.98)}
+/* Living buttons: lift + shine sweep */
+.wh-btn,.wp-btn--whop,.np-island-cta{position:relative;overflow:hidden;transition:transform .35s var(--alive-spring),box-shadow .35s}
+.wh-btn:hover,.wp-btn--whop:hover,.np-island-cta:hover{transform:translateY(-3px)}
+.wh-btn::after,.wp-btn--whop::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+ transform:translateX(-120%);transition:transform .7s var(--alive-ease);pointer-events:none}
+.wh-btn:hover::after,.wp-btn--whop:hover::after{transform:translateX(120%)}
+@media(prefers-reduced-motion:reduce){
+ .alive-reveal{opacity:1;transform:none;transition:none}
+ .alive-marquee-track{animation:none}
+ .wh-prod .wh-card,#stageGrid .stage,.alive-deck-card,.wp-plan,.info-card{transition:none}
+}
+
+/* React Bits hosts: Nepsis palette/layout only, component motion verbatim. */
+.rb-hero{position:relative;margin-top:26px;padding:26px 22px;border-radius:26px;overflow:hidden;
+ background:linear-gradient(155deg,#FFFDF8,#FBE3C8);border:1px solid rgba(143,37,12,.16)}
+.rb-aurora{position:absolute;inset:0;pointer-events:none}
+.rb-aurora canvas{width:100%;height:100%;display:block}
+.rb-blurtext{position:relative;font-size:clamp(22px,3.4vw,34px);font-weight:900;color:#8F250C;line-height:1.15;margin-bottom:14px}
+.rb-hero .true-focus-container{position:relative;font-size:clamp(20px,3vw,30px);font-weight:800;color:#4A1E0A}
+.rb-section{max-width:1120px;margin:34px auto;padding:0 20px}
+.rb-stage-card{background:linear-gradient(150deg,#FFFDF8,#FBE3C8);border:1px solid rgba(143,37,12,.18);
+ border-radius:26px;padding:30px;box-shadow:0 24px 44px -26px rgba(143,37,12,.5)}
+.rb-stage-card strong{font-size:52px;color:#CA5310;line-height:1}
+.rb-stage-card h3{margin:8px 0;color:#8F250C;font-size:28px}
+.rb-stage-card a{font-weight:900;color:#BB4D00}
+.rb-stepper h3{color:#8F250C;margin:0 0 8px}
+.rb-stepper p{color:#5b4636;margin:0}
+.rb-spotlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rb-spotlight-inner{display:flex;flex-direction:column;gap:6px;padding:10px}
+.rb-spotlight-inner>span:first-child{font-size:46px;font-weight:900;color:#CA5310;line-height:1}
+.rb-spotlight-inner span:last-child{font-weight:800;color:#8F250C}
+/* Simple home (2026-12-14): aurora hero + one calm promise, nothing else. */
+.wh-hero{position:relative;overflow:hidden}
+.wh-hero .rb-aurora{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.wh-hero .wh-wrap{position:relative;z-index:1}
+.wh-promise{padding:72px 0 88px;text-align:center}
+.rb-promise .true-focus-container{font-size:clamp(26px,4.5vw,44px);font-weight:800;color:#4A1E0A;justify-content:center}
+.rb-promise p{margin:18px auto 0;max-width:520px;color:#8F250C;font-size:18px;line-height:1.6}
+/* Folde-like home: bright minimal hero that unfolds on scroll. */
+@keyframes folde-unfold{from{transform:scale(.965) translateY(14px);border-radius:44px}to{transform:scale(1) translateY(0);border-radius:28px}}
+@keyframes folde-promise{from{opacity:.25;transform:perspective(900px) rotateX(10deg) translateY(36px) scale(.94)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0) scale(.97)}}
+@supports (animation-timeline: scroll()){
+  .wh-hero{margin:14px;border-radius:28px;animation:folde-unfold linear both;animation-timeline:scroll(root);animation-range:0 420px}
+  .wh-promise{animation:folde-promise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+@media (prefers-reduced-motion:reduce){.wh-hero,.wh-promise{animation:none}}
+.wh-promise{overflow:hidden;width:calc(100% - 24px);margin:0 auto}
+.wh-hero .rb-aurora canvas{width:50%!important;height:50%!important;transform:scale(2);transform-origin:top left}
+.wh-hero .rb-aurora{background:radial-gradient(60% 90% at 80% 20%,rgba(251,186,114,.65),transparent 70%),radial-gradient(50% 80% at 15% 85%,rgba(202,83,16,.28),transparent 70%)}

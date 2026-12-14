@@ -1,1 +1,22 @@
-{"dependencies":{"react":"^19.1.0","react-dom":"^19.1.0"},"description":"React islands for the static Nepsis site. Vite build output is committed under assets/ so static hosting needs no CI build.","devDependencies":{"@tailwindcss/cli":"^4.1.0","tailwindcss":"^4.1.0","vite":"^6.3.5"},"name":"nepsis-site-islands","private":true,"scripts":{"build":"npm run build:islands","build:islands":"vite build --config vite.config.js && tailwindcss -i islands/src/islands.css -o assets/css/islands.css --minify"},"version":"0.1.0"}
+{
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
+    "motion": "^15.0.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "description": "React islands for the static Nepsis site. Vite build output is committed under assets/ so static hosting needs no CI build.",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.3.5"
+  },
+  "name": "nepsis-site-islands",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:islands",
+    "build:islands": "vite build --config vite.config.js && tailwindcss -i islands/src/islands.css -o assets/css/islands.css --minify && cat assets/js/nepsis-site-islands.css >> assets/css/islands.css && rm assets/js/nepsis-site-islands.css"
+  },
+  "version": "0.1.0"
+}
