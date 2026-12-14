@@ -4,8 +4,10 @@ import { readFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
-const [coach, html, core, edge, legacyEdge, timer, migration, library, reset, sw, home, scenarios, practice, customStage, customReset, practiceJs, libraryJs, googleOauth, dock] = await Promise.all([
+const [coach, html, core, coachPage, coachCss, edge, legacyEdge, timer, migration, library, reset, sw, home, scenarios, practice, customStage, customReset, practiceJs, libraryJs, googleOauth, dock] = await Promise.all([
   read("assets/js/pages/coach.js"), read("coach.html"), read("assets/js/coach-core.js"),
+  read("islands/src/CoachPage.jsx"),
+  read("assets/css/pages/coach.css"),
   read("supabase/functions/ai-study-coach-v2/index.ts"), read("supabase/functions/ai-study-coach/index.ts"), read("supabase/functions/focus-timer/index.ts"),
   read("supabase/migrations/20261125114917_coach_ip_rate_limit_and_custom_stage.sql"),
   read("library.html"), read("reset.html"), read("sw.js"), read("index.html"), read("tests/coach-scenarios.md"),
@@ -17,6 +19,10 @@ const [coach, html, core, edge, legacyEdge, timer, migration, library, reset, sw
 test("Coach is enabled and reachable from the existing Nepsis navigation", () => {
   assert.ok(html.includes("assets/js/coach-config.js"));
   assert.ok(html.includes("assets/js/pages/coach.js"));
+  assert.ok(html.includes('id="coachReactRoot"'));
+  assert.ok(html.includes('src="assets/js/islands.js?v=4"'));
+  assert.ok(coachPage.includes('id="coachChatCard"'));
+  assert.ok(coachCss.includes(".coach-page [hidden] { display: none !important; }"));
   assert.ok(home.includes('src="assets/js/site-dock.js"'));
   // Coach remains in the page menu; the compact bottom dock intentionally has four destinations.
   assert.ok(practice.includes('href="coach.html"'));
@@ -43,7 +49,7 @@ test("the page identifies AI and requires consent before sending answers", () =>
 });
 
 test("client code contains no Gemini provider key or endpoint", () => {
-  const clientFiles = [coach, html, core, library, reset, practice, customStage, customReset, practiceJs, libraryJs, googleOauth, sw];
+  const clientFiles = [coach, html, coachPage, core, library, reset, practice, customStage, customReset, practiceJs, libraryJs, googleOauth, sw];
   for (const source of clientFiles) {
     assert.ok(!source.includes("GEMINI_API_KEY"));
     assert.ok(!source.includes("AIza"));
@@ -126,7 +132,7 @@ test("reset return flow waits for the planned break and offline assets are refre
   assert.ok(reset.includes("custom-reset.js"));
   assert.ok(customReset.includes("customBreakUntil"));
   assert.ok(customReset.includes("Continue the custom session"));
-  assert.ok(sw.includes("nepsis-v91"));
+  assert.ok(sw.includes("nepsis-v95"));
   assert.ok(sw.includes("assets/js/pages/study-support.js"));
   assert.ok(sw.includes("assets/css/pages/study-support.css"));
   assert.ok(sw.includes("assets/js/coach-core.js"));

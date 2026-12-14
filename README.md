@@ -50,3 +50,11 @@
 - `plan.md`, `TODO.md`, `PROGRESS-CHART-INTEGRATION.md`, `ANALYTICS-STAGING.md`: παλιά σχέδια και σημειώσεις.
 - `manus-routes.json`: δεν βρήκαμε αναφορά πουθενά.
 - `tips.json`: μην το διαγράψεις. Το χρησιμοποιεί το `scripts/full-qa.mjs`.
+
+## Σταδιακή μετάβαση σε React
+- Τα React islands της αρχικής και της εστίασης βρίσκονται στο `islands/src/main.jsx`. Ο επιλογέας διάρκειας είναι React· ο υπάρχων timer engine παραμένει στο `assets/js/pages/practice-1.js`, ώστε να διατηρούνται η επαλήθευση συνεδριών και το Zen Mode.
+- Το `islands/src/DiaryPage.jsx` αποδίδει τη διεπαφή του ημερολογίου. Το `assets/js/pages/diary-1.js` παραμένει ο controller για την υπάρχουσα κρυπτογράφηση AES-GCM/PBKDF2, τα τοπικά drafts και το κλείδωμα· δεν γίνεται συγχρονισμός ή αποστολή καταχωρίσεων.
+- Το `islands/src/CoachPage.jsx` αποδίδει το AI Coach UI, ενώ το υπάρχον `assets/js/pages/coach.js` κρατά τη ροή ερωτήσεων, συγκατάθεσης και κλήσης της Supabase Edge Function. Δεν υπάρχει provider API key στο frontend.
+- Το `islands/src/StaticPage.jsx` διαχειρίζεται το `main` των υπόλοιπων στατικών σελίδων ως React island. Οι υπάρχοντες page controllers επανφορτώνονται πάνω στο React markup όπου χρειάζεται, διατηρώντας τη λειτουργία της βιβλιοθήκης, των εξετάσεων, του My Nepsis και της παύσης.
+- Το `vite.config.js` κάνει στατικό build στο `assets/js/islands.js`. Το build artifact παρακολουθείται στο Git, οπότε GitHub Pages και Cloudflare Workers συνεχίζουν να σερβίρουν το ίδιο root χωρίς νέο build βήμα στο deploy.
+- Για αλλαγές στα React islands, εκτέλεσε `npm run build`. Οι σελίδες που δεν έχουν μεταφερθεί παραμένουν στατικό HTML/CSS/JS.
