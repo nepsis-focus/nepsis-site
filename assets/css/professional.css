@@ -157,11 +157,11 @@ body.home-page .mini-timer__preset {
   border: 1px solid rgba(255, 246, 232, 0.28);
 }
 body.home-page .mini-timer__preset.is-active {
-  background: #f08a24;
+  background: #CA5310;
   color: #25211e;
 }
 body.home-page .mini-timer__start {
-  background: #f08a24;
+  background: #CA5310;
   color: #25211e;
   border-radius: 999px;
   font-weight: 900;
@@ -240,7 +240,7 @@ body.practice-page .np-island-practice .np-island-ring-track {
   stroke: rgba(255, 246, 232, 0.18);
 }
 body.practice-page .np-island-practice .np-island-ring-progress {
-  stroke: #f08a24;
+  stroke: #CA5310;
 }
 body.practice-page .np-island-practice .np-island-tabs {
   background: rgba(255, 246, 232, 0.1);
@@ -259,8 +259,8 @@ body.practice-page .stage {
   border-radius: 24px;
 }
 body.practice-page .stage.is-running {
-  border-top-color: #f08a24;
-  box-shadow: 0 0 0 2px #f08a24, 0 28px 54px -38px rgba(80, 50, 20, 0.7);
+  border-top-color: #CA5310;
+  box-shadow: 0 0 0 2px #CA5310, 0 28px 54px -38px rgba(80, 50, 20, 0.7);
 }
 body.practice-page .stage .start {
   border-radius: 999px;

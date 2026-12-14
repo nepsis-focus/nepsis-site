@@ -9,7 +9,7 @@ body.my-nepsis-dashboard .student-portal-form #studentYorkPortalLink[hidden]{dis
 
 body.my-nepsis-dashboard .student-portal-status{min-height:1.5em;margin-top:10px}
 body.my-nepsis-dashboard .student-portal-status.is-error{color:#a3392c}
-body.my-nepsis-dashboard .student-portal-status.is-success{color:#28744d}
+body.my-nepsis-dashboard .student-portal-status.is-success{color:#CA5310}
 body.my-nepsis-dashboard .student-portal-status.is-loading{color:var(--dash-muted)}
 body.my-nepsis-dashboard .student-portal-privacy{display:grid;gap:8px;padding:18px;border:1px solid var(--dash-border);border-radius:12px;background:var(--dash-muted-surface)}
 body.my-nepsis-dashboard .student-portal-privacy strong{color:var(--dash-text);font-size:.9rem}
@@ -77,7 +77,7 @@ body.my-nepsis-dashboard .course-focus-note,
 body.my-nepsis-dashboard .course-focus-hours{min-height:44px;width:100%}
 body.my-nepsis-dashboard .course-focus-start{min-height:44px;padding:10px 16px;text-decoration:none}
 body.my-nepsis-dashboard .course-focus-bar{height:8px;border-radius:999px;background:#efeae4;overflow:hidden}
-body.my-nepsis-dashboard .course-focus-bar-fill{display:block;height:100%;background:#8d9a84}
+body.my-nepsis-dashboard .course-focus-bar-fill{display:block;height:100%;background:#FBBA72}
 body.my-nepsis-dashboard .course-focus-quiet{display:flex;flex-wrap:wrap;gap:8px}
 body.my-nepsis-dashboard #courseFocusDemo{margin:8px 0 16px}
 body.course-focus-clear .cc-launcher,

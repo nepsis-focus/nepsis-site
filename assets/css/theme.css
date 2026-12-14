@@ -9,16 +9,16 @@ html {
      --nx-whop is only for Whop / Nepsis+ buttons. */
   --nx-paper: #FFFDF8;
   --nx-ink: #25211E;
-  --nx-sun: #F08A24;
+  --nx-sun: #CA5310;
   --nx-accent: #B8501A;
   --nx-whop: #D97706;
   --nx-stages: #FFE6CF;
   --nx-coach: #ECE5F8;
-  --nx-library: #E1EEDA;
+  --nx-library: #FDF0DC;
   --nx-diary: #F4EADB;
   --nx-community: #FBE1DC;
   --nx-exams: #FFF0B8;
-  --nx-pause: #D9F0E6;
+  --nx-pause: #FDF0DC;
   --np-canvas: #FFFDF8;
   --np-surface: #FFFFFF;
   --np-surface-raised: #FFFFFF;
@@ -35,38 +35,38 @@ html {
   --np-modal-shadow: 0 24px 70px -28px rgba(0, 0, 0, .28);
 
   /* Bright brand fill with dark ink; text accents use deeper copper. */
-  --np-accent: #F0702A;
+  --np-accent: #CA5310;
   --np-accent-hover: #DB5F1D;
   --np-on-accent: #2A1408;
   --np-accent-ink: #B8501A;
   --np-accent-soft: rgba(240, 112, 42, .12);
   --np-accent-border: rgba(240, 112, 42, .38);
   --np-focus: #B8501A;
-  --np-sun: #F08A24;
+  --np-sun: #CA5310;
   --np-whop: #D97706;
   --np-scrim: rgba(0, 0, 0, .42);
-  --np-success: #4E8F6B;
+  --np-success: #CA5310;
   --np-danger: #C2452D;
   --np-warning: #D9A21B;
 
   --np-stages: #FFE6CF;
   --np-coach: #ECE5F8;
-  --np-library: #E1EEDA;
+  --np-library: #FDF0DC;
   --np-diary: #F4EADB;
   --np-community: #FBE1DC;
   --np-exams: #FFF0B8;
-  --np-pause: #D9F0E6;
+  --np-pause: #FDF0DC;
   --np-plus: #FDEBD3;
   --np-mine: #FFF1E3;
   --np-highlight: #FFF8EC;
 
   --np-stages-deep: #F4B27A;
   --np-coach-deep: #A592D6;
-  --np-library-deep: #8DB37E;
+  --np-library-deep: #FBBA72;
   --np-diary-deep: #C9A673;
   --np-community-deep: #E88F83;
   --np-exams-deep: #F0C94F;
-  --np-pause-deep: #6FBF9F;
+  --np-pause-deep: #FBBA72;
   --np-plus-deep: #E9A55A;
 
   --np-font-sans: Nunito, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -119,7 +119,7 @@ html {
   --orange: var(--np-accent-ink);
   --ember: #a34726;
   --sun: var(--np-sun);
-  --green: #5d7864;
+  --green: #CA5310;
   --paper: var(--np-canvas);
   --ink: var(--np-text);
   --accent: var(--np-accent);

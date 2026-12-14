@@ -46,7 +46,7 @@
   .page-heading h1, .wrap > h1 { text-wrap: balance; }
   .page-heading h1::after, .wrap > h1::after {
     content: ""; display: block; width: min(150px, 42%); height: 4px; margin-top: 15px;
-    border-radius: 99px; background: linear-gradient(90deg,#F7D15A 0%,#F0702A 58%,#D8392B 100%);
+    border-radius: 99px; background: linear-gradient(90deg,#FBBA72 0%,#CA5310 58%,#8F250C 100%);
     transform-origin: left center;
   }
   .motion-spotlight {

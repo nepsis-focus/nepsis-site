@@ -359,10 +359,10 @@ body.wp .wp-workbooks__cta .wp-btn--whop { min-height: 48px; }
 body.wp .wp-pause { grid-template-columns: minmax(0, 1fr) minmax(0, 440px) ; align-items: center; }
 body.wp .wp-pause > .intro { margin: 0 ; padding: 0 ; background: none ; text-align: left ; }
 body.wp .wp-room { margin: 0 ; padding: 24px 22px ; border-radius: 30px ; background: rgba(255, 255, 255, .78) ; border: 0 ; box-shadow: var(--wp-shadow) ; }
-body.wp .wp-room .orb { background: radial-gradient(circle at 35% 30%, #fff, #D9F0E6 60%, #A8DCC6) ; box-shadow: 0 0 0 14px rgba(111, 191, 159, .14), 0 26px 50px -30px rgba(40, 110, 80, .5) ; }
+body.wp .wp-room .orb { background: radial-gradient(circle at 35% 30%, #fff, #FDF0DC 60%, #FBE3C8) ; box-shadow: 0 0 0 14px rgba(251, 186, 114, .14), 0 26px 50px -30px rgba(202, 83, 16, .5) ; }
 body.wp .wp-room :is(.phase, .count, .timer) { color: var(--wp-ink) ; }
 body.wp .wp-room .progress span { background: var(--np-pause-deep) ; }
-body.wp .wp-room .mode-label { color: #2F7A5C ; }
+body.wp .wp-room .mode-label { color: #CA5310 ; }
 body.wp--pause .tip { border-radius: 26px ; border-color: var(--wp-line) ; background: #fff ; }
 body.wp--pause .step b { background: var(--np-pause) ; color: var(--wp-ink) ; }
 @media (max-width: 860px) { body.wp .wp-pause { grid-template-columns: minmax(0, 1fr) !important; } }
