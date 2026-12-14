@@ -30,8 +30,8 @@
   padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid var(--coach-border);
   background: rgba(255, 255, 255, .84);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .coach-header-inner, .coach-wrap { width: min(100% - 40px, 1160px); margin-inline: auto; }
 .coach-header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }

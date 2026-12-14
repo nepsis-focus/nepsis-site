@@ -423,7 +423,7 @@
 .rb-spotlight-inner>span:first-child{font-size:46px;font-weight:900;color:var(--ds-bronze);line-height:1}
 .rb-spotlight-inner span:last-child{font-weight:800;color:var(--ds-brandy)}
 /* Simple home (2026-12-14): aurora hero + one calm promise, nothing else. */
-.wh-hero{position:relative;overflow:hidden}
+.wh-hero{position:relative;overflow:hidden;contain:paint;will-change:transform}
 .wh-hero .rb-aurora{position:absolute;inset:0;pointer-events:none;opacity:.55}
 .wh-hero .wh-wrap{position:relative;z-index:1}
 .wh-promise{padding:72px 0 88px;text-align:center}
@@ -438,7 +438,6 @@
 }
 @media (prefers-reduced-motion:reduce){.wh-hero,.wh-promise{animation:none}}
 .wh-promise{overflow:hidden;width:calc(100% - 24px);margin:0 auto}
-.wh-hero .rb-aurora canvas{width:50%!important;height:50%!important;transform:scale(2);transform-origin:top left}
 .wh-hero .rb-aurora{background:radial-gradient(60% 90% at 80% 20%,rgba(251,186,114,.65),transparent 70%),radial-gradient(50% 80% at 15% 85%,rgba(202,83,16,.28),transparent 70%)}
 
 /* UniStudents study programme (2026-12-14) */

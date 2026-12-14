@@ -205,8 +205,8 @@ body.home-page.menu-open { overflow: hidden; }
 .site-header {
   background: rgba(251, 250, 247, .68);
   border-bottom-color: rgba(125, 87, 76, .16);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(8px) saturate(150%);
 }
 
 .home-nav { display:flex; align-items:center; gap:clamp(12px,2vw,26px); margin-left:auto; margin-right:clamp(12px,2vw,28px); }
@@ -220,8 +220,8 @@ body.home-page.menu-open { overflow: hidden; }
   border-color: rgba(255, 255, 255, .72);
   background: rgba(255, 255, 255, .5);
   box-shadow: 0 12px 28px -18px rgba(57, 27, 35, .55), inset 0 1px 0 rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(8px) saturate(145%);
+  backdrop-filter: blur(8px) saturate(145%);
 }
 .menu-button:hover, .menu-button:focus-visible { border-color:rgba(255,255,255,.95); background:rgba(255,255,255,.72); }
 .menu-button span { transition:transform var(--ds-duration-base) var(--ds-ease), opacity var(--ds-duration-fast) var(--ds-ease); }
