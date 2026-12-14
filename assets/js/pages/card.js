@@ -164,11 +164,6 @@
         flash(this, t("Αντιγράφηκε ✓", "Copied ✓"));
       });
     });
-    $("appleWalletBtn").addEventListener("click", function () {
-      showNote("<strong>" + t("Apple Wallet: θέλει λογαριασμό.", "Apple Wallet: needs an account.") + "</strong> " +
-        t("Η Apple δέχεται κάρτες μόνο υπογεγραμμένες από Apple Developer λογαριασμό (99 δολάρια/χρόνο), που δεν έχουμε και δεν αγοράσαμε. Μέχρι τότε, δείξε αυτή την κάρτα από το κινητό ή πρόσθεσε τη σελίδα στην αρχική οθόνη — το QR σκανάρεται κανονικά.",
-          "Apple only accepts passes signed by an Apple Developer account (99 dollars/year), which we do not have and did not buy. Until then, show this card from your phone or add the page to your home screen — the QR scans normally."));
-    });
   }
   render();
 })();
