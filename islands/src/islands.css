@@ -477,5 +477,6 @@
 .uni-dial{width:min(320px,82vw);height:auto;touch-action:none;cursor:grab;border-radius:50%}
 .uni-dial:active{cursor:grabbing}
 .uni-dial-number{font-family:Nunito,Manrope,system-ui,sans-serif;font-size:44px;font-weight:900;fill:#8F250C}
+.custom-dial-hint{text-align:center;margin:2px 0 14px;font-weight:700;color:#8F250C}
 .uni-start{font-size:19px;padding:16px 38px}
 .uni-delete{display:block;margin:8px auto 0;background:none;border:0;color:#BB4D00;font:inherit;font-weight:800;min-height:48px;cursor:pointer;text-decoration:underline}

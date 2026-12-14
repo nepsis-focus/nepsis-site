@@ -12,7 +12,7 @@ const [practiceHtml, coachJs, customJs, practiceJs] = await Promise.all([
   readFile(new URL("../assets/js/pages/practice-1.js", import.meta.url), "utf8")
 ]);
 
-test("custom stage accepts whole-minute durations from 5 through 180", () => {
+test("custom stage accepts whole-minute durations from 5 through 720", () => {
   assert.deepEqual(core.buildBlocks(5,25,5),[{focusMinutes:5,breakAfterMinutes:0}]);
   assert.equal(core.buildBlocks(180,25,5).reduce((sum,b)=>sum+b.focusMinutes,0),180);
   assert.throws(()=>core.buildBlocks(4,25,5),/invalid_total_minutes/);
@@ -34,7 +34,7 @@ test("the alternative pattern uses 50-minute focus blocks and 10-minute breaks",
 });
 
 test("the Practice UI exposes the custom stage with the requested defaults", () => {
-  assert.match(practiceHtml,/id="customMinutes"[^>]*min="5"[^>]*max="180"[^>]*value="40"/);
+  assert.match(practiceHtml,/id="customMinutes"[^>]*min="5"[^>]*max="720"[^>]*value="40"/);
   assert.match(practiceHtml,/data-custom-pattern="25"/);
   assert.match(practiceHtml,/data-custom-pattern="50"/);
   assert.match(practiceHtml,/id="customPlanPreview"/);

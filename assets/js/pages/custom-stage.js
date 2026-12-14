@@ -23,15 +23,15 @@
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
     function nearestMinutes(value) {
       if (!Number.isInteger(value)) return 5;
-      return Math.max(5, Math.min(180, value));
+      return Math.max(5, Math.min(720, value));
     }
     function clampMessage(low) {
       return low
         ? el("Το ελάχιστο είναι 5 λεπτά.", "Minimum is 5 minutes.")
-        : el("Το μέγιστο είναι 180 λεπτά.", "Maximum is 180 minutes.");
+        : el("Το μέγιστο είναι 720 λεπτά.", "Maximum is 720 minutes.");
     }
     function liveInvalid(typed, raw) {
-      return raw !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 180);
+      return raw !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 720);
     }
     function render() {
       const raw = minutes.value.trim();
