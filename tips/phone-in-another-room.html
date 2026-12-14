@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<script>
+/* Light-only boot — Nepsis is always light/white. */
+(function () {
+  try {
+    localStorage.setItem("nepsis-theme", "light");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = "light";
+})();
+</script>
+<meta name="description" content="Το silent λύνει μόνο τον ήχο. Γιατί το κινητό σε άλλο δωμάτιο δουλεύει καλύτερα — και τι λέει πραγματικά η έρευνα.">
+<title data-el="Nepsis · Βάλε το κινητό σε άλλο δωμάτιο" data-en="Nepsis · Put your phone in another room">Nepsis · Βάλε το κινητό σε άλλο δωμάτιο</title>
+<link rel="icon" href="../assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/tips/phone-in-another-room.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepsis">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://nepsis-focus.github.io/nepsis-site/tips/phone-in-another-room.html">
+<meta property="og:title" content="Nepsis · Βάλε το κινητό σε άλλο δωμάτιο">
+<meta property="og:description" content="Το silent λύνει μόνο τον ήχο. Γιατί το κινητό σε άλλο δωμάτιο δουλεύει καλύτερα — και τι λέει πραγματικά η έρευνα.">
+<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepsis · Βάλε το κινητό σε άλλο δωμάτιο">
+<meta name="twitter:description" content="Το silent λύνει μόνο τον ήχο. Γιατί το κινητό σε άλλο δωμάτιο δουλεύει καλύτερα — και τι λέει πραγματικά η έρευνα.">
+<meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@1,500&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/pages/information.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+
+
+<!-- PWA -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nepsis">
+<link rel="apple-touch-icon" href="../icons/icon-192.png?v=2">
+
+<!-- SEO / Open Graph -->
+<meta name="robots" content="index, follow">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Service Worker registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var scopeUrl = new URL("../", location.href);
+    var swUrl = new URL("../sw.js", location.href);
+    navigator.serviceWorker.register(swUrl, { scope: scopeUrl.pathname, updateViaCache: "none" })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
+
+<link rel="stylesheet" href="../assets/css/warm-pages.css">
+<link rel="stylesheet" href="../assets/css/nav-polish.css" id="nepsisNavPolish">
+<link rel="stylesheet" href="../assets/css/v11.css?v=6">
+<style>
+  .article-body h2 { max-width: 68ch; margin: 40px 0 14px; font-size: 1.45rem; line-height: 1.3; }
+  .article-body .tip-copy { margin: 0 0 18px; }
+  .article-body ol { max-width: 68ch; margin: 0 0 18px; padding-left: 1.4em; font-size: 1.06rem; line-height: 1.75; }
+  .article-body ol li { margin-bottom: 12px; overflow-wrap: anywhere; }
+  .article-sources { max-width: 68ch; margin: 0; padding-left: 1.4em; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+  .article-sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
+  .article-sources a { color: var(--ember); font-weight: 800; overflow-wrap: anywhere; }
+  .article-newsletter { max-width: 68ch; margin-top: 48px; padding: 30px 30px 24px; background: linear-gradient(180deg, #fdfaf0 0%, #f7ecd7 100%); border: 1.5px solid #26332a; border-radius: 30px; box-shadow: 10px 10px 0 rgba(38, 51, 42, .22); }
+  .article-newsletter h2 { margin: 10px 0 8px; }
+  .article-newsletter .sub-lead { margin: 0; line-height: 1.6; }
+  .article-newsletter .sub-frame { width: 100%; height: 400px; border: 1.5px solid #26332a; border-radius: 22px; background: #fff; margin-top: 18px; }
+  .article-newsletter .sub-note { margin: 14px 2px 0; color: #4c5e4a; font-size: .84rem; line-height: 1.5; text-align: center; }
+  @media (max-width: 560px) {
+    .article-newsletter { padding: 24px 18px 18px; border-radius: 24px; }
+    .article-newsletter .sub-frame { height: 380px; }
+  }
+</style>
+</head>
+
+<body class="tip-page wp wp--library">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<script src="../assets/js/nav-polish.js"></script>
+
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+  <a href="../index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
+  <a href="../practice.html#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
+  <a href="../practice.html#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
+  <a href="../practice.html#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
+  <a href="../practice.html#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
+  <a href="../reset.html" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
+  <a href="../my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
+  <a href="../diary.html" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
+  <a href="../library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
+  <a href="../about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+  <a href="../how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
+  <a href="../faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
+  <a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+
+<main>
+<div class="wrap">
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Συμβουλή" data-en="Tip">Συμβουλή</span>
+    <h1><span data-el="Βάλε το κινητό σε" data-en="Put your phone in">Βάλε το κινητό σε</span> <em data-el="άλλο δωμάτιο." data-en="another room.">άλλο δωμάτιο.</em></h1></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="28" y="128" width="148" height="24" rx="8" fill="#8DB37E"/><rect x="40" y="102" width="128" height="24" rx="8" fill="#fff"/><rect x="34" y="76" width="138" height="24" rx="8" fill="#B8D3A9"/><rect x="56" y="108" width="60" height="5" rx="2.5" fill="#8DB37E"/><g class="wp-float"><circle cx="150" cy="44" r="22" fill="#F08A24"/><path d="M150 8v10M150 70v10M114 44h10M176 44h10" stroke="#F08A24" stroke-width="5" stroke-linecap="round"/></g></svg></section>
+  <section class="content-section article-body">
+    <p class="tip-copy" data-el="Το κινητό είναι δίπλα σου, με την οθόνη προς τα κάτω και το silent ανοιχτό. Δεν το ακουμπάς. Κι όμως, κάπου στα δέκα λεπτά, το χέρι σου το έχει ήδη πιάσει — χωρίς να θυμάσαι πότε αποφάσισες να το κάνεις." data-en="Your phone is next to you, face down, on silent. You are not touching it. And yet, ten minutes in, your hand has already picked it up — without you remembering deciding to.">Το κινητό είναι δίπλα σου, με την οθόνη προς τα κάτω και το silent ανοιχτό. Δεν το ακουμπάς. Κι όμως, κάπου στα δέκα λεπτά, το χέρι σου το έχει ήδη πιάσει — χωρίς να θυμάσαι πότε αποφάσισες να το κάνεις.</p>
+    <p class="tip-copy" data-el="Αυτό το «χωρίς να το αποφασίσω» είναι το πραγματικό πρόβλημα. Όχι το κινητό αυτό καθαυτό, αλλά το πόσο εύκολο είναι να το πιάσεις." data-en="That &quot;without deciding&quot; is the real problem. Not the phone itself, but how easy it is to grab.">Αυτό το «χωρίς να το αποφασίσω» είναι το πραγματικό πρόβλημα. Όχι το κινητό αυτό καθαυτό, αλλά το πόσο εύκολο είναι να το πιάσεις.</p>
+    <h2 data-el="Τι λέει πραγματικά η έρευνα" data-en="What the research actually says">Τι λέει πραγματικά η έρευνα</h2>
+    <p class="tip-copy" data-el="Το 2017, ερευνητές στο University of Texas at Austin έβαλαν σχεδόν 800 φοιτητές να κάνουν τεστ συγκέντρωσης με το κινητό τους σε τρία σημεία: πάνω στο γραφείο (οθόνη κάτω, silent), σε τσέπη/τσάντα, ή σε άλλο δωμάτιο. Όσοι το είχαν σε άλλο δωμάτιο τα πήγαν καλύτερα· όσοι το είχαν μπροστά τους, χειρότερα. Οι ερευνητές το ονόμασαν «brain drain»: ένα μέρος του μυαλού ασχολείται με το να <em>μην</em> κοιτάξει το κινητό. [1]" data-en="In 2017, researchers at the University of Texas at Austin had nearly 800 students take concentration tests with their phone in one of three places: on the desk (face down, silent), in a pocket or bag, or in another room. Those with the phone in another room did best; those with it in front of them did worst. The researchers called it &quot;brain drain&quot;: part of your mind is busy <em>not</em> looking at the phone. [1]">Το 2017, ερευνητές στο University of Texas at Austin έβαλαν σχεδόν 800 φοιτητές να κάνουν τεστ συγκέντρωσης με το κινητό τους σε τρία σημεία: πάνω στο γραφείο (οθόνη κάτω, silent), σε τσέπη/τσάντα, ή σε άλλο δωμάτιο. Όσοι το είχαν σε άλλο δωμάτιο τα πήγαν καλύτερα· όσοι το είχαν μπροστά τους, χειρότερα. Οι ερευνητές το ονόμασαν «brain drain»: ένα μέρος του μυαλού ασχολείται με το να <em>μην</em> κοιτάξει το κινητό. [1]</p>
+    <p class="tip-copy" data-el="Εδώ χρειάζεται ειλικρίνεια: το 2022, άλλη ομάδα επανέλαβε το ίδιο πείραμα ακριβώς, με το σχέδιο δηλωμένο από πριν, και δεν βρήκε καμία διαφορά ανάμεσα στα τρία σημεία. [4] Άρα το «ακόμα και σιωπηλό δίπλα σου, το κινητό σου τρώει μυαλό» δεν είναι αποδεδειγμένο. Μπορεί να ισχύει λίγο, μπορεί καθόλου." data-en="Honesty is needed here: in 2022, another team repeated the exact experiment, with the plan registered in advance, and found no difference between the three locations. [4] So &quot;even silent next to you, your phone eats your brain&quot; is not proven. It may be true a little, or not at all.">Εδώ χρειάζεται ειλικρίνεια: το 2022, άλλη ομάδα επανέλαβε το ίδιο πείραμα ακριβώς, με το σχέδιο δηλωμένο από πριν, και δεν βρήκε καμία διαφορά ανάμεσα στα τρία σημεία. [4] Άρα το «ακόμα και σιωπηλό δίπλα σου, το κινητό σου τρώει μυαλό» δεν είναι αποδεδειγμένο. Μπορεί να ισχύει λίγο, μπορεί καθόλου.</p>
+    <p class="tip-copy" data-el="Αυτό που είναι πιο σταθερό είναι άλλο: οι ειδοποιήσεις. Σε πείραμα του Florida State University, φοιτητές που απλώς <em>δέχτηκαν</em> κλήση ή μήνυμα — χωρίς να ακουμπήσουν το κινητό — έκαναν περισσότερα λάθη σε τεστ προσοχής, σε βαθμό συγκρίσιμο με το να χρησιμοποιούσαν ενεργά το κινητό. [2] Και σε μελέτη δύο εβδομάδων με 221 φοιτητές, η εβδομάδα με ειδοποιήσεις ανοιχτές και κινητό κοντά είχε περισσότερη αναφερόμενη απροσεξία και ανησυχία από την εβδομάδα με ειδοποιήσεις κλειστές και κινητό μακριά. [3]" data-en="What is more consistent is something else: notifications. In a Florida State University experiment, students who merely <em>received</em> a call or text — without touching the phone — made more errors on an attention task, to a degree comparable to actively using the phone. [2] And in a two-week study with 221 students, the week with alerts on and the phone nearby brought more reported inattention and restlessness than the week with alerts off and the phone away. [3]">Αυτό που είναι πιο σταθερό είναι άλλο: οι ειδοποιήσεις. Σε πείραμα του Florida State University, φοιτητές που απλώς <em>δέχτηκαν</em> κλήση ή μήνυμα — χωρίς να ακουμπήσουν το κινητό — έκαναν περισσότερα λάθη σε τεστ προσοχής, σε βαθμό συγκρίσιμο με το να χρησιμοποιούσαν ενεργά το κινητό. [2] Και σε μελέτη δύο εβδομάδων με 221 φοιτητές, η εβδομάδα με ειδοποιήσεις ανοιχτές και κινητό κοντά είχε περισσότερη αναφερόμενη απροσεξία και ανησυχία από την εβδομάδα με ειδοποιήσεις κλειστές και κινητό μακριά. [3]</p>
+    <h2 data-el="Γιατί τότε άλλο δωμάτιο, και όχι απλώς silent;" data-en="So why another room, and not just silent?">Γιατί τότε άλλο δωμάτιο, και όχι απλώς silent;</h2>
+    <p class="tip-copy" data-el="Γιατί το silent λύνει μόνο τον ήχο. Δεν λύνει:" data-en="Because silent only fixes the sound. It does not fix:">Γιατί το silent λύνει μόνο τον ήχο. Δεν λύνει:</p>
+    <ol>
+      <li data-el="<strong>Το εύκολο πιάσιμο.</strong> Αν το κινητό είναι σε απόσταση χεριού, το «θα κοιτάξω για ένα δευτερόλεπτο» δεν κοστίζει τίποτα — γι' αυτό γίνεται χωρίς απόφαση. Σε άλλο δωμάτιο, πρέπει να σηκωθείς. Αυτά τα λίγα δευτερόλεπτα αρκούν για να ρωτήσεις: «το χρειάζομαι όντως τώρα;»" data-en="<strong>The easy grab.</strong> If the phone is within arm's reach, &quot;just one second&quot; costs nothing — which is why it happens without a decision. In another room, you have to stand up. Those few seconds are enough to ask: &quot;do I actually need it right now?&quot;"><strong>Το εύκολο πιάσιμο.</strong> Αν το κινητό είναι σε απόσταση χεριού, το «θα κοιτάξω για ένα δευτερόλεπτο» δεν κοστίζει τίποτα — γι' αυτό γίνεται χωρίς απόφαση. Σε άλλο δωμάτιο, πρέπει να σηκωθείς. Αυτά τα λίγα δευτερόλεπτα αρκούν για να ρωτήσεις: «το χρειάζομαι όντως τώρα;»</li>
+      <li data-el="<strong>Τη δόνηση και την οθόνη που ανάβει.</strong> Το silent συχνά αφήνει δόνηση ή φωτισμό. Σε άλλο δωμάτιο δεν βλέπεις και δεν ακούς τίποτα." data-en="<strong>Vibration and the lighting screen.</strong> Silent often still leaves buzzing or a glowing display. In another room you see and hear nothing."><strong>Τη δόνηση και την οθόνη που ανάβει.</strong> Το silent συχνά αφήνει δόνηση ή φωτισμό. Σε άλλο δωμάτιο δεν βλέπεις και δεν ακούς τίποτα.</li>
+      <li data-el="<strong>Τη διαπραγμάτευση με τον εαυτό σου.</strong> Με το κινητό δίπλα, κάθε λεπτό αποφασίζεις ξανά «όχι ακόμα». Με το κινητό μακριά, αποφάσισες μία φορά, στην αρχή." data-en="<strong>Negotiating with yourself.</strong> With the phone beside you, every minute you decide again &quot;not yet.&quot; With it away, you decided once, at the start."><strong>Τη διαπραγμάτευση με τον εαυτό σου.</strong> Με το κινητό δίπλα, κάθε λεπτό αποφασίζεις ξανά «όχι ακόμα». Με το κινητό μακριά, αποφάσισες μία φορά, στην αρχή.</li>
+    </ol>
+    <p class="tip-copy" data-el="Δεν είναι μαγικό και δεν χρειάζεται να πιστέψεις καμία μελέτη για να το δοκιμάσεις. Είναι απλώς τριβή: κάνεις την απόσπαση λίγο πιο δύσκολη από την παραμονή στη δουλειά σου." data-en="It is not magic, and you do not need to believe any study to try it. It is simply friction: you make distraction slightly harder than staying.">Δεν είναι μαγικό και δεν χρειάζεται να πιστέψεις καμία μελέτη για να το δοκιμάσεις. Είναι απλώς τριβή: κάνεις την απόσπαση λίγο πιο δύσκολη από την παραμονή στη δουλειά σου.</p>
+    <h2 data-el="Το πρωτόκολλο των 25 λεπτών" data-en="The 25-minute protocol">Το πρωτόκολλο των 25 λεπτών</h2>
+    <ol>
+      <li data-el="Διάλεξε <strong>έναν</strong> ακριβή στόχο: όχι «θα διαβάσω», αλλά «θα λύσω τις ασκήσεις 4–7» ή «θα γράψω την πρώτη παράγραφο»." data-en="Pick <strong>one</strong> precise goal: not &quot;I'll study,&quot; but &quot;I'll solve exercises 4–7&quot; or &quot;I'll write the first paragraph.&quot;">Διάλεξε <strong>έναν</strong> ακριβή στόχο: όχι «θα διαβάσω», αλλά «θα λύσω τις ασκήσεις 4–7» ή «θα γράψω την πρώτη παράγραφο».</li>
+      <li data-el="Βάλε το κινητό σε άλλο δωμάτιο, silent, με την οθόνη κάτω. Αν περιμένεις κάτι επείγον, άφησε ανοιχτές μόνο τις κλήσεις από συγκεκριμένα άτομα." data-en="Put the phone in another room, silent, face down. If you expect something urgent, allow calls only from specific people.">Βάλε το κινητό σε άλλο δωμάτιο, silent, με την οθόνη κάτω. Αν περιμένεις κάτι επείγον, άφησε ανοιχτές μόνο τις κλήσεις από συγκεκριμένα άτομα.</li>
+      <li data-el="Ξεκίνα timer 25 λεπτών στο Nepsis. Μέχρι να χτυπήσει, δεν σηκώνεσαι για το κινητό — ό,τι θυμηθείς, γράψ' το σε ένα χαρτί δίπλα σου." data-en="Start a 25-minute timer in Nepsis. Until it rings, you do not get up for the phone — whatever you remember, write it on paper beside you.">Ξεκίνα timer 25 λεπτών στο Nepsis. Μέχρι να χτυπήσει, δεν σηκώνεσαι για το κινητό — ό,τι θυμηθείς, γράψ' το σε ένα χαρτί δίπλα σου.</li>
+      <li data-el="Όταν χτυπήσει, πήγαινε στο κινητό συνειδητά, για λίγα λεπτά. Μετά, ξανά άλλο δωμάτιο για τον επόμενο γύρο." data-en="When it rings, go to the phone deliberately, for a few minutes. Then back to the other room for the next round.">Όταν χτυπήσει, πήγαινε στο κινητό συνειδητά, για λίγα λεπτά. Μετά, ξανά άλλο δωμάτιο για τον επόμενο γύρο.</li>
+    </ol>
+    <p class="tip-copy" data-el="Αν το άλλο δωμάτιο δεν γίνεται (κοινόχρηστος χώρος, βιβλιοθήκη), η δεύτερη καλύτερη επιλογή είναι τσάντα κλειστή, πίσω σου — όχι τσέπη, όχι γραφείο." data-en="If another room is not possible (shared space, library), the second-best option is a closed bag behind you — not a pocket, not the desk.">Αν το άλλο δωμάτιο δεν γίνεται (κοινόχρηστος χώρος, βιβλιοθήκη), η δεύτερη καλύτερη επιλογή είναι τσάντα κλειστή, πίσω σου — όχι τσέπη, όχι γραφείο.</p>
+    <p class="tip-action"><a class="btn" href="../practice.html" data-el="Ξεκίνα timer 25′" data-en="Start a 25′ timer">Ξεκίνα timer 25′</a></p>
+    <h2 data-el="Η ειλικρινής σύνοψη" data-en="The honest summary">Η ειλικρινής σύνοψη</h2>
+    <p class="tip-copy" data-el="Δεν ξέρουμε αν ένα σιωπηλό κινητό δίπλα σου μειώνει από μόνο του τη συγκέντρωσή σου — οι μελέτες διαφωνούν. Ξέρουμε καλύτερα ότι οι ειδοποιήσεις κοστίζουν προσοχή ακόμα κι όταν δεν απαντάς, και ότι ό,τι είναι σε απόσταση χεριού το πιάνεις χωρίς να το αποφασίσεις. Το άλλο δωμάτιο λύνει και τα δύο με μία κίνηση. Δοκίμασέ το για έναν γύρο 25 λεπτών και κρίνε από τη δική σου εμπειρία, όχι από τίτλους άρθρων." data-en="We do not know whether a silent phone beside you reduces your focus by itself — studies disagree. We know better that notifications cost attention even when you do not answer, and that whatever is within reach gets grabbed without a decision. Another room solves both in one move. Try it for one 25-minute round and judge from your own experience, not from headlines.">Δεν ξέρουμε αν ένα σιωπηλό κινητό δίπλα σου μειώνει από μόνο του τη συγκέντρωσή σου — οι μελέτες διαφωνούν. Ξέρουμε καλύτερα ότι οι ειδοποιήσεις κοστίζουν προσοχή ακόμα κι όταν δεν απαντάς, και ότι ό,τι είναι σε απόσταση χεριού το πιάνεις χωρίς να το αποφασίσεις. Το άλλο δωμάτιο λύνει και τα δύο με μία κίνηση. Δοκίμασέ το για έναν γύρο 25 λεπτών και κρίνε από τη δική σου εμπειρία, όχι από τίτλους άρθρων.</p>
+    <h2 data-el="Πηγές" data-en="Sources">Πηγές</h2>
+    <ol class="article-sources">
+      <li>Ward, Duke, Gneezy &amp; Bos (2017), <em>Journal of the Association for Consumer Research</em> — <a href="https://news.utexas.edu/2017/06/26/the-mere-presence-of-your-smartphone-reduces-brain-power/" target="_blank" rel="noopener">University of Texas at Austin</a></li>
+      <li>Stothart, Mitchum &amp; Yehnert (2015), <em>Journal of Experimental Psychology: Human Perception and Performance</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/26121498/" target="_blank" rel="noopener">PubMed</a></li>
+      <li>Kushlev, Proulx &amp; Dunn (2016), CHI '16 — <a href="https://dl.acm.org/doi/10.1145/2858036.2858359" target="_blank" rel="noopener">ACM Digital Library</a></li>
+      <li>Ruiz Pardo &amp; Minda (2022), <em>Acta Psychologica</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/36007374/" target="_blank" rel="noopener">PubMed</a></li>
+    </ol>
+    <section class="article-newsletter" id="newsletter" aria-labelledby="articleNewsletterTitle">
+      <span class="eyebrow sub-eyebrow" data-el="Newsletter Nepsis" data-en="Nepsis newsletter">Newsletter Nepsis</span>
+      <h2 id="articleNewsletterTitle" data-el="Δύο ήρεμα email την εβδομάδα" data-en="Two calm emails a week">Δύο ήρεμα email την εβδομάδα</h2>
+      <p class="sub-lead" data-el="Ένα πρακτικό tip, ό,τι νέο έγινε στο Nepsis, χωρίς spam." data-en="One practical tip, what's new at Nepsis, no spam.">Ένα πρακτικό tip, ό,τι νέο έγινε στο Nepsis, χωρίς spam.</p>
+      <iframe class="sub-frame" src="https://19473cf2.sibforms.com/serve/MUIFAMkEqB9sSChSnDcr0Ftuut57yfIjc5IBYBylavwDyffcmiktOmVfqpSm5xXFTr0Ov3cexf_Kk-igMieqlbLcXEAa03kF1ax4ExUerD2nfQ7q84j5b6Y2Xe_02L1juc-zD8Hpnw0-7ZJuKCeJOiFOXqlkNYe23UNpmwfrep-MPrw6ngkbz7F-r1ZBSYDJtDrgPKXLSIQIGr8quA==" title="Subscribe" loading="lazy"></iframe>
+      <p class="sub-note" data-el="Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες." data-en="You will first receive a confirmation email. Unsubscribe in one click, anytime.">Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες.</p>
+    </section>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="../index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span>
+    <span><a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · © 2026 Nepsis</span>
+  </div>
+</footer>
+<script src="../assets/js/pages/tip-1.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+
+<script src="../assets/js/site-interactions.js"></script>
+
+
+<script src="../assets/js/site-motion.js"></script>
+
+
+<script src="../assets/js/dialogs.js"></script>
+<script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/site-navigation.js"></script>
+<script src="../assets/js/site-preferences.js"></script>
+<script src="../assets/js/ambient-sounds.js"></script>
+<script src="../assets/js/warm-pages.js" defer></script>
+<script src="../assets/js/aria-lang.js" defer></script>
+<script src="../assets/js/v11.js?v=6" defer></script>
+</body>
+</html>
