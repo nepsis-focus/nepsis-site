@@ -78,7 +78,7 @@ if ("serviceWorker" in navigator) {
   <link rel="stylesheet" href="assets/css/coach-chat.css">
 <link rel="stylesheet" href="assets/css/warm-pages.css">
 <link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
-<link rel="stylesheet" href="assets/css/islands.css">
+<link rel="stylesheet" href="assets/css/islands.css?v=2">
 <link rel="stylesheet" href="assets/css/polish.css">
 <link rel="stylesheet" href="assets/css/professional.css">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -316,11 +316,7 @@ if ("serviceWorker" in navigator) {
       
       
 
-      <div class="stage-picker-shell">
-        <p class="stage-picker-label" id="stagePickerLabel" data-el="Διάλεξε διάρκεια" data-en="Choose a duration">Διάλεξε διάρκεια</p>
-        <div class="stage-picker" id="stagePicker" role="group" aria-labelledby="stagePickerLabel"></div>
-        <p class="stage-picker-status" id="stagePickerStatus" role="status" aria-live="polite"></p>
-      </div>
+      <div class="stage-picker-shell" id="nepsisStagePicker"></div>
       <div class="stages" id="stageGrid"></div>
       <div class="break-option">
         <div>
@@ -531,7 +527,6 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/coach-config.js"></script>
 <script src="assets/js/course-focus.js"></script>
 <script src="assets/js/pages/practice-1.js"></script>
-<script src="assets/js/stage-picker.js"></script>
 <script src="assets/js/voice-intention.js"></script>
 <script src="assets/js/coach-core.js"></script>
 <script src="assets/js/pages/custom-stage.js"></script>
@@ -557,7 +552,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/coach-chat.js" defer></script>
 
 <script src="assets/js/warm-pages.js" defer></script>
-<script src="assets/js/islands.js" defer></script>
+<script src="assets/js/islands.js?v=2" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
 <script src="assets/js/v11.js?v=8" defer></script>
 </body>

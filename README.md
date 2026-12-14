@@ -50,3 +50,8 @@
 - `plan.md`, `TODO.md`, `PROGRESS-CHART-INTEGRATION.md`, `ANALYTICS-STAGING.md`: παλιά σχέδια και σημειώσεις.
 - `manus-routes.json`: δεν βρήκαμε αναφορά πουθενά.
 - `tips.json`: μην το διαγράψεις. Το χρησιμοποιεί το `scripts/full-qa.mjs`.
+
+## Σταδιακή μετάβαση σε React
+- Τα React islands της αρχικής και της εστίασης βρίσκονται στο `islands/src/main.jsx`. Ο επιλογέας διάρκειας είναι React· ο υπάρχων timer engine παραμένει στο `assets/js/pages/practice-1.js`, ώστε να διατηρούνται η επαλήθευση συνεδριών και το Zen Mode.
+- Το `vite.config.js` κάνει στατικό build στο `assets/js/islands.js`. Το build artifact παρακολουθείται στο Git, οπότε GitHub Pages και Cloudflare Workers συνεχίζουν να σερβίρουν το ίδιο root χωρίς νέο build βήμα στο deploy.
+- Για αλλαγές στα React islands, εκτέλεσε `npm run build`. Οι σελίδες που δεν έχουν μεταφερθεί παραμένουν στατικό HTML/CSS/JS.
