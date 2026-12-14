@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import CoachPage from "./CoachPage.jsx";
 import DiaryPage from "./DiaryPage.jsx";
+import StaticPage from "./StaticPage.jsx";
 
 /* Nepsis React islands.
    These enhance the existing static pages; they never own timer, auth or
@@ -700,3 +701,40 @@ mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
 mount("nepsisDiaryRoot", <DiaryPage />);
 mount("coachReactRoot", <CoachPage />);
+
+const STATIC_PAGE_SCRIPTS = {
+  "library.html": ["assets/js/pages/library-1.js"],
+  "my-nepsis.html": ["assets/js/pages/my-nepsis-1.js"],
+  "exams.html": ["assets/js/pages/exams-1.js"],
+  "reset.html": [
+    "assets/js/pages/reset-1.js",
+    "assets/js/pages/custom-reset.js",
+  ],
+};
+
+function mountRemainingStaticPages() {
+  const main = document.querySelector("main");
+  if (!main) return;
+  if (
+    document.getElementById("nepsisDiaryRoot") ||
+    document.getElementById("coachReactRoot") ||
+    document.getElementById("nepsisHomeIsland") ||
+    document.getElementById("nepsisPracticeIsland") ||
+    document.getElementById("nepsisStagePicker")
+  ) {
+    return;
+  }
+
+  const page = location.pathname.split("/").pop() || "index.html";
+  const scripts = STATIC_PAGE_SCRIPTS[page] || [];
+  scripts.forEach((src) => {
+    document.querySelectorAll(`script[src="${src}"]`).forEach((node) => node.remove());
+  });
+
+  const markup = main.innerHTML;
+  createRoot(main).render(
+    <StaticPage markup={markup} scripts={scripts} />
+  );
+}
+
+mountRemainingStaticPages();
