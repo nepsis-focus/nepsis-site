@@ -3,6 +3,15 @@ import { createRoot } from "react-dom/client";
 import CoachPage from "./CoachPage.jsx";
 import DiaryPage from "./DiaryPage.jsx";
 import StaticPage from "./StaticPage.jsx";
+import TrueFocus from "./reactbits/TrueFocus.jsx";
+import BlurText from "./reactbits/BlurText.jsx";
+import CountUp from "./reactbits/CountUp.jsx";
+import SpotlightCard from "./reactbits/SpotlightCard.jsx";
+import MagicBento from "./reactbits/MagicBento.jsx";
+import ScrollStack, { ScrollStackItem } from "./reactbits/ScrollStack.jsx";
+import AnimatedList from "./reactbits/AnimatedList.jsx";
+import Stepper, { Step } from "./reactbits/Stepper.jsx";
+import SoftAurora from "./reactbits/SoftAurora.jsx";
 
 /* Nepsis React islands.
    These enhance the existing static pages; they never own timer, auth or
@@ -212,15 +221,15 @@ function HomeIsland() {
       </div>
       <div className="np-island-stats np:grid np:gap-4">
         <div className="np-island-stat np-island-blur-fade" style={{ animationDelay: "80ms" }}>
-          <NumberTicker value={summary.today} />
+          <CountUp to={summary.today} duration={1.6} />
           <span>{t.today}</span>
         </div>
         <div className="np-island-stat np-island-blur-fade" style={{ animationDelay: "160ms" }}>
-          <NumberTicker value={summary.streak} />
+          <CountUp to={summary.streak} duration={1.6} />
           <span>{t.streak}</span>
         </div>
         <div className="np-island-stat np-island-blur-fade" style={{ animationDelay: "240ms" }}>
-          <NumberTicker value={summary.next.min} suffix="′" />
+          <CountUp to={summary.next.min} duration={1.6} suffix="′" />
           <span>
             {t.next} · {summary.next[lang]}
           </span>
@@ -228,7 +237,7 @@ function HomeIsland() {
       </div>
       <div className="np-island-week np-island-blur-fade" style={{ animationDelay: "280ms" }}>
         <div className="np-island-week-head">
-          <NumberTicker value={summary.weekTotal} />
+          <CountUp to={summary.weekTotal} duration={1.6} />
           <span>{t.week}</span>
         </div>
         <div>
@@ -828,3 +837,170 @@ function mountAlive() {
 }
 mountRemainingStaticPages();
 mountAlive();
+
+/* ===== React Bits (verbatim components, Nepsis colours/text only) ===== */
+function RbHero() {
+  const lang = useLanguage();
+  return (
+    <div className="rb-hero">
+      <div className="rb-aurora" aria-hidden="true">
+        <SoftAurora color1="#FBBA72" color2="#CA5310" speed={0.5} brightness={1.15}
+          enableMouseInteraction={false} clickPulse={false} lightMode opacity={0.55} spectrum={0} />
+      </div>
+      <BlurText className="rb-blurtext"
+        text={lang === "el" ? "Μικρά στάδια. Μεγάλη επιστροφή." : "Small stages. A big return."}
+        delay={140} animateBy="words" direction="top" />
+      <TrueFocus
+        sentence={lang === "el" ? "Ένα πράγμα κάθε φορά" : "One thing at a time"}
+        borderColor="#CA5310" glowColor="rgba(251,186,114,.55)" blurAmount={4}
+        animationDuration={0.6} pauseBetweenAnimations={1.1} />
+    </div>
+  );
+}
+
+function RbBento() {
+  const lang = useLanguage();
+  const items = lang === "el" ? [
+    { title: "Χρονόμετρο", description: "Στάδια 5 έως 60 λεπτών", visual: "timer" },
+    { title: "Ημερολόγιο", description: "Ιδιωτικό, στη συσκευή σου", visual: "diary" },
+    { title: "AI Coach", description: "Όταν κολλάς, μια ήρεμη απάντηση", visual: "coach", colSpan: 2, rowSpan: 2 },
+    { title: "Nepsis+", description: "Μαθήματα και PDF workbooks", visual: "plus" },
+    { title: "Κοινότητα", description: "Διάβασε μαζί με άλλους στο Discord", visual: "community" },
+  ] : [
+    { title: "Timer", description: "Stages from 5 to 60 minutes", visual: "timer" },
+    { title: "Diary", description: "Private, on your device", visual: "diary" },
+    { title: "AI Coach", description: "A calm answer when you are stuck", visual: "coach", colSpan: 2, rowSpan: 2 },
+    { title: "Nepsis+", description: "Courses and PDF workbooks", visual: "plus" },
+    { title: "Community", description: "Study with others on Discord", visual: "community" },
+  ];
+  const links = ["practice.html#stageGrid", "diary.html", "coach.html", "premium.html", "community.html"];
+  return (
+    <section className="rb-section" aria-label="Nepsis">
+      <MagicBento items={items} rowHeight={150} theme="light" glowColor="202, 83, 16" enableStars={false}
+        enableTilt={false} enableMagnetism={false}
+        onItemClick={(item, index) => { if (links[index]) location.href = links[index]; }} />
+    </section>
+  );
+}
+
+function RbStages() {
+  const lang = useLanguage();
+  return (
+    <section className="rb-section" aria-label={lang === "el" ? "Τα στάδια" : "The stages"}>
+      <ScrollStack useWindowScroll itemDistance={70} itemStackDistance={18} baseScale={0.86}>
+        {STAGES.map((stage) => (
+          <ScrollStackItem key={stage.min}>
+            <div className="rb-stage-card">
+              <strong>{stage.min}′</strong>
+              <h3>{stage[lang]}</h3>
+              <a href={"#stage-" + stage.min}>{lang === "el" ? "Ξεκίνα αυτό το στάδιο" : "Start this stage"} →</a>
+            </div>
+          </ScrollStackItem>
+        ))}
+      </ScrollStack>
+    </section>
+  );
+}
+
+function RbFirstSession() {
+  const lang = useLanguage();
+  const steps = lang === "el" ? [
+    ["Διάλεξε το ΕΝΑ πράγμα", "Γράψε τι θα κάνεις τώρα, με μία φράση."],
+    ["Διάλεξε στάδιο", "Ξεκίνα με 5 λεπτά. Μικρό είναι αρκετό."],
+    ["Άφησε το κινητό", "Σε άλλο δωμάτιο, μέχρι να τελειώσει το στάδιο."],
+    ["Επέστρεψε αύριο", "Η επιστροφή είναι η πρόοδος."],
+  ] : [
+    ["Pick the ONE thing", "Write what you will do now, in one sentence."],
+    ["Pick a stage", "Start with 5 minutes. Small is enough."],
+    ["Put the phone away", "In another room, until the stage ends."],
+    ["Come back tomorrow", "Returning is the progress."],
+  ];
+  return (
+    <section className="rb-section rb-stepper" aria-label={lang === "el" ? "Η πρώτη σου συνεδρία" : "Your first session"}>
+      <Stepper theme="light" accentColor="#CA5310" width="100%"
+        backButtonText={lang === "el" ? "Πίσω" : "Back"}
+        nextButtonText={lang === "el" ? "Συνέχεια" : "Continue"}
+        completeButtonText={lang === "el" ? "Ξεκίνα" : "Start"}
+        onFinalStepCompleted={() => { location.hash = "#stageGrid"; }}>
+        {steps.map(([title, text]) => (
+          <Step key={title}><h3>{title}</h3><p>{text}</p></Step>
+        ))}
+      </Stepper>
+    </section>
+  );
+}
+
+function RbLibraryList() {
+  const lang = useLanguage();
+  const [items] = useState(() =>
+    Array.from(document.querySelectorAll("#cards .card")).slice(0, 10).map((c) => ({
+      title: c.querySelector("h2")?.textContent || "",
+      description: c.querySelector(".tag")?.textContent || "",
+      el: c,
+    })).filter((i) => i.title)
+  );
+  if (!items.length) return null;
+  return (
+    <section className="rb-section" aria-label={lang === "el" ? "Όλα τα άρθρα" : "All articles"}>
+      <AnimatedList items={items} theme="light" accentColor="#CA5310" width="100%" maxHeight={420}
+        onItemSelect={(item) => item.el.scrollIntoView({ behavior: "smooth", block: "center" })} />
+    </section>
+  );
+}
+
+function RbPremium() {
+  const lang = useLanguage();
+  const cards = lang === "el" ? [
+    ["15", "PDF workbooks στα αγγλικά"],
+    ["50", "AI coach πλάνα τον μήνα"],
+    ["100", "πρώτοι Founding Members"],
+  ] : [
+    ["15", "English PDF workbooks"],
+    ["50", "AI coach plans a month"],
+    ["100", "first Founding Members"],
+  ];
+  return (
+    <section className="rb-section rb-spotlights" aria-label="Nepsis+">
+      {cards.map(([num, label]) => (
+        <SpotlightCard key={label} theme="light" spotlightColor="251, 186, 114">
+          <div className="rb-spotlight-inner">
+            <CountUp to={Number(num)} duration={1.8} />
+            <span>{label}</span>
+          </div>
+        </SpotlightCard>
+      ))}
+    </section>
+  );
+}
+
+function mountReactBits() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  const insert = (id, anchor, position, component) => {
+    if (!anchor || document.getElementById(id)) return false;
+    const host = document.createElement("div");
+    host.id = id;
+    anchor.insertAdjacentElement(position, host);
+    createRoot(host).render(component);
+    return true;
+  };
+  if (page === "index.html" || page === "") {
+    insert("rbHero", document.querySelector(".wh-hero__copy"), "beforeend", <RbHero />);
+    insert("rbBento", document.getElementById("product"), "afterend", <RbBento />);
+  }
+  if (page === "practice.html") {
+    const grid = document.getElementById("stageGrid");
+    insert("rbStages", grid, "afterend", <RbStages />);
+    insert("rbFirstSession", document.getElementById("rbStages"), "afterend", <RbFirstSession />);
+  }
+  if (page === "library.html" || page === "premium.html") {
+    let tries = 0;
+    const tryMount = () => {
+      const done = page === "library.html"
+        ? insert("rbLibraryList", document.getElementById("cards"), "afterend", <RbLibraryList />)
+        : insert("rbPremium", document.querySelector(".wp-plans"), "afterend", <RbPremium />);
+      if (!done && tries++ < 8) setTimeout(tryMount, 400);
+    };
+    setTimeout(tryMount, 500);
+  }
+}
+mountReactBits();
