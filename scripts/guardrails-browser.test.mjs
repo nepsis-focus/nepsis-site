@@ -422,12 +422,15 @@ for (const vp of VIEWPORTS) {
     await page.click("#v11ContactForm button[type=submit]");
     await page.waitForTimeout(700);
     const st = await page.evaluate(() => {
-      const s = document.getElementById("v11ContactStatus");
+      const s = document.querySelector(".v11-send-sheet");
       const q = (id) => { const a = s && s.querySelector(`a[data-choice="${id}"]`);
         return a ? { href: a.getAttribute("href"), h: a.getBoundingClientRect().height } : null; };
       return {
         url: location.href,
-        visible: !!(s && !s.hidden && (s.offsetWidth || s.offsetHeight)),
+        visible: !!(s && (s.offsetWidth || s.offsetHeight)),
+        sheetRect: s ? (()=>{const r=s.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom,vw:innerWidth,vh:innerHeight}})() : null,
+        submitCount: document.querySelectorAll("#v11ContactForm button[type=submit]").length,
+        inlineChoices: document.querySelectorAll("#v11ContactStatus a[data-choice]").length,
         text: s ? s.textContent : "",
         gmail: q("gmail"), outlook: q("outlook"), app: q("app"),
         copy: !!(s && s.querySelector("button.v11-contact-copy")),
@@ -456,6 +459,24 @@ for (const vp of VIEWPORTS) {
         && dec(st.app).includes("Guardrail contact test ελληνικά") && st.app.h >= 56
         && st.overflow <= 0,
       JSON.stringify(st.app).slice(0, 240));
+    // One «Στείλε email» button opens a sheet/window chooser (2026-12-15).
+    check(`REGRESSION contact-one-send-button-sheet [${vp.name}]`,
+      st.submitCount === 1 && st.visible && st.inlineChoices === 0
+        && !!st.sheetRect && st.sheetRect.l >= 0 && st.sheetRect.r <= st.sheetRect.vw
+        && st.sheetRect.b <= st.sheetRect.vh + 1
+        && (vp.name === "desktop" ? st.sheetRect.t > 40 : st.sheetRect.b >= st.sheetRect.vh - 2),
+      JSON.stringify(st.sheetRect));
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(450);
+    check(`REGRESSION contact-sheet-closes-escape [${vp.name}]`,
+      await page.evaluate(() => !document.querySelector(".v11-send-sheet")
+        && document.getElementById("v11Msg").value === "Guardrail contact test ελληνικά"));
+    await page.click("#v11ContactForm button[type=submit]");
+    await page.waitForTimeout(600);
+    await page.click(".v11-send-close");
+    await page.waitForTimeout(450);
+    check(`REGRESSION contact-sheet-reopens-closes-x [${vp.name}]`,
+      await page.evaluate(() => !document.querySelector(".v11-send-sheet")));
     await page._ctx.close();
   }
   // Coach chat panel (home, via menu)
