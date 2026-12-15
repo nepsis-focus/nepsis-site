@@ -133,15 +133,30 @@ for (const vp of VIEWPORTS) {
           gapAbove: prev ? Math.round(fr.top - prev.getBoundingClientRect().bottom) : 0
         };
       }
+      // Top-left bar must never cover the first content of a page.
+      const navCovered = [];
+      if (pill && vis(pill)) {
+        const nr = pill.getBoundingClientRect();
+        for (const e of document.querySelectorAll("main h1,main h2,main p,main a,main button,main input,main select,main .eyebrow,main [class*='eyebrow'],main [class*='kicker']")) {
+          if (!vis(e) || e.closest(".nepsis-top-nav")) continue;
+          if (!(e.innerText || "").trim() && e.tagName !== "INPUT") continue;
+          const r = e.getBoundingClientRect();
+          const ix = Math.min(nr.right, r.right) - Math.max(nr.left, r.left);
+          const iy = Math.min(nr.bottom, r.bottom) - Math.max(nr.top, r.top);
+          if (ix > 4 && iy > 4) navCovered.push(`${e.tagName.toLowerCase()} "${(e.innerText || "").trim().slice(0, 28)}"`);
+          if (navCovered.length >= 3) break;
+        }
+      }
       const viewportMeta = document.querySelector('meta[name="viewport"]')?.content || "";
       return {
-        vw, scrollW: document.documentElement.scrollWidth, clipped, smallFields, pillInfo, footerInfo,
+        vw, scrollW: document.documentElement.scrollWidth, clipped, smallFields, pillInfo, footerInfo, navCovered,
         viewportMeta, bodyTouchAction: getComputedStyle(document.body).touchAction
       };
     });
     check(`[${vp.name}] ${path} no-horizontal-overflow`, d.scrollW <= d.vw + 1, `scrollWidth ${d.scrollW} > ${d.vw}`);
     check(`REGRESSION no-sideways-clipping [${vp.name}] ${path}`, d.clipped.length === 0, d.clipped.join("; "));
     check(`[${vp.name}] ${path} fields-16px-no-ios-zoom`, d.smallFields.length === 0, d.smallFields.join("; "));
+    check(`REGRESSION top-nav-never-covers-content [${vp.name}] ${path}`, (d.navCovered || []).length === 0, (d.navCovered || []).join("; "));
     check(`REGRESSION no-mobile-zoom [${vp.name}] ${path}`,
       /maximum-scale=1/.test(d.viewportMeta) && /user-scalable=no/.test(d.viewportMeta) && d.bodyTouchAction === "manipulation",
       `viewport "${d.viewportMeta}", touch-action ${d.bodyTouchAction}`);
@@ -294,9 +309,21 @@ for (const vp of VIEWPORTS) {
       sheet && sheet.l >= 0 && sheet.r <= sheet.vw && sheet.t >= 0 && sheet.b <= sheet.vh + 1,
       JSON.stringify(sheet));
     check(`[${vp.name}] menu-sheet-opaque`, sheet && opaque(sheet.bg), sheet?.bg);
+    // Αλέξανδρος 2026-12-15: general menu open => top-left bar hidden,
+    // not on top of the menu, not tappable; back when the menu closes.
+    check(`REGRESSION top-nav-hidden-while-menu-open [${vp.name}]`, await page.evaluate(() => {
+      const nav = document.querySelector(".nepsis-top-nav");
+      const cs = getComputedStyle(nav);
+      return cs.visibility === "hidden" && cs.opacity === "0" && cs.pointerEvents === "none";
+    }));
     await tap(page, ".v11-sheet .v11-close", `[${vp.name}] tap .v11-sheet .v11-close`);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(450);
     check(`[${vp.name}] menu-sheet-closes`, await page.evaluate(() => document.querySelector(".v11-sheet").hidden));
+    check(`REGRESSION top-nav-returns-after-menu-close [${vp.name}]`, await page.evaluate(() => {
+      const nav = document.querySelector(".nepsis-top-nav");
+      const cs = getComputedStyle(nav);
+      return cs.visibility === "visible" && cs.opacity === "1" && cs.pointerEvents !== "none";
+    }));
     const langBtn = page.locator(".nepsis-lang-btn").first();
     if (await langBtn.count()) {
       await langBtn.click();

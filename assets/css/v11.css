@@ -696,6 +696,15 @@ body.v11 .site-header{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px
 /* Top-left BottomNavBar replaces old bottom pill (2026-12-15) */
 .v11-pill{display:none!important}
 body.zen-active .nepsis-top-nav,body.vi-open .nepsis-top-nav,body:has(.acc-modal.open) .nepsis-top-nav{display:none!important}
-.nepsis-top-nav{z-index:1005!important}
+.nepsis-top-nav{z-index:1005!important;
+  transition:opacity var(--ds-duration-base) var(--ds-ease),transform var(--ds-duration-base) var(--ds-ease),visibility var(--ds-duration-base)}
 #nepsisTopNav{position:fixed;inset:0;z-index:1005;pointer-events:none}
 #nepsisTopNav .nepsis-top-nav{pointer-events:auto}
+/* General menu open: top-left bar fully hidden, never on top of the menu,
+   never tappable (Αλέξανδρος 2026-12-15, mobile and desktop). It returns
+   smoothly when the menu closes / a function is entered. */
+body.v11-menu-open .nepsis-top-nav{opacity:0!important;visibility:hidden!important;
+  pointer-events:none!important;transform:translateY(-10px)!important}
+@media (prefers-reduced-motion:reduce){.nepsis-top-nav{transition:none}}
+/* Anchor jumps land below header + top-left bar, never underneath it. */
+html{scroll-padding-top:148px}
