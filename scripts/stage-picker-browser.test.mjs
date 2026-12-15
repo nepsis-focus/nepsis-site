@@ -33,7 +33,7 @@ try {
 
   await openHomePanel(page);
   const mainItems = await page.locator(".nepsis-home-panel a").count();
-  assert.equal(mainItems, 5, "the home panel should contain five primary destinations plus Menu");
+  assert.equal(mainItems, 4, "the home panel should contain four primary destinations plus Menu");
   await closeHomePanel(page);
   const studentLink = page.locator('.v11-menuitem[href$="my-nepsis.html#studentPortal"]');
   assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");

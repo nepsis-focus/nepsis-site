@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Home, Layers, Timer, LineChart, Trophy, Menu } from "lucide-react";
+import { Home, Layers, LineChart, Trophy, Menu } from "lucide-react";
 
 /* Nepsis home pill (Αλέξανδρος 2026-12-15, confirmed «Ναι, έτσι κάντο»):
    the vertical left bar is gone — it ate space and shrank every page.
@@ -12,7 +12,6 @@ import { Home, Layers, Timer, LineChart, Trophy, Menu } from "lucide-react";
 const ITEMS = [
   { label: "Αρχική", en: "Home", href: "index.html", page: "index", Icon: Home },
   { label: "Στάδια", en: "Stages", href: "practice.html#stageGrid", page: "practice", Icon: Layers },
-  { label: "Timer", en: "Timer", href: "practice.html#nepsisMiniTimer", page: "timer", Icon: Timer },
   { label: "Πρόοδος", en: "Progress", href: "my-nepsis.html", page: "my-nepsis", Icon: LineChart },
   { label: "Nepsis+", en: "Nepsis+", href: "premium.html", page: "premium", Icon: Trophy },
 ];

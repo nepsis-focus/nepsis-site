@@ -284,7 +284,7 @@ for (const vp of VIEWPORTS) {
         vw: innerWidth, vh: innerHeight };
     });
     check(`REGRESSION home-panel-opens-with-items [${vp.name}]`,
-      opened.items.length === 6 && opened.heights.every(h => h >= 44) &&
+      opened.items.length === 5 && !opened.items.some(t => /Timer/.test(t)) && opened.heights.every(h => h >= 44) &&
       opened.current[0] === "page" && opened.indOnFirst &&
       opened.panelRect && opened.panelRect.l >= 0 && opened.panelRect.r <= opened.vw &&
       opened.panelRect.b <= opened.vh,
