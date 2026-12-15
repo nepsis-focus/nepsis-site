@@ -693,18 +693,44 @@ body.v11>.v11-pill{pointer-events:auto}
 body.v11>.v11-pill{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 body.v11 .site-header{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
-/* Top-left BottomNavBar replaces old bottom pill (2026-12-15) */
+/* Vertical-left BottomNavBar replaces old bottom pill (2026-12-15).
+   Αλέξανδρος: κάθετα αριστερά παντού, να μην πατάει το hero ούτε
+   περιεχόμενο. A left gutter is reserved on pages that actually mount
+   the bar (tips pages do not, so they keep their full width), sized so
+   content always starts clear of the bar: desktop shows the active
+   label, mobile/tablet are icons-only and narrow. */
 .v11-pill{display:none!important}
 body.zen-active .nepsis-top-nav,body.vi-open .nepsis-top-nav,body:has(.acc-modal.open) .nepsis-top-nav{display:none!important}
 .nepsis-top-nav{z-index:1005!important;
   transition:opacity var(--ds-duration-base) var(--ds-ease),transform var(--ds-duration-base) var(--ds-ease),visibility var(--ds-duration-base)}
 #nepsisTopNav{position:fixed;inset:0;z-index:1005;pointer-events:none}
 #nepsisTopNav .nepsis-top-nav{pointer-events:auto}
-/* General menu open: top-left bar fully hidden, never on top of the menu,
+body.v11:has(.nepsis-top-nav){padding-left:144px;box-sizing:border-box}
+@media (max-width:1023px){body.v11:has(.nepsis-top-nav){padding-left:84px}}
+@media (max-width:640px){body.v11:has(.nepsis-top-nav){padding-left:72px}}
+/* Header background still spans the full width above the bar; only its
+   content keeps the gutter. */
+body.v11:has(.nepsis-top-nav) header,body.v11:has(.nepsis-top-nav) .site-header,
+body.v11:has(.nepsis-top-nav) .coach-header{
+  margin-left:-144px;padding-left:144px;width:calc(100% + 144px);max-width:none;box-sizing:border-box}
+@media (max-width:1023px){
+  body.v11:has(.nepsis-top-nav) header,body.v11:has(.nepsis-top-nav) .site-header,
+  body.v11:has(.nepsis-top-nav) .coach-header{margin-left:-84px;padding-left:84px;width:calc(100% + 84px);max-width:none}}
+@media (max-width:640px){
+  body.v11:has(.nepsis-top-nav) header,body.v11:has(.nepsis-top-nav) .site-header,
+  body.v11:has(.nepsis-top-nav) .coach-header{margin-left:-72px;padding-left:72px;width:calc(100% + 72px);max-width:none}}
+/* Zen / voice / account modal hide the bar: no empty gutter left behind. */
+body.v11.zen-active:has(.nepsis-top-nav),body.v11.vi-open:has(.nepsis-top-nav),
+body.v11:has(.acc-modal.open):has(.nepsis-top-nav){padding-left:0}
+/* General menu open: vertical bar fully hidden, never on top of the menu,
    never tappable (Αλέξανδρος 2026-12-15, mobile and desktop). It returns
    smoothly when the menu closes / a function is entered. */
 body.v11-menu-open .nepsis-top-nav{opacity:0!important;visibility:hidden!important;
-  pointer-events:none!important;transform:translateY(-10px)!important}
+  pointer-events:none!important;transform:translateX(-10px)!important}
 @media (prefers-reduced-motion:reduce){.nepsis-top-nav{transition:none}}
-/* Anchor jumps land below header + top-left bar, never underneath it. */
-html{scroll-padding-top:148px}
+/* Mini timer morphing pill keeps its designed proportions but scales to
+   the narrower mobile column left by the vertical bar gutter, so its
+   picker/running layers never spill off the right edge. */
+@media (max-width:640px){#nepsisMiniTimer{zoom:.76}}
+/* Anchor jumps land below the sticky header, never underneath it. */
+html{scroll-padding-top:92px}

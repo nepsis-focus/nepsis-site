@@ -115,9 +115,12 @@ for (const vp of VIEWPORTS) {
         const r = pill.getBoundingClientRect();
         const items = [...pill.querySelectorAll("a,button")].filter(vis);
         pillInfo = {
-          h: Math.round(r.height), l: Math.round(r.left), r: Math.round(r.right),
+          h: Math.round(r.height), w: Math.round(r.width),
+          l: Math.round(r.left), r: Math.round(r.right),
+          t: Math.round(r.top), b: Math.round(r.bottom), vh: innerHeight,
           fonts: [...new Set(items.map(e => getComputedStyle(e).fontSize))],
-          minItemH: Math.min(...items.map(e => e.getBoundingClientRect().height))
+          minItemH: Math.min(...items.map(e => e.getBoundingClientRect().height)),
+          minItemW: Math.min(...items.map(e => e.getBoundingClientRect().width))
         };
       }
       const footer = document.querySelector("footer");
@@ -133,11 +136,11 @@ for (const vp of VIEWPORTS) {
           gapAbove: prev ? Math.round(fr.top - prev.getBoundingClientRect().bottom) : 0
         };
       }
-      // Top-left bar must never cover the first content of a page.
+      // Vertical-left bar must never cover page content (hero included).
       const navCovered = [];
       if (pill && vis(pill)) {
         const nr = pill.getBoundingClientRect();
-        for (const e of document.querySelectorAll("main h1,main h2,main p,main a,main button,main input,main select,main .eyebrow,main [class*='eyebrow'],main [class*='kicker']")) {
+        for (const e of document.querySelectorAll("main h1,main h2,main p,main a,main button,main input,main select,main .eyebrow,main [class*='eyebrow'],main [class*='kicker'],header a,header button")) {
           if (!vis(e) || e.closest(".nepsis-top-nav")) continue;
           if (!(e.innerText || "").trim() && e.tagName !== "INPUT") continue;
           const r = e.getBoundingClientRect();
@@ -161,9 +164,14 @@ for (const vp of VIEWPORTS) {
       /maximum-scale=1/.test(d.viewportMeta) && /user-scalable=no/.test(d.viewportMeta) && d.bodyTouchAction === "manipulation",
       `viewport "${d.viewportMeta}", touch-action ${d.bodyTouchAction}`);
     if (d.pillInfo) {
-      check(`[${vp.name}] ${path} pill-height-sane`, d.pillInfo.h <= 64, `pill ${d.pillInfo.h}px tall`);
+      // Αλέξανδρος 2026-12-15: bar is vertical, left, everywhere — never
+      // horizontal on top of the hero again.
+      check(`REGRESSION vertical-nav-left [${vp.name}] ${path}`,
+        d.pillInfo.h > d.pillInfo.w * 2 && d.pillInfo.l >= 0 && d.pillInfo.l <= 16 &&
+        d.pillInfo.t >= 0 && d.pillInfo.b <= d.pillInfo.vh,
+        `nav ${d.pillInfo.w}x${d.pillInfo.h} at [${d.pillInfo.l}..${d.pillInfo.r}]x[${d.pillInfo.t}..${d.pillInfo.b}] vh ${d.pillInfo.vh}`);
       check(`REGRESSION pill-menu-same-size [${vp.name}] ${path}`, d.pillInfo.fonts.length === 1, `font sizes ${d.pillInfo.fonts.join(",")}`);
-      check(`[${vp.name}] ${path} pill-items-tappable`, d.pillInfo.minItemH >= 44, `min item ${Math.round(d.pillInfo.minItemH)}px`);
+      check(`[${vp.name}] ${path} pill-items-tappable`, d.pillInfo.minItemH >= 44 && d.pillInfo.minItemW >= 44, `min item ${Math.round(d.pillInfo.minItemW)}x${Math.round(d.pillInfo.minItemH)}px`);
       check(`[${vp.name}] ${path} pill-inside-viewport`, d.pillInfo.l >= 0 && d.pillInfo.r <= d.vw, `[${d.pillInfo.l}..${d.pillInfo.r}]`);
     }
     if (d.footerInfo) {
@@ -244,7 +252,7 @@ for (const vp of VIEWPORTS) {
     const pillState = () => page.evaluate(() => {
       const ind = document.querySelector(".nepsis-nav-indicator");
       const items = [...document.querySelectorAll(".nepsis-top-nav a, .nepsis-top-nav button")];
-      const r = e => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, w: b.width }; };
+      const r = e => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, w: b.width, t: b.top, b: b.bottom, h: b.height }; };
       return {
         ind: ind ? { ...r(ind), opacity: getComputedStyle(ind).opacity } : null,
         items: items.map(e => ({ text: e.textContent.trim(), ...r(e),
@@ -265,7 +273,7 @@ for (const vp of VIEWPORTS) {
     await page.waitForTimeout(110); // mid-slide, finger still down
     const mid = await pillState();
     check(`REGRESSION pill-pressed-visible-during-tap [${vp.name}]`,
-      mid.ind && mid.ind.l > home.l + 2,
+      mid.ind && mid.ind.t > home.t + 2,
       JSON.stringify(mid));
     await page.mouse.up();
     await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
@@ -273,7 +281,7 @@ for (const vp of VIEWPORTS) {
     const after = await pillState();
     check(`REGRESSION pill-indicator-lands-on-timer [${vp.name}]`,
       /practice\.html/.test(page.url()) && after.items[1].current === "page" &&
-      Math.abs(after.ind.l - after.items[1].l) <= 2,
+      Math.abs(after.ind.t - after.items[1].t) <= 2,
       page.url() + " " + JSON.stringify(after));
     await page._ctx.close();
   }
@@ -311,19 +319,19 @@ for (const vp of VIEWPORTS) {
     check(`[${vp.name}] menu-sheet-opaque`, sheet && opaque(sheet.bg), sheet?.bg);
     // Αλέξανδρος 2026-12-15: general menu open => top-left bar hidden,
     // not on top of the menu, not tappable; back when the menu closes.
-    check(`REGRESSION top-nav-hidden-while-menu-open [${vp.name}]`, await page.evaluate(() => {
+    check(`REGRESSION top-nav-hidden-while-menu-open [${vp.name}]`, await page.waitForFunction(() => {
       const nav = document.querySelector(".nepsis-top-nav");
       const cs = getComputedStyle(nav);
       return cs.visibility === "hidden" && cs.opacity === "0" && cs.pointerEvents === "none";
-    }));
+    }, { timeout: 4000 }).then(() => true).catch(() => false));
     await tap(page, ".v11-sheet .v11-close", `[${vp.name}] tap .v11-sheet .v11-close`);
     await page.waitForTimeout(450);
     check(`[${vp.name}] menu-sheet-closes`, await page.evaluate(() => document.querySelector(".v11-sheet").hidden));
-    check(`REGRESSION top-nav-returns-after-menu-close [${vp.name}]`, await page.evaluate(() => {
+    check(`REGRESSION top-nav-returns-after-menu-close [${vp.name}]`, await page.waitForFunction(() => {
       const nav = document.querySelector(".nepsis-top-nav");
       const cs = getComputedStyle(nav);
       return cs.visibility === "visible" && cs.opacity === "1" && cs.pointerEvents !== "none";
-    }));
+    }, { timeout: 4000 }).then(() => true).catch(() => false));
     const langBtn = page.locator(".nepsis-lang-btn").first();
     if (await langBtn.count()) {
       await langBtn.click();
