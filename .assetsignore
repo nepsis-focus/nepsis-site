@@ -42,3 +42,23 @@ tips/ai-in-studying/index.html
 tips/check-the-source/index.html
 tips/no-mobile-internet/index.html
 tips/phone-in-another-room/index.html
+
+# Secrets / source — never upload as public assets
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+.dev.vars*
+.npmrc
+.netrc
+services
+cloudflare
+islands
+tests
+firestore.rules
+package.json
+package-lock.json
+render.yaml
