@@ -1,13 +1,14 @@
-import React, { useState } from "react";
-import { motion } from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Home, Layers, Timer, LineChart, Trophy, Menu } from "lucide-react";
 
-/* BottomNavBar (Αλέξανδρος) adapted to Nepsis: vertical left morphing pill
-   (2026-12-15, everywhere, so it never sits on the hero), palette tokens,
-   Nunito, Lucide, motion spring. Icons only on mobile/tablet; on desktop
-   the active/hovered item shows its label. Height is fixed by design:
-   6 items x 44px + 5 gaps x 2px + 12px padding = 286px, centred with a
-   negative margin so motion transforms never fight the centring. */
+/* Nepsis home pill (Αλέξανδρος 2026-12-15, confirmed «Ναι, έτσι κάντο»):
+   the vertical left bar is gone — it ate space and shrank every page.
+   Only a small «Αρχική» pill sits top-left, beside the Nepsis logo
+   (the logo shifts a little right where there is no room). Tapping it
+   opens a small panel with the main destinations + Μενού; Μενού opens
+   the existing general menu sheet, while which this pill hides.
+   Palette tokens, Nunito, Lucide, motion spring, reduced-motion safe. */
 const ITEMS = [
   { label: "Αρχική", en: "Home", href: "index.html", page: "index", Icon: Home },
   { label: "Στάδια", en: "Stages", href: "practice.html#stageGrid", page: "practice", Icon: Layers },
@@ -19,74 +20,168 @@ const ITEMS = [
 export default function BottomNavBar() {
   const el = document.documentElement.lang === "el";
   const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
-  const [hover, setHover] = useState(null);
-  const active = hover || page;
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ left: 12, top: 12 });
+  const navRef = useRef(null);
+  const btnRef = useRef(null);
+  const reduce = useReducedMotion();
+
+  /* Sit immediately left of the header logo, vertically centred on it.
+     Where the logo starts too far left (mobile, narrow headers), shift
+     the logo right by exactly the missing space — page stays full
+     width, nothing is covered. Re-measured on resize and after the
+     shell script finishes decorating the header. */
+  useEffect(() => {
+    const place = () => {
+      const btn = btnRef.current;
+      if (!btn) return;
+      const btnW = btn.getBoundingClientRect().width || 108;
+      const logo = document.querySelector(
+        "header .logo, header .wordmark, header .coach-brand"
+      );
+      if (!logo) { setPos({ left: 12, top: 12 }); return; }
+      if (logo.dataset.homePillMargin === undefined) {
+        logo.dataset.homePillMargin = logo.style.marginLeft || "";
+      }
+      logo.style.marginLeft = logo.dataset.homePillMargin;
+      let r = logo.getBoundingClientRect();
+      if (!r.width || !r.height || r.top > 90) {
+        setPos({ left: 12, top: 12 });
+        return;
+      }
+      const desiredLogoLeft = btnW + 24; // 12 page edge + pill + 12 gap
+      if (r.left < desiredLogoLeft) {
+        const orig = parseFloat(getComputedStyle(logo).marginLeft) || 0;
+        logo.style.marginLeft = `${orig + (desiredLogoLeft - r.left)}px`;
+        r = logo.getBoundingClientRect();
+      }
+      const left = Math.max(8, Math.round(r.left - btnW - 12));
+      const top = Math.min(40, Math.max(8, Math.round(r.top + r.height / 2 - 22)));
+      setPos((p) => (Math.abs(p.left - left) > 1 || Math.abs(p.top - top) > 1 ? { left, top } : p));
+    };
+    place();
+    const timers = [120, 350, 800, 1500].map((ms) => setTimeout(place, ms));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    window.addEventListener("resize", place);
+    return () => { timers.forEach(clearTimeout); window.removeEventListener("resize", place); };
+  }, []);
+
+  /* Tap outside or Escape closes the panel back to the small pill. */
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const itemStyle = (isActive) => ({
-    position: "relative", display: "flex", alignItems: "center", gap: 6,
-    minHeight: 44, minWidth: 44, padding: "0 12px", borderRadius: 999,
-    textDecoration: "none", boxSizing: "border-box",
+    position: "relative", display: "flex", alignItems: "center", gap: 10,
+    minHeight: 44, padding: "0 14px", borderRadius: 999,
+    textDecoration: "none", boxSizing: "border-box", width: "100%",
     color: isActive ? "#8F250C" : "#FBBA72", fontWeight: 800, fontSize: 14,
-    whiteSpace: "nowrap",
+    whiteSpace: "nowrap", fontFamily: "inherit",
   });
+
   return (
     <motion.nav
-      className="nepsis-top-nav"
+      ref={navRef}
+      className="nepsis-top-nav nepsis-home-nav"
+      data-open={open ? "true" : "false"}
       aria-label={el ? "Κύρια πλοήγηση" : "Main navigation"}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ type: "spring", stiffness: 400, damping: 30, mass: 1.2 }}
+      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 30, mass: 1.2 }}
       style={{
-        position: "fixed", top: "50%", left: 12, marginTop: -143, zIndex: 1006,
-        display: "flex", flexDirection: "column", alignItems: "stretch",
-        gap: 2, padding: 6, borderRadius: 999, width: "fit-content",
-        background: "#8F250C", boxShadow: "0 12px 32px rgba(143,37,12,.35)",
-        fontFamily: "Nunito, sans-serif",
+        position: "fixed", top: pos.top, left: pos.left, zIndex: 1006,
+        fontFamily: "Nunito, sans-serif", pointerEvents: "none",
       }}
-      onMouseLeave={() => setHover(null)}
     >
-      {ITEMS.map(({ label, en, href, page: p, Icon }) => {
-        const isActive = active === p;
-        return (
-          <motion.a
-            key={p} href={href} aria-current={page === p ? "page" : undefined}
-            aria-label={el ? label : en} title={el ? label : en}
-            onMouseEnter={() => setHover(p)} whileTap={{ scale: 0.94 }}
-            style={itemStyle(isActive)}
-          >
-            {isActive && (
-              <motion.span className="nepsis-nav-indicator" layoutId="nepsis-nav-active" aria-hidden="true"
-                transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                style={{ position: "absolute", inset: 0, borderRadius: 999, background: "#FBBA72" }} />
-            )}
-            <Icon size={19} style={{ position: "relative", flex: "none" }} />
-            {isActive && (
-              <span className="nepsis-nav-label" style={{ position: "relative" }}>{el ? label : en}</span>
-            )}
-          </motion.a>
-        );
-      })}
       <motion.button
-        type="button" whileTap={{ scale: 0.94 }}
-        aria-label={el ? "Μενού" : "Menu"} title={el ? "Μενού" : "Menu"}
-        onMouseEnter={() => setHover("menu")}
-        onClick={() => document.getElementById("v11MenuBtn")?.click()}
+        ref={btnRef}
+        type="button"
+        className="nepsis-home-pill"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls="nepsisHomeNavPanel"
+        aria-label={el ? "Αρχική — άνοιγμα πλοήγησης" : "Home — open navigation"}
+        onClick={() => setOpen((o) => !o)}
+        whileTap={reduce ? undefined : { scale: 0.94 }}
         style={{
-          ...itemStyle(active === "menu"),
-          border: 0, background: "transparent", cursor: "pointer",
-          fontFamily: "inherit",
+          display: "flex", alignItems: "center", gap: 7,
+          minHeight: 44, padding: "0 14px", borderRadius: 999, border: 0,
+          background: "#8F250C", color: "#FBBA72", cursor: "pointer",
+          fontFamily: "inherit", fontWeight: 800, fontSize: 14,
+          boxShadow: "0 10px 28px rgba(143,37,12,.35)",
+          pointerEvents: "auto", boxSizing: "border-box",
         }}
       >
-        {active === "menu" && (
-          <motion.span className="nepsis-nav-indicator" layoutId="nepsis-nav-active" aria-hidden="true"
-            transition={{ type: "spring", stiffness: 500, damping: 38 }}
-            style={{ position: "absolute", inset: 0, borderRadius: 999, background: "#FBBA72" }} />
-        )}
-        <Menu size={19} style={{ position: "relative", flex: "none" }} />
-        {active === "menu" && (
-          <span className="nepsis-nav-label" style={{ position: "relative" }}>{el ? "Μενού" : "Menu"}</span>
-        )}
+        <Home size={18} style={{ flex: "none" }} />
+        <span>{el ? "Αρχική" : "Home"}</span>
       </motion.button>
-      <style>{`@media (max-width:1023px){.nepsis-nav-label{display:none}}@media (max-width:640px){.nepsis-top-nav{left:8px!important}}`}</style>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="nepsisHomeNavPanel"
+            className="nepsis-home-panel"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            transition={reduce ? { duration: 0.12 } : { type: "spring", stiffness: 500, damping: 38 }}
+            style={{
+              position: "absolute", top: 52, left: 0, width: 200,
+              display: "flex", flexDirection: "column", gap: 2, padding: 6,
+              borderRadius: 24, background: "#8F250C",
+              boxShadow: "0 16px 40px rgba(143,37,12,.4)",
+              transformOrigin: "top left", pointerEvents: "auto",
+              boxSizing: "border-box",
+            }}
+          >
+            {ITEMS.map(({ label, en, href, page: p, Icon }) => {
+              const isActive = page === p;
+              return (
+                <motion.a
+                  key={p} href={href} aria-current={isActive ? "page" : undefined}
+                  aria-label={el ? label : en}
+                  onClick={() => setOpen(false)}
+                  whileTap={reduce ? undefined : { scale: 0.97 }}
+                  style={itemStyle(isActive)}
+                >
+                  {isActive && (
+                    <span className="nepsis-nav-indicator" aria-hidden="true"
+                      style={{ position: "absolute", inset: 0, borderRadius: 999, background: "#FBBA72" }} />
+                  )}
+                  <Icon size={19} style={{ position: "relative", flex: "none" }} />
+                  <span className="nepsis-nav-label" style={{ position: "relative" }}>{el ? label : en}</span>
+                </motion.a>
+              );
+            })}
+            <motion.button
+              type="button"
+              className="nepsis-home-menu"
+              aria-label={el ? "Μενού" : "Menu"}
+              onClick={() => {
+                setOpen(false);
+                document.getElementById("v11MenuBtn")?.click();
+              }}
+              whileTap={reduce ? undefined : { scale: 0.97 }}
+              style={{
+                ...itemStyle(false),
+                border: 0, background: "transparent", cursor: "pointer", textAlign: "left",
+              }}
+            >
+              <Menu size={19} style={{ position: "relative", flex: "none" }} />
+              <span className="nepsis-nav-label" style={{ position: "relative" }}>{el ? "Μενού" : "Menu"}</span>
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 }

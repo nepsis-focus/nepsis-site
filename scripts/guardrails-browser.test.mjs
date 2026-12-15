@@ -118,6 +118,9 @@ for (const vp of VIEWPORTS) {
           h: Math.round(r.height), w: Math.round(r.width),
           l: Math.round(r.left), r: Math.round(r.right),
           t: Math.round(r.top), b: Math.round(r.bottom), vh: innerHeight,
+          text: pill.innerText.trim(), open: pill.dataset.open,
+          visibleItems: items.length,
+          bodyPadL: parseFloat(getComputedStyle(document.body).paddingLeft) || 0,
           fonts: [...new Set(items.map(e => getComputedStyle(e).fontSize))],
           minItemH: Math.min(...items.map(e => e.getBoundingClientRect().height)),
           minItemW: Math.min(...items.map(e => e.getBoundingClientRect().width))
@@ -136,7 +139,7 @@ for (const vp of VIEWPORTS) {
           gapAbove: prev ? Math.round(fr.top - prev.getBoundingClientRect().bottom) : 0
         };
       }
-      // Vertical-left bar must never cover page content (hero included).
+      // Small home pill must never cover page content (hero included).
       const navCovered = [];
       if (pill && vis(pill)) {
         const nr = pill.getBoundingClientRect();
@@ -164,12 +167,16 @@ for (const vp of VIEWPORTS) {
       /maximum-scale=1/.test(d.viewportMeta) && /user-scalable=no/.test(d.viewportMeta) && d.bodyTouchAction === "manipulation",
       `viewport "${d.viewportMeta}", touch-action ${d.bodyTouchAction}`);
     if (d.pillInfo) {
-      // Αλέξανδρος 2026-12-15: bar is vertical, left, everywhere — never
-      // horizontal on top of the hero again.
-      check(`REGRESSION vertical-nav-left [${vp.name}] ${path}`,
-        d.pillInfo.h > d.pillInfo.w * 2 && d.pillInfo.l >= 0 && d.pillInfo.l <= 16 &&
-        d.pillInfo.t >= 0 && d.pillInfo.b <= d.pillInfo.vh,
-        `nav ${d.pillInfo.w}x${d.pillInfo.h} at [${d.pillInfo.l}..${d.pillInfo.r}]x[${d.pillInfo.t}..${d.pillInfo.b}] vh ${d.pillInfo.vh}`);
+      // Αλέξανδρος 2026-12-15 («Ναι, έτσι κάντο»): no vertical bar, no
+      // left gutter shrinking the page — closed, only a small «Αρχική»
+      // pill top-left beside the logo; page stays full width.
+      check(`REGRESSION home-pill-small-closed [${vp.name}] ${path}`,
+        d.pillInfo.open === "false" && d.pillInfo.visibleItems === 1 &&
+        /Αρχική|Home/.test(d.pillInfo.text) &&
+        d.pillInfo.h >= 44 && d.pillInfo.h <= 48 && d.pillInfo.w <= 140 &&
+        d.pillInfo.l >= 0 && d.pillInfo.l <= 160 &&
+        d.pillInfo.t >= 0 && d.pillInfo.t <= 44 && d.pillInfo.bodyPadL === 0,
+        `nav ${d.pillInfo.w}x${d.pillInfo.h} at [${d.pillInfo.l}..${d.pillInfo.r}]x[${d.pillInfo.t}..${d.pillInfo.b}] open=${d.pillInfo.open} items=${d.pillInfo.visibleItems} bodyPadL=${d.pillInfo.bodyPadL} text="${d.pillInfo.text}"`);
       check(`REGRESSION pill-menu-same-size [${vp.name}] ${path}`, d.pillInfo.fonts.length === 1, `font sizes ${d.pillInfo.fonts.join(",")}`);
       check(`[${vp.name}] ${path} pill-items-tappable`, d.pillInfo.minItemH >= 44 && d.pillInfo.minItemW >= 44, `min item ${Math.round(d.pillInfo.minItemW)}x${Math.round(d.pillInfo.minItemH)}px`);
       check(`[${vp.name}] ${path} pill-inside-viewport`, d.pillInfo.l >= 0 && d.pillInfo.r <= d.vw, `[${d.pillInfo.l}..${d.pillInfo.r}]`);
@@ -242,46 +249,66 @@ async function tap(page, sel, name) {
   try { await page.click(sel, { timeout: 6000 }); return true; }
   catch (e) { check(name, false, String(e.message || e).split("\n")[0].slice(0, 160)); return false; }
 }
+/* General menu now lives behind the small home pill: open panel, tap Μενού. */
+async function openGeneralMenu(page, vp) {
+  await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
+  await page.waitForTimeout(500);
+  await tap(page, ".nepsis-home-menu", `[${vp.name}] tap panel menu`);
+}
 for (const vp of VIEWPORTS) {
-  // REGRESSION (2026-12-14): bottom-pill pressed/active highlight must move
-  // smoothly to the tapped item during the tap/transition, not only appear
-  // after the next page loads.
+  // Αλέξανδρος 2026-12-15: small «Αρχική» pill opens the destinations
+  // panel; items navigate; Escape / outside tap closes it again.
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    const pillState = () => page.evaluate(() => {
-      const ind = document.querySelector(".nepsis-nav-indicator");
-      const items = [...document.querySelectorAll(".nepsis-top-nav a, .nepsis-top-nav button")];
-      const r = e => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, w: b.width, t: b.top, b: b.bottom, h: b.height }; };
-      return {
-        ind: ind ? { ...r(ind), opacity: getComputedStyle(ind).opacity } : null,
-        items: items.map(e => ({ text: e.textContent.trim(), ...r(e),
-          pressed: e.classList.contains("is-pressed"),
-          activeVisual: e.classList.contains("is-active-visual"),
-          current: e.getAttribute("aria-current") }))
-      };
+    const closed = await page.evaluate(() => {
+      const nav = document.querySelector(".nepsis-top-nav");
+      return { open: nav.dataset.open, text: nav.innerText.trim(),
+        panel: !!document.querySelector(".nepsis-home-panel") };
     });
-    const before = await pillState();
-    const home = before.items[0], timer = before.items[1];
-    check(`REGRESSION pill-indicator-on-current [${vp.name}]`,
-      before.ind && before.ind &&
-      Math.abs(before.ind.l - home.l) <= 2 && Math.abs(before.ind.w - home.w) <= 2,
-      JSON.stringify(before));
-    const box = await page.locator(".nepsis-top-nav a").nth(1).boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.waitForTimeout(110); // mid-slide, finger still down
-    const mid = await pillState();
-    check(`REGRESSION pill-pressed-visible-during-tap [${vp.name}]`,
-      mid.ind && mid.ind.t > home.t + 2,
-      JSON.stringify(mid));
-    await page.mouse.up();
+    check(`REGRESSION home-pill-closed-only [${vp.name}]`,
+      closed.open === "false" && !closed.panel && /Αρχική|Home/.test(closed.text),
+      JSON.stringify(closed));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
+    await page.waitForTimeout(500);
+    const opened = await page.evaluate(() => {
+      const panel = document.querySelector(".nepsis-home-panel");
+      const items = panel ? [...panel.querySelectorAll("a,button")] : [];
+      const ind = document.querySelector(".nepsis-nav-indicator");
+      const r = panel ? panel.getBoundingClientRect() : null;
+      return { items: items.map(e => e.textContent.trim()),
+        heights: items.map(e => Math.round(e.getBoundingClientRect().height)),
+        current: items.map(e => e.getAttribute("aria-current")),
+        indOnFirst: !!(ind && items[0] && Math.abs(ind.getBoundingClientRect().top - items[0].getBoundingClientRect().top) <= 2),
+        panelRect: r ? { l: r.left, r: r.right, t: r.top, b: r.bottom } : null,
+        vw: innerWidth, vh: innerHeight };
+    });
+    check(`REGRESSION home-panel-opens-with-items [${vp.name}]`,
+      opened.items.length === 6 && opened.heights.every(h => h >= 44) &&
+      opened.current[0] === "page" && opened.indOnFirst &&
+      opened.panelRect && opened.panelRect.l >= 0 && opened.panelRect.r <= opened.vw &&
+      opened.panelRect.b <= opened.vh,
+      JSON.stringify(opened));
+    await page.keyboard.press("Escape");
+    check(`REGRESSION home-panel-escape-closes [${vp.name}]`,
+      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav").dataset.open === "false" &&
+        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill again`);
+    await page.waitForTimeout(500);
+    await page.mouse.click(vp.width - 12, vp.height - 12);
+    check(`REGRESSION home-panel-outside-closes [${vp.name}]`,
+      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav").dataset.open === "false" &&
+        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill third`);
+    await page.waitForTimeout(500);
+    await tap(page, ".nepsis-home-panel a[href^='practice.html']", `[${vp.name}] tap panel stages`);
     await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
     await page.waitForTimeout(700);
-    const after = await pillState();
-    check(`REGRESSION pill-indicator-lands-on-timer [${vp.name}]`,
-      /practice\.html/.test(page.url()) && after.items[1].current === "page" &&
-      Math.abs(after.ind.t - after.items[1].t) <= 2,
+    const after = await page.evaluate(() => ({
+      open: document.querySelector(".nepsis-top-nav")?.dataset.open,
+      text: document.querySelector(".nepsis-top-nav")?.innerText.trim() }));
+    check(`REGRESSION home-panel-item-navigates [${vp.name}]`,
+      /practice\.html/.test(page.url()) && after.open === "false",
       page.url() + " " + JSON.stringify(after));
     await page._ctx.close();
   }
@@ -310,7 +337,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    await tap(page, ".nepsis-top-nav button", `[${vp.name}] tap top-nav menu`);
+    await openGeneralMenu(page, vp);
     await page.waitForTimeout(450);
     const sheet = await rectOf(page, ".v11-sheet");
     check(`[${vp.name}] menu-sheet-opens-inside-viewport`,
@@ -330,7 +357,9 @@ for (const vp of VIEWPORTS) {
     check(`REGRESSION top-nav-returns-after-menu-close [${vp.name}]`, await page.waitForFunction(() => {
       const nav = document.querySelector(".nepsis-top-nav");
       const cs = getComputedStyle(nav);
-      return cs.visibility === "visible" && cs.opacity === "1" && cs.pointerEvents !== "none";
+      const btn = nav.querySelector(".nepsis-home-pill");
+      return cs.visibility === "visible" && cs.opacity === "1" &&
+        btn && getComputedStyle(btn).pointerEvents !== "none";
     }, { timeout: 4000 }).then(() => true).catch(() => false));
     const langBtn = page.locator(".nepsis-lang-btn").first();
     if (await langBtn.count()) {
@@ -351,7 +380,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "contact.html");
-    await tap(page, ".nepsis-top-nav button", `[${vp.name}] tap top-nav menu`);
+    await openGeneralMenu(page, vp);
     await page.waitForTimeout(400);
     await tap(page, "#v11Music", `[${vp.name}] tap #v11Music`);
     await page.waitForTimeout(600);
@@ -377,7 +406,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    await tap(page, ".nepsis-top-nav button", `[${vp.name}] tap top-nav menu`);
+    await openGeneralMenu(page, vp);
     await page.waitForTimeout(400);
     await tap(page, "#v11CoachChat", `[${vp.name}] tap #v11CoachChat`);
     await page.waitForTimeout(600);
