@@ -396,7 +396,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v117";
+    build.textContent = "Nepsis v118";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -579,27 +579,67 @@
     setInterval(renderTag, 3000);
   }
 
-  /* ---- contact form: reasons set the topic, mailto to our inbox ---- */
-  var form = document.getElementById("v11ContactForm");
-  if (form) {
-    document.querySelectorAll(".v11-reason[data-topic]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll(".v11-reason").forEach(function (x) { x.classList.remove("on"); });
-        b.classList.add("on");
-        var topic = document.getElementById("v11Topic");
-        if (topic) topic.value = b.dataset.topic;
-        form.scrollIntoView({ behavior: "smooth", block: "center" });
+  /* ---- contact form: reasons set the topic, mailto to our inbox ----
+     Delegated on document, NOT bound to the form element: the React
+     islands StaticPage re-render replaces <main> after this script runs,
+     which silently dropped the form listener — submit fell through to a
+     native GET reload and the message was lost (Αλέξανδρος, 2026-12-15).
+     Delegation survives the re-render. */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".v11-reason[data-topic]");
+    if (!b) return;
+    document.querySelectorAll(".v11-reason").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    var topic = document.getElementById("v11Topic");
+    if (topic) topic.value = b.dataset.topic;
+    var form = document.getElementById("v11ContactForm");
+    if (form) form.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "v11ContactForm") return;
+    e.preventDefault();
+    var name = document.getElementById("v11Name").value.trim();
+    var email = document.getElementById("v11Email").value.trim();
+    var topic = document.getElementById("v11Topic").value;
+    var msg = document.getElementById("v11Msg").value.trim();
+    var body = msg + "\n\n— " + name + " (" + email + ")";
+    var mailto = "mailto:nepsis.corp@gmail.com?subject=" +
+      encodeURIComponent("[Nepsis] " + topic) + "&body=" + encodeURIComponent(body);
+    /* mailto only OPENS the visitor's mail app with the message ready;
+       nothing is sent until they press Send there. Say so plainly and
+       leave a fallback, instead of pretending the site sent it. */
+    var status = document.getElementById("v11ContactStatus");
+    if (status) {
+      status.textContent = "";
+      var p = document.createElement("p");
+      p.textContent = t(
+        "Το μήνυμά σου άνοιξε έτοιμο στην εφαρμογή email σου. Πάτα «Αποστολή» εκεί για να φύγει — από εδώ δεν στάλθηκε ακόμα.",
+        "Your message opened ready in your email app. Press Send there to send it — it has not been sent from here yet.");
+      status.appendChild(p);
+      var again = document.createElement("a");
+      again.href = mailto;
+      again.className = "v11-contact-again";
+      again.textContent = t("Άνοιξε ξανά το email", "Open the email again");
+      status.appendChild(again);
+      var copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "v11-contact-copy";
+      copy.textContent = t("Αντιγραφή μηνύματος", "Copy message");
+      copy.addEventListener("click", function () {
+        var done = function () { copy.textContent = t("Αντιγράφηκε ✓", "Copied ✓"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(body).then(done).catch(function () {});
+        }
       });
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = document.getElementById("v11Name").value.trim();
-      var email = document.getElementById("v11Email").value.trim();
-      var topic = document.getElementById("v11Topic").value;
-      var msg = document.getElementById("v11Msg").value.trim();
-      location.href = "mailto:nepsis.corp@gmail.com?subject=" +
-        encodeURIComponent("[Nepsis] " + topic) + "&body=" +
-        encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
-    });
-  }
+      status.appendChild(copy);
+      var alt = document.createElement("p");
+      alt.textContent = t(
+        "Αν δεν άνοιξε τίποτα, γράψε μας κατευθείαν στο nepsis.corp@gmail.com.",
+        "If nothing opened, write to us directly at nepsis.corp@gmail.com.");
+      status.appendChild(alt);
+      status.hidden = false;
+      status.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    location.href = mailto;
+  });
 })();

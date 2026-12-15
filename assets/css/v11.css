@@ -361,6 +361,14 @@ body.v11 .wp-btn--whop{border-radius:var(--ds-radius-pill)!important; background
 }
 .v11-form button{background:var(--v11-ember); color:#fff; border:0; border-radius:var(--ds-radius-pill);
   padding:16px; font:inherit; font-weight:700; cursor:pointer}
+.v11-contact-status{display:grid; gap:10px; background:#fff; border:1px solid var(--v11-line);
+  border-radius:var(--ds-radius-card); padding:18px; font-weight:600}
+.v11-contact-status p{margin:0}
+.v11-contact-again{display:flex; align-items:center; justify-content:center; min-height:44px;
+  background:var(--v11-ember); color:#fff; border-radius:var(--ds-radius-pill);
+  padding:12px 16px; font-weight:700; text-decoration:none}
+.v11-form .v11-contact-copy{background:#fff; color:var(--v11-ember);
+  border:1px solid var(--v11-ember); min-height:44px; padding:12px 16px}
 @media(max-width:820px){.v11-contact{grid-template-columns:1fr}}
 @media(max-width:560px){
   .v11-pill a,.v11-pill button{padding:9px 11px; font-size:12.5px}

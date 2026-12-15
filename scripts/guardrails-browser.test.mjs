@@ -402,6 +402,44 @@ for (const vp of VIEWPORTS) {
       await page.evaluate(() => document.getElementById("nepsisAmbientPanel").hidden));
     await page._ctx.close();
   }
+  // REGRESSION: Get-in-touch form must not lose the message (2026-12-15).
+  // The islands StaticPage re-render dropped the form listener, submit did
+  // a native GET reload and the message vanished. Submit must stay on the
+  // page, show the honest mailto status, and reason buttons set the topic.
+  {
+    const page = await newPage(vp);
+    await goto(page, "contact.html");
+    await page.waitForTimeout(900);
+    const reason = page.locator('.v11-reason[data-topic="Πρόβλημα / bug"]');
+    await reason.scrollIntoViewIfNeeded();
+    await reason.click();
+    await page.waitForTimeout(300);
+    check(`REGRESSION contact-reason-sets-topic [${vp.name}]`,
+      await page.evaluate(() => document.getElementById("v11Topic").value === "Πρόβλημα / bug"));
+    await page.fill("#v11Name", "Test User");
+    await page.fill("#v11Email", "test@example.com");
+    await page.fill("#v11Msg", "Guardrail contact test");
+    await page.click("#v11ContactForm button[type=submit]");
+    await page.waitForTimeout(700);
+    const st = await page.evaluate(() => {
+      const s = document.getElementById("v11ContactStatus");
+      const a = s && s.querySelector("a.v11-contact-again");
+      return {
+        url: location.href,
+        visible: !!(s && !s.hidden && (s.offsetWidth || s.offsetHeight)),
+        text: s ? s.textContent : "",
+        href: a ? a.getAttribute("href") : "",
+        msgKept: document.getElementById("v11Msg").value
+      };
+    });
+    check(`REGRESSION contact-submit-no-reload [${vp.name}]`,
+      !st.url.includes("message=") && st.msgKept === "Guardrail contact test", st.url);
+    check(`REGRESSION contact-status-honest-mailto [${vp.name}]`,
+      st.visible && /email/i.test(st.text) && st.href.startsWith("mailto:nepsis.corp@gmail.com")
+        && decodeURIComponent(st.href).includes("Guardrail contact test"),
+      JSON.stringify(st).slice(0, 240));
+    await page._ctx.close();
+  }
   // Coach chat panel (home, via menu)
   {
     const page = await newPage(vp);
