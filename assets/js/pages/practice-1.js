@@ -706,7 +706,7 @@
         document.body.style.paddingBottom = "calc(" + (tivPadOrig || "0px") + " + " + tivPadding + "px)";
         if (!padOwned) { padOwned = true; tivPadCount++; }
       }
-      window.scrollTo({ top: target, behavior: "auto" });
+      window.scrollTo({ top: target, behavior: "instant" }); // html has scroll-behavior:smooth; this must not animate
     };
     var padOwned = false;
     // The card keeps settling for a moment (picker hides, mini-timer chip,
