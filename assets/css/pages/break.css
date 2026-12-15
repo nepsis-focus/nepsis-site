@@ -158,3 +158,12 @@ body.wp--break .break-opt,body.wp--break .break-word,body.wp--break .break-cell{
 body.wp--break .break-tree{position:absolute;right:34px;bottom:0;width:118px;z-index:1;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));animation:break-sway 5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes break-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 @media(max-width:680px){body.wp--break .break-tree{width:76px;right:12px;opacity:.9}}
+
+/* Καμάρες Δύσκολο (7×7) σε κινητό: το global min-height:44px στα κουμπιά
+   + aspect-ratio:1 ανάγκαζε κάθε κελί ≥44px, άρα η τελευταία στήλη έβγαινε
+   έξω από το κουτάκι (Αλέξανδρος 2026-12-15). Μόνο αυτό το ταμπλό, μόνο
+   κινητό: κελιά χωρίς min-height, λίγο μικρότερο gap/padding, όλο μέσα. */
+@media(max-width:680px){
+  body.wp--break .break-board--arches-hard{gap:4px;padding:10px;box-sizing:border-box;width:100%}
+  body.wp--break .break-board--arches-hard .break-bcell{min-width:0;min-height:0}
+}

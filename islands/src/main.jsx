@@ -716,7 +716,20 @@ mount("nepsisDiaryRoot", <DiaryPage />);
 mount("coachReactRoot", <CoachPage />);
 mount("nepsisStudentsRoot", <StudentsPage />);
 
+// Clean URLs: Cloudflare Pages serves /break (308 from /break.html),
+// GitHub Pages serves /break.html. Normalize both to "break.html" or
+// every page check below silently misses on clean URLs and page scripts
+// never re-run after the StaticPage re-render (games dead, 2026-12-15).
+function currentPage() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  return page.endsWith(".html") ? page : `${page}.html`;
+}
+
 const STATIC_PAGE_SCRIPTS = {
+  // break.js builds the game cards and attaches their click handlers;
+  // without re-running it after the StaticPage re-render, the serialized
+  // cards look right but nothing is tappable (Αλέξανδρος, 2026-12-15).
+  "break.html": ["assets/js/pages/break.js"],
   "library.html": ["assets/js/pages/library-1.js"],
   "my-nepsis.html": ["assets/js/pages/my-nepsis-1.js"],
   "exams.html": ["assets/js/pages/exams-1.js"],
@@ -741,7 +754,7 @@ function mountRemainingStaticPages() {
     return;
   }
 
-  const page = location.pathname.split("/").pop() || "index.html";
+  const page = currentPage();
   if (page === "index.html" || page === "") return;
   const scripts = STATIC_PAGE_SCRIPTS[page] || [];
   scripts.forEach((src) => {
@@ -803,7 +816,7 @@ function AliveDeck() {
 }
 
 function mountAlive() {
-  const page = location.pathname.split("/").pop() || "index.html";
+  const page = currentPage();
   if (page === "library.html") {
     // StaticPage re-renders <main> first; wait until it settles, then mount.
     let tries = 0;
@@ -1036,7 +1049,7 @@ function CustomDial() {
 }
 
 function mountReactBits() {
-  const page = location.pathname.split("/").pop() || "index.html";
+  const page = currentPage();
   const insert = (id, anchor, position, component) => {
     if (!anchor || document.getElementById(id)) return false;
     const host = document.createElement("div");
