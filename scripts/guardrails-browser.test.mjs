@@ -509,10 +509,18 @@ for (const vp of VIEWPORTS) {
   // look right but have no click handlers. Tap every card for real.
   {
     const page = await newPage(vp);
-    await goto(page, "break.html");
+    // Clean URL regression (2026-12-15): Cloudflare Pages 308-redirects
+    // /break.html to /break, so real users land on /break. Serve the same
+    // file at the clean URL (local static server cannot) and tap there;
+    // testing only break.html missed dead games on the preview.
+    await page.route(`${base}/break`, async route => {
+      const resp = await route.fetch({ url: `${base}/break.html` });
+      await route.fulfill({ response: resp });
+    });
+    await goto(page, "break");
     await page.waitForTimeout(600);
     const cards = page.locator(".break-card");
-    check(`REGRESSION break-games-ten-cards [${vp.name}]`,
+    check(`REGRESSION break-clean-url-ten-cards [${vp.name}]`,
       await cards.count() === 10, `cards=${await cards.count()}`);
     await tap(page, '[data-difficulty="2"]', `[${vp.name}] tap break difficulty`);
     check(`REGRESSION break-difficulty-tappable [${vp.name}]`,
