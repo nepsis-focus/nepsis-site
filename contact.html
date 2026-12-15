@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/v11.css?v=19"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
+<link rel="stylesheet" href="assets/css/v11.css?v=21"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
@@ -48,8 +48,8 @@ if ("serviceWorker" in navigator) {
   <div>
     <span class="eyebrow" data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span>
     <h1>Get in <em>touch</em></h1>
-    <p class="lead" data-el="Γράψε μας τι χρειάζεσαι, τι δεν δούλεψε, ή τι θέλεις να δεις στο Nepsis. Το μήνυμα πάει κατευθείαν στο email μας."
-       data-en="Write to us about what you need, what did not work, or what you would like to see in Nepsis. Your message goes straight to our inbox.">Γράψε μας τι χρειάζεσαι, τι δεν δούλεψε, ή τι θέλεις να δεις στο Nepsis. Το μήνυμα πάει κατευθείαν στο email μας.</p>
+    <p class="lead" data-el="Γράψε μας τι χρειάζεσαι, τι δεν δούλεψε, ή τι θέλεις να δεις στο Nepsis. Διαλέγεις Gmail, Outlook ή την εφαρμογή email της συσκευής σου και το μήνυμα ανοίγει έτοιμο εκεί για αποστολή."
+       data-en="Write to us about what you need, what did not work, or what you would like to see in Nepsis. Choose Gmail, Outlook or your device email app and your message opens ready there to send.">Γράψε μας τι χρειάζεσαι, τι δεν δούλεψε, ή τι θέλεις να δεις στο Nepsis. Διαλέγεις Gmail, Outlook ή την εφαρμογή email της συσκευής σου και το μήνυμα ανοίγει έτοιμο εκεί για αποστολή.</p>
     <p class="lead"><a href="mailto:nepsis.corp@gmail.com">nepsis.corp@gmail.com</a></p>
     <p class="lead" data-el="Απαντάμε συνήθως μέσα σε 1–2 εργάσιμες μέρες. Χωρίς spam, χωρίς πίεση."
        data-en="We usually reply within 1–2 working days. No spam, no pressure.">Απαντάμε συνήθως μέσα σε 1–2 εργάσιμες μέρες. Χωρίς spam, χωρίς πίεση.</p>
@@ -76,6 +76,7 @@ if ("serviceWorker" in navigator) {
       <label><span data-el="Το μήνυμά σου" data-en="Your message">Το μήνυμά σου</span>
         <textarea id="v11Msg" name="message" rows="5" required></textarea></label>
       <button type="submit" data-el="Στείλε email" data-en="Send email">Στείλε email</button>
+      <div id="v11ContactStatus" class="v11-contact-status" role="status" hidden></div>
     </form>
   </div>
 </main>
@@ -86,6 +87,6 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/ambient-sounds.js" defer></script>
 <script src="assets/js/islands.js?v=22" defer></script>
-<script src="assets/js/v11.js?v=19" defer></script>
+<script src="assets/js/v11.js?v=21" defer></script>
 </body>
 </html>

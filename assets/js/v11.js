@@ -396,7 +396,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v117";
+    build.textContent = "Nepsis v119";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -579,27 +579,96 @@
     setInterval(renderTag, 3000);
   }
 
-  /* ---- contact form: reasons set the topic, mailto to our inbox ---- */
-  var form = document.getElementById("v11ContactForm");
-  if (form) {
-    document.querySelectorAll(".v11-reason[data-topic]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll(".v11-reason").forEach(function (x) { x.classList.remove("on"); });
-        b.classList.add("on");
-        var topic = document.getElementById("v11Topic");
-        if (topic) topic.value = b.dataset.topic;
-        form.scrollIntoView({ behavior: "smooth", block: "center" });
+  /* ---- contact form: reasons set the topic, mailto to our inbox ----
+     Delegated on document, NOT bound to the form element: the React
+     islands StaticPage re-render replaces <main> after this script runs,
+     which silently dropped the form listener — submit fell through to a
+     native GET reload and the message was lost (Αλέξανδρος, 2026-12-15).
+     Delegation survives the re-render. */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".v11-reason[data-topic]");
+    if (!b) return;
+    document.querySelectorAll(".v11-reason").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    var topic = document.getElementById("v11Topic");
+    if (topic) topic.value = b.dataset.topic;
+    var form = document.getElementById("v11ContactForm");
+    if (form) form.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "v11ContactForm") return;
+    e.preventDefault();
+    var name = document.getElementById("v11Name").value.trim();
+    var email = document.getElementById("v11Email").value.trim();
+    var topic = document.getElementById("v11Topic").value;
+    var msg = document.getElementById("v11Msg").value.trim();
+    var body = msg + "\n\n— " + name + " (" + email + ")";
+    var subject = "[Nepsis] " + topic;
+    var to = "nepsis.corp@gmail.com";
+    var enc = encodeURIComponent;
+    /* Chooser (Αλέξανδρος, 2026-12-15): visitor picks where to send —
+       Gmail, Outlook, or the mail app on their device (iPhone Mail etc).
+       Each opens compose there with to/subject/body ready; sending is
+       completed there, nothing is sent from this page. */
+    var links = [
+      { id: "gmail", label: t("Στείλε με Gmail", "Send with Gmail"),
+        sub: t("Ανοίγει το Gmail έτοιμο", "Opens Gmail ready to send"),
+        href: "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to) +
+          "&su=" + enc(subject) + "&body=" + enc(body), blank: true },
+      { id: "outlook", label: t("Στείλε με Outlook", "Send with Outlook"),
+        sub: t("Ανοίγει το Outlook έτοιμο", "Opens Outlook ready to send"),
+        href: "https://outlook.live.com/mail/0/deeplink/compose?to=" + enc(to) +
+          "&subject=" + enc(subject) + "&body=" + enc(body), blank: true },
+      { id: "app", label: t("Εφαρμογή email συσκευής", "Device email app"),
+        sub: t("iPhone Mail ή ό,τι έχεις συνδέσει", "iPhone Mail or whatever you use"),
+        href: "mailto:" + to + "?subject=" + enc(subject) + "&body=" + enc(body), blank: false }
+    ];
+    var status = document.getElementById("v11ContactStatus");
+    if (status) {
+      status.textContent = "";
+      var p = document.createElement("p");
+      p.className = "v11-contact-choose";
+      p.textContent = t(
+        "Διάλεξε από πού θα το στείλεις. Το μήνυμα ανοίγει έτοιμο εκεί — πάτα «Αποστολή» εκεί για να φύγει, από εδώ δεν στάλθηκε ακόμα.",
+        "Choose where to send it from. Your message opens ready there — press Send there to send it, it has not been sent from here yet.");
+      status.appendChild(p);
+      var icons = {
+        gmail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+        outlook: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+        app: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>'
+      };
+      links.forEach(function (l) {
+        var a = document.createElement("a");
+        a.href = l.href;
+        a.className = "v11-contact-choice v11-contact-choice--" + l.id;
+        a.dataset.choice = l.id;
+        if (l.blank) { a.target = "_blank"; a.rel = "noopener"; }
+        a.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[l.id] + "</svg>";
+        var tx = document.createElement("span");
+        var strong = document.createElement("strong"); strong.textContent = l.label;
+        var small = document.createElement("small"); small.textContent = l.sub;
+        tx.appendChild(strong); tx.appendChild(small);
+        a.appendChild(tx);
+        status.appendChild(a);
       });
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = document.getElementById("v11Name").value.trim();
-      var email = document.getElementById("v11Email").value.trim();
-      var topic = document.getElementById("v11Topic").value;
-      var msg = document.getElementById("v11Msg").value.trim();
-      location.href = "mailto:nepsis.corp@gmail.com?subject=" +
-        encodeURIComponent("[Nepsis] " + topic) + "&body=" +
-        encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
-    });
-  }
+      var copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "v11-contact-copy";
+      copy.textContent = t("Αντιγραφή μηνύματος", "Copy message");
+      copy.addEventListener("click", function () {
+        var done = function () { copy.textContent = t("Αντιγράφηκε ✓", "Copied ✓"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(body).then(done).catch(function () {});
+        }
+      });
+      status.appendChild(copy);
+      var alt = document.createElement("p");
+      alt.textContent = t(
+        "Αν δεν άνοιξε τίποτα, γράψε μας κατευθείαν στο nepsis.corp@gmail.com.",
+        "If nothing opened, write to us directly at nepsis.corp@gmail.com.");
+      status.appendChild(alt);
+      status.hidden = false;
+      status.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
 })();
