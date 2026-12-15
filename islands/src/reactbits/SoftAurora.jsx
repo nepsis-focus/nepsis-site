@@ -324,8 +324,12 @@ const SoftAurora = ({
     let flow = 0;
     let hue = 0;
     let opening = settingsRef.current.intro && !reduced && generation === 0 ? 0 : 1;
+    let openingStart = 0;
     let raf = 0;
     let last = 0;
+    let lastDraw = 0;
+    let scrolling = false;
+    let scrollTimer = 0;
     let visible = true;
     let pageVisible = document.visibilityState !== 'hidden';
     let lost = false;
@@ -336,7 +340,8 @@ const SoftAurora = ({
       const rect = container.getBoundingClientRect();
       const cssWidth = Math.max(1, rect.width);
       const cssHeight = Math.max(1, rect.height);
-      const ratio = clamp(0.35 + 0.04 * s.noiseFrequency * s.scale, 0.5, 1);
+      /* Nepsis fps: soft gradient needs no full res; cap pixels so 120Hz scroll stays smooth. */
+      const ratio = Math.min(clamp(0.35 + 0.04 * s.noiseFrequency * s.scale, 0.3, 0.5), Math.sqrt(60000 / Math.max(1, cssWidth * cssHeight)));
       const width = Math.max(1, Math.round(cssWidth * ratio));
       const height = Math.max(1, Math.round(cssHeight * ratio));
       if (canvas.width !== width || canvas.height !== height) {
@@ -354,6 +359,9 @@ const SoftAurora = ({
 
     const frame = now => {
       raf = 0;
+      /* Nepsis fps: aurora moves slowly (speed 0.12); 30fps draw frees frames for scroll. */
+      if ((now - lastDraw < 50 || scrolling) && opening >= 1 && pulses.length === 0) { raf = requestAnimationFrame(frame); return; }
+      lastDraw = now;
       if (resizePending) {
         resizePending = false;
         applyResize();
@@ -365,7 +373,7 @@ const SoftAurora = ({
       const pace = reduced ? 0.35 : 1;
       flow += dt * s.speed * pace;
       hue += dt * s.speed * s.colorSpeed * pace;
-      if (opening < 1) opening = Math.min(1, opening + dt / 2);
+      if (opening < 1) { if (!openingStart) openingStart = now; opening = Math.min(1, (now - openingStart) / 1200); }
 
       const tracking = s.mouse && pointer.inside;
       const follow = 1 - Math.exp(-dt / 0.325);
@@ -426,7 +434,8 @@ const SoftAurora = ({
         Math.abs(mouse.y - (tracking ? pointer.y : 0.5)) > 1e-4 ||
         Math.abs((tracking ? 1 : 0) - mouse.presence) > 1e-3 ||
         pulses.length > 0;
-      const busy = s.speed > 0 || opening < 1 || settling;
+      /* Nepsis fps: draw intro, then hold static frame; scroll/compositor stays free for 120Hz. */
+      const busy = opening < 1 || settling;
       if (busy && visible && pageVisible) raf = requestAnimationFrame(frame);
     };
 
@@ -508,6 +517,8 @@ const SoftAurora = ({
       wake();
     };
     document.addEventListener('visibilitychange', onVisibility);
+    const onScroll = () => { scrolling = true; clearTimeout(scrollTimer); scrollTimer = setTimeout(() => { scrolling = false; }, 160); };
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     resize();
     wake();
@@ -523,6 +534,8 @@ const SoftAurora = ({
       window.removeEventListener('pointercancel', onPointerUp);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(scrollTimer);
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
       if (!gl.isContextLost()) {

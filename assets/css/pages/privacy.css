@@ -137,7 +137,7 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 header.top, body > header, body > .wrap > header {
   position:sticky; top:0; z-index:50;
   background:rgba(255,248,238,.94);
-  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(58,36,24,.09);
 }
 .logo { letter-spacing:-.065em !important; font-weight:850 !important; }

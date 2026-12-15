@@ -8,6 +8,25 @@
   if (window.__nepsisV11) return;
   window.__nepsisV11 = true;
   document.body.classList.add("v11");
+  // Forced cache refresh (2026-12-15 dead-buttons report): devices stuck
+  // on an old service worker kept serving pre-fix JS/CSS where taps died,
+  // while preview (no old SW) worked. On every page: check for a SW
+  // update, and reload exactly once when a new SW takes control, so old
+  // devices unstick themselves without clearing site data manually.
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    var hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem("nepsis-sw-reloaded")) return;
+        sessionStorage.setItem("nepsis-sw-reloaded", "1");
+      } catch (_) {}
+      window.location.reload();
+    });
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (reg) reg.update().catch(function () {});
+    }).catch(function () {});
+  }
   // No-zoom rule (2026-12-13): block pinch/gesture zoom that shifts the
   // layout on mobile (iOS Safari ignores user-scalable=no). Single-finger
   // scrolling and tapping are untouched.
@@ -196,13 +215,18 @@
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
       if (a === currentPillItem) return; // already here: no artificial wait
+      if (pillNavigating) { e.preventDefault(); return; }
       e.preventDefault();
-      if (pillNavigating) return;
       pillNavigating = true;
-      pressPillItem(a);
+      // Navigation is scheduled FIRST and cannot be cancelled by the
+      // press animation: if anything in the animation throws (half-loaded
+      // or stale JS), the tap still goes where the user tapped. The flag
+      // also self-resets so a stuck navigation never kills later taps.
       var go = function () { location.href = a.href; };
       if (pillReducedMotion.matches) go();
       else setTimeout(go, 320);
+      setTimeout(function () { pillNavigating = false; }, 1500);
+      try { pressPillItem(a); } catch (_) {}
     });
   });
   window.addEventListener("resize", function () {
@@ -316,7 +340,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v103";
+    build.textContent = "Nepsis v104";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

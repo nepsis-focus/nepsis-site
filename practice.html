@@ -78,13 +78,13 @@ if ("serviceWorker" in navigator) {
   <link rel="stylesheet" href="assets/css/coach-chat.css">
 <link rel="stylesheet" href="assets/css/warm-pages.css">
 <link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
-<link rel="stylesheet" href="assets/css/islands.css?v=9">
+<link rel="stylesheet" href="assets/css/islands.css?v=10">
 <link rel="stylesheet" href="assets/css/polish.css">
 <link rel="stylesheet" href="assets/css/professional.css">
 <link rel="stylesheet" href="assets/css/calm-sage.css">
 <link rel="stylesheet" href="assets/css/voice-intention.css">
 <link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/v11.css?v=10"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
+<link rel="stylesheet" href="assets/css/v11.css?v=11"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
 <link rel="stylesheet" href="assets/css/newsletter-form.css?v=97">
 </head>
 <body class="practice-page wp wp--stages">
@@ -330,8 +330,9 @@ if ("serviceWorker" in navigator) {
         <span class="eyebrow" data-el="Προσαρμοσμένο στάδιο" data-en="Custom stage">Προσαρμοσμένο στάδιο</span>
         <h3 data-el="Το δικό μου" data-en="My own">Το δικό μου</h3>
         <p data-el="Διάλεξε τη διάρκεια συγκέντρωσης και τον ρυθμό των διαλειμμάτων σου." data-en="Choose your focus duration and break rhythm.">Διάλεξε τη διάρκεια συγκέντρωσης και τον ρυθμό των διαλειμμάτων σου.</p>
-        <label for="customMinutes" data-el="Διάρκεια συγκέντρωσης (5–720 λεπτά)" data-en="Focus duration (5–720 minutes)">Διάρκεια συγκέντρωσης (5–720 λεπτά)</label>
-        <div class="custom-stage-input-row"><input id="customMinutes" type="number" min="5" max="720" step="1" value="40" inputmode="numeric"><span data-el="λεπτά" data-en="minutes">λεπτά</span></div>
+        <!-- Only the circular dial sets custom time (Αλέξανδρος 2026-12-15:
+             no second/old timer). Hidden field keeps plan/start logic. -->
+        <input id="customMinutes" type="hidden" value="40">
         <div class="custom-stage-patterns" role="group" aria-label="Break pattern">
           <button type="button" class="pill active" data-custom-pattern="25" aria-pressed="true">25′ / 5′</button>
           <button type="button" class="pill" data-custom-pattern="50" aria-pressed="false">50′ / 10′</button>
@@ -561,9 +562,9 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/coach-chat.js" defer></script>
 
 <script src="assets/js/warm-pages.js" defer></script>
-<script src="assets/js/islands.js?v=12" defer></script>
+<script src="assets/js/islands.js?v=15" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/v11.js?v=8" defer></script>
+<script src="assets/js/v11.js?v=9" defer></script>
 <script src="assets/js/newsletter-form.js?v=97" defer></script>
 </body>
 </html>

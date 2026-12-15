@@ -1049,10 +1049,11 @@ function mountReactBits() {
   }
   if (page === "practice.html") {
     const grid = document.getElementById("stageGrid");
-    insert("rbStages", grid, "afterend", <RbStages />);
-    insert("rbFirstSession", document.getElementById("rbStages"), "afterend", <RbFirstSession />);
-    const customLabel = document.querySelector('label[for="customMinutes"]');
-    insert("customDial", customLabel, "beforebegin", <CustomDial />);
+    // No ScrollStack stage list: it duplicated the stage cards above
+    // (Αλέξανδρος 2026-12-15, nothing unnecessary). First-session guide stays.
+    insert("rbFirstSession", grid, "afterend", <RbFirstSession />);
+    const customPatterns = document.querySelector(".custom-stage-patterns");
+    insert("customDial", customPatterns, "beforebegin", <CustomDial />);
   }
   if (page === "library.html" || page === "premium.html") {
     let tries = 0;

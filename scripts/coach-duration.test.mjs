@@ -34,7 +34,7 @@ test("the alternative pattern uses 50-minute focus blocks and 10-minute breaks",
 });
 
 test("the Practice UI exposes the custom stage with the requested defaults", () => {
-  assert.match(practiceHtml,/id="customMinutes"[^>]*min="5"[^>]*max="720"[^>]*value="40"/);
+  assert.match(practiceHtml,/id="customMinutes" type="hidden" value="40"/);
   assert.match(practiceHtml,/data-custom-pattern="25"/);
   assert.match(practiceHtml,/data-custom-pattern="50"/);
   assert.match(practiceHtml,/id="customPlanPreview"/);

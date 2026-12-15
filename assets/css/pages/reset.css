@@ -2,7 +2,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;background:radial-gradient(ellipse at 50% 28%,#FCEBD7 0%,var(--bg) 58%);color:var(--fg);font-family: var(--ds-font-sans);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
-header{height:68px;border-bottom:1px solid var(--border);background:#FFF8EEEA;backdrop-filter:blur(12px)}
+header{height:68px;border-bottom:1px solid var(--border);background:#FFF8EEEA;backdrop-filter:blur(8px)}
 @media (max-width:767px){header{height:56px}}
 .top{height:100%;display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.25rem;font-weight:900}
@@ -55,7 +55,7 @@ button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
 header.top, body > header, body > .wrap > header {
   position:sticky; top:0; z-index:50;
   background:rgba(255,248,238,.94);
-  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(58,36,24,.09);
 }
 .logo { letter-spacing:-.065em !important; font-weight:850 !important; }
