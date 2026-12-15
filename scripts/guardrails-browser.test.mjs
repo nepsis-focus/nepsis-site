@@ -626,6 +626,48 @@ for (const vp of VIEWPORTS) {
   }
 }
 
+/* Responsive system (Αλέξανδρος 2026-12-15): phone and desktop adapt
+   separately. Header one row on phone, no blank band over the cap,
+   page heights cannot silently balloon again, zero overflow. */
+for (const vp of VIEWPORTS) {
+  for (const path of PAGES) {
+    const page = await newPage(vp);
+    await goto(page, path);
+    const d = await page.evaluate(() => {
+      const rects = [];
+      for (const e of document.querySelectorAll("body *")) {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (s.display === "none" || s.visibility === "hidden" || !r.width || !r.height) continue;
+        const txt = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+          || /^(IMG|SVG|BUTTON|A|INPUT|SELECT|TEXTAREA|CANVAS|VIDEO)$/.test(e.tagName);
+        if (txt) rects.push([r.top + scrollY, r.bottom + scrollY]);
+      }
+      rects.sort((a, b) => a[0] - b[0]);
+      let maxGap = 0, curEnd = 0;
+      for (const [t, b] of rects) {
+        if (t > curEnd && curEnd > 0) maxGap = Math.max(maxGap, t - curEnd);
+        curEnd = Math.max(curEnd, b);
+      }
+      const header = document.querySelector("body > header, header.site-header, header.top, header.page-head");
+      return {
+        h: Math.round(document.documentElement.scrollHeight),
+        maxGap: Math.round(maxGap),
+        headerH: header ? Math.round(header.getBoundingClientRect().height) : 0,
+        overflow: document.documentElement.scrollWidth - innerWidth
+      };
+    });
+    const gapCap = vp.name === "mobile" ? 200 : 250;
+    check(`responsive-blank-band [${vp.name}] ${path}`, d.maxGap <= gapCap, `gap ${d.maxGap}px > ${gapCap}`);
+    check(`responsive-no-overflow [${vp.name}] ${path}`, d.overflow <= 2, `overflow ${d.overflow}px`);
+    if (vp.name === "mobile" && d.headerH)
+      check(`responsive-header-one-row [mobile] ${path}`, d.headerH <= 72, `header ${d.headerH}px`);
+    const caps = { "practice.html": 7300, "my-nepsis.html": 11200, "library.html": 3400, "premium.html": 6000 };
+    if (vp.name === "mobile" && caps[path])
+      check(`responsive-page-height [mobile] ${path}`, d.h <= caps[path], `height ${d.h}px > ${caps[path]}`);
+    await page._ctx.close();
+  }
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);
