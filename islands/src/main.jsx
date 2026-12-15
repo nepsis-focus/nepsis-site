@@ -5,6 +5,7 @@ import DiaryPage from "./DiaryPage.jsx";
 import StaticPage from "./StaticPage.jsx";
 import StudentsPage from "./StudentsPage.jsx";
 import Dial from "./Dial.jsx";
+import SetTimer from "./components/SetTimer.tsx";
 import TrueFocus from "./reactbits/TrueFocus.jsx";
 import BlurText from "./reactbits/BlurText.jsx";
 import CountUp from "./reactbits/CountUp.jsx";
@@ -709,6 +710,7 @@ function mount(id, component) {
 
 mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
+mount("nepsisMiniTimer", <SetTimer />);
 mount("nepsisDiaryRoot", <DiaryPage />);
 mount("coachReactRoot", <CoachPage />);
 mount("nepsisStudentsRoot", <StudentsPage />);
@@ -732,6 +734,7 @@ function mountRemainingStaticPages() {
     document.getElementById("nepsisHomeIsland") ||
     document.getElementById("nepsisPracticeIsland") ||
     document.getElementById("nepsisStagePicker") ||
+    document.getElementById("nepsisMiniTimer") ||
     document.getElementById("nepsisStudentsRoot") ||
     document.getElementById("nepsisCardRoot")
   ) {
