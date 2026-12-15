@@ -577,6 +577,34 @@ for (const vp of VIEWPORTS) {
         document.querySelectorAll(".break-card").length === 10));
     await page._ctx.close();
   }
+  // Library article folder (2026-12-15): v11.js inserted the folder
+  // before the React StaticPage re-render replaced <main>, so it vanished
+  // (or survived serialized without its listener) and the article grid
+  // stayed display:none with no way to open it. Clean URL, real tap.
+  {
+    const page = await newPage(vp);
+    await page.route(`${base}/library`, async route => {
+      const resp = await route.fetch({ url: `${base}/library.html` });
+      await route.fulfill({ response: resp });
+    });
+    await goto(page, "library");
+    await page.waitForTimeout(900);
+    check(`REGRESSION library-folder-exists [${vp.name}]`,
+      await page.locator(".v11-folder").count() === 1);
+    await tap(page, ".v11-folder", `[${vp.name}] tap library folder`);
+    await page.waitForTimeout(500);
+    const lib = await page.evaluate(() => ({
+      open: document.getElementById("cards").classList.contains("v11-open"),
+      visible: [...document.querySelectorAll("article.card[data-save-id]")]
+        .filter(c => { const r = c.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !c.hidden; }).length,
+      saveBtns: document.querySelectorAll(".save-article").length,
+      whop: document.querySelectorAll(".whop-upsell").length
+    }));
+    check(`REGRESSION library-folder-opens-cards [${vp.name}]`,
+      lib.open && lib.visible === 13 && lib.saveBtns === 13 && lib.whop === 1,
+      JSON.stringify(lib));
+    await page._ctx.close();
+  }
   // Account / sign-in modal (my-nepsis)
   {
     const page = await newPage(vp);
@@ -594,6 +622,48 @@ for (const vp of VIEWPORTS) {
           modal.l >= 0 && modal.r <= modal.vw && modal.b <= modal.vh + 1, JSON.stringify(modal));
       }
     }
+    await page._ctx.close();
+  }
+}
+
+/* Responsive system (Αλέξανδρος 2026-12-15): phone and desktop adapt
+   separately. Header one row on phone, no blank band over the cap,
+   page heights cannot silently balloon again, zero overflow. */
+for (const vp of VIEWPORTS) {
+  for (const path of PAGES) {
+    const page = await newPage(vp);
+    await goto(page, path);
+    const d = await page.evaluate(() => {
+      const rects = [];
+      for (const e of document.querySelectorAll("body *")) {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (s.display === "none" || s.visibility === "hidden" || !r.width || !r.height) continue;
+        const txt = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+          || /^(IMG|SVG|BUTTON|A|INPUT|SELECT|TEXTAREA|CANVAS|VIDEO)$/.test(e.tagName);
+        if (txt) rects.push([r.top + scrollY, r.bottom + scrollY]);
+      }
+      rects.sort((a, b) => a[0] - b[0]);
+      let maxGap = 0, curEnd = 0;
+      for (const [t, b] of rects) {
+        if (t > curEnd && curEnd > 0) maxGap = Math.max(maxGap, t - curEnd);
+        curEnd = Math.max(curEnd, b);
+      }
+      const header = document.querySelector("body > header, header.site-header, header.top, header.page-head");
+      return {
+        h: Math.round(document.documentElement.scrollHeight),
+        maxGap: Math.round(maxGap),
+        headerH: header ? Math.round(header.getBoundingClientRect().height) : 0,
+        overflow: document.documentElement.scrollWidth - innerWidth
+      };
+    });
+    const gapCap = vp.name === "mobile" ? 200 : 250;
+    check(`responsive-blank-band [${vp.name}] ${path}`, d.maxGap <= gapCap, `gap ${d.maxGap}px > ${gapCap}`);
+    check(`responsive-no-overflow [${vp.name}] ${path}`, d.overflow <= 2, `overflow ${d.overflow}px`);
+    if (vp.name === "mobile" && d.headerH)
+      check(`responsive-header-one-row [mobile] ${path}`, d.headerH <= 72, `header ${d.headerH}px`);
+    const caps = { "practice.html": 7300, "my-nepsis.html": 11200, "library.html": 3400, "premium.html": 6000 };
+    if (vp.name === "mobile" && caps[path])
+      check(`responsive-page-height [mobile] ${path}`, d.h <= caps[path], `height ${d.h}px > ${caps[path]}`);
     await page._ctx.close();
   }
 }

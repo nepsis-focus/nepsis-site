@@ -36,7 +36,7 @@ assert.match(students, /partialPerDay/);
 // 11. Dial exposes aria-valuemax.
 assert.match(dial, /aria-valuemax=\{max\}/);
 // Cache bumped so phones get the fix.
-assert.match(sw, /nepsis-v114/);
+assert.match(sw, /nepsis-v118/);
 
 console.log("students-review-fixes: all assertions passed");
 
