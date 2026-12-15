@@ -503,6 +503,80 @@ for (const vp of VIEWPORTS) {
       }));
     await page._ctx.close();
   }
+  // Break games (Αλέξανδρος 2026-12-15: «τα παιχνίδια γιατί δεν παίζουν;»
+  // on phone AND desktop). The islands shell re-renders <main> from
+  // serialized markup; if break.js is not re-run afterwards the ten cards
+  // look right but have no click handlers. Tap every card for real.
+  {
+    const page = await newPage(vp);
+    // Clean URL regression (2026-12-15): Cloudflare Pages 308-redirects
+    // /break.html to /break, so real users land on /break. Serve the same
+    // file at the clean URL (local static server cannot) and tap there;
+    // testing only break.html missed dead games on the preview.
+    await page.route(`${base}/break`, async route => {
+      const resp = await route.fetch({ url: `${base}/break.html` });
+      await route.fulfill({ response: resp });
+    });
+    await goto(page, "break");
+    await page.waitForTimeout(600);
+    const cards = page.locator(".break-card");
+    check(`REGRESSION break-clean-url-ten-cards [${vp.name}]`,
+      await cards.count() === 10, `cards=${await cards.count()}`);
+    await tap(page, '[data-difficulty="2"]', `[${vp.name}] tap break difficulty`);
+    check(`REGRESSION break-difficulty-tappable [${vp.name}]`,
+      await page.evaluate(() =>
+        document.querySelector('[data-difficulty="2"]').classList.contains("on")));
+    const started = [];
+    for (let i = 0; i < 10; i += 1) {
+      await cards.nth(i).scrollIntoViewIfNeeded().catch(() => {});
+      await cards.nth(i).click({ timeout: 6000 }).catch(() => {});
+      await page.waitForTimeout(350);
+      started.push(await page.evaluate(() => {
+        const stage = document.getElementById("breakStage");
+        const play = document.getElementById("breakPlay");
+        return !stage.hidden && play.children.length > 0 &&
+          document.getElementById("breakTitle").textContent.trim().length > 0;
+      }));
+      await tap(page, "#breakBack", `[${vp.name}] tap break back ${i}`);
+      await page.waitForTimeout(250);
+    }
+    check(`REGRESSION break-games-all-start [${vp.name}]`,
+      started.every(Boolean), started.map((s, i) => `${i}:${s}`).join(" "));
+    // Καμάρες Δύσκολο 7×7 (Αλέξανδρος 2026-12-15: «στο δύσκολο οι καμάρες
+    // δεν είναι μέσα στο κουτάκι, είναι λίγο έξω»): global button
+    // min-height:44px + aspect-ratio:1 forced cells ≥44px, last column
+    // overflowed the stage card on mobile. Board + every cell must stay
+    // inside the stage card and the viewport, difficulty still hard here.
+    await cards.nth(5).scrollIntoViewIfNeeded().catch(() => {});
+    await cards.nth(5).click({ timeout: 6000 }).catch(() => {});
+    await page.waitForTimeout(450);
+    const archesFit = await page.evaluate(() => {
+      const stage = document.getElementById("breakStage").getBoundingClientRect();
+      const board = document.querySelector(".break-board--arches");
+      if (!board) return { ok: false, why: "no board" };
+      const b = board.getBoundingClientRect();
+      const cells = [...board.querySelectorAll(".break-bcell")];
+      const maxR = Math.max(...cells.map(c => c.getBoundingClientRect().right));
+      const minL = Math.min(...cells.map(c => c.getBoundingClientRect().left));
+      return {
+        ok: cells.length === 49 && b.left >= stage.left - 1 && b.right <= stage.right + 1 &&
+          minL >= stage.left - 1 && maxR <= stage.right + 1 && maxR <= innerWidth + 1,
+        cells: cells.length, boardL: Math.round(b.left), boardR: Math.round(b.right),
+        cellMinL: Math.round(minL), cellMaxR: Math.round(maxR),
+        stageL: Math.round(stage.left), stageR: Math.round(stage.right), vw: innerWidth
+      };
+    });
+    check(`REGRESSION break-arches-hard-fits-stage [${vp.name}]`,
+      archesFit.ok, JSON.stringify(archesFit));
+    await tap(page, "#breakBack", `[${vp.name}] tap break back arches-hard`);
+    await page.waitForTimeout(250);
+    check(`REGRESSION break-back-returns [${vp.name}]`,
+      await page.evaluate(() =>
+        !document.getElementById("breakHome").hidden &&
+        document.getElementById("breakStage").hidden &&
+        document.querySelectorAll(".break-card").length === 10));
+    await page._ctx.close();
+  }
   // Account / sign-in modal (my-nepsis)
   {
     const page = await newPage(vp);

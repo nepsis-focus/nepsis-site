@@ -60,6 +60,10 @@
   try { levels = JSON.parse(localStorage.getItem("nepsis-break-levels") || "{}") || {}; } catch (_) { levels = {}; }
   const levelOf = (game) => Math.max(1, Number(levels[game[4]]) || 1);
 
+  // The React islands shell re-renders <main> from serialized markup and
+  // re-runs this script; clear any serialized cards first so re-running
+  // rebuilds exactly ten live, tappable cards instead of duplicating them.
+  menu.replaceChildren();
   games.forEach((game, index) => {
     const card = document.createElement("button");
     card.type = "button";
@@ -443,7 +447,7 @@
     const state = Array(n * n).fill(0); // 0 empty, 1 arch, 2 x
     msg.textContent = L("Βάλε μία καμάρα σε κάθε σειρά, στήλη και χρωματιστή περιοχή. Καμία να μην αγγίζει άλλη. Πάτα ξανά για ×.",
       "Place one arch in every row, column and colored region. No two may touch. Tap again for ×.");
-    const grid = boardGrid(n, "break-board--arches");
+    const grid = boardGrid(n, "break-board--arches" + (difficulty === 2 ? " break-board--arches-hard" : ""));
     const cells = [];
     function check() {
       const placed = state.map((v, i) => v === 1 ? i : -1).filter((i) => i >= 0);
