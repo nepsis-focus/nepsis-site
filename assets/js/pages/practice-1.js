@@ -668,6 +668,9 @@
       // Prefer showing the time; centre the block in the free area if it fits.
       var free = bottomLimit - topLimit, block = b - t;
       var delta = block <= free ? t - (topLimit + (free - block) / 2) : t - topLimit;
+      // After «Τέλος συνεδρίας» on very small screens (320x640) the note and
+      // Start matter more than the top of the ring: keep the note's end visible.
+      if (block > free && last === note && !card.classList.contains("is-running")) delta = b - bottomLimit;
       window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
     };
     // The card keeps settling for a moment (picker hides, mini-timer chip,
