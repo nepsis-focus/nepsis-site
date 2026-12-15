@@ -61,5 +61,20 @@
   const suggested=cards.find(card=>card.dataset.saveId===suggestedId);
   if(suggested){openCards();suggested.classList.add('coach-library-highlight');setTimeout(()=>suggested.scrollIntoView({behavior:'smooth',block:'center'}),120);}
  }
+ // Language switch reloads the page with ?lang= (i18n.js). Carry the open
+ // folder, active filter and search across that reload (2026-12-15 QA: the
+ // folder closed and the filter went back to «Όλα»). Saved on pagehide,
+ // restored only on a ?lang= load of the same page within a few seconds.
+ const CARRY_KEY='nepsis-library-carry';
+ window.addEventListener('pagehide',()=>{try{sessionStorage.setItem(CARRY_KEY,JSON.stringify({path:location.pathname,open:!!(cardsGrid&&cardsGrid.classList.contains('v11-open')),active:active,q:search.value||'',at:Date.now()}));}catch(e){}});
+ try{
+  const carry=JSON.parse(sessionStorage.getItem(CARRY_KEY)||'null');
+  if(carry&&new URLSearchParams(location.search).has('lang')&&carry.path===location.pathname&&Date.now()-carry.at<15000){
+   const btn=typeof carry.active==='string'?[...document.querySelectorAll('[data-filter]')].find(b=>b.dataset.filter===carry.active):null;
+   if(btn){active=carry.active;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));}
+   if(typeof carry.q==='string'&&carry.q)search.value=carry.q.slice(0,200);
+   if(carry.open)openCards();
+  }
+ }catch(e){}
  filter();
 })();
