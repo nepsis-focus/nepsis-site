@@ -396,7 +396,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v118";
+    build.textContent = "Nepsis v119";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -603,24 +603,54 @@
     var topic = document.getElementById("v11Topic").value;
     var msg = document.getElementById("v11Msg").value.trim();
     var body = msg + "\n\n— " + name + " (" + email + ")";
-    var mailto = "mailto:nepsis.corp@gmail.com?subject=" +
-      encodeURIComponent("[Nepsis] " + topic) + "&body=" + encodeURIComponent(body);
-    /* mailto only OPENS the visitor's mail app with the message ready;
-       nothing is sent until they press Send there. Say so plainly and
-       leave a fallback, instead of pretending the site sent it. */
+    var subject = "[Nepsis] " + topic;
+    var to = "nepsis.corp@gmail.com";
+    var enc = encodeURIComponent;
+    /* Chooser (Αλέξανδρος, 2026-12-15): visitor picks where to send —
+       Gmail, Outlook, or the mail app on their device (iPhone Mail etc).
+       Each opens compose there with to/subject/body ready; sending is
+       completed there, nothing is sent from this page. */
+    var links = [
+      { id: "gmail", label: t("Στείλε με Gmail", "Send with Gmail"),
+        sub: t("Ανοίγει το Gmail έτοιμο", "Opens Gmail ready to send"),
+        href: "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to) +
+          "&su=" + enc(subject) + "&body=" + enc(body), blank: true },
+      { id: "outlook", label: t("Στείλε με Outlook", "Send with Outlook"),
+        sub: t("Ανοίγει το Outlook έτοιμο", "Opens Outlook ready to send"),
+        href: "https://outlook.live.com/mail/0/deeplink/compose?to=" + enc(to) +
+          "&subject=" + enc(subject) + "&body=" + enc(body), blank: true },
+      { id: "app", label: t("Εφαρμογή email συσκευής", "Device email app"),
+        sub: t("iPhone Mail ή ό,τι έχεις συνδέσει", "iPhone Mail or whatever you use"),
+        href: "mailto:" + to + "?subject=" + enc(subject) + "&body=" + enc(body), blank: false }
+    ];
     var status = document.getElementById("v11ContactStatus");
     if (status) {
       status.textContent = "";
       var p = document.createElement("p");
+      p.className = "v11-contact-choose";
       p.textContent = t(
-        "Το μήνυμά σου άνοιξε έτοιμο στην εφαρμογή email σου. Πάτα «Αποστολή» εκεί για να φύγει — από εδώ δεν στάλθηκε ακόμα.",
-        "Your message opened ready in your email app. Press Send there to send it — it has not been sent from here yet.");
+        "Διάλεξε από πού θα το στείλεις. Το μήνυμα ανοίγει έτοιμο εκεί — πάτα «Αποστολή» εκεί για να φύγει, από εδώ δεν στάλθηκε ακόμα.",
+        "Choose where to send it from. Your message opens ready there — press Send there to send it, it has not been sent from here yet.");
       status.appendChild(p);
-      var again = document.createElement("a");
-      again.href = mailto;
-      again.className = "v11-contact-again";
-      again.textContent = t("Άνοιξε ξανά το email", "Open the email again");
-      status.appendChild(again);
+      var icons = {
+        gmail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+        outlook: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+        app: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>'
+      };
+      links.forEach(function (l) {
+        var a = document.createElement("a");
+        a.href = l.href;
+        a.className = "v11-contact-choice v11-contact-choice--" + l.id;
+        a.dataset.choice = l.id;
+        if (l.blank) { a.target = "_blank"; a.rel = "noopener"; }
+        a.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[l.id] + "</svg>";
+        var tx = document.createElement("span");
+        var strong = document.createElement("strong"); strong.textContent = l.label;
+        var small = document.createElement("small"); small.textContent = l.sub;
+        tx.appendChild(strong); tx.appendChild(small);
+        a.appendChild(tx);
+        status.appendChild(a);
+      });
       var copy = document.createElement("button");
       copy.type = "button";
       copy.className = "v11-contact-copy";
@@ -640,6 +670,5 @@
       status.hidden = false;
       status.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    location.href = mailto;
   });
 })();
