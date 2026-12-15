@@ -369,7 +369,7 @@ for (const vp of VIEWPORTS) {
       grouped.sections[3].title === "Nepsis+",
       wantSections);
     const wantHrefs = ["practice.html", "coach.html", "reset.html", "break.html",
-      "my-nepsis.html", "diary.html", "card.html", "students.html", "exams.html",
+      "my-nepsis.html", "diary.html", "card.html", "my-nepsis.html#studentPortal", "exams.html",
       "library.html", "how.html", "research.html", "faq.html", "community.html",
       "premium.html", "desktop.html", "contact.html", "privacy.html", "terms.html"];
     check(`REGRESSION menu-grouped-all-links-present [${vp.name}]`,
