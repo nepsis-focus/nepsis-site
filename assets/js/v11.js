@@ -396,7 +396,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v119";
+    build.textContent = "Nepsis v120";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -611,64 +611,132 @@
        Each opens compose there with to/subject/body ready; sending is
        completed there, nothing is sent from this page. */
     var links = [
-      { id: "gmail", label: t("Στείλε με Gmail", "Send with Gmail"),
+      { id: "gmail", label: t("Gmail", "Gmail"),
         sub: t("Ανοίγει το Gmail έτοιμο", "Opens Gmail ready to send"),
         href: "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(to) +
           "&su=" + enc(subject) + "&body=" + enc(body), blank: true },
-      { id: "outlook", label: t("Στείλε με Outlook", "Send with Outlook"),
+      { id: "outlook", label: t("Outlook", "Outlook"),
         sub: t("Ανοίγει το Outlook έτοιμο", "Opens Outlook ready to send"),
         href: "https://outlook.live.com/mail/0/deeplink/compose?to=" + enc(to) +
           "&subject=" + enc(subject) + "&body=" + enc(body), blank: true },
-      { id: "app", label: t("Εφαρμογή email συσκευής", "Device email app"),
+      { id: "app", label: t("Εφαρμογή email", "Email app"),
         sub: t("iPhone Mail ή ό,τι έχεις συνδέσει", "iPhone Mail or whatever you use"),
         href: "mailto:" + to + "?subject=" + enc(subject) + "&body=" + enc(body), blank: false }
     ];
+    /* One button opens a sheet/window to choose where to send, like
+       everywhere (Αλέξανδρος, 2026-12-15): bottom sheet on mobile,
+       centred window on desktop. Appended to <body>, outside the
+       islands re-rendered <main>. */
+    var old = document.querySelector(".v11-send-overlay");
+    if (old) old.remove();
     var status = document.getElementById("v11ContactStatus");
-    if (status) {
-      status.textContent = "";
-      var p = document.createElement("p");
-      p.className = "v11-contact-choose";
-      p.textContent = t(
-        "Διάλεξε από πού θα το στείλεις. Το μήνυμα ανοίγει έτοιμο εκεί — πάτα «Αποστολή» εκεί για να φύγει, από εδώ δεν στάλθηκε ακόμα.",
-        "Choose where to send it from. Your message opens ready there — press Send there to send it, it has not been sent from here yet.");
-      status.appendChild(p);
-      var icons = {
-        gmail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-        outlook: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
-        app: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>'
-      };
-      links.forEach(function (l) {
-        var a = document.createElement("a");
-        a.href = l.href;
-        a.className = "v11-contact-choice v11-contact-choice--" + l.id;
-        a.dataset.choice = l.id;
-        if (l.blank) { a.target = "_blank"; a.rel = "noopener"; }
-        a.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[l.id] + "</svg>";
-        var tx = document.createElement("span");
-        var strong = document.createElement("strong"); strong.textContent = l.label;
-        var small = document.createElement("small"); small.textContent = l.sub;
-        tx.appendChild(strong); tx.appendChild(small);
-        a.appendChild(tx);
-        status.appendChild(a);
-      });
-      var copy = document.createElement("button");
-      copy.type = "button";
-      copy.className = "v11-contact-copy";
-      copy.textContent = t("Αντιγραφή μηνύματος", "Copy message");
-      copy.addEventListener("click", function () {
-        var done = function () { copy.textContent = t("Αντιγράφηκε ✓", "Copied ✓"); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(body).then(done).catch(function () {});
-        }
-      });
-      status.appendChild(copy);
-      var alt = document.createElement("p");
-      alt.textContent = t(
-        "Αν δεν άνοιξε τίποτα, γράψε μας κατευθείαν στο nepsis.corp@gmail.com.",
-        "If nothing opened, write to us directly at nepsis.corp@gmail.com.");
-      status.appendChild(alt);
-      status.hidden = false;
-      status.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (status) status.hidden = true;
+    var submitBtn = e.target.querySelector("button[type=submit]");
+    var prevOverflow = document.body.style.overflow;
+    var overlay = document.createElement("div");
+    overlay.className = "v11-send-overlay";
+    var sheet = document.createElement("div");
+    sheet.className = "v11-send-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-labelledby", "v11SendTitle");
+    var handle = document.createElement("span");
+    handle.className = "v11-send-handle"; handle.setAttribute("aria-hidden", "true");
+    sheet.appendChild(handle);
+    var head = document.createElement("div"); head.className = "v11-send-head";
+    var title = document.createElement("h2"); title.id = "v11SendTitle";
+    title.textContent = t("Στείλε με", "Send with");
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button"; closeBtn.className = "v11-send-close";
+    closeBtn.setAttribute("aria-label", t("Κλείσιμο", "Close"));
+    closeBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+    head.appendChild(title); head.appendChild(closeBtn); sheet.appendChild(head);
+    var sub = document.createElement("p"); sub.className = "v11-send-sub";
+    sub.textContent = t(
+      "Το μήνυμά σου ανοίγει έτοιμο εκεί — πάτα «Αποστολή» εκεί για να φύγει.",
+      "Your message opens ready there — press Send there to send it.");
+    sheet.appendChild(sub);
+    var icons = {
+      gmail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+      outlook: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+      app: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+      copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+      chevron: '<path d="m9 18 6-6-6-6"/>'
+    };
+    function svg(paths, size) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size +
+        '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
     }
+    function row(icon, label, subText) {
+      var tx = document.createElement("span"); tx.className = "v11-send-row-text";
+      var strong = document.createElement("strong"); strong.textContent = label;
+      var small = document.createElement("small"); small.textContent = subText;
+      tx.appendChild(strong); tx.appendChild(small);
+      var ic = document.createElement("span"); ic.className = "v11-send-row-icon";
+      ic.innerHTML = svg(icons[icon], 22);
+      var chev = document.createElement("span"); chev.className = "v11-send-row-chevron";
+      chev.innerHTML = svg(icons.chevron, 20);
+      return [ic, tx, chev];
+    }
+    links.forEach(function (l) {
+      var a = document.createElement("a");
+      a.href = l.href;
+      a.className = "v11-contact-choice v11-contact-choice--" + l.id;
+      a.dataset.choice = l.id;
+      if (l.blank) { a.target = "_blank"; a.rel = "noopener"; }
+      row(l.id, l.label, l.sub).forEach(function (n) { a.appendChild(n); });
+      sheet.appendChild(a);
+    });
+    var copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "v11-contact-choice v11-contact-copy";
+    row("copy", t("Αντιγραφή μηνύματος", "Copy message"),
+        t("Επικόλλησέ το όπου θες", "Paste it anywhere"))
+      .forEach(function (n) { copy.appendChild(n); });
+    copy.addEventListener("click", function () {
+      var done = function () {
+        copy.querySelector("strong").textContent = t("Αντιγράφηκε", "Copied");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(body).then(done).catch(function () {});
+      }
+    });
+    sheet.appendChild(copy);
+    var cancel = document.createElement("button");
+    cancel.type = "button"; cancel.className = "v11-send-cancel";
+    cancel.textContent = t("Ακύρωση", "Cancel");
+    sheet.appendChild(cancel);
+    overlay.appendChild(sheet);
+    document.body.appendChild(overlay);
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("v11-send-open");
+    function closeSheet() {
+      overlay.classList.add("is-closing");
+      document.removeEventListener("keydown", onKey, true);
+      setTimeout(function () {
+        overlay.remove();
+        document.body.style.overflow = prevOverflow;
+        document.body.classList.remove("v11-send-open");
+        if (submitBtn) submitBtn.focus();
+      }, 180);
+    }
+    function onKey(ev) {
+      if (ev.key === "Escape") { ev.preventDefault(); closeSheet(); return; }
+      if (ev.key !== "Tab") return;
+      var f = sheet.querySelectorAll("a[href], button:not([disabled])");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+    closeBtn.addEventListener("click", closeSheet);
+    cancel.addEventListener("click", closeSheet);
+    overlay.addEventListener("click", function (ev) { if (ev.target === overlay) closeSheet(); });
+    document.addEventListener("keydown", onKey, true);
+    requestAnimationFrame(function () {
+      overlay.classList.add("is-open");
+      var firstChoice = sheet.querySelector("a[data-choice=gmail]");
+      if (firstChoice) firstChoice.focus();
+    });
   });
 })();
