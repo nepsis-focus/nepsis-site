@@ -692,3 +692,10 @@ body.v11>.v11-pill{pointer-events:auto}
 /* Scroll performance (2026-12-14): lighter blur on fixed chrome. */
 body.v11>.v11-pill{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 body.v11 .site-header{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* Top-left BottomNavBar replaces old bottom pill (2026-12-15) */
+.v11-pill{display:none!important}
+body.zen-active .nepsis-top-nav,body.vi-open .nepsis-top-nav,body:has(.acc-modal.open) .nepsis-top-nav{display:none!important}
+.nepsis-top-nav{z-index:1005!important}
+#nepsisTopNav{position:fixed;inset:0;z-index:1005;pointer-events:none}
+#nepsisTopNav .nepsis-top-nav{pointer-events:auto}
