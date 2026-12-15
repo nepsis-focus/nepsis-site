@@ -542,6 +542,34 @@ for (const vp of VIEWPORTS) {
     }
     check(`REGRESSION break-games-all-start [${vp.name}]`,
       started.every(Boolean), started.map((s, i) => `${i}:${s}`).join(" "));
+    // Καμάρες Δύσκολο 7×7 (Αλέξανδρος 2026-12-15: «στο δύσκολο οι καμάρες
+    // δεν είναι μέσα στο κουτάκι, είναι λίγο έξω»): global button
+    // min-height:44px + aspect-ratio:1 forced cells ≥44px, last column
+    // overflowed the stage card on mobile. Board + every cell must stay
+    // inside the stage card and the viewport, difficulty still hard here.
+    await cards.nth(5).scrollIntoViewIfNeeded().catch(() => {});
+    await cards.nth(5).click({ timeout: 6000 }).catch(() => {});
+    await page.waitForTimeout(450);
+    const archesFit = await page.evaluate(() => {
+      const stage = document.getElementById("breakStage").getBoundingClientRect();
+      const board = document.querySelector(".break-board--arches");
+      if (!board) return { ok: false, why: "no board" };
+      const b = board.getBoundingClientRect();
+      const cells = [...board.querySelectorAll(".break-bcell")];
+      const maxR = Math.max(...cells.map(c => c.getBoundingClientRect().right));
+      const minL = Math.min(...cells.map(c => c.getBoundingClientRect().left));
+      return {
+        ok: cells.length === 49 && b.left >= stage.left - 1 && b.right <= stage.right + 1 &&
+          minL >= stage.left - 1 && maxR <= stage.right + 1 && maxR <= innerWidth + 1,
+        cells: cells.length, boardL: Math.round(b.left), boardR: Math.round(b.right),
+        cellMinL: Math.round(minL), cellMaxR: Math.round(maxR),
+        stageL: Math.round(stage.left), stageR: Math.round(stage.right), vw: innerWidth
+      };
+    });
+    check(`REGRESSION break-arches-hard-fits-stage [${vp.name}]`,
+      archesFit.ok, JSON.stringify(archesFit));
+    await tap(page, "#breakBack", `[${vp.name}] tap break back arches-hard`);
+    await page.waitForTimeout(250);
     check(`REGRESSION break-back-returns [${vp.name}]`,
       await page.evaluate(() =>
         !document.getElementById("breakHome").hidden &&
