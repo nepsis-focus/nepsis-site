@@ -43,7 +43,7 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v104");
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v110");
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
@@ -114,9 +114,7 @@ try {
   await input.fill(intention);
   await stage.locator("[data-start]").click();
 
-  const prep = page.locator("dialog.study-prep");
-  await prep.waitFor({ state: "visible", timeout: 10000 });
-  await prep.locator(".study-skip").click();
+  assert.equal(await page.locator("dialog.study-prep[open]").count(), 0, "timer should start immediately, no prep dialog");
 
   const live = stage.locator("[data-intention-live]");
   await live.waitFor({ state: "visible", timeout: 10000 });

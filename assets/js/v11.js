@@ -264,8 +264,64 @@
   document.body.append(bg, sheet, pill);
   movePillIndicator(currentPillItem, true);
 
+  // Αλέξανδρος 2026-12-15: the fixed top-left bar must never cover page
+  // content. Most pages already start below it; where the first heading/
+  // text/control would sit underneath, reserve exactly the missing space
+  // (no blanket gap on pages that are already correct).
+  function reserveTopNavSpace() {
+    if (window.scrollY > 4) return;
+    var main = document.querySelector("main");
+    if (!main) return;
+    if (main.dataset.topNavReserve &&
+        Math.abs(window.innerWidth - (+main.dataset.topNavWidth || 0)) > 40) {
+      main.style.paddingTop = main.dataset.topNavBasePad || "";
+      delete main.dataset.topNavReserve;
+    }
+    var nav = document.querySelector(".nepsis-top-nav");
+    var navRect = nav ? nav.getBoundingClientRect() : null;
+    var navBottom = navRect && navRect.height ? navRect.bottom : 132;
+    var navRight = navRect && navRect.width ? navRect.right : (window.innerWidth <= 640 ? 292 : 630);
+    var target = navBottom + 12;
+    var minTop = Infinity;
+    main.querySelectorAll("h1,h2,p,a,button,input,select,textarea,.eyebrow,[class*='eyebrow'],[class*='kicker']").forEach(function (el) {
+      if (el.closest(".nepsis-top-nav,.v11-sheet")) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return;
+      if (!el.textContent.trim() && el.tagName !== "INPUT") return;
+      if (r.left >= navRight || r.right <= 12) return;
+      if (r.top < minTop) minTop = r.top;
+    });
+    if (minTop < target - 1) {
+      var basePad = parseFloat(getComputedStyle(main).paddingTop) || 0;
+      if (!main.dataset.topNavReserve) main.dataset.topNavBasePad = main.style.paddingTop || "";
+      main.dataset.topNavReserve = "1";
+      main.dataset.topNavWidth = String(window.innerWidth);
+      main.style.paddingTop = (basePad + (target - minTop)) + "px";
+    }
+  }
+  requestAnimationFrame(reserveTopNavSpace);
+  window.addEventListener("load", reserveTopNavSpace);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveTopNavSpace);
+  [120, 300, 550, 900].forEach(function (ms) { setTimeout(reserveTopNavSpace, ms); });
+  var reserveTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(reserveTimer);
+    reserveTimer = setTimeout(reserveTopNavSpace, 150);
+  });
+
   function setMenu(open) {
     sheet.hidden = !open;
+    // Αλέξανδρος 2026-12-15: while the general menu is open the top-left
+    // bar must not show or sit on top of it (mobile and desktop). It
+    // returns as soon as the menu closes or a function/page is entered.
+    document.body.classList.toggle("v11-menu-open", open);
+    var topNav = document.querySelector(".nepsis-top-nav");
+    if (topNav) {
+      topNav.setAttribute("aria-hidden", String(open));
+      if ("inert" in topNav) topNav.inert = open;
+    }
     // Synchronous open: the sheet content is visible immediately, never an
     // empty shell waiting on an animation frame.
     sheet.classList.toggle("open", open);
@@ -340,7 +396,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v104";
+    build.textContent = "Nepsis v110";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

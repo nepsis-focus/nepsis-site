@@ -5,6 +5,7 @@ import DiaryPage from "./DiaryPage.jsx";
 import StaticPage from "./StaticPage.jsx";
 import StudentsPage from "./StudentsPage.jsx";
 import Dial from "./Dial.jsx";
+import BottomNavBar from "./components/ui/BottomNavBar.jsx";
 import TrueFocus from "./reactbits/TrueFocus.jsx";
 import BlurText from "./reactbits/BlurText.jsx";
 import CountUp from "./reactbits/CountUp.jsx";
@@ -709,6 +710,8 @@ function mount(id, component) {
 
 mount("nepsisPracticeIsland", <PracticeIsland />);
 mount("nepsisStagePicker", <StagePicker />);
+if (!document.getElementById("nepsisTopNav")) { const n=document.createElement("div"); n.id="nepsisTopNav"; document.body.append(n); }
+mount("nepsisTopNav", <BottomNavBar />);
 mount("nepsisDiaryRoot", <DiaryPage />);
 mount("coachReactRoot", <CoachPage />);
 mount("nepsisStudentsRoot", <StudentsPage />);

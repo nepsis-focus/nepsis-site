@@ -221,8 +221,7 @@ try {
           const timeBefore = (await firstTime.textContent())?.trim();
           try {
             await page.locator("#stageGrid .stage [data-start]").first().click({ timeout: 5000 });
-            await page.locator("dialog.study-prep").waitFor({ state: "visible", timeout: 5000 });
-            await page.locator("dialog.study-prep .study-skip").click();
+            if (await page.locator("dialog.study-prep[open]").count()) failures.push(`${viewport.name}: prep dialog appeared before timer start`);
             await page.waitForTimeout(2500);
             const timeAfter = (await firstTime.textContent())?.trim();
             if (timeAfter === timeBefore) failures.push(`${viewport.name}: focus timer did not count after Start (still ${timeAfter})`);

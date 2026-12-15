@@ -109,15 +109,21 @@ for (const vp of VIEWPORTS) {
         .filter(e => vis(e) && !["checkbox", "radio", "range", "hidden", "file"].includes(e.type))
         .filter(e => parseFloat(getComputedStyle(e).fontSize) < 16)
         .map(e => `${e.tagName.toLowerCase()}#${e.id} ${getComputedStyle(e).fontSize}`);
-      const pill = document.querySelector(".v11-pill");
+      const pill = document.querySelector(".nepsis-top-nav");
       let pillInfo = null;
       if (pill && vis(pill)) {
         const r = pill.getBoundingClientRect();
         const items = [...pill.querySelectorAll("a,button")].filter(vis);
         pillInfo = {
-          h: Math.round(r.height), l: Math.round(r.left), r: Math.round(r.right),
+          h: Math.round(r.height), w: Math.round(r.width),
+          l: Math.round(r.left), r: Math.round(r.right),
+          t: Math.round(r.top), b: Math.round(r.bottom), vh: innerHeight,
+          text: pill.innerText.trim(), open: pill.dataset.open,
+          visibleItems: items.length,
+          bodyPadL: parseFloat(getComputedStyle(document.body).paddingLeft) || 0,
           fonts: [...new Set(items.map(e => getComputedStyle(e).fontSize))],
-          minItemH: Math.min(...items.map(e => e.getBoundingClientRect().height))
+          minItemH: Math.min(...items.map(e => e.getBoundingClientRect().height)),
+          minItemW: Math.min(...items.map(e => e.getBoundingClientRect().width))
         };
       }
       const footer = document.querySelector("footer");
@@ -133,22 +139,46 @@ for (const vp of VIEWPORTS) {
           gapAbove: prev ? Math.round(fr.top - prev.getBoundingClientRect().bottom) : 0
         };
       }
+      // Small home pill must never cover page content (hero included).
+      const navCovered = [];
+      if (pill && vis(pill)) {
+        const nr = pill.getBoundingClientRect();
+        for (const e of document.querySelectorAll("main h1,main h2,main p,main a,main button,main input,main select,main .eyebrow,main [class*='eyebrow'],main [class*='kicker'],header a,header button")) {
+          if (!vis(e) || e.closest(".nepsis-top-nav")) continue;
+          if (!(e.innerText || "").trim() && e.tagName !== "INPUT") continue;
+          const r = e.getBoundingClientRect();
+          const ix = Math.min(nr.right, r.right) - Math.max(nr.left, r.left);
+          const iy = Math.min(nr.bottom, r.bottom) - Math.max(nr.top, r.top);
+          if (ix > 4 && iy > 4) navCovered.push(`${e.tagName.toLowerCase()} "${(e.innerText || "").trim().slice(0, 28)}"`);
+          if (navCovered.length >= 3) break;
+        }
+      }
       const viewportMeta = document.querySelector('meta[name="viewport"]')?.content || "";
       return {
-        vw, scrollW: document.documentElement.scrollWidth, clipped, smallFields, pillInfo, footerInfo,
+        vw, scrollW: document.documentElement.scrollWidth, clipped, smallFields, pillInfo, footerInfo, navCovered,
         viewportMeta, bodyTouchAction: getComputedStyle(document.body).touchAction
       };
     });
     check(`[${vp.name}] ${path} no-horizontal-overflow`, d.scrollW <= d.vw + 1, `scrollWidth ${d.scrollW} > ${d.vw}`);
     check(`REGRESSION no-sideways-clipping [${vp.name}] ${path}`, d.clipped.length === 0, d.clipped.join("; "));
     check(`[${vp.name}] ${path} fields-16px-no-ios-zoom`, d.smallFields.length === 0, d.smallFields.join("; "));
+    check(`REGRESSION top-nav-never-covers-content [${vp.name}] ${path}`, (d.navCovered || []).length === 0, (d.navCovered || []).join("; "));
     check(`REGRESSION no-mobile-zoom [${vp.name}] ${path}`,
       /maximum-scale=1/.test(d.viewportMeta) && /user-scalable=no/.test(d.viewportMeta) && d.bodyTouchAction === "manipulation",
       `viewport "${d.viewportMeta}", touch-action ${d.bodyTouchAction}`);
     if (d.pillInfo) {
-      check(`[${vp.name}] ${path} pill-height-sane`, d.pillInfo.h <= 64, `pill ${d.pillInfo.h}px tall`);
+      // Αλέξανδρος 2026-12-15 («Ναι, έτσι κάντο»): no vertical bar, no
+      // left gutter shrinking the page — closed, only a small «Αρχική»
+      // pill top-left beside the logo; page stays full width.
+      check(`REGRESSION home-pill-small-closed [${vp.name}] ${path}`,
+        d.pillInfo.open === "false" && d.pillInfo.visibleItems === 1 &&
+        /Αρχική|Home/.test(d.pillInfo.text) &&
+        d.pillInfo.h >= 44 && d.pillInfo.h <= 48 && d.pillInfo.w <= 140 &&
+        d.pillInfo.l >= 0 && d.pillInfo.l <= 160 &&
+        d.pillInfo.t >= 0 && d.pillInfo.t <= 44 && d.pillInfo.bodyPadL === 0,
+        `nav ${d.pillInfo.w}x${d.pillInfo.h} at [${d.pillInfo.l}..${d.pillInfo.r}]x[${d.pillInfo.t}..${d.pillInfo.b}] open=${d.pillInfo.open} items=${d.pillInfo.visibleItems} bodyPadL=${d.pillInfo.bodyPadL} text="${d.pillInfo.text}"`);
       check(`REGRESSION pill-menu-same-size [${vp.name}] ${path}`, d.pillInfo.fonts.length === 1, `font sizes ${d.pillInfo.fonts.join(",")}`);
-      check(`[${vp.name}] ${path} pill-items-tappable`, d.pillInfo.minItemH >= 44, `min item ${Math.round(d.pillInfo.minItemH)}px`);
+      check(`[${vp.name}] ${path} pill-items-tappable`, d.pillInfo.minItemH >= 44 && d.pillInfo.minItemW >= 44, `min item ${Math.round(d.pillInfo.minItemW)}x${Math.round(d.pillInfo.minItemH)}px`);
       check(`[${vp.name}] ${path} pill-inside-viewport`, d.pillInfo.l >= 0 && d.pillInfo.r <= d.vw, `[${d.pillInfo.l}..${d.pillInfo.r}]`);
     }
     if (d.footerInfo) {
@@ -163,7 +193,7 @@ for (const vp of VIEWPORTS) {
     await page.waitForTimeout(300);
     const covered = await page.evaluate(() => {
       const pill = document.querySelector(".v11-pill");
-      if (!pill) return [];
+      if (!pill || getComputedStyle(pill).display === "none") return [];
       const pr = pill.getBoundingClientRect(), out = [];
       for (const e of document.querySelectorAll("footer a,footer button")) {
         const r = e.getBoundingClientRect(), s = getComputedStyle(e);
@@ -219,47 +249,66 @@ async function tap(page, sel, name) {
   try { await page.click(sel, { timeout: 6000 }); return true; }
   catch (e) { check(name, false, String(e.message || e).split("\n")[0].slice(0, 160)); return false; }
 }
+/* General menu now lives behind the small home pill: open panel, tap Μενού. */
+async function openGeneralMenu(page, vp) {
+  await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
+  await page.waitForTimeout(500);
+  await tap(page, ".nepsis-home-menu", `[${vp.name}] tap panel menu`);
+}
 for (const vp of VIEWPORTS) {
-  // REGRESSION (2026-12-14): bottom-pill pressed/active highlight must move
-  // smoothly to the tapped item during the tap/transition, not only appear
-  // after the next page loads.
+  // Αλέξανδρος 2026-12-15: small «Αρχική» pill opens the destinations
+  // panel; items navigate; Escape / outside tap closes it again.
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    const pillState = () => page.evaluate(() => {
-      const ind = document.querySelector(".v11-pill__indicator");
-      const items = [...document.querySelectorAll(".v11-pill a, .v11-pill button")];
-      const r = e => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, w: b.width }; };
-      return {
-        ind: ind ? { ...r(ind), opacity: getComputedStyle(ind).opacity } : null,
-        items: items.map(e => ({ text: e.textContent.trim(), ...r(e),
-          pressed: e.classList.contains("is-pressed"),
-          activeVisual: e.classList.contains("is-active-visual"),
-          current: e.getAttribute("aria-current") }))
-      };
+    const closed = await page.evaluate(() => {
+      const nav = document.querySelector(".nepsis-top-nav");
+      return { open: nav.dataset.open, text: nav.innerText.trim(),
+        panel: !!document.querySelector(".nepsis-home-panel") };
     });
-    const before = await pillState();
-    const home = before.items[0], timer = before.items[1];
-    check(`REGRESSION pill-indicator-on-current [${vp.name}]`,
-      before.ind && before.ind.opacity === "1" &&
-      Math.abs(before.ind.l - home.l) <= 2 && Math.abs(before.ind.w - home.w) <= 2,
-      JSON.stringify(before));
-    const box = await page.locator(".v11-pill a").nth(1).boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.waitForTimeout(110); // mid-slide, finger still down
-    const mid = await pillState();
-    check(`REGRESSION pill-pressed-visible-during-tap [${vp.name}]`,
-      mid.items[1].pressed && mid.items[1].activeVisual &&
-      mid.ind.l > home.l + 2 && mid.ind.l < timer.l + 2,
-      JSON.stringify(mid));
-    await page.mouse.up();
+    check(`REGRESSION home-pill-closed-only [${vp.name}]`,
+      closed.open === "false" && !closed.panel && /Αρχική|Home/.test(closed.text),
+      JSON.stringify(closed));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
+    await page.waitForTimeout(500);
+    const opened = await page.evaluate(() => {
+      const panel = document.querySelector(".nepsis-home-panel");
+      const items = panel ? [...panel.querySelectorAll("a,button")] : [];
+      const ind = document.querySelector(".nepsis-nav-indicator");
+      const r = panel ? panel.getBoundingClientRect() : null;
+      return { items: items.map(e => e.textContent.trim()),
+        heights: items.map(e => Math.round(e.getBoundingClientRect().height)),
+        current: items.map(e => e.getAttribute("aria-current")),
+        indOnFirst: !!(ind && items[0] && Math.abs(ind.getBoundingClientRect().top - items[0].getBoundingClientRect().top) <= 2),
+        panelRect: r ? { l: r.left, r: r.right, t: r.top, b: r.bottom } : null,
+        vw: innerWidth, vh: innerHeight };
+    });
+    check(`REGRESSION home-panel-opens-with-items [${vp.name}]`,
+      opened.items.length === 5 && !opened.items.some(t => /Timer/.test(t)) && opened.heights.every(h => h >= 44) &&
+      opened.current[0] === "page" && opened.indOnFirst &&
+      opened.panelRect && opened.panelRect.l >= 0 && opened.panelRect.r <= opened.vw &&
+      opened.panelRect.b <= opened.vh,
+      JSON.stringify(opened));
+    await page.keyboard.press("Escape");
+    check(`REGRESSION home-panel-escape-closes [${vp.name}]`,
+      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav").dataset.open === "false" &&
+        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill again`);
+    await page.waitForTimeout(500);
+    await page.mouse.click(vp.width - 12, vp.height - 12);
+    check(`REGRESSION home-panel-outside-closes [${vp.name}]`,
+      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav").dataset.open === "false" &&
+        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill third`);
+    await page.waitForTimeout(500);
+    await tap(page, ".nepsis-home-panel a[href^='practice.html']", `[${vp.name}] tap panel stages`);
     await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
     await page.waitForTimeout(700);
-    const after = await pillState();
-    check(`REGRESSION pill-indicator-lands-on-timer [${vp.name}]`,
-      /practice\.html/.test(page.url()) && after.items[1].current === "page" &&
-      Math.abs(after.ind.l - after.items[1].l) <= 2,
+    const after = await page.evaluate(() => ({
+      open: document.querySelector(".nepsis-top-nav")?.dataset.open,
+      text: document.querySelector(".nepsis-top-nav")?.innerText.trim() }));
+    check(`REGRESSION home-panel-item-navigates [${vp.name}]`,
+      /practice\.html/.test(page.url()) && after.open === "false",
       page.url() + " " + JSON.stringify(after));
     await page._ctx.close();
   }
@@ -270,7 +319,7 @@ for (const vp of VIEWPORTS) {
     await goto(page, "index.html");
     const micro = await page.evaluate(() => ({
       emAnim: getComputedStyle(document.querySelector("h1 em")).animationName,
-      icon: document.querySelector(".v11-menu-icon svg") ? "svg" : ""
+      icon: document.querySelector(".nepsis-top-nav svg") ? "svg" : ""
     }));
     check(`micro heading-second-line-reveal [${vp.name}]`, micro.emAnim === "v11-line-in", JSON.stringify(micro));
     check(`micro menu-icon-present [${vp.name}]`, micro.icon === "svg", JSON.stringify(micro));
@@ -288,16 +337,30 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    await tap(page, "#v11MenuBtn", `[${vp.name}] tap #v11MenuBtn`);
+    await openGeneralMenu(page, vp);
     await page.waitForTimeout(450);
     const sheet = await rectOf(page, ".v11-sheet");
     check(`[${vp.name}] menu-sheet-opens-inside-viewport`,
       sheet && sheet.l >= 0 && sheet.r <= sheet.vw && sheet.t >= 0 && sheet.b <= sheet.vh + 1,
       JSON.stringify(sheet));
     check(`[${vp.name}] menu-sheet-opaque`, sheet && opaque(sheet.bg), sheet?.bg);
+    // Αλέξανδρος 2026-12-15: general menu open => top-left bar hidden,
+    // not on top of the menu, not tappable; back when the menu closes.
+    check(`REGRESSION top-nav-hidden-while-menu-open [${vp.name}]`, await page.waitForFunction(() => {
+      const nav = document.querySelector(".nepsis-top-nav");
+      const cs = getComputedStyle(nav);
+      return cs.visibility === "hidden" && cs.opacity === "0" && cs.pointerEvents === "none";
+    }, { timeout: 4000 }).then(() => true).catch(() => false));
     await tap(page, ".v11-sheet .v11-close", `[${vp.name}] tap .v11-sheet .v11-close`);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(450);
     check(`[${vp.name}] menu-sheet-closes`, await page.evaluate(() => document.querySelector(".v11-sheet").hidden));
+    check(`REGRESSION top-nav-returns-after-menu-close [${vp.name}]`, await page.waitForFunction(() => {
+      const nav = document.querySelector(".nepsis-top-nav");
+      const cs = getComputedStyle(nav);
+      const btn = nav.querySelector(".nepsis-home-pill");
+      return cs.visibility === "visible" && cs.opacity === "1" &&
+        btn && getComputedStyle(btn).pointerEvents !== "none";
+    }, { timeout: 4000 }).then(() => true).catch(() => false));
     const langBtn = page.locator(".nepsis-lang-btn").first();
     if (await langBtn.count()) {
       await langBtn.click();
@@ -317,7 +380,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "contact.html");
-    await tap(page, "#v11MenuBtn", `[${vp.name}] tap #v11MenuBtn`);
+    await openGeneralMenu(page, vp);
     await page.waitForTimeout(400);
     await tap(page, "#v11Music", `[${vp.name}] tap #v11Music`);
     await page.waitForTimeout(600);
@@ -343,7 +406,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    await tap(page, "#v11MenuBtn", `[${vp.name}] tap #v11MenuBtn`);
+    await openGeneralMenu(page, vp);
     await page.waitForTimeout(400);
     await tap(page, "#v11CoachChat", `[${vp.name}] tap #v11CoachChat`);
     await page.waitForTimeout(600);
@@ -378,7 +441,7 @@ for (const vp of VIEWPORTS) {
     check(`REGRESSION voice-close-tappable [${vp.name}]`,
       close && close.w >= 44 && close.h >= 44 && close.centerInside, JSON.stringify(close));
     check(`[${vp.name}] pill-hidden-under-voice-modal`,
-      await page.evaluate(() => getComputedStyle(document.querySelector(".v11-pill")).display === "none"));
+      await page.evaluate(() => getComputedStyle(document.querySelector(".nepsis-top-nav")).display === "none"));
     // Scroll the card to the bottom: Start must become reachable + tappable.
     await page.evaluate(() => { const c = document.querySelector(".vi-card"); c.scrollTop = c.scrollHeight; });
     await page.waitForTimeout(350);
