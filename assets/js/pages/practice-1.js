@@ -167,7 +167,7 @@
     });
     card.querySelector("[data-reset]").addEventListener("click", function () {
       if (state.busy || state.finishedAt || !(state.running || state.startedAt)) return;
-      resetStage(state);
+      resetStage(state).then(function () { keepTimerInView(state); });
     });
 
     var parkInput = card.querySelector("[data-park-input]");
@@ -643,8 +643,10 @@
       var delta = block <= free ? t - (topLimit + (free - block) / 2) : t - topLimit;
       window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
     };
+    // The card keeps settling for a moment (picker hides, mini-timer chip,
+    // End session appears), so check again a few times.
     requestAnimationFrame(function () { requestAnimationFrame(run); });
-    setTimeout(run, 350);
+    [350, 800, 1500].forEach(function (ms) { setTimeout(run, ms); });
   }
 
   function revealRunningTimer(state) {
