@@ -726,3 +726,155 @@ body.v11:has(.nepsis-home-nav) header :is(.head-right,.headright,.controls,.top-
 }
 /* Anchor jumps land below the sticky header, never underneath it. */
 html{scroll-padding-top:92px}
+
+/* ===== Responsive system (Αλέξανδρος 2026-12-15) =====
+   Every change adapts separately for phone and desktop, as each
+   device should look — not one layout merely shrunk. Audit v114:
+   header wrapped to 2 rows on phone, 239-446px blank bands, pages
+   7-11k px tall on phone, desktop content in a narrow left column.
+   Spacing from tokens: no blank band over ~96px, header one row. */
+
+/* --- Header: one row everywhere --- */
+body.v11 header>:is(.top-in,.wrap.top,.site-header__inner,.coach-header-inner),
+body.v11 header.page-head{
+  display:flex!important;align-items:center;flex-wrap:nowrap!important;
+  row-gap:0!important;column-gap:10px;min-height:60px;padding-block:8px!important}
+body.v11 header :is(.head-right,.headright,.controls,.top-actions,.site-header__actions,.coach-controls){
+  margin-left:auto;flex-wrap:nowrap!important;min-width:0}
+body.v11 header :is(.logo,.wordmark,.coach-brand){min-height:44px;flex:none}
+@media (max-width:767px){
+  /* Phone header fits one row: compact pill, mark-only logo,
+     compact language, icon profile. Nothing wraps, nothing clipped. */
+  .nepsis-home-pill{padding:0 11px!important;font-size:13px!important;gap:5px!important}
+  body.v11 header :is(.logo,.wordmark,.coach-brand){gap:0!important}
+  body.v11 header :is(.logo,.wordmark,.coach-brand) .v11-wordmark,
+  body.v11 header .wordmark>:not(.wordmark__mark){display:none!important}
+  body.v11 header .nepsis-lang-btn{padding:0 9px!important;max-width:96px}
+  body.v11 header :is(#accBtn,#accountBtn,.acc-btn,.account-btn,.v11-profile){
+    height:44px!important;min-height:44px!important;
+    padding:0 11px!important;justify-content:center;font-size:12px!important}
+  body.v11 header :is(#accBtn,#accountBtn,.v11-profile) svg{width:20px;height:20px;flex:none}
+  body.v11 header>:is(.top-in,.wrap.top,.site-header__inner,.coach-header-inner),
+  body.v11 header.page-head{min-height:56px;padding-inline:12px!important}
+  html{scroll-padding-top:68px}
+}
+
+/* --- Spacing system: no blank bands, no half-empty pages --- */
+body.v11 footer{margin-top:24px!important;padding-bottom:44px!important}
+body.v11:not(:has(footer)){padding-bottom:40px}
+body.v11 .content-section{padding-block:28px!important}
+body.v11 .wp-head{margin-top:14px!important;margin-bottom:24px!important;
+  padding-block:28px!important}
+body.v11 .rb-section{margin-block:24px!important}
+body.v11 main>section+section{margin-top:0}
+@media (max-width:767px){
+  body.v11 .content-section{padding-block:22px!important}
+  body.v11 .wp-head{margin-top:10px!important;margin-bottom:18px!important;
+    padding:20px!important}
+  body.v11 .wp-head h1{font-size:clamp(1.9rem,8.6vw,2.4rem)!important}
+  body.v11 .block{padding-block:24px!important}
+  body.v11 footer{margin-top:18px!important;padding-bottom:36px!important}
+}
+
+/* --- Home hero: chips inside, promise compact, desktop filled --- */
+body.home-page .wh-hero{padding-bottom:40px!important;min-height:0!important}
+body.home-page .wh-promise{padding-block:40px 44px!important}
+@media (max-width:767px){
+  body.home-page .wh-hero{margin-top:10px!important;padding-top:20px!important;padding-bottom:28px!important}
+  body.home-page .wh-promise{padding-block:28px 32px!important}
+}
+@media (min-width:1024px){
+  body.home-page .wh-hero__grid{max-width:1120px;margin-inline:auto}
+  body.home-page .wh-hero__copy{max-width:680px}
+  body.wp .wp-head{max-width:1180px}
+  body.wp .wp-head__copy{max-width:820px}
+  body.v11 .wrap{max-width:min(1180px,100%)}
+}
+
+/* --- Practice phone: timer first, stages compact --- */
+@media (max-width:767px){
+  body.practice-page main>.hero{padding-block:6px!important}
+  body.practice-page .hero h1{font-size:clamp(1.7rem,7.6vw,2.1rem)!important}
+  body.practice-page .vi-entry-section{padding-block:2px!important}
+  body.practice-page .stages{gap:12px!important}
+  body.practice-page .stage{padding:16px!important;gap:6px!important}
+  body.practice-page .stage .desc{min-height:0!important}
+  body.practice-page .custom-stage-builder{padding:18px!important}
+  body.practice-page .rb-stepper{margin-block:18px!important}
+}
+
+/* --- My Nepsis: compact panels, desktop two columns kept --- */
+@media (max-width:767px){
+  body.my-nepsis-dashboard .tool-panel{padding:16px!important}
+  body.my-nepsis-dashboard .tools-grid{gap:12px!important}
+  body.my-nepsis-dashboard .panel{padding:16px!important}
+  body.my-nepsis-dashboard .welcome{padding:16px!important}
+  body.my-nepsis-dashboard .stats{gap:10px!important}
+  body.my-nepsis-dashboard .stat{padding:12px!important;min-height:0!important}
+}
+
+/* --- Library/Premium blank bands --- */
+body.wp--library .v11-folder{margin-bottom:18px!important}
+body.wp--library .grid#cards:not(.v11-open){margin:0!important;padding:0!important}
+body.wp--plus .content-section{margin-top:0!important}
+body.wp--plus .wp-workbooks{margin-bottom:24px!important}
+
+/* --- Students/404/success/tips: same system, no dead top space --- */
+body.v11 .uni-card{margin-block:16px!important}
+@media (max-width:767px){
+  body.v11 .uni-card{padding:20px!important;margin-block:12px!important}
+  body.v11 .card-wrap{padding-top:8px!important}
+  body.v11 .card-hero{margin-bottom:14px!important}
+  body.v11 .break-hero{padding:22px 20px!important}
+  body.v11 .article-body{padding-block:22px!important}
+  body.v11 .article-newsletter{margin-top:28px!important}
+}
+@media (min-width:1024px){
+  body.v11 .article-body,body.v11 .tips-article{max-width:820px;margin-inline:auto}
+  body.v11 .wrap{padding-inline:24px}
+}
+/* Tips phone article: nothing wider than the phone */
+body.v11 .article-body :is(img,table,pre,video,iframe){max-width:100%!important;height:auto}
+body.v11 .article-body table{display:block;overflow-x:auto}
+
+/* --- Tap targets + min font (audit smalls) --- */
+body.v11 main a:not([class]){display:inline-flex;align-items:center;min-height:32px}
+body.v11 .mini-button{min-height:36px}
+@media (max-width:767px){
+  body.v11 main :is(p,li,small){font-size:max(13px,1em)}
+}
+
+/* Responsive round 2: main shell padding was 46-138px top / 64px
+   bottom on every page — the single biggest blank-band source. */
+body.v11 main{padding-top:18px!important;padding-bottom:32px!important}
+body.v11 .uni-page{padding:16px 18px 40px!important}
+body.v11 .uni-hero{padding-top:12px!important}
+body.v11 .alive-deck{margin-top:18px!important}
+body.v11 .filters{margin-bottom:18px!important}
+body.v11 .v11-folder{margin-top:18px!important;padding:24px!important}
+@media (max-width:767px){
+  body.v11 main{padding-top:12px!important;padding-bottom:24px!important}
+  body.v11 .uni-page{padding:10px 14px 28px!important}
+  body.v11 header .wrap.top,body.v11 header>.wrap{
+    display:flex!important;align-items:center;flex-wrap:nowrap!important;min-height:56px}
+  body.v11 .research-grid,body.v11 .planner-grid,body.v11 .revision-section{
+    padding-block:20px!important}
+  body.v11 .empty-card{padding:22px!important}
+}
+@media (min-width:768px){
+  body.v11 main{padding-top:22px!important;padding-bottom:40px!important}
+}
+
+/* Library deck hint margin collapsed through its wrapper, pushing the
+   whole deck 390px down and leaving the measured blank band. */
+body.v11 .alive-deck{padding-bottom:36px}
+body.v11 .alive-deck-hint{position:absolute;left:0;right:0;bottom:4px;margin:0!important}
+/* Diary-style headers: language switch sits in the same row. */
+body.v11 header:has(>.language-switch){display:flex!important;align-items:center}
+body.v11 header:has(>.language-switch)>.wrap{flex:1;min-width:0}
+body.v11 header>.language-switch{flex:none;margin-right:12px}
+@media (max-width:767px){
+  body.v11 main header{padding-block:6px!important;min-height:56px}
+  body.v11 .wh-promise{padding-block:20px 24px!important}
+  body.v11 .planner-hero .wp-note{margin-top:14px!important}
+}
