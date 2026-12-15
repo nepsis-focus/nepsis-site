@@ -665,6 +665,7 @@
     });
     return { top: top, bottom: bottom };
   }
+  var tivPadCount = 0, tivPadOrig = null, tivPadding = 0;
   function keepTimerInView(state) {
     var card = state && state.el;
     if (!card) return;
@@ -693,8 +694,21 @@
       // After «Τέλος συνεδρίας» on very small screens (320x640) the note and
       // Start matter more than the top of the ring: keep the note's end visible.
       if (block > free && last === note && !card.classList.contains("is-running")) delta = b - bottomLimit;
-      window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
+      var target = Math.max(0, window.scrollY + delta);
+      // While late content is still arriving the page can be too short to
+      // scroll that far on the first frames: pad the bottom until we stop.
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (target > maxScroll + 1) {
+        if (tivPadCount === 0 || !tivPadding) {
+          if (tivPadOrig === null) tivPadOrig = document.body.style.paddingBottom;
+        }
+        tivPadding = (tivPadding || 0) + Math.ceil(target - maxScroll);
+        document.body.style.paddingBottom = "calc(" + (tivPadOrig || "0px") + " + " + tivPadding + "px)";
+        if (!padOwned) { padOwned = true; tivPadCount++; }
+      }
+      window.scrollTo({ top: target, behavior: "auto" });
     };
+    var padOwned = false;
     // The card keeps settling for a moment (picker hides, mini-timer chip,
     // End session appears), so check again a few times.
     // On iPhone the page could sit under the dock for ~2s after a reload
@@ -706,6 +720,11 @@
       ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.removeEventListener(ev, stop, true); });
       if (ro) ro.disconnect();
       if (mo) mo.disconnect();
+      if (padOwned) {
+        padOwned = false;
+        tivPadCount = Math.max(0, tivPadCount - 1);
+        if (tivPadCount === 0) { document.body.style.paddingBottom = tivPadOrig || ""; tivPadOrig = null; tivPadding = 0; }
+      }
     };
     var guarded = function () { if (!stopped) run(); };
     ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.addEventListener(ev, stop, { capture: true, passive: true }); });
@@ -1458,7 +1477,9 @@
       var intentionLive = card.querySelector("[data-intention-live]");
       if (intentionLabel) intentionLabel.textContent = currentLang === "el" ? "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;" : "What is the ONE thing you will do now?";
       if (intentionInput) intentionInput.placeholder = currentLang === "el" ? "Προαιρετικά · μία σύντομη πρόθεση" : "Optional · one short intention";
-      if (intentionField) intentionField.hidden = !!st.startedAt;
+      // Also hidden while the first Start is «Έλεγχος…», so time + button +
+      // Ακύρωση + note fit between header and dock on small phones.
+      if (intentionField) intentionField.hidden = !!st.startedAt || (st.busy && !st.running);
       if (intentionLive) {
         intentionLive.textContent = st.intention || "";
         intentionLive.hidden = !st.startedAt || !st.intention;
