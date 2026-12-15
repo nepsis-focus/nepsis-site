@@ -616,7 +616,7 @@
       if (cs.position !== "fixed" && cs.position !== "sticky") return;
       if (cs.display === "none" || cs.visibility === "hidden") return;
       var r = node.getBoundingClientRect();
-      if (r.width < W * 0.4 || r.height <= 0 || r.height > H * 0.3) return;
+      if (r.width < Math.min(W * 0.4, 240) || r.height <= 0 || r.height > H * 0.3) return;
       // Top bar; floating bottom dock (sits a little above the edge).
       if (r.top <= 24 && r.bottom < H * 0.3 && r.bottom > top) top = r.bottom;
       if (r.top > H * 0.6 && r.bottom >= H - 48 && H - r.top > bottom) bottom = H - r.top;

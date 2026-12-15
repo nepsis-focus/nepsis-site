@@ -735,3 +735,11 @@ body.v11:has(.nepsis-home-nav) header :is(.head-right,.headright,.controls,.top-
 }
 /* Anchor jumps land below the sticky header, never underneath it. */
 html{scroll-padding-top:92px}
+/* running timer on short screens (e.g. 1280x800): the square ring was
+   604px tall, pushing Pause/End session under the dock. Cap it so time,
+   Pause and End session fit between the top bar and the dock. */
+body.v11.practice-page.zen-active #stageGrid > .stage.is-selected .ring{
+  width:min(100%, max(220px, calc(100vh - 400px)))!important;
+  width:min(100%, max(220px, calc(100svh - 400px)))!important;
+  margin-inline:auto!important;
+}
