@@ -4,9 +4,19 @@ import { chromium } from "playwright";
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
-// V11: the menu sheet is closed until the bottom pill Menu button is pressed.
+// Home pill (2026-12-15): only a small «Αρχική» pill top-left; tapping it
+// opens the panel, and «Μενού» there opens the general menu sheet.
+async function openHomePanel(page) {
+  await page.locator(".nepsis-home-pill").click();
+  await page.locator(".nepsis-home-panel").waitFor({ state: "visible", timeout: 10000 });
+}
+async function closeHomePanel(page) {
+  await page.keyboard.press("Escape");
+  await page.locator(".nepsis-home-panel").waitFor({ state: "hidden", timeout: 10000 });
+}
 async function openSideMenu(page) {
-  await page.locator("#v11MenuBtn").click();
+  await openHomePanel(page);
+  await page.locator(".nepsis-home-menu").click();
   await page.waitForFunction(() => document.getElementById("v11MenuSheet")?.classList.contains("open"));
 }
 
@@ -21,8 +31,10 @@ try {
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
-  const mainItems = await page.locator(".v11-pill a").count();
-  assert.equal(mainItems, 4, "the bottom pill should contain four primary destinations plus Menu");
+  await openHomePanel(page);
+  const mainItems = await page.locator(".nepsis-home-panel a").count();
+  assert.equal(mainItems, 5, "the home panel should contain five primary destinations plus Menu");
+  await closeHomePanel(page);
   const studentLink = page.locator('.v11-menuitem[href$="my-nepsis.html#studentPortal"]');
   assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /my-nepsis\.html#studentPortal$/, "Student navigation should open the Student Portal section");
@@ -52,13 +64,17 @@ try {
   await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#stage-45").isVisible(), true, "direct links to a stage must select that stage");
-  assert.equal(await page.locator('.v11-pill a[href$="practice.html#stageGrid"]').getAttribute("aria-current"), "page");
+  await openHomePanel(page);
+  assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html#stageGrid"]').getAttribute("aria-current"), "page");
+  await closeHomePanel(page);
 
   await openSideMenu(page);
   await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }),
     page.locator('.v11-menuitem[href$="my-nepsis.html"]').first().click()]);
   assert.match(page.url(), /my-nepsis\.html$/);
-  assert.equal(await page.locator('.v11-pill a[href$="my-nepsis.html"]').getAttribute("aria-current"), "page", "progress navigation should become active on the progress page");
+  await openHomePanel(page);
+  assert.equal(await page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').getAttribute("aria-current"), "page", "progress navigation should become active on the progress page");
+  await closeHomePanel(page);
   await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
 
@@ -68,7 +84,7 @@ try {
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth
     }));
-    assert.ok(dimensions.document <= dimensions.viewport + 2, `bottom navigation/stage picker must not cause horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
+    assert.ok(dimensions.document <= dimensions.viewport + 2, `home pill/stage picker must not cause horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
   }
 
   // Running timer must stay centred and fully visible on mobile.
@@ -91,7 +107,7 @@ try {
   assert.ok(running.scrollWidth <= running.viewport + 2, `running timer must not overflow horizontally: ${JSON.stringify(running)}`);
 
   assert.deepEqual(errors.filter(e => !/ViewTransition/.test(e)), [], "practice page should not throw browser JavaScript errors");
-  console.log("Stage picker and bottom navigation browser checks passed.");
+  console.log("Stage picker and home pill navigation browser checks passed.");
 } finally {
   await browser.close();
 }
