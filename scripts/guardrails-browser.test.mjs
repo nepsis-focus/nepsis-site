@@ -503,6 +503,44 @@ for (const vp of VIEWPORTS) {
       }));
     await page._ctx.close();
   }
+  // Break games (Αλέξανδρος 2026-12-15: «τα παιχνίδια γιατί δεν παίζουν;»
+  // on phone AND desktop). The islands shell re-renders <main> from
+  // serialized markup; if break.js is not re-run afterwards the ten cards
+  // look right but have no click handlers. Tap every card for real.
+  {
+    const page = await newPage(vp);
+    await goto(page, "break.html");
+    await page.waitForTimeout(600);
+    const cards = page.locator(".break-card");
+    check(`REGRESSION break-games-ten-cards [${vp.name}]`,
+      await cards.count() === 10, `cards=${await cards.count()}`);
+    await tap(page, '[data-difficulty="2"]', `[${vp.name}] tap break difficulty`);
+    check(`REGRESSION break-difficulty-tappable [${vp.name}]`,
+      await page.evaluate(() =>
+        document.querySelector('[data-difficulty="2"]').classList.contains("on")));
+    const started = [];
+    for (let i = 0; i < 10; i += 1) {
+      await cards.nth(i).scrollIntoViewIfNeeded().catch(() => {});
+      await cards.nth(i).click({ timeout: 6000 }).catch(() => {});
+      await page.waitForTimeout(350);
+      started.push(await page.evaluate(() => {
+        const stage = document.getElementById("breakStage");
+        const play = document.getElementById("breakPlay");
+        return !stage.hidden && play.children.length > 0 &&
+          document.getElementById("breakTitle").textContent.trim().length > 0;
+      }));
+      await tap(page, "#breakBack", `[${vp.name}] tap break back ${i}`);
+      await page.waitForTimeout(250);
+    }
+    check(`REGRESSION break-games-all-start [${vp.name}]`,
+      started.every(Boolean), started.map((s, i) => `${i}:${s}`).join(" "));
+    check(`REGRESSION break-back-returns [${vp.name}]`,
+      await page.evaluate(() =>
+        !document.getElementById("breakHome").hidden &&
+        document.getElementById("breakStage").hidden &&
+        document.querySelectorAll(".break-card").length === 10));
+    await page._ctx.close();
+  }
   // Account / sign-in modal (my-nepsis)
   {
     const page = await newPage(vp);

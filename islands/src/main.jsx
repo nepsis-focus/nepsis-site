@@ -717,6 +717,10 @@ mount("coachReactRoot", <CoachPage />);
 mount("nepsisStudentsRoot", <StudentsPage />);
 
 const STATIC_PAGE_SCRIPTS = {
+  // break.js builds the game cards and attaches their click handlers;
+  // without re-running it after the StaticPage re-render, the serialized
+  // cards look right but nothing is tappable (Αλέξανδρος, 2026-12-15).
+  "break.html": ["assets/js/pages/break.js"],
   "library.html": ["assets/js/pages/library-1.js"],
   "my-nepsis.html": ["assets/js/pages/my-nepsis-1.js"],
   "exams.html": ["assets/js/pages/exams-1.js"],
