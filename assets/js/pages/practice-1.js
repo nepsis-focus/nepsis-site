@@ -169,8 +169,11 @@
     card.querySelector("[data-reset]").addEventListener("click", function () {
       // End session always works, even while a timer request is in flight
       // (1280 EL QA: stuck on «Έλεγχος…», End did nothing from pause).
-      if (state.finishedAt || !(state.running || state.startedAt)) return;
-      resetStage(state, { force: true, ended: true }).then(function () { keepTimerInView(state); });
+      // While a first Start is still «Έλεγχος…» the same button is «Ακύρωση»
+      // and cancels it (2026-12-15 18:00 QA: End was hidden then).
+      if (state.finishedAt || !(state.running || state.startedAt || state.busy)) return;
+      var hadSession = !!(state.running || state.startedAt);
+      resetStage(state, { force: true, ended: hadSession }).then(function () { keepTimerInView(state); });
     });
 
     var parkInput = card.querySelector("[data-park-input]");
@@ -477,6 +480,9 @@
   }
 
   const TIMER_REQUEST_ATTEMPTS = 5;
+  // Whole request (all retries) gives up after this, so «Έλεγχος…» never
+  // hangs (1280 EL QA: still checking after 8s+ on a slow server).
+  const TIMER_REQUEST_DEADLINE_MS = 20000;
   // Every reset bumps state.gen; a request started before it is superseded
   // and must not touch the card, credentials or storage afterwards.
   function supersededError() { var e = new Error("superseded"); e.superseded = true; return e; }
@@ -491,8 +497,13 @@
     let lastError = null;
     let credentials = null;
     let recoveredStaleSession = false;
+    const deadline = Date.now() + TIMER_REQUEST_DEADLINE_MS;
     for (let attempt = 0; attempt < TIMER_REQUEST_ATTEMPTS; attempt++) {
-      if (attempt > 0) await new Promise(function (resolve) { setTimeout(resolve, 400 * attempt * attempt); });
+      if (attempt > 0) {
+        const wait = 400 * attempt * attempt;
+        if (Date.now() + wait + 1500 > deadline) break;
+        await new Promise(function (resolve) { setTimeout(resolve, wait); });
+      }
       if (state.gen !== gen) throw supersededError();
       credentials = timerCredentials(state);
       const requestBody = JSON.stringify({
@@ -503,7 +514,7 @@
         token: credentials.token
       });
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, Math.max(1500, Math.min(10000, deadline - Date.now()))) : null;
       try {
         const response = await fetch(SB_URL + "/functions/v1/focus-timer", {
           method: "POST",
@@ -641,6 +652,13 @@
       var startBtn = card.querySelector("[data-start]");
       var last = reset && !reset.hidden && reset.offsetHeight ? reset : startBtn;
       if (!time || !last) return;
+      // A short note under the button (e.g. «Η συνεδρία τελείωσε…») should be
+      // seen without scrolling (iPhone QA), if it sits close below.
+      var note = card.querySelector("[data-msg]");
+      if (note && note.textContent && note.offsetHeight) {
+        var nb = note.getBoundingClientRect(), lb = last.getBoundingClientRect();
+        if (nb.top >= lb.bottom - 2 && nb.top - lb.bottom < 160) last = note;
+      }
       var ins = fixedInsets();
       var topLimit = ins.top + 8;
       var bottomLimit = window.innerHeight - ins.bottom - 8;
@@ -654,8 +672,29 @@
     };
     // The card keeps settling for a moment (picker hides, mini-timer chip,
     // End session appears), so check again a few times.
-    requestAnimationFrame(function () { requestAnimationFrame(run); });
-    [350, 800, 1500].forEach(function (ms) { setTimeout(run, ms); });
+    // On iPhone the page could sit under the dock for ~2s after a reload
+    // while late content settled, so also follow layout changes for 3.5s.
+    // Any touch, wheel or key from the user stops it: never fight a scroll.
+    var stopped = false;
+    var stop = function () {
+      stopped = true;
+      ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.removeEventListener(ev, stop, true); });
+      if (ro) ro.disconnect();
+    };
+    var guarded = function () { if (!stopped) run(); };
+    ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.addEventListener(ev, stop, { capture: true, passive: true }); });
+    var ro = null, roQueued = false;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(function () {
+        if (roQueued || stopped) return;
+        roQueued = true;
+        requestAnimationFrame(function () { roQueued = false; guarded(); });
+      });
+      ro.observe(document.body);
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(guarded); });
+    [350, 800, 1500, 2500].forEach(function (ms) { setTimeout(guarded, ms); });
+    setTimeout(stop, 3500);
   }
 
   function revealRunningTimer(state) {
@@ -801,8 +840,15 @@
       : "Checking timer…";
     renderStageLabels();
     const gen = state.gen;
+    const slowHint = setTimeout(function () {
+      if (state.gen !== gen || !state.busy) return;
+      state.el.querySelector("[data-msg]").textContent = currentLang === "el"
+        ? "Ο έλεγχος αργεί λίγο. Περίμενε ή πάτησε «" + (state.startedAt ? "Τέλος συνεδρίας" : "Ακύρωση") + "»."
+        : "The check is taking a little longer. Wait, or tap “" + (state.startedAt ? "End session" : "Cancel") + "”.";
+    }, 4000);
     try {
       const result = await timerRequest("start", state);
+      clearTimeout(slowHint);
       if (state.gen !== gen) return;
       if (result.completed) {
         finishTimer(state);
@@ -845,6 +891,7 @@
       state.el.querySelector("[data-msg]").textContent = timerErrorText();
       draw(state);
     } finally {
+      clearTimeout(slowHint);
       if (state.gen === gen) state.busy = false;
       renderStageLabels();
       if (state.running) keepTimerInView(state);
@@ -1384,8 +1431,10 @@
       // Quiet "End session": visible while running or paused, never a failure.
       var resetBtn = card.querySelector("[data-reset]");
       if (resetBtn) {
-        resetBtn.hidden = !(st.running || (st.startedAt && !st.finishedAt));
-        resetBtn.textContent = currentLang === "el" ? "Τέλος συνεδρίας" : "End session";
+        resetBtn.hidden = !(st.running || st.busy || (st.startedAt && !st.finishedAt));
+        resetBtn.textContent = (st.busy && !st.running && !st.startedAt)
+          ? (currentLang === "el" ? "Ακύρωση" : "Cancel")
+          : (currentLang === "el" ? "Τέλος συνεδρίας" : "End session");
       }
       card.querySelector(".top span").textContent = s.custom
         ? (currentLang === "el" ? "ΔΙΚΟΣ ΣΟΥ ΧΡΟΝΟΣ" : "YOUR TIMER")
@@ -1406,6 +1455,7 @@
       state.sessionId = saved.session_id;
       state.busy = true;
       renderStageLabels();
+      keepTimerInView(state);
       const gen = state.gen;
       try {
         const result = await timerRequest("status", state);

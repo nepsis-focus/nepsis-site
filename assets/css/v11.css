@@ -370,7 +370,27 @@ body.v11 .wp-btn--whop{border-radius:var(--ds-radius-pill)!important; background
 }
 .v11-form button{background:var(--v11-ember); color:#fff; border:0; border-radius:var(--ds-radius-pill);
   padding:16px; font:inherit; font-weight:700; cursor:pointer}
-@media(max-width:820px){.v11-contact{grid-template-columns:1fr}}
+.v11-contact-status{display:grid; gap:10px; background:#fff; border:1px solid var(--v11-line);
+  border-radius:var(--ds-radius-card); padding:18px; font-weight:600}
+.v11-contact-status p{margin:0}
+.v11-contact-again{display:flex; align-items:center; justify-content:center; min-height:44px;
+  background:var(--v11-ember); color:#fff; border-radius:var(--ds-radius-pill);
+  padding:12px 16px; font-weight:700; text-decoration:none}
+.v11-form .v11-contact-copy{background:#fff; color:var(--v11-ember);
+  border:1px solid var(--v11-ember); min-height:44px; padding:12px 16px}
+.v11-contact-choose{font-size:15.5px;line-height:1.55}
+.v11-contact-choice{display:flex;align-items:center;gap:14px;min-height:60px;
+  background:#fff;color:var(--v11-ink,#2b1a12);border:1.5px solid var(--v11-line);
+  border-radius:var(--ds-radius-card);padding:14px 18px;text-decoration:none;
+  transition:border-color .18s ease,transform .18s ease}
+.v11-contact-choice:hover,.v11-contact-choice:focus-visible{border-color:var(--v11-ember);transform:translateY(-1px)}
+.v11-contact-choice svg{flex:0 0 auto;color:var(--v11-ember)}
+.v11-contact-choice strong{display:block;font-size:16.5px}
+.v11-contact-choice small{display:block;color:var(--v11-muted);font-weight:600;margin-top:2px}
+.v11-contact-choice--gmail{background:linear-gradient(135deg,#fff,#fdf1e3)}
+@media(max-width:820px){.v11-contact{grid-template-columns:1fr}
+  .v11-contact-choice{min-height:64px;padding:16px}
+  .v11-form{padding:20px}}
 @media(max-width:560px){
   .v11-pill a,.v11-pill button{padding:9px 11px; font-size:12.5px}
   .v11-sheet{padding:20px; border-radius:var(--ds-radius-card)}
