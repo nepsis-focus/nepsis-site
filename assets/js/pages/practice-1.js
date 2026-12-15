@@ -1421,6 +1421,10 @@
           document.body.classList.add("zen-active");
           joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
+          // Mark the card running (is-running) like start() does; without it
+          // the restored card stayed non-interactive after a reload.
+          syncStageVisual(state);
+          updateTabTitle();
           startTicker(state);
         } else {
           // A paused session restored on return keeps "Resume" + "End session".
