@@ -8,6 +8,21 @@ import { fileURLToPath } from "node:url";
    (no `workflows` permission), so the gate lives here until it can move
    to its own workflow step. A red guardrail stops this check. */
 if (!process.env.NEPSIS_GUARDRAILS_DONE) {
+  /* Secret-scan gate, same reason as guardrails below: the GitHub App
+     cannot add the gitleaks workflow (403). Ready workflow file:
+     docs/security/secret-scan-workflow.yml. */
+  const secretScan = fileURLToPath(new URL("./secret-scan.mjs", import.meta.url));
+  const scanCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [secretScan], {
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (scanCode !== 0) {
+    console.error("SECRET SCAN RED — remove and rotate the secret before anything else.");
+    process.exit(scanCode);
+  }
   const guardrails = fileURLToPath(new URL("./guardrails-browser.test.mjs", import.meta.url));
   const code = await new Promise(resolve => {
     const child = execFile(process.execPath, [guardrails], {

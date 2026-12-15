@@ -147,6 +147,7 @@
       running: false,
       busy: false,
       verifying: false,
+      gen: 0,
       sessionId: null,
       sessionToken: null,
       endAt: null,
@@ -166,8 +167,10 @@
       renderParkReview();
     });
     card.querySelector("[data-reset]").addEventListener("click", function () {
-      if (state.busy || state.finishedAt || !(state.running || state.startedAt)) return;
-      resetStage(state).then(function () { keepTimerInView(state); });
+      // End session always works, even while a timer request is in flight
+      // (1280 EL QA: stuck on «Έλεγχος…», End did nothing from pause).
+      if (state.finishedAt || !(state.running || state.startedAt)) return;
+      resetStage(state, { force: true, ended: true }).then(function () { keepTimerInView(state); });
     });
 
     var parkInput = card.querySelector("[data-park-input]");
@@ -474,7 +477,11 @@
   }
 
   const TIMER_REQUEST_ATTEMPTS = 5;
+  // Every reset bumps state.gen; a request started before it is superseded
+  // and must not touch the card, credentials or storage afterwards.
+  function supersededError() { var e = new Error("superseded"); e.superseded = true; return e; }
   async function timerRequest(action, state) {
+    const gen = state.gen;
     // Timer actions are token-bound and idempotent on the server, so a
     // transient connection drop can safely be retried with the same body.
     // A drop can also happen mid-response: fetch resolves but reading the
@@ -486,6 +493,7 @@
     let recoveredStaleSession = false;
     for (let attempt = 0; attempt < TIMER_REQUEST_ATTEMPTS; attempt++) {
       if (attempt > 0) await new Promise(function (resolve) { setTimeout(resolve, 400 * attempt * attempt); });
+      if (state.gen !== gen) throw supersededError();
       credentials = timerCredentials(state);
       const requestBody = JSON.stringify({
         action: action,
@@ -522,13 +530,14 @@
         }
         if (!(bodyReadFailed || response.status === 429 || response.status >= 500)) throw lastError;
       } catch (err) {
-        if (err === lastError) throw err;
+        if (err === lastError || (err && err.superseded)) throw err;
         lastError = err;
         result = null;
       } finally {
         if (timeoutId) clearTimeout(timeoutId);
       }
     }
+    if (state.gen !== gen) throw supersededError();
     if (!result) throw lastError || new Error("timer_request_failed");
     const sessionId = typeof result.session_id === "string"
       ? result.session_id
@@ -657,15 +666,32 @@
     try { target.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" }); } catch (e) {}
   }
 
-  async function resetStage(state) {
-    if (state.busy) return;
-    state.busy = true;
-    renderStageLabels();
+  // Tell the server the abandoned session is paused. Fire-and-forget with
+  // the old credentials only: never saves anything and never blocks the UI.
+  function releaseServerSession(state) {
+    if (!state.sessionToken) return;
     try {
-      if (state.sessionToken) {
-        try { await timerRequest("pause", state); } catch (e) {}
-      }
-    } finally {
+      fetch(SB_URL + "/functions/v1/focus-timer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SB_KEY },
+        body: JSON.stringify({
+          action: "pause",
+          stage_minutes: state.min,
+          stage_type: state.customSession ? "custom" : "standard",
+          session_id: state.sessionId,
+          token: state.sessionToken
+        }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  async function resetStage(state, opts) {
+    if (state.busy && !(opts && opts.force)) return;
+    // Supersede any in-flight start/pause/status/verify request.
+    state.gen = (state.gen || 0) + 1;
+    {
+      releaseServerSession(state);
       stopTimerLocally(state);
       clearTimerCredentials(state);
       state.left = state.total;
@@ -681,7 +707,10 @@
       state.el.classList.remove("is-complete", "is-running");
       draw(state);
       var msg = state.el.querySelector("[data-msg]");
-      if (msg) msg.textContent = "";
+      // A calm note after «Τέλος συνεδρίας», never a failure message.
+      if (msg) msg.textContent = opts && opts.ended
+        ? (currentLang === "el" ? "Η συνεδρία τελείωσε. Ξεκίνα ξανά όποτε θέλεις." : "Session ended. Start again whenever you like.")
+        : "";
       renderStageLabels();
     }
   }
@@ -771,8 +800,10 @@
       ? "Έλεγχος χρονόμετρου…"
       : "Checking timer…";
     renderStageLabels();
+    const gen = state.gen;
     try {
       const result = await timerRequest("start", state);
+      if (state.gen !== gen) return;
       if (result.completed) {
         finishTimer(state);
         return;
@@ -809,11 +840,12 @@
         return;
       }
     } catch (err) {
+      if (state.gen !== gen) return;
       stopTimerLocally(state);
       state.el.querySelector("[data-msg]").textContent = timerErrorText();
       draw(state);
     } finally {
-      state.busy = false;
+      if (state.gen === gen) state.busy = false;
       renderStageLabels();
       if (state.running) keepTimerInView(state);
     }
@@ -824,8 +856,10 @@
     state.busy = true;
     renderStageLabels();
     let verifyAfterPause = false;
+    const gen = state.gen;
     try {
       const result = await timerRequest("pause", state);
+      if (state.gen !== gen) return;
       if (result.completed) {
         finishTimer(state);
         return;
@@ -837,9 +871,10 @@
       verifyAfterPause = state.left === 0;
       state.el.querySelector("[data-msg]").textContent = "";
     } catch (err) {
+      if (state.gen !== gen) return;
       state.el.querySelector("[data-msg]").textContent = timerErrorText();
     } finally {
-      state.busy = false;
+      if (state.gen === gen) state.busy = false;
       renderStageLabels();
       keepTimerInView(state);
     }
@@ -850,8 +885,10 @@
     if (state.busy || state.verifying) return;
     state.busy = true;
     state.verifying = true;
+    const gen = state.gen;
     try {
       const result = await timerRequest("complete", state);
+      if (state.gen !== gen) return;
       if (result.completed) {
         finishTimer(state);
         return;
@@ -871,13 +908,13 @@
           : "The server confirms " + fmt(state.left) + " remaining. The timer continues.")
         : timerErrorText();
     } catch (err) {
+      if (state.gen !== gen) return;
       stopTimerLocally(state);
       state.left = 0;
       draw(state);
       state.el.querySelector("[data-msg]").textContent = timerErrorText();
     } finally {
-      state.busy = false;
-      state.verifying = false;
+      if (state.gen === gen) { state.busy = false; state.verifying = false; }
       renderStageLabels();
     }
   }
@@ -1369,8 +1406,10 @@
       state.sessionId = saved.session_id;
       state.busy = true;
       renderStageLabels();
+      const gen = state.gen;
       try {
         const result = await timerRequest("status", state);
+        if (state.gen !== gen) return;
         if (result.completed) {
           finishTimer(state);
           return;
@@ -1383,7 +1422,6 @@
           joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
           startTicker(state);
-          // Timer stays where it is: no scroll jump, no zen overlay.
         } else {
           // A paused session restored on return keeps "Resume" + "End session".
           if (!state.startedAt && state.left > 0 && state.left < state.total) {
@@ -1393,10 +1431,15 @@
         }
         draw(state);
       } catch (err) {
+        if (state.gen !== gen) return;
         state.el.querySelector("[data-msg]").textContent = timerErrorText();
       } finally {
-        state.busy = false;
+        if (state.gen === gen) state.busy = false;
         renderStageLabels();
+        // After a reload the running/paused card must show time + Pause/Resume
+        // + End session between the top bar and the dock (320px QA: Pause at
+        // y=677 of 640).
+        if (state.gen === gen && (state.running || (state.startedAt && !state.finishedAt))) keepTimerInView(state);
       }
     }));
   }

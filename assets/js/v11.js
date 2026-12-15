@@ -396,7 +396,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v115";
+    build.textContent = "Nepsis v119";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -558,8 +558,14 @@
         var nameEl = document.getElementById("profileDisplay");
         var name = (nameEl && nameEl.textContent.trim()) || "Nepsis member";
         var handle = "#nepsis-" + name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9\u0370-\u03ff-]/g, "");
-        tag.innerHTML = "<strong>" + name + '</strong><br><span class="tag">' + handle + "</span>" +
-          "<p>" + t("Το profile tag σου, τώρα που συνδέθηκες.", "Your profile tag, now that you are signed in.") + "</p>";
+        var strong = document.createElement("strong");
+        strong.textContent = name;
+        var handleEl = document.createElement("span");
+        handleEl.className = "tag";
+        handleEl.textContent = handle;
+        var note = document.createElement("p");
+        note.textContent = t("Το profile tag σου, τώρα που συνδέθηκες.", "Your profile tag, now that you are signed in.");
+        tag.append(strong, document.createElement("br"), handleEl, note);
         panel.parentNode.insertBefore(tag, panel.nextSibling);
         tag.addEventListener("mousemove", function (e) {
           var r = tag.getBoundingClientRect();
