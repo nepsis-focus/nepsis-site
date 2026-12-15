@@ -166,7 +166,7 @@
       renderParkReview();
     });
     card.querySelector("[data-reset]").addEventListener("click", function () {
-      if (state.busy || !state.running) return;
+      if (state.busy || state.finishedAt || !(state.running || state.startedAt)) return;
       resetStage(state);
     });
 
@@ -605,6 +605,47 @@
     updateTabTitle();
   }
 
+  // After Start/Resume the card shrinks (intention field, description and
+  // picker hide) and browser scroll anchoring left the time and Pause under
+  // the fixed header on phones (~250px off, 2026-12-15 QA). Keep the time,
+  // Pause and End session between the fixed top bar and the bottom dock.
+  function fixedInsets() {
+    var top = 0, bottom = 0, H = window.innerHeight, W = window.innerWidth;
+    document.querySelectorAll("body *").forEach(function (node) {
+      var cs = getComputedStyle(node);
+      if (cs.position !== "fixed" && cs.position !== "sticky") return;
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+      var r = node.getBoundingClientRect();
+      if (r.width < W * 0.4 || r.height <= 0 || r.height > H * 0.3) return;
+      if (r.top <= 4 && r.bottom > top) top = r.bottom;
+      if (r.bottom >= H - 4 && H - r.top > bottom) bottom = H - r.top;
+    });
+    return { top: top, bottom: bottom };
+  }
+  function keepTimerInView(state) {
+    var card = state && state.el;
+    if (!card) return;
+    var run = function () {
+      var time = card.querySelector(".ring") || card.querySelector(".time");
+      var reset = card.querySelector("[data-reset]");
+      var startBtn = card.querySelector("[data-start]");
+      var last = reset && !reset.hidden && reset.offsetHeight ? reset : startBtn;
+      if (!time || !last) return;
+      var ins = fixedInsets();
+      var topLimit = ins.top + 8;
+      var bottomLimit = window.innerHeight - ins.bottom - 8;
+      var t = time.getBoundingClientRect().top;
+      var b = last.getBoundingClientRect().bottom;
+      if (t >= topLimit && b <= bottomLimit) return;
+      // Prefer showing the time; centre the block in the free area if it fits.
+      var free = bottomLimit - topLimit, block = b - t;
+      var delta = block <= free ? t - (topLimit + (free - block) / 2) : t - topLimit;
+      window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
+    };
+    requestAnimationFrame(function () { requestAnimationFrame(run); });
+    setTimeout(run, 350);
+  }
+
   function revealRunningTimer(state) {
     var time = state.el.querySelector(".time");
     var ring = state.el.querySelector(".ring");
@@ -757,7 +798,7 @@
       updateTabTitle();
       startTicker(state);
       draw(state);
-      // Timer stays where it is: no scroll jump, no zen overlay.
+      // No zen overlay; only keep the time + Pause on screen (see keepTimerInView).
       state.el.querySelector("[data-msg]").textContent = "";
       if (state.left === 0) {
         state.busy = false;
@@ -771,6 +812,7 @@
     } finally {
       state.busy = false;
       renderStageLabels();
+      if (state.running) keepTimerInView(state);
     }
   }
 
@@ -796,6 +838,7 @@
     } finally {
       state.busy = false;
       renderStageLabels();
+      keepTimerInView(state);
     }
     if (verifyAfterPause) await verifyTimerCompletion(state);
   }
@@ -1295,11 +1338,14 @@
           ? (currentLang === "el" ? "❚❚ Παύση" : "❚❚ Pause")
           : st.finishedAt
             ? (currentLang === "el" ? "Νέα συνεδρία" : "New session")
-            : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
+            : st.startedAt
+              ? (currentLang === "el" ? "▷ Συνέχεια" : "▷ Resume")
+              : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
+      // Quiet "End session": visible while running or paused, never a failure.
       var resetBtn = card.querySelector("[data-reset]");
       if (resetBtn) {
-        resetBtn.hidden = !st.running;
-        resetBtn.textContent = currentLang === "el" ? "Επαναφορά" : "Reset";
+        resetBtn.hidden = !(st.running || (st.startedAt && !st.finishedAt));
+        resetBtn.textContent = currentLang === "el" ? "Τέλος συνεδρίας" : "End session";
       }
       card.querySelector(".top span").textContent = s.custom
         ? (currentLang === "el" ? "ΔΙΚΟΣ ΣΟΥ ΧΡΟΝΟΣ" : "YOUR TIMER")
@@ -1336,6 +1382,10 @@
           startTicker(state);
           // Timer stays where it is: no scroll jump, no zen overlay.
         } else {
+          // A paused session restored on return keeps "Resume" + "End session".
+          if (!state.startedAt && state.left > 0 && state.left < state.total) {
+            state.startedAt = new Date(Date.now() - (state.total - state.left) * 1000).toISOString();
+          }
           stopTimerLocally(state);
         }
         draw(state);

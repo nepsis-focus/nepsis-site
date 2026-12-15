@@ -254,10 +254,19 @@ body.v11 .stages .stage [data-start]{
   padding:16px 38px!important; font-size:16px; margin-top:20px;
   box-shadow:var(--ds-shadow-md);
 }
-/* timer screen: while running only Pause stays */
+/* quiet secondary "End session" under Pause/Resume (running or paused) */
+body.v11 .stages .stage .stage-reset{
+  display:block; width:min(100%,280px)!important; box-sizing:border-box; margin:10px auto 0!important;
+  padding:10px 22px!important; font-size:14px; font-weight:700;
+  background:transparent!important; color:var(--v11-ink,#4a2412)!important;
+  border:1px solid var(--v11-line,rgba(74,36,18,.18))!important; box-shadow:none!important;
+  border-radius:var(--ds-radius-pill);
+}
+body.v11 .stages .stage .stage-reset[hidden]{display:none!important}
+/* timer screen: while running only Pause and End session stay */
 body.zen-active .stage.is-selected .thought-park,body.zen-active .stage.is-selected .desc,
 body.zen-active .stage.is-selected .top,body.zen-active .stage.is-selected h3,
-body.zen-active .stage.is-selected [data-reset],body.zen-active .stage-picker-shell,
+body.zen-active .stage-picker-shell,
 body.zen-active .vi-entry-section{display:none!important}
 body.v11 .vi-entry{border-radius:var(--ds-radius-card)!important; max-width:100%; box-sizing:border-box}
 body.v11 .vi-card{border-radius:var(--ds-radius-card)!important; max-width:min(560px,calc(100vw - 24px))}
