@@ -92,6 +92,7 @@
     "mic": '<path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" />',
     "monitor": '<rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" />',
     "music": '<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" />',
+    "qr-code": '<rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" />',
     "route": '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" />',
     "sparkles": '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" />',
     "sun": '<circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" />',
@@ -103,27 +104,36 @@
     return '<svg class="' + (cls || "v11-ic") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
   }
   /* ---- bottom pill + menu sheet (all pages) ---- */
-  var MENU = [
-    ["index.html", "house", t("Αρχική", "Home"), t("Ξεκίνα από εδώ", "Start here"), 1],
-    ["practice.html#stageGrid", "timer", "Timer / Practice", t("Πρόθεση και συνεδρία", "Intention and session")],
-    ["coach.html", "mic", "Coach", t("Πες τι έχεις μπροστά σου", "Say what is in front of you")],
-    ["my-nepsis.html", "chart-column", t("Πρόοδος", "Progress"), t("Charts και σερί", "Charts and streak")],
-    ["diary.html", "calendar-days", t("Ημερολόγιο", "Diary"), t("Οι μέρες σου", "Your days")],
-    ["library.html", "book-open", t("Βιβλιοθήκη / Άρθρα", "Library / Articles"), t("Διάβασε ήρεμα", "Read calmly")],
-    ["exams.html", "graduation-cap", t("Εξετάσεις", "Exams"), t("Πλάνο χωρίς πανικό", "A plan without panic")],
-    ["community.html", "users", t("Κοινότητα / Discord", "Community / Discord"), t("Μαζί με άλλους", "Together with others")],
-    ["reset.html", "leaf", t("Μικρή παύση", "Short pause"), t("Ανάσα και επιστροφή", "Breathe and return")],
-    ["break.html", "gamepad-2", t("Το Διάλειμμα", "The Break"), t("10 μικρά παιχνίδια", "10 small games")],
-    ["desktop.html", "monitor", t("Χρονόμετρο Windows", "Windows timer"), t("Στη γραμμή εργασιών", "In the taskbar")],
-    ["about.html", "sun", t("Τι είναι το Nepsis", "What is Nepsis"), t("Η ιδέα πίσω από αυτό", "The idea behind it")],
-    ["how.html", "route", t("Πώς δουλεύει", "How it works"), t("Στάδια και ρυθμός", "Stages and rhythm")],
-    ["faq.html", "circle-help", t("Συχνές ερωτήσεις", "FAQ"), t("Απαντήσεις γρήγορα", "Quick answers")],
-    ["research.html", "flask-conical", t("Έρευνα", "Research"), t("Τι λέει η επιστήμη", "What the science says")],
-    ["premium.html", "crown", "Nepsis+", "€3.99 / €29.99", 1],
-    ["my-nepsis.html#studentPortal", "graduation-cap", t("Φοιτητές", "Students"), t("Ο χώρος σου", "Your space")],
-    ["contact.html", "mail", t("Επικοινωνία", "Contact"), "Get in touch"],
-    ["privacy.html", "lock", t("Απόρρητο", "Privacy"), ""],
-    ["terms.html", "file-text", t("Όροι χρήσης", "Terms"), ""]
+  /* Αλέξανδρος 2026-12-16, Σενάριο Β ελαφρύ μάζεμα: καμία σελίδα δεν
+     σβήνεται, καμία λειτουργία δεν χάνεται. Το μενού μαζεύεται σε 4
+     καθαρές ενότητες αντί για 20 items ίδιου βάρους. Αρχική μένει στο
+     κουτάκι πάνω αριστερά, Τι είναι στο footer. */
+  var MENU_SECTIONS = [
+    [t("Ξεκίνα", "Start"), [
+      ["practice.html#stageGrid", "timer", t("Στάδια", "Stages"), t("Πρόθεση και συνεδρία", "Intention and session"), 1],
+      ["coach.html", "mic", "Coach", t("Πες τι έχεις μπροστά σου", "Say what is in front of you")],
+      ["reset.html", "leaf", t("Μικρή παύση", "Short pause"), t("Ανάσα και επιστροφή", "Breathe and return")],
+      ["break.html", "gamepad-2", t("Το Διάλειμμα", "The Break"), t("10 μικρά παιχνίδια", "10 small games")]
+    ]],
+    [t("Πρόοδος", "Progress"), [
+      ["my-nepsis.html", "chart-column", t("Πρόοδος", "Progress"), t("Charts και σερί", "Charts and streak")],
+      ["diary.html", "calendar-days", t("Ημερολόγιο", "Diary"), t("Οι μέρες σου", "Your days")],
+      ["card.html", "qr-code", "Card", t("QR και Google Wallet", "QR and Google Wallet")],
+      ["students.html", "graduation-cap", t("Φοιτητές", "Students"), t("Πρόγραμμα μαθημάτων", "Course programme")],
+      ["exams.html", "file-text", t("Εξετάσεις", "Exams"), t("Πλάνο χωρίς πανικό", "A plan without panic")]
+    ]],
+    [t("Μάθε", "Learn"), [
+      ["library.html", "book-open", t("Βιβλιοθήκη", "Library"), t("Άρθρα, διάβασε ήρεμα", "Articles, read calmly")],
+      ["how.html", "route", t("Πώς δουλεύει", "How it works"), t("Στάδια και ρυθμός", "Stages and rhythm")],
+      ["research.html", "flask-conical", t("Έρευνα", "Research"), t("Τι λέει η επιστήμη", "What the science says")],
+      ["faq.html", "circle-help", "FAQ", t("Απαντήσεις γρήγορα", "Quick answers")],
+      ["community.html", "users", t("Κοινότητα", "Community"), t("Discord, μαζί με άλλους", "Discord, together with others")]
+    ]],
+    ["Nepsis+", [
+      ["premium.html", "crown", "Nepsis+", "€3.99 / €29.99", 1],
+      ["desktop.html", "monitor", t("Χρονόμετρο Windows", "Windows timer"), t("Στη γραμμή εργασιών", "In the taskbar")],
+      ["contact.html", "mail", t("Επικοινωνία", "Contact"), "Get in touch"]
+    ]]
   ];
   var pill = document.createElement("nav");
   pill.className = "v11-pill";
@@ -247,20 +257,33 @@
   sheet.setAttribute("role", "dialog");
   sheet.setAttribute("aria-label", t("Μενού Nepsis", "Nepsis menu"));
   sheet.hidden = true;
-  var grid = MENU.map(function (m) {
+  function menuItem(m) {
     return '<a class="v11-menuitem' + (m[4] ? " hot" : "") + '" href="' + url(m[0]) + '">' +
       '<span class="ic" aria-hidden="true">' + icon(m[1]) + "</span><strong>" + m[2] + "</strong>" +
       (m[3] ? "<small>" + m[3] + "</small>" : "") + "</a>";
-  }).join("");
-  sheet.innerHTML =
-    '<div class="v11-sheet__head"><div><h3>' + t("Όλο το Nepsis", "All of Nepsis") + "</h3>" +
-    '<p class="v11-sub">' + t("Όλες οι σελίδες, από ένα σημείο.", "Every page, from one place.") + "</p></div>" +
-    '<button type="button" class="v11-close" aria-label="' + t("Κλείσιμο", "Close") + '">✕</button></div>' +
-    '<div class="v11-menugrid">' + grid +
+  }
+  /* Music + coach chat stay reachable, inside Ξεκίνα where they belong. */
+  var startExtras =
     '<button type="button" class="v11-menuitem" id="v11Music"><span class="ic" aria-hidden="true">' + icon("music") + '</span><strong>' +
     t("Μουσική / ήχοι", "Music / sounds") + "</strong><small>" + t("Διακριτικά, από εδώ", "Discreetly, from here") + "</small></button>" +
     '<button type="button" class="v11-menuitem" id="v11CoachChat"><span class="ic" aria-hidden="true">' + icon("message-circle") + '</span><strong>AI Coach chat</strong><small>' +
-    t("Ρώτα κάτι γρήγορα", "Ask something quickly") + "</small></button></div>";
+    t("Ρώτα κάτι γρήγορα", "Ask something quickly") + "</small></button>";
+  var sections = MENU_SECTIONS.map(function (section, i) {
+    var items = section[1].map(menuItem).join("") + (i === 0 ? startExtras : "");
+    var small = i === MENU_SECTIONS.length - 1
+      ? '<div class="v11-menusmall">' +
+        '<a href="' + url("privacy.html") + '">' + icon("lock", "v11-menusmall-ic") + t("Απόρρητο", "Privacy") + "</a>" +
+        '<a href="' + url("terms.html") + '">' + icon("file-text", "v11-menusmall-ic") + t("Όροι χρήσης", "Terms") + "</a></div>"
+      : "";
+    return '<section class="v11-menusection" aria-label="' + section[0] + '">' +
+      '<h4 class="v11-menusection__title">' + section[0] + "</h4>" +
+      '<div class="v11-menugrid">' + items + "</div>" + small + "</section>";
+  }).join("");
+  sheet.innerHTML =
+    '<div class="v11-sheet__head"><div><h3>' + t("Όλο το Nepsis", "All of Nepsis") + "</h3>" +
+    '<p class="v11-sub">' + t("Τέσσερις ενότητες, όλα από ένα σημείο.", "Four sections, everything from one place.") + "</p></div>" +
+    '<button type="button" class="v11-close" aria-label="' + t("Κλείσιμο", "Close") + '">✕</button></div>' +
+    sections;
   document.body.append(bg, sheet, pill);
   movePillIndicator(currentPillItem, true);
 
@@ -396,7 +419,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v120";
+    build.textContent = "Nepsis v121";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
