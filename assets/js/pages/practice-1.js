@@ -406,10 +406,12 @@
   function saveTimerCredentials(state) {
     try {
       if (state.sessionToken) {
-        localStorage.setItem(timerStorageKey(state), JSON.stringify({
-          session_id: state.sessionId,
-          token: state.sessionToken
-        }));
+        var saved = { session_id: state.sessionId, token: state.sessionToken };
+        // Layout hint only (never trusted): lets a reload draw the running or
+        // paused card at once; the server status still decides afterwards.
+        if (state.sessionId && state.running && state.endAt) saved.view = { running: true, endAt: state.endAt, startedAt: state.startedAt };
+        else if (state.sessionId && state.startedAt && !state.running && !state.finishedAt) saved.view = { running: false, left: state.left, startedAt: state.startedAt };
+        localStorage.setItem(timerStorageKey(state), JSON.stringify(saved));
       }
     } catch (e) { /* the live timer still works if storage is unavailable */ }
   }
@@ -548,7 +550,27 @@
         if (timeoutId) clearTimeout(timeoutId);
       }
     }
-    if (state.gen !== gen) throw supersededError();
+    if (state.gen !== gen) {
+      // Cancelled while the server was still answering: if it did start a
+      // session, pause it quietly with the credentials of this request.
+      if (action === "start" && result && typeof result.session_id === "string" && credentials && credentials.token) {
+        try {
+          fetch(SB_URL + "/functions/v1/focus-timer", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "apikey": SB_KEY },
+            body: JSON.stringify({
+              action: "pause",
+              stage_minutes: state.min,
+              stage_type: state.customSession ? "custom" : "standard",
+              session_id: result.session_id,
+              token: credentials.token
+            }),
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      throw supersededError();
+    }
     if (!result) throw lastError || new Error("timer_request_failed");
     const sessionId = typeof result.session_id === "string"
       ? result.session_id
@@ -683,10 +705,11 @@
       stopped = true;
       ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.removeEventListener(ev, stop, true); });
       if (ro) ro.disconnect();
+      if (mo) mo.disconnect();
     };
     var guarded = function () { if (!stopped) run(); };
     ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.addEventListener(ev, stop, { capture: true, passive: true }); });
-    var ro = null, roQueued = false;
+    var ro = null, roQueued = false, mo = null, moQueued = false;
     if (typeof ResizeObserver !== "undefined") {
       ro = new ResizeObserver(function () {
         if (roQueued || stopped) return;
@@ -695,8 +718,19 @@
       });
       ro.observe(document.body);
     }
+    // The bottom dock is added by a deferred script a moment after load and
+    // does not resize the body, so also follow new body children.
+    if (typeof MutationObserver !== "undefined") {
+      mo = new MutationObserver(function () {
+        if (moQueued || stopped) return;
+        moQueued = true;
+        requestAnimationFrame(function () { moQueued = false; guarded(); });
+      });
+      mo.observe(document.body, { childList: true });
+    }
+    guarded();
     requestAnimationFrame(function () { requestAnimationFrame(guarded); });
-    [350, 800, 1500, 2500].forEach(function (ms) { setTimeout(guarded, ms); });
+    [150, 350, 800, 1500, 2500].forEach(function (ms) { setTimeout(guarded, ms); });
     setTimeout(stop, 3500);
   }
 
@@ -711,7 +745,9 @@
   // Tell the server the abandoned session is paused. Fire-and-forget with
   // the old credentials only: never saves anything and never blocks the UI.
   function releaseServerSession(state) {
-    if (!state.sessionToken) return;
+    // A pending Start has a token but no session yet: nothing to pause (the
+    // server would answer 400). A late start answer is cleaned up in timerRequest.
+    if (!state.sessionToken || typeof state.sessionId !== "string" || !state.sessionId) return;
     try {
       fetch(SB_URL + "/functions/v1/focus-timer", {
         method: "POST",
@@ -843,11 +879,15 @@
       : "Checking timer…";
     renderStageLabels();
     const gen = state.gen;
+    // Time, «Έλεγχος…», «Ακύρωση» and the note must be on screen between the
+    // header and the dock on every Start, also the second one (iPhone QA).
+    keepTimerInView(state);
     const slowHint = setTimeout(function () {
       if (state.gen !== gen || !state.busy) return;
       state.el.querySelector("[data-msg]").textContent = currentLang === "el"
         ? "Ο έλεγχος αργεί λίγο. Περίμενε ή πάτησε «" + (state.startedAt ? "Τέλος συνεδρίας" : "Ακύρωση") + "»."
         : "The check is taking a little longer. Wait, or tap “" + (state.startedAt ? "End session" : "Cancel") + "”.";
+      keepTimerInView(state);
     }, 4000);
     try {
       const result = await timerRequest("start", state);
@@ -881,6 +921,7 @@
       updateTabTitle();
       startTicker(state);
       draw(state);
+      saveTimerCredentials(state);
       // No zen overlay; only keep the time + Pause on screen (see keepTimerInView).
       state.el.querySelector("[data-msg]").textContent = "";
       if (state.left === 0) {
@@ -918,6 +959,7 @@
       if (window.nepsisAnalytics) window.nepsisAnalytics.track("timer_paused", { stage: state.min, duration: state.min });
       stopTimerLocally(state);
       draw(state);
+      saveTimerCredentials(state);
       verifyAfterPause = state.left === 0;
       state.el.querySelector("[data-msg]").textContent = "";
     } catch (err) {
@@ -1456,7 +1498,30 @@
 
       state.sessionToken = saved.token;
       state.sessionId = saved.session_id;
-      state.busy = true;
+      // Draw the running/paused card from the saved layout hint at once, so
+      // time + Pause/Resume + End session are in place from the first frames
+      // (iPhone QA: Pause under the dock for ~2s). The server status below
+      // still decides; a contradicting answer corrects the card.
+      var hint = saved.view && typeof saved.view === "object" ? saved.view : null;
+      var optimistic = false;
+      if (hint && hint.running === true && Number(hint.endAt) > Date.now() + 1000 && Number(hint.endAt) < Date.now() + state.total * 1000 + 60000) {
+        state.startedAt = typeof hint.startedAt === "string" ? hint.startedAt : new Date().toISOString();
+        state.endAt = Number(hint.endAt);
+        state.left = Math.max(1, Math.ceil((state.endAt - Date.now()) / 1000));
+        state.running = true;
+        document.body.classList.add("zen-active");
+        syncStageVisual(state);
+        startTicker(state);
+        draw(state);
+        optimistic = true;
+      } else if (hint && hint.running === false && Number(hint.left) > 0 && Number(hint.left) <= state.total) {
+        state.startedAt = typeof hint.startedAt === "string" ? hint.startedAt : new Date().toISOString();
+        state.left = Number(hint.left);
+        stopTimerLocally(state);
+        draw(state);
+        optimistic = true;
+      }
+      state.busy = !optimistic;
       renderStageLabels();
       keepTimerInView(state);
       const gen = state.gen;
@@ -1489,6 +1554,14 @@
         draw(state);
       } catch (err) {
         if (state.gen !== gen) return;
+        if (optimistic) {
+          // The saved hint could not be confirmed: back to the plain card.
+          stopTimerLocally(state);
+          state.startedAt = null;
+          state.left = state.total;
+          state.el.classList.remove("is-running");
+          draw(state);
+        }
         state.el.querySelector("[data-msg]").textContent = timerErrorText();
       } finally {
         if (state.gen === gen) state.busy = false;
