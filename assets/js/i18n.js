@@ -145,7 +145,9 @@
       var en = title.getAttribute("data-en");
       document.title = lang === "el" ? title.getAttribute("data-el") : (dict && dict[en]) || en;
     }
-    document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(function (m) {
+    // Share titles follow the page language like the descriptions do
+    // (exams EN og:title/twitter:title stayed Greek, 2026-12-15 QA).
+    document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"],meta[property="og:title"],meta[name="twitter:title"]').forEach(function (m) {
       var cur = m.getAttribute("content");
       var next = translateString(cur);
       if (next !== cur) m.setAttribute("content", next);

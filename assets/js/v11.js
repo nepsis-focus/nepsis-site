@@ -396,7 +396,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v113";
+    build.textContent = "Nepsis v114";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -438,13 +438,34 @@
   }
 
   /* ---- library: one glass folder that opens the article drawer ---- */
+  // islands.js re-renders <main> through React (StaticPage) right after this
+  // script runs, which wiped the folder while v11.css still hid #cards, so
+  // the 13 articles were invisible (2026-12-15). Re-create the folder and
+  // re-bind search/filters whenever <main> is rebuilt.
   if (page === "library") {
-    var cards = document.getElementById("cards");
-    if (cards && !document.querySelector(".v11-folder")) {
-      var folder = document.createElement("button");
+    var openCards = function () {
+      var c = document.getElementById("cards");
+      var f = document.querySelector(".v11-folder");
+      if (c) c.classList.add("v11-open");
+      if (f) f.setAttribute("aria-expanded", "true");
+    };
+    var ensureLibraryFolder = function () {
+      var cards = document.getElementById("cards");
+      if (!cards) return;
+      // January exams card sits at the top until 31 Jan 2027 (Athens);
+      // from 1 Feb 2027 it goes back above the coach card.
+      var examsCta = document.querySelector(".library-exams-cta");
+      if (examsCta && Date.now() >= Date.UTC(2027, 0, 31, 22) && !examsCta.dataset.v11Moved) {
+        var coachCta = document.querySelector(".library-coach-cta:not(.library-exams-cta)");
+        if (coachCta) { coachCta.parentNode.insertBefore(examsCta, coachCta); examsCta.dataset.v11Moved = "1"; }
+      }
+      var folder = document.querySelector(".v11-folder");
+      if (folder && folder.nextElementSibling === cards) return;
+      if (folder) folder.remove();
+      folder = document.createElement("button");
       folder.type = "button";
       folder.className = "v11-folder";
-      folder.setAttribute("aria-expanded", "false");
+      folder.setAttribute("aria-expanded", String(cards.classList.contains("v11-open")));
       folder.setAttribute("aria-controls", "cards");
       folder.innerHTML = '<span class="tab">' + t("Τα άρθρα μου", "My articles") + "</span>" +
         "<h2>" + t("Ένας φάκελος, όλα μέσα", "One folder, everything inside") + "</h2>" +
@@ -452,20 +473,28 @@
           "Focus · Habits · Exams — tap to open.") + "</p>";
       cards.parentNode.insertBefore(folder, cards);
       folder.addEventListener("click", function () {
-        var open = cards.classList.toggle("v11-open");
+        var c = document.getElementById("cards");
+        if (!c) return;
+        var open = c.classList.toggle("v11-open");
         folder.setAttribute("aria-expanded", String(open));
       });
       // Search/filtering should reveal results without an extra tap.
       var search = document.getElementById("search");
-      if (search) search.addEventListener("input", function () {
-        if (search.value.trim()) { cards.classList.add("v11-open"); folder.setAttribute("aria-expanded", "true"); }
-      });
+      if (search && !search.dataset.v11Bound) {
+        search.dataset.v11Bound = "1";
+        search.addEventListener("input", function () { if (search.value.trim()) openCards(); });
+      }
       document.querySelectorAll(".filter").forEach(function (f) {
-        f.addEventListener("click", function () {
-          cards.classList.add("v11-open"); folder.setAttribute("aria-expanded", "true");
-        });
+        if (f.dataset.v11Bound) return;
+        f.dataset.v11Bound = "1";
+        f.addEventListener("click", openCards);
       });
-      if (location.hash === "#cards") cards.classList.add("v11-open");
+      if (location.hash === "#cards") openCards();
+    };
+    ensureLibraryFolder();
+    var libMain = document.querySelector("main");
+    if (libMain && "MutationObserver" in window) {
+      new MutationObserver(ensureLibraryFolder).observe(libMain, { childList: true, subtree: true });
     }
   }
 
