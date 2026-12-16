@@ -31,7 +31,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/pages/my-nepsis.css">
-<link rel="stylesheet" href="assets/css/student-portal.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/tokens.css?v=1">
 <link rel="stylesheet" href="assets/css/theme.css">
@@ -45,8 +44,8 @@
 <link rel="stylesheet" href="assets/css/polish.css">
 <link rel="stylesheet" href="assets/css/calm-sage.css">
 <link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=4"></script>
-<link rel="stylesheet" href="assets/css/v11.css?v=24"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
-<link rel="stylesheet" href="assets/css/islands.css?v=19"></head>
+<link rel="stylesheet" href="assets/css/v11.css?v=25"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
+<link rel="stylesheet" href="assets/css/islands.css?v=20"></head>
 <body class="my-nepsis-dashboard wp wp--mine">
 <header><div class="wrap top"><a class="logo" href="index.html" aria-label="Nepsis"><span class="dot"></span></a><div class="headright"><button class="account-btn" id="accountBtn" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</button><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
 <script src="assets/js/nav-polish.js"></script>
@@ -209,106 +208,12 @@
   <div class="badge-grid" id="badgeGrid" aria-live="polite"></div>
  </article>
 
- <article class="tool-panel student-portal-card" id="studentPortal" aria-labelledby="studentPortalTitle">
-  <div class="student-portal-heading">
-   <div>
-    <div class="section-kicker" data-el="ΑΚΑΔΗΜΑΪΚΟΣ ΧΩΡΟΣ" data-en="ACADEMIC SPACE">ΑΚΑΔΗΜΑΪΚΟΣ ΧΩΡΟΣ</div>
-    <h2 id="studentPortalTitle" data-el="Φοιτητική Πύλη" data-en="Student Portal">Φοιτητική Πύλη</h2>
-    <p class="tool-intro" data-el="Δες τη φοιτητική σου εικόνα από το πανεπιστημιακό σύστημα, χωρίς να συνδέσεις τον ακαδημαϊκό σου λογαριασμό με το Nepsis." data-en="View your academic information from your university system without linking your academic account to Nepsis.">Δες τη φοιτητική σου εικόνα από το πανεπιστημιακό σύστημα, χωρίς να συνδέσεις τον ακαδημαϊκό σου λογαριασμό με το Nepsis.</p>
-   </div>
-   <span class="student-portal-mark" aria-hidden="true">Π</span>
-  </div>
-  <div class="student-portal-layout">
-   <form id="studentPortalForm" class="student-portal-form" autocomplete="off">
-    <label class="field-label" for="studentUniversity" data-el="Πανεπιστήμιο" data-en="University">Πανεπιστήμιο</label>
-    <select class="tool-input" id="studentUniversity" name="university" required>
-     <option value="" data-el="Επίλεξε ίδρυμα" data-en="Choose your institution">Επίλεξε ίδρυμα</option>
-     <option value="aspete" data-el="Α.Σ.ΠΑΙ.Τ.Ε." data-en="ASPETE">Α.Σ.ΠΑΙ.Τ.Ε.</option>
-     <option value="auth" data-el="Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης" data-en="Aristotle University of Thessaloniki">Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης</option>
-     <option value="aua" data-el="Γεωπονικό Πανεπιστήμιο Αθηνών" data-en="Agricultural University of Athens">Γεωπονικό Πανεπιστήμιο Αθηνών</option>
-     <option value="duth" data-el="Δημοκρίτειο Πανεπιστήμιο Θράκης" data-en="Democritus University of Thrace">Δημοκρίτειο Πανεπιστήμιο Θράκης</option>
-     <option value="ihu" data-el="Διεθνές Πανεπιστήμιο Ελλάδος" data-en="International Hellenic University">Διεθνές Πανεπιστήμιο Ελλάδος</option>
-     <option value="ntua" data-el="Εθνικό Μετσόβιο Πολυτεχνείο" data-en="National Technical University of Athens">Εθνικό Μετσόβιο Πολυτεχνείο</option>
-     <option value="uoa" data-el="Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών" data-en="National and Kapodistrian University of Athens">Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών</option>
-     <option value="hmu" data-el="Ελληνικό Μεσογειακό Πανεπιστήμιο" data-en="Hellenic Mediterranean University">Ελληνικό Μεσογειακό Πανεπιστήμιο</option>
-     <option value="ionio" data-el="Ιόνιο Πανεπιστήμιο" data-en="Ionian University">Ιόνιο Πανεπιστήμιο</option>
-     <option value="aueb" data-el="Οικονομικό Πανεπιστήμιο Αθηνών" data-en="Athens University of Economics and Business">Οικονομικό Πανεπιστήμιο Αθηνών</option>
-     <option value="aegean" data-el="Πανεπιστήμιο Αιγαίου" data-en="University of the Aegean">Πανεπιστήμιο Αιγαίου</option>
-     <option value="uniwa" data-el="Πανεπιστήμιο Δυτικής Αττικής" data-en="University of West Attica">Πανεπιστήμιο Δυτικής Αττικής</option>
-     <option value="uowm" data-el="Πανεπιστήμιο Δυτικής Μακεδονίας" data-en="University of Western Macedonia">Πανεπιστήμιο Δυτικής Μακεδονίας</option>
-     <option value="uoi" data-el="Πανεπιστήμιο Ιωαννίνων" data-en="University of Ioannina">Πανεπιστήμιο Ιωαννίνων</option>
-     <option value="uoc" data-el="Πανεπιστήμιο Κρήτης" data-en="University of Crete">Πανεπιστήμιο Κρήτης</option>
-     <option value="upatras" data-el="Πανεπιστήμιο Πατρών" data-en="University of Patras">Πανεπιστήμιο Πατρών</option>
-     <option value="unipi" data-el="Πανεπιστήμιο Πειραιώς" data-en="University of Piraeus">Πανεπιστήμιο Πειραιώς</option>
-     <option value="uop" data-el="Πανεπιστήμιο Πελοποννήσου" data-en="University of the Peloponnese">Πανεπιστήμιο Πελοποννήσου</option>
-     <option value="panteion" data-el="Πάντειο Πανεπιστήμιο" data-en="Panteion University">Πάντειο Πανεπιστήμιο</option>
-     <option value="tuc" data-el="Πολυτεχνείο Κρήτης" data-en="Technical University of Crete">Πολυτεχνείο Κρήτης</option>
-     <option value="teiwest" data-el="Πρώην ΤΕΙ Δυτικής Ελλάδας" data-en="Former Technological Educational Institute of Western Greece">Πρώην ΤΕΙ Δυτικής Ελλάδας</option>
-     <option value="hua" data-el="Χαροκόπειο Πανεπιστήμιο" data-en="Harokopio University">Χαροκόπειο Πανεπιστήμιο</option>
-     <option value="york" data-el="York University" data-en="York University">York University</option>
-    </select>
-    <label class="field-label" id="studentUsernameLabel" for="studentUsername" data-el="Όνομα χρήστη φοιτητολογίου" data-en="University portal username">Όνομα χρήστη φοιτητολογίου</label>
-    <input class="tool-input" id="studentUsername" name="username" type="text" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-    <label class="field-label" id="studentPasswordLabel" for="studentPassword" data-el="Κωδικός πρόσβασης" data-en="Password">Κωδικός πρόσβασης</label>
-    <input class="tool-input" id="studentPassword" name="password" type="password" maxlength="256" autocomplete="new-password" required>
-    <button class="tool-button" id="studentPortalSubmit" type="submit" disabled data-el="Σύνδεση στο φοιτητολόγιο" data-en="Connect to university portal">Σύνδεση στο φοιτητολόγιο</button>
-    <a class="tool-button" id="studentYorkPortalLink" href="https://wrem.sis.yorku.ca/Apps/WebObjects/ydml.woa/wa/DirectAction/document?name=GradeReportv1%2F" target="_blank" rel="noopener noreferrer" hidden data-el="Άνοιγμα επίσημης αναφοράς βαθμολογίας" data-en="Open official York grade report">Άνοιγμα επίσημης αναφοράς βαθμολογίας</a>
-    <p class="tool-message student-portal-status" id="studentPortalStatus" role="status" aria-live="polite"></p>
-   </form>
-   <aside class="student-portal-privacy">
-    <strong data-el="Ξεχωριστή από το Nepsis" data-en="Separate from Nepsis">Ξεχωριστή από το Nepsis</strong>
-    <p data-el="Δεν χρειάζεται να συνδεθείς στον λογαριασμό Nepsis. Η φοιτητική σου ταυτότητα και η πρόοδός σου στο Nepsis παραμένουν ανεξάρτητες." data-en="You do not need to sign in to Nepsis. Your academic identity and your Nepsis progress remain separate.">Δεν χρειάζεται να συνδεθείς στον λογαριασμό Nepsis. Η φοιτητική σου ταυτότητα και η πρόοδός σου στο Nepsis παραμένουν ανεξάρτητες.</p>
-    <strong data-el="Χωρίς αποθήκευση κωδικών" data-en="No credential storage">Χωρίς αποθήκευση κωδικών</strong>
-    <p data-el="Το Nepsis δεν αποθηκεύει το όνομα χρήστη ή τον κωδικό του πανεπιστημίου σου. Τα στοιχεία χρησιμοποιούνται μόνο για το αίτημα προς το φοιτητολόγιο και δεν μπαίνουν στον λογαριασμό σου." data-en="Nepsis does not store your university username or password. They are used only for the student-portal request and are not added to your account.">Το Nepsis δεν αποθηκεύει το όνομα χρήστη ή τον κωδικό του πανεπιστημίου σου. Τα στοιχεία χρησιμοποιούνται μόνο για το αίτημα προς το φοιτητολόγιο και δεν μπαίνουν στον λογαριασμό σου.</p>
-    <small data-el="Για λόγους ασφάλειας, απόφυγε κοινόχρηστες συσκευές και έλεγξε ότι βρίσκεσαι στο επίσημο περιβάλλον του πανεπιστημίου σου." data-en="For security, avoid shared devices and verify that you are using your university's official portal.">Για λόγους ασφάλειας, απόφυγε κοινόχρηστες συσκευές και έλεγξε ότι βρίσκεσαι στο επίσημο περιβάλλον του πανεπιστημίου σου.</small>
-    <p data-el="Τα μαθήματά σου μένουν μόνο σε αυτή τη συσκευή." data-en="Your courses stay on this device only.">Τα μαθήματά σου μένουν μόνο σε αυτή τη συσκευή.</p>
-   </aside>
-  </div>
-  <p><a href="card.html" data-el="Η κάρτα Nepsis μου με QR →" data-en="My Nepsis card with QR →">Η κάρτα Nepsis μου με QR →</a></p>
-  <p><a href="students.html" data-el="Φτιάξε πρόγραμμα διαβάσματος από τα μαθήματά σου →" data-en="Build a study programme from your courses →">Φτιάξε πρόγραμμα διαβάσματος από τα μαθήματά σου →</a></p>
-  <section class="student-portal-results" id="studentPortalResults" aria-live="polite" hidden></section>
-  <section class="course-focus" id="courseFocus" aria-labelledby="courseFocusTitle">
-   <h3 id="courseFocusTitle" data-el="Τα μαθήματά μου" data-en="My courses">Τα μαθήματά μου</h3>
-   <p class="course-focus-lead" data-el="Διάλεξε ένα μάθημα και δώσ' του την προσοχή σου. Ένα τη φορά." data-en="Pick one course and give it your focus. One at a time.">Διάλεξε ένα μάθημα και δώσ' του την προσοχή σου. Ένα τη φορά.</p>
-   <form id="courseFocusAdd" class="course-focus-form" autocomplete="off">
-    <label class="field-label" for="courseFocusName" data-el="Όνομα μαθήματος" data-en="Course name">Όνομα μαθήματος</label>
-    <input class="tool-input" id="courseFocusName" name="name" type="text" maxlength="120" required autocomplete="off">
-    <div class="course-focus-form-row">
-     <label class="field-label" for="courseFocusEcts">ECTS</label>
-     <input class="tool-input" id="courseFocusEcts" name="ects" type="number" min="0" max="60" step="0.5" inputmode="decimal">
-     <label class="field-label" for="courseFocusStatus" data-el="Κατάσταση" data-en="Status">Κατάσταση</label>
-     <select class="tool-input" id="courseFocusStatus" name="status">
-      <option value="owed" data-el="Χρωστούμενο" data-en="To pass">Χρωστούμενο</option>
-      <option value="passed" data-el="Περασμένο" data-en="Passed">Περασμένο</option>
-     </select>
-    </div>
-    <div class="course-focus-form-row">
-     <label class="field-label" for="courseFocusExam" data-el="Ημερομηνία εξέτασης (προαιρετικό)" data-en="Exam date (optional)">Ημερομηνία εξέτασης (προαιρετικό)</label>
-     <input class="tool-input" id="courseFocusExam" name="examDate" type="date">
-     <label class="field-label" for="courseFocusTarget" data-el="Πόσες ώρες θέλεις να δώσεις σε αυτό;" data-en="How many hours do you want to give it?">Πόσες ώρες θέλεις να δώσεις σε αυτό;</label>
-     <input class="tool-input" id="courseFocusTarget" name="targetHours" type="number" min="0" max="400" step="0.5" inputmode="decimal">
-    </div>
-    <button class="tool-button" type="submit" data-el="Προσθήκη μαθήματος" data-en="Add course">Προσθήκη μαθήματος</button>
-   </form>
-   <p class="tool-message" id="courseFocusMessage" role="status" aria-live="polite"></p>
-   <details class="course-focus-import">
-    <summary data-el="Εισαγωγή CSV" data-en="Import CSV">Εισαγωγή CSV</summary>
-    <p data-el="Ένα μάθημα ανά γραμμή, ή CSV: name,ects,status,examDate,targetHours. Η κατάσταση είναι owed ή passed." data-en="One course per line, or CSV: name,ects,status,examDate,targetHours. Status is owed or passed.">Ένα μάθημα ανά γραμμή, ή CSV: name,ects,status,examDate,targetHours. Η κατάσταση είναι owed ή passed.</p>
-    <textarea id="courseFocusPaste" class="tool-input course-focus-paste" rows="4" maxlength="20000" data-placeholder-el="Ανάλυση Ι" data-placeholder-en="Analysis I" placeholder="Ανάλυση Ι"></textarea>
-    <input id="courseFocusFile" type="file" accept=".csv,.txt,text/csv,text/plain">
-    <button class="mini-button" id="courseFocusImport" type="button" data-el="Εισαγωγή CSV" data-en="Import CSV">Εισαγωγή CSV</button>
-   </details>
-   <button class="mini-button" id="courseFocusDemo" type="button" data-el="Δοκίμασε με δείγμα" data-en="Try with sample data">Δοκίμασε με δείγμα</button>
-   <div class="course-focus-tabs" role="tablist" aria-label="Μαθήματα">
-    <button class="course-focus-tab" id="courseTabOwed" type="button" role="tab" aria-selected="true" aria-controls="courseFocusOwed" tabindex="0" data-el="Χρωστούμενα" data-en="To pass">Χρωστούμενα</button>
-    <button class="course-focus-tab" id="courseTabPassed" type="button" role="tab" aria-selected="false" aria-controls="courseFocusPassed" tabindex="-1" data-el="Περασμένα" data-en="Passed">Περασμένα</button>
-   </div>
-   <div id="courseFocusOwed" class="course-focus-list" role="tabpanel" aria-labelledby="courseTabOwed"></div>
-   <div id="courseFocusPassed" class="course-focus-list" role="tabpanel" aria-labelledby="courseTabPassed" hidden></div>
-  </section>
-  <p class="student-portal-footnote" data-el="Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο." data-en="Availability and result fields depend on your institution's information system. Always use your university portal for official confirmation.">Η διαθεσιμότητα και τα πεδία των αποτελεσμάτων εξαρτώνται από το πληροφοριακό σύστημα του ιδρύματός σου. Για επίσημη επιβεβαίωση, χρησιμοποίησε πάντα το πανεπιστημιακό φοιτητολόγιο.</p>
+ <article class="tool-panel">
+  <div class="section-kicker" data-el="ΦΟΙΤΗΤΕΣ" data-en="STUDENTS">ΦΟΙΤΗΤΕΣ</div>
+  <h2 data-el="Τα μαθήματά σου" data-en="Your courses">Τα μαθήματά σου</h2>
+  <p class="tool-intro" data-el="Σύνδεση πανεπιστημίου και πρόγραμμα διαβάσματος στη δική τους σελίδα." data-en="University connection and study programme on their own page.">Σύνδεση πανεπιστημίου και πρόγραμμα διαβάσματος στη δική τους σελίδα.</p>
+  <p><a class="btn secondary" href="students.html" data-el="Άνοιξε Φοιτητές →" data-en="Open Students →">Άνοιξε Φοιτητές →</a></p>
  </article>
-
 </section>
 <section class="panel" style="margin-top:18px"><h2 class="section-title" data-el="Ένας χώρος που ανήκει σε σένα" data-en="A space that belongs to you">Ένας χώρος που ανήκει σε σένα</h2><p data-el="Οι στόχοι και το προφίλ σου αποθηκεύονται ιδιωτικά. Το ιστορικό και η εβδομαδιαία αναφορά υπολογίζονται από τις συνεδρίες συγκέντρωσης που έχεις καταγράψει." data-en="Your goals and profile are stored privately. Your history and weekly report are calculated from the focus sessions you have recorded.">Οι στόχοι και το προφίλ σου αποθηκεύονται ιδιωτικά. Το ιστορικό και η εβδομαδιαία αναφορά υπολογίζονται από τις συνεδρίες συγκέντρωσης που έχεις καταγράψει.</p><p class="privacy" id="spaceSyncNote" data-el="Ως επισκέπτης, τα στοιχεία σου αποθηκεύονται σε αυτή τη συσκευή. Με σύνδεση, συγχρονίζονται ιδιωτικά στον λογαριασμό σου." data-en="As a guest, your details stay on this device. When signed in, they sync privately to your account.">Ως επισκέπτης, τα στοιχεία σου αποθηκεύονται σε αυτή τη συσκευή. Με σύνδεση, συγχρονίζονται ιδιωτικά στον λογαριασμό σου.</p></section>
 
@@ -352,14 +257,11 @@
 <script src="assets/js/google-oauth.js"></script>
 <script src="assets/js/offline-sync-queue.js"></script>
 <script src="assets/js/pages/my-nepsis-1.js"></script>
-<script src="assets/js/student-portal-config.js"></script>
-<script src="assets/js/student-portal.js"></script>
 
 <script src="assets/js/dialogs.js"></script>
 <script src="assets/js/site-config.js"></script>
 <script src="assets/js/site-navigation.js"></script>
 <script src="assets/js/site-preferences.js"></script>
-<script src="assets/js/course-focus.js"></script>
 <script src="assets/js/ambient-sounds.js"></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/site-dock.js" defer></script>
@@ -367,6 +269,6 @@
 
 <script src="assets/js/warm-pages.js" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/islands.js?v=24" defer></script>
-<script src="assets/js/v11.js?v=24" defer></script>
+<script src="assets/js/islands.js?v=25" defer></script>
+<script src="assets/js/v11.js?v=25" defer></script>
 </body></html>

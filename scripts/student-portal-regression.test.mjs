@@ -31,16 +31,11 @@ test("Student Portal never persists student credentials or sends them to analyti
 });
 
 test("York University never sends credentials to the UniStudents API", async () => {
-  const html = await read("../my-nepsis.html");
-  const js = await read("../assets/js/student-portal.js");
-  assert.ok(html.includes('<option value="york"'));
-  assert.ok(html.includes('id="studentYorkPortalLink"'));
-  assert.ok(html.includes('href="https://wrem.sis.yorku.ca/Apps/WebObjects/ydml.woa/wa/DirectAction/document?name=GradeReportv1%2F"'));
-  assert.ok(html.includes('rel="noopener noreferrer"'));
-  assert.ok(js.includes('university.value === "york"'));
-  assert.ok(js.includes('selectedUniversity === "york"'));
-  assert.ok(js.includes('username.required = !isYork'));
-  assert.ok(js.includes('password.required = !isYork'));
+  const page = await read("../islands/src/StudentsPage.jsx");
+  const myNepsis = await read("../my-nepsis.html");
+  assert.ok(page.includes('["york", "York University"'));
+  assert.ok(page.includes('university === "york"'));
+  assert.ok(!myNepsis.includes('value="york"'));
 });
 
 test("Student Portal is enabled only through the deployed Cloudflare Worker", async () => {
@@ -103,18 +98,13 @@ test("Course focus is manual, local, and does not store credentials", async () =
   const page = await read("../my-nepsis.html");
   const practice = await read("../assets/js/pages/practice-1.js");
   const sw = await read("../sw.js");
-  assert.ok(page.includes('id="courseFocus"'));
-  assert.ok(page.includes('id="courseFocusAdd"'));
-  assert.ok(page.includes('id="courseFocusPaste"'));
-  assert.ok(page.includes('id="courseFocusFile"'));
-  assert.ok(page.includes('id="courseFocusOwed"'));
-  assert.ok(page.includes('id="courseFocusPassed"'));
-  assert.ok(page.includes('id="courseFocusDemo"'));
+  assert.ok(!page.includes('id="courseFocus"'));
+  assert.ok(!page.includes('studentPortalForm'));
+  assert.ok(page.includes('href="students.html"'));
   assert.ok(js.includes('REAL_KEY = "nepsis-course-focus"'));
   assert.ok(js.includes('get("demo") === "1"'));
   assert.ok(js.includes("sample-analysis"));
   assert.ok(js.includes("ingestPayload"));
-  assert.ok(js.includes("Χρωστούμενα") || page.includes("Χρωστούμενα"));
   assert.ok(!js.includes("studentPassword"));
   assert.ok(!js.includes("studentUsername"));
   assert.ok(!js.includes("g-recaptcha"));
@@ -125,10 +115,8 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(portal.includes("NepsisCourseFocus.ingestPayload"));
   assert.ok(!portal.includes("localStorage"));
   assert.ok(practice.includes('dataset.courseFocus === "1"'));
-  assert.ok(page.includes("Τα μαθήματά μου"));
-  assert.ok(page.includes("My courses"));
-  assert.ok(page.includes("Προσθήκη μαθήματος"));
-  assert.ok(page.includes("Εισαγωγή CSV"));
+  assert.ok(page.includes("Τα μαθήματά σου"));
+  assert.ok(page.includes("Your courses"));
   assert.ok(js.includes("Εστίαση σε αυτό"));
   assert.ok(js.includes("Focus on this"));
   assert.ok(js.includes("Τώρα διαβάζεις: "));
@@ -141,9 +129,6 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(js.includes("You left off here: "));
   assert.ok(js.includes("Συνέχισε σε άλλο χρωστούμενο"));
   assert.ok(js.includes("Move on to another course"));
-  assert.ok(page.includes('role="tablist"'));
-  assert.ok(page.includes('id="courseTabOwed"'));
-  assert.ok(page.includes('id="courseTabPassed"'));
   assert.ok(js.includes("Το ελάχιστο είναι 5 λεπτά."));
   assert.ok(js.includes("Minimum is 5 minutes."));
   assert.ok(js.includes("[5, 10, 25, 45, 60]"));
@@ -151,7 +136,7 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(js.includes("Added 1 course."));
   assert.ok(js.includes("Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε."));
   assert.ok(js.includes("Skipped 1 line that couldn't be read."));
-  assert.ok(sw.includes("nepsis-v124"));
+  assert.ok(sw.includes("nepsis-v125"));
   assert.ok(sw.includes("assets/js/course-focus.js"));
 });
 

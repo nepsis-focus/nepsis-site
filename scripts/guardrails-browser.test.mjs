@@ -426,7 +426,7 @@ for (const vp of VIEWPORTS) {
       grouped.sections[3].title === "Nepsis+",
       wantSections);
     const wantHrefs = ["practice.html", "coach.html", "reset.html", "break.html",
-      "my-nepsis.html", "diary.html", "card.html", "my-nepsis.html#studentPortal", "exams.html",
+      "my-nepsis.html", "diary.html", "card.html", "students.html", "exams.html",
       "library.html", "how.html", "research.html", "faq.html", "community.html",
       "premium.html", "desktop.html", "contact.html", "privacy.html", "terms.html"];
     check(`REGRESSION menu-grouped-all-links-present [${vp.name}]`,
@@ -494,6 +494,43 @@ for (const vp of VIEWPORTS) {
       await page.evaluate(() => document.querySelector(".uni-tab-panel")?.textContent.includes("Mock")));
     check(`REGRESSION unistudents-no-overflow [${vp.name}]`,
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page._ctx.close();
+  }
+  // UniStudents 2026-12-16: everything on Students page. Only separate
+  // screen is academic sign-in; success returns to courses on same page.
+  // My Nepsis has no UniStudents block, only a clean Students link.
+  {
+    const page = await newPage(vp, "el");
+    await page.route("https://nepsis-student-api-proxy.nepsis-corp.workers.dev/**", route => route.fulfill({
+      status: 200, contentType: "application/json",
+      body: JSON.stringify({ student: { grades: { semesters: [{ id: 5, courses: [
+        { id: "dm1", name: "Ψηφιακό Μάρκετινγκ", ects: 6, grade: null },
+        { id: "st1", name: "Στατιστική", ects: 5, grade: null }
+      ] }] } } })
+    }));
+    await goto(page, "students.html");
+    await page.waitForTimeout(700);
+    const beforeUrl = page.url();
+    await page.locator(".uni-connect").click(); await page.waitForTimeout(350);
+    check(`REGRESSION unistudents-academic-screen-same-page [${vp.name}]`,
+      page.url() === beforeUrl && await page.locator(".uni-connect-screen").isVisible() &&
+      await page.locator("#uniUniversity").isVisible());
+    await page.selectOption("#uniUniversity", "duth");
+    await page.fill("#uniUsername", "guardrail-user");
+    await page.fill("#uniPassword", "guardrail-secret");
+    await page.locator(".uni-connect-submit").click(); await page.waitForTimeout(700);
+    check(`REGRESSION unistudents-connect-returns-courses [${vp.name}]`,
+      page.url() === beforeUrl &&
+      await page.evaluate(() => document.body.textContent.includes("Συνδέθηκες") &&
+        document.body.textContent.includes("Ψηφιακό Μάρκετινγκ") &&
+        !document.querySelector(".uni-connect-screen")));
+    check(`REGRESSION unistudents-password-not-stored [${vp.name}]`,
+      await page.evaluate(() => !Object.values(localStorage).join(" ").includes("guardrail-secret")));
+    await goto(page, "my-nepsis.html");
+    await page.waitForTimeout(500);
+    check(`REGRESSION my-nepsis-no-unistudents-block [${vp.name}]`,
+      await page.evaluate(() => !document.querySelector("#studentPortal,#studentPortalForm,#courseFocus") &&
+        !!document.querySelector('a[href="students.html"]')));
     await page._ctx.close();
   }
   // REGRESSION: Focus sounds must not overlap the Get-in-touch email form.

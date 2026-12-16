@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Dial from "./Dial.jsx";
 import { Button } from "./components/ui/button.jsx";
-import { CalendarCheck, ClipboardCheck, RotateCcw, FileQuestion, CloudUpload, Play, Check, GraduationCap } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, RotateCcw, FileQuestion, CloudUpload, Play, Check, GraduationCap, ArrowLeft, LockKeyhole } from "lucide-react";
 
 /* UniStudents study programme.
    Free for everyone. Local by default; account save only after explicit
-   consent. The university connection lives on my-nepsis.html and its
-   password is never stored or included in saved study data. */
+   consent. Everything lives on the Students page: the only separate
+   screen is the academic sign-in, and its password is never stored or
+   included in saved study data. */
 
 const PLAN_KEY = "nepsis-study-plan";
 const COURSE_KEY = "nepsis-course-focus";
@@ -87,6 +88,32 @@ function daysUntil(dateStr) {
   return Math.round((exam - today) / 86400000);
 }
 
+const UNIVERSITIES = [
+  ["aspete", "Α.Σ.ΠΑΙ.Τ.Ε.", "ASPETE"],
+  ["auth", "Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης", "Aristotle University of Thessaloniki"],
+  ["aua", "Γεωπονικό Πανεπιστήμιο Αθηνών", "Agricultural University of Athens"],
+  ["duth", "Δημοκρίτειο Πανεπιστήμιο Θράκης", "Democritus University of Thrace"],
+  ["ihu", "Διεθνές Πανεπιστήμιο Ελλάδος", "International Hellenic University"],
+  ["ntua", "Εθνικό Μετσόβιο Πολυτεχνείο", "National Technical University of Athens"],
+  ["uoa", "Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών", "National and Kapodistrian University of Athens"],
+  ["hmu", "Ελληνικό Μεσογειακό Πανεπιστήμιο", "Hellenic Mediterranean University"],
+  ["ionio", "Ιόνιο Πανεπιστήμιο", "Ionian University"],
+  ["aueb", "Οικονομικό Πανεπιστήμιο Αθηνών", "Athens University of Economics and Business"],
+  ["aegean", "Πανεπιστήμιο Αιγαίου", "University of the Aegean"],
+  ["uniwa", "Πανεπιστήμιο Δυτικής Αττικής", "University of West Attica"],
+  ["uowm", "Πανεπιστήμιο Δυτικής Μακεδονίας", "University of Western Macedonia"],
+  ["uoi", "Πανεπιστήμιο Ιωαννίνων", "University of Ioannina"],
+  ["uoc", "Πανεπιστήμιο Κρήτης", "University of Crete"],
+  ["upatras", "Πανεπιστήμιο Πατρών", "University of Patras"],
+  ["unipi", "Πανεπιστήμιο Πειραιώς", "University of Piraeus"],
+  ["uop", "Πανεπιστήμιο Πελοποννήσου", "University of the Peloponnese"],
+  ["panteion", "Πάντειο Πανεπιστήμιο", "Panteion University"],
+  ["tuc", "Πολυτεχνείο Κρήτης", "Technical University of Crete"],
+  ["teiwest", "Πρώην ΤΕΙ Δυτικής Ελλάδας", "Former Technological Educational Institute of Western Greece"],
+  ["hua", "Χαροκόπειο Πανεπιστήμιο", "Harokopio University"],
+  ["york", "York University", "York University"],
+];
+
 export default function StudentsPage() {
   const [lang, setLang] = useState(() => (document.documentElement.lang === "el" ? "el" : "en"));
   useEffect(() => {
@@ -141,6 +168,11 @@ export default function StudentsPage() {
   const [accountStatus, setAccountStatus] = useState("");
   const [remotePlan, setRemotePlan] = useState(null);
   const [accountBusy, setAccountBusy] = useState(false);
+  const [view, setView] = useState("students"); // students | academic-connect
+  const [connectStatus, setConnectStatus] = useState("");
+  const [connectBusy, setConnectBusy] = useState(false);
+  const [accountEmail, setAccountEmail] = useState("");
+  const [signInBusy, setSignInBusy] = useState(false);
 
   const persistProgress = (next) => {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(next)); } catch (e) {}
@@ -170,6 +202,7 @@ export default function StudentsPage() {
   };
   useEffect(() => {
     const client = supabaseClient();
+    if (client && window.NepsisGoogleAuth?.watchPopupCompletion) window.NepsisGoogleAuth.watchPopupCompletion(client);
     if (!client?.auth?.getSession) return undefined;
     let alive = true;
     const applySession = async (session) => {
@@ -323,11 +356,181 @@ export default function StudentsPage() {
     setAccountStatus(t("Φορτώθηκε το αποθηκευμένο πρόγραμμα.", "Saved programme loaded."));
   };
 
+  const openAcademicConnect = () => {
+    setConnectStatus("");
+    setView("academic-connect");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const closeAcademicConnect = () => {
+    setView("students");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const importAcademicCourses = (payload) => {
+    const student = payload?.student || {};
+    const pools = [];
+    if (Array.isArray(student.grades?.semesters)) pools.push(student.grades.semesters);
+    if (Array.isArray(student.progress?.semesters)) pools.push(student.progress.semesters);
+    const incoming = [];
+    pools.forEach((semesters) => semesters.forEach((semester) => {
+      (Array.isArray(semester.courses) ? semester.courses : []).forEach((course) => {
+        const name = String(course?.name || "").trim().slice(0, 120);
+        if (!name) return;
+        const passed = course.isExempted === true || course.latestExamGrade?.isPassed === true ||
+          (typeof course.grade === "number" && course.grade >= 5) ||
+          (typeof course.latestExamGrade?.grade === "number" && course.latestExamGrade.grade >= 5);
+        incoming.push({
+          id: String(course.id || course.displayCode || name).toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 64) || name,
+          name, ects: validEcts(course.ects), examDate: "", status: passed ? "passed" : "owed",
+        });
+      });
+    }));
+    const owed = incoming.filter((c) => c.status !== "passed");
+    if (!owed.length) return 0;
+    setCourses((current) => {
+      const known = new Set(current.map((c) => c.id));
+      const knownNames = new Set(current.map((c) => c.name.toLocaleLowerCase("el")));
+      const fresh = owed.filter((c) => !known.has(c.id) && !knownNames.has(c.name.toLocaleLowerCase("el")));
+      const next = [...current, ...fresh.map(({ status, ...c }) => c)];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(COURSE_KEY) || "null") || { courses: [] };
+        const stored = Array.isArray(parsed.courses) ? parsed.courses : [];
+        const storedIds = new Set(stored.map((c) => String(c.id)));
+        parsed.courses = [...stored, ...fresh.filter((c) => !storedIds.has(c.id)).map((c) => ({ ...c, minutes: 0 }))];
+        localStorage.setItem(COURSE_KEY, JSON.stringify(parsed));
+      } catch (e) {}
+      return next;
+    });
+    return owed.length;
+  };
+  const submitAcademicConnect = async (event) => {
+    event.preventDefault();
+    if (connectBusy) return;
+    const form = event.currentTarget;
+    const university = form.elements.university.value;
+    const usernameInput = form.elements.username;
+    const passwordInput = form.elements.password;
+    if (university === "york") {
+      setConnectStatus(t("Το York συνδέεται από την επίσημη αναφορά του.", "York connects through its official report."));
+      return;
+    }
+    const config = window.NepsisStudentPortalConfig || {};
+    if (config.enabled !== true || typeof config.apiBaseUrl !== "string" || !config.apiBaseUrl.startsWith("https://")) {
+      setConnectStatus(t("Η σύνδεση δεν είναι διαθέσιμη αυτή τη στιγμή.", "Connection is not available right now."));
+      return;
+    }
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+    if (!university || !username || !password) {
+      setConnectStatus(t("Συμπλήρωσε πανεπιστήμιο, όνομα χρήστη και κωδικό.", "Choose your university and enter username and password."));
+      return;
+    }
+    setConnectBusy(true);
+    setConnectStatus(t("Συνδέεται…", "Connecting…"));
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 60000);
+    try {
+      const response = await fetch(config.apiBaseUrl.replace(/\/+$/, "") + "/api/student/" + encodeURIComponent(university), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ username, password }),
+        credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", redirect: "error",
+        signal: controller.signal,
+      });
+      let body = null;
+      try { body = await response.json(); } catch (e) { body = null; }
+      if (response.status === 401) throw new Error("invalid");
+      if (response.status === 408 || response.status === 504) throw new Error("timeout");
+      if (response.status === 400 && body?.captchaSystem) throw new Error("captcha");
+      if (!response.ok || !body?.student) throw new Error("failed");
+      const count = importAcademicCourses(body);
+      usernameInput.value = "";
+      passwordInput.value = "";
+      setStep(0);
+      setView("students");
+      setConnectStatus(count
+        ? t(`Συνδέθηκες. ${count} μαθήματα είναι εδώ. Διάλεξε έως 3.`, `Connected. ${count} courses are here. Choose up to 3.`)
+        : t("Συνδέθηκες, αλλά δεν βρέθηκαν μαθήματα για πρόγραμμα.", "Connected, but no courses were found for a programme."));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (error) {
+      passwordInput.value = "";
+      setConnectStatus(error?.message === "invalid"
+        ? t("Λάθος στοιχεία. Έλεγξε όνομα χρήστη και κωδικό.", "Wrong details. Check username and password.")
+        : error?.message === "captcha"
+          ? t("Το φοιτητολόγιο ζήτησε επιπλέον επαλήθευση.", "The portal asked for extra verification.")
+          : error?.message === "timeout" || error?.name === "AbortError"
+            ? t("Η σύνδεση άργησε. Δοκίμασε ξανά.", "Connection timed out. Try again.")
+            : t("Δεν έγινε η σύνδεση. Δοκίμασε ξανά.", "Connection failed. Try again."));
+    } finally {
+      window.clearTimeout(timeout);
+      setConnectBusy(false);
+    }
+  };
+  const signInGoogleInline = async (event) => {
+    const client = supabaseClient();
+    if (!client || !window.NepsisGoogleAuth?.signIn) {
+      setAccountStatus(t("Η σύνδεση Nepsis δεν είναι διαθέσιμη αυτή τη στιγμή.", "Nepsis sign-in is not available right now."));
+      return;
+    }
+    await window.NepsisGoogleAuth.signIn({
+      client, button: event.currentTarget, lang,
+      onMessage: (text) => setAccountStatus(text || ""),
+      onError: () => setAccountStatus(t("Δεν έγινε η σύνδεση. Δοκίμασε ξανά.", "Sign-in failed. Try again.")),
+    });
+  };
+  const signInEmailInline = async (event) => {
+    event.preventDefault();
+    const client = supabaseClient();
+    const email = accountEmail.trim();
+    if (!client || !email) return;
+    setSignInBusy(true);
+    const { error } = await client.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: new URL("students.html", window.location.href).toString() },
+    });
+    setSignInBusy(false);
+    setAccountStatus(error
+      ? t("Δεν στάλθηκε ο σύνδεσμος. Έλεγξε το email.", "The link was not sent. Check the email.")
+      : t("Στάλθηκε σύνδεσμος στο email σου.", "A sign-in link is on its way to your email."));
+  };
+
   const plan = step === chosen.length + 2 ? saved : null;
   const activeItem = plan?.items?.find((i) => i.course.id === activeCourseId) || plan?.items?.[0] || null;
   const todayMinutes = activeItem?.perDay ? Math.max(5, Math.round(activeItem.perDay * 60)) : 25;
   const activeCheck = activeItem ? checks[activeItem.course.id] : null;
   const activeMock = activeItem ? mocks[activeItem.course.id] : null;
+
+  if (view === "academic-connect") {
+    return (
+      <div className="uni-page uni-connect-page">
+        <button type="button" className="uni-back" onClick={closeAcademicConnect}>
+          <ArrowLeft size={20} aria-hidden="true" /> {t("Πίσω στα μαθήματα", "Back to courses")}
+        </button>
+        <section className="uni-connect-screen" aria-label={t("Σύνδεση ακαδημαϊκού λογαριασμού", "Academic account sign-in")}>
+          <div className="uni-connect-copy">
+            <span className="uni-eyebrow">{t("Φοιτητές", "Students")}</span>
+            <h1>{t("Σύνδεση πανεπιστημίου", "Connect university")}</h1>
+            <p>{t("Μόνο για να έρθουν τα μαθήματά σου εδώ.", "Only to bring your courses here.")}</p>
+            <p className="uni-connect-safe"><LockKeyhole size={18} aria-hidden="true" /> {t("Ο κωδικός δεν αποθηκεύεται.", "Your password is not stored.")}</p>
+          </div>
+          <form className="uni-connect-form" autoComplete="off" onSubmit={submitAcademicConnect}>
+            <label htmlFor="uniUniversity">{t("Πανεπιστήμιο", "University")}</label>
+            <select id="uniUniversity" name="university" required defaultValue="">
+              <option value="">{t("Διάλεξε πανεπιστήμιο", "Choose university")}</option>
+              {UNIVERSITIES.map(([value, el, en]) => <option key={value} value={value}>{t(el, en)}</option>)}
+            </select>
+            <label htmlFor="uniUsername">{t("Όνομα χρήστη", "Username")}</label>
+            <input id="uniUsername" name="username" type="text" maxLength="160" autoComplete="off" autoCapitalize="none" spellCheck="false" required />
+            <label htmlFor="uniPassword">{t("Κωδικός", "Password")}</label>
+            <input id="uniPassword" name="password" type="password" maxLength="256" autoComplete="new-password" required />
+            <button type="submit" className="uni-btn uni-btn-primary uni-connect-submit" disabled={connectBusy} aria-busy={connectBusy}>
+              <GraduationCap size={21} aria-hidden="true" /> {connectBusy ? t("Συνδέεται…", "Connecting…") : t("Σύνδεση", "Connect")}
+            </button>
+            {connectStatus && <p className="uni-connect-status" role="status" aria-live="polite">{connectStatus}</p>}
+          </form>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="uni-page">
@@ -335,10 +538,11 @@ export default function StudentsPage() {
         <span className="uni-eyebrow">{t("Φοιτητές", "Students")}</span>
         <h1>{t("Τα μαθήματά σου.", "Your courses.")}</h1>
         <p>{t("Συνδέσου. Διάλεξε. Ξεκίνα.", "Connect. Choose. Start.")}</p>
-        <a className="uni-connect" href="my-nepsis.html#studentPortal">
+        <button type="button" className="uni-connect" onClick={openAcademicConnect}>
           <GraduationCap size={22} aria-hidden="true" />
           {t("Σύνδεση πανεπιστημίου", "Connect university")}
-        </a>
+        </button>
+        {connectStatus && <p className="uni-connect-return" role="status">{connectStatus}</p>}
         <a className="uni-faq-link" href="faq.html#unistudents">
           {t("Πώς δουλεύει;", "How does it work?")}
         </a>
@@ -586,7 +790,19 @@ export default function StudentsPage() {
                 </div>
               </>
             ) : (
-              <a className="uni-btn uni-btn-primary uni-account-link" href="my-nepsis.html">{t("Σύνδεση Nepsis", "Sign in to Nepsis")}</a>
+              <div className="uni-inline-signin">
+                <button type="button" className="uni-btn uni-btn-primary" onClick={signInGoogleInline}>
+                  {t("Συνέχεια με Google", "Continue with Google")}
+                </button>
+                <form className="uni-email-signin" onSubmit={signInEmailInline}>
+                  <input type="email" value={accountEmail} onChange={(e) => setAccountEmail(e.target.value)}
+                    placeholder={t("Το email σου", "Your email")} autoComplete="email" inputMode="email" required
+                    aria-label={t("Email για σύνδεση Nepsis", "Email for Nepsis sign-in")} />
+                  <button type="submit" className="uni-btn uni-btn-ghost" disabled={signInBusy}>
+                    {signInBusy ? t("Στέλνεται…", "Sending…") : t("Στείλε σύνδεσμο", "Send link")}
+                  </button>
+                </form>
+              </div>
             )}
             {accountStatus && <p className="uni-account-status" role="status">{accountStatus}</p>}
           </section>
