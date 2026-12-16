@@ -980,3 +980,75 @@ body.v11 #stageGrid .stage .ring{
 @media (max-width:767px){
   body.v11 #stageGrid .stage .ring{padding:4px 0 14px!important;margin:6px auto 4px!important}
 }
+
+/* ===== Nepsis Bot widget (Αλέξανδρος 2026-12-16) =====
+   Small real triple-knot logo bottom-right, discreet. Bubble once
+   after ~3s, closes itself, remembered 7 days. Never covers menu,
+   modals, sheets or a running timer: it hides under all of them. */
+body.v11>.v11-bot{
+  position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:90; display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+}
+.v11-bot__btn{
+  width:54px; height:54px; border-radius:50%; flex:none;
+  display:grid; place-items:center;
+  background:var(--ds-caramel-50);
+  border:1.5px solid var(--ds-caramel-300);
+  box-shadow:var(--ds-shadow-md);
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  transition:transform var(--ds-duration-fast) var(--ds-ease),
+    box-shadow var(--ds-duration-fast) var(--ds-ease);
+}
+.v11-bot__btn svg{width:34px; height:34px; display:block}
+.v11-bot__btn:hover{transform:translateY(-2px); box-shadow:var(--ds-shadow-lg)}
+.v11-bot__btn:active{transform:scale(.96)}
+.v11-bot__btn:focus-visible,.v11-bot__bubble:focus-visible,.v11-bot__close:focus-visible{
+  outline:2px solid var(--ds-focus); outline-offset:3px;
+}
+.v11-bot__bubble{
+  position:relative; max-width:min(240px,calc(100vw - 96px));
+  padding:10px 14px; border-radius:18px 18px 6px 18px;
+  background:var(--ds-canvas); color:var(--ds-ink);
+  border:1px solid var(--ds-caramel-200);
+  box-shadow:var(--ds-shadow-md);
+  font-size:14.5px; font-weight:800; line-height:1.35; text-decoration:none;
+  opacity:0; transform:translateY(6px) scale(.97); transform-origin:bottom right;
+  transition:opacity var(--ds-duration-base) var(--ds-ease),
+    transform var(--ds-duration-base) var(--ds-ease);
+}
+.v11-bot__bubble.is-open{opacity:1; transform:none}
+.v11-bot__bubble[hidden],.v11-bot__close[hidden]{display:none!important}
+.v11-bot__close{
+  position:absolute; top:-22px; right:-8px;
+  width:44px; height:44px; padding:0; border:0; background:transparent;
+  display:grid; place-items:center; cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.v11-bot__close-ic{
+  width:22px; height:22px; padding:4px; box-sizing:border-box;
+  border-radius:50%; background:var(--ds-canvas); color:var(--ds-muted);
+  border:1px solid var(--ds-border); box-shadow:var(--ds-shadow-sm);
+}
+/* Hide under menu, modals, sheets, install prompt and running timer. */
+body.v11-menu-open>.v11-bot,body.zen-active>.v11-bot,body.vi-open>.v11-bot,
+body.v11-send-open>.v11-bot,
+body:has(.acc-modal.open)>.v11-bot,body:has(.drawer.open)>.v11-bot,
+body:has(.nepsis-lang-sheet.open)>.v11-bot,
+body:has(.nepsis-dialog[open])>.v11-bot,
+body:has(.np-install-prompt.is-visible)>.v11-bot,
+body:has(.cc-panel:not([hidden]))>.v11-bot,
+body:has(#nepsisAmbientPanel:not([hidden]))>.v11-bot,
+body:has(#fzZen:not([hidden]))>.v11-bot{display:none!important}
+/* Room at the very bottom so the icon never covers footer links. */
+body.v11 footer{padding-bottom:80px!important}
+body.v11:not(:has(footer)){padding-bottom:76px}
+@media (max-width:767px){
+  body.v11>.v11-bot{right:14px; bottom:calc(14px + env(safe-area-inset-bottom))}
+  .v11-bot__btn{width:50px; height:50px}
+  .v11-bot__btn svg{width:31px; height:31px}
+  .v11-bot__bubble{font-size:14px; padding:9px 13px}
+  body.v11 footer{padding-bottom:78px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .v11-bot__btn,.v11-bot__bubble{transition:none}
+}
