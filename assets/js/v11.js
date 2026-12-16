@@ -119,7 +119,7 @@
       ["my-nepsis.html", "chart-column", t("Πρόοδος", "Progress"), t("Charts και σερί", "Charts and streak")],
       ["diary.html", "calendar-days", t("Ημερολόγιο", "Diary"), t("Οι μέρες σου", "Your days")],
       ["card.html", "qr-code", "Card", t("QR και Google Wallet", "QR and Google Wallet")],
-      ["my-nepsis.html#studentPortal", "graduation-cap", t("Φοιτητές", "Students"), t("Η φοιτητική σου πύλη", "Your student portal")],
+      ["students.html", "graduation-cap", t("Φοιτητές", "Students"), t("Τα μαθήματά σου", "Your courses")],
       ["exams.html", "file-text", t("Εξετάσεις", "Exams"), t("Πλάνο χωρίς πανικό", "A plan without panic")]
     ]],
     [t("Μάθε", "Learn"), [
@@ -419,7 +419,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v122";
+    build.textContent = "Nepsis v125";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

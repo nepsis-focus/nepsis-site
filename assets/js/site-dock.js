@@ -53,7 +53,7 @@
       { key: "stages", el: "Εστίαση", en: "Focus", href: "practice.html#stageGrid", icon: ICON.clock },
       { key: "progress", el: "Πρόοδος", en: "Progress", href: "practice.html#progress", icon: ICON.bars },
       { key: "community", el: "Discord", en: "Discord", href: "community.html", icon: ICON.people },
-      { key: "student", el: "Φοιτητές", en: "Students", href: "my-nepsis.html#studentPortal", icon: ICON.cap },
+      { key: "student", el: "Φοιτητές", en: "Students", href: "students.html", icon: ICON.cap },
       { key: "account", el: "Προφίλ", en: "Profile", account: true, icon: ICON.person }
     ] },
     { id: "tools", title: { el: "Εργαλεία", en: "Tools" }, fold: true, items: [
