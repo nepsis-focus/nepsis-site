@@ -399,6 +399,101 @@
     else location.href = url("coach.html");
   });
 
+  /* ---- Nepsis Bot widget (Αλέξανδρος, 2026-12-16) ----
+     Small triple-knot icon bottom-right on every page, discreet.
+     After ~3s a small bubble «Θες πλάνο για σήμερα;» shows ONCE and
+     closes itself; tapping icon or bubble opens the Telegram bot
+     (@nepsis_start_bot). Only the Bot here, no AI Coach choice.
+     Remembered for 7 days so it never pops up annoyingly, and it
+     hides under menu/modals/sheets and while a timer runs (zen). */
+  var BOT_BUBBLE_KEY = "nepsis-bot-bubble-until";
+  var botWrap = document.createElement("div");
+  botWrap.className = "v11-bot";
+  var botKnot =
+    '<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">' +
+    '<g fill="none" stroke-width="34">' +
+    '<circle cx="128" cy="92" r="61" stroke="#CA5310"/>' +
+    '<circle cx="86" cy="164" r="61" stroke="#BB4D00"/>' +
+    '<circle cx="170" cy="164" r="61" stroke="#8F250C"/>' +
+    "</g></svg>";
+  var botBtn = document.createElement("a");
+  botBtn.className = "v11-bot__btn";
+  botBtn.href = "https://t.me/nepsis_start_bot";
+  botBtn.target = "_blank";
+  botBtn.rel = "noopener";
+  botBtn.setAttribute("aria-label",
+    t("Nepsis Bot στο Telegram — πλάνο για σήμερα",
+      "Nepsis Bot on Telegram — a plan for today"));
+  botBtn.innerHTML = botKnot;
+  var botBubble = document.createElement("a");
+  botBubble.className = "v11-bot__bubble";
+  botBubble.href = "https://t.me/nepsis_start_bot";
+  botBubble.target = "_blank";
+  botBubble.rel = "noopener";
+  botBubble.hidden = true;
+  botBubble.textContent = t("Θες πλάνο για σήμερα;", "Want a plan for today?");
+  var botClose = document.createElement("button");
+  botClose.type = "button";
+  botClose.className = "v11-bot__close";
+  botClose.hidden = true;
+  botClose.setAttribute("aria-label", t("Κλείσιμο", "Close"));
+  botClose.innerHTML = icon("x", "v11-bot__close-ic");
+  botWrap.append(botBubble, botClose, botBtn);
+  document.body.appendChild(botWrap);
+
+  function botRemember() {
+    try {
+      localStorage.setItem(BOT_BUBBLE_KEY,
+        String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+    } catch (e) {}
+  }
+  function botBubbleDue() {
+    try {
+      return Date.now() > (+localStorage.getItem(BOT_BUBBLE_KEY) || 0);
+    } catch (e) { return false; }
+  }
+  function botBlocked() {
+    return document.body.classList.contains("v11-menu-open") ||
+      document.body.classList.contains("zen-active") ||
+      document.body.classList.contains("vi-open") ||
+      document.body.classList.contains("v11-send-open") ||
+      !!document.querySelector(
+        ".acc-modal.open,.drawer.open,.nepsis-lang-sheet.open," +
+        ".nepsis-dialog[open],.np-install-prompt.is-visible," +
+        ".cc-panel:not([hidden]),#nepsisAmbientPanel:not([hidden])," +
+        "#fzZen:not([hidden])");
+  }
+  var botBubbleTimer = null;
+  function botHideBubble() {
+    clearTimeout(botBubbleTimer);
+    botBubble.classList.remove("is-open");
+    botBubble.hidden = true;
+    botClose.hidden = true;
+  }
+  botClose.addEventListener("click", function () {
+    botRemember();
+    botHideBubble();
+    botBtn.focus();
+  });
+  [botBtn, botBubble].forEach(function (node) {
+    node.addEventListener("click", function () {
+      botRemember();
+      botHideBubble();
+    });
+  });
+  if (botBubbleDue()) {
+    setTimeout(function () {
+      if (!botBubbleDue() || botBlocked() || document.hidden) return;
+      botRemember(); // once per 7 days, even across page changes
+      botBubble.hidden = false;
+      botClose.hidden = false;
+      requestAnimationFrame(function () {
+        botBubble.classList.add("is-open");
+      });
+      botBubbleTimer = setTimeout(botHideBubble, 6500);
+    }, 3000);
+  }
+
   /* Anchor landing: stageGrid sits below the sticky header, not under it. */
   if (location.hash === "#stageGrid") {
     var land = function () {
@@ -420,7 +515,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v126";
+    build.textContent = "Nepsis v130";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
