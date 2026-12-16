@@ -148,8 +148,8 @@
   });
 
   const copy={
-    el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει συμβάντα χρήσης στο PostHog και καθαρισμένες αναφορές σφαλμάτων στο Sentry. Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο"},
-    en:{title:"Optional analytics",body:"Allow sends usage events to PostHog and scrubbed error reports to Sentry. No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy"}
+    el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει συμβάντα χρήσης στο PostHog και καθαρισμένες αναφορές σφαλμάτων στο Sentry. Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο",close:"Κλείσιμο χωρίς επιλογή"},
+    en:{title:"Optional analytics",body:"Allow sends usage events to PostHog and scrubbed error reports to Sentry. No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy",close:"Close without choosing"}
   };
   function language() {
     try { if(localStorage.getItem("nepsis-lang")==="en") return "en"; } catch (_) {}
@@ -160,7 +160,7 @@
   style.textContent=`
     .nepsis-consent-panel{position:fixed;z-index:30;pointer-events:none;left:50%;bottom:calc(var(--wc-dock-clearance, 84px) + 8px);transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:min(42vh,280px);overflow:auto;padding:14px 16px;background:var(--card,#fffaf3);color:var(--fg,#3a2418);border:1px solid var(--border,#eadccb);border-radius:16px;box-shadow:0 12px 36px rgba(40,28,20,.16);font:inherit}
     .nepsis-consent-panel[hidden],.nepsis-consent-settings[hidden]{display:none}
-    .nepsis-consent-panel h2{margin:0 0 4px;font-size:.95rem;line-height:1.3}
+    .nepsis-consent-close{pointer-events:auto;position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}.nepsis-consent-close:focus-visible{outline:3px solid #9A3F14;outline-offset:3px}.nepsis-consent-panel h2{margin:0 44px 4px 0;font-size:.95rem;line-height:1.3}
     .nepsis-consent-panel p{margin:0;font-size:.82rem;line-height:1.4}
     .nepsis-consent-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
     .nepsis-consent-actions button,.nepsis-consent-actions a,.nepsis-consent-settings{pointer-events:auto;min-height:40px;padding:8px 14px;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
@@ -208,12 +208,13 @@
   panel.className="nepsis-consent-panel";panel.hidden=true;panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","false");
   panel.setAttribute("aria-labelledby","nepsis-consent-title");panel.setAttribute("aria-describedby","nepsis-consent-copy");
   const heading=document.createElement("h2");heading.id="nepsis-consent-title";
+  const close=document.createElement("button");close.type="button";close.className="nepsis-consent-close";close.textContent="✕";
   const paragraph=document.createElement("p");paragraph.id="nepsis-consent-copy";
   const actions=document.createElement("div");actions.className="nepsis-consent-actions";
   const accept=document.createElement("button");accept.type="button";accept.className="primary";
   const reject=document.createElement("button");reject.type="button";
   const privacy=document.createElement("a");privacy.href=new URL("privacy.html#analytics-consent",SITE_ROOT).href;
-  actions.append(accept,reject,privacy);panel.append(heading,paragraph,actions);
+  actions.append(accept,reject,privacy);panel.append(close,heading,paragraph,actions);
   const settings=document.createElement("button");settings.type="button";settings.className="nepsis-consent-settings";settings.hidden=true;settings.setAttribute("aria-haspopup","dialog");
   document.body.append(panel,settings);
 
@@ -254,7 +255,7 @@
   function renderLanguage() {
     const text=copy[language()];
     heading.textContent=text.title;paragraph.textContent=text.body;accept.textContent=text.accept;reject.textContent=text.reject;
-    privacy.textContent=text.privacy;settings.textContent=text.manage;
+    privacy.textContent=text.privacy;settings.textContent=text.manage;close.setAttribute("aria-label",text.close);close.title=text.close;
     document.querySelectorAll("[data-nepsis-analytics-settings]").forEach(el=>{ el.textContent=text.manage; });
   }
   new MutationObserver(renderLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
@@ -273,6 +274,15 @@
     }
     hidePanel();startAnalytics();
   }
+  function dismissPanel() {
+    hidePanel();
+    const trigger=document.querySelector("[data-nepsis-analytics-settings]:not([hidden])");
+    if(trigger) trigger.focus();
+  }
+  close.addEventListener("click",dismissPanel);
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&!panel.hidden) dismissPanel();
+  });
   accept.addEventListener("click",()=>choose("granted"));
   reject.addEventListener("click",()=>choose("denied"));
   settings.addEventListener("click",showPanel);
