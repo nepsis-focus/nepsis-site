@@ -221,6 +221,18 @@
     });
   });
 
+  // Intention typed in the dial builder rides into the custom session card
+  // before the one-click handoff starts it.
+  try {
+    const pendingIntention = localStorage.getItem("nepsis-pending-intention");
+    if (pendingIntention && customSessionMode) {
+      const customCard = grid && grid.querySelector(".stage-custom [data-intention-input]");
+      if (customCard) {
+        customCard.value = pendingIntention.slice(0, 200);
+        localStorage.removeItem("nepsis-pending-intention");
+      }
+    }
+  } catch (e) {}
   var PARK_KEY = "nepsis-thought-park";
   // Kept notes show only on the card of the stage that ran (this visit),
   // or, before any stage runs, on the stage of the newest note.
@@ -1301,6 +1313,7 @@
         resetBtn.hidden = !st.running;
         resetBtn.textContent = currentLang === "el" ? "Επαναφορά" : "Reset";
       }
+      card.classList.toggle("is-selected", !!(s.custom || st.running || st.startedAt || st.finishedAt || st.busy));
       card.querySelector(".top span").textContent = s.custom
         ? (currentLang === "el" ? "ΔΙΚΟΣ ΣΟΥ ΧΡΟΝΟΣ" : "YOUR TIMER")
         : (currentLang === "el" ? "ΣΤΑΔΙΟ " : "STAGE ") + (i + 1);
@@ -1435,7 +1448,7 @@
       '</div>' +
       '<div>' + todayLine + '</div>' +
       '<details class="progress-section">' +
-        '<summary>' + (isEl ? "Η πρόοδός μου στα πέντε στάδια" : "My progress across the five stages") + '</summary>' +
+        '<summary>' + (isEl ? "Η πρόοδός μου ανά στάδιο" : "My progress by stage") + '</summary>' +
         '<div class="section-content"><div class="badges">' + badges + '</div><div class="dayline">' + dayBars(today) + '</div></div>' +
       '</details>' +
       '<details class="progress-section" id="achievements">' +
@@ -2382,6 +2395,7 @@
   function goToStage(min, startNow) {
     const st = timers[min];
     if (!st) return;
+    st.el.classList.add("is-selected");
     var ring = st.el.querySelector(".time") || st.el.querySelector(".ring") || st.el;
     ring.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
     st.el.classList.add("is-invited");
@@ -2447,10 +2461,6 @@
       if (st.running || (st.startedAt && !st.finishedAt)) return { ok: false, reason: "already-started" };
       if (st.busy) return { ok: false, reason: "busy" };
       if (st.finishedAt) await resetStage(st);
-      // Select the card in the stage picker so the timer is the visible one.
-      document.querySelectorAll("#stagePicker .stage-picker__button").forEach(function (b) {
-        if (b.textContent.trim() === minutes + "′") b.click();
-      });
       var input = st.el.querySelector("[data-intention-input]");
       if (input) {
         input.value = String(text || "").trim().slice(0, 200);

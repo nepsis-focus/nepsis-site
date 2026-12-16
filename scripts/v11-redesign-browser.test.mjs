@@ -76,9 +76,9 @@ try {
       if (modalOpen) await page.keyboard.press("Escape");
     }
 
-    await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "/practice.html?custom=1&coachStart=5&customTotal=5&customBlock=25&customBreak=5&customRemaining=5#stage-5", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".stage.is-selected .time .odo-digit");
-    assert.equal(await page.locator(".stage-picker__button").count(), 5);
+    assert.equal(await page.locator(".stage-picker__button").count(), 0, "old preset picker must not render");
     assert.equal(await page.evaluate(() =>
       getComputedStyle(document.querySelector(".stage.is-selected .ring svg")).display), "none");
     // Rolling digits are not clipped: no mask, digit window taller than 1em.

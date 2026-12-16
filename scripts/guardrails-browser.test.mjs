@@ -351,9 +351,13 @@ for (const vp of VIEWPORTS) {
       status: 200, contentType: "application/json",
       body: JSON.stringify({ ok: true, active: true, remaining_seconds: 299 })
     }));
-    await goto(page, "practice.html");
-    await page.waitForTimeout(600);
-    await page.locator("[data-start]:visible").first().click();
+    await goto(page, "practice.html?custom=1&coachStart=5&customTotal=5&customBlock=25&customBreak=5&customRemaining=5#stage-5");
+    // The dial session auto-starts on arrival (one-click handoff); only
+    // click Start if it is not already running, or the click would pause it.
+    const alreadyRunning = await page.waitForFunction(
+      () => document.querySelector(".stage.is-running"), { timeout: 6000 }
+    ).then(() => true).catch(() => false);
+    if (!alreadyRunning) await page.locator("[data-start]:visible").first().click();
     await page.waitForTimeout(1400); // across a second change, mid-roll
     const t = await page.evaluate(() => {
       const pill = document.querySelector(".v11-pill");

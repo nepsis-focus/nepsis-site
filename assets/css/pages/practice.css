@@ -1693,3 +1693,49 @@ body.practice-page .stage-done-toast{position:fixed;width:max-content;max-width:
   .welcome-back,.welcome-back.show{transition:none!important}
   .stage-done-check circle,.stage-done-check path{stroke-dashoffset:0;animation:none!important}
 }
+
+/* Free-time plan suggestion — simple, premium, one clear choice */
+.free-time-box{display:grid;gap:10px;padding:16px;border-radius:var(--ds-radius-control);background:rgba(251,186,114,.16);border:1px solid var(--border)}
+.free-time-chips{display:flex;flex-wrap:wrap;gap:8px}
+.free-time-chips .pill{margin:0;min-height:44px;padding:10px 18px;border:1px solid var(--border);background:#fff;color:var(--fg);cursor:pointer;font-weight:800}
+.free-time-chips .pill.active{background:var(--sun);border-color:var(--orange)}
+.free-time-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.free-time-row label{font-weight:800}
+.free-time-row input{width:110px;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--ds-radius-control);font:inherit;font-size:16px;font-weight:900;color:var(--fg);background:#fff}
+.free-time-row .btn{min-height:44px}
+.free-plan-note{margin:0;font-weight:900;line-height:1.5;color:var(--practice-accent-ink,#994019)}
+.free-plan-note:empty{display:none}
+@media (max-width:767px){
+  .free-time-chips{display:grid;grid-template-columns:1fr 1fr}
+  .free-time-chips .pill{width:100%}
+  .free-time-row input{flex:1}
+}
+
+/* One timer design (Αλέξανδρος 2026-12-16): the circular dial is the only
+   visible way to choose time. Preset stage cards stay in the DOM as the
+   timer engine (voice intention, challenge invite, session resume) and
+   only appear while their timer is actually running/paused/complete. */
+body.practice-page .custom-stage-builder{
+  width:min(100%,620px);margin:0 auto;justify-self:center;padding:clamp(20px,4vw,34px);
+  border-radius:var(--ds-radius-card);background:var(--card);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 34px -22px rgba(120,70,40,.35);
+  scroll-margin-top:calc(96px + env(safe-area-inset-top));
+}
+body.practice-page .custom-stage-builder[hidden]{display:none}
+body.practice-page .custom-stage-builder h3{font-size:clamp(1.5rem,4vw,2rem);text-align:center}
+body.practice-page .custom-stage-builder .eyebrow{justify-self:center}
+body.practice-page .custom-stage-builder>p{text-align:center}
+body.practice-page #customDial{display:grid;justify-items:center}
+body.practice-page .custom-stage-patterns{justify-content:center}
+body.practice-page .custom-stage-patterns .pill{min-height:44px;padding:10px 18px;font-weight:800}
+body.practice-page #customStart{width:min(100%,340px);min-height:52px;justify-self:center;justify-content:center;border-radius:var(--ds-radius-pill);font-size:1.02rem}
+body.practice-page #stageGrid{margin:0}
+body.practice-page #stageGrid:has(.stage.is-selected){margin-top:22px}
+/* Running timer: same card family as the dial, no folder tab, centred. */
+body.practice-page #stageGrid .stage.is-selected .stage-folder-tab{display:none}
+body.practice-page #stageGrid .stage.is-selected .top{justify-content:center}
+body.practice-page #stageGrid .stage.is-selected .top .dot2{display:none}
+@media (max-width:767px){
+  body.practice-page .custom-stage-builder{padding:20px 16px}
+  body.practice-page #customStart{width:100%}
+}

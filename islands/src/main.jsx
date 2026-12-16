@@ -519,197 +519,12 @@ function PracticeIsland() {
   );
 }
 
-function StagePicker() {
-  const lang = useLanguage();
-  const [cards, setCards] = useState([]);
-  const [selected, setSelected] = useState(null);
-  const [status, setStatus] = useState("");
-
-  useEffect(() => {
-    const grid = document.getElementById("stageGrid");
-    if (!grid) return undefined;
-
-    const available = Array.from(
-      grid.querySelectorAll(".stage[id^='stage-']")
-    );
-    if (!available.length) return undefined;
-
-    const minutesFor = (card) => Number(card.id.slice("stage-".length));
-    const fromHash = () => {
-      const match = (location.hash || "").match(/^#stage-(\d+)$/);
-      return match
-        ? available.find((card) => minutesFor(card) === Number(match[1]))
-        : null;
-    };
-    const fromQuery = () => {
-      const value = Number(new URLSearchParams(location.search).get("focus"));
-      return available.find((card) => minutesFor(card) === value) || null;
-    };
-    const initial =
-      available.find((card) => card.classList.contains("is-running")) ||
-      fromHash() ||
-      fromQuery() ||
-      available[0];
-
-    available.forEach((card) =>
-      card.classList.toggle("is-selected", card === initial)
-    );
-    setCards(available);
-    setSelected(minutesFor(initial));
-
-    const choose = (minutes) => {
-      const target = available.find((card) => minutesFor(card) === minutes);
-      if (!target) return;
-      const running = available.find((card) =>
-        card.classList.contains("is-running")
-      );
-      if (running && running !== target) {
-        setSelected(minutesFor(running));
-        setStatus(
-          document.documentElement.lang === "el"
-            ? "Το χρονόμετρο τρέχει ήδη. Κάνε παύση πριν αλλάξεις στάδιο."
-            : "A timer is running. Pause it before switching stages."
-        );
-        return;
-      }
-      available.forEach((card) =>
-        card.classList.toggle("is-selected", card === target)
-      );
-      setSelected(minutes);
-      setStatus("");
-    };
-    const syncRunning = () => {
-      const running = available.find((card) =>
-        card.classList.contains("is-running")
-      );
-      if (running) {
-        available.forEach((card) =>
-          card.classList.toggle("is-selected", card === running)
-        );
-        setSelected(minutesFor(running));
-        setStatus("");
-      }
-    };
-    const observer = new MutationObserver(syncRunning);
-    available.forEach((card) =>
-      observer.observe(card, {
-        attributes: true,
-        attributeFilter: ["class"],
-      })
-    );
-
-    const onHashChange = () => {
-      const target = fromHash();
-      if (target) choose(minutesFor(target));
-    };
-    const onShortcut = (event) => {
-      const shortcut = event.target?.closest?.("[data-goto]");
-      if (!shortcut) return;
-      const target = available.find(
-        (card) => minutesFor(card) === Number(shortcut.dataset.goto)
-      );
-      if (target) choose(minutesFor(target));
-    };
-
-    window.addEventListener("hashchange", onHashChange);
-    document.addEventListener("click", onShortcut, true);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("hashchange", onHashChange);
-      document.removeEventListener("click", onShortcut, true);
-    };
-  }, []);
-
-  const select = (minutes, scrollButton) => {
-    const target = cards.find(
-      (card) => Number(card.id.slice("stage-".length)) === minutes
-    );
-    if (!target) return;
-    const running = cards.find((card) => card.classList.contains("is-running"));
-    if (running && running !== target) {
-      setSelected(Number(running.id.slice("stage-".length)));
-      setStatus(
-        lang === "el"
-          ? "Το χρονόμετρο τρέχει ήδη. Κάνε παύση πριν αλλάξεις στάδιο."
-          : "A timer is running. Pause it before switching stages."
-      );
-      return;
-    }
-
-    cards.forEach((card) =>
-      card.classList.toggle("is-selected", card === target)
-    );
-    setSelected(minutes);
-    setStatus("");
-    if (scrollButton) {
-      document
-        .querySelector(
-          `#stagePicker .stage-picker__button[data-minutes="${minutes}"]`
-        )
-        ?.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "nearest",
-        });
-    }
-  };
-
-  if (!cards.length) return null;
-  const minutesLabel = lang === "el" ? "λεπτά" : "minutes";
-
-  return (
-    <>
-      <p
-        className="stage-picker-label"
-        id="stagePickerLabel"
-        data-el="Διάλεξε διάρκεια"
-        data-en="Choose a duration"
-      >
-        {lang === "el" ? "Διάλεξε διάρκεια" : "Choose a duration"}
-      </p>
-      <div
-        className="stage-picker"
-        id="stagePicker"
-        role="group"
-        aria-labelledby="stagePickerLabel"
-      >
-        {cards.map((card) => {
-          const minutes = Number(card.id.slice("stage-".length));
-          return (
-            <button
-              key={minutes}
-              type="button"
-              className="stage-picker__button"
-              data-minutes={minutes}
-              aria-pressed={selected === minutes}
-              aria-label={`${minutes} ${minutesLabel}`}
-              onClick={() => select(minutes, true)}
-            >
-              {minutes}′
-            </button>
-          );
-        })}
-      </div>
-      <p
-        className="stage-picker-status"
-        id="stagePickerStatus"
-        role="status"
-        aria-live="polite"
-      >
-        {status}
-      </p>
-    </>
-  );
-}
-
 function mount(id, component) {
   const node = document.getElementById(id);
   if (node) createRoot(node).render(component);
 }
 
 mount("nepsisPracticeIsland", <PracticeIsland />);
-mount("nepsisStagePicker", <StagePicker />);
 if (!document.getElementById("nepsisTopNav")) { const n=document.createElement("div"); n.id="nepsisTopNav"; document.body.append(n); }
 mount("nepsisTopNav", <BottomNavBar />);
 mount("nepsisDiaryRoot", <DiaryPage />);
@@ -747,7 +562,7 @@ function mountRemainingStaticPages() {
     document.getElementById("coachReactRoot") ||
     document.getElementById("nepsisHomeIsland") ||
     document.getElementById("nepsisPracticeIsland") ||
-    document.getElementById("nepsisStagePicker") ||
+    document.getElementById("customStage") ||
     document.getElementById("nepsisStudentsRoot") ||
     document.getElementById("nepsisCardRoot")
   ) {

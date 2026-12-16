@@ -16,7 +16,8 @@ test("custom stage accepts whole-minute durations from 5 through 720", () => {
   assert.deepEqual(core.buildBlocks(5,25,5),[{focusMinutes:5,breakAfterMinutes:0}]);
   assert.equal(core.buildBlocks(180,25,5).reduce((sum,b)=>sum+b.focusMinutes,0),180);
   assert.throws(()=>core.buildBlocks(4,25,5),/invalid_total_minutes/);
-  assert.throws(()=>core.buildBlocks(181,25,5),/invalid_total_minutes/);
+  assert.equal(core.buildBlocks(720,50,10).reduce((sum,b)=>sum+b.focusMinutes,0),720);
+  assert.throws(()=>core.buildBlocks(721,25,5),/invalid_total_minutes/);
 });
 
 test("default 40-minute plan uses 25 focus, 5 break, then 15 focus", () => {
@@ -56,4 +57,13 @@ test("the AI Coach starts the same custom stage flow and offers adjustment", () 
   assert.match(coachJs,/customTotal/);
   assert.match(coachJs,/coachAdjustForm/);
   assert.match(coachJs,/reflect/);
+});
+
+test("free time suggests about two thirds study with breaks", () => {
+  const plan = core.planFromFreeTime(180, 50, 10);
+  assert.equal(plan.focusMinutes, 120);
+  assert.equal(plan.elapsedMinutes, 140);
+  assert.deepEqual(plan.blocks.map(b=>b.focusMinutes), [50,50,20]);
+  assert.equal(core.planFromFreeTime(60,25,5).focusMinutes, 40);
+  assert.throws(()=>core.planFromFreeTime(10,25,5),/invalid_free_minutes/);
 });
