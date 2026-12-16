@@ -16,7 +16,7 @@
 - Cloudflare Worker: `https://nepsis-student-api-proxy.nepsis-corp.workers.dev`
 - The Render service requires `X-Nepsis-Proxy-Secret` on every `/api/*` route. Requests without it receive HTTP 403.
 - The Worker stores the matching secret as a Cloudflare secret. The value is not present in this repository.
-- The Worker allows the production Nepsis origin and the current Cloudflare Pages preview origin. It only accepts the institution identifiers supported by UniStudents.
+- The Worker allows the production Nepsis origins: github.io, nepsis-site.pages.dev and workers.dev. It only accepts the institution identifiers supported by UniStudents.
 
 ## York University
 
@@ -65,7 +65,15 @@ Before inviting users, verify after the latest Worker deployment:
 
 ## Deploy the proxy worker
 
-Publishing the static site (`nepsis-site`) or its Pages/Workers Builds preview does not publish `nepsis-student-api-proxy`. There is no workflow in this repository that runs `wrangler deploy` for the proxy. Deploy it by hand from the proxy directory, with a Cloudflare API token for the account that already owns the worker (`Account.Workers Scripts:Edit` is enough; do not put the token in the repo or in the command line if it would be logged).
+Publishing the static site (`nepsis-site`) must never publish `nepsis-student-api-proxy`.
+2026-12-16 incident: the proxy Workers Build production `root_directory` was
+`/` instead of `cloudflare/student-api-proxy`, so every site merge deployed
+the static site over the proxy (405, credentials never reached the registry).
+Fixed in Cloudflare: production and preview root are both
+`cloudflare/student-api-proxy`, path includes only
+`cloudflare/student-api-proxy/*`. After every merge run
+`node scripts/student-proxy-live-check.mjs` (health/OPTIONS for github.io,
+pages.dev and workers.dev origins, fake IHU login must be 401, never 405). There is no workflow in this repository that runs `wrangler deploy` for the proxy. Deploy it by hand from the proxy directory, with a Cloudflare API token for the account that already owns the worker (`Account.Workers Scripts:Edit` is enough; do not put the token in the repo or in the command line if it would be logged).
 
 ```bash
 cd cloudflare/student-api-proxy

@@ -18,7 +18,7 @@ const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, ""
 const PAGES = [
   "index.html", "practice.html", "coach.html", "my-nepsis.html", "premium.html",
   "library.html", "community.html", "contact.html", "about.html", "how.html",
-  "faq.html", "exams.html", "students.html", "card.html", "break.html", "diary.html", "desktop.html",
+  "faq.html", "exams.html", "students.html", "card.html", "focus-zone.html", "break.html", "diary.html", "desktop.html",
   "privacy.html", "terms.html", "community-rules.html", "focus-rooms.html",
   "premium-success.html", "reset.html", "404.html",
   "tips/index.html", "tips/ai-in-studying.html", "tips/phone-in-another-room.html"
@@ -425,7 +425,7 @@ for (const vp of VIEWPORTS) {
       /Learn|Μάθε/.test(grouped.sections[2].title) &&
       grouped.sections[3].title === "Nepsis+",
       wantSections);
-    const wantHrefs = ["practice.html", "coach.html", "reset.html", "break.html",
+    const wantHrefs = ["practice.html", "focus-zone.html", "coach.html", "reset.html", "break.html",
       "my-nepsis.html", "diary.html", "card.html", "students.html", "exams.html",
       "library.html", "how.html", "research.html", "faq.html", "community.html",
       "premium.html", "desktop.html", "contact.html", "privacy.html", "terms.html"];
@@ -501,7 +501,10 @@ for (const vp of VIEWPORTS) {
   // My Nepsis has no UniStudents block, only a clean Students link.
   {
     const page = await newPage(vp, "el");
-    await page.route("https://nepsis-student-api-proxy.nepsis-corp.workers.dev/**", route => route.fulfill({
+    let proxyDown = true;
+    await page.route("https://nepsis-student-api-proxy.nepsis-corp.workers.dev/**", route => proxyDown
+      ? route.fulfill({ status: 405, contentType: "text/html", body: "<html>wrong worker</html>" })
+      : route.fulfill({
       status: 200, contentType: "application/json",
       body: JSON.stringify({ student: { grades: { semesters: [{ id: 5, courses: [
         { id: "dm1", name: "Ψηφιακό Μάρκετινγκ", ects: 6, grade: null },
@@ -515,8 +518,26 @@ for (const vp of VIEWPORTS) {
     check(`REGRESSION unistudents-academic-screen-same-page [${vp.name}]`,
       page.url() === beforeUrl && await page.locator(".uni-connect-screen").isVisible() &&
       await page.locator("#uniUniversity").isVisible());
-    await page.selectOption("#uniUniversity", "duth");
+    // Header must never cover the connect screen (2026-12-16 phone photo).
+    check(`REGRESSION unistudents-connect-header-clear [${vp.name}]`,
+      await page.evaluate(() => {
+        const header = document.querySelector("header.top,.topbar,header");
+        const back = document.querySelector(".uni-back");
+        if (!header || !back) return true;
+        return back.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1;
+      }));
+    // Official portal button only for verified institutions (IHU).
+    await page.selectOption("#uniUniversity", "ihu"); await page.waitForTimeout(250);
+    check(`REGRESSION unistudents-official-portal-link [${vp.name}]`,
+      await page.evaluate(() => document.querySelector('.uni-alt-btn[href="https://uniportal.ihu.gr/"]') !== null));
     await page.fill("#uniUsername", "guardrail-user");
+    await page.fill("#uniPassword", "guardrail-secret");
+    // Service down (405 wrong Worker) must say so, never blame credentials.
+    await page.locator(".uni-connect-submit").click(); await page.waitForTimeout(700);
+    check(`REGRESSION unistudents-service-down-message [${vp.name}]`,
+      await page.evaluate(() => document.body.textContent.includes("υπηρεσία σύνδεσης είναι κάτω") &&
+        document.body.textContent.includes("Δεν φταίνε τα στοιχεία σου")));
+    proxyDown = false;
     await page.fill("#uniPassword", "guardrail-secret");
     await page.locator(".uni-connect-submit").click(); await page.waitForTimeout(700);
     check(`REGRESSION unistudents-connect-returns-courses [${vp.name}]`,
@@ -526,6 +547,12 @@ for (const vp of VIEWPORTS) {
         !document.querySelector(".uni-connect-screen")));
     check(`REGRESSION unistudents-password-not-stored [${vp.name}]`,
       await page.evaluate(() => !Object.values(localStorage).join(" ").includes("guardrail-secret")));
+    // Manual courses are a clear first-class path, focused on return.
+    await page.locator(".uni-connect").click(); await page.waitForTimeout(350);
+    await page.locator(".uni-alt-btn", { hasText: "χειροκίνητα" }).click(); await page.waitForTimeout(450);
+    check(`REGRESSION unistudents-manual-courses [${vp.name}]`,
+      await page.evaluate(() => document.body.textContent.includes("Χειροκίνητα μαθήματα") &&
+        document.activeElement?.id === "uniManualName" && !document.querySelector(".uni-connect-screen")));
     await goto(page, "my-nepsis.html");
     await page.waitForTimeout(500);
     check(`REGRESSION my-nepsis-no-unistudents-block [${vp.name}]`,
@@ -900,6 +927,29 @@ for (const vp of VIEWPORTS) {
       check(`responsive-page-height [mobile] ${path}`, d.h <= caps[path], `height ${d.h}px > ${caps[path]}`);
     await page._ctx.close();
   }
+}
+
+/* ---------- Focus Zone: start, pickup warning, return, credits ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "focus-zone.html");
+  check(`focus-zone-loads [${vp.name}]`, await page.locator("#fzStart").isVisible());
+  check(`focus-zone-card [${vp.name}]`, (await page.locator(".fz-stamp").count()) === 10);
+  await page.locator("#fzStart").click();
+  await page.waitForTimeout(600);
+  check(`focus-zone-zen [${vp.name}]`, await page.locator("#fzZen").isVisible());
+  await page.evaluate(() => window.__fz && window.__fz.distract("pickup"));
+  await page.waitForTimeout(400);
+  const warn = await page.locator("#fzSheetTitle").textContent().catch(() => "");
+  check(`focus-zone-pickup-warning [${vp.name}]`, /Άσε το κινητό κάτω/.test(warn || ""), warn || "no sheet");
+  const st = await page.evaluate(() => window.__fz.session());
+  check(`focus-zone-chance-and-penalty [${vp.name}]`, st && st.chancesLeft === 2 && st.penaltyCredits === 2, JSON.stringify(st));
+  await page.locator("#fzSheetBtn").click();
+  await page.waitForTimeout(300);
+  const st2 = await page.evaluate(() => window.__fz.session());
+  check(`focus-zone-return-resumes [${vp.name}]`, st2 && st2.phase === "running");
+  check(`focus-zone-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
 }
 
 await browser.close();

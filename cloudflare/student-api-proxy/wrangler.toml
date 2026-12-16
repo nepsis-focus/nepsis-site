@@ -2,6 +2,10 @@ name = "nepsis-student-api-proxy"
 main = "src/index.js"
 compatibility_date = "2026-12-04"
 workers_dev = true
+keep_vars = true
+
+[vars]
+API_ORIGIN = "https://nepsis-unistudents-api.onrender.com"
 
 [[ratelimits]]
 name = "STUDENT_PORTAL_LIMITER"

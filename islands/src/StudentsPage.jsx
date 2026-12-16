@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Dial from "./Dial.jsx";
 import { Button } from "./components/ui/button.jsx";
-import { CalendarCheck, ClipboardCheck, RotateCcw, FileQuestion, CloudUpload, Play, Check, GraduationCap, ArrowLeft, LockKeyhole } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, RotateCcw, FileQuestion, CloudUpload, Play, Check, GraduationCap, ArrowLeft, LockKeyhole, ExternalLink, PenLine } from "lucide-react";
 
 /* UniStudents study programme.
    Free for everyone. Local by default; account save only after explicit
@@ -114,6 +114,19 @@ const UNIVERSITIES = [
   ["york", "York University", "York University"],
 ];
 
+// Official student portals verified live (HTTP 200) 2026-12-16. Only
+// institutions with a verified official destination get a portal button;
+// the rest use automatic import or manual courses, never a guessed link.
+const OFFICIAL_PORTALS = {
+  ihu: "https://uniportal.ihu.gr/",
+  auth: "https://sis.auth.gr/",
+  uoa: "https://my-uni.uoa.gr/",
+  upatras: "https://progress.upatras.gr/",
+  uoi: "https://classweb.uoi.gr/",
+  uowm: "https://sis.uowm.gr/",
+  york: "https://wrem.sis.yorku.ca/Apps/WebObjects/ydml.woa/wa/DirectAction/document?name=GradeReportv1%2F",
+};
+
 export default function StudentsPage() {
   const [lang, setLang] = useState(() => (document.documentElement.lang === "el" ? "el" : "en"));
   useEffect(() => {
@@ -171,6 +184,7 @@ export default function StudentsPage() {
   const [view, setView] = useState("students"); // students | academic-connect
   const [connectStatus, setConnectStatus] = useState("");
   const [connectBusy, setConnectBusy] = useState(false);
+  const [connectUniversity, setConnectUniversity] = useState("");
   const [accountEmail, setAccountEmail] = useState("");
   const [signInBusy, setSignInBusy] = useState(false);
 
@@ -359,11 +373,19 @@ export default function StudentsPage() {
   const openAcademicConnect = () => {
     setConnectStatus("");
     setView("academic-connect");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    requestAnimationFrame(() => window.scrollTo(0, 0));
   };
   const closeAcademicConnect = () => {
     setView("students");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  };
+  const openManualCourses = () => {
+    setView("students");
+    setStep(0);
+    requestAnimationFrame(() => {
+      const input = document.getElementById("uniManualName");
+      if (input) { input.scrollIntoView({ block: "center" }); input.focus({ preventScroll: true }); }
+    });
   };
   const importAcademicCourses = (payload) => {
     const student = payload?.student || {};
@@ -410,7 +432,8 @@ export default function StudentsPage() {
     const usernameInput = form.elements.username;
     const passwordInput = form.elements.password;
     if (university === "york") {
-      setConnectStatus(t("Το York συνδέεται από την επίσημη αναφορά του.", "York connects through its official report."));
+      window.open(OFFICIAL_PORTALS.york, "_blank", "noopener,noreferrer");
+      setConnectStatus(t("Άνοιξε η επίσημη αναφορά York. Μετά πρόσθεσε τα μαθήματα χειροκίνητα.", "York official report opened. Then add courses manually."));
       return;
     }
     const config = window.NepsisStudentPortalConfig || {};
@@ -425,9 +448,9 @@ export default function StudentsPage() {
       return;
     }
     setConnectBusy(true);
-    setConnectStatus(t("Συνδέεται…", "Connecting…"));
+    setConnectStatus(t("Συνδέεται… Μπορεί να πάρει λίγο.", "Connecting… This can take a moment."));
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 60000);
+    const timeout = window.setTimeout(() => controller.abort(), 90000);
     try {
       const response = await fetch(config.apiBaseUrl.replace(/\/+$/, "") + "/api/student/" + encodeURIComponent(university), {
         method: "POST",
@@ -439,6 +462,8 @@ export default function StudentsPage() {
       let body = null;
       try { body = await response.json(); } catch (e) { body = null; }
       if (response.status === 401) throw new Error("invalid");
+      if (response.status === 429) throw new Error("rate");
+      if ([403, 404, 405, 502, 503, 504].includes(response.status)) throw new Error("service");
       if (response.status === 408 || response.status === 504) throw new Error("timeout");
       if (response.status === 400 && body?.captchaSystem) throw new Error("captcha");
       if (!response.ok || !body?.student) throw new Error("failed");
@@ -458,8 +483,10 @@ export default function StudentsPage() {
         : error?.message === "captcha"
           ? t("Το φοιτητολόγιο ζήτησε επιπλέον επαλήθευση.", "The portal asked for extra verification.")
           : error?.message === "timeout" || error?.name === "AbortError"
-            ? t("Η σύνδεση άργησε. Δοκίμασε ξανά.", "Connection timed out. Try again.")
-            : t("Δεν έγινε η σύνδεση. Δοκίμασε ξανά.", "Connection failed. Try again."));
+            ? t("Η σύνδεση άργησε. Δοκίμασε ξανά ή βάλε τα μαθήματα χειροκίνητα.", "Connection timed out. Try again or add courses manually.")
+            : error?.message === "rate"
+              ? t("Πολλές προσπάθειες. Περίμενε ένα λεπτό.", "Too many attempts. Wait a minute.")
+              : t("Η υπηρεσία σύνδεσης είναι κάτω αυτή τη στιγμή. Δεν φταίνε τα στοιχεία σου. Δοκίμασε αργότερα ή βάλε τα μαθήματα χειροκίνητα.", "The connection service is down right now. Your details are not the problem. Try later or add courses manually."));
     } finally {
       window.clearTimeout(timeout);
       setConnectBusy(false);
@@ -514,7 +541,7 @@ export default function StudentsPage() {
           </div>
           <form className="uni-connect-form" autoComplete="off" onSubmit={submitAcademicConnect}>
             <label htmlFor="uniUniversity">{t("Πανεπιστήμιο", "University")}</label>
-            <select id="uniUniversity" name="university" required defaultValue="">
+            <select id="uniUniversity" name="university" required value={connectUniversity} onChange={(e) => setConnectUniversity(e.target.value)}>
               <option value="">{t("Διάλεξε πανεπιστήμιο", "Choose university")}</option>
               {UNIVERSITIES.map(([value, el, en]) => <option key={value} value={value}>{t(el, en)}</option>)}
             </select>
@@ -527,6 +554,21 @@ export default function StudentsPage() {
             </button>
             {connectStatus && <p className="uni-connect-status" role="status" aria-live="polite">{connectStatus}</p>}
           </form>
+          <div className="uni-connect-alt">
+            <span>{t("Ή αλλιώς", "Or another way")}</span>
+            {OFFICIAL_PORTALS[connectUniversity] ? (
+              <a className="uni-alt-btn" href={OFFICIAL_PORTALS[connectUniversity]} target="_blank" rel="noopener noreferrer">
+                <ExternalLink size={20} aria-hidden="true" /> {t("Άνοιξε το portal της σχολής σου", "Open your university portal")}
+              </a>
+            ) : (
+              <p>{connectUniversity
+                ? t("Για αυτή τη σχολή δεν έχουμε επαληθευμένο portal link ακόμα.", "No verified portal link for this university yet.")
+                : t("Διάλεξε πανεπιστήμιο για το επίσημο portal του, όπου υπάρχει.", "Choose a university for its official portal, where available.")}</p>
+            )}
+            <button type="button" className="uni-alt-btn" onClick={openManualCourses}>
+              <PenLine size={20} aria-hidden="true" /> {t("Βάλε μαθήματα χειροκίνητα", "Add courses manually")}
+            </button>
+          </div>
         </section>
       </div>
     );
@@ -567,8 +609,9 @@ export default function StudentsPage() {
               </button>
             ))}
           </div>
+          <h3 className="uni-manual-title">{t("Χειροκίνητα μαθήματα", "Manual courses")}</h3>
           <div className="uni-add">
-            <input
+            <input id="uniManualName"
               value={newName} onChange={(e) => setNewName(e.target.value)}
               placeholder={t("Όνομα μαθήματος", "Course name")} maxLength="120"
               aria-label={t("Όνομα μαθήματος", "Course name")}

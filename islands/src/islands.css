@@ -569,3 +569,15 @@
 @media(max-width:640px){.uni-connect{width:100%;justify-content:center}.uni-faq-link{margin-left:0}.uni-connect-screen{padding:24px 20px;border-radius:26px}.uni-email-signin{grid-template-columns:1fr}.uni-email-signin .uni-btn{width:100%}}
 @media(min-width:900px){.uni-connect-screen{display:grid;grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);gap:44px;align-items:center;padding:44px}.uni-connect-form{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.uni-connect-screen{animation:none}}
+
+/* UniStudents both ways (2026-12-16): official portal + manual, header-safe connect */
+.uni-connect-page{padding-top:34px}
+.uni-connect-alt{display:grid;gap:10px;margin-top:26px;padding-top:22px;border-top:2px solid rgba(143,37,12,.14)}
+.uni-connect-alt>span{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--ds-ember)}
+.uni-connect-alt p{margin:0;font-weight:800;color:#5b4636;line-height:1.5}
+.uni-alt-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;box-sizing:border-box;padding:0 20px;border:2px solid rgba(202,83,16,.45);border-radius:999px;background:#FFF7EC;color:var(--ds-brandy);font:inherit;font-weight:900;text-decoration:none;cursor:pointer}
+.uni-alt-btn:active{transform:scale(.98)}
+.uni-manual-title{margin:26px 0 10px;color:var(--ds-brandy);font-size:20px}
+@media(max-width:640px){.uni-connect-page{padding-top:92px}.uni-connect-screen{margin-top:16px}}
+@media(min-width:900px){.uni-connect-alt{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:stretch}.uni-connect-alt>span,.uni-connect-alt p{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.uni-alt-btn{transition:none}}
