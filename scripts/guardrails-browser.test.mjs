@@ -206,6 +206,12 @@ for (const vp of VIEWPORTS) {
       return out;
     });
     check(`REGRESSION pill-not-covering-footer-buttons [${vp.name}] ${path}`, covered.length === 0, covered.join(", "));
+    const bottomPillVisible = await page.evaluate(() => {
+      const pill = document.querySelector(".v11-pill");
+      return !!pill && getComputedStyle(pill).display !== "none" &&
+        pill.getBoundingClientRect().width > 0;
+    });
+    check(`REGRESSION no-bottom-pill-anywhere [${vp.name}] ${path}`, !bottomPillVisible);
     check(`[${vp.name}] ${path} no-page-errors`, page._errors.length === 0, page._errors.join("; "));
     await page._ctx.close();
   }
@@ -331,6 +337,57 @@ for (const vp of VIEWPORTS) {
     }));
     check(`micro timer-digits-stagger [${vp.name}]`, prac.digitAnim === "v11-digit-in", JSON.stringify(prac));
     check(`micro one-thing-label [${vp.name}]`, /\u0395\u039d\u0391|ONE/.test(prac.label), prac.label);
+    await page._ctx.close();
+  }
+  // REGRESSION 2026-12-16 (photo): old bottom pill reappeared ONLY in
+  // Stages while the timer ran (zen-active display:flex beat the home
+  // pill's display:none), digits rolled outside their box, and the ring
+  // kept aspect-ratio 1 leaving a huge blank gap. Timer running, both
+  // viewports: no bottom pill anywhere, home pill only, digits clipped
+  // inside a fixed 1em box mid-second-change, ring height = digits.
+  {
+    const page = await newPage(vp);
+    await page.route("**/functions/v1/focus-timer", route => route.fulfill({
+      status: 200, contentType: "application/json",
+      body: JSON.stringify({ ok: true, active: true, remaining_seconds: 299 })
+    }));
+    await goto(page, "practice.html");
+    await page.waitForTimeout(600);
+    await page.locator("[data-start]:visible").first().click();
+    await page.waitForTimeout(1400); // across a second change, mid-roll
+    const t = await page.evaluate(() => {
+      const pill = document.querySelector(".v11-pill");
+      const home = document.querySelector(".nepsis-home-pill");
+      const time = document.querySelector(".stage.is-running [data-time]");
+      const ring = document.querySelector(".stage.is-running .ring");
+      const digits = [...document.querySelectorAll(".stage.is-running .odo-digit")].map(d => {
+        const r = d.getBoundingClientRect(), cs = getComputedStyle(d);
+        const cell = d.querySelector(".odo-strip > span");
+        return { h: r.height, w: r.width, overflow: cs.overflow,
+          cellH: cell ? cell.getBoundingClientRect().height : 0,
+          font: parseFloat(getComputedStyle(time).fontSize) };
+      });
+      return {
+        zen: document.body.classList.contains("zen-active"),
+        pillDisplay: pill ? getComputedStyle(pill).display : "absent",
+        homeVisible: !!home && getComputedStyle(home).display !== "none" &&
+          home.getBoundingClientRect().width > 0,
+        time: time?.getAttribute("aria-label"),
+        ringH: ring ? ring.getBoundingClientRect().height : 0,
+        timeH: time ? time.getBoundingClientRect().height : 0,
+        digits, scrollW: document.documentElement.scrollWidth, vw: innerWidth
+      };
+    });
+    check(`REGRESSION stages-running-no-bottom-pill [${vp.name}]`,
+      t.zen && t.pillDisplay === "none" && t.homeVisible, JSON.stringify(t));
+    check(`REGRESSION stages-timer-digits-inside-box [${vp.name}]`,
+      t.digits.length === 4 && t.digits.every(d =>
+        d.overflow === "hidden" && Math.abs(d.h - d.font) <= 2 &&
+        Math.abs(d.cellH - d.font) <= 2 && d.w > 0),
+      JSON.stringify(t.digits));
+    check(`REGRESSION stages-ring-no-blank-gap [${vp.name}]`,
+      t.ringH > 0 && t.ringH <= t.timeH + 48 && t.scrollW <= t.vw + 1,
+      `ring ${Math.round(t.ringH)}px time ${Math.round(t.timeH)}px scrollW ${t.scrollW}/${t.vw}`);
     await page._ctx.close();
   }
   // Menu sheet + language selector (home)

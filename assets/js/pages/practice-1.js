@@ -381,7 +381,7 @@
     el.setAttribute("aria-label", text);
     text.split("").forEach(function (ch, i) {
       const strip = el._odo.strips[i];
-      if (strip) strip.style.transform = "translateY(-" + (Number(ch) * 1.12) + "em)";
+      if (strip) strip.style.transform = "translateY(-" + (Number(ch) * 1) + "em)";
     });
   }
 
