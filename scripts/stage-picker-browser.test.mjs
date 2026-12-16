@@ -37,7 +37,7 @@ try {
   await closeHomePanel(page);
   const studentLink = page.locator('.v11-menuitem[href$="students.html"]');
   assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
-  assert.match(await studentLink.getAttribute("href"), /my-nepsis\.html#studentPortal$/, "Student navigation should open the separate Students page");
+  assert.match(await studentLink.getAttribute("href"), /students\.html$/, "Student navigation should open the separate Students page");
   assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 5, "all five standard stages should be selectable");
 
   const firstStageButton = page.locator("#stagePicker .stage-picker__button").first();
