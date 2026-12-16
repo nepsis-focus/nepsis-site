@@ -11,10 +11,14 @@
   function isClearlyOffTopic(value) { return OFF_TOPIC.test(String(value || "")); }
   function isValidLibraryId(value) { return LIBRARY_IDS.indexOf(String(value || "")) !== -1; }
   function isWithinInputLimit(value) { return Array.from(String(value || "")).length <= 1000; }
+  function isValidPattern(block, rest) {
+    return Number.isInteger(block) && block >= 5 && block <= 180 &&
+      Number.isInteger(rest) && rest >= 1 && rest <= 60;
+  }
   function buildBlocks(totalMinutes, blockMinutes, breakMinutes) {
     const total = Number(totalMinutes), block = Number(blockMinutes), rest = Number(breakMinutes);
     if (!Number.isInteger(total) || total < 5 || total > 720) throw new RangeError("invalid_total_minutes");
-    if (!((block === 25 && rest === 5) || (block === 50 && rest === 10))) throw new RangeError("invalid_break_pattern");
+    if (!isValidPattern(block, rest)) throw new RangeError("invalid_break_pattern");
     const blocks = [];
     let remaining = total;
     while (remaining > 0) {
@@ -33,5 +37,24 @@
     const breakTotal = blocks.reduce((sum, b) => sum + b.breakAfterMinutes, 0);
     return { freeMinutes: free, focusMinutes, breakMinutes: breakTotal, elapsedMinutes: focusMinutes + breakTotal, blocks };
   }
-  return Object.freeze({ LIBRARY_IDS, detectCrisis, isClearlyOffTopic, isValidLibraryId, isWithinInputLimit, buildBlocks, planFromFreeTime });
+  // Stages flow (Αλέξανδρος 2026-12-16): the user says their free time and
+  // their own study/break ratio (e.g. 60′ study / 20′ break, or 30′ / 5′).
+  // The plan fits INSIDE the free window with exact-ratio blocks; whatever
+  // does not fill a whole block stays the user's own time.
+  function planWithinFreeTime(freeMinutes, blockMinutes, breakMinutes) {
+    const free = Number(freeMinutes), block = Number(blockMinutes), rest = Number(breakMinutes);
+    if (!Number.isInteger(free) || free < 15 || free > 720) throw new RangeError("invalid_free_minutes");
+    if (!isValidPattern(block, rest)) throw new RangeError("invalid_break_pattern");
+    let count = 1;
+    if (free >= block) {
+      count = Math.max(1, Math.floor((free + rest) / (block + rest)));
+      while (count > 1 && count * block + (count - 1) * rest > free) count -= 1;
+    }
+    const focusMinutes = free < block ? free : count * block;
+    const blocks = buildBlocks(focusMinutes, block, rest);
+    const breakTotal = blocks.reduce((sum, b) => sum + b.breakAfterMinutes, 0);
+    const elapsedMinutes = focusMinutes + breakTotal;
+    return { freeMinutes: free, focusMinutes, breakMinutes: breakTotal, elapsedMinutes, leftoverMinutes: free - elapsedMinutes, blocks };
+  }
+  return Object.freeze({ LIBRARY_IDS, detectCrisis, isClearlyOffTopic, isValidLibraryId, isWithinInputLimit, buildBlocks, planFromFreeTime, planWithinFreeTime, isValidPattern });
 });

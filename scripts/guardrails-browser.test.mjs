@@ -394,6 +394,33 @@ for (const vp of VIEWPORTS) {
       `ring ${Math.round(t.ringH)}px time ${Math.round(t.timeH)}px scrollW ${t.scrollW}/${t.vw}`);
     await page._ctx.close();
   }
+  // Stages flow 3 screens (Αλέξανδρος 2026-12-16): ready -> free time
+  // (one dial) -> own study/break ratio -> plan confirmation -> timer.
+  {
+    const page = await newPage(vp);
+    await goto(page, "practice.html#customStage");
+    await page.locator("#flowReadyYes").scrollIntoViewIfNeeded();
+    const step1 = await page.locator("[data-flow-step='1']").isVisible();
+    await page.locator("#flowReadyYes").click();
+    await page.waitForTimeout(400);
+    const step2 = await page.locator("[data-flow-step='2']").isVisible();
+    const dialVisible = await page.locator("#customDial").isVisible().catch(() => false);
+    await page.locator('[data-free-minutes="240"]').click();
+    await page.locator("#flowToRatio").click();
+    await page.waitForTimeout(400);
+    const step3 = await page.locator("[data-flow-step='3']").isVisible();
+    await page.locator('[data-custom-pattern="60"]').click();
+    await page.locator("#flowToConfirm").click();
+    await page.waitForTimeout(400);
+    const summary = (await page.locator("#flowPlanSummary").textContent()) || "";
+    const plan = (await page.locator("#customPlanPreview").textContent()) || "";
+    const intentionVisible = await page.locator("#customIntention").isVisible();
+    check(`stages-flow-3-screens [${vp.name}]`,
+      step1 && step2 && step3 && dialVisible && intentionVisible &&
+      /60/.test(plan) && /20/.test(plan) && summary.length > 10,
+      JSON.stringify({ step1, step2, step3, dialVisible, intentionVisible, summary, plan }));
+    await page._ctx.close();
+  }
   // Menu sheet + language selector (home)
   {
     const page = await newPage(vp);
@@ -951,8 +978,15 @@ for (const vp of VIEWPORTS) {
     bot && bot.href === "https://t.me/nepsis_start_bot" && bot.w >= 44 && bot.h >= 44 &&
     bot.right >= 0 && bot.right <= 24 && bot.bottom >= 0 && bot.bottom <= 24 && bot.bubbleHidden,
     JSON.stringify(bot));
-  // Bubble appears once after ~3s, then closes itself.
-  await page.waitForTimeout(3400);
+  // Bubble appears once after ~3s, then closes itself. Wait for it
+  // (install prompt can hide the widget by design on its own timer).
+  await page.evaluate(() => {
+    try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
+    document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
+  });
+  await page.waitForFunction(
+    () => { const b = document.querySelector(".v11-bot__bubble"); return b && !b.hidden; },
+    { timeout: 9000 }).catch(() => {});
   const bubbleText = await page.locator(".v11-bot__bubble").textContent().catch(() => "");
   check(`bot-widget-bubble-once [${vp.name}]`,
     (await page.locator(".v11-bot__bubble").isVisible()) && /Θες πλάνο για σήμερα;/.test(bubbleText || ""),
