@@ -61,7 +61,7 @@ for (const vp of [
     else await el.click({ timeout: 5000 });
   };
 
-  await page.goto(`${base}/practice.html`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${base}/practice.html?custom=1&coachStart=5&customTotal=5&customBlock=25&customBreak=5&customRemaining=5#stage-5`, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1200);
   // site-config.js overwrites the init-script host stub, so show the
   // panel exactly as production does (showPanel sets hidden=false).
@@ -78,7 +78,7 @@ for (const vp of [
   check(`${vp.name} consent panel pass-through`, panel && panel.pe === "none", panel && panel.pe);
 
   // Stage card tap must register with the panel on screen.
-  await tap("#stageGrid .card.stage [data-start]").catch(e =>
+  await tap("#stageGrid .card.stage.is-selected [data-start]").catch(e =>
     check(`${vp.name} stage start tap`, false, String(e).slice(0, 160)));
   await page.waitForTimeout(600);
   // Start opens the study-prep dialog; Begin must also tap through.

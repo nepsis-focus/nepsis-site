@@ -37,7 +37,6 @@ assert.match(students, /partialPerDay/);
 assert.match(dial, /aria-valuemax=\{max\}/);
 // Cache bumped so phones get the fix.
 assert.match(sw, /nepsis-v130/);
-
 console.log("students-review-fixes: all assertions passed");
 
 // Live-only bug: consent panel (production hosts only, absent on preview)

@@ -20,7 +20,7 @@ test("Coach is enabled and reachable from the existing Nepsis navigation", () =>
   assert.ok(html.includes("assets/js/coach-config.js"));
   assert.ok(html.includes("assets/js/pages/coach.js"));
   assert.ok(html.includes('id="coachReactRoot"'));
-  assert.ok(html.includes('src="assets/js/islands.js?v=26"'));
+  assert.ok(html.includes('src="assets/js/islands.js?v=27"'));
   assert.ok(coachPage.includes('id="coachChatCard"'));
   assert.ok(coachCss.includes(".coach-page [hidden] { display: none !important; }"));
   assert.ok(home.includes('src="assets/js/site-dock.js"'));

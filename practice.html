@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages/practice.css">
+<link rel="stylesheet" href="assets/css/pages/practice.css?v=129">
 <link rel="stylesheet" href="assets/css/stage-picker.css">
 <link rel="stylesheet" href="assets/css/pages/reflection.css">
 <link rel="stylesheet" href="assets/css/pages/study-support.css">
@@ -149,9 +149,9 @@ if ("serviceWorker" in navigator) {
   <!-- HERO -->
   <section class="hero" id="globe">
     <div class="wrap">
-      <div class="wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Στάδια εστίασης" data-en="Focus stages">Στάδια εστίασης</span><h1><span data-el="Πέντε στάδια," data-en="Five stages,">Πέντε στάδια,</span> <em data-el="ένα δικό σου." data-en="one of your own.">ένα δικό σου.</em></h1><p class="wp-sub" data-el="Από 5 έως 60 λεπτά, ή ένα στάδιο που φτιάχνεις εσύ. Χωρίς λογαριασμό, χωρίς πίεση." data-en="From 5 to 60 minutes, or a stage you make yourself. No account, no pressure.">Από 5 έως 60 λεπτά, ή ένα στάδιο που φτιάχνεις εσύ. Χωρίς λογαριασμό, χωρίς πίεση.</p><div class="btns wp-actions">
-          <a class="btn btn-primary" href="#stageGrid" id="subBtn" data-el="Δοκίμασε χωρίς λογαριασμό" data-en="Try it without an account">Δοκίμασε χωρίς λογαριασμό</a>
-          <a class="btn btn-ghost" href="practice.html#stageGrid" data-el="Δες τα στάδια ↓" data-en="See the stages ↓">Δες τα στάδια ↓</a>
+      <div class="wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Στάδια εστίασης" data-en="Focus stages">Στάδια εστίασης</span><h1><span data-el="Ένα χρονόμετρο," data-en="One timer,">Ένα χρονόμετρο,</span> <em data-el="ο δικός σου χρόνος." data-en="your own time.">ο δικός σου χρόνος.</em></h1><p class="wp-sub" data-el="Πες μας πόσο ελεύθερο χρόνο έχεις και φτιάχνουμε πλάνο με στάδια και παύσεις. Καμία στάνταρ ώρα για όλους." data-en="Tell us how much free time you have and we build a plan of stages and breaks. No standard duration for everyone.">Πες μας πόσο ελεύθερο χρόνο έχεις και φτιάχνουμε πλάνο με στάδια και παύσεις. Καμία στάνταρ ώρα για όλους.</p><div class="btns wp-actions">
+          <a class="btn btn-primary" href="#customStage" id="subBtn" data-el="Δοκίμασε χωρίς λογαριασμό" data-en="Try it without an account">Δοκίμασε χωρίς λογαριασμό</a>
+          <a class="btn btn-ghost" href="practice.html#customStage" data-el="Φτιάξε το πλάνο σου ↓" data-en="Build your plan ↓">Φτιάξε το πλάνο σου ↓</a>
         </div></div><svg class="wp-head__art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="#fff" opacity=".7"/><circle cx="100" cy="100" r="70" fill="none" stroke="#F4B27A" stroke-width="12" opacity=".45"/><circle cx="100" cy="100" r="70" fill="none" stroke="#CA5310" stroke-width="12" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="250" transform="rotate(-90 100 100)"/><circle class="wp-float" cx="100" cy="100" r="30" fill="#CA5310"/><g fill="#B8501A"><circle cx="100" cy="14" r="6"/><circle cx="182" cy="74" r="6"/><circle cx="150" cy="170" r="6"/><circle cx="50" cy="170" r="6"/><circle cx="18" cy="74" r="6"/></g></svg></div>
     </div>
   </section>
@@ -171,10 +171,10 @@ if ("serviceWorker" in navigator) {
           <span data-el="Μία μικρή άσκηση για να ξεκινήσεις." data-en="One small exercise to get started.">Μία μικρή άσκηση για να ξεκινήσεις.</span>
           <span class="home-link-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="home-link" href="practice.html#stageGrid">
+        <a class="home-link" href="practice.html#customStage">
           <span class="home-link-number">02</span>
           <strong data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</strong>
-          <span data-el="Διάλεξε διάρκεια από 5 έως 60 λεπτά." data-en="Choose a duration from 5 to 60 minutes.">Διάλεξε διάρκεια από 5 έως 60 λεπτά.</span>
+          <span data-el="Πες τον ελεύθερο χρόνο σου, πάρε πλάνο." data-en="Say your free time, get a plan.">Πες τον ελεύθερο χρόνο σου, πάρε πλάνο.</span>
           <span class="home-link-arrow" aria-hidden="true">→</span>
         </a>
         <a class="home-link" href="practice.html#quiz">
@@ -288,14 +288,8 @@ if ("serviceWorker" in navigator) {
     <div class="wrap">
       <div class="head">
         <span class="eyebrow" data-el="Στάδια" data-en="Stages">Στάδια</span>
-        <h2 data-el="Διάλεξε το στάδιό σου." data-en="Choose your stage.">Διάλεξε το στάδιό σου.</h2>
-        <p data-el="Ξεκίνα από τα 5 λεπτά και ανέβαινε όταν νιώθεις έτοιμος ή έτοιμη." data-en="Start with 5 minutes and move up when you feel ready.">Ξεκίνα από τα 5 λεπτά και ανέβαινε όταν νιώθεις έτοιμος ή έτοιμη.</p>
-      </div>
-      <div class="daily-challenge" id="challenge">
-        <span class="eyebrow" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</span>
-        <h3 data-el="Πέντε λεπτά σε μία μόνο εργασία." data-en="Five minutes on one task.">Πέντε λεπτά σε μία μόνο εργασία.</h3>
-        <p data-el="Άφησε για λίγο τις ειδοποιήσεις, διάλεξε κάτι συγκεκριμένο και μείνε μαζί του για πέντε λεπτά. Μικρή αρχή, χωρίς πίεση." data-en="Put notifications aside, choose one specific task and stay with it for five minutes. A small start, without pressure.">Άφησε για λίγο τις ειδοποιήσεις, διάλεξε κάτι συγκεκριμένο και μείνε μαζί του για πέντε λεπτά. Μικρή αρχή, χωρίς πίεση.</p>
-        <a class="btn btn-primary" href="#stageGrid" data-el="Ξεκίνα με 5 λεπτά" data-en="Start with 5 minutes">Ξεκίνα με 5 λεπτά</a>
+        <h2 data-el="Πόσο χρόνο έχεις;" data-en="How much time do you have?">Πόσο χρόνο έχεις;</h2>
+        <p data-el="Ο ελεύθερος χρόνος τον λες εσύ. Εμείς προτείνουμε στάδια και παύσεις που χωράνε μέσα του." data-en="You say how much free time you have. We suggest stages and breaks that fit inside it.">Ο ελεύθερος χρόνος τον λες εσύ. Εμείς προτείνουμε στάδια και παύσεις που χωράνε μέσα του.</p>
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
@@ -316,7 +310,41 @@ if ("serviceWorker" in navigator) {
       
       
 
-      <div class="stage-picker-shell" id="nepsisStagePicker"></div>
+      <section class="card custom-stage-builder" id="customStage">
+        <span class="eyebrow" data-el="Το χρονόμετρό σου" data-en="Your timer">Το χρονόμετρό σου</span>
+        <h3 data-el="Το δικό μου" data-en="My own">Το δικό μου</h3>
+        <p data-el="Πες τον ελεύθερο χρόνο σου ή γύρνα τον κύκλο. Το πλάνο φτιάχνεται για σένα." data-en="Say your free time or turn the dial. The plan is built for you.">Πες τον ελεύθερο χρόνο σου ή γύρνα τον κύκλο. Το πλάνο φτιάχνεται για σένα.</p>
+        <!-- Only the circular dial sets custom time (Αλέξανδρος 2026-12-15:
+             no second/old timer). Hidden field keeps plan/start logic. -->
+        <input id="customMinutes" type="hidden" value="40">
+        <div class="free-time-box">
+          <span class="eyebrow" data-el="Έχω ελεύθερο χρόνο" data-en="I have free time">Έχω ελεύθερο χρόνο</span>
+          <div class="free-time-chips" role="group" aria-label="Free time">
+            <button type="button" class="pill" data-free-minutes="60" data-el="1 ώρα" data-en="1 hour">1 ώρα</button>
+            <button type="button" class="pill" data-free-minutes="120" data-el="2 ώρες" data-en="2 hours">2 ώρες</button>
+            <button type="button" class="pill" data-free-minutes="180" data-el="3 ώρες" data-en="3 hours">3 ώρες</button>
+            <button type="button" class="pill" data-free-minutes="240" data-el="4 ώρες" data-en="4 hours">4 ώρες</button>
+          </div>
+          <div class="free-time-row">
+            <label for="freeMinutes" data-el="Ή γράψε λεπτά" data-en="Or enter minutes">Ή γράψε λεπτά</label>
+            <input id="freeMinutes" type="number" inputmode="numeric" min="15" max="720" step="5" placeholder="180">
+            <button type="button" id="freePlanButton" class="btn btn-ghost" data-el="Πρότεινε πλάνο" data-en="Suggest a plan">Πρότεινε πλάνο</button>
+          </div>
+          <p id="freePlanNote" class="free-plan-note" role="status" aria-live="polite"></p>
+        </div>
+        <div class="custom-stage-patterns" role="group" aria-label="Break pattern">
+          <button type="button" class="pill active" data-custom-pattern="25" aria-pressed="true">25′ / 5′</button>
+          <button type="button" class="pill" data-custom-pattern="50" aria-pressed="false">50′ / 10′</button>
+        </div>
+        <label class="focus-intention-field custom-intention-field" for="customIntention"><span data-el="Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;" data-en="What is the ONE thing you will do now?">Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;</span>
+          <input type="text" id="customIntention" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Προαιρετικά · μία σύντομη πρόθεση" data-placeholder-el="Προαιρετικά · μία σύντομη πρόθεση" data-placeholder-en="Optional · one short intention">
+        </label>
+        <div class="custom-stage-plan">
+          <span class="eyebrow" data-el="Το πλάνο σου" data-en="Your plan">Το πλάνο σου</span>
+          <p id="customPlanPreview" aria-live="polite"></p>
+        </div>
+        <button type="button" id="customStart" class="btn btn-primary" data-el="Ξεκίνα το δικό μου στάδιο" data-en="Start my own stage">Ξεκίνα το δικό μου στάδιο</button>
+      </section>
       <div class="stages" id="stageGrid"></div>
       <div class="break-option">
         <div>
@@ -326,23 +354,12 @@ if ("serviceWorker" in navigator) {
         </div>
         <a class="btn btn-primary" href="break.html" data-el="Κάνε διάλειμμα" data-en="Take a break">Κάνε διάλειμμα</a>
       </div>
-      <section class="card custom-stage-builder" id="customStage">
-        <span class="eyebrow" data-el="Προσαρμοσμένο στάδιο" data-en="Custom stage">Προσαρμοσμένο στάδιο</span>
-        <h3 data-el="Το δικό μου" data-en="My own">Το δικό μου</h3>
-        <p data-el="Διάλεξε τη διάρκεια συγκέντρωσης και τον ρυθμό των διαλειμμάτων σου." data-en="Choose your focus duration and break rhythm.">Διάλεξε τη διάρκεια συγκέντρωσης και τον ρυθμό των διαλειμμάτων σου.</p>
-        <!-- Only the circular dial sets custom time (Αλέξανδρος 2026-12-15:
-             no second/old timer). Hidden field keeps plan/start logic. -->
-        <input id="customMinutes" type="hidden" value="40">
-        <div class="custom-stage-patterns" role="group" aria-label="Break pattern">
-          <button type="button" class="pill active" data-custom-pattern="25" aria-pressed="true">25′ / 5′</button>
-          <button type="button" class="pill" data-custom-pattern="50" aria-pressed="false">50′ / 10′</button>
-        </div>
-        <div class="custom-stage-plan">
-          <span class="eyebrow" data-el="Το πλάνο σου" data-en="Your plan">Το πλάνο σου</span>
-          <p id="customPlanPreview" aria-live="polite"></p>
-        </div>
-        <button type="button" id="customStart" class="btn btn-primary" data-el="Ξεκίνα το δικό μου στάδιο" data-en="Start my own stage">Ξεκίνα το δικό μου στάδιο</button>
-      </section>
+      <div class="daily-challenge" id="challenge">
+        <span class="eyebrow" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</span>
+        <h3 data-el="Πέντε λεπτά σε μία μόνο εργασία." data-en="Five minutes on one task.">Πέντε λεπτά σε μία μόνο εργασία.</h3>
+        <p data-el="Άφησε για λίγο τις ειδοποιήσεις, διάλεξε κάτι συγκεκριμένο και μείνε μαζί του για πέντε λεπτά. Μικρή αρχή, χωρίς πίεση." data-en="Put notifications aside, choose one specific task and stay with it for five minutes. A small start, without pressure.">Άφησε για λίγο τις ειδοποιήσεις, διάλεξε κάτι συγκεκριμένο και μείνε μαζί του για πέντε λεπτά. Μικρή αρχή, χωρίς πίεση.</p>
+        <a class="btn btn-primary" href="#customStage" data-el="Διάλεξε τον χρόνο σου" data-en="Choose your time">Διάλεξε τον χρόνο σου</a>
+      </div>
       <p id="liveFocusCount" class="live-focus-count" aria-live="polite"></p>
       <div class="card progress-card" id="progress" style="margin-bottom:22px"></div>
       <div class="card progress-card" id="calendar" style="margin-bottom:26px"></div>
@@ -536,7 +553,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/offline-sync-queue.js"></script>
 <script src="assets/js/coach-config.js"></script>
 <script src="assets/js/course-focus.js"></script>
-<script src="assets/js/pages/practice-1.js?v=122"></script>
+<script src="assets/js/pages/practice-1.js?v=123"></script>
 <script src="assets/js/voice-intention.js"></script>
 <script src="assets/js/coach-core.js"></script>
 <script src="assets/js/pages/custom-stage.js"></script>
@@ -562,9 +579,9 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/coach-chat.js" defer></script>
 
 <script src="assets/js/warm-pages.js" defer></script>
-<script src="assets/js/islands.js?v=26" defer></script>
+<script src="assets/js/islands.js?v=27" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/v11.js?v=27" defer></script>
+<script src="assets/js/v11.js?v=28" defer></script>
 <script src="assets/js/newsletter-form.js?v=97" defer></script>
 </body>
 </html>
