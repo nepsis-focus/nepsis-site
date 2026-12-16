@@ -1,0 +1,25 @@
+import assert from "node:assert";
+import { createRequire } from "node:module";
+const core = createRequire(import.meta.url)("../assets/js/pages/focus-zone-core.js");
+let s = core.createSession({ durationMs: 25 * 60000 });
+core.start(s, 0);
+core.tick(s, 60000);
+assert.equal(s.focusedMs, 60000); assert.equal(s.creditsEarned, 1);
+assert.equal(core.distract(s, 61000, "left"), true);
+assert.equal(s.phase, "warning"); assert.equal(s.chancesLeft, 2); assert.equal(s.creditsEarned, 0, "pickup penalty -2 floors at 0");
+core.tick(s, 65000); assert.equal(s.focusedMs, 61000, "warning time must not earn credits");
+core.returned(s, 66000); core.tick(s, 126000);
+assert.equal(s.creditsEarned, 0, "2 focused min -2 penalty");
+for (let i = 0; i < 2; i++) { core.distract(s, 130000 + i * 2000, "pickup"); core.returned(s, 131000 + i * 2000); }
+assert.equal(s.chancesLeft, 0);
+core.distract(s, 140000, "left"); assert.equal(s.phase, "ended"); assert.equal(s.stampEarned, false);
+s = core.createSession({ durationMs: 10 * 60000 }); core.start(s, 0); core.tick(s, 600000);
+assert.equal(s.phase, "complete"); assert.equal(s.stampEarned, true); assert.equal(s.creditsEarned, 15, "10 min +5 clean bonus");
+s = core.createSession({ durationMs: 25 * 60000 }); core.start(s, 0);
+core.distract(s, 1000, "left"); core.tick(s, 1000 + core.RETURN_WINDOW_MS + 1);
+assert.equal(s.phase, "ended", "no return in window ends session");
+assert.equal(core.isPickup({x:0,y:0,z:9.8}, {x:0,y:9.8,z:0}), true);
+assert.equal(core.isPickup({x:0,y:0,z:9.8}, {x:0.4,y:0.2,z:9.7}), false);
+assert.equal(core.isFaceDown({x:0,y:0,z:9.8}), true);
+assert.equal(core.isFaceDown({x:0,y:0,z:-9.8}), false);
+console.log("focus-zone-core: all green");

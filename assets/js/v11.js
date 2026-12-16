@@ -111,6 +111,7 @@
   var MENU_SECTIONS = [
     [t("Ξεκίνα", "Start"), [
       ["practice.html#stageGrid", "timer", t("Στάδια", "Stages"), t("Πρόθεση και συνεδρία", "Intention and session"), 1],
+      ["focus-zone.html", "scan", "Focus Zone", t("Κινητό ανάποδα, credits", "Phone face down, credits")],
       ["coach.html", "mic", "Coach", t("Πες τι έχεις μπροστά σου", "Say what is in front of you")],
       ["reset.html", "leaf", t("Μικρή παύση", "Short pause"), t("Ανάσα και επιστροφή", "Breathe and return")],
       ["break.html", "gamepad-2", t("Το Διάλειμμα", "The Break"), t("10 μικρά παιχνίδια", "10 small games")]
@@ -419,7 +420,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v125";
+    build.textContent = "Nepsis v126";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

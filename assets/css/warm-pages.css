@@ -459,3 +459,70 @@ body.wp .mini-button:focus-visible { outline: 3px solid #9A3F14; outline-offset:
 
 /* Privacy: language, sounds and menu sit on one line at the right of the header. */
 body.privacy-page header .controls { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; margin-left: auto; }
+
+/* Nepsis+ value stack v126 */
+.np-value{margin:28px 0 8px}
+.np-loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#8F250C;color:#FFF7EC;border-radius:999px;padding:12px 16px;font-weight:900}
+.np-loop i{color:#FBBA72;font-style:normal}
+.np-h{font-size:clamp(26px,4vw,38px);margin:34px 0 14px;color:#8F250C}
+.np-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.np-grid--3{grid-template-columns:repeat(3,1fr)}
+.np-card{background:#fff;border:1px solid #F4D3AE;border-radius:24px;padding:20px;box-shadow:0 10px 28px rgba(143,37,12,.08)}
+.np-card h3{margin:8px 0 6px;font-size:20px;color:#8F250C}
+.np-card p{margin:0;line-height:1.5;color:#5b3a2a}
+.np-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#FBBA72;color:#8F250C;font-size:22px;font-weight:900}
+.np-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.np-week li{background:#FFF1DE;border-radius:20px;padding:16px;display:grid;gap:6px}
+.np-week b{color:#BB4D00}.np-week span{font-weight:800;color:#5b3a2a;line-height:1.35}
+.np-always{margin-top:34px;background:linear-gradient(135deg,#CA5310,#8F250C);color:#FFF7EC;border-radius:28px;padding:26px}
+.np-always h2{margin:0 0 8px}.np-always p{line-height:1.55;margin:0 0 10px}.np-founding{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
+@media(max-width:700px){.np-grid,.np-grid--3{grid-template-columns:1fr}.np-week{grid-template-columns:1fr 1fr}.np-loop{border-radius:24px;justify-content:flex-start}.np-card{padding:18px}}
+@media(max-width:700px){
+.np-value{margin-top:18px}.np-h{margin:22px 0 10px;font-size:26px}
+.np-grid{gap:10px}.np-card{padding:14px;border-radius:20px}.np-card h3{font-size:18px;margin:6px 0 4px}.np-card p{font-size:14.5px;line-height:1.4}
+.np-ico{width:34px;height:34px;font-size:18px;border-radius:11px}
+.np-week{gap:8px}.np-week li{padding:12px;border-radius:16px}
+.np-always{margin-top:22px;padding:18px;border-radius:22px}
+.wp-workbooks__list li{padding-top:8px;padding-bottom:8px}
+}
+@media(max-width:700px){
+.np-grid{grid-template-columns:1fr 1fr}.np-grid--3{grid-template-columns:1fr}
+.np-card p{font-size:13.5px}.np-card h3{font-size:16px}
+.rb-spotlights{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+.rb-spotlight-inner{padding:12px 8px!important;text-align:center}
+body.wp .wp-workbooks__list{grid-template-columns:1fr 1fr!important;gap:8px}
+body.wp .wp-workbooks__list li{padding:10px;gap:6px}
+.wp-workbooks__copy span{display:none}
+}
+@media(max-width:700px){
+.np-grid--3{grid-template-columns:1fr 1fr}.np-grid--3 .np-card:last-child{grid-column:1/-1}
+body.wp--plus .content-section{margin-top:22px!important}
+body.wp--plus .info-card{padding:18px}
+body.wp--plus .wp-head{padding:20px}
+body.wp--plus .wp-plan{padding:18px}
+}
+@media(max-width:700px){
+body.wp--plus .wp-head__art{display:none}
+body.wp--plus .wp-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.wp--plus .wp-plan__price{font-size:30px}
+body.wp--plus .wp-btn--whop{padding:12px 8px;font-size:14px;text-align:center}
+.wp-workbooks__num{display:none}
+body.wp .wp-workbooks__list li{font-size:13px;padding:8px}
+}
+@media(max-width:700px){
+body.wp--plus .wp-plan__tag{position:static;display:inline-block;margin-bottom:8px;font-size:11px}
+body.wp--plus .wp-plan__price{font-size:27px;line-height:1.05}
+body.wp--plus .wp-plan__price small{display:block;font-size:14px}
+}
+@media(max-width:700px){
+.np-loop{padding:10px 12px;font-size:14px}
+.np-week li{padding:10px}
+.np-always p{font-size:14.5px}
+body.wp--plus .faq-list details{padding:12px 14px}
+}
+@media(max-width:700px){
+.np-h{margin:18px 0 8px}
+.np-always{padding:16px}
+body.wp--plus .wp-workbooks__intro,body.wp--plus .wp-workbooks__note{margin:6px 0}
+}
+@media(max-width:700px){.np-card{padding:12px}.np-week li{padding:9px}body.wp--plus .info-card{padding:16px}}
