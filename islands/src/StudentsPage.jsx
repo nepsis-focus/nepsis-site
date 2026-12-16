@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Dial from "./Dial.jsx";
 import { Button } from "./components/ui/button.jsx";
+import { CalendarCheck, ClipboardCheck, RotateCcw, FileQuestion, CloudUpload, Trash2, Play, Check } from "lucide-react";
 
-/* UniStudents study programme (spec 2026-12-14).
-   Free for everyone. Courses stay on this device. The UniStudents
-   connection itself lives on my-nepsis.html and never stores credentials;
-   this page only reads the local course list it already keeps. */
+/* UniStudents study programme.
+   Free for everyone. Local by default; account save only after explicit
+   consent. The university connection lives on my-nepsis.html and its
+   password is never stored or included in saved study data. */
 
 const PLAN_KEY = "nepsis-study-plan";
 const COURSE_KEY = "nepsis-course-focus";
@@ -50,9 +51,12 @@ function readProgress() {
     return {
       done: parsed && parsed.done && typeof parsed.done === "object" ? parsed.done : {},
       readiness: parsed && parsed.readiness && typeof parsed.readiness === "object" ? parsed.readiness : {},
+      checks: parsed && parsed.checks && typeof parsed.checks === "object" ? parsed.checks : {},
+      reviews: parsed && parsed.reviews && typeof parsed.reviews === "object" ? parsed.reviews : {},
+      mocks: parsed && parsed.mocks && typeof parsed.mocks === "object" ? parsed.mocks : {},
     };
   } catch (e) {
-    return { done: {}, readiness: {} };
+    return { done: {}, readiness: {}, checks: {}, reviews: {}, mocks: {} };
   }
 }
 
@@ -122,12 +126,26 @@ export default function StudentsPage() {
   );
   const [saved, setSaved] = useState(savedPlan);
   const [dialMinutes, setDialMinutes] = useState(25);
-  const [doneState, setDoneState] = useState(initialProgress.done); // courseId -> "done"
+  const [doneState, setDoneState] = useState(initialProgress.done);
   const [readiness, setReadiness] = useState(initialProgress.readiness);
+  const [checks, setChecks] = useState(initialProgress.checks);
+  const [reviews, setReviews] = useState(initialProgress.reviews);
+  const [mocks, setMocks] = useState(initialProgress.mocks);
+  const [activeCourseId, setActiveCourseId] = useState(() => savedPlan?.items?.[0]?.course?.id || "");
+  const [activeTab, setActiveTab] = useState("today");
+  const [mistakeDraft, setMistakeDraft] = useState("");
+  const [mockScore, setMockScore] = useState("");
+  const [mockTotal, setMockTotal] = useState("20");
+  const [accountUser, setAccountUser] = useState(null);
+  const [accountConsent, setAccountConsent] = useState(false);
+  const [accountStatus, setAccountStatus] = useState("");
+  const [remotePlan, setRemotePlan] = useState(null);
+  const [accountBusy, setAccountBusy] = useState(false);
 
-  const saveProgress = (done, ready) => {
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ done, readiness: ready })); } catch (e) {}
+  const persistProgress = (next) => {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(next)); } catch (e) {}
   };
+  const saveProgress = (done, ready) => persistProgress({ done, readiness: ready, checks, reviews, mocks });
   const markDone = (id) => {
     const done = { ...doneState, [id]: "done" };
     setDoneState(done);
@@ -138,6 +156,37 @@ export default function StudentsPage() {
     setReadiness(ready);
     saveProgress(doneState, ready);
   };
+
+  const supabaseClient = () => {
+    if (!window.supabase?.createClient) return null;
+    if (!window.__nepsisStudentsSupabase) {
+      window.__nepsisStudentsSupabase = window.supabase.createClient(
+        "https://emhukqvetlhjgadgskbl.supabase.co",
+        "sb_publishable_sdWqagLvXYQsmveUrmmw9g_neLoRMCl",
+        window.NepsisGoogleAuth?.clientOptions ? window.NepsisGoogleAuth.clientOptions() : undefined
+      );
+    }
+    return window.__nepsisStudentsSupabase;
+  };
+  useEffect(() => {
+    const client = supabaseClient();
+    if (!client?.auth?.getSession) return undefined;
+    let alive = true;
+    const applySession = async (session) => {
+      const user = session?.user || null;
+      if (!alive) return;
+      setAccountUser(user);
+      setRemotePlan(null);
+      if (!user) return;
+      const { data, error } = await client.from("study_plans").select("data,updated_at").eq("user_id", user.id).maybeSingle();
+      if (!alive || error || !data?.data?.plan) return;
+      setRemotePlan(data.data);
+      setAccountStatus(lang === "el" ? "Βρέθηκε αποθηκευμένο πρόγραμμα στον λογαριασμό σου." : "A saved programme was found in your account.");
+    };
+    client.auth.getSession().then(({ data }) => applySession(data?.session)).catch(() => {});
+    const sub = client.auth.onAuthStateChange((_event, session) => applySession(session));
+    return () => { alive = false; sub?.data?.subscription?.unsubscribe?.(); };
+  }, [lang]);
 
   const chosen = useMemo(
     () => courses.filter((c) => selected.includes(c.id)),
@@ -188,16 +237,23 @@ export default function StudentsPage() {
     const partialPerDay = items.some((i) => i.perDay == null);
     const plan = { createdAt: new Date().toISOString(), hoursPerDay, items, totalPerDay, partialPerDay };
     setSaved(plan);
+    setActiveCourseId(plan.items[0]?.course?.id || "");
+    setActiveTab("today");
     try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch (e) {}
     setStep(chosen.length + 2);
   };
 
-  const deleteData = () => {
+  const deleteData = async () => {
     const ok = window.confirm(t(
-      "Θα διαγραφούν το πρόγραμμα ΚΑΙ όλα τα μαθήματά σου από αυτή τη συσκευή. Συνέχεια;",
-      "This deletes your programme AND all your courses from this device. Continue?"
+      "Θα διαγραφούν το πρόγραμμα, η πρόοδος και τα μαθήματά σου από αυτή τη συσκευή και, αν είσαι συνδεδεμένος, από τον λογαριασμό Nepsis. Συνέχεια;",
+      "This deletes your programme, progress and courses from this device and, if signed in, from your Nepsis account. Continue?"
     ));
     if (!ok) return;
+    if (accountUser) {
+      const client = supabaseClient();
+      const { error } = await client.from("study_plans").delete().eq("user_id", accountUser.id);
+      if (error) { setAccountStatus(t("Η διαγραφή από τον λογαριασμό δεν ολοκληρώθηκε. Τα τοπικά δεδομένα δεν διαγράφηκαν.", "Account deletion did not finish. Local data was not deleted.")); return; }
+    }
     try {
       localStorage.removeItem(PLAN_KEY);
       localStorage.removeItem(COURSE_KEY);
@@ -209,11 +265,17 @@ export default function StudentsPage() {
     setAnswers({});
     setDoneState({});
     setReadiness({});
+    setChecks({});
+    setReviews({});
+    setMocks({});
+    setRemotePlan(null);
+    setAccountConsent(false);
+    setAccountStatus(t("Διαγράφηκαν.", "Deleted."));
     setStep(0);
   };
 
-  const startTimer = () => {
-    const total = Math.max(5, dialMinutes);
+  const startTimer = (minutes) => {
+    const total = Math.max(5, Number(minutes) || dialMinutes);
     const first = Math.min(25, total);
     const next = new URL("practice.html", window.location.href);
     next.searchParams.set("custom", "1");
@@ -226,7 +288,46 @@ export default function StudentsPage() {
     window.location.href = next.href;
   };
 
+  const saveToAccount = async () => {
+    if (!accountUser || !accountConsent || !saved) return;
+    setAccountBusy(true);
+    const payload = { plan: saved, progress: { done: doneState, readiness, checks, reviews, mocks }, savedAt: new Date().toISOString() };
+    const { error } = await supabaseClient().from("study_plans").upsert(
+      { user_id: accountUser.id, data: payload, updated_at: new Date().toISOString() },
+      { onConflict: "user_id" }
+    );
+    setAccountBusy(false);
+    setAccountStatus(error
+      ? t("Δεν αποθηκεύτηκε στον λογαριασμό. Το πρόγραμμα μένει σε αυτή τη συσκευή.", "Could not save to your account. The programme stays on this device.")
+      : t("Αποθηκεύτηκε στον λογαριασμό Nepsis. Ο κωδικός φοιτητολογίου δεν αποθηκεύτηκε.", "Saved to your Nepsis account. Your university password was not saved."));
+    if (!error) setRemotePlan(payload);
+  };
+  const loadFromAccount = () => {
+    if (!remotePlan?.plan) return;
+    const remote = remotePlan.plan;
+    const progress = remotePlan.progress || {};
+    setSaved(remote);
+    setCourses((current) => {
+      const known = new Set(current.map((c) => c.id));
+      return [...current, ...remote.items.map((i) => i.course).filter((c) => !known.has(c.id))];
+    });
+    setSelected(remote.items.map((i) => i.course.id));
+    setAnswers(Object.fromEntries(remote.items.map((i) => [i.course.id, i.answer || {}])));
+    setHoursPerDay(remote.hoursPerDay || 2);
+    setDoneState(progress.done || {}); setReadiness(progress.readiness || {});
+    setChecks(progress.checks || {}); setReviews(progress.reviews || {}); setMocks(progress.mocks || {});
+    persistProgress({ done: progress.done || {}, readiness: progress.readiness || {}, checks: progress.checks || {}, reviews: progress.reviews || {}, mocks: progress.mocks || {} });
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(remote)); } catch (e) {}
+    setActiveCourseId(remote.items[0]?.course?.id || "");
+    setStep(remote.items.length + 2);
+    setAccountStatus(t("Φορτώθηκε το αποθηκευμένο πρόγραμμα.", "Saved programme loaded."));
+  };
+
   const plan = step === chosen.length + 2 ? saved : null;
+  const activeItem = plan?.items?.find((i) => i.course.id === activeCourseId) || plan?.items?.[0] || null;
+  const todayMinutes = activeItem?.perDay ? Math.max(5, Math.round(activeItem.perDay * 60)) : 25;
+  const activeCheck = activeItem ? checks[activeItem.course.id] : null;
+  const activeMock = activeItem ? mocks[activeItem.course.id] : null;
 
   return (
     <div className="uni-page">
@@ -241,8 +342,12 @@ export default function StudentsPage() {
           {t("Σύνδεση UniStudents για εισαγωγή μαθημάτων →", "Connect UniStudents to import courses →")}
         </a>
         <small>{t(
-          "Η σύνδεση είναι ξεχωριστή από το Nepsis και οι κωδικοί σου δεν αποθηκεύονται ποτέ. Τα μαθήματα μένουν μόνο σε αυτή τη συσκευή.",
-          "The connection is separate from Nepsis and your credentials are never stored. Courses stay on this device only."
+          "Η σύνδεση φοιτητολογίου είναι ξεχωριστή και ο κωδικός της δεν αποθηκεύεται ποτέ. Το πρόγραμμα μένει τοπικά, εκτός αν επιλέξεις ρητά αποθήκευση στον λογαριασμό Nepsis. Η σύνδεση γίνεται μέσω UniStudents API· το Nepsis δεν συνδέεται ούτε εγκρίνεται από το UniStudents ή τα πανεπιστήμια.",
+          "University sign-in is separate and its password is never stored. Your programme stays local unless you explicitly choose Nepsis account save. Connection uses the UniStudents API; Nepsis is not affiliated with or endorsed by UniStudents or the universities."
+        )}</small>
+        <small className="uni-foreign-note">{t(
+          "Εξωτερικού: European University Cyprus, LSE, UCL, Complutense Madrid, Amsterdam και Southampton δεν υποστηρίζονται ακόμη από το UniStudents API που τρέχουμε, γι' αυτό δεν εμφανίζονται ως επιλογές σύνδεσης.",
+          "Abroad: European University Cyprus, LSE, UCL, Complutense Madrid, Amsterdam and Southampton are not yet supported by the UniStudents API we run, so they are not shown as sign-in options."
         )}</small>
       </header>
 
@@ -415,6 +520,148 @@ export default function StudentsPage() {
               )}
             </article>
           ))}
+
+          {activeItem && (
+            <section className="uni-workspace" aria-label={t("Μάθημα", "Course")}>
+              <div className="uni-workspace-head">
+                <div>
+                  <span className="uni-eyebrow">{t("Μέσα στο μάθημα", "Inside the course")}</span>
+                  <h3>{activeItem.course.name}</h3>
+                </div>
+                <span className="uni-workspace-badge">{todayMinutes}′ {t("σήμερα", "today")}</span>
+              </div>
+              {plan.items.length > 1 && (
+                <div className="uni-course-switch" aria-label={t("Διάλεξε μάθημα", "Choose course")}>
+                  {plan.items.map((item) => (
+                    <button key={item.course.id} type="button" aria-pressed={activeItem.course.id === item.course.id}
+                      className={activeItem.course.id === item.course.id ? "is-on" : ""}
+                      onClick={() => { setActiveCourseId(item.course.id); setMistakeDraft(checks[item.course.id]?.mistakes || ""); }}>
+                      {item.course.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="uni-tabs" role="tablist" aria-label={t("Καρτέλες μαθήματος", "Course tabs")}>
+                {[
+                  ["today", CalendarCheck, t("Σήμερα", "Today")],
+                  ["check", ClipboardCheck, t("Έλεγχος", "Check")],
+                  ["review", RotateCcw, t("Επανάληψη", "Review")],
+                  ["mock", FileQuestion, t("Mock", "Mock")],
+                ].map(([key, Icon, label]) => (
+                  <button key={key} type="button" role="tab" aria-selected={activeTab === key}
+                    className={"uni-tab" + (activeTab === key ? " is-on" : "")}
+                    onClick={() => setActiveTab(key)}>
+                    <Icon size={20} strokeWidth={2.4} aria-hidden="true" /><span>{label}</span>
+                  </button>
+                ))}
+              </div>
+
+              {activeTab === "today" && (
+                <div className="uni-tab-panel" role="tabpanel">
+                  <span className="uni-panel-kicker">{t("Μία καθαρή συνεδρία", "One clear session")}</span>
+                  <h4>{t(`Διάβασε ${todayMinutes} λεπτά, χωρίς κινητό.`, `Study for ${todayMinutes} minutes, phone away.`)}</h4>
+                  <p>{activeItem.days != null && activeItem.days >= 0
+                    ? t(`Εξέταση σε ${activeItem.days} μέρες. Σήμερα κλείνεις ένα κομμάτι και μετά κάνεις έλεγχο 3 λεπτών.`, `Exam in ${activeItem.days} days. Close one chunk today, then do a 3-minute check.`)
+                    : t("Κλείσε ένα κομμάτι σήμερα και μετά κάνε έλεγχο 3 λεπτών.", "Close one chunk today, then do a 3-minute check.")}</p>
+                  <button type="button" className="uni-btn uni-btn-primary uni-panel-cta" onClick={() => startTimer(todayMinutes)}>
+                    <Play size={20} aria-hidden="true" /> {t(`Ξεκίνα ${todayMinutes}′`, `Start ${todayMinutes} min`)}
+                  </button>
+                </div>
+              )}
+
+              {activeTab === "check" && (
+                <div className="uni-tab-panel" role="tabpanel">
+                  <span className="uni-panel-kicker">{t("Έλεγχος 3 λεπτών", "3-minute check")}</span>
+                  <h4>{t("Τι θυμάσαι χωρίς να κοιτάς;", "What do you remember without looking?")}</h4>
+                  <p>{t("Γράψε τα λάθη ή τα σημεία που κόλλησες. Θα γυρίσουν στην Επανάληψη.", "Write mistakes or sticking points. They will return in Review.")}</p>
+                  <textarea className="uni-textarea" rows="4" maxLength="1200" value={mistakeDraft}
+                    onChange={(e) => setMistakeDraft(e.target.value)}
+                    placeholder={t("Π.χ. μπερδεύω τον ορισμό…", "E.g. I mix up the definition…")}
+                    aria-label={t("Λάθη και σημεία που κόλλησες", "Mistakes and sticking points")} />
+                  <span className="uni-label">{t("Πόσο σίγουρος είσαι;", "How confident are you?")}</span>
+                  <div className="uni-chips">
+                    {[1,2,3,4,5].map((n) => (
+                      <button key={n} type="button" aria-pressed={activeCheck?.confidence === n}
+                        className={"uni-chip" + (activeCheck?.confidence === n ? " is-on" : "")}
+                        onClick={() => {
+                          const next = { ...checks, [activeItem.course.id]: { mistakes: mistakeDraft.trim(), confidence: n, updatedAt: new Date().toISOString() } };
+                          setChecks(next); persistProgress({ done: doneState, readiness, checks: next, reviews, mocks });
+                        }}>{n}</button>
+                    ))}
+                  </div>
+                  <button type="button" className="uni-btn uni-btn-primary uni-panel-cta" onClick={() => {
+                    const next = { ...checks, [activeItem.course.id]: { mistakes: mistakeDraft.trim(), confidence: activeCheck?.confidence || null, updatedAt: new Date().toISOString() } };
+                    setChecks(next); persistProgress({ done: doneState, readiness, checks: next, reviews, mocks }); setActiveTab("review");
+                  }}><Check size={20} aria-hidden="true" /> {t("Αποθήκευσε έλεγχο", "Save check")}</button>
+                </div>
+              )}
+
+              {activeTab === "review" && (
+                <div className="uni-tab-panel" role="tabpanel">
+                  <span className="uni-panel-kicker">{t("Επανάληψη 5 λεπτών", "5-minute review")}</span>
+                  <h4>{activeCheck?.mistakes ? t("Τα λάθη σου, έτοιμα για αύριο.", "Your mistakes, ready for tomorrow.") : t("Δεν υπάρχουν λάθη ακόμα.", "No mistakes saved yet.")}</h4>
+                  {activeCheck?.mistakes
+                    ? <div className="uni-review-box">{activeCheck.mistakes}</div>
+                    : <p>{t("Κάνε πρώτα έναν Έλεγχο και γράψε τι κόλλησε.", "Do a Check first and write what stuck.")}</p>}
+                  {reviews[activeItem.course.id] && <p className="uni-success">{t("Έγινε επανάληψη ✓", "Reviewed ✓")}</p>}
+                  <button type="button" className="uni-btn uni-btn-primary uni-panel-cta" disabled={!activeCheck?.mistakes}
+                    onClick={() => {
+                      const next = { ...reviews, [activeItem.course.id]: new Date().toISOString() };
+                      setReviews(next); persistProgress({ done: doneState, readiness, checks, reviews: next, mocks });
+                    }}><RotateCcw size={20} aria-hidden="true" /> {t("Το επανέλαβα", "I reviewed it")}</button>
+                </div>
+              )}
+
+              {activeTab === "mock" && (
+                <div className="uni-tab-panel" role="tabpanel">
+                  <span className="uni-panel-kicker">{t("Mock exam", "Mock exam")}</span>
+                  <h4>{activeItem.days != null && activeItem.days <= 7 ? t("Εβδομάδα εξέτασης: ώρα για mock.", "Exam week: mock time.") : t("Κράτα το mock για την τελευταία εβδομάδα.", "Keep the mock for the final week.")}</h4>
+                  <p>{t("Βάλε σκορ από παλιά θέματα ή δικό σου τεστ. Δεν είναι βαθμός, είναι σήμα.", "Enter a score from past papers or your own test. It is a signal, not a grade.")}</p>
+                  <div className="uni-mock-row">
+                    <label>{t("Σωστά", "Correct")}<input inputMode="numeric" value={mockScore} onChange={(e) => setMockScore(e.target.value.replace(/[^0-9]/g, ""))} /></label>
+                    <span>/</span>
+                    <label>{t("Σύνολο", "Total")}<input inputMode="numeric" value={mockTotal} onChange={(e) => setMockTotal(e.target.value.replace(/[^0-9]/g, ""))} /></label>
+                  </div>
+                  {activeMock && <p className="uni-success">{t(`Τελευταίο mock: ${activeMock.score}/${activeMock.total}`, `Latest mock: ${activeMock.score}/${activeMock.total}`)}</p>}
+                  <button type="button" className="uni-btn uni-btn-primary uni-panel-cta"
+                    disabled={!mockScore || !mockTotal || Number(mockTotal) <= 0 || Number(mockScore) > Number(mockTotal)}
+                    onClick={() => {
+                      const next = { ...mocks, [activeItem.course.id]: { score: Number(mockScore), total: Number(mockTotal), updatedAt: new Date().toISOString() } };
+                      setMocks(next); persistProgress({ done: doneState, readiness, checks, reviews, mocks: next });
+                    }}><FileQuestion size={20} aria-hidden="true" /> {t("Αποθήκευσε mock", "Save mock")}</button>
+                </div>
+              )}
+            </section>
+          )}
+
+          <section className="uni-account" aria-label={t("Αποθήκευση στον λογαριασμό", "Account save")}>
+            <div>
+              <span className="uni-eyebrow">{t("Λογαριασμός Nepsis", "Nepsis account")}</span>
+              <h3>{accountUser ? t("Αποθήκευση προόδου στον λογαριασμό σου", "Save progress to your account") : t("Συνδέσου στο Nepsis για αποθήκευση", "Sign in to Nepsis to save")}</h3>
+              <p>{t(
+                "Μόνο με δική σου επιλογή αποθηκεύονται μαθήματα προτεραιότητας, πρόγραμμα, έλεγχοι, επαναλήψεις και mock. Ο κωδικός φοιτητολογίου δεν αποθηκεύεται ποτέ.",
+                "Only with your explicit choice do priority courses, programme, checks, reviews and mocks save. Your university password is never saved."
+              )}</p>
+            </div>
+            {accountUser ? (
+              <>
+                <label className="uni-consent">
+                  <input type="checkbox" checked={accountConsent} onChange={(e) => setAccountConsent(e.target.checked)} />
+                  <span>{t("Αποθήκευση στον λογαριασμό μου", "Save to my account")}</span>
+                </label>
+                <div className="uni-row">
+                  <button type="button" className="uni-btn uni-btn-primary" disabled={!accountConsent || accountBusy} onClick={saveToAccount}>
+                    <CloudUpload size={20} aria-hidden="true" /> {accountBusy ? t("Αποθηκεύεται…", "Saving…") : t("Αποθήκευσε", "Save")}
+                  </button>
+                  {remotePlan && <button type="button" className="uni-btn uni-btn-ghost" onClick={loadFromAccount}>{t("Φόρτωσε αποθηκευμένο", "Load saved")}</button>}
+                </div>
+              </>
+            ) : (
+              <a className="uni-btn uni-btn-primary uni-account-link" href="my-nepsis.html">{t("Σύνδεση Nepsis", "Sign in to Nepsis")}</a>
+            )}
+            {accountStatus && <p className="uni-account-status" role="status">{accountStatus}</p>}
+          </section>
+
           <p className="uni-sub">{t(
             "Εκτίμηση, όχι εγγύηση βαθμού. Οι ώρες βγαίνουν από ECTS, στόχο, γνώση και μέρες που μένουν.",
             "An estimate, not a grade guarantee. Hours come from ECTS, goal, knowledge and days left."
@@ -451,7 +698,7 @@ export default function StudentsPage() {
       </section>
 
       <button type="button" className="uni-delete" onClick={deleteData}>
-        {t("Διαγραφή των μαθημάτων μου από αυτή τη συσκευή", "Delete my course data from this device")}
+        {t("Διαγραφή αποθηκευμένων μαθημάτων και προόδου", "Delete saved courses and progress")}
       </button>
     </div>
   );

@@ -20,7 +20,7 @@ test("Coach is enabled and reachable from the existing Nepsis navigation", () =>
   assert.ok(html.includes("assets/js/coach-config.js"));
   assert.ok(html.includes("assets/js/pages/coach.js"));
   assert.ok(html.includes('id="coachReactRoot"'));
-  assert.ok(html.includes('src="assets/js/islands.js?v=22"'));
+  assert.ok(html.includes('src="assets/js/islands.js?v=23"'));
   assert.ok(coachPage.includes('id="coachChatCard"'));
   assert.ok(coachCss.includes(".coach-page [hidden] { display: none !important; }"));
   assert.ok(home.includes('src="assets/js/site-dock.js"'));
@@ -132,7 +132,7 @@ test("reset return flow waits for the planned break and offline assets are refre
   assert.ok(reset.includes("custom-reset.js"));
   assert.ok(customReset.includes("customBreakUntil"));
   assert.ok(customReset.includes("Continue the custom session"));
-  assert.ok(sw.includes("nepsis-v122"));
+  assert.ok(sw.includes("nepsis-v123"));
   assert.ok(sw.includes("assets/js/pages/study-support.js"));
   assert.ok(sw.includes("assets/css/pages/study-support.css"));
   assert.ok(sw.includes("assets/js/coach-core.js"));

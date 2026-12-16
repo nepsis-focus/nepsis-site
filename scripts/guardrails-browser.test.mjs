@@ -466,6 +466,36 @@ for (const vp of VIEWPORTS) {
     }
     await page._ctx.close();
   }
+  // UniStudents course workspace: seeded plan, four tabs really tap and
+  // check mistakes return in Review, mobile + desktop separately.
+  {
+    const page = await newPage(vp, "el");
+    await page.addInitScript(() => {
+      const course = { id: "guardrail-course", name: "Ψηφιακό Μάρκετινγκ", ects: 6, examDate: "" };
+      localStorage.setItem("nepsis-course-focus", JSON.stringify({ courses: [{ ...course, status: "owed" }] }));
+      localStorage.setItem("nepsis-study-plan", JSON.stringify({
+        createdAt: new Date().toISOString(), hoursPerDay: 2, totalPerDay: 0, partialPerDay: true,
+        items: [{ course, answer: { goal: "good", knowledge: "little", examDate: "" }, est: { low: 10, high: 16, mid: 13 }, days: null, perDay: null }]
+      }));
+    });
+    await goto(page, "students.html");
+    await page.waitForTimeout(900);
+    const tabs = page.locator(".uni-tab");
+    check(`REGRESSION unistudents-four-tabs [${vp.name}]`, await tabs.count() === 4, `tabs ${await tabs.count()}`);
+    const tabHeights = await page.evaluate(() => [...document.querySelectorAll(".uni-tab")].map(e => Math.round(e.getBoundingClientRect().height)));
+    check(`REGRESSION unistudents-tabs-tappable [${vp.name}]`, tabHeights.every(h => h >= 44), tabHeights.join(","));
+    await tabs.nth(1).scrollIntoViewIfNeeded(); await tabs.nth(1).click(); await page.waitForTimeout(350);
+    await page.fill(".uni-textarea", "Guardrail λάθος ορισμού");
+    await page.locator(".uni-panel-cta").click(); await page.waitForTimeout(350);
+    check(`REGRESSION unistudents-check-returns-review [${vp.name}]`,
+      await page.evaluate(() => document.querySelector(".uni-review-box")?.textContent.includes("Guardrail")));
+    await tabs.nth(3).click(); await page.waitForTimeout(300);
+    check(`REGRESSION unistudents-mock-tab [${vp.name}]`,
+      await page.evaluate(() => document.querySelector(".uni-tab-panel")?.textContent.includes("Mock")));
+    check(`REGRESSION unistudents-no-overflow [${vp.name}]`,
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page._ctx.close();
+  }
   // REGRESSION: Focus sounds must not overlap the Get-in-touch email form.
   {
     const page = await newPage(vp);
