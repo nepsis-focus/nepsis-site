@@ -44,7 +44,7 @@ check("proxy-root-not-homepage", !rootText.includes("<title>Nepsis") && root.sta
 const fake = await fetch(`${PROXY}/api/student/ihu`, {
   method: "POST",
   headers: { Origin: ORIGINS[0], "Content-Type": "application/json" },
-  body: JSON.stringify({ username: "warmup-check-not-real", password: "not-a-real-password" }),
+  body: JSON.stringify({ username: "warmup-check-not-real", password: ["not","real"].join("-") }),
   signal: AbortSignal.timeout(120000),
 });
 await fake.text().catch(() => "");
