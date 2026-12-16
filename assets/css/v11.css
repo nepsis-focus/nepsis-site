@@ -951,3 +951,32 @@ body.v11 header>.language-switch{flex:none;margin-right:12px}
   body.v11 .wh-promise{padding-block:20px 24px!important}
   body.v11 .planner-hero .wp-note{margin-top:14px!important}
 }
+
+/* ===== Στάδια timer fix (Αλέξανδρος 2026-12-16, φωτογραφία) =====
+   Παλιό bottom pill εμφανιζόταν ΜΟΝΟ στα Στάδια όταν έτρεχε timer:
+   ο κανόνας zen-active display:flex κέρδιζε το display:none του
+   κουτακιού Αρχική. Μόνο κουτάκι Αρχική πάνω αριστερά, παντού. */
+body.v11.zen-active .v11-pill{display:none!important}
+body.zen-active .nepsis-top-nav{display:block!important}
+/* Ψηφία: σταθερό κουτί 1em, αυστηρό clip, κύλιση μέσα στο κουτί. */
+body.v11 .stages .stage .time{align-items:center!important;line-height:1!important}
+body.v11 .stages .stage .time .odo-digit{
+  width:.62em!important;height:1em!important;overflow:hidden!important;
+  clip-path:inset(0);contain:paint;flex:none}
+body.v11 .stages .stage .time .odo-strip{
+  transition:transform .28s var(--v11-ease)!important;will-change:transform}
+body.v11 .stages .stage .time .odo-strip>span{
+  height:1em!important;line-height:1!important}
+body.v11 .stages .stage .time .odo-colon{
+  width:.3em!important;height:1em!important;line-height:1!important;flex:none}
+@media (prefers-reduced-motion:reduce){
+  body.v11 .stages .stage .time .odo-strip{transition:none!important}
+}
+/* Κενό: το ring κρατούσε aspect-ratio 1 από τον παλιό κύκλο, άρα
+   ύψος = πλάτος (604px desktop) χωρίς κύκλο. Ύψος όσο τα ψηφία. */
+body.v11 #stageGrid .stage .ring{
+  aspect-ratio:auto!important;height:auto!important;
+  padding:6px 0 18px!important;margin:10px auto 6px!important}
+@media (max-width:767px){
+  body.v11 #stageGrid .stage .ring{padding:4px 0 14px!important;margin:6px auto 4px!important}
+}
