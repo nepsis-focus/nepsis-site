@@ -751,3 +751,24 @@ body.my-nepsis-dashboard .headright .lang button:not(.active) {
   body.my-nepsis-dashboard header .top .headright { justify-content: flex-end; }
 }
 dialog { margin: auto; }
+
+/* Daily function design 2026-12-16 — Progress/My Nepsis consistency fixes.
+   Page-scoped on purpose: shared files (v11.css, warm-pages.css) also serve
+   pages outside this pair and an open PR touches v11.js. */
+/* Empty state still shows the real numbers (0), like week/month below. */
+body.my-nepsis-dashboard.wp--mine .dashboard-stats.wp-empty .stat strong { display:block !important; }
+body.my-nepsis-dashboard .stat-icon svg { width:20px; height:20px; display:block; }
+body.my-nepsis-dashboard .legend .legend-today { display:inline-block; width:9px; height:9px; margin-right:5px; border-radius:50%; background:transparent; outline:2px solid var(--fg); outline-offset:1px; }
+/* Account modal: body.v11>*{position:relative} in v11.css pulled the fixed
+   modal into page flow after the footer (invisible on tap + huge gap).
+   Restore fixed centring for this page's modal only. */
+body.my-nepsis-dashboard .account { position:fixed; inset:0; }
+body.my-nepsis-dashboard .account-card.auth-card { overflow-x:clip; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
+body.my-nepsis-dashboard .account-card .close { width:44px; height:44px; display:grid; place-items:center; }
+body.my-nepsis-dashboard .mission-hint { margin-top:8px; color:var(--muted); font-size:.82rem; font-weight:700; }
+body.my-nepsis-dashboard .mission-hint:empty { display:none; }
+body.my-nepsis-dashboard .final-cta { margin-top:18px; }
+body.my-nepsis-dashboard .award-icon { display:grid; place-items:center; width:44px; height:44px; flex:0 0 44px; border-radius:var(--ds-radius-control); background:#f2dfc7; color:var(--ds-bronze); }
+body.my-nepsis-dashboard .award-icon svg { width:24px; height:24px; display:block; }
+body.my-nepsis-dashboard .award.locked .award-icon { background:#efe6da; color:var(--muted); }
+body.my-nepsis-dashboard footer a { display:inline-flex; align-items:center; min-height:44px; padding:4px 2px; }

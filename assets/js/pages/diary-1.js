@@ -69,12 +69,51 @@ $("entryForm").addEventListener("input",queueDraftSave);$("entryForm").addEventL
 $("entryForm").addEventListener("submit",async e=>{e.preventDefault();if(!key)return;const body=$("entryBody").value.trim();if(!body){$("entryMessage").textContent=lang==="el"?"Γράψε πρώτα το κείμενό σου.":"Write something first.";return}const now=new Date().toISOString(),entry={id:editing||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),date:$("entryDate").value||today(),title:$("entryTitle").value.trim().slice(0,90),body,updatedAt:now};if(editing)entries=entries.map(x=>x.id===editing?entry:x);else entries.push(entry);try{await persist();resetEditor();render()}catch(err){$("entryMessage").textContent=lang==="el"?"Δεν αποθηκεύτηκε. Έλεγξε τον διαθέσιμο χώρο της συσκευής.":"Could not save. Check available device storage."}});
 $("cancelEdit").addEventListener("click",resetEditor);$("searchEntries").addEventListener("input",render);
 $("exportBackup").addEventListener("click",()=>{const box=record();if(!box)return;const blob=new Blob([JSON.stringify(box,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="nepsis-diary-encrypted-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("backupMessage").textContent=lang==="el"?"Το κρυπτογραφημένο αντίγραφο εξήχθη.":"Encrypted backup exported."});
-$("importBackup").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const box=JSON.parse(await file.text());if(box.version!==1||!box.salt||!box.iv||!box.ciphertext)throw new Error("Invalid");const pass=await window.NepsisDialogs.text({title:lang==="el"?"Φράση πρόσβασης backup":"Backup passphrase",type:"password",submit:lang==="el"?"Συνέχεια":"Continue",cancel:lang==="el"?"Άκυρο":"Cancel"});if(pass===null)return;const importedKey=await derive(pass,un64(box.salt)),data=await openBox(box,importedKey);if(record()&&!confirm(lang==="el"?"Το backup θα αντικαταστήσει το κρυπτογραφημένο ημερολόγιο σε αυτή τη συσκευή. Συνέχεια;":"This backup will replace the encrypted diary on this device. Continue?"))return;localStorage.setItem(STORE,JSON.stringify(box));key=importedKey;entries=data;show("app");resetEditor();render();notifyParentDiaryReady();$("backupMessage").textContent=lang==="el"?"Το backup εισήχθη με επιτυχία.":"Backup imported successfully."}catch(err){$("backupMessage").textContent=lang==="el"?"Δεν ήταν δυνατή η εισαγωγή. Έλεγξε το αρχείο και τη φράση πρόσβασης.":"Could not import. Check the file and passphrase."}finally{e.target.value=""}});
+async function importBackupFile(e){const file=e.target.files&&e.target.files[0];if(!file)return;try{const box=JSON.parse(await file.text());if(box.version!==1||!box.salt||!box.iv||!box.ciphertext)throw new Error("Invalid");const pass=await window.NepsisDialogs.text({title:lang==="el"?"Φράση πρόσβασης backup":"Backup passphrase",type:"password",submit:lang==="el"?"Συνέχεια":"Continue",cancel:lang==="el"?"Άκυρο":"Cancel"});if(pass===null)return;const importedKey=await derive(pass,un64(box.salt)),data=await openBox(box,importedKey);if(record()&&!confirm(lang==="el"?"Το backup θα αντικαταστήσει το κρυπτογραφημένο ημερολόγιο σε αυτή τη συσκευή. Συνέχεια;":"This backup will replace the encrypted diary on this device. Continue?"))return;localStorage.setItem(STORE,JSON.stringify(box));key=importedKey;entries=data;show("app");resetEditor();render();notifyParentDiaryReady();$("backupMessage").textContent=lang==="el"?"Το backup εισήχθη με επιτυχία.":"Backup imported successfully."}catch(err){$("backupMessage").textContent=lang==="el"?"Δεν ήταν δυνατή η εισαγωγή. Έλεγξε το αρχείο και τη φράση πρόσβασης.":"Could not import. Check the file and passphrase."}finally{e.target.value=""}}
+$("importBackup").addEventListener("change",importBackupFile);
 $("lockDiary").addEventListener("click",()=>lockDiary(lang==="el"?"Το ημερολόγιο κλειδώθηκε.":"Diary locked."));
 ["pointerdown","keydown","input","touchstart"].forEach(type=>document.addEventListener(type,()=>{if(key)armAutoLock()},{passive:true}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&key)lockDiary(lang==="el"?"Το ημερολόγιο κλειδώθηκε επειδή έφυγες από τη σελίδα.":"Diary locked because you left the page.")});
 window.addEventListener("pagehide",()=>{if(key)lockDiary(lang==="el"?"Το ημερολόγιο κλειδώθηκε.":"Diary locked.")});
 function setLang(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-el][data-en]").forEach(el=>el.innerHTML=el.getAttribute(next==="el"?"data-el":"data-en"));document.querySelectorAll("[data-placeholder-el][data-placeholder-en]").forEach(el=>el.placeholder=el.getAttribute(next==="el"?"data-placeholder-el":"data-placeholder-en"));document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===next));if(key)render();if(editing)$("editorHeading").textContent=lang==="el"?"Επεξεργασία καταχώρισης":"Edit entry"}
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+
+/* Daily function design 2026-12-16: show/hide passphrase + "I already have
+   a diary" import on the setup panel, same style as the rest of the site. */
+const EYE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.6A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9C3.6 8.6 2 12 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="m3 3 18 18"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const passToggles=[];
+function passToggleLabel(btn,input){
+  const shown=input.type==="text";
+  btn.innerHTML=(shown?EYE_OFF_SVG:EYE_SVG)+"<span>"+(shown?(lang==="el"?"Απόκρυψη":"Hide"):(lang==="el"?"Εμφάνιση":"Show"))+"</span>";
+  btn.setAttribute("aria-pressed",shown?"true":"false");
+  btn.setAttribute("aria-label",shown?(lang==="el"?"Απόκρυψη φράσης πρόσβασης":"Hide passphrase"):(lang==="el"?"Εμφάνιση φράσης πρόσβασης":"Show passphrase"));
+}
+["newPass","confirmPass","unlockPass"].forEach(id=>{
+  const input=$(id);if(!input||input.closest(".pass-wrap"))return;
+  const wrap=document.createElement("div");wrap.className="pass-wrap";
+  input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+  const btn=document.createElement("button");btn.type="button";btn.className="pass-toggle";btn.dataset.passToggle=id;
+  passToggleLabel(btn,input);
+  btn.addEventListener("click",()=>{input.type=input.type==="password"?"text":"password";passToggleLabel(btn,input);input.focus()});
+  wrap.appendChild(btn);passToggles.push({btn,input});
+});
+const setupForm=$("setupForm");
+if(setupForm&&!$("haveDiary")){
+  const box=document.createElement("div");box.className="have-diary";box.id="haveDiary";
+  const text=document.createElement("p");text.id="haveDiaryText";
+  const label=document.createElement("label");label.htmlFor="importBackupSetup";label.id="haveDiaryLabel";
+  const file=document.createElement("input");file.type="file";file.id="importBackupSetup";file.accept="application/json,.json";
+  file.addEventListener("change",importBackupFile);
+  box.append(text,label,file);setupForm.after(box);
+}
+function refreshDiaryExtras(){
+  passToggles.forEach(({btn,input})=>passToggleLabel(btn,input));
+  const text=$("haveDiaryText"),label=$("haveDiaryLabel");
+  if(text)text.textContent=lang==="el"?"Έχεις ήδη ημερολόγιο σε άλλη συσκευή; Εισήγαγε το κρυπτογραφημένο αντίγραφο ασφαλείας σου.":"Already have a diary on another device? Import your encrypted backup.";
+  if(label)label.textContent=lang==="el"?"Εισαγωγή αντιγράφου":"Import backup";
+}
+refreshDiaryExtras();
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setTimeout(refreshDiaryExtras,0)));
 if(!window.crypto||!crypto.subtle){show("setup");$("setupMessage").textContent=lang==="el"?"Η κρυπτογράφηση δεν υποστηρίζεται σε αυτό το πρόγραμμα περιήγησης.":"Encryption is not supported in this browser."}else show(record()?"unlock":"setup");
 })();
