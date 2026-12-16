@@ -13,7 +13,7 @@
   function isWithinInputLimit(value) { return Array.from(String(value || "")).length <= 1000; }
   function buildBlocks(totalMinutes, blockMinutes, breakMinutes) {
     const total = Number(totalMinutes), block = Number(blockMinutes), rest = Number(breakMinutes);
-    if (!Number.isInteger(total) || total < 5 || total > 180) throw new RangeError("invalid_total_minutes");
+    if (!Number.isInteger(total) || total < 5 || total > 720) throw new RangeError("invalid_total_minutes");
     if (!((block === 25 && rest === 5) || (block === 50 && rest === 10))) throw new RangeError("invalid_break_pattern");
     const blocks = [];
     let remaining = total;
@@ -24,5 +24,14 @@
     }
     return blocks;
   }
-  return Object.freeze({ LIBRARY_IDS, detectCrisis, isClearlyOffTopic, isValidLibraryId, isWithinInputLimit, buildBlocks });
+  function planFromFreeTime(freeMinutes, blockMinutes, breakMinutes) {
+    const free = Number(freeMinutes);
+    if (!Number.isInteger(free) || free < 15 || free > 720) throw new RangeError("invalid_free_minutes");
+    // Study about two thirds of the free window; the rest stays buffer.
+    const focusMinutes = Math.max(5, Math.min(720, Math.round((free * 2 / 3) / 5) * 5));
+    const blocks = buildBlocks(focusMinutes, blockMinutes, breakMinutes);
+    const breakTotal = blocks.reduce((sum, b) => sum + b.breakAfterMinutes, 0);
+    return { freeMinutes: free, focusMinutes, breakMinutes: breakTotal, elapsedMinutes: focusMinutes + breakTotal, blocks };
+  }
+  return Object.freeze({ LIBRARY_IDS, detectCrisis, isClearlyOffTopic, isValidLibraryId, isWithinInputLimit, buildBlocks, planFromFreeTime });
 });

@@ -63,6 +63,34 @@
     minutes.addEventListener("input", () => { clampNote = ""; render(); });
     minutes.addEventListener("blur", commitMinutes);
     watchLauncherClearance(start);
+    const freeNote = $("freePlanNote");
+    function fmt(mins) {
+      const h = Math.floor(mins / 60), m = mins % 60;
+      if (!h) return el(mins + " λεπτά", mins + " minutes");
+      if (!m) return el(h + (h === 1 ? " ώρα" : " ώρες"), h + (h === 1 ? " hour" : " hours"));
+      return el(h + "ω " + m + "′", h + "h " + m + "m");
+    }
+    function applyFreeTime(free) {
+      let plan;
+      try { plan = core.planFromFreeTime(free, block, rest); } catch (e) {
+        if (freeNote) freeNote.textContent = el("Γράψε από 15 έως 720 λεπτά.", "Enter 15 to 720 minutes.");
+        return;
+      }
+      minutes.value = String(plan.focusMinutes);
+      minutes.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelectorAll("[data-free-minutes]").forEach(b =>
+        b.classList.toggle("active", Number(b.dataset.freeMinutes) === free));
+      if (freeNote) freeNote.textContent = el(
+        "Έχεις " + fmt(plan.freeMinutes) + ". Διάβασε " + fmt(plan.focusMinutes) +
+        " με παύσεις, σύνολο " + fmt(plan.elapsedMinutes) + ". Μένει χρόνος για σένα.",
+        "You have " + fmt(plan.freeMinutes) + ". Study " + fmt(plan.focusMinutes) +
+        " with breaks, " + fmt(plan.elapsedMinutes) + " in total. The rest stays yours.");
+      render();
+    }
+    document.querySelectorAll("[data-free-minutes]").forEach(button =>
+      button.addEventListener("click", () => applyFreeTime(Number(button.dataset.freeMinutes))));
+    const freeButton = $("freePlanButton"), freeInput = $("freeMinutes");
+    if (freeButton && freeInput) freeButton.addEventListener("click", () => applyFreeTime(Number(freeInput.value)));
     patternButtons.forEach(button => button.addEventListener("click", () => {
       block = Number(button.dataset.customPattern) === 50 ? 50 : 25;
       rest = block === 50 ? 10 : 5;
