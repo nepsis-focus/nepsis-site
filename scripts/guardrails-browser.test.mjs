@@ -344,6 +344,39 @@ for (const vp of VIEWPORTS) {
       sheet && sheet.l >= 0 && sheet.r <= sheet.vw && sheet.t >= 0 && sheet.b <= sheet.vh + 1,
       JSON.stringify(sheet));
     check(`[${vp.name}] menu-sheet-opaque`, sheet && opaque(sheet.bg), sheet?.bg);
+    // Σενάριο Β 2026-12-16: menu grouped in exactly 4 sections
+    // (Start/Progress/Learn/Nepsis+), every destination still reachable,
+    // privacy/terms small at the bottom, nothing lost in the tidy-up.
+    const grouped = await page.evaluate(() => {
+      const sheetEl = document.querySelector(".v11-sheet");
+      const sections = [...sheetEl.querySelectorAll(".v11-menusection")].map(s => ({
+        title: s.querySelector(".v11-menusection__title")?.textContent.trim(),
+        items: [...s.querySelectorAll(".v11-menuitem strong")].map(e => e.textContent.trim())
+      }));
+      const hrefs = [...sheetEl.querySelectorAll("a")].map(a => a.getAttribute("href") || "");
+      const small = [...sheetEl.querySelectorAll(".v11-menusmall a")];
+      return { sections, hrefs,
+        smallHeights: small.map(a => Math.round(a.getBoundingClientRect().height)),
+        hasMusic: !!sheetEl.querySelector("#v11Music"),
+        hasCoachChat: !!sheetEl.querySelector("#v11CoachChat") };
+    });
+    const wantSections = vp && grouped.sections.map(s => s.title).join("|");
+    check(`REGRESSION menu-grouped-4-sections [${vp.name}]`,
+      grouped.sections.length === 4 &&
+      /Start|Ξεκίνα/.test(grouped.sections[0].title) &&
+      /Progress|Πρόοδος/.test(grouped.sections[1].title) &&
+      /Learn|Μάθε/.test(grouped.sections[2].title) &&
+      grouped.sections[3].title === "Nepsis+",
+      wantSections);
+    const wantHrefs = ["practice.html", "coach.html", "reset.html", "break.html",
+      "my-nepsis.html", "diary.html", "card.html", "my-nepsis.html#studentPortal", "exams.html",
+      "library.html", "how.html", "research.html", "faq.html", "community.html",
+      "premium.html", "desktop.html", "contact.html", "privacy.html", "terms.html"];
+    check(`REGRESSION menu-grouped-all-links-present [${vp.name}]`,
+      wantHrefs.every(h => grouped.hrefs.some(x => x.includes(h))) &&
+      grouped.hasMusic && grouped.hasCoachChat &&
+      grouped.smallHeights.length === 2 && grouped.smallHeights.every(h => h >= 44),
+      JSON.stringify(grouped.hrefs));
     // Αλέξανδρος 2026-12-15: general menu open => top-left bar hidden,
     // not on top of the menu, not tappable; back when the menu closes.
     check(`REGRESSION top-nav-hidden-while-menu-open [${vp.name}]`, await page.waitForFunction(() => {

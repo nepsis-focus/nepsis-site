@@ -146,6 +146,19 @@ body.v11 .site-header__actions,body.v11 .coach-controls{
   background:#fff; font:inherit; font-weight:700; cursor:pointer; flex:0 0 40px}
 .v11-menugrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
   gap:12px; margin-top:20px}
+/* Σενάριο Β 2026-12-16: μενού σε 4 ενότητες, ιεραρχία με απόσταση/βάρος */
+.v11-menusection{margin-top:22px}
+.v11-menusection:first-of-type{margin-top:18px}
+.v11-menusection__title{margin:0; font-size:13px; font-weight:900; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--v11-ember,#BB4D00)}
+.v11-menusection .v11-menugrid{margin-top:10px}
+.v11-menusmall{display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:10px}
+.v11-menusmall a{display:inline-flex; align-items:center; gap:6px; min-height:44px;
+  color:var(--v11-muted); font-weight:700; font-size:13.5px; text-decoration:none}
+.v11-menusmall-ic{width:16px; height:16px}
+@media(min-width:641px){
+  .v11-menusection .v11-menugrid{grid-template-columns:repeat(3,1fr)}
+}
 .v11-menuitem{
   display:flex; flex-direction:column; gap:4px; text-align:left; font:inherit;
   background:rgba(255,255,255,.82); border:1px solid var(--v11-line); border-radius:var(--ds-radius-card);
