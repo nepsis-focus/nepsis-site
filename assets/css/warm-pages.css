@@ -526,3 +526,20 @@ body.wp--plus .faq-list details{padding:12px 14px}
 body.wp--plus .wp-workbooks__intro,body.wp--plus .wp-workbooks__note{margin:6px 0}
 }
 @media(max-width:700px){.np-card{padding:12px}.np-week li{padding:9px}body.wp--plus .info-card{padding:16px}}
+@media(max-width:700px){
+body.wp--plus .wp-head h1{font-size:34px;line-height:1.08}
+body.wp--plus .wp-sub{font-size:15px;line-height:1.45}
+body.wp--plus .content-section{margin-top:16px!important}
+body.wp--plus .np-h{margin:14px 0 8px;font-size:23px}
+body.wp--plus .np-card p{line-height:1.35}
+body.wp--plus .faq-list details{padding:10px 12px}
+body.wp--plus .info-card{padding:14px}
+}
+@media(max-width:700px){
+body.wp--plus .rb-spotlight-inner{padding:8px 6px!important}
+body.wp--plus .wp-workbooks__list{gap:6px!important}
+body.wp--plus .wp-workbooks__list li{padding:6px!important;font-size:12px!important;line-height:1.3}
+body.wp--plus .faq-list summary{padding:8px 0!important;font-size:15px}
+body.wp--plus .np-week span{font-size:13px}
+body.wp--plus .wp-plan{padding:14px}
+}
