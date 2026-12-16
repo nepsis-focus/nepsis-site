@@ -16,7 +16,7 @@ function check(name, ok, detail = "") {
 
 // Static locks: forced SW/cache refresh + fail-safe pill navigation.
 const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-check("sw cache bumped to v105", sw.includes("nepsis-v123"));
+check("sw cache bumped to v105", sw.includes("nepsis-v124"));
 const v11 = readFileSync(new URL("../assets/js/v11.js", import.meta.url), "utf8");
 check("pill navigation scheduled before animation", /setTimeout\(go/.test(v11) && v11.indexOf("setTimeout(go") < v11.indexOf("pressPillItem(a);", v11.indexOf("setTimeout(go") - 400));
 

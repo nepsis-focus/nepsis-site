@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Dial from "./Dial.jsx";
 import { Button } from "./components/ui/button.jsx";
-import { CalendarCheck, ClipboardCheck, RotateCcw, FileQuestion, CloudUpload, Trash2, Play, Check } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, RotateCcw, FileQuestion, CloudUpload, Play, Check, GraduationCap } from "lucide-react";
 
 /* UniStudents study programme.
    Free for everyone. Local by default; account save only after explicit
@@ -332,34 +332,23 @@ export default function StudentsPage() {
   return (
     <div className="uni-page">
       <header className="uni-hero">
-        <span className="uni-eyebrow">{t("Δωρεάν για κάθε φοιτητή", "Free for every student")}</span>
-        <h1>{t("Το πρόγραμμα διαβάσματός σου.", "Your study programme.")}</h1>
-        <p>{t(
-          "Όχι βαθμοί. Διάλεξε έως 3 μαθήματα, απάντα λίγες ερωτήσεις, και το Nepsis φτιάχνει ρεαλιστικές ώρες και καθημερινές συνεδρίες μέχρι την εξέταση.",
-          "Not grades. Pick up to 3 courses, answer a few questions, and Nepsis builds realistic hours and daily sessions until the exam."
-        )}</p>
+        <span className="uni-eyebrow">{t("Φοιτητές", "Students")}</span>
+        <h1>{t("Τα μαθήματά σου.", "Your courses.")}</h1>
+        <p>{t("Συνδέσου. Διάλεξε. Ξεκίνα.", "Connect. Choose. Start.")}</p>
         <a className="uni-connect" href="my-nepsis.html#studentPortal">
-          {t("Σύνδεση UniStudents για εισαγωγή μαθημάτων →", "Connect UniStudents to import courses →")}
+          <GraduationCap size={22} aria-hidden="true" />
+          {t("Σύνδεση πανεπιστημίου", "Connect university")}
         </a>
-        <small>{t(
-          "Η σύνδεση φοιτητολογίου είναι ξεχωριστή και ο κωδικός της δεν αποθηκεύεται ποτέ. Το πρόγραμμα μένει τοπικά, εκτός αν επιλέξεις ρητά αποθήκευση στον λογαριασμό Nepsis. Η σύνδεση γίνεται μέσω UniStudents API· το Nepsis δεν συνδέεται ούτε εγκρίνεται από το UniStudents ή τα πανεπιστήμια.",
-          "University sign-in is separate and its password is never stored. Your programme stays local unless you explicitly choose Nepsis account save. Connection uses the UniStudents API; Nepsis is not affiliated with or endorsed by UniStudents or the universities."
-        )}</small>
-        <small className="uni-foreign-note">{t(
-          "Εξωτερικού: European University Cyprus, LSE, UCL, Complutense Madrid, Amsterdam και Southampton δεν υποστηρίζονται ακόμη από το UniStudents API που τρέχουμε, γι' αυτό δεν εμφανίζονται ως επιλογές σύνδεσης.",
-          "Abroad: European University Cyprus, LSE, UCL, Complutense Madrid, Amsterdam and Southampton are not yet supported by the UniStudents API we run, so they are not shown as sign-in options."
-        )}</small>
+        <a className="uni-faq-link" href="faq.html#unistudents">
+          {t("Πώς δουλεύει;", "How does it work?")}
+        </a>
       </header>
 
       {step === 0 && (
         <section className="uni-card" aria-label={t("Διάλεξε μαθήματα", "Pick courses")}>
-          <h2>{t("Ποια μαθήματα έχουν προτεραιότητα;", "Which courses come first?")}</h2>
-          <p className="uni-sub">{t("Έως 3. Τα υπόλοιπα μπορούν να περιμένουν.", "Up to 3. The rest can wait.")}</p>
+          <h2>{t("Διάλεξε έως 3 μαθήματα", "Choose up to 3 courses")}</h2>
           {courses.length === 0 && (
-            <p className="uni-empty">{t(
-              "Δεν βρήκαμε μαθήματα στη συσκευή. Σύνδεσε το UniStudents παραπάνω ή πρόσθεσε ένα χειροκίνητα.",
-              "No courses on this device yet. Connect UniStudents above or add one manually."
-            )}</p>
+            <p className="uni-empty">{t("Συνδέσου ή πρόσθεσε μάθημα.", "Connect or add a course.")}</p>
           )}
           <div className="uni-course-list">
             {courses.map((course) => (
@@ -409,7 +398,6 @@ export default function StudentsPage() {
               id="uniExam" type="date" className="uni-date" value={answer.examDate}
               onChange={(e) => setAnswer(course.id, { examDate: e.target.value })}
             />
-            <p className="uni-sub">{t("Δεν ξέρεις ακόμα; Άφησέ το κενό.", "Don't know yet? Leave it empty.")}</p>
             <span className="uni-label">{t("Τι στόχο έχεις;", "What is your goal?")}</span>
             <div className="uni-chips">
               {GOALS.map((g) => (
@@ -467,65 +455,17 @@ export default function StudentsPage() {
 
       {plan && (
         <section className="uni-card" aria-label={t("Το πρόγραμμά σου", "Your programme")}>
-          <h2>{t("Το πρόγραμμά σου", "Your programme")}</h2>
-          {(plan.partialPerDay || plan.items.some((i) => i.perDay == null)) && (
-            <p className="uni-sub">{t(
-              "Οι ώρες/μέρα υπολογίζονται μόνο για μαθήματα με μελλοντική ημερομηνία εξέτασης.",
-              "Hours/day are only calculated for courses with a future exam date."
-            )}</p>
-          )}
+          <h2>{t("Διάλεξε μάθημα", "Choose a course")}</h2>
           {plan.totalPerDay > plan.hoursPerDay && (
             <p className="uni-warn">{t(
               `Οι ώρες δεν βγαίνουν με ${plan.hoursPerDay} ώρες/μέρα. Χρειάζεσαι περίπου ${plan.totalPerDay.toFixed(1)} ώρες/μέρα, ή λιγότερα μαθήματα, ή πιο ρεαλιστικό στόχο.`,
               `This does not fit in ${plan.hoursPerDay}h/day. You need about ${plan.totalPerDay.toFixed(1)}h/day, fewer courses, or a more realistic goal.`
             )}</p>
           )}
-          {plan.items.map(({ course, est, days, perDay }) => (
-            <article key={course.id} className="uni-plan-item">
-              <h3>{course.name}</h3>
-              <p>
-                {t(`Περίπου ${est.low}–${est.high} ώρες συνολικά`, `About ${est.low}–${est.high} hours in total`)}
-                {days != null && days < 0
-                  ? t(" · η εξέταση πέρασε", " · exam date has passed")
-                  : days != null
-                  ? t(` · εξέταση σε ${days} μέρες`, ` · exam in ${days} days`)
-                  : t(" · χωρίς ημερομηνία ακόμα", " · no exam date yet")}
-                {perDay
-                  ? t(` · περίπου ${(perDay * 60).toFixed(0)}′ τη μέρα`, ` · about ${(perDay * 60).toFixed(0)} min a day`)
-                  : ""}
-              </p>
-              <p className="uni-sub">{t(
-                "Συνεδρίες 25′ με διαλείμματα. Οι τελευταίες 2 μέρες μένουν για επανάληψη και παλιά θέματα. Αν χάσεις μια μέρα, το πρόγραμμα ξαναμοιράζεται χωρίς ενοχές.",
-                "25-minute sessions with breaks. The last 2 days stay for revision and past papers. Miss a day and the plan reshuffles, no guilt."
-              )}</p>
-              {doneState[course.id] === "done" ? (
-                <div className="uni-done">
-                  <strong>{t("Μπράβο! Το έκανα ✓", "Bravo! Done ✓")}</strong>
-                  <span>{t("Πόσο έτοιμος νιώθεις;", "How ready do you feel?")}</span>
-                  <div className="uni-chips">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <button key={n} type="button" aria-pressed={readiness[course.id] === n}
-                        className={"uni-chip" + (readiness[course.id] === n ? " is-on" : "")}
-                        onClick={() => markReadiness(course.id, n)}>
-                        {n}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <button type="button" className="uni-btn uni-btn-primary"
-                  onClick={() => markDone(course.id)}>
-                  {t("Το διάβασα", "I studied it")}
-                </button>
-              )}
-            </article>
-          ))}
-
           {activeItem && (
             <section className="uni-workspace" aria-label={t("Μάθημα", "Course")}>
               <div className="uni-workspace-head">
                 <div>
-                  <span className="uni-eyebrow">{t("Μέσα στο μάθημα", "Inside the course")}</span>
                   <h3>{activeItem.course.name}</h3>
                 </div>
                 <span className="uni-workspace-badge">{todayMinutes}′ {t("σήμερα", "today")}</span>
@@ -558,11 +498,12 @@ export default function StudentsPage() {
 
               {activeTab === "today" && (
                 <div className="uni-tab-panel" role="tabpanel">
-                  <span className="uni-panel-kicker">{t("Μία καθαρή συνεδρία", "One clear session")}</span>
-                  <h4>{t(`Διάβασε ${todayMinutes} λεπτά, χωρίς κινητό.`, `Study for ${todayMinutes} minutes, phone away.`)}</h4>
-                  <p>{activeItem.days != null && activeItem.days >= 0
-                    ? t(`Εξέταση σε ${activeItem.days} μέρες. Σήμερα κλείνεις ένα κομμάτι και μετά κάνεις έλεγχο 3 λεπτών.`, `Exam in ${activeItem.days} days. Close one chunk today, then do a 3-minute check.`)
-                    : t("Κλείσε ένα κομμάτι σήμερα και μετά κάνε έλεγχο 3 λεπτών.", "Close one chunk today, then do a 3-minute check.")}</p>
+                  <h4>{t(`Διάβασε ${todayMinutes}′`, `Study ${todayMinutes} min`)}</h4>
+                  {activeItem.days != null && (
+                    <p className="uni-days">{activeItem.days < 0
+                      ? t("η εξέταση πέρασε", "Exam date has passed")
+                      : t(`Εξέταση σε ${activeItem.days} μέρες`, `Exam in ${activeItem.days} days`)}</p>
+                  )}
                   <button type="button" className="uni-btn uni-btn-primary uni-panel-cta" onClick={() => startTimer(todayMinutes)}>
                     <Play size={20} aria-hidden="true" /> {t(`Ξεκίνα ${todayMinutes}′`, `Start ${todayMinutes} min`)}
                   </button>
@@ -571,9 +512,7 @@ export default function StudentsPage() {
 
               {activeTab === "check" && (
                 <div className="uni-tab-panel" role="tabpanel">
-                  <span className="uni-panel-kicker">{t("Έλεγχος 3 λεπτών", "3-minute check")}</span>
-                  <h4>{t("Τι θυμάσαι χωρίς να κοιτάς;", "What do you remember without looking?")}</h4>
-                  <p>{t("Γράψε τα λάθη ή τα σημεία που κόλλησες. Θα γυρίσουν στην Επανάληψη.", "Write mistakes or sticking points. They will return in Review.")}</p>
+                  <h4>{t("Τι κόλλησε;", "What stuck?")}</h4>
                   <textarea className="uni-textarea" rows="4" maxLength="1200" value={mistakeDraft}
                     onChange={(e) => setMistakeDraft(e.target.value)}
                     placeholder={t("Π.χ. μπερδεύω τον ορισμό…", "E.g. I mix up the definition…")}
@@ -598,11 +537,10 @@ export default function StudentsPage() {
 
               {activeTab === "review" && (
                 <div className="uni-tab-panel" role="tabpanel">
-                  <span className="uni-panel-kicker">{t("Επανάληψη 5 λεπτών", "5-minute review")}</span>
-                  <h4>{activeCheck?.mistakes ? t("Τα λάθη σου, έτοιμα για αύριο.", "Your mistakes, ready for tomorrow.") : t("Δεν υπάρχουν λάθη ακόμα.", "No mistakes saved yet.")}</h4>
+                  <h4>{activeCheck?.mistakes ? t("Επανάλαβε αυτά.", "Review these.") : t("Τίποτα ακόμα.", "Nothing yet.")}</h4>
                   {activeCheck?.mistakes
                     ? <div className="uni-review-box">{activeCheck.mistakes}</div>
-                    : <p>{t("Κάνε πρώτα έναν Έλεγχο και γράψε τι κόλλησε.", "Do a Check first and write what stuck.")}</p>}
+                    : <p>{t("Κάνε πρώτα Έλεγχο.", "Do a Check first.")}</p>}
                   {reviews[activeItem.course.id] && <p className="uni-success">{t("Έγινε επανάληψη ✓", "Reviewed ✓")}</p>}
                   <button type="button" className="uni-btn uni-btn-primary uni-panel-cta" disabled={!activeCheck?.mistakes}
                     onClick={() => {
@@ -614,9 +552,7 @@ export default function StudentsPage() {
 
               {activeTab === "mock" && (
                 <div className="uni-tab-panel" role="tabpanel">
-                  <span className="uni-panel-kicker">{t("Mock exam", "Mock exam")}</span>
-                  <h4>{activeItem.days != null && activeItem.days <= 7 ? t("Εβδομάδα εξέτασης: ώρα για mock.", "Exam week: mock time.") : t("Κράτα το mock για την τελευταία εβδομάδα.", "Keep the mock for the final week.")}</h4>
-                  <p>{t("Βάλε σκορ από παλιά θέματα ή δικό σου τεστ. Δεν είναι βαθμός, είναι σήμα.", "Enter a score from past papers or your own test. It is a signal, not a grade.")}</p>
+                  <h4>{t("Mock σκορ", "Mock score")}</h4>
                   <div className="uni-mock-row">
                     <label>{t("Σωστά", "Correct")}<input inputMode="numeric" value={mockScore} onChange={(e) => setMockScore(e.target.value.replace(/[^0-9]/g, ""))} /></label>
                     <span>/</span>
@@ -634,26 +570,19 @@ export default function StudentsPage() {
             </section>
           )}
 
-          <section className="uni-account" aria-label={t("Αποθήκευση στον λογαριασμό", "Account save")}>
-            <div>
-              <span className="uni-eyebrow">{t("Λογαριασμός Nepsis", "Nepsis account")}</span>
-              <h3>{accountUser ? t("Αποθήκευση προόδου στον λογαριασμό σου", "Save progress to your account") : t("Συνδέσου στο Nepsis για αποθήκευση", "Sign in to Nepsis to save")}</h3>
-              <p>{t(
-                "Μόνο με δική σου επιλογή αποθηκεύονται μαθήματα προτεραιότητας, πρόγραμμα, έλεγχοι, επαναλήψεις και mock. Ο κωδικός φοιτητολογίου δεν αποθηκεύεται ποτέ.",
-                "Only with your explicit choice do priority courses, programme, checks, reviews and mocks save. Your university password is never saved."
-              )}</p>
-            </div>
+          <section className="uni-account" aria-label={t("Αποθήκευση", "Save")}>
+            <h3>{t("Αποθήκευση προόδου", "Save progress")}</h3>
             {accountUser ? (
               <>
                 <label className="uni-consent">
                   <input type="checkbox" checked={accountConsent} onChange={(e) => setAccountConsent(e.target.checked)} />
-                  <span>{t("Αποθήκευση στον λογαριασμό μου", "Save to my account")}</span>
+                  <span>{t("Στον λογαριασμό μου", "To my account")}</span>
                 </label>
                 <div className="uni-row">
                   <button type="button" className="uni-btn uni-btn-primary" disabled={!accountConsent || accountBusy} onClick={saveToAccount}>
                     <CloudUpload size={20} aria-hidden="true" /> {accountBusy ? t("Αποθηκεύεται…", "Saving…") : t("Αποθήκευσε", "Save")}
                   </button>
-                  {remotePlan && <button type="button" className="uni-btn uni-btn-ghost" onClick={loadFromAccount}>{t("Φόρτωσε αποθηκευμένο", "Load saved")}</button>}
+                  {remotePlan && <button type="button" className="uni-btn uni-btn-ghost" onClick={loadFromAccount}>{t("Φόρτωσε", "Load")}</button>}
                 </div>
               </>
             ) : (
@@ -662,43 +591,22 @@ export default function StudentsPage() {
             {accountStatus && <p className="uni-account-status" role="status">{accountStatus}</p>}
           </section>
 
-          <p className="uni-sub">{t(
-            "Εκτίμηση, όχι εγγύηση βαθμού. Οι ώρες βγαίνουν από ECTS, στόχο, γνώση και μέρες που μένουν.",
-            "An estimate, not a grade guarantee. Hours come from ECTS, goal, knowledge and days left."
-          )}</p>
           <button type="button" className="uni-btn uni-btn-ghost" onClick={() => setStep(0)}>
-            {t("Ξαναφτιάξ' το", "Rebuild")}
+            {t("Αλλαγή μαθημάτων", "Change courses")}
           </button>
         </section>
       )}
 
-      <section className="uni-card uni-timer-card" aria-label={t("Χρονόμετρο μελέτης", "Study timer")}>
-        <h2>{t("Πόσο θα διαβάσεις τώρα;", "How long will you study now?")}</h2>
-        <p className="uni-sub">{t(
-          "Γύρνα τον κύκλο. Συνέχισε να γυρνάς για περισσότερες ώρες.",
-          "Turn the dial. Keep turning for more hours."
-        )}</p>
+      <section className="uni-card uni-timer-card" aria-label={t("Χρονόμετρο", "Timer")}>
+        <h2>{t("Χρονόμετρο", "Timer")}</h2>
         <Dial minutes={dialMinutes} setMinutes={setDialMinutes} lang={lang} max={720} />
-        <div className="uni-chips">
-          {[5, 10, 25, 45, 60, 90, 120, 180].map((m) => (
-            <button key={m} type="button" aria-pressed={dialMinutes === m}
-              className={"uni-chip" + (dialMinutes === m ? " is-on" : "")}
-              onClick={() => setDialMinutes(m)}>
-              {m >= 60 ? `${m / 60}h` : `${m}′`}
-            </button>
-          ))}
-        </div>
         <Button type="button" size="lg" className="uni-start" onClick={startTimer}>
-          {t("Ξεκίνα το χρονόμετρο", "Start the timer")}
+          {t("Ξεκίνα", "Start")}
         </Button>
-        <p className="uni-sub">{t(
-          "Μεγάλες συνεδρίες σπάνε αυτόματα σε μπλοκ 25′ με διαλείμματα 5′.",
-          "Long sessions split automatically into 25-minute blocks with 5-minute breaks."
-        )}</p>
       </section>
 
       <button type="button" className="uni-delete" onClick={deleteData}>
-        {t("Διαγραφή αποθηκευμένων μαθημάτων και προόδου", "Delete saved courses and progress")}
+        {t("Διαγραφή δεδομένων", "Delete data")}
       </button>
     </div>
   );

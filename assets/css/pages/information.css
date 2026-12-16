@@ -490,3 +490,6 @@ body.tip-page .tip-action .btn { max-width: 100%; text-align: center; }
   .exam-when input[type="date"] { width:100%; }
 }
 dialog { margin: auto; }
+
+/* UniStudents FAQ is a direct-link target: never hidden by reveal. */
+#unistudents{opacity:1!important;transform:none!important}

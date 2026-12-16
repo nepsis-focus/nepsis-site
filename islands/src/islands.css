@@ -534,3 +534,17 @@
 @media(max-width:640px){.uni-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.uni-tab{min-height:56px;flex-direction:row;font-size:15px;letter-spacing:0}}
 
 @media(max-width:640px){.uni-tab{height:56px}}
+
+/* Students simple premium (2026-12-16): connect, choose, start. */
+.uni-hero{text-align:left;padding:28px 4px 4px}
+.uni-hero h1{margin:8px 0 6px}
+.uni-hero p{margin:0 0 20px;font-size:20px;font-weight:800;color:var(--ds-brandy)}
+.uni-connect{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 28px;border-radius:999px;background:linear-gradient(135deg,var(--ds-bronze),var(--ds-brandy));color:#FFF7EC!important;text-decoration:none;font-size:18px;box-shadow:var(--ds-shadow-md);transition:transform var(--ds-duration-fast) var(--ds-ease)}
+.uni-connect:active{transform:scale(.97)}
+.uni-faq-link{display:inline-flex;align-items:center;min-height:48px;margin-left:14px;font-weight:900;color:var(--ds-bronze)}
+.uni-days{font-weight:900;color:var(--ds-ember)}
+.uni-account{align-items:center}.uni-account h3{color:#FFF7EC}
+.uni-account h3{margin:0}
+@media(max-width:640px){.uni-hero{padding-top:18px}.uni-connect{display:flex;justify-content:center;width:100%;box-sizing:border-box}.uni-faq-link{display:flex;justify-content:center;margin:4px 0 0}.uni-course-list{grid-template-columns:1fr}.uni-card{margin:16px 0}}
+@media(min-width:900px){.uni-page{max-width:1180px;padding:36px 28px 120px}.uni-hero h1{font-size:68px}.uni-course-list{grid-template-columns:repeat(3,minmax(0,1fr))}.uni-course{min-height:76px;font-size:18px}.uni-card{padding:36px}.uni-workspace{padding:36px}.uni-tab{min-height:68px;font-size:18px}.uni-tab-panel{min-height:190px}.uni-account{grid-template-columns:minmax(0,1fr) auto}.uni-page .uni-timer-card{width:min(560px,100%);max-width:560px;margin:24px auto;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.uni-connect{transition:none}}
