@@ -494,15 +494,14 @@ dialog { margin: auto; }
 /* UniStudents FAQ is a direct-link target: never hidden by reveal. */
 #unistudents{opacity:1!important;transform:none!important}
 
-/* Reset 2 λεπτών guide (FAQ, Μάθε) — one system, tokens only */
-.reset-guide{max-width:900px;margin:8px 0 40px;padding:28px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:linear-gradient(135deg,var(--ds-caramel-100,#FFF0DC),#fff 62%);box-shadow:var(--ds-shadow-md)}
-.reset-guide h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.03em}
-.reset-hook{margin-top:12px;font-size:clamp(1.08rem,2.4vw,1.35rem);font-weight:900;color:var(--ember)}
-.reset-lead{margin-top:6px;color:var(--muted)}
-.reset-steps{list-style:none;margin:22px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.reset-steps li{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:#fff}
-.reset-num{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:#fff;font-weight:900}
-.reset-steps strong{display:block;font-size:1.05rem;line-height:1.3}
-.reset-steps p{margin-top:4px;color:var(--muted);font-size:.96rem;line-height:1.55}
-.reset-cta{min-height:52px;padding:14px 26px;font-size:1.02rem}
-@media(max-width:760px){.reset-guide{padding:22px 18px}.reset-steps{grid-template-columns:1fr}.reset-cta{display:flex;width:100%}}
+/* Reset 2 λεπτών — simple premium card, one system */
+.reset-guide{max-width:900px;margin:8px 0 36px;padding:32px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:linear-gradient(135deg,var(--ds-caramel-100,#FFF0DC),#fff 65%);box-shadow:var(--ds-shadow-md);text-align:center}
+.reset-guide h2{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.03em}
+.reset-hook{margin-top:10px;font-size:clamp(1.02rem,2.2vw,1.25rem);font-weight:900;color:var(--ember)}
+.reset-steps{list-style:none;margin:26px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.reset-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 12px 18px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:#fff}
+.reset-num{position:absolute;top:10px;left:12px;font-size:.8rem;font-weight:900;color:var(--orange)}
+.reset-icon{width:30px;height:30px;color:var(--ember)}
+.reset-steps strong{font-size:.98rem;line-height:1.3}
+.reset-cta{min-height:52px;padding:14px 30px;font-size:1.02rem}
+@media(max-width:760px){.reset-guide{padding:26px 18px}.reset-steps{grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.reset-steps li{padding:20px 10px 16px}.reset-cta{display:flex;width:100%}}
