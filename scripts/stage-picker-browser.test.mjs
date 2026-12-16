@@ -26,7 +26,7 @@ try {
   page.on("pageerror", error => errors.push(error.message));
 
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
-  await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
+  await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
   // Keep analytics opt-in: dismiss the consent panel using the privacy-preserving choice.
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
@@ -38,12 +38,13 @@ try {
   const studentLink = page.locator('.v11-menuitem[href$="students.html"]');
   assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /students\.html$/, "Student navigation should open the separate Students page");
-  assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 5, "all five standard stages should be selectable");
-
-  const firstStageButton = page.locator("#stagePicker .stage-picker__button").first();
-  const stageButtonBox = await firstStageButton.boundingBox();
-  assert.ok(stageButtonBox && stageButtonBox.width >= 68 && stageButtonBox.height >= 54,
-    "stage duration controls should remain large and easy to tap on mobile");
+  // One timer design (Αλέξανδρος 2026-12-16): no preset picker/cards for
+  // choosing time — only the dial and the free-time plan.
+  assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 0, "old preset picker must not render");
+  assert.equal(await page.locator("#stageGrid .stage:visible").count(), 0, "preset stage cards stay hidden until a timer runs");
+  assert.equal(await page.locator("#customDial").isVisible(), true, "circular dial is the time chooser");
+  const freeChipBox = await page.locator("[data-free-minutes]").first().boundingBox();
+  assert.ok(freeChipBox && freeChipBox.height >= 44, "free-time choices should be easy to tap on mobile");
 
   await page.locator("#accBtn").click();
   await page.waitForFunction(() => document.getElementById("accModal")?.classList.contains("open"));
@@ -52,18 +53,21 @@ try {
   await page.locator("#accModal .wc-red").click();
   await page.waitForFunction(() => !document.getElementById("accModal")?.classList.contains("open"));
 
-  await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
-  assert.equal(await page.locator("#stage-25").isVisible(), true, "selecting 25 minutes should show its timer card");
-  assert.equal(await page.locator("#stage-5").isVisible(), false, "unselected timer cards should be hidden");
+  // The user says their free time; a plan of stages/breaks is proposed.
+  await page.locator('[data-free-minutes="180"]').click();
+  const freeNote = await page.locator("#freePlanNote").textContent();
+  assert.ok(freeNote && freeNote.trim().length > 10, "free-time plan note should appear: " + freeNote);
+  const planText = await page.locator("#customPlanPreview").textContent();
+  assert.ok(planText && planText.trim().length > 5, "plan preview should list stages/breaks: " + planText);
 
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
   await page.waitForFunction(() => document.documentElement.lang === "en");
-  await page.locator("#stagePicker .stage-picker__button").filter({ hasText: "25" }).click();
-  assert.equal(await page.locator('#stagePicker .stage-picker__button[aria-pressed="true"]').getAttribute("aria-label"), "25 minutes");
+  await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
+  assert.equal(await page.locator("#stageGrid .stage:visible").count(), 0, "preset cards stay hidden in English too");
 
-  await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
-  await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
-  assert.equal(await page.locator("#stage-45").isVisible(), true, "direct links to a stage must select that stage");
+  await page.goto(base + "/practice.html?custom=1&coachStart=45&customTotal=45&customBlock=45&customBreak=5&customRemaining=45#stage-45", { waitUntil: "domcontentloaded" });
+  await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
+  assert.equal(await page.locator("#customStage").isVisible(), false, "builder hides while the chosen timer is shown");
   await openHomePanel(page);
   assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html#stageGrid"]').getAttribute("aria-current"), "page");
   await closeHomePanel(page);
@@ -75,8 +79,8 @@ try {
   await openHomePanel(page);
   assert.equal(await page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').getAttribute("aria-current"), "page", "progress navigation should become active on the progress page");
   await closeHomePanel(page);
-  await page.goto(base + "/practice.html#stage-45", { waitUntil: "domcontentloaded" });
-  await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
+  await page.goto(base + "/practice.html?custom=1&coachStart=45&customTotal=45&customBlock=45&customBreak=5&customRemaining=45#stage-45", { waitUntil: "domcontentloaded" });
+  await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
 
   for (const width of [360, 375]) {
     await page.setViewportSize({ width, height: 800 });
@@ -84,7 +88,7 @@ try {
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth
     }));
-    assert.ok(dimensions.document <= dimensions.viewport + 2, `home pill/stage picker must not cause horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
+    assert.ok(dimensions.document <= dimensions.viewport + 2, `home pill/dial must not cause horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
   }
 
   // Running timer must stay centred and fully visible on mobile.
@@ -92,7 +96,7 @@ try {
   // Timer start needs the backend; simulate its running-state classes.
   await page.evaluate(() => {
     document.body.classList.add("zen-active");
-    document.querySelector("#stage-45").classList.add("is-running");
+    document.querySelector("#stage-45").classList.add("is-running", "is-selected");
   });
   await page.waitForTimeout(600);
   const running = await page.evaluate(() => {
@@ -107,7 +111,7 @@ try {
   assert.ok(running.scrollWidth <= running.viewport + 2, `running timer must not overflow horizontally: ${JSON.stringify(running)}`);
 
   assert.deepEqual(errors.filter(e => !/ViewTransition/.test(e)), [], "practice page should not throw browser JavaScript errors");
-  console.log("Stage picker and home pill navigation browser checks passed.");
+  console.log("One-dial stages and home pill navigation browser checks passed.");
 } finally {
   await browser.close();
 }

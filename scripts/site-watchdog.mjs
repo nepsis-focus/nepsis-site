@@ -209,15 +209,18 @@ try {
         }
 
         if (route === "/practice.html") {
-          const stageCount = await page.locator("#stageGrid .stage").count();
-          const stageTimes = (await page.locator("#stageGrid .stage [data-time] .time-sr").allTextContents())
-            .map(value => value.trim());
-          const expectedTimes = ["05:00", "10:00", "25:00", "45:00", "60:00"];
-          if (stageCount !== 5) {
-            failures.push(viewport.name + ": practice page rendered " + stageCount + " stages instead of 5");
+          // One timer design (2026-12-16): only the circular dial + free-time
+          // plan are visible for choosing time; preset cards stay hidden
+          // until a timer actually runs.
+          if (!(await page.locator("#customDial").isVisible())) {
+            failures.push(viewport.name + ": circular dial is not visible on practice page");
           }
-          if (JSON.stringify(stageTimes) !== JSON.stringify(expectedTimes)) {
-            failures.push(viewport.name + ": unexpected practice stage times " + JSON.stringify(stageTimes));
+          if (!(await page.locator("[data-free-minutes]").first().isVisible())) {
+            failures.push(viewport.name + ": free-time choices are not visible on practice page");
+          }
+          const visibleStages = await page.locator("#stageGrid .stage:visible").count();
+          if (visibleStages !== 0) {
+            failures.push(viewport.name + ": " + visibleStages + " preset stage cards visible before a timer runs");
           }
 
           // Functional smoke checks for the guest flow (no account needed).
@@ -232,10 +235,12 @@ try {
             contentType: "application/json",
             body: JSON.stringify({ ok: true, active: true, remaining_seconds: 300, session_id: "00000000-0000-4000-8000-000000000001", token: "watchdog-mock", state: "running" })
           }));
-          const firstTime = page.locator("#stageGrid .stage [data-time] .time-sr").first();
-          const timeBefore = (await firstTime.textContent())?.trim();
+          const firstTime = page.locator("#stageGrid .stage.is-selected [data-time] .time-sr").first();
           try {
-            await page.locator("#stageGrid .stage [data-start]").first().click({ timeout: 5000 });
+            await page.locator("#customStart").click({ timeout: 5000 });
+            await page.waitForLoadState("domcontentloaded");
+            await page.locator("#stageGrid .stage.is-selected [data-start]").first().click({ timeout: 5000 });
+            const timeBefore = (await firstTime.textContent())?.trim();
             if (await page.locator("dialog.study-prep[open]").count()) failures.push(`${viewport.name}: prep dialog appeared before timer start`);
             await page.waitForTimeout(2500);
             const timeAfter = (await firstTime.textContent())?.trim();

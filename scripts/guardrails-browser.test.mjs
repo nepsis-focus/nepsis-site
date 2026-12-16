@@ -351,7 +351,7 @@ for (const vp of VIEWPORTS) {
       status: 200, contentType: "application/json",
       body: JSON.stringify({ ok: true, active: true, remaining_seconds: 299 })
     }));
-    await goto(page, "practice.html");
+    await goto(page, "practice.html?custom=1&coachStart=5&customTotal=5&customBlock=25&customBreak=5&customRemaining=5#stage-5");
     await page.waitForTimeout(600);
     await page.locator("[data-start]:visible").first().click();
     await page.waitForTimeout(1400); // across a second change, mid-roll

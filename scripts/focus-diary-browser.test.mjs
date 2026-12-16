@@ -43,7 +43,7 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v126");
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v129");
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
@@ -98,21 +98,25 @@ try {
   });
 
   // Leaving the diary page locks its in-memory key; the encrypted local record remains.
-  await page.goto(base + "/practice.html#stage-5", { waitUntil: "domcontentloaded" });
-  await page.locator("#stagePicker .stage-picker__button").first().waitFor({ state: "visible", timeout: 15000 });
-  const choice = page.locator("#stagePicker .stage-picker__button").filter({ hasText: "5" }).first();
-  if (await choice.count()) await choice.click();
+  // One timer design (2026-12-16): intention is typed in the dial builder,
+  // then the custom session starts with it on the timer card.
+  await page.goto(base + "/practice.html#customStage", { waitUntil: "domcontentloaded" });
+  await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
+  const builderLabel = page.locator(".custom-intention-field span");
+  await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
+  assert.equal((await builderLabel.textContent()).trim(), "What is the ONE thing you will do now?", "intention label should localize to English");
+  await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="el"]').click()]);
+  assert.equal(await page.locator("#customIntention").isVisible(), true, "intention field should appear before the timer starts");
+  assert.equal((await builderLabel.textContent()).trim(), "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;", "intention label should localize to Greek");
+  await page.evaluate(() => {
+    const m = document.getElementById("customMinutes");
+    m.value = "5"; m.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.locator("#customIntention").fill(intention);
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.locator("#customStart").click()]);
   const stage = page.locator("#stage-5");
   await stage.waitFor({ state: "visible", timeout: 10000 });
-
   const input = stage.locator("[data-intention-input]");
-  await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
-  assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "What is the ONE thing you will do now?", "intention label should localize to English");
-  await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="el"]').click()]);
-  assert.equal(await input.isVisible(), true, "intention field should appear before the timer starts");
-  assert.equal((await stage.locator("[data-intention-label]").textContent()).trim(), "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;", "intention label should localize to Greek");
-  await input.fill(intention);
-  await stage.locator("[data-start]").click();
 
   assert.equal(await page.locator("dialog.study-prep[open]").count(), 0, "timer should start immediately, no prep dialog");
 
