@@ -933,6 +933,56 @@ for (const vp of VIEWPORTS) {
   }
 }
 
+/* ---------- Nepsis Bot widget: discreet icon, bubble once ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "index.html");
+  const bot = await page.evaluate(() => {
+    const btn = document.querySelector(".v11-bot__btn");
+    if (!btn) return null;
+    const r = btn.getBoundingClientRect();
+    return {
+      href: btn.href, w: Math.round(r.width), h: Math.round(r.height),
+      right: Math.round(innerWidth - r.right), bottom: Math.round(innerHeight - r.bottom),
+      bubbleHidden: document.querySelector(".v11-bot__bubble").hidden
+    };
+  });
+  check(`bot-widget-icon [${vp.name}]`,
+    bot && bot.href === "https://t.me/nepsis_start_bot" && bot.w >= 44 && bot.h >= 44 &&
+    bot.right >= 0 && bot.right <= 24 && bot.bottom >= 0 && bot.bottom <= 24 && bot.bubbleHidden,
+    JSON.stringify(bot));
+  // Bubble appears once after ~3s, then closes itself.
+  await page.waitForTimeout(3400);
+  const bubbleText = await page.locator(".v11-bot__bubble").textContent().catch(() => "");
+  check(`bot-widget-bubble-once [${vp.name}]`,
+    (await page.locator(".v11-bot__bubble").isVisible()) && /Θες πλάνο για σήμερα;/.test(bubbleText || ""),
+    bubbleText || "no bubble");
+  await page.waitForTimeout(7000);
+  check(`bot-widget-bubble-autocloses [${vp.name}]`,
+    await page.evaluate(() => document.querySelector(".v11-bot__bubble").hidden));
+  // Remembered: reload does not pop it again.
+  await goto(page, "index.html");
+  await page.waitForTimeout(3400);
+  check(`bot-widget-bubble-remembered [${vp.name}]`,
+    await page.evaluate(() => document.querySelector(".v11-bot__bubble").hidden));
+  // Menu open hides the widget; closing brings the icon back.
+  // (Dismiss the PWA install prompt first: it also hides the widget,
+  // by design, and appears on its own timer during the long waits.)
+  await page.evaluate(() => {
+    try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
+    document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
+  });
+  await openGeneralMenu(page, vp);
+  check(`bot-widget-hidden-under-menu [${vp.name}]`,
+    await page.evaluate(() => getComputedStyle(document.querySelector(".v11-bot")).display === "none"));
+  await page.locator(".v11-sheet .v11-close").click();
+  await page.waitForTimeout(300);
+  check(`bot-widget-back-after-menu [${vp.name}]`,
+    await page.locator(".v11-bot__btn").isVisible());
+  check(`bot-widget-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 /* ---------- Focus Zone: start, pickup warning, return, credits ---------- */
 for (const vp of VIEWPORTS) {
   const page = await newPage(vp, "el");
