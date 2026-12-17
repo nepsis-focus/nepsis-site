@@ -1186,6 +1186,57 @@ for (const vp of VIEWPORTS) {
   await focus._ctx.close();
 }
 
+/* ---------- Brandy white-surface pass 2026-12-17 22:36 (Alexandros) ----------
+   No white/light surface anywhere with invisible cream letters (library
+   animated-list screenshot). Key surfaces on every affected page, both
+   viewports: effective background must be dark and text contrast >= 3.5. */
+for (const vp of VIEWPORTS) {
+  const targets = [
+    ["library.html", ".animated-list__title"],
+    ["library.html", ".animated-list__description"],
+    ["my-nepsis.html", ".panel h2"],
+    ["my-nepsis.html", ".tool-panel h2"],
+    ["my-nepsis.html", ".calendar .day"],
+    ["diary.html", ".lock-panel h2"],
+    ["premium.html", ".wp-workbooks__list li strong"],
+    ["about.html", ".research-panel p"],
+    ["exams.html", ".wp-note span"],
+    ["faq.html", ".reset-steps li strong"],
+    ["desktop.html", ".tray-pill"],
+    ["reset.html", ".orb .count"]
+  ];
+  for (const [file, sel] of targets) {
+    const page = await newPage(vp, "el");
+    await goto(page, file);
+    await page.waitForTimeout(600);
+    const r = await page.evaluate((s) => {
+      const el = document.querySelector(s);
+      if (!el) return { missing: true };
+      const parse = (c) => { const m = c.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
+      const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      let layers = [], n = el;
+      while (n && n !== document.documentElement) {
+        const cs = getComputedStyle(n);
+        const bg = parse(cs.backgroundColor);
+        if (bg && bg[3] > 0) layers.push(bg);
+        if (cs.backgroundImage && cs.backgroundImage !== "none") {
+          const stops = [...cs.backgroundImage.matchAll(/rgba?\([\d.,\s]+\)/g)].map((m) => parse(m[0])).filter((c) => c && c[3] > 0.5);
+          if (stops.length) { stops.sort((a, b) => lum(b) - lum(a)); layers.push(stops[0]); }
+        }
+        if (layers.some((c) => c[3] >= 0.98)) break;
+        n = n.parentElement;
+      }
+      let base = [43, 13, 3, 1];
+      for (let i = layers.length - 1; i >= 0; i--) { const c = layers[i]; base = [0, 1, 2].map((k) => c[k] * c[3] + base[k] * (1 - c[3])); }
+      const fg = parse(getComputedStyle(el).color);
+      const L1 = lum(fg), L2 = lum(base);
+      return { ratio: (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05), bg: base.map(Math.round).join(",") };
+    }, sel);
+    check(`brandy-no-white-surface ${file} ${sel} [${vp.name}]`, !r.missing && r.ratio >= 3.5, JSON.stringify(r));
+    await page._ctx.close();
+  }
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);

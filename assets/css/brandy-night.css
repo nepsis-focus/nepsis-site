@@ -326,3 +326,92 @@ html body.wp[class][class] header.coach-header,html body.wp[class][class] .site-
   background:rgba(43,13,3,.94) !important;
   border-bottom:1px solid rgba(251,186,114,.22) !important;
 }
+
+/* White-surface pass (Alexandros 2026-12-17 22:36, library screenshot):
+   every remaining light surface site-wide goes dark brandy so cream
+   letters are readable. Boosted specificity: page/premium CSS with
+   !important (e.g. progress-diary-premium .panel/.tool-panel) must not
+   win and leave cream text on white. Inputs stay cream with dark text. */
+:root{--primary:#CA5310;--primary-foreground:#FFF3E2;--ring:rgba(251,186,114,.6)}
+html body[class][class][class] main :is(h1,h2,h3,h4,h5,h6,legend){color:#FFF6E9 !important}
+html body[class][class][class] main :is(p,li,span,div,strong,small,label,td,th){color:#FFE8CF !important}
+html body[class][class][class] main :is(h1,h2) em{color:#FBBA72 !important;-webkit-text-fill-color:#FBBA72 !important}
+html body[class][class][class] main :is(
+  .panel,.tool-panel,.info-card,.research-panel,.lock-panel,.wp-note,.hero-note,
+  .note,div.privacy,.award,.week-metric,.np-week li,.wp-workbooks__list li,
+  .reset-steps li,.alive-deck-card,.challenge-item,.goal-list,.routine-note,
+  .sync-status,.welcome,.stat,.wp-head,.card,.library-card,.article-card,
+  .premium-card,.plan-card,.stage-card,.quiz-card,.diary-card,.progress-card,
+  .exam-card,.student-card,.community-card,.uni-card,.uni-connect-screen){
+  background-color:rgba(61,20,7,.94) !important;
+  background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.65) !important;
+}
+html body[class][class][class] main .calendar .day{
+  background-color:rgba(87,31,10,.85) !important;background-image:none !important;
+  color:#FFE8CF !important;border-color:rgba(251,186,114,.25) !important;
+}
+html body[class][class][class] main .calendar .day.today{
+  background-color:#FBBA72 !important;color:#2B0D03 !important;
+}
+html body[class][class][class] main :is(.eyebrow,.section-kicker,.research-label,.note-kicker){
+  background-color:rgba(87,31,10,.92) !important;background-image:none !important;
+  color:#FBBA72 !important;border-color:rgba(251,186,114,.4) !important;
+}
+/* library animated list: light theme tiles -> dark brandy tiles */
+html body[class][class][class] main .animated-list{
+  --al-frame:rgba(61,20,7,.9) !important;--al-tile:linear-gradient(180deg,#571F0A,#3D1407) !important;
+  --al-ink:#FFF3E2 !important;--al-muted:#F0C49A !important;--al-well:rgba(251,186,114,.18) !important;
+  --al-frame-edge:rgba(251,186,114,.3) !important;--al-tile-edge:rgba(251,186,114,.25) !important;
+}
+html body[class][class][class] main .animated-list__item{
+  background:linear-gradient(180deg,#571F0A,#3D1407) !important;color:#FFF3E2 !important;
+}
+html body[class][class][class] main .animated-list__title{color:#FFF3E2 !important}
+html body[class][class][class] main .animated-list__description{color:#F0C49A !important}
+html body[class][class][class] main .alive-deck-tag{color:#2B0D03 !important}
+html body[class][class][class] main .break-num{color:#2B0D03 !important}
+/* desktop-app mock tray pills + secondary buttons: dark, never white */
+html body[class][class][class] main :is(.tray-pill,.btn.secondary,.btn-secondary,.btn-ghost,.uni-alt-btn){
+  background-color:rgba(87,31,10,.94) !important;background-image:none !important;
+  color:#FFE8CF !important;border-color:rgba(251,186,114,.4) !important;
+}
+html body[class][class][class] main .uni-start{
+  background-color:#CA5310 !important;background-image:linear-gradient(120deg,#FBBA72,#CA5310) !important;
+  color:#2B0D03 !important;
+}
+html body[class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary,.miss-actions .btn){
+  background-color:#F09A4A !important;
+  background-image:linear-gradient(120deg,#FBBA72,#F09A4A) !important;
+  color:#2B0D03 !important;
+}
+html body[class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary) :is(span,b){color:#2B0D03 !important}
+html body[class][class][class] main :is(input,textarea,select){color:#2B0D03 !important}
+html body[class][class][class] main figcaption{color:#F0C49A !important}
+/* footer: no white pill, logo/social readable on dark */
+html body[class][class][class] footer .v11-touch{
+  background-color:rgba(87,31,10,.94) !important;background-image:none !important;color:#FBBA72 !important;
+}
+html body[class][class][class] footer :is(.logo,.wordmark,.v11-wordmark){color:#FFF3E2 !important}
+html body[class][class][class] footer .footer-social a span{color:#2B0D03 !important}
+
+/* final specificity pass: :is() in page CSS counts its strongest argument */
+html body[class][class][class][class][class][class] main :is(.section-heading h2,.wp-title,.block .head h2){color:#FFF6E9 !important}
+html body[class][class][class][class][class][class] main .miss-actions .btn{
+  background-color:#F09A4A !important;background-image:linear-gradient(120deg,#FBBA72,#F09A4A) !important;color:#2B0D03 !important;
+}
+html body[class][class][class][class][class][class] main .whop-upsell a{color:#FBBA72 !important}
+html body[class][class][class][class][class][class] main .timer-shots figure{
+  background-color:rgba(61,20,7,.94) !important;background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border-color:rgba(251,186,114,.26) !important;
+}
+html body[class][class][class][class][class][class] main .have-diary{
+  background-color:rgba(87,31,10,.6) !important;background-image:none !important;border-color:rgba(251,186,114,.3) !important;
+}
+html body[class][class][class][class][class][class] main .have-diary label{
+  background-color:rgba(87,31,10,.94) !important;background-image:none !important;color:#FFE8CF !important;
+}
+html body[class][class][class][class][class][class] main div.privacy > span{color:#2B0D03 !important}
+html body[class][class][class][class][class][class] main .orb :is(.phase,.count){color:#2B0D03 !important}
+html body[class][class][class][class][class][class] main .vi-entry__cta{color:#2B0D03 !important}
