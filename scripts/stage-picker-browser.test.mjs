@@ -4,8 +4,9 @@ import { chromium } from "playwright";
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
-// Home pill (2026-12-15): only a small «Αρχική» pill top-left; tapping it
-// opens the panel, and «Μενού» there opens the general menu sheet.
+// Home pill (2026-12-15): only a small «Αρχή» pill top-left; tapping it
+// opens the panel with exactly 4 paths (2026-12-17): Αρχή / Εξάσκηση /
+// Εγώ / Περισσότερα. Περισσότερα opens more.html, the collector page.
 async function openHomePanel(page) {
   await page.locator(".nepsis-home-pill").click();
   await page.locator(".nepsis-home-panel").waitFor({ state: "visible", timeout: 10000 });
@@ -36,7 +37,7 @@ try {
 
   await openHomePanel(page);
   const mainItems = await page.locator(".nepsis-home-panel a").count();
-  assert.equal(mainItems, 4, "the home panel should contain four primary destinations plus Menu");
+  assert.equal(mainItems, 4, "the home panel should contain exactly four primary destinations");
   await closeHomePanel(page);
   await openSideMenu(page);
   const studentLink = page.locator('.more-card[href$="students.html"]');
@@ -79,12 +80,13 @@ try {
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#customStage").isVisible(), false, "builder hides while the chosen timer is shown");
   await openHomePanel(page);
-  assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html#stageGrid"]').getAttribute("aria-current"), "page");
+  assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html"]').getAttribute("aria-current"), "page");
   await closeHomePanel(page);
 
-  await openSideMenu(page);
+  // «Εγώ» is a primary panel path now (no old drawer menu items).
+  await openHomePanel(page);
   await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }),
-    page.locator('.v11-menuitem[href$="my-nepsis.html"]').first().click()]);
+    page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').click()]);
   assert.match(page.url(), /my-nepsis\.html$/);
   await openHomePanel(page);
   assert.equal(await page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').getAttribute("aria-current"), "page", "progress navigation should become active on the progress page");

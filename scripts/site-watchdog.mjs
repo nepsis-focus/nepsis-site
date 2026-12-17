@@ -59,7 +59,7 @@ function isCrossOrigin(url) {
   if (!url) return false;
   try { return new URL(url).origin !== siteOrigin; } catch { return false; }
 }
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
 try {
   for (const viewport of viewports) {
@@ -240,7 +240,8 @@ try {
             await page.locator("#flowToConfirm").click({ timeout: 5000 });
             await page.locator("#customStart").click({ timeout: 5000 });
             await page.waitForLoadState("domcontentloaded");
-            await page.locator("#stageGrid .stage.is-selected [data-start]").first().click({ timeout: 5000 });
+            // #customStart already starts the timer. A second Start click on
+            // the stage pauses/freezes it, so the check must not click again.
             const timeBefore = (await firstTime.textContent())?.trim();
             if (await page.locator("dialog.study-prep[open]").count()) failures.push(`${viewport.name}: prep dialog appeared before timer start`);
             await page.waitForTimeout(2500);
@@ -284,15 +285,18 @@ await writeFile("nepsis-watchdog-report.json", JSON.stringify(report, null, 2), 
 console.log("NEPSIS RESPONSIVE HEALTH REPORT");
 console.log(JSON.stringify(report, null, 2));
 
-if (failures.length && !process.env.NEPSIS_WATCHDOG_RETRIED) {
+const isLocalCheck = /^(127\.0\.0\.1|localhost)$/.test(new URL(base).hostname);
+if (failures.length && !process.env.NEPSIS_WATCHDOG_RETRIED && !isLocalCheck) {
   // On push this check can race the GitHub Pages deploy and inspect a
   // half-updated site. Wait for the deploy to settle and retry once;
-  // only a second failure counts as unhealthy.
+  // only a second failure counts as unhealthy. A local PR check serves
+  // the exact tree, so retrying there only burns the job timeout.
   console.error("Site watchdog first pass FAILED with " + failures.length + " problem(s); retrying once in 60s.");
   await new Promise(resolve => setTimeout(resolve, 60000));
   const retryCode = await new Promise(resolve => {
     const child = execFile(process.execPath, [process.argv[1]], {
-      env: { ...process.env, NEPSIS_WATCHDOG_RETRIED: "1" }
+      // Guardrails already ran green before this pass; do not rerun them.
+      env: { ...process.env, NEPSIS_WATCHDOG_RETRIED: "1", NEPSIS_GUARDRAILS_DONE: "1" }
     }, error => resolve(error ? (error.code ?? 1) : 0));
     child.stdout?.pipe(process.stdout);
     child.stderr?.pipe(process.stderr);
