@@ -112,7 +112,7 @@
     [t("Ξεκίνα", "Start"), [
       ["practice.html#stageGrid", "timer", t("Στάδια", "Stages"), t("Πρόθεση και συνεδρία", "Intention and session"), 1],
       ["focus-zone.html", "scan", "Focus Zone", t("Κινητό ανάποδα, credits", "Phone face down, credits")],
-      ["coach.html", "mic", "Coach", t("Πες τι έχεις μπροστά σου", "Say what is in front of you")],
+      ["https://t.me/nepsis_start_bot", "message-circle", "Nepsis Bot", t("Πλάνο για σήμερα, στο Telegram", "A plan for today, on Telegram")],
       ["reset.html", "leaf", t("Μικρή παύση", "Short pause"), t("Ανάσα και επιστροφή", "Breathe and return")],
       ["break.html", "gamepad-2", t("Το Διάλειμμα", "The Break"), t("10 μικρά παιχνίδια", "10 small games")]
     ]],
@@ -259,16 +259,14 @@
   sheet.setAttribute("aria-label", t("Μενού Nepsis", "Nepsis menu"));
   sheet.hidden = true;
   function menuItem(m) {
-    return '<a class="v11-menuitem' + (m[4] ? " hot" : "") + '" href="' + url(m[0]) + '">' +
+    return '<a class="v11-menuitem' + (m[4] ? " hot" : "") + '" href="' + (/^https?:/.test(m[0]) ? m[0] + '" target="_blank" rel="noopener' : url(m[0])) + '">' +
       '<span class="ic" aria-hidden="true">' + icon(m[1]) + "</span><strong>" + m[2] + "</strong>" +
       (m[3] ? "<small>" + m[3] + "</small>" : "") + "</a>";
   }
-  /* Music + coach chat stay reachable, inside Ξεκίνα where they belong. */
+  /* Music stays reachable, inside Ξεκίνα where it belongs. */
   var startExtras =
     '<button type="button" class="v11-menuitem" id="v11Music"><span class="ic" aria-hidden="true">' + icon("music") + '</span><strong>' +
-    t("Μουσική / ήχοι", "Music / sounds") + "</strong><small>" + t("Διακριτικά, από εδώ", "Discreetly, from here") + "</small></button>" +
-    '<button type="button" class="v11-menuitem" id="v11CoachChat"><span class="ic" aria-hidden="true">' + icon("message-circle") + '</span><strong>AI Coach chat</strong><small>' +
-    t("Ρώτα κάτι γρήγορα", "Ask something quickly") + "</small></button>";
+    t("Μουσική / ήχοι", "Music / sounds") + "</strong><small>" + t("Διακριτικά, από εδώ", "Discreetly, from here") + "</small></button>";
   var sections = MENU_SECTIONS.map(function (section, i) {
     var items = section[1].map(menuItem).join("") + (i === 0 ? startExtras : "");
     var small = i === MENU_SECTIONS.length - 1
@@ -370,16 +368,12 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !sheet.hidden) setMenu(false);
   });
-  // Music + coach live in the menu, not as floating buttons over content.
+  // Music lives in the menu, not as a floating button over content.
   function closeOtherPanels(except) {
-    // One panel at a time: sounds, coach chat and language never overlap.
+    // One panel at a time: sounds and language never overlap.
     if (except !== "sounds") {
       var sp = document.getElementById("nepsisAmbientPanel");
       if (sp && !sp.hidden) { var tg = document.getElementById("nepsisAmbientToggle"); if (tg) tg.click(); else sp.hidden = true; }
-    }
-    if (except !== "coach") {
-      var cp = document.querySelector(".cc-panel");
-      if (cp && !cp.hidden) cp.hidden = true;
     }
     document.querySelectorAll(".nepsis-lang-sheet.open,.nepsis-lang-bg.open")
       .forEach(function (n) { n.classList.remove("open"); });
@@ -391,19 +385,12 @@
     if (toggle) toggle.click();
     else location.href = url("practice.html#stageGrid");
   });
-  sheet.querySelector("#v11CoachChat").addEventListener("click", function () {
-    setMenu(false);
-    closeOtherPanels("coach");
-    var launcher = document.getElementById("coachChatLauncher");
-    if (launcher) launcher.click();
-    else location.href = url("coach.html");
-  });
 
   /* ---- Nepsis Bot widget (Αλέξανδρος, 2026-12-16) ----
      Small triple-knot icon bottom-right on every page, discreet.
      After ~3s a small bubble «Θες πλάνο για σήμερα;» shows ONCE and
      closes itself; tapping icon or bubble opens the Telegram bot
-     (@nepsis_start_bot). Only the Bot here, no AI Coach choice.
+     (@nepsis_start_bot). Only the Bot here.
      Remembered for 7 days so it never pops up annoyingly, and it
      hides under menu/modals/sheets and while a timer runs (zen). */
   var BOT_BUBBLE_KEY = "nepsis-bot-bubble-until";

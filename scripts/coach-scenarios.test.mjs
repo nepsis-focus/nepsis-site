@@ -51,7 +51,7 @@ test("7. input length, server-only Gemini secret and per-IP limits are enforced"
 test("conversation order, bilingual prompts and reflection are present", () => {
   const q1=coach.indexOf("What are you working on today?"), q2=coach.indexOf("How much time do you have?"), q3=coach.indexOf("What is getting in the way?");
   assert.ok(q1>=0 && q2>q1 && q3>q2); assert.match(coach,/Πόσο χρόνο έχεις διαθέσιμο/);
-  assert.match(coach,/initReflection/); assert.match(html,/data-set-lang/);
+  assert.match(coach,/initReflection/); assert.match(html,/data-lang="el"/);
 });
 test("custom stage, break reset hook and exact Library IDs are wired", () => {
   assert.match(practice,/stage_type: state\.customSession \? "custom" : "standard"/);

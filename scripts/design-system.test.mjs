@@ -53,5 +53,5 @@ for (const page of ["index.html", "practice.html", "students.html", "card.html",
   assert.ok(html.includes("assets/css/tokens.css"), `${page} does not load tokens.css`);
   assert.ok(!/family=(Literata|Manrope)/.test(html), `${page} loads a second font`);
 }
-assert.match(read("sw.js"), /nepsis-v133/);
+assert.match(read("sw.js"), /nepsis-v135/);
 console.log("design-system.test.mjs: OK");

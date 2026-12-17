@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import CoachPage from "./CoachPage.jsx";
 import DiaryPage from "./DiaryPage.jsx";
 import StaticPage from "./StaticPage.jsx";
 import StudentsPage from "./StudentsPage.jsx";
@@ -528,7 +527,6 @@ mount("nepsisPracticeIsland", <PracticeIsland />);
 if (!document.getElementById("nepsisTopNav")) { const n=document.createElement("div"); n.id="nepsisTopNav"; document.body.append(n); }
 mount("nepsisTopNav", <BottomNavBar />);
 mount("nepsisDiaryRoot", <DiaryPage />);
-mount("coachReactRoot", <CoachPage />);
 mount("nepsisStudentsRoot", <StudentsPage />);
 
 // Clean URLs: Cloudflare Pages serves /break (308 from /break.html),
@@ -559,7 +557,6 @@ function mountRemainingStaticPages() {
   if (!main) return;
   if (
     document.getElementById("nepsisDiaryRoot") ||
-    document.getElementById("coachReactRoot") ||
     document.getElementById("nepsisHomeIsland") ||
     document.getElementById("nepsisPracticeIsland") ||
     document.getElementById("customStage") ||
@@ -708,17 +705,17 @@ function RbBento() {
   const items = lang === "el" ? [
     { title: "Χρονόμετρο", description: "Στάδια 5 έως 60 λεπτών", visual: "timer" },
     { title: "Ημερολόγιο", description: "Ιδιωτικό, στη συσκευή σου", visual: "diary" },
-    { title: "AI Coach", description: "Όταν κολλάς, μια ήρεμη απάντηση", visual: "coach", colSpan: 2, rowSpan: 2 },
+    { title: "Nepsis Bot", description: "Πλάνο για σήμερα, στο Telegram", visual: "coach", colSpan: 2, rowSpan: 2 },
     { title: "Nepsis+", description: "Μαθήματα και PDF workbooks", visual: "plus" },
     { title: "Κοινότητα", description: "Διάβασε μαζί με άλλους στο Discord", visual: "community" },
   ] : [
     { title: "Timer", description: "Stages from 5 to 60 minutes", visual: "timer" },
     { title: "Diary", description: "Private, on your device", visual: "diary" },
-    { title: "AI Coach", description: "A calm answer when you are stuck", visual: "coach", colSpan: 2, rowSpan: 2 },
+    { title: "Nepsis Bot", description: "A plan for today, on Telegram", visual: "coach", colSpan: 2, rowSpan: 2 },
     { title: "Nepsis+", description: "Courses and PDF workbooks", visual: "plus" },
     { title: "Community", description: "Study with others on Discord", visual: "community" },
   ];
-  const links = ["practice.html#stageGrid", "diary.html", "coach.html", "premium.html", "community.html"];
+  const links = ["practice.html#stageGrid", "diary.html", "https://t.me/nepsis_start_bot", "premium.html", "community.html"];
   return (
     <section className="rb-section" aria-label="Nepsis">
       <MagicBento items={items} rowHeight={150} theme="light" glowColor="202, 83, 16" enableStars={false}
@@ -797,11 +794,11 @@ function RbPremium() {
   const lang = useLanguage();
   const cards = lang === "el" ? [
     ["15", "PDF workbooks στα αγγλικά"],
-    ["50", "AI coach πλάνα τον μήνα"],
+    ["1", "Nepsis Bot στο Telegram"],
     ["100", "πρώτοι Founding Members"],
   ] : [
     ["15", "English PDF workbooks"],
-    ["50", "AI coach plans a month"],
+    ["1", "Nepsis Bot on Telegram"],
     ["100", "first Founding Members"],
   ];
   return (

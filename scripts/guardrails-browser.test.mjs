@@ -419,7 +419,7 @@ for (const vp of VIEWPORTS) {
       return { sections, hrefs,
         smallHeights: small.map(a => Math.round(a.getBoundingClientRect().height)),
         hasMusic: !!sheetEl.querySelector("#v11Music"),
-        hasCoachChat: !!sheetEl.querySelector("#v11CoachChat") };
+        hasCoachChat: !!sheetEl.querySelector("#v11CoachChat"), hasBot: [...sheetEl.querySelectorAll("a")].some(a=>a.href==="https://t.me/nepsis_start_bot") };
     });
     const wantSections = vp && grouped.sections.map(s => s.title).join("|");
     check(`REGRESSION menu-grouped-4-sections [${vp.name}]`,
@@ -429,13 +429,13 @@ for (const vp of VIEWPORTS) {
       /Learn|Μάθε/.test(grouped.sections[2].title) &&
       grouped.sections[3].title === "Nepsis+",
       wantSections);
-    const wantHrefs = ["practice.html", "focus-zone.html", "coach.html", "reset.html", "break.html",
+    const wantHrefs = ["practice.html", "focus-zone.html", "t.me/nepsis_start_bot", "reset.html", "break.html",
       "my-nepsis.html", "diary.html", "card.html", "students.html", "exams.html",
       "library.html", "how.html", "research.html", "faq.html", "community.html",
       "premium.html", "desktop.html", "contact.html", "privacy.html", "terms.html"];
     check(`REGRESSION menu-grouped-all-links-present [${vp.name}]`,
       wantHrefs.every(h => grouped.hrefs.some(x => x.includes(h))) &&
-      grouped.hasMusic && grouped.hasCoachChat &&
+      grouped.hasMusic && !grouped.hasCoachChat && grouped.hasBot &&
       grouped.smallHeights.length === 2 && grouped.smallHeights.every(h => h >= 44),
       JSON.stringify(grouped.hrefs));
     // Αλέξανδρος 2026-12-15: general menu open => top-left bar hidden,
@@ -667,20 +667,16 @@ for (const vp of VIEWPORTS) {
       await page.evaluate(() => !document.querySelector(".v11-send-sheet")));
     await page._ctx.close();
   }
-  // Coach chat panel (home, via menu)
+  // Telegram bots only: no AI Coach chat panel anywhere (2026-12-17).
   {
     const page = await newPage(vp);
-    await goto(page, "index.html");
-    await openGeneralMenu(page, vp);
-    await page.waitForTimeout(400);
-    await tap(page, "#v11CoachChat", `[${vp.name}] tap #v11CoachChat`);
-    await page.waitForTimeout(600);
-    const panel = await rectOf(page, ".cc-panel");
-    if (panel && !panel.hidden) {
-      check(`[${vp.name}] coach-panel-opaque-inside-viewport`,
-        opaque(panel.bg) && panel.l >= 0 && panel.r <= panel.vw && panel.b <= panel.vh + 1,
-        JSON.stringify(panel));
-    }
+    await goto(page, "coach.html");
+    const bots = await page.evaluate(() => ({
+      text: document.body.innerText,
+      botLinks: [...document.querySelectorAll('a[href="https://t.me/nepsis_start_bot"]')].length,
+      coachForm: !!document.querySelector("#coachInput,#coachConsent,.cc-panel")
+    }));
+    check(`telegram-bots-page [${vp.name}]`, bots.botLinks >= 2 && !bots.coachForm && !/AI Coach/.test(bots.text), JSON.stringify(bots).slice(0,200));
     await page._ctx.close();
   }
   // REGRESSION: voice-intention dialog tappable, centred, scrollable, reachable.
@@ -1012,4 +1008,4 @@ if (failures.length) {
   for (const f of failures) console.error(" ✗ " + f);
   process.exit(1);
 }
-console.log("GUARDRAILS GREEN: all pages mobile+desktop, menu/language/sounds/coach/voice/account interactions OK.");
+console.log("GUARDRAILS GREEN: all pages mobile+desktop, menu/language/sounds/telegram-bots/voice/account interactions OK.");

@@ -128,7 +128,7 @@
     const row = document.createElement("div");
     row.className = "break-next";
     [[L("Επόμενο χρονόμετρο", "Next timer"), "practice.html", true],
-     ["AI Coach", "coach.html", false],
+     [L("Nepsis Bot", "Nepsis Bot"), "https://t.me/nepsis_start_bot", false],
      [L("Βιβλιοθήκη", "Library"), "library.html", false]].forEach(([label, href, primary]) => {
       const a = document.createElement("a");
       a.className = "break-pill" + (primary ? " break-pill--primary" : "");

@@ -222,11 +222,10 @@
     const currentUrl = new URL(window.location.href);
     currentUrl.searchParams.set("customCompleted","1");
     try { history.replaceState({}, "", currentUrl.href); } catch (e) {}
-    const url = new URL("coach.html", window.location.href);
-    url.searchParams.set("reflect","1"); url.searchParams.set("minutes",String(total));
+    const url = new URL("https://t.me/nepsis_start_bot");
     overlay(el("Η συνεδρία ολοκληρώθηκε","Session complete"),
       el("Πάρε μια στιγμή να σκεφτείς πώς πήγε.","Take a moment to reflect on how it went."),
-      url.href, el("Απάντησε στον AI Coach","Reflect with AI Coach"), null);
+      url.href, el("Πες το στο Nepsis Bot","Tell the Nepsis Bot"), null);
   }
   initBuilder();
   initRunningSession();
