@@ -421,6 +421,46 @@ for (const vp of VIEWPORTS) {
       JSON.stringify({ step1, step2, step3, dialVisible, intentionVisible, summary, plan }));
     await page._ctx.close();
   }
+  // Retention copy + tomorrow plan (Αλέξανδρος 2026-12-17): catchy simple
+  // words, one action per screen, session end rewards first then books a
+  // small tomorrow 10' tied to an existing cue. No guilt, no streak.
+  {
+    const page = await newPage(vp, "el");
+    await goto(page, "practice.html#customStage");
+    const step1Text = await page.locator("[data-flow-step='1']").innerText();
+    await page.locator("#flowReadyYes").click();
+    await page.waitForTimeout(400);
+    const step2Text = await page.locator("[data-flow-step='2']").innerText();
+    check(`retention-copy-stages [${vp.name}]`,
+      /πρώτο βήμα/.test(step1Text) && /δίνεις στον εαυτό σου/.test(step2Text),
+      JSON.stringify({ step1Text: step1Text.slice(0, 120), step2Text: step2Text.slice(0, 120) }));
+    // Stages = only the flow (Αλέξανδρος 2026-12-17): nothing confusing
+    // under the flow card — no 1-2-3-4 guide, quiz, progress, calendar,
+    // music or extra cards; Bot bubble never covers this page.
+    await page.waitForTimeout(3400);
+    const belowFlow = await page.evaluate(() => {
+      const sels = ["#rbFirstSession", "#stages .notify-row", "#stages .break-option",
+        "#stages #challenge", "#stages #progress", "#stages #calendar", "#stages #quiz",
+        "#stages #knowledge", "#stages #windowsTimer", ".v11-bot__bubble"];
+      return sels.filter(s => {
+        const el = document.querySelector(s);
+        return el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().height > 0;
+      });
+    });
+    check(`stages-only-flow [${vp.name}]`, belowFlow.length === 0, JSON.stringify(belowFlow));
+    await goto(page, "practice.html?custom=1&customCompleted=1&customTotal=40");
+    await page.waitForTimeout(600);
+    const overlayText = await page.locator("#customSessionOverlay").innerText().catch(() => "");
+    await page.locator("#tomorrowPlanBtn").click();
+    await page.waitForTimeout(300);
+    const saved = await page.evaluate(() => localStorage.getItem("nepsis-tomorrow-plan"));
+    const btnText = await page.locator("#tomorrowPlanBtn").innerText();
+    check(`retention-tomorrow-plan [${vp.name}]`,
+      /Το έκανες/.test(overlayText) && /αύριο/i.test(overlayText) &&
+      !!saved && /after-coffee/.test(saved) && /Κλεισμένο/.test(btnText),
+      JSON.stringify({ overlayText: overlayText.slice(0, 160), saved, btnText }));
+    await page._ctx.close();
+  }
   // Menu sheet + language selector (home)
   {
     const page = await newPage(vp);

@@ -51,19 +51,19 @@
       }
       const ratioNote = $("flowRatioNote");
       if (ratioNote) ratioNote.textContent = el(
-        "Κάθε " + fmt(block) + " διάβασμα, " + fmt(rest) + " διάλειμμα.",
-        "Every " + fmt(block) + " of study, " + fmt(rest) + " break.");
+        "Κάθε " + fmt(block) + " διάβασμα, " + fmt(rest) + " ανάσα.",
+        "Every " + fmt(block) + " of study, " + fmt(rest) + " to breathe.");
       if (!plan) { preview.textContent = ""; start.disabled = true; return; }
       start.disabled = false;
       if (freeNote) freeNote.textContent = el(
-        "Έχεις " + fmt(plan.freeMinutes) + " ελεύθερα.",
-        "You have " + fmt(plan.freeMinutes) + " free.");
+        "\u2713 " + fmt(plan.freeMinutes) + " δικά σου. Εμείς το χωρίζουμε.",
+        "\u2713 " + fmt(plan.freeMinutes) + " are yours. We split them for you.");
       const summary = $("flowPlanSummary");
       if (summary) summary.textContent = el(
-        "Διάβασμα " + fmt(plan.focusMinutes) + " · Διαλείμματα " + fmt(plan.breakMinutes) +
+        "Θα διαβάσεις " + fmt(plan.focusMinutes) + " · θα ξεκουραστείς " + fmt(plan.breakMinutes) +
         " · Σύνολο " + fmt(plan.elapsedMinutes) +
         (plan.leftoverMinutes ? " · Μένουν " + fmt(plan.leftoverMinutes) + " δικά σου" : ""),
-        "Study " + fmt(plan.focusMinutes) + " · Breaks " + fmt(plan.breakMinutes) +
+        "You’ll study " + fmt(plan.focusMinutes) + " · rest " + fmt(plan.breakMinutes) +
         " · Total " + fmt(plan.elapsedMinutes) +
         (plan.leftoverMinutes ? " · " + fmt(plan.leftoverMinutes) + " stays yours" : ""));
       preview.textContent = plan.blocks.map((item) =>
@@ -126,7 +126,7 @@
     if (readyYes) readyYes.addEventListener("click", () => showStep(2));
     if (readyNotYet) readyNotYet.addEventListener("click", () => {
       const note = $("flowReadyNote");
-      if (note) note.textContent = el("Εντάξει. Όταν είσαι έτοιμος, πάτα «Ναι».", "OK. When you are ready, tap “Yes”.");
+      if (note) note.textContent = el("Εντάξει. Όταν γυρίσεις, ξεκινάμε από εδώ.", "OK. When you come back, we start right here.");
     });
     const toRatio = $("flowToRatio"), toConfirm = $("flowToConfirm");
     if (toRatio) toRatio.addEventListener("click", () => showStep(3));
@@ -199,7 +199,7 @@
       else showReflection(total);
     });
   }
-  function overlay(title, copy, actionHref, actionText, countdownSeconds) {
+  function overlay(title, copy, actionHref, actionText, countdownSeconds, extra) {
     let panel = $("customSessionOverlay");
     if (!panel) {
       panel = document.createElement("section");
@@ -222,6 +222,27 @@
         countdownSeconds -= 1; count.textContent = formatTime(Math.max(0, countdownSeconds));
         if (countdownSeconds <= 0) { window.clearInterval(tick); window.location.href = actionHref; }
       }, 1000);
+    } else if (extra) {
+      // Retention loop (Αλέξανδρος 2026-12-17): immediate reward first,
+      // then one small tomorrow commitment tied to an existing cue
+      // (after coffee) — implementation intention, no guilt, no streak
+      // pressure. Reflection stays available as the quiet second action.
+      const planBtn = document.createElement("button"); planBtn.type = "button";
+      planBtn.className = "btn btn-primary"; planBtn.id = "tomorrowPlanBtn";
+      planBtn.textContent = extra.buttonText;
+      planBtn.addEventListener("click", () => {
+        try {
+          const d = new Date(); d.setDate(d.getDate() + 1);
+          localStorage.setItem("nepsis-tomorrow-plan", JSON.stringify({
+            date: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), minutes: 10, cue: "after-coffee"
+          }));
+        } catch (e) {}
+        planBtn.disabled = true;
+        planBtn.textContent = extra.doneText;
+        text.textContent = extra.doneCopy;
+      });
+      const link = document.createElement("a"); link.className = "btn btn-ghost"; link.href = actionHref; link.textContent = actionText;
+      card.append(planBtn, link);
     } else {
       const link = document.createElement("a"); link.className = "btn btn-primary"; link.href = actionHref; link.textContent = actionText; card.appendChild(link);
     }
@@ -246,8 +267,8 @@
     currentUrl.searchParams.set("customBreakUntil",String(until));
     try { history.replaceState({}, "", currentUrl.href); } catch (e) {}
     const secondsLeft = Math.max(0, Math.ceil((until - Date.now()) / 1000));
-    overlay(el("Ώρα για μικρή παύση","Time for a short break"),
-      el("Ολοκλήρωσες ένα μπλοκ. Κάνε το διάλειμμά σου και μετά συνέχισε με το επόμενο μέρος.","You finished a focus block. Take your break, then continue with the next part."),
+    overlay(el("Μπλοκ τέλος. Ανάσα.","Block done. Breathe."),
+      el("Το διάλειμμα είναι μέρος του πλάνου, όχι διάλειμμα από το πλάνο.","The break is part of the plan, not a break from the plan."),
       next.href, el("Άνοιξε την επαναφορά","Open reset"), secondsLeft);
     const link = $("customSessionOverlay").querySelector("a.btn-ghost");
     if (link) link.href = reset.href;
@@ -258,9 +279,15 @@
     try { history.replaceState({}, "", currentUrl.href); } catch (e) {}
     const url = new URL("coach.html", window.location.href);
     url.searchParams.set("reflect","1"); url.searchParams.set("minutes",String(total));
-    overlay(el("Η συνεδρία ολοκληρώθηκε","Session complete"),
-      el("Πάρε μια στιγμή να σκεφτείς πώς πήγε.","Take a moment to reflect on how it went."),
-      url.href, el("Απάντησε στον AI Coach","Reflect with AI Coach"), null);
+    overlay(el("Το έκανες.","You did it."),
+      el(total + " λεπτά συγκέντρωσης μπήκαν στη μέρα σου. Αύριο, μετά τον καφέ σου, γύρνα για άλλα 10′ — το ίδιο απλό ξεκίνημα θα σε περιμένει.",
+         total + " minutes of focus are in your day. Tomorrow, after your coffee, come back for 10 more — the same simple start will be waiting."),
+      url.href, el("Πες πώς πήγε","Say how it went"), null, {
+        buttonText: el("Κλείσε το αυριανό 10′","Book tomorrow’s 10 minutes"),
+        doneText: el("✓ Κλεισμένο για αύριο","✓ Booked for tomorrow"),
+        doneCopy: el("Κλεισμένο. Αύριο μετά τον καφέ, 10 λεπτά. Τίποτα άλλο να θυμάσαι.",
+                     "Booked. Tomorrow after coffee, 10 minutes. Nothing else to remember.")
+      });
   }
   initBuilder();
   initRunningSession();
