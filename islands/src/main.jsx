@@ -879,10 +879,10 @@ function mountReactBits() {
     if (promise) createRoot(promise).render(<RbPromise />);
   }
   if (page === "practice.html") {
-    const grid = document.getElementById("stageGrid");
-    // No ScrollStack stage list: it duplicated the stage cards above
-    // (Αλέξανδρος 2026-12-15, nothing unnecessary). First-session guide stays.
-    insert("rbFirstSession", grid, "afterend", <RbFirstSession />);
+    // No ScrollStack stage list and no 1-2-3-4 first-session guide under
+    // the flow (Αλέξανδρος 2026-12-15 + 2026-12-17): Stages is only the
+    // 3-screen flow. RbFirstSession is no longer mounted; practice.css
+    // also hides #rbFirstSession until islands.js is rebuilt.
     const customPatterns = document.querySelector(".custom-stage-patterns");
     insert("customDial", customPatterns, "beforebegin", <CustomDial />);
   }

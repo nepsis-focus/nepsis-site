@@ -212,6 +212,8 @@ try {
           // One timer design (2026-12-16): only the circular dial + free-time
           // plan are visible for choosing time; preset cards stay hidden
           // until a timer actually runs.
+          await page.locator("#flowReadyYes").click().catch(() => {});
+          await page.waitForTimeout(400);
           if (!(await page.locator("#customDial").isVisible())) {
             failures.push(viewport.name + ": circular dial is not visible on practice page");
           }
@@ -237,6 +239,8 @@ try {
           }));
           const firstTime = page.locator("#stageGrid .stage.is-selected [data-time] .time-sr").first();
           try {
+            await page.locator("#flowToRatio").click({ timeout: 5000 });
+            await page.locator("#flowToConfirm").click({ timeout: 5000 });
             await page.locator("#customStart").click({ timeout: 5000 });
             await page.waitForLoadState("domcontentloaded");
             await page.locator("#stageGrid .stage.is-selected [data-start]").first().click({ timeout: 5000 });
