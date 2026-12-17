@@ -19,8 +19,6 @@
   var statusEl = document.getElementById("voiceIntentionStatus");
   var countEl = document.getElementById("voiceIntentionCount");
   var durationBtns = Array.prototype.slice.call(modal.querySelectorAll("[data-voice-duration]"));
-  var aiBtn = document.getElementById("voiceIntentionAi");
-  var aiResult = document.getElementById("voiceIntentionAiResult");
 
   var STRINGS = {
     el: {
@@ -289,40 +287,6 @@
     });
   });
 
-  if (aiBtn) aiBtn.addEventListener("click", async function () {
-    var text = textEl.value.trim().slice(0, 200);
-    if (!text) { setStatus("empty", true); textEl.focus(); return; }
-    stopRecognition();
-    aiBtn.disabled = true;
-    if (aiResult) { aiResult.hidden = false; aiResult.textContent = window.NepsisI18n ? window.NepsisI18n.t("One moment…") : "One moment…"; }
-    try {
-      var token = "";
-      try {
-        var raw = localStorage.getItem("sb-emhukqvetlhjgadgskbl-auth-token");
-        if (raw) token = (JSON.parse(raw) || {}).access_token || "";
-      } catch (e) {}
-      var response = await fetch("https://emhukqvetlhjgadgskbl.supabase.co/functions/v1/ai-study-coach-v2", {
-        method: "POST",
-        headers: { "content-type": "application/json", "apikey": "sb_publishable_sdWqagLvXYQsmveUrmmw9g_neLoRMCl", "authorization": "Bearer " + (token || "sb_publishable_sdWqagLvXYQsmveUrmmw9g_neLoRMCl") },
-        body: JSON.stringify({ action: "intention", language: lang(), task: text, timeMinutes: 60, obstacle: "getting started", consent: true })
-      });
-      var data = await response.json().catch(function () { return {}; });
-      if (!response.ok || data.crisis || data.offTopic) throw new Error("ai_unavailable");
-      if (data.message) { textEl.value = String(data.message).slice(0, 200); renderCount(); }
-      var mins = [5, 10, 25, 45, 60].indexOf(Number(data.focusMinutes)) >= 0 ? Number(data.focusMinutes) : 25;
-      selectedMinutes = mins;
-      renderDynamic();
-      if (aiResult) {
-        var parts = [];
-        if (data.firstStep) parts.push(String(data.firstStep));
-        parts.push((window.NepsisI18n ? window.NepsisI18n.t("Suggested timer:") : "Suggested timer:") + " " + mins + "′");
-        aiResult.textContent = parts.join(" · ");
-      }
-    } catch (e) {
-      // Manual fallback: keep the user's words and the chosen duration.
-      if (aiResult) aiResult.textContent = window.NepsisI18n ? window.NepsisI18n.t("AI suggestion is unavailable right now. Choose a duration yourself and start.") : "AI suggestion is unavailable right now. Choose a duration yourself and start.";
-    } finally { aiBtn.disabled = false; }
-  });
 
   startBtn.addEventListener("click", async function () {
     var text = textEl.value.trim().slice(0, 200);

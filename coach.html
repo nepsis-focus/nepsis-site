@@ -1,26 +1,76 @@
-<!doctype html>
-<html lang="el" data-theme="light">
+<!DOCTYPE html>
+<html lang="el">
 <head>
 <script>/* nepsisLangBoot */
 (function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
 </script>
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#FBE3C8">
-  <meta name="robots" content="noindex, nofollow">
-  <title data-el="Nepsis · AI Προπονητής" data-en="Nepsis · AI Coach">Nepsis · AI Προπονητής</title>
-  <link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
-  <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<script>
+/* Light-only boot — Nepsis is always light/white. */
+(function () {
+  try {
+    localStorage.setItem("nepsis-theme", "light");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = "light";
+})();
+</script>
+<meta name="description" content="Το Nepsis Bot στο Telegram: πλάνο για σήμερα, ερωτήσεις και υπενθύμιση επιστροφής.">
+<title data-el="Nepsis · Telegram Bots" data-en="Nepsis · Telegram Bots">Nepsis · Telegram Bots</title>
+<link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/coach.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepsis">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://nepsis-focus.github.io/nepsis-site/coach.html">
+<meta property="og:title" content="Nepsis · Telegram Bots">
+<meta property="og:description" content="Το Nepsis Bot στο Telegram: πλάνο για σήμερα, ερωτήσεις και υπενθύμιση επιστροφής.">
+<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepsis · Telegram Bots">
+<meta name="twitter:description" content="Το Nepsis Bot στο Telegram: πλάνο για σήμερα, ερωτήσεις και υπενθύμιση επιστροφής.">
+<meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/pages/information.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/tokens.css?v=1">
 <link rel="stylesheet" href="assets/css/theme.css">
-  <link rel="stylesheet" href="assets/css/pages/coach.css?v=3">
-  <script>(function(){try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();</script>
+
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FBE3C8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nepsis">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
+
+<!-- SEO / Open Graph -->
+<meta name="robots" content="index, follow">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Service Worker registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var base = location.pathname.replace(/[^/]*$/, "");
+    navigator.serviceWorker.register(base + "sw.js", { scope: base, updateViaCache: "none" })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
+
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/warm-pages.css">
 <link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 <link rel="stylesheet" href="assets/css/polish.css">
@@ -28,162 +78,83 @@
 <link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=4"></script>
 <link rel="stylesheet" href="assets/css/v11.css?v=27"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
 <link rel="stylesheet" href="assets/css/islands.css?v=21"></head>
-<body class="coach-page wp wp--coach">
-  <header class="coach-header">
-    <div class="coach-header-inner">
-      <a class="coach-brand logo" href="index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
-      <div class="coach-controls">
-        <span id="coachAccountStatus" class="coach-account-status" aria-live="polite"></span>
-        <div class="coach-lang" role="group" aria-label="Language">
-          <button type="button" data-set-lang="el" aria-pressed="true">ΕΛ</button>
-          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<body class="wp wp--info">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
-  </header>
+  </div>
+</header>
 <script src="assets/js/nav-polish.js"></script>
-  <nav class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
-    <button type="button" class="close" id="closeBtn" aria-label="Close">✕</button>
-    <a class="menu-home" href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
-    <a class="menu-home" href="premium.html" data-el="Nepsis+" data-en="Nepsis+">Nepsis+</a>
-    <details class="menu-group">
-      <summary data-el="Ξεκίνα τη συγκέντρωση" data-en="Start focusing">Ξεκίνα τη συγκέντρωση</summary>
-      <a href="coach.html" data-el="AI Coach" data-en="AI Coach">AI Coach</a>
-      <a href="practice.html#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
-      <a href="practice.html#stageGrid" data-el="Στάδια" data-en="Stages">Στάδια</a>
-      <a href="practice.html#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
-      <a href="reset.html" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
-    </details>
-    <details class="menu-group">
-      <summary data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</summary>
-      <a href="practice.html#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
-      <a href="my-nepsis.html#badgeGrid" data-el="Επιτεύγματα" data-en="Achievements">Επιτεύγματα</a>
-    </details>
-    <details class="menu-group">
-      <summary data-el="Ο προσωπικός μου χώρος" data-en="My personal space">Ο προσωπικός μου χώρος</summary>
-      <a href="my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
-      <a href="diary.html" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
-    </details>
-    <details class="menu-group">
-      <summary data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</summary>
-      <a href="library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
-    </details>
-    <details class="menu-group">
-      <summary data-el="Γνώρισε το Nepsis" data-en="Discover Nepsis">Γνώρισε το Nepsis</summary>
-      <a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
-      <a href="how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
-      <a href="faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
-    </details>
-  </nav>
-  <div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+  <a href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
+  <a href="practice.html#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
+  <a href="practice.html#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
+  <a href="practice.html#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
+  <a href="practice.html#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
+  <a href="reset.html" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
+  <a href="my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
+  <a href="diary.html" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
+  <a href="library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
+  <a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+  <a href="how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
+  <a href="faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
+  <a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main>
+<div class="wrap">
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Nepsis · Telegram" data-en="Nepsis · Telegram">Nepsis · Telegram</span>
+    <h1><span data-el="Ρώτα. Πάρε πλάνο." data-en="Ask. Get a plan.">Ρώτα. Πάρε πλάνο.</span> <em data-el="Γύρνα αύριο." data-en="Come back tomorrow.">Γύρνα αύριο.</em></h1>
+    <p class="wp-sub" data-el="Όλα τα Nepsis bots ζουν στο Telegram, εκεί που ήδη είσαι. Ένα πάτημα και ξεκινάς." data-en="All Nepsis bots live on Telegram, where you already are. One tap and you start.">Όλα τα Nepsis bots ζουν στο Telegram, εκεί που ήδη είσαι. Ένα πάτημα και ξεκινάς.</p></div>
+    <svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke-width="16"><circle cx="100" cy="62" r="38" stroke="#CA5310"/><circle cx="72" cy="112" r="38" stroke="#BB4D00"/><circle cx="128" cy="112" r="38" stroke="#8F250C"/></g></svg></section>
+  <section class="faq-list" aria-label="Nepsis bots">
+    <details open><summary data-el="Nepsis Bot — πλάνο για σήμερα" data-en="Nepsis Bot — a plan for today">Nepsis Bot — πλάνο για σήμερα</summary><p data-el="Λίγες ερωτήσεις, πλάνο με στάδια και διαλείμματα, υπενθύμιση να γυρίσεις. Δωρεάν." data-en="A few questions, a plan with stages and breaks, and a reminder to return. Free.">Λίγες ερωτήσεις, πλάνο με στάδια και διαλείμματα, υπενθύμιση να γυρίσεις. Δωρεάν.</p><a href="https://t.me/nepsis_start_bot" target="_blank" rel="noopener" data-el="Άνοιξε @nepsis_start_bot →" data-en="Open @nepsis_start_bot →">Άνοιξε @nepsis_start_bot →</a></details>
+    <details><summary data-el="Επόμενα bots — σύντομα" data-en="Next bots — soon">Επόμενα bots — σύντομα</summary><p data-el="Εξετάσεις, μικρή παύση και wins ημέρας ετοιμάζονται ως ξεχωριστά Telegram bots. Όταν ανοίξουν, θα εμφανιστούν εδώ." data-en="Exams, short pause and daily wins are being prepared as separate Telegram bots. When they open, they will appear here.">Εξετάσεις, μικρή παύση και wins ημέρας ετοιμάζονται ως ξεχωριστά Telegram bots. Όταν ανοίξουν, θα εμφανιστούν εδώ.</p></details>
+    <details><summary data-el="Χρειάζεσαι στήριξη τώρα;" data-en="Need support now?">Χρειάζεσαι στήριξη τώρα;</summary><p data-el="Αν μπορείς, επικοινώνησε τώρα με κάποιον που εμπιστεύεσαι (someone you trust) και ζήτησέ του να μείνει μαζί σου." data-en="If you can, contact someone you trust now and ask them to stay with you.">Αν μπορείς, επικοινώνησε τώρα με κάποιον που εμπιστεύεσαι και ζήτησέ του να μείνει μαζί σου.</p><p><a href="tel:1018">1018 — ΚΛΙΜΑΚΑ</a> · <a href="tel:10306">10306</a> · <a href="tel:112">112</a></p></details>
+  </section>
+  <section class="cta"><div><h2 data-el="Ξεκίνα από το Telegram" data-en="Start on Telegram">Ξεκίνα από το Telegram</h2><p data-el="Χωρίς λογαριασμό Nepsis. Μόνο ένα πάτημα." data-en="No Nepsis account needed. Just one tap.">Χωρίς λογαριασμό Nepsis. Μόνο ένα πάτημα.</p></div><a class="btn" href="https://t.me/nepsis_start_bot" target="_blank" rel="noopener" data-el="Άνοιξε το Bot →" data-en="Open the Bot →">Άνοιξε το Bot →</a></section>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span>
+    <span><a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · <a href="terms.html" data-el="Όροι χρήσης" data-en="Terms of service">Όροι χρήσης</a> · © 2026 Nepsis</span>
+  </div>
+<span><a href="mailto:nepsis.corp@gmail.com" data-el="Κάτι δεν λειτουργεί;" data-en="Something wrong?">Κάτι δεν λειτουργεί;</a></span>
+<span><a href="research.html" data-el="Η έρευνα" data-en="Research">Η έρευνα</a> · <a href="community-rules.html" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></span>
+<nav class="footer-social" aria-label="Κοινωνικά δίκτυα Nepsis" data-aria-el="Κοινωνικά δίκτυα Nepsis" data-aria-en="Nepsis on social media"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nepsis.io" data-aria-el="Instagram @nepsis.io" data-aria-en="Instagram @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nepsis.io" data-aria-el="TikTok @nepsis.io" data-aria-en="TikTok @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 4c.4 2.6 2 4.4 5 4.8"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nepsisio" data-aria-el="YouTube @nepsisio" data-aria-en="YouTube @nepsisio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.8v4.4L14.5 12z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer" aria-label="Discord Nepsis" data-aria-el="Discord Nepsis" data-aria-en="Nepsis on Discord"><span>Discord</span></a></nav></footer>
 
-  <main id="coachReactRoot" class="coach-wrap coach-conversation-wrap">
-    <section class="coach-hero wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Nepsis · AI Coach" data-en="Nepsis · AI Coach">Nepsis · AI Coach</span>
-      <h1><span data-el="Ένα καθαρό" data-en="One clear">Ένα καθαρό</span> <em data-el="επόμενο βήμα." data-en="next step.">επόμενο βήμα.</em></h1>
-      <p class="wp-sub" data-el="Ο AI Coach θα σου κάνει τρεις σύντομες ερωτήσεις και θα προτείνει ένα ρεαλιστικό πλάνο συγκέντρωσης." data-en="The AI Coach will ask three short questions and suggest a realistic focus plan.">Ο AI Coach θα σου κάνει τρεις σύντομες ερωτήσεις και θα προτείνει ένα ρεαλιστικό πλάνο συγκέντρωσης.</p>
-      <p class="coach-ai-disclaimer" data-el="Είσαι σε συνομιλία με τεχνητή νοημοσύνη (AI), όχι με άνθρωπο. Οι απαντήσεις σου αποστέλλονται με ασφάλεια στον server μόνο όταν ζητηθεί πλάνο." data-en="You are chatting with artificial intelligence (AI), not a person. Your answers are sent securely to the server only when a plan is requested.">Είσαι σε συνομιλία με τεχνητή νοημοσύνη (AI), όχι με άνθρωπο. Οι απαντήσεις σου αποστέλλονται με ασφάλεια στον server μόνο όταν ζητηθεί πλάνο.</p></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="14" y="22" width="122" height="70" rx="26" fill="#fff"/><path d="M42 90l-8 22 26-20z" fill="#fff"/><g fill="#A592D6"><circle cx="52" cy="57" r="7"/><circle cx="75" cy="57" r="7"/><circle cx="98" cy="57" r="7"/></g><g class="wp-float"><rect x="70" y="96" width="116" height="60" rx="24" fill="#A592D6"/><path d="M160 154l8 20-26-18z" fill="#A592D6"/><rect x="90" y="116" width="62" height="7" rx="3.5" fill="#fff"/><rect x="90" y="130" width="40" height="7" rx="3.5" fill="#fff" opacity=".7"/></g></svg></section>
 
-    <div class="coach-conversation-grid">
-      <section id="coachChatCard" class="coach-card coach-chat-card" aria-labelledby="chatTitle">
-        <div class="coach-card-heading">
-          <span class="coach-step-number" aria-hidden="true">01</span>
-          <div><div class="coach-kicker" data-el="Η συζήτησή μας" data-en="Our conversation">Η συζήτησή μας</div><h2 id="chatTitle" data-el="Ας ξεκινήσουμε" data-en="Let’s begin">Ας ξεκινήσουμε</h2></div>
-        </div>
-        <div id="chatMessages" class="coach-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
-        <div id="coachChoices" class="coach-choice-list" hidden></div>
-        <label id="coachConsentRow" class="coach-consent" hidden><input id="coachConsent" type="checkbox"><span data-el="Συμφωνώ να σταλούν οι απαντήσεις μου στον AI Coach για τη δημιουργία πλάνου." data-en="I agree to send my answers to the AI Coach to create a plan.">Συμφωνώ να σταλούν οι απαντήσεις μου στον AI Coach για τη δημιουργία πλάνου.</span></label>
-        <form id="coachForm" class="coach-chat-form" autocomplete="off">
-          <label id="coachInputLabel" for="coachInput" class="coach-privacy" data-el="Η απάντησή σου" data-en="Your answer">Η απάντησή σου</label>
-          <textarea id="coachInput" rows="2" maxlength="1000" placeholder="Γράψε την απάντησή σου…" data-placeholder-el="Γράψε την απάντησή σου…" data-placeholder-en="Write your answer…"></textarea>
-          <div class="coach-chat-actions">
-            <small id="coachCharCount" class="coach-privacy">0 / 1000</small>
-            <button class="coach-btn" id="coachSend" type="submit" data-el="Συνέχεια" data-en="Continue">Συνέχεια</button>
-          </div>
-        </form>
-        <p id="coachStatus" class="coach-status" role="status" aria-live="polite"></p>
-        <p id="coachUsage" class="coach-privacy" aria-live="polite"></p>
-      </section>
 
-      <section id="coachPlan" class="coach-card coach-result coach-plan-card" hidden aria-live="polite">
-        <div class="coach-result-top">
-          <div><div class="coach-kicker" data-el="Η πρότασή σου" data-en="Your suggestion">Η πρότασή σου</div><h2 data-el="Το πλάνο σου" data-en="Your plan">Το πλάνο σου</h2></div>
-          <span class="coach-timer-pill" id="coachPlanPill"></span>
-        </div>
-        <div id="coachPlanMessage" class="coach-plan-message"></div>
-        <div class="coach-plan-preview">
-          <span class="coach-kicker" data-el="Προγραμματισμένα μπλοκ" data-en="Planned blocks">Προγραμματισμένα μπλοκ</span>
-          <p id="coachPlanBlocks"></p>
-        </div>
-        <a id="coachPlanStart" class="coach-btn" href="practice.html#stageGrid" data-el="Ξεκίνα το πλάνο στο Nepsis" data-en="Start this plan in Nepsis">Ξεκίνα το πλάνο στο Nepsis</a>
-        <div id="coachLibrarySuggestion" class="coach-library-suggestion" hidden></div>
-        <form id="coachAdjustForm" class="coach-adjust-form">
-          <label for="coachAdjustInput" data-el="Θέλεις να αλλάξουμε κάτι;" data-en="Would you like to change anything?">Θέλεις να αλλάξουμε κάτι;</label>
-          <textarea id="coachAdjustInput" rows="2" maxlength="1000" placeholder="π.χ. θέλω μικρότερα μπλοκ…" data-placeholder-el="π.χ. θέλω μικρότερα μπλοκ…" data-placeholder-en="e.g. I would prefer shorter blocks…"></textarea>
-          <button type="submit" class="coach-btn coach-btn-secondary" data-el="Προσαρμογή πλάνου" data-en="Adjust the plan">Προσαρμογή πλάνου</button>
-        </form>
-        <p id="coachAdjustStatus" class="coach-status" role="status" aria-live="polite"></p>
-      </section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js" integrity="sha384-0FwbSMlcCBgRZIAIN+i1xVrAbgrwSmKYej7zCCFlPpv50NGur87UfaeG1l13efmX" crossorigin="anonymous"></script>
 
-      <section id="coachCrisis" class="coach-card coach-crisis-card" hidden aria-live="assertive">
-        <div class="coach-kicker" data-el="Υποστήριξη τώρα" data-en="Support now">Υποστήριξη τώρα</div>
-        <h2 data-el="Σταματάμε εδώ τη μελέτη." data-en="We are stopping the study flow here.">Σταματάμε εδώ τη μελέτη.</h2>
-        <p id="coachCrisisText"></p>
-        <ul>
-          <li><a href="tel:1018" data-el="1018 — ΚΛΙΜΑΚΑ" data-en="1018 — Klimaka">1018 — ΚΛΙΜΑΚΑ</a></li>
-          <li><a href="tel:10306" data-el="10306 — Γραμμή ψυχοκοινωνικής υποστήριξης" data-en="10306 — Psychosocial support line">10306 — Γραμμή ψυχοκοινωνικής υποστήριξης</a></li>
-          <li><a href="https://10306.gr/" target="_blank" rel="noopener noreferrer" data-el="Επίσημη ιστοσελίδα 10306" data-en="Official 10306 website">Επίσημη ιστοσελίδα 10306</a></li>
-          <li><a href="tel:112" data-el="112 — Επείγουσα βοήθεια" data-en="112 — Emergency help">112 — Επείγουσα βοήθεια</a></li>
-        </ul>
-        <p data-el="Αν μπορείς, επικοινώνησε τώρα με κάποιον που εμπιστεύεσαι και ζήτησέ του να μείνει μαζί σου." data-en="If you can, contact someone you trust now and ask them to stay with you.">Αν μπορείς, επικοινώνησε τώρα με κάποιον που εμπιστεύεσαι και ζήτησέ του να μείνει μαζί σου.</p>
-        <div class="coach-crisis-sources">
-          <a href="https://www.klimaka.org.gr/kentro-imeras-gia-tin-prolipsi-tis-autoktonias/" target="_blank" rel="noopener noreferrer" data-el="Πληροφορίες για τη γραμμή 1018" data-en="Information about the 1018 line">Πληροφορίες για τη γραμμή 1018</a>
-          <a href="https://10306.gr/" target="_blank" rel="noopener noreferrer" data-el="Πληροφορίες για τη γραμμή 10306" data-en="Information about the 10306 line">Πληροφορίες για τη γραμμή 10306</a>
-          <a href="https://www.gov.gr/el/sdg/healthcare/national-emergency-numbers/general/112" target="_blank" rel="noopener noreferrer" data-el="Πληροφορίες για το 112" data-en="Information about 112">Πληροφορίες για το 112</a>
-        </div>
-      </section>
+<script src="assets/js/site-interactions.js"></script>
 
-      <section id="coachUpsell" class="coach-card coach-upsell" hidden>
-        <div class="coach-kicker" data-el="Προαιρετικό" data-en="Optional">Προαιρετικό</div>
-        <h2 data-el="Το μηνιαίο όριο AI ολοκληρώθηκε" data-en="Your monthly AI limit has been reached">Το μηνιαίο όριο AI ολοκληρώθηκε</h2>
-        <p data-el="Τα πλάνα και το χρονόμετρο παραμένουν διαθέσιμα. Το Nepsis+ περιλαμβάνει περισσότερα πλάνα AI." data-en="Plans and the timer remain available. Nepsis+ includes more AI plans.">Τα πλάνα και το χρονόμετρο παραμένουν διαθέσιμα. Το Nepsis+ περιλαμβάνει περισσότερα πλάνα AI.</p>
-        <a class="coach-btn coach-link wp-btn--whop" href="https://whop.com/nepsis-focus" target="_blank" rel="noopener noreferrer" data-el="Δες το Nepsis+" data-en="See Nepsis+">Δες το Nepsis+</a>
-      </section>
-      <section id="coachOffTopic" class="coach-card" hidden>
-        <p id="coachOffTopicText"></p>
-        <button type="button" id="coachRestart" class="coach-btn" data-el="Ξεκίνα ξανά" data-en="Start again">Ξεκίνα ξανά</button>
-      </section>
 
-      <section id="coachReflection" class="coach-card coach-reflection-card" hidden>
-        <div class="coach-kicker" data-el="Μετά τη συνεδρία" data-en="After the session">Μετά τη συνεδρία</div>
-        <h2 data-el="Πώς πήγε αυτή η συνεδρία;" data-en="How did that session go?">Πώς πήγε αυτή η συνεδρία;</h2>
-        <p id="coachReflectionContext" class="coach-note"></p>
-        <form id="coachReflectionForm">
-          <label for="coachReflectionInput" class="coach-privacy" data-el="Μία σύντομη σκέψη" data-en="A short reflection">Μία σύντομη σκέψη</label>
-          <textarea id="coachReflectionInput" maxlength="1000" rows="3" required></textarea>
-          <button type="submit" class="coach-btn" data-el="Ολοκλήρωση" data-en="Finish">Ολοκλήρωση</button>
-        </form>
-        <p id="coachReflectionThanks" class="coach-status" hidden data-el="Ευχαριστώ. Μπορείς να συνεχίσεις με τον δικό σου ρυθμό." data-en="Thank you. You can continue at your own pace.">Ευχαριστώ. Μπορείς να συνεχίσεις με τον δικό σου ρυθμό.</p>
-      </section>
-    </div>
-    <p class="coach-foot" data-el="Ο AI Coach παρέχει εκπαιδευτική υποστήριξη για οργάνωση και συγκέντρωση. Δεν παρέχει ιατρικές συμβουλές και δεν αντικαθιστά επαγγελματική ή επείγουσα υποστήριξη." data-en="The AI Coach provides educational support for planning and focus. It does not provide medical advice or replace professional or emergency support.">Ο AI Coach παρέχει εκπαιδευτική υποστήριξη για οργάνωση και συγκέντρωση. Δεν παρέχει ιατρικές συμβουλές και δεν αντικαθιστά επαγγελματική ή επείγουσα υποστήριξη.</p>
-  </main>
+<script src="assets/js/site-motion.js"></script>
 
-  <script src="assets/js/islands.js?v=27"></script>
-  <script src="assets/js/coach-config.js"></script>
-  <script src="assets/js/google-oauth.js"></script>
-  <script src="assets/js/coach-core.js"></script>
-  <script src="assets/js/pages/coach.js"></script>
-  <script src="assets/js/pages/coach-nav.js"></script>
-  <script src="assets/js/dialogs.js"></script>
-  <script src="assets/js/site-config.js"></script>
-  <script src="assets/js/analytics.js"></script>
-  <script src="assets/js/site-navigation.js"></script>
-  <script src="assets/js/site-preferences.js"></script>
+
+<script src="assets/js/dialogs.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/site-navigation.js"></script>
+<script src="assets/js/site-preferences.js"></script>
+<script src="assets/js/ambient-sounds.js"></script>
 <script src="assets/js/site-dock.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/warm-pages.js" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/v11.js?v=33" defer></script>
+<script src="assets/js/islands.js?v=28" defer></script>
+<script src="assets/js/v11.js?v=34" defer></script>
 </body>
 </html>

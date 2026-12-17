@@ -277,12 +277,11 @@
     const currentUrl = new URL(window.location.href);
     currentUrl.searchParams.set("customCompleted","1");
     try { history.replaceState({}, "", currentUrl.href); } catch (e) {}
-    const url = new URL("coach.html", window.location.href);
-    url.searchParams.set("reflect","1"); url.searchParams.set("minutes",String(total));
+    const url = new URL("https://t.me/nepsis_start_bot");
     overlay(el("Το έκανες.","You did it."),
       el(total + " λεπτά συγκέντρωσης μπήκαν στη μέρα σου. Αύριο, μετά τον καφέ σου, γύρνα για άλλα 10′ — το ίδιο απλό ξεκίνημα θα σε περιμένει.",
          total + " minutes of focus are in your day. Tomorrow, after your coffee, come back for 10 more — the same simple start will be waiting."),
-      url.href, el("Πες πώς πήγε","Say how it went"), null, {
+      url.href, el("Πες το στο Nepsis Bot","Tell the Nepsis Bot"), null, {
         buttonText: el("Κλείσε το αυριανό 10′","Book tomorrow’s 10 minutes"),
         doneText: el("✓ Κλεισμένο για αύριο","✓ Booked for tomorrow"),
         doneCopy: el("Κλεισμένο. Αύριο μετά τον καφέ, 10 λεπτά. Τίποτα άλλο να θυμάσαι.",

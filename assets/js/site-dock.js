@@ -57,7 +57,7 @@
       { key: "account", el: "Προφίλ", en: "Profile", account: true, icon: ICON.person }
     ] },
     { id: "tools", title: { el: "Εργαλεία", en: "Tools" }, fold: true, items: [
-      { key: "coach", el: "AI Coach", en: "AI Coach", href: "coach.html", icon: ICON.chat },
+      { key: "bot", el: "Nepsis Bot", en: "Nepsis Bot", href: "https://t.me/nepsis_start_bot", icon: ICON.chat },
       { key: "diary", el: "Ημερολόγιο", en: "Diary", href: "diary.html", icon: ICON.book },
       { key: "library", el: "Βιβλιοθήκη γνώσης", en: "Library", href: "library.html", icon: ICON.stack },
       { key: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner", href: "exams.html", icon: ICON.calendar },

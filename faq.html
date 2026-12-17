@@ -71,7 +71,6 @@ if ("serviceWorker" in navigator) {
 
 <link rel="stylesheet" href="assets/css/site-dock.css">
 <link rel="stylesheet" href="assets/css/window-chrome.css">
-  <link rel="stylesheet" href="assets/css/coach-chat.css">
 <link rel="stylesheet" href="assets/css/warm-pages.css">
 <link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
 <link rel="stylesheet" href="assets/css/polish.css">
@@ -135,6 +134,7 @@ if ("serviceWorker" in navigator) {
     <details><summary data-el="Χρειάζομαι φίλους για να συμμετάσχω;" data-en="Do I need friends to take part?">Χρειάζομαι φίλους για να συμμετάσχω;</summary><p data-el="Όχι. Η εξάσκηση είναι προσωπική. Υπάρχει προαιρετική κοινότητα με φίλους και ομάδες, μόνο με πρόσκληση και σύνδεση. Δεν υπάρχει δημόσιος μετρητής κοινής προόδου." data-en="No. Practice is personal. An optional community with friends and teams exists, by invitation only and after sign-in. There is no public counter of shared progress.">Όχι. Η εξάσκηση είναι προσωπική. Υπάρχει προαιρετική κοινότητα με φίλους και ομάδες, μόνο με πρόσκληση και σύνδεση. Δεν υπάρχει δημόσιος μετρητής κοινής προόδου.</p></details>
     <details><summary data-el="Τι γίνεται αν χάσω μια μέρα;" data-en="What if I miss a day?">Τι γίνεται αν χάσω μια μέρα;</summary><p data-el="Δεν χάνεις τις προηγούμενες καταγραφές σου. Το σερί ημερών μπορεί να μηδενιστεί όταν περάσει μια μέρα χωρίς ολοκληρωμένο στάδιο, αλλά το ιστορικό σου παραμένει." data-en="You do not lose earlier records. Your streak can reset after a day without a completed stage, but your history remains.">Δεν χάνεις τις προηγούμενες καταγραφές σου. Το σερί ημερών μπορεί να μηδενιστεί όταν περάσει μια μέρα χωρίς ολοκληρωμένο στάδιο, αλλά το ιστορικό σου παραμένει.</p></details>
     <details><summary data-el="Πού αποθηκεύονται τα δεδομένα μου;" data-en="Where is my data stored?">Πού αποθηκεύονται τα δεδομένα μου;</summary><p data-el="Χωρίς σύνδεση, η πρόοδος μένει στον browser της συσκευής σου. Με σύνδεση, συγχρονίζεται με τον λογαριασμό σου. Λεπτομέρειες στην Πολιτική απορρήτου." data-en="Without signing in, progress stays in your device browser. When you sign in, it syncs to your account. See the Privacy Policy for details.">Χωρίς σύνδεση, η πρόοδος μένει στον browser της συσκευής σου. Με σύνδεση, συγχρονίζεται με τον λογαριασμό σου. Λεπτομέρειες στην Πολιτική απορρήτου.</p><a href="privacy.html" data-el="Διάβασε την Πολιτική απορρήτου →" data-en="Read the Privacy Policy →">Διάβασε την Πολιτική απορρήτου →</a></details>
+    <details><summary data-el="Πού ρωτάω και παίρνω πλάνο για σήμερα;" data-en="Where do I ask and get a plan for today?">Πού ρωτάω και παίρνω πλάνο για σήμερα;</summary><p data-el="Στο Nepsis Bot στο Telegram. Σου κάνει λίγες ερωτήσεις, φτιάχνει πλάνο για σήμερα και σου θυμίζει να γυρίσεις. Εκεί θα μπαίνουν και τα επόμενα Nepsis bots." data-en="In the Nepsis Bot on Telegram. It asks a few questions, builds a plan for today and reminds you to come back. Future Nepsis bots will live there too.">Στο Nepsis Bot στο Telegram. Σου κάνει λίγες ερωτήσεις, φτιάχνει πλάνο για σήμερα και σου θυμίζει να γυρίσεις. Εκεί θα μπαίνουν και τα επόμενα Nepsis bots.</p><a href="https://t.me/nepsis_start_bot" target="_blank" rel="noopener" data-el="Άνοιξε το Nepsis Bot →" data-en="Open the Nepsis Bot →">Άνοιξε το Nepsis Bot →</a></details>
     <details><summary data-el="Πού είναι τα study rooms;" data-en="Where are the study rooms?">Πού είναι τα study rooms;</summary><p data-el="Τα study rooms του Nepsis είναι πλέον στο Discord: ήσυχα δωμάτια για Solo Focus, Pomodoro, Co-working, Deep Work, Exam Sprint και Night Study, μαζί με στόχους ημέρας, wins, playlist και βοήθεια για εξετάσεις." data-en="Nepsis study rooms now live on Discord: quiet rooms for Solo Focus, Pomodoro, Co-working, Deep Work, Exam Sprint and Night Study, plus daily goals, wins, playlists and exam help.">Τα study rooms του Nepsis είναι πλέον στο Discord: ήσυχα δωμάτια για Solo Focus, Pomodoro, Co-working, Deep Work, Exam Sprint και Night Study, μαζί με στόχους ημέρας, wins, playlist και βοήθεια για εξετάσεις.</p><a href="community.html" data-el="Μπες στο Discord →" data-en="Join the Discord →">Μπες στο Discord →</a></details>
   </section>
   <section class="faq-list" id="unistudents" aria-label="UniStudents">
@@ -175,10 +175,9 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/site-preferences.js"></script>
 <script src="assets/js/ambient-sounds.js"></script>
 <script src="assets/js/site-dock.js" defer></script>
-<script src="assets/js/coach-chat.js" defer></script>
 <script src="assets/js/window-chrome.js" defer></script>
 <script src="assets/js/warm-pages.js" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/islands.js?v=27" defer></script>
-<script src="assets/js/v11.js?v=33" defer></script></body>
+<script src="assets/js/islands.js?v=28" defer></script>
+<script src="assets/js/v11.js?v=34" defer></script></body>
 </html>
