@@ -1151,6 +1151,60 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Brandy screenshot fix 2026-12-17 22:10 (Alexandros) ----------
+   No square frames around card inner text, sign-in pill never clipped or
+   overlapping the language pill, no cream letters on white cards. */
+{
+  const page = await newPage(VIEWPORTS[0], "el");
+  await goto(page, "practice.html");
+  const r = await page.evaluate(() => {
+    const border = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).borderTopWidth : "missing";
+    };
+    const acc = document.querySelector("#accBtn");
+    const lang = document.querySelector(".nepsis-lang-btn");
+    const ar = acc && acc.getBoundingClientRect();
+    const lr = lang && lang.getBoundingClientRect();
+    return {
+      eyebrowBorder: border(".daily-card__eyebrow"),
+      textBorder: border(".daily-card__text"),
+      accW: ar ? ar.width : 0,
+      overlap: !!(ar && lr && ar.right > lr.left + 1),
+      accText: acc ? acc.textContent.trim() : ""
+    };
+  });
+  check("brandy-daily-card-no-square-frames", r.eyebrowBorder === "0px" && r.textBorder === "0px", JSON.stringify(r));
+  check("brandy-signin-pill-readable", r.accW > 60 && !r.overlap, JSON.stringify(r));
+  await page._ctx.close();
+
+  const mine = await newPage(VIEWPORTS[0], "el");
+  await goto(mine, "my-nepsis.html");
+  const dark = await mine.evaluate(() => {
+    const lum = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return -1;
+      const m = getComputedStyle(el).backgroundColor.match(/\d+/g);
+      return m ? (Number(m[0]) + Number(m[1]) + Number(m[2])) / 3 : -1;
+    };
+    return { welcome: lum(".welcome"), toolPanel: lum(".tool-panel") };
+  });
+  check("brandy-welcome-card-dark", dark.welcome >= 0 && dark.welcome < 110, JSON.stringify(dark));
+  check("brandy-tool-panel-dark", dark.toolPanel >= 0 && dark.toolPanel < 110, JSON.stringify(dark));
+  await mine._ctx.close();
+
+  const focus = await newPage(VIEWPORTS[0], "el");
+  await goto(focus, "focus-zone.html");
+  const ritual = await focus.evaluate(() => {
+    const el = document.querySelector(".fz-ritual li");
+    if (!el) return -1;
+    const m = getComputedStyle(el).backgroundColor.match(/\d+/g);
+    return m ? (Number(m[0]) + Number(m[1]) + Number(m[2])) / 3 : -1;
+  });
+  check("brandy-ritual-step-dark", ritual >= 0 && ritual < 110, String(ritual));
+  await focus._ctx.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);
