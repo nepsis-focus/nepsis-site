@@ -1,7 +1,7 @@
-/* Nepsis v145: Brandy night design παντού + brandy newsletter form */
+/* Nepsis v148: Nav simplification 4 paths + Daily Card + more.html */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v145';
+const CACHE_VERSION = 'nepsis-v148';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -56,6 +56,8 @@ const CORE_ASSETS = [
   asset('terms.html'),
   asset('reset.html'),
   asset('break.html'),
+  asset('more.html'),
+  asset('assets/js/daily-card.js'),
   asset('assets/css/pages/break.css'),
   asset('assets/js/pages/break.js'),
   asset('manifest.json'),

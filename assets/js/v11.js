@@ -108,34 +108,6 @@
      σβήνεται, καμία λειτουργία δεν χάνεται. Το μενού μαζεύεται σε 4
      καθαρές ενότητες αντί για 20 items ίδιου βάρους. Αρχική μένει στο
      κουτάκι πάνω αριστερά, Τι είναι στο footer. */
-  var MENU_SECTIONS = [
-    [t("Ξεκίνα", "Start"), [
-      ["practice.html#stageGrid", "timer", t("Στάδια", "Stages"), t("Πρόθεση και συνεδρία", "Intention and session"), 1],
-      ["focus-zone.html", "scan", "Focus Zone", t("Κινητό ανάποδα, credits", "Phone face down, credits")],
-      ["https://t.me/nepsis_start_bot", "message-circle", "Nepsis Bot", t("Πλάνο για σήμερα, στο Telegram", "A plan for today, on Telegram")],
-      ["reset.html", "leaf", t("Μικρή παύση", "Short pause"), t("Ανάσα και επιστροφή", "Breathe and return")],
-      ["break.html", "gamepad-2", t("Το Διάλειμμα", "The Break"), t("10 μικρά παιχνίδια", "10 small games")]
-    ]],
-    [t("Πρόοδος", "Progress"), [
-      ["my-nepsis.html", "chart-column", t("Πρόοδος", "Progress"), t("Charts και σερί", "Charts and streak")],
-      ["diary.html", "calendar-days", t("Ημερολόγιο", "Diary"), t("Οι μέρες σου", "Your days")],
-      ["card.html", "qr-code", "Card", t("QR και Google Wallet", "QR and Google Wallet")],
-      ["students.html", "graduation-cap", t("Φοιτητές", "Students"), t("Τα μαθήματά σου", "Your courses")],
-      ["exams.html", "file-text", t("Εξετάσεις", "Exams"), t("Πλάνο χωρίς πανικό", "A plan without panic")]
-    ]],
-    [t("Μάθε", "Learn"), [
-      ["library.html", "book-open", t("Βιβλιοθήκη", "Library"), t("Άρθρα, διάβασε ήρεμα", "Articles, read calmly")],
-      ["how.html", "route", t("Πώς δουλεύει", "How it works"), t("Στάδια και ρυθμός", "Stages and rhythm")],
-      ["research.html", "flask-conical", t("Έρευνα", "Research"), t("Τι λέει η επιστήμη", "What the science says")],
-      ["faq.html", "circle-help", "FAQ", t("Απαντήσεις γρήγορα", "Quick answers")],
-      ["community.html", "users", t("Κοινότητα", "Community"), t("Discord, μαζί με άλλους", "Discord, together with others")]
-    ]],
-    ["Nepsis+", [
-      ["premium.html", "crown", "Nepsis+", "€3.99 / €29.99", 1],
-      ["desktop.html", "monitor", t("Χρονόμετρο Windows", "Windows timer"), t("Στη γραμμή εργασιών", "In the taskbar")],
-      ["contact.html", "mail", t("Επικοινωνία", "Contact"), "Get in touch"]
-    ]]
-  ];
   var pill = document.createElement("nav");
   pill.className = "v11-pill";
   pill.setAttribute("aria-label", t("Κύρια πλοήγηση", "Main navigation"));
@@ -148,10 +120,10 @@
   pillIndicator.setAttribute("aria-hidden", "true");
   pill.appendChild(pillIndicator);
   var pillItems = [];
-  [["index.html", t("Αρχική", "Home"), "index", "house"],
-   ["practice.html#stageGrid", "Timer", "practice", "timer"],
-   ["my-nepsis.html", t("Πρόοδος", "Progress"), "my-nepsis", "chart-column"],
-   ["premium.html", "Nepsis+", "premium", "crown"]].forEach(function (item) {
+  [["index.html", t("Αρχή", "Start"), "index", "house"],
+   ["practice.html", t("Εξάσκηση", "Practice"), "practice", "timer"],
+   ["my-nepsis.html", t("Εγώ", "Me"), "my-nepsis", "chart-column"],
+   ["more.html", t("Περισσότερα", "More"), "more", "menu"]].forEach(function (item) {
     var a = document.createElement("a");
     a.href = url(item[0]);
     a.innerHTML = icon(item[3], "v11-pill-ic") + "<span>" + item[1] + "</span>";
@@ -159,14 +131,6 @@
     pill.appendChild(a);
     pillItems.push(a);
   });
-  var menuBtn = document.createElement("button");
-  menuBtn.type = "button";
-  menuBtn.id = "v11MenuBtn";
-  menuBtn.innerHTML = '<span class="v11-menu-icon" aria-hidden="true">' + icon("menu", "v11-pill-ic") + '</span><span>' + t("Μενού", "Menu") + "</span>";
-  menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.setAttribute("aria-controls", "v11MenuSheet");
-  pill.appendChild(menuBtn);
-  pillItems.push(menuBtn);
 
   var currentPillItem = pill.querySelector('[aria-current="page"]');
   var activePillItem = currentPillItem;
@@ -201,7 +165,7 @@
   function restorePillIndicator() {
     if (pillNavigating) return;
     releasePillPress();
-    movePillIndicator(sheet.hidden ? currentPillItem : menuBtn, false);
+    movePillIndicator(currentPillItem, false);
   }
   pillItems.forEach(function (item) {
     item.addEventListener("pointerdown", function (e) {
@@ -250,141 +214,8 @@
     document.fonts.ready.then(function () { movePillIndicator(activePillItem, true); });
   }
 
-  var bg = document.createElement("div");
-  bg.className = "v11-sheetbg";
-  var sheet = document.createElement("div");
-  sheet.className = "v11-sheet";
-  sheet.id = "v11MenuSheet";
-  sheet.setAttribute("role", "dialog");
-  sheet.setAttribute("aria-label", t("Μενού Nepsis", "Nepsis menu"));
-  sheet.hidden = true;
-  function menuItem(m) {
-    return '<a class="v11-menuitem' + (m[4] ? " hot" : "") + '" href="' + (/^https?:/.test(m[0]) ? m[0] + '" target="_blank" rel="noopener' : url(m[0])) + '">' +
-      '<span class="ic" aria-hidden="true">' + icon(m[1]) + "</span><strong>" + m[2] + "</strong>" +
-      (m[3] ? "<small>" + m[3] + "</small>" : "") + "</a>";
-  }
-  /* Music stays reachable, inside Ξεκίνα where it belongs. */
-  var startExtras =
-    '<button type="button" class="v11-menuitem" id="v11Music"><span class="ic" aria-hidden="true">' + icon("music") + '</span><strong>' +
-    t("Μουσική / ήχοι", "Music / sounds") + "</strong><small>" + t("Διακριτικά, από εδώ", "Discreetly, from here") + "</small></button>";
-  var sections = MENU_SECTIONS.map(function (section, i) {
-    var items = section[1].map(menuItem).join("") + (i === 0 ? startExtras : "");
-    var small = i === MENU_SECTIONS.length - 1
-      ? '<div class="v11-menusmall">' +
-        '<a href="' + url("privacy.html") + '">' + icon("lock", "v11-menusmall-ic") + t("Απόρρητο", "Privacy") + "</a>" +
-        '<a href="' + url("terms.html") + '">' + icon("file-text", "v11-menusmall-ic") + t("Όροι χρήσης", "Terms") + "</a></div>"
-      : "";
-    return '<section class="v11-menusection" aria-label="' + section[0] + '">' +
-      '<h4 class="v11-menusection__title">' + section[0] + "</h4>" +
-      '<div class="v11-menugrid">' + items + "</div>" + small + "</section>";
-  }).join("");
-  sheet.innerHTML =
-    '<div class="v11-sheet__head"><div><h3>' + t("Όλο το Nepsis", "All of Nepsis") + "</h3>" +
-    '<p class="v11-sub">' + t("Τέσσερις ενότητες, όλα από ένα σημείο.", "Four sections, everything from one place.") + "</p></div>" +
-    '<button type="button" class="v11-close" aria-label="' + t("Κλείσιμο", "Close") + '">✕</button></div>' +
-    sections;
-  document.body.append(bg, sheet, pill);
+  document.body.append(pill);
   movePillIndicator(currentPillItem, true);
-
-  // Αλέξανδρος 2026-12-15: the fixed top-left bar must never cover page
-  // content. Most pages already start below it; where the first heading/
-  // text/control would sit underneath, reserve exactly the missing space
-  // (no blanket gap on pages that are already correct).
-  function reserveTopNavSpace() {
-    if (window.scrollY > 4) return;
-    var main = document.querySelector("main");
-    if (!main) return;
-    if (main.dataset.topNavReserve &&
-        Math.abs(window.innerWidth - (+main.dataset.topNavWidth || 0)) > 40) {
-      main.style.paddingTop = main.dataset.topNavBasePad || "";
-      delete main.dataset.topNavReserve;
-    }
-    var nav = document.querySelector(".nepsis-top-nav");
-    var navRect = nav ? nav.getBoundingClientRect() : null;
-    var navBottom = navRect && navRect.height ? navRect.bottom : 132;
-    var navRight = navRect && navRect.width ? navRect.right : (window.innerWidth <= 640 ? 292 : 630);
-    var target = navBottom + 12;
-    var minTop = Infinity;
-    main.querySelectorAll("h1,h2,p,a,button,input,select,textarea,.eyebrow,[class*='eyebrow'],[class*='kicker']").forEach(function (el) {
-      if (el.closest(".nepsis-top-nav,.v11-sheet")) return;
-      var r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      var cs = getComputedStyle(el);
-      if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return;
-      if (!el.textContent.trim() && el.tagName !== "INPUT") return;
-      if (r.left >= navRight || r.right <= 12) return;
-      if (r.top < minTop) minTop = r.top;
-    });
-    if (minTop < target - 1) {
-      var basePad = parseFloat(getComputedStyle(main).paddingTop) || 0;
-      if (!main.dataset.topNavReserve) main.dataset.topNavBasePad = main.style.paddingTop || "";
-      main.dataset.topNavReserve = "1";
-      main.dataset.topNavWidth = String(window.innerWidth);
-      main.style.paddingTop = (basePad + (target - minTop)) + "px";
-    }
-  }
-  requestAnimationFrame(reserveTopNavSpace);
-  window.addEventListener("load", reserveTopNavSpace);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveTopNavSpace);
-  [120, 300, 550, 900].forEach(function (ms) { setTimeout(reserveTopNavSpace, ms); });
-  var reserveTimer = null;
-  window.addEventListener("resize", function () {
-    clearTimeout(reserveTimer);
-    reserveTimer = setTimeout(reserveTopNavSpace, 150);
-  });
-
-  function setMenu(open) {
-    sheet.hidden = !open;
-    // Αλέξανδρος 2026-12-15: while the general menu is open the top-left
-    // bar must not show or sit on top of it (mobile and desktop). It
-    // returns as soon as the menu closes or a function/page is entered.
-    document.body.classList.toggle("v11-menu-open", open);
-    var topNav = document.querySelector(".nepsis-top-nav");
-    if (topNav) {
-      topNav.setAttribute("aria-hidden", String(open));
-      if ("inert" in topNav) topNav.inert = open;
-    }
-    // Synchronous open: the sheet content is visible immediately, never an
-    // empty shell waiting on an animation frame.
-    sheet.classList.toggle("open", open);
-    var menuIcon = menuBtn.querySelector('.v11-menu-icon');
-    if (menuIcon) {
-      menuIcon.innerHTML = icon(open ? "x" : "menu", "v11-pill-ic");
-      menuIcon.classList.remove('v11-swap'); void menuIcon.offsetWidth; menuIcon.classList.add('v11-swap');
-    }
-    bg.classList.toggle("open", open);
-    menuBtn.setAttribute("aria-expanded", String(open));
-    movePillIndicator(open ? menuBtn : currentPillItem, false);
-    if (open) { var f = sheet.querySelector(".v11-menuitem"); if (f) f.focus(); }
-  }
-  menuBtn.addEventListener("click", function () { setMenu(sheet.hidden); });
-  bg.addEventListener("click", function () { setMenu(false); });
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-start]');
-    if (!b) return;
-    b.classList.remove('v11-swap'); void b.offsetWidth; b.classList.add('v11-swap');
-  });
-  sheet.querySelector(".v11-close").addEventListener("click", function () { setMenu(false); menuBtn.focus(); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !sheet.hidden) setMenu(false);
-  });
-  // Music lives in the menu, not as a floating button over content.
-  function closeOtherPanels(except) {
-    // One panel at a time: sounds and language never overlap.
-    if (except !== "sounds") {
-      var sp = document.getElementById("nepsisAmbientPanel");
-      if (sp && !sp.hidden) { var tg = document.getElementById("nepsisAmbientToggle"); if (tg) tg.click(); else sp.hidden = true; }
-    }
-    document.querySelectorAll(".nepsis-lang-sheet.open,.nepsis-lang-bg.open")
-      .forEach(function (n) { n.classList.remove("open"); });
-  }
-  sheet.querySelector("#v11Music").addEventListener("click", function () {
-    setMenu(false);
-    closeOtherPanels("sounds");
-    var toggle = document.getElementById("nepsisAmbientToggle");
-    if (toggle) toggle.click();
-    else location.href = url("practice.html#stageGrid");
-  });
 
   /* ---- Nepsis Bot widget (Αλέξανδρος, 2026-12-16) ----
      Small triple-knot icon bottom-right on every page, discreet.
@@ -445,7 +276,7 @@
       document.body.classList.contains("vi-open") ||
       document.body.classList.contains("v11-send-open") ||
       !!document.querySelector(
-        ".acc-modal.open,.drawer.open,.nepsis-lang-sheet.open," +
+        ".acc-modal.open,.drawer.open,.nepsis-lang-sheet.open,.nepsis-home-panel," +
         ".nepsis-dialog[open],.np-install-prompt.is-visible," +
         ".cc-panel:not([hidden]),#nepsisAmbientPanel:not([hidden])," +
         "#fzZen:not([hidden]),#customSessionOverlay:not([hidden])");
@@ -502,7 +333,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v145";
+    build.textContent = "Nepsis v148";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -869,3 +700,11 @@
     }
   } catch (e) {}
 })();
+
+/* More page music card opens the ambient sounds panel (delegated:
+   islands StaticPage re-render drops inline listeners). */
+document.addEventListener("click", function (e) {
+  if (!e.target.closest || !e.target.closest("#moreMusic")) return;
+  var toggle = document.getElementById("nepsisAmbientToggle");
+  if (toggle) toggle.click();
+});

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<script>
+/* Light-only boot — Nepsis is always light/white. */
+(function () {
+  try {
+    localStorage.setItem("nepsis-theme", "light");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = "light";
+})();
+</script>
+<meta name="description" content="Όλες οι λειτουργίες του Nepsis σε ένα σημείο: βιβλιοθήκη, εξετάσεις, διάλειμμα, κοινότητα, Nepsis+.">
+<title data-el="Nepsis · Περισσότερα" data-en="Nepsis · More">Nepsis · Περισσότερα</title>
+<link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/more.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepsis">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://nepsis-focus.github.io/nepsis-site/more.html">
+<meta property="og:title" content="Nepsis · Περισσότερα">
+<meta property="og:description" content="Όλες οι λειτουργίες του Nepsis σε ένα σημείο: βιβλιοθήκη, εξετάσεις, διάλειμμα, κοινότητα, Nepsis+.">
+<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepsis · Περισσότερα">
+<meta name="twitter:description" content="Όλες οι λειτουργίες του Nepsis σε ένα σημείο: βιβλιοθήκη, εξετάσεις, διάλειμμα, κοινότητα, Nepsis+.">
+<meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/pages/information.css?v=136">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1">
+<link rel="stylesheet" href="assets/css/theme.css">
+
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FBE3C8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nepsis">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
+
+<!-- SEO / Open Graph -->
+<meta name="robots" content="index, follow">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Service Worker registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var base = location.pathname.replace(/[^/]*$/, "");
+    navigator.serviceWorker.register(base + "sw.js", { scope: base, updateViaCache: "none" })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
+
+<link rel="stylesheet" href="assets/css/site-dock.css">
+<link rel="stylesheet" href="assets/css/window-chrome.css">
+<link rel="stylesheet" href="assets/css/warm-pages.css">
+<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
+<link rel="stylesheet" href="assets/css/polish.css">
+<link rel="stylesheet" href="assets/css/brandy-night.css?v=148">
+<link rel="stylesheet" href="assets/css/calm-sage.css">
+<link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=4"></script>
+<link rel="stylesheet" href="assets/css/v11.css?v=28"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
+<link rel="stylesheet" href="assets/css/islands.css?v=21"></head>
+<body class="wp wp--info">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<script src="assets/js/nav-polish.js"></script>
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+  <a href="index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
+  <a href="practice.html#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
+  <a href="practice.html#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
+  <a href="practice.html#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
+  <a href="practice.html#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
+  <a href="reset.html" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
+  <a href="my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
+  <a href="diary.html" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
+  <a href="library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
+  <a href="about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+  <a href="how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
+  <a href="more.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
+  <a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main class="wrap">
+<section class="hero wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Περισσότερα" data-en="More">Περισσότερα</span>
+<h1><span data-el="Όλο το" data-en="All of">Όλο το</span> <em>Nepsis.</em></h1>
+<p class="wp-sub" data-el="Όλες οι λειτουργίες, σε ένα σημείο. Διάλεξε τι χρειάζεσαι τώρα." data-en="Every feature, in one place. Pick what you need now.">Όλες οι λειτουργίες, σε ένα σημείο. Διάλεξε τι χρειάζεσαι τώρα.</p></div></section>
+<button type="button" class="more-card more-music" id="moreMusic"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2.5"/><rect x="16" y="14" width="5" height="7" rx="2.5"/><path d="M18.5 21a3 3 0 0 1-3-3"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/></svg></span><strong data-el="Μουσική / ήχοι" data-en="Music / sounds">Μουσική / ήχοι</strong><small data-el="Διακριτικά, από εδώ" data-en="Discreetly, from here">Διακριτικά, από εδώ</small><span class="more-go" aria-hidden="true">›</span></button>
+<nav class="more-grid" aria-label="Περισσότερα"><a class="more-card" href="library.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2Z"/><path d="M12 6v14"/><path d="M16.5 7.5v4l-1.8-1.4-1.7 1.4v-4"/></svg></span><strong data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</strong><small data-el="Άρθρα, διάβασε ήρεμα" data-en="Articles, read calmly">Άρθρα, διάβασε ήρεμα</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="exams.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 5.5-5.5"/><circle cx="17.5" cy="6.5" r="1.8" fill="currentColor" stroke="none"/></svg></span><strong data-el="Εξετάσεις" data-en="Exams">Εξετάσεις</strong><small data-el="Πλάνο χωρίς πανικό" data-en="A plan without panic">Πλάνο χωρίς πανικό</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="break.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11.5v3M6.5 13h3"/><circle cx="16" cy="11.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="18.4" cy="14.2" r="1.2" fill="currentColor" stroke="none"/></svg></span><strong data-el="Το Διάλειμμα" data-en="The Break">Το Διάλειμμα</strong><small data-el="10 μικρά παιχνίδια" data-en="10 small games">10 μικρά παιχνίδια</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="reset.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5a8.5 8.5 0 0 1 7.4 4.3M20.5 12a8.5 8.5 0 0 1-4.3 7.4M12 20.5a8.5 8.5 0 0 1-7.4-4.3M3.5 12a8.5 8.5 0 0 1 4.3-7.4"/></svg></span><strong data-el="Μικρή παύση" data-en="Short pause">Μικρή παύση</strong><small data-el="Ανάσα και επιστροφή" data-en="Breathe and return">Ανάσα και επιστροφή</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="focus-zone.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M4 20.5h16"/><circle cx="12" cy="12" r="3.4"/><path d="M12 8.6v3.4l2.2 1.4"/></svg></span><strong data-el="Focus Zone" data-en="Focus Zone">Focus Zone</strong><small data-el="Κινητό ανάποδα, credits" data-en="Phone face down, credits">Κινητό ανάποδα, credits</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="students.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5 10 4.5-10 4.5L2 9.5Z"/><path d="M6.5 11.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.2"/><path d="M22 9.5V15"/></svg></span><strong data-el="Φοιτητές" data-en="Students">Φοιτητές</strong><small data-el="Τα μαθήματά σου" data-en="Your courses">Τα μαθήματά σου</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="diary.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M5 8h14M9 3.5v4M15 3.5v4"/><circle cx="12" cy="14.5" r="2.6"/><path d="M12 10.2v1M8 12l.8.7M16 12l-.8.7"/></svg></span><strong data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</strong><small data-el="Οι μέρες σου" data-en="Your days">Οι μέρες σου</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="card.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18"/><rect x="6.5" y="13" width="4" height="4" rx="1"/><path d="M14.5 13h3M14.5 16h3"/></svg></span><strong data-el="Card" data-en="Card">Card</strong><small data-el="QR και Google Wallet" data-en="QR and Google Wallet">QR και Google Wallet</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="practice.html#quiz"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span><strong data-el="Κουίζ" data-en="Quiz">Κουίζ</strong><small data-el="Βρες από πού να ξεκινήσεις" data-en="Find where to start">Βρες από πού να ξεκινήσεις</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="practice.html#challenge"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5c4-2.2 7 2 12 0v7c-5 2-8-2.2-12 0"/><path d="M3 21h6"/></svg></span><strong data-el="Πρόκληση ημέρας" data-en="Daily challenge">Πρόκληση ημέρας</strong><small data-el="Ένα μικρό βήμα σήμερα" data-en="One small step today">Ένα μικρό βήμα σήμερα</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="https://t.me/nepsis_start_bot" target=_blank rel=noopener><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3.5 11.2l6.8 2.4L12.6 20l3-4.2 4.7 3.4Z"/><path d="M10.3 13.6 21 4"/></svg></span><strong data-el="Nepsis Bot" data-en="Nepsis Bot">Nepsis Bot</strong><small data-el="Πλάνο για σήμερα, στο Telegram" data-en="A plan for today, on Telegram">Πλάνο για σήμερα, στο Telegram</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="community.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="9" r="3.2"/><circle cx="16.5" cy="10.5" r="2.6"/><path d="M3.5 19.5c.7-3 2.7-4.5 5-4.5s4.3 1.5 5 4.5M14.8 15.4c2.4-.3 4.4 1 5.2 3.6"/></svg></span><strong data-el="Κοινότητα" data-en="Community">Κοινότητα</strong><small data-el="Discord, μαζί με άλλους" data-en="Discord, together with others">Discord, μαζί με άλλους</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="premium.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 18-1.2-9L8 13l4-7 4 7 5.2-4L20 18Z"/><path d="M4.5 21h15"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><strong data-el="Nepsis+" data-en="Nepsis+">Nepsis+</strong><small data-el="€3,99/μήνα ή €29,99/έτος" data-en="€3.99/month or €29.99/year">€3,99/μήνα ή €29,99/έτος</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="desktop.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20.5h6M12 16.5v4"/><circle cx="12" cy="10.5" r="3"/><path d="M12 8.2v2.3l1.6 1"/></svg></span><strong data-el="Χρονόμετρο Windows" data-en="Windows timer">Χρονόμετρο Windows</strong><small data-el="Στη γραμμή εργασιών" data-en="In the taskbar">Στη γραμμή εργασιών</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="how.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h4v-4h4v-4h4V7.5h4"/><circle cx="6" cy="19.5" r="1.5" fill="currentColor" stroke="none"/><path d="m16.5 4 3.5 3.5-3.5 3.5"/></svg></span><strong data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</strong><small data-el="Στάδια και ρυθμός" data-en="Stages and rhythm">Στάδια και ρυθμός</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="research.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5h4M11 3.5v5L5.8 18a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13 8.5v-5"/><path d="M8 15h8"/><circle cx="10.5" cy="18" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="16.8" r=".8" fill="currentColor" stroke="none"/></svg></span><strong data-el="Έρευνα" data-en="Research">Έρευνα</strong><small data-el="Τι λέει η επιστήμη" data-en="What the science says">Τι λέει η επιστήμη</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="faq.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-5 4Z"/><path d="M9.8 8.2A2.3 2.3 0 1 1 12 10.6v1"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/></svg></span><strong data-el="Συχνές ερωτήσεις" data-en="FAQ">Συχνές ερωτήσεις</strong><small data-el="Απαντήσεις γρήγορα" data-en="Quick answers">Απαντήσεις γρήγορα</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="about.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.8 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6Z"/><circle cx="12" cy="11" r="2"/></svg></span><strong data-el="Σχετικά" data-en="About">Σχετικά</strong><small data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="tips/"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 20h5M10.5 22h3"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.6-1.1 1.3-1.1 2.2h-5c0-.9-.4-1.6-1.1-2.2A6 6 0 0 1 12 3Z"/><path d="M12 6.5v4M10 8.5c1.3-1 2.7-1 4 0"/></svg></span><strong data-el="Συμβουλές" data-en="Tips">Συμβουλές</strong><small data-el="Μικρές ιδέες συγκέντρωσης" data-en="Small focus ideas">Μικρές ιδέες συγκέντρωσης</small><span class="more-go" aria-hidden="true">›</span></a><a class="more-card" href="contact.html"><span class="more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7 8 6 8-6"/><path d="m15.5 15.5 4 4M19.5 15.5v4h-4"/></svg></span><strong data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</strong><small data-el="Get in touch" data-en="Get in touch">Get in touch</small><span class="more-go" aria-hidden="true">›</span></a></nav>
+<style>
+.more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 56px}
+.more-card{position:relative;display:grid;align-content:start;gap:5px;padding:18px;border-radius:26px;background:linear-gradient(160deg,#fff8ef,#fdeedd);border:1px solid rgba(143,37,12,.16);box-shadow:0 10px 24px rgba(143,37,12,.10),inset 0 1px 0 #fff;color:inherit;text-decoration:none;font:inherit;text-align:left;cursor:pointer;min-height:148px;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease}
+.more-card:active{transform:scale(.965)}
+.more-card:focus-visible{outline:3px solid #CA5310;outline-offset:3px}
+.more-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;color:#FFF3E2;background:linear-gradient(145deg,#BB4D00,#8F250C);box-shadow:0 8px 18px rgba(143,37,12,.35),inset 0 1px 0 rgba(255,255,255,.35);margin-bottom:7px}
+.more-ic svg{width:30px;height:30px}
+.more-grid .more-card:nth-child(4n+2) .more-ic{background:linear-gradient(145deg,#CA5310,#8F250C)}
+.more-grid .more-card:nth-child(4n+3) .more-ic{background:linear-gradient(145deg,#E07B2A,#BB4D00)}
+.more-grid .more-card:nth-child(4n) .more-ic{background:linear-gradient(145deg,#8F250C,#5E1808)}
+.more-card strong{font-size:1.06rem;line-height:1.2;font-weight:900}
+.more-card small{opacity:.78;line-height:1.35;font-size:.86rem;padding-right:18px}
+.more-go{position:absolute;right:16px;bottom:12px;font-size:1.5rem;font-weight:900;color:#BB4D00;line-height:1}
+.more-music{width:100%;margin-top:10px;min-height:0;grid-template-columns:auto 1fr auto;align-items:center;column-gap:16px;background:linear-gradient(120deg,#8F250C,#BB4D00 60%,#CA5310);color:#FFF3E2;border:0}
+.more-music .more-ic{margin:0;grid-row:1/3;background:rgba(255,243,226,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.more-music strong{grid-column:2;align-self:end}.more-music small{opacity:.88;grid-column:2;align-self:start}
+.more-music .more-go{position:static;grid-column:3;grid-row:1/3;align-self:center;color:#FBBA72;font-size:1.8rem}
+@media(min-width:760px){.more-grid{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}.more-card{min-height:164px;padding:22px}.more-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(143,37,12,.18),inset 0 1px 0 #fff}.more-ic{width:60px;height:60px;border-radius:20px}.more-ic svg{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.more-card{transition:none}}
+</style>
+<script>document.getElementById("moreMusic").addEventListener("click",function(){var t=document.getElementById("nepsisAmbientToggle");if(t)t.click();else location.href="practice.html";});</script>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span>
+    <span><a href="privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · <a href="terms.html" data-el="Όροι χρήσης" data-en="Terms of service">Όροι χρήσης</a> · © 2026 Nepsis</span>
+  </div>
+<span><a href="mailto:nepsis.corp@gmail.com" data-el="Κάτι δεν λειτουργεί;" data-en="Something wrong?">Κάτι δεν λειτουργεί;</a></span>
+<span><a href="research.html" data-el="Η έρευνα" data-en="Research">Η έρευνα</a> · <a href="community-rules.html" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></span>
+<nav class="footer-social" aria-label="Κοινωνικά δίκτυα Nepsis" data-aria-el="Κοινωνικά δίκτυα Nepsis" data-aria-en="Nepsis on social media"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nepsis.io" data-aria-el="Instagram @nepsis.io" data-aria-en="Instagram @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nepsis.io" data-aria-el="TikTok @nepsis.io" data-aria-en="TikTok @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 4c.4 2.6 2 4.4 5 4.8"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nepsisio" data-aria-el="YouTube @nepsisio" data-aria-en="YouTube @nepsisio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.8v4.4L14.5 12z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer" aria-label="Discord Nepsis" data-aria-el="Discord Nepsis" data-aria-en="Nepsis on Discord"><span>Discord</span></a></nav></footer>
+
+
+
+<script src="assets/js/site-interactions.js"></script>
+
+
+<script src="assets/js/site-motion.js"></script>
+
+
+<script src="assets/js/dialogs.js"></script>
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/site-navigation.js"></script>
+<script src="assets/js/site-preferences.js"></script>
+<script src="assets/js/ambient-sounds.js"></script>
+<script src="assets/js/site-dock.js" defer></script>
+<script src="assets/js/window-chrome.js" defer></script>
+<script src="assets/js/warm-pages.js" defer></script>
+<script src="assets/js/aria-lang.js" defer></script>
+<script src="assets/js/islands.js?v=29" defer></script>
+<script src="assets/js/v11.js?v=35" defer></script></body>
+</html>

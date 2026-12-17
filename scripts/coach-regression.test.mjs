@@ -20,7 +20,7 @@ test("Telegram bots replace AI Coach everywhere visible", () => {
   assert.ok(html.includes("https://t.me/nepsis_start_bot"));
   assert.ok(!html.includes("AI Coach"));
   assert.ok(!html.includes('id="coachInput"'));
-  assert.ok(html.includes('src="assets/js/islands.js?v=28"'));
+  assert.ok(html.includes('src="assets/js/islands.js?v=29"'));
   assert.ok(home.includes('src="assets/js/site-dock.js"'));
   // Coach remains in the page menu; the compact bottom dock intentionally has four destinations.
   assert.ok(practice.includes("https://t.me/nepsis_start_bot")); assert.ok(!practice.includes("AI Coach"));
@@ -129,7 +129,7 @@ test("reset return flow waits for the planned break and offline assets are refre
   assert.ok(reset.includes("custom-reset.js"));
   assert.ok(customReset.includes("customBreakUntil"));
   assert.ok(customReset.includes("Continue the custom session"));
-  assert.ok(sw.includes("nepsis-v145"));
+  assert.ok(sw.includes("nepsis-v148"));
   assert.ok(sw.includes("assets/js/pages/study-support.js"));
   assert.ok(sw.includes("assets/css/pages/study-support.css"));
   assert.ok(sw.includes("assets/js/coach-core.js"));

@@ -275,6 +275,7 @@
     hidePanel();startAnalytics();
   }
   function dismissPanel() {
+    try { sessionStorage.setItem("nepsis-consent-dismissed", "1"); } catch (_) {}
     hidePanel();
     const trigger=document.querySelector("[data-nepsis-analytics-settings]:not([hidden])");
     if(trigger) trigger.focus();
@@ -306,6 +307,7 @@
   if(!canLoadPostHog()){ settings.hidden=true; syncAltTriggers(false); }
   else if(consent==="granted"){settings.hidden=true;renderLanguage();syncAltTriggers(true);startAnalytics();}
   else if(consent==="denied"){settings.hidden=true;renderLanguage();syncAltTriggers(true);}
+  else if ((function(){try{return sessionStorage.getItem("nepsis-consent-dismissed")==="1"}catch(_){return false}})()) { syncAltTriggers(true); }
   else { syncAltTriggers(false); showPanel(); }
   // Drawer/footer may mount after this script — refresh a few times.
   [50, 250, 1000].forEach(function(ms){ window.setTimeout(refreshTriggers, ms); });

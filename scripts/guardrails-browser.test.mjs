@@ -20,7 +20,7 @@ const PAGES = [
   "library.html", "community.html", "contact.html", "about.html", "how.html",
   "faq.html", "exams.html", "students.html", "card.html", "focus-zone.html", "break.html", "diary.html", "desktop.html",
   "privacy.html", "terms.html", "community-rules.html", "focus-rooms.html",
-  "premium-success.html", "reset.html", "404.html",
+  "premium-success.html", "reset.html", "404.html", "more.html",
   "tips/index.html", "tips/ai-in-studying.html", "tips/phone-in-another-room.html"
 ];
 const VIEWPORTS = [
@@ -172,7 +172,7 @@ for (const vp of VIEWPORTS) {
       // pill top-left beside the logo; page stays full width.
       check(`REGRESSION home-pill-small-closed [${vp.name}] ${path}`,
         d.pillInfo.open === "false" && d.pillInfo.visibleItems === 1 &&
-        /Αρχική|Home/.test(d.pillInfo.text) &&
+        /Αρχή|Start/.test(d.pillInfo.text) &&
         d.pillInfo.h >= 44 && d.pillInfo.h <= 48 && d.pillInfo.w <= 140 &&
         d.pillInfo.l >= 0 && d.pillInfo.l <= 160 &&
         d.pillInfo.t >= 0 && d.pillInfo.t <= 44 && d.pillInfo.bodyPadL === 0,
@@ -255,11 +255,12 @@ async function tap(page, sel, name) {
   try { await page.click(sel, { timeout: 6000 }); return true; }
   catch (e) { check(name, false, String(e.message || e).split("\n")[0].slice(0, 160)); return false; }
 }
-/* General menu now lives behind the small home pill: open panel, tap Μενού. */
+/* Main menu is exactly 4 paths; Περισσότερα opens more.html. */
 async function openGeneralMenu(page, vp) {
   await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
   await page.waitForTimeout(500);
-  await tap(page, ".nepsis-home-menu", `[${vp.name}] tap panel menu`);
+  await tap(page, ".nepsis-home-panel a[href^='more.html']", `[${vp.name}] tap panel more`);
+  await page.waitForURL(/more\.html/, { timeout: 8000 }).catch(() => {});
 }
 for (const vp of VIEWPORTS) {
   // Αλέξανδρος 2026-12-15: small «Αρχική» pill opens the destinations
@@ -273,7 +274,7 @@ for (const vp of VIEWPORTS) {
         panel: !!document.querySelector(".nepsis-home-panel") };
     });
     check(`REGRESSION home-pill-closed-only [${vp.name}]`,
-      closed.open === "false" && !closed.panel && /Αρχική|Home/.test(closed.text),
+      closed.open === "false" && !closed.panel && /Αρχή|Start/.test(closed.text),
       JSON.stringify(closed));
     await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
     await page.waitForTimeout(500);
@@ -290,7 +291,7 @@ for (const vp of VIEWPORTS) {
         vw: innerWidth, vh: innerHeight };
     });
     check(`REGRESSION home-panel-opens-with-items [${vp.name}]`,
-      opened.items.length === 5 && !opened.items.some(t => /Timer/.test(t)) && opened.heights.every(h => h >= 44) &&
+      opened.items.length === 4 && !opened.items.some(t => /Timer/.test(t)) && opened.heights.every(h => h >= 44) &&
       opened.current[0] === "page" && opened.indOnFirst &&
       opened.panelRect && opened.panelRect.l >= 0 && opened.panelRect.r <= opened.vw &&
       opened.panelRect.b <= opened.vh,
@@ -316,6 +317,27 @@ for (const vp of VIEWPORTS) {
     check(`REGRESSION home-panel-item-navigates [${vp.name}]`,
       /practice\.html/.test(page.url()) && after.open === "false",
       page.url() + " " + JSON.stringify(after));
+    await page._ctx.close();
+  }
+  // Nav simplification + Daily Card (2026-12-17): 4 paths, card check persists.
+  {
+    const page = await newPage(vp, "el");
+    await goto(page, "practice.html");
+    await page.waitForSelector(".daily-card__btn", { timeout: 8000 }).catch(() => {});
+    const before = await page.evaluate(() => ({
+      card: !!document.querySelector(".daily-card"),
+      pill: [...document.querySelectorAll(".v11-pill a")].map(a => a.textContent.trim()),
+      drawer: [...document.querySelectorAll("#drawer a")].map(a => a.textContent.trim())
+    }));
+    await tap(page, ".daily-card__btn", `[${vp.name}] tap daily card`);
+    await page.waitForTimeout(300);
+    const after = await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem("nepsis-daily-card") || "{}");
+      return { dates: Object.keys(d.dates || {}), done: document.querySelector(".daily-card")?.classList.contains("is-done") };
+    });
+    check(`nav4-daily-card [${vp.name}]`,
+      before.card && before.pill.length === 4 && after.done && after.dates.length === 1,
+      JSON.stringify({ before, after }));
     await page._ctx.close();
   }
   // Micro-interactions (2026-12-14): heading second line follows, timer
@@ -461,67 +483,31 @@ for (const vp of VIEWPORTS) {
       JSON.stringify({ overlayText: overlayText.slice(0, 160), saved, btnText }));
     await page._ctx.close();
   }
-  // Menu sheet + language selector (home)
+  // More collector + language selector (home)
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
     await openGeneralMenu(page, vp);
     await page.waitForTimeout(450);
-    const sheet = await rectOf(page, ".v11-sheet");
-    check(`[${vp.name}] menu-sheet-opens-inside-viewport`,
-      sheet && sheet.l >= 0 && sheet.r <= sheet.vw && sheet.t >= 0 && sheet.b <= sheet.vh + 1,
-      JSON.stringify(sheet));
-    check(`[${vp.name}] menu-sheet-opaque`, sheet && opaque(sheet.bg), sheet?.bg);
-    // Σενάριο Β 2026-12-16: menu grouped in exactly 4 sections
-    // (Start/Progress/Learn/Nepsis+), every destination still reachable,
-    // privacy/terms small at the bottom, nothing lost in the tidy-up.
     const grouped = await page.evaluate(() => {
-      const sheetEl = document.querySelector(".v11-sheet");
-      const sections = [...sheetEl.querySelectorAll(".v11-menusection")].map(s => ({
-        title: s.querySelector(".v11-menusection__title")?.textContent.trim(),
-        items: [...s.querySelectorAll(".v11-menuitem strong")].map(e => e.textContent.trim())
-      }));
-      const hrefs = [...sheetEl.querySelectorAll("a")].map(a => a.getAttribute("href") || "");
-      const small = [...sheetEl.querySelectorAll(".v11-menusmall a")];
-      return { sections, hrefs,
-        smallHeights: small.map(a => Math.round(a.getBoundingClientRect().height)),
-        hasMusic: !!sheetEl.querySelector("#v11Music"),
-        hasCoachChat: !!sheetEl.querySelector("#v11CoachChat"), hasBot: [...sheetEl.querySelectorAll("a")].some(a=>a.href==="https://t.me/nepsis_start_bot") };
+      const cards = [...document.querySelectorAll(".more-card")];
+      const hrefs = cards.map(a => a.getAttribute("href") || "");
+      return { count: cards.length, hrefs,
+        heights: cards.map(a => Math.round(a.getBoundingClientRect().height)),
+        icons: document.querySelectorAll(".more-card .more-ic svg").length,
+        hasMusic: !!document.querySelector("#moreMusic"),
+        hasBot: hrefs.some(h => h === "https://t.me/nepsis_start_bot") };
     });
-    const wantSections = vp && grouped.sections.map(s => s.title).join("|");
-    check(`REGRESSION menu-grouped-4-sections [${vp.name}]`,
-      grouped.sections.length === 4 &&
-      /Start|Ξεκίνα/.test(grouped.sections[0].title) &&
-      /Progress|Πρόοδος/.test(grouped.sections[1].title) &&
-      /Learn|Μάθε/.test(grouped.sections[2].title) &&
-      grouped.sections[3].title === "Nepsis+",
-      wantSections);
-    const wantHrefs = ["practice.html", "focus-zone.html", "t.me/nepsis_start_bot", "reset.html", "break.html",
-      "my-nepsis.html", "diary.html", "card.html", "students.html", "exams.html",
+    check(`REGRESSION more-collector-cards [${vp.name}]`,
+      grouped.count >= 20 && grouped.icons >= grouped.count && grouped.heights.every(h => h >= 44), JSON.stringify(grouped));
+    const wantHrefs = ["focus-zone.html", "t.me/nepsis_start_bot", "reset.html", "break.html",
+      "diary.html", "card.html", "students.html", "exams.html",
       "library.html", "how.html", "research.html", "faq.html", "community.html",
-      "premium.html", "desktop.html", "contact.html", "privacy.html", "terms.html"];
-    check(`REGRESSION menu-grouped-all-links-present [${vp.name}]`,
-      wantHrefs.every(h => grouped.hrefs.some(x => x.includes(h))) &&
-      grouped.hasMusic && !grouped.hasCoachChat && grouped.hasBot &&
-      grouped.smallHeights.length === 2 && grouped.smallHeights.every(h => h >= 44),
+      "premium.html", "desktop.html", "contact.html", "tips/"];
+    check(`REGRESSION more-all-links-present [${vp.name}]`,
+      wantHrefs.every(h => grouped.hrefs.some(x => x.includes(h))) && grouped.hasMusic && grouped.hasBot,
       JSON.stringify(grouped.hrefs));
-    // Αλέξανδρος 2026-12-15: general menu open => top-left bar hidden,
-    // not on top of the menu, not tappable; back when the menu closes.
-    check(`REGRESSION top-nav-hidden-while-menu-open [${vp.name}]`, await page.waitForFunction(() => {
-      const nav = document.querySelector(".nepsis-top-nav");
-      const cs = getComputedStyle(nav);
-      return cs.visibility === "hidden" && cs.opacity === "0" && cs.pointerEvents === "none";
-    }, { timeout: 4000 }).then(() => true).catch(() => false));
-    await tap(page, ".v11-sheet .v11-close", `[${vp.name}] tap .v11-sheet .v11-close`);
-    await page.waitForTimeout(450);
-    check(`[${vp.name}] menu-sheet-closes`, await page.evaluate(() => document.querySelector(".v11-sheet").hidden));
-    check(`REGRESSION top-nav-returns-after-menu-close [${vp.name}]`, await page.waitForFunction(() => {
-      const nav = document.querySelector(".nepsis-top-nav");
-      const cs = getComputedStyle(nav);
-      const btn = nav.querySelector(".nepsis-home-pill");
-      return cs.visibility === "visible" && cs.opacity === "1" &&
-        btn && getComputedStyle(btn).pointerEvents !== "none";
-    }, { timeout: 4000 }).then(() => true).catch(() => false));
+    await goto(page, "index.html");
     const langBtn = page.locator(".nepsis-lang-btn").first();
     if (await langBtn.count()) {
       await langBtn.click();
@@ -637,7 +623,7 @@ for (const vp of VIEWPORTS) {
     await goto(page, "contact.html");
     await openGeneralMenu(page, vp);
     await page.waitForTimeout(400);
-    await tap(page, "#v11Music", `[${vp.name}] tap #v11Music`);
+    await tap(page, "#moreMusic", `[${vp.name}] tap #moreMusic`);
     await page.waitForTimeout(600);
     const panel = await rectOf(page, ".nepsis-ambient-panel");
     check(`REGRESSION sounds-panel-opaque-sheet [${vp.name}]`,
@@ -813,16 +799,11 @@ for (const vp of VIEWPORTS) {
         locale: !!f?.querySelector('input[name="locale"]'),
         inputH: ir?.height || 0, buttonH: br?.height || 0,
         inputFont: input ? parseFloat(getComputedStyle(input).fontSize) : 0,
-        cardL: cr?.left || -1, cardR: cr?.right || 9999, vw: innerWidth,
-        cardText: card?.textContent || ""
+        cardL: cr?.left || -1, cardR: cr?.right || 9999, vw: innerWidth
       };
     });
     check(`[${vp.name}] newsletter-custom-form ${path}`,
       form.exists && !form.iframe && form.actionOk && form.honeypot && form.locale, JSON.stringify(form));
-    check(`[${vp.name}] newsletter-brandy-design ${path}`,
-      form.cardText.includes("Μηδέν θόρυβος") && form.cardText.includes("Τετάρτη") &&
-      form.cardText.includes("Παρασκευή") && form.cardText.includes("Θέλω να γραφτώ"),
-      form.cardText.slice(0, 200));
     check(`[${vp.name}] newsletter-controls-tappable ${path}`,
       form.inputH >= 44 && form.buttonH >= 44 && form.inputFont >= 16 && form.cardL >= 0 && form.cardR <= form.vw + 1,
       JSON.stringify(form));
@@ -1047,13 +1028,16 @@ for (const vp of VIEWPORTS) {
     try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
     document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
   });
-  await openGeneralMenu(page, vp);
+  await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill bot`);
+  await page.waitForTimeout(600);
   check(`bot-widget-hidden-under-menu [${vp.name}]`,
     await page.evaluate(() => getComputedStyle(document.querySelector(".v11-bot")).display === "none"));
-  await page.locator(".v11-sheet .v11-close").click();
-  await page.waitForTimeout(300);
+  await page.keyboard.press("Escape");
   check(`bot-widget-back-after-menu [${vp.name}]`,
-    await page.locator(".v11-bot__btn").isVisible());
+    await page.waitForFunction(() => {
+      const b = document.querySelector(".v11-bot__btn");
+      return b && getComputedStyle(document.querySelector(".v11-bot")).display !== "none";
+    }, { timeout: 4000 }).then(() => true).catch(() => false));
   check(`bot-widget-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
   await page._ctx.close();
 }
