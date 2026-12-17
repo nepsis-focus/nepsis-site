@@ -319,3 +319,103 @@ html body footer :is(.logo, .wordmark) :is(.dot, .wordmark__mark) {
     flex-basis: 32px !important;
   }
 }
+
+/* ---------- Microinteractions (2026-12-17, saved-collection 1/5) ----------
+   Spring press on primary start/confirm buttons, sliding tab indicator,
+   count-up numbers, dialogs opening from the tapped card, undo toast.
+   All transitions (not keyframe queues) so every motion is interruptible
+   and retargets from its current value. Tokens only, Nepsis palette. */
+
+/* 1. Spring press: press in fast, release with a small overshoot. */
+html body :is(.btn-primary, .primary, .tool-button, .button--primary,
+    .cm-btn--accent, .fr-button--primary, .wh-btn:not(.wh-btn--ghost),
+    .coach-btn:not(.coach-btn-secondary), .cc-send, .flow-main-btn,
+    #stageGrid .stage .start, [data-start]) {
+  transition: transform var(--ds-duration-spring) var(--ds-ease-spring),
+    box-shadow var(--ds-duration-fast) var(--ds-ease),
+    background-color var(--ds-duration-fast) var(--ds-ease),
+    filter var(--ds-duration-fast) var(--ds-ease),
+    opacity var(--ds-duration-fast) var(--ds-ease);
+}
+html body :is(.btn-primary, .primary, .tool-button, .button--primary,
+    .cm-btn--accent, .fr-button--primary, .wh-btn:not(.wh-btn--ghost),
+    .coach-btn:not(.coach-btn-secondary), .cc-send, .flow-main-btn,
+    #stageGrid .stage .start, [data-start]):not(:disabled):active {
+  transform: translateY(1px) scale(.955);
+}
+
+/* 2. Sliding tab indicator (library filters, stages-flow chips).
+   Position and width travel together; the active item's own background
+   goes transparent so exactly one pill is visible, even mid-slide. */
+.np-sliding { position: relative; isolation: isolate; }
+.np-tab-indicator {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(135deg, var(--ds-bronze), var(--ds-brandy));
+  box-shadow: var(--ds-shadow-md);
+  opacity: 0; pointer-events: none; will-change: transform, width;
+  transition: transform var(--ds-duration-spring) var(--ds-ease-spring),
+    width var(--ds-duration-spring) var(--ds-ease-spring),
+    height var(--ds-duration-spring) var(--ds-ease-spring),
+    opacity var(--ds-duration-fast) var(--ds-ease);
+}
+.np-tab-indicator.is-visible { opacity: 1; }
+.np-tab-indicator.no-transition { transition: none; }
+.np-sliding > :is(.filter, .pill) { position: relative; z-index: 1; }
+html body .np-sliding > :is(.filter.active, .pill.active) {
+  background: transparent; border-color: transparent; color: #fff;
+  box-shadow: none;
+}
+
+/* 3. Count-up figures: tabular so digits never jitter the layout. */
+.np-count { font-variant-numeric: tabular-nums; }
+
+/* 4. Dialog opens from the tapped card/button (origin set in JS). */
+html body dialog.nepsis-dialog.np-open-from[open] {
+  animation: np-open-from var(--ds-duration-spring) var(--ds-ease-spring) both;
+}
+@keyframes np-open-from {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 7. Animated undo toast, clear of the bottom pill. */
+html body .np-undo-toast {
+  position: fixed; left: 50%; z-index: 96;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: var(--ds-space-4);
+  max-width: calc(100vw - 32px); padding: 10px 10px 10px 18px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-brandy-900); color: var(--ds-caramel-50);
+  box-shadow: var(--ds-shadow-lg); font-weight: 700; overflow: hidden;
+  opacity: 0; transform: translate(-50%, 16px) scale(.96);
+  transition: opacity var(--ds-duration-base) var(--ds-ease),
+    transform var(--ds-duration-spring) var(--ds-ease-spring);
+}
+.np-undo-toast.is-in { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.np-undo-btn {
+  min-height: 44px; padding: 0 18px; border: 0; cursor: pointer;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-caramel); color: var(--ds-brandy-900);
+  font: inherit; font-weight: 900;
+}
+.np-undo-bar {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: var(--ds-caramel); transform-origin: left;
+  animation: np-undo-countdown 6s linear forwards;
+}
+@keyframes np-undo-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.btn-primary, .primary, .tool-button, .button--primary,
+      .cm-btn--accent, .fr-button--primary, .wh-btn:not(.wh-btn--ghost),
+      .coach-btn:not(.coach-btn-secondary), .cc-send, .flow-main-btn,
+      #stageGrid .stage .start, [data-start]) { transition: none; }
+  html body :is(.btn-primary, .primary, .tool-button, .button--primary,
+      .cm-btn--accent, .fr-button--primary, .wh-btn:not(.wh-btn--ghost),
+      .coach-btn:not(.coach-btn-secondary), .cc-send, .flow-main-btn,
+      #stageGrid .stage .start, [data-start]):active { transform: none; }
+  .np-tab-indicator, .np-undo-toast { transition: none; }
+  html body dialog.nepsis-dialog.np-open-from[open] { animation: none; }
+  .np-undo-bar { animation: none; }
+}

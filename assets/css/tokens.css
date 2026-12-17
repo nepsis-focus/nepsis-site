@@ -64,6 +64,10 @@
   --ds-duration-base: 280ms;
   --ds-duration-slow: 450ms;
   --ds-ease: cubic-bezier(.22, 1, .36, 1);
+  /* Spring press/indicator: slight overshoot, settles like a native control */
+  --ds-ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --ds-duration-spring: 340ms;
+  --ds-duration-count: 900ms;
 
   /* shadcn/ui semantic aliases (same values, shadcn names) */
   --background: var(--ds-canvas);
@@ -96,5 +100,7 @@ body {
     --ds-duration-fast: 0ms;
     --ds-duration-base: 0ms;
     --ds-duration-slow: 0ms;
+    --ds-duration-spring: 0ms;
+    --ds-duration-count: 0ms;
   }
 }

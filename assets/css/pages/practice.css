@@ -1853,3 +1853,11 @@ body.practice-page #stages .stage-note,
 body.practice-page #stages #windowsTimer{display:none!important}
 body.practice-page .v11-bot__bubble,body.practice-page .v11-bot__close{display:none!important}
 body.practice-page #stages > .wrap > #customStage{grid-column:1/-1}
+
+/* Στάδια flow: slide direction follows navigation (forward = from the
+   right, back = from the left). data-dir is set in custom-stage.js. */
+.flow-step[data-dir="forward"]{animation:flowInForward .38s cubic-bezier(.22,1,.36,1)}
+.flow-step[data-dir="back"]{animation:flowInBack .38s cubic-bezier(.22,1,.36,1)}
+@keyframes flowInForward{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes flowInBack{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.flow-step[data-dir]{animation:none}}
