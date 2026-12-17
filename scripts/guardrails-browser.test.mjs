@@ -1205,6 +1205,62 @@ for (const vp of VIEWPORTS) {
   await focus._ctx.close();
 }
 
+/* ---------- Square-frame fix 2026-12-17 23:43 (Alexandros) ----------
+   No rectangular frame hugging a pill anywhere (wh-note regression),
+   signed-in badge never overlaps the header on phones. */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  for (const p of PAGES) {
+    await goto(page, p);
+    const hits = await page.evaluate(() => {
+      const out = [];
+      const rad = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+      document.querySelectorAll("body *").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width < 40 || r.height < 18 || r.height > 140) return;
+        const s = getComputedStyle(el);
+        const bordered = (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none") ||
+          (s.boxShadow && s.boxShadow !== "none");
+        if (!bordered || rad(el) > 8) return;
+        const kids = [...el.children].filter((k) => {
+          const kr = k.getBoundingClientRect();
+          return kr.width > 30 && kr.height > 14;
+        });
+        if (!kids.length || kids.length > 3) return;
+        const k = kids.sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
+        const kr = k.getBoundingClientRect();
+        if (rad(k) < Math.min(kr.height / 2 - 2, 16)) return;
+        if (kr.width < r.width * 0.55 || kr.height < r.height * 0.5) return;
+        out.push(el.tagName.toLowerCase() + "." + String(el.className).split(" ").join("."));
+      });
+      return out;
+    });
+    check(`no-square-frame-around-pill ${p} [${vp.name}]`, hits.length === 0, hits.join(","));
+  }
+  await page._ctx.close();
+}
+{
+  const page = await newPage(VIEWPORTS[0], "el");
+  await goto(page, "index.html");
+  const badge = await page.evaluate(() => {
+    const btn = document.getElementById("accountBtn") || document.getElementById("accBtn");
+    if (!btn) return { missing: true };
+    btn.dataset.nepsisSignedIn = "true";
+    const b = document.createElement("span");
+    b.id = "nepsis-auth-state";
+    b.className = "nepsis-auth-state";
+    b.innerHTML = '<span class="nepsis-auth-state-mark">✓</span><span class="nepsis-auth-state-label">Συνδεδεμένος</span>';
+    btn.insertAdjacentElement("afterend", b);
+    const st = document.createElement("style");
+    st.textContent = ".nepsis-auth-state{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px}";
+    document.head.appendChild(st);
+    const r = b.getBoundingClientRect();
+    return { display: getComputedStyle(b).display, w: r.width, h: r.height };
+  });
+  check("auth-badge-hidden-mobile", badge.display === "none" && badge.w === 0, JSON.stringify(badge));
+  await page._ctx.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);

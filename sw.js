@@ -1,7 +1,7 @@
-/* Nepsis v151: brandy screenshot fix (πλαίσια, header, γράμματα) */
+/* Nepsis v152: square-frame fix (τετράγωνα γύρω από pills, badge overlap) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v151';
+const CACHE_VERSION = 'nepsis-v152';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
