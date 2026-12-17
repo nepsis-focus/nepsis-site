@@ -461,7 +461,7 @@
         ".acc-modal.open,.drawer.open,.nepsis-lang-sheet.open," +
         ".nepsis-dialog[open],.np-install-prompt.is-visible," +
         ".cc-panel:not([hidden]),#nepsisAmbientPanel:not([hidden])," +
-        "#fzZen:not([hidden])");
+        "#fzZen:not([hidden]),#customSessionOverlay:not([hidden])");
   }
   var botBubbleTimer = null;
   function botHideBubble() {
@@ -515,7 +515,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v138";
+    build.textContent = "Nepsis v139";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -858,4 +858,27 @@
       if (firstChoice) firstChoice.focus();
     });
   });
+})();
+
+/* Retention cue (Αλέξανδρος 2026-12-17): if yesterday's session booked a
+   tomorrow 10', the home page greets the return with that one next step.
+   No streak, no guilt if the day passed — the plan simply stays open. */
+(function () {
+  try {
+    var raw = localStorage.getItem("nepsis-tomorrow-plan");
+    if (!raw) return;
+    var plan = JSON.parse(raw);
+    var lead = document.querySelector(".wh-lead");
+    var cta = document.querySelector(".wh-cta .wh-btn span");
+    if (!lead || !cta || !plan.date) return;
+    var now = new Date();
+    var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    var en = document.documentElement.lang === "en";
+    if (plan.date <= today) {
+      lead.textContent = en ? "Your 10 minutes are waiting. One first step." : "Τα 10′ σου σε περιμένουν. Ένα πρώτο βήμα.";
+      cta.textContent = en ? "Start my 10 minutes" : "Ξεκίνα τα 10′ σου";
+    } else {
+      lead.textContent = en ? "Tomorrow after coffee: 10 minutes. Today, whatever you like." : "Αύριο μετά τον καφέ: 10′. Σήμερα, ό,τι θες.";
+    }
+  } catch (e) {}
 })();

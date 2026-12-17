@@ -43,7 +43,7 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v138");
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v139");
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
@@ -101,16 +101,25 @@ try {
   // One timer design (2026-12-16): intention is typed in the dial builder,
   // then the custom session starts with it on the timer card.
   await page.goto(base + "/practice.html#customStage", { waitUntil: "domcontentloaded" });
+  await page.locator("#flowReadyYes").click();
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
+  await page.locator("#flowToRatio").click();
+  await page.locator("#flowToConfirm").click();
   const builderLabel = page.locator(".custom-intention-field span");
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
   assert.equal((await builderLabel.textContent()).trim(), "What is the ONE thing you will do now?", "intention label should localize to English");
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="el"]').click()]);
+  await page.locator("#flowReadyYes").click();
+  await page.locator("#flowToRatio").click();
+  await page.locator("#flowToConfirm").click();
   assert.equal(await page.locator("#customIntention").isVisible(), true, "intention field should appear before the timer starts");
   assert.equal((await builderLabel.textContent()).trim(), "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;", "intention label should localize to Greek");
   await page.evaluate(() => {
     const m = document.getElementById("customMinutes");
-    m.value = "5"; m.dispatchEvent(new Event("input", { bubbles: true }));
+    m.value = "15"; m.dispatchEvent(new Event("input", { bubbles: true }));
+    const b = document.getElementById("flowBlockMinutes"), r = document.getElementById("flowBreakMinutes");
+    b.value = "5"; b.dispatchEvent(new Event("input", { bubbles: true }));
+    r.value = "1"; r.dispatchEvent(new Event("input", { bubbles: true }));
   });
   await page.locator("#customIntention").fill(intention);
   await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.locator("#customStart").click()]);
