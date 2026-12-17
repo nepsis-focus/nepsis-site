@@ -26,6 +26,9 @@ try {
   page.on("pageerror", error => errors.push(error.message));
 
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
+  // Stages flow screen 1: ready? Screen 2 holds the one dial.
+  await page.locator("#flowReadyYes").waitFor({ state: "visible", timeout: 15000 });
+  await page.locator("#flowReadyYes").click();
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
   // Keep analytics opt-in: dismiss the consent panel using the privacy-preserving choice.
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
@@ -57,11 +60,15 @@ try {
   await page.locator('[data-free-minutes="180"]').click();
   const freeNote = await page.locator("#freePlanNote").textContent();
   assert.ok(freeNote && freeNote.trim().length > 10, "free-time plan note should appear: " + freeNote);
+  await page.locator("#flowToRatio").click();
+  await page.locator('[data-custom-pattern="30"]').click();
+  await page.locator("#flowToConfirm").click();
   const planText = await page.locator("#customPlanPreview").textContent();
   assert.ok(planText && planText.trim().length > 5, "plan preview should list stages/breaks: " + planText);
 
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  await page.locator("#flowReadyYes").click();
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#stageGrid .stage:visible").count(), 0, "preset cards stay hidden in English too");
 

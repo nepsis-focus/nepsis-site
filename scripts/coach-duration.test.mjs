@@ -35,9 +35,11 @@ test("the alternative pattern uses 50-minute focus blocks and 10-minute breaks",
 });
 
 test("the Practice UI exposes the custom stage with the requested defaults", () => {
-  assert.match(practiceHtml,/id="customMinutes" type="hidden" value="40"/);
-  assert.match(practiceHtml,/data-custom-pattern="25"/);
-  assert.match(practiceHtml,/data-custom-pattern="50"/);
+  assert.match(practiceHtml,/id="customMinutes" type="hidden" value="240"/);
+  assert.match(practiceHtml,/data-custom-pattern="30" data-custom-break="5"/);
+  assert.match(practiceHtml,/data-custom-pattern="60" data-custom-break="20"/);
+  assert.match(practiceHtml,/id="flowReadyYes"/);
+  assert.match(practiceHtml,/id="flowBlockMinutes"/);
   assert.match(practiceHtml,/id="customPlanPreview"/);
   assert.match(practiceHtml,/id="customStart"/);
   assert.match(customJs,/querySelectorAll\("\.lang button"\)/);
@@ -66,4 +68,22 @@ test("free time suggests about two thirds study with breaks", () => {
   assert.deepEqual(plan.blocks.map(b=>b.focusMinutes), [50,50,20]);
   assert.equal(core.planFromFreeTime(60,25,5).focusMinutes, 40);
   assert.throws(()=>core.planFromFreeTime(10,25,5),/invalid_free_minutes/);
+});
+
+test("stages flow plan fits inside free time with the user's own ratio", () => {
+  const plan = core.planWithinFreeTime(240, 60, 20);
+  assert.equal(plan.focusMinutes, 180);
+  assert.equal(plan.breakMinutes, 40);
+  assert.equal(plan.elapsedMinutes, 220);
+  assert.equal(plan.leftoverMinutes, 20);
+  assert.deepEqual(plan.blocks.map(b => b.focusMinutes), [60, 60, 60]);
+  const half = core.planWithinFreeTime(240, 30, 5);
+  assert.equal(half.focusMinutes, 210);
+  assert.equal(half.elapsedMinutes, 240);
+  assert.equal(core.planWithinFreeTime(40, 60, 20).focusMinutes, 40);
+  assert.throws(() => core.planWithinFreeTime(240, 3, 20), /invalid_break_pattern/);
+  assert.deepEqual(core.buildBlocks(90, 45, 15), [
+    { focusMinutes: 45, breakAfterMinutes: 15 },
+    { focusMinutes: 45, breakAfterMinutes: 0 }
+  ]);
 });

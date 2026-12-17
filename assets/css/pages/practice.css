@@ -1739,3 +1739,117 @@ body.practice-page #stageGrid .stage.is-selected .top .dot2{display:none}
   body.practice-page .custom-stage-builder{padding:20px 16px}
   body.practice-page #customStart{width:100%}
 }
+
+/* Stages flow 3 screens (Αλέξανδρος 2026-12-16): ready -> free time ->
+   own ratio -> plan confirmation. Simple, premium, one dial design. */
+body.practice-page .stages-flow{width:min(100%,640px)}
+.flow-progress{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.flow-dot{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:800;font-size:.86rem}
+.flow-dot i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--border);font-style:normal;font-weight:900}
+.flow-dot em{font-style:normal}
+.flow-dot.is-active{color:var(--practice-accent-ink,#994019)}
+.flow-dot.is-active i{background:linear-gradient(135deg,#FBBA72,#CA5310);border-color:#CA5310;color:#fff;box-shadow:0 8px 18px -8px rgba(202,83,16,.8)}
+.flow-dot.is-done i{background:#CA5310;border-color:#CA5310;color:#fff}
+.flow-line{width:34px;height:3px;border-radius:99px;background:linear-gradient(90deg,#FBBA72,#CA5310);opacity:.45}
+.flow-step{display:grid;gap:14px;justify-items:center;text-align:center;animation:flowIn .38s cubic-bezier(.22,1,.36,1)}
+.flow-step[hidden]{display:none}
+@keyframes flowIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.flow-step{animation:none}}
+.flow-art{width:104px;height:104px;display:grid;place-items:center;border-radius:32px;background:radial-gradient(circle at 30% 20%,#fff7ec,#ffe3c2 70%);border:1px solid rgba(202,83,16,.25);box-shadow:0 18px 34px -20px rgba(143,37,12,.55)}
+.flow-art svg{width:84px;height:84px}
+.flow-step h3{margin:0;max-width:22ch}
+.flow-sub{margin:0;color:var(--muted);font-weight:700;line-height:1.55;max-width:42ch}
+.flow-main-btn{width:min(100%,340px);min-height:54px;justify-content:center;border-radius:var(--ds-radius-pill);font-size:1.05rem;font-weight:900}
+.flow-ghost-btn{min-height:48px;border-radius:var(--ds-radius-pill);font-weight:800}
+.flow-note{margin:0;min-height:1.2em;font-weight:800;color:var(--practice-accent-ink,#994019)}
+.flow-note:empty{display:none}
+.flow-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%}
+.flow-nav .flow-main-btn{width:auto;flex:1;max-width:340px}
+.flow-nav--center{justify-content:center;flex-wrap:wrap}
+.flow-back{min-height:48px;border-radius:var(--ds-radius-pill);font-weight:800}
+body.practice-page .stages-flow .free-time-box{width:100%}
+body.practice-page .stages-flow #flowDialSlot{display:grid;justify-items:center;width:100%}
+.flow-ratio-custom{display:flex;align-items:end;justify-content:center;gap:14px;flex-wrap:wrap}
+.flow-ratio-custom label{display:grid;gap:7px;font-weight:900;color:var(--practice-accent-ink,#994019)}
+.flow-ratio-input{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--border);border-radius:var(--ds-radius-control);padding:6px 12px}
+.flow-ratio-input input{width:64px;min-height:44px;border:0;background:transparent;font:inherit;font-size:1.25rem;font-weight:900;text-align:center;color:var(--fg)}
+.flow-ratio-input em{font-style:normal;font-weight:900;color:var(--muted)}
+.flow-ratio-slash{font-size:1.6rem;font-weight:900;color:var(--muted);padding-bottom:12px}
+.flow-ratio-bar{display:flex;width:min(100%,420px);height:16px;border-radius:99px;overflow:hidden;border:1px solid rgba(202,83,16,.3);background:#fff}
+.flow-ratio-bar span{transition:width .35s cubic-bezier(.22,1,.36,1)}
+#flowRatioStudy{background:linear-gradient(90deg,#FBBA72,#CA5310)}
+#flowRatioBreak{background:repeating-linear-gradient(45deg,#fff3e2 0 8px,#ffe0bd 8px 16px)}
+.flow-summary{margin:0;font-weight:900;line-height:1.6;color:var(--practice-accent-ink,#994019);max-width:46ch}
+body.practice-page .stages-flow .custom-stage-plan{width:100%}
+body.practice-page .stages-flow .custom-intention-field{width:100%;text-align:left}
+@media (max-width:767px){
+  .flow-art{width:92px;height:92px;border-radius:28px}
+  .flow-art svg{width:74px;height:74px}
+  .flow-dot em{display:none}
+  .flow-line{width:22px}
+  .flow-nav{gap:8px}
+  .flow-nav .flow-main-btn{max-width:none}
+}
+@media (min-width:768px){
+  body.practice-page .stages-flow{padding:36px 44px}
+  .flow-step{gap:16px}
+}
+@media (max-width:767px){
+  .flow-step[data-flow-step="2"] .flow-art{width:64px;height:64px;border-radius:20px}
+  .flow-step[data-flow-step="2"] .flow-art svg{width:52px;height:52px}
+  body.practice-page .stages-flow #flowDialSlot{height:302px}
+  body.practice-page .stages-flow #customDial{transform:scale(.74);transform-origin:top center}
+}
+
+/* Premium-simple upgrade (Αλέξανδρος 2026-12-17): simple to use,
+   rich to look at. Depth, distinct art per step, tactile controls. */
+body.practice-page .stages-flow{position:relative;isolation:isolate;overflow:hidden;border-radius:36px;border:1px solid rgba(202,83,16,.28);background:radial-gradient(520px 300px at 12% -8%,rgba(251,186,114,.55),transparent 62%),radial-gradient(460px 280px at 96% 8%,rgba(202,83,16,.22),transparent 60%),linear-gradient(160deg,#fffaf2,#fff3e2 58%,#ffe8cf);box-shadow:0 34px 70px -34px rgba(143,37,12,.55),inset 0 1px 0 rgba(255,255,255,.95)}
+body.practice-page .stages-flow::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 88%,rgba(251,186,114,.35),transparent 34%);pointer-events:none}
+.flow-progress{justify-self:center;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid rgba(202,83,16,.18);box-shadow:0 12px 28px -18px rgba(143,37,12,.6);backdrop-filter:blur(8px)}
+.flow-dot i{transition:transform .28s cubic-bezier(.22,1,.36,1),background .28s,color .28s}
+.flow-dot.is-active i{transform:scale(1.14)}
+.flow-art{position:relative;width:118px;height:118px;border-radius:38px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,227,194,.9));box-shadow:0 26px 44px -24px rgba(143,37,12,.65),inset 0 1px 0 #fff,inset 0 -14px 28px rgba(251,186,114,.35);animation:flowFloat 5s ease-in-out infinite}
+.flow-art::after{content:"";position:absolute;inset:9px;border-radius:30px;border:1.5px dashed rgba(202,83,16,.28);pointer-events:none}
+.flow-art svg{width:94px;height:94px;filter:drop-shadow(0 10px 14px rgba(143,37,12,.22))}
+@keyframes flowFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-6px) rotate(.4deg)}}
+.flow-step h3{font-size:clamp(1.7rem,5vw,2.35rem);line-height:1.08;letter-spacing:-.035em;color:#5c1d08}
+.flow-main-btn{position:relative;overflow:hidden;min-height:58px;background:linear-gradient(135deg,#FBBA72,#CA5310 55%,#8F250C);border:0;color:#fff;box-shadow:0 18px 34px -16px rgba(143,37,12,.75),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s}
+.flow-main-btn:hover{transform:translateY(-2px);box-shadow:0 24px 40px -18px rgba(143,37,12,.8),inset 0 1px 0 rgba(255,255,255,.55)}
+.flow-main-btn:active{transform:scale(.98)}
+.flow-ghost-btn,.flow-back{background:rgba(255,255,255,.78);border:1px solid rgba(202,83,16,.24);box-shadow:0 10px 24px -18px rgba(143,37,12,.7)}
+body.practice-page .stages-flow .free-time-chips,body.practice-page .stages-flow .custom-stage-patterns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+body.practice-page .stages-flow .pill{min-height:52px;padding:12px 20px;border-radius:99px;background:rgba(255,255,255,.86);border:1.5px solid rgba(202,83,16,.25);font-weight:900;box-shadow:0 12px 24px -18px rgba(143,37,12,.65);transition:transform .18s,background .18s,color .18s}
+body.practice-page .stages-flow .pill:hover{transform:translateY(-2px)}
+body.practice-page .stages-flow .pill.active{background:linear-gradient(135deg,#FBBA72,#CA5310);color:#fff;border-color:#CA5310;box-shadow:0 16px 30px -16px rgba(143,37,12,.8)}
+body.practice-page .stages-flow #flowDialSlot{padding:8px;border-radius:34px;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(255,227,194,.45) 62%,transparent 72%)}
+.flow-ratio-input{border-radius:20px;border:1.5px solid rgba(202,83,16,.3);box-shadow:0 16px 30px -22px rgba(143,37,12,.75),inset 0 1px 0 #fff;padding:8px 14px}
+.flow-ratio-input:focus-within{outline:3px solid rgba(251,186,114,.75);outline-offset:2px}
+.flow-summary{width:100%;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,227,194,.85));border:1px solid rgba(202,83,16,.24);box-shadow:0 18px 34px -26px rgba(143,37,12,.8)}
+body.practice-page .stages-flow .custom-stage-plan{border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(202,83,16,.18);padding:14px}
+body.practice-page .stages-flow .custom-intention-field input{min-height:54px;border-radius:18px;border:1.5px solid rgba(202,83,16,.28);background:rgba(255,255,255,.92);box-shadow:inset 0 2px 8px rgba(143,37,12,.08)}
+@media (max-width:767px){body.practice-page .stages-flow{border-radius:30px}.flow-art{width:102px;height:102px;border-radius:34px}.flow-art svg{width:82px;height:82px}.flow-step[data-flow-step="2"] .flow-art{width:76px;height:76px;border-radius:26px}.flow-step[data-flow-step="2"] .flow-art svg{width:62px;height:62px}}
+@media (prefers-reduced-motion:reduce){.flow-art{animation:none}.flow-main-btn,body.practice-page .stages-flow .pill{transition:none}}
+
+/* Stages = only the flow (Αλέξανδρος 2026-12-17): everything that used to
+   sit under the flow card confused people — the old 1-2-3-4 first-session
+   guide («Διάλεξε το ΕΝΑ πράγμα / γράψε τι θα κάνεις τώρα»), notifications
+   row, break games card, daily challenge, progress, calendar, quiz,
+   knowledge note, music card, stage note and Windows timer card are off
+   this screen. The functions themselves stay in the site (menu: Πρόοδος,
+   Ημερολόγιο, Διάλειμμα, Μουσική) and the running timer card still
+   appears here while a session runs. The Bot bubble also stays off this
+   page so nothing covers the flow; the small Bot icon remains. */
+body.practice-page #rbFirstSession,
+body.practice-page #stages .notify-row,
+body.practice-page #stages .break-option,
+body.practice-page #stages #challenge,
+body.practice-page #stages #liveFocusCount,
+body.practice-page #stages #progress,
+body.practice-page #stages #calendar,
+body.practice-page #stages #quiz,
+body.practice-page #stages #knowledge,
+body.practice-page #stages .card:has(#musicPicks),
+body.practice-page #stages .stage-note,
+body.practice-page #stages #windowsTimer{display:none!important}
+body.practice-page .v11-bot__bubble,body.practice-page .v11-bot__close{display:none!important}
+body.practice-page #stages > .wrap > #customStage{grid-column:1/-1}

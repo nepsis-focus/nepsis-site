@@ -11,99 +11,133 @@
     const minutes = $("customMinutes"), patternButtons = Array.from(document.querySelectorAll("[data-custom-pattern]"));
     const preview = $("customPlanPreview"), start = $("customStart");
     if (!minutes || !preview || !start) return;
-    let block = 25, rest = 5;
-    const hint = document.createElement("p");
-    hint.id = "customMinutesHint";
-    hint.className = "custom-minutes-hint";
-    hint.setAttribute("role", "status");
-    minutes.parentElement.insertAdjacentElement("afterend", hint);
-    minutes.addEventListener("invalid", event => event.preventDefault());
-    minutes.setCustomValidity("");
-    let clampNote = "";
+    // Stages flow (Αλέξανδρος 2026-12-16): 1 ready? 2 free time (the one
+    // dial sets it) 3 own study/break ratio, then plan confirmation.
+    let block = 60, rest = 20, currentStep = 1;
+    const freeNote = $("freePlanNote"), freeInput = $("freeMinutes");
+    const blockInput = $("flowBlockMinutes"), breakInput = $("flowBreakMinutes");
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
-    function nearestMinutes(value) {
-      if (!Number.isInteger(value)) return 5;
-      return Math.max(5, Math.min(720, value));
-    }
-    function clampMessage(low) {
-      return low
-        ? el("Το ελάχιστο είναι 5 λεπτά.", "Minimum is 5 minutes.")
-        : el("Το μέγιστο είναι 720 λεπτά.", "Maximum is 720 minutes.");
-    }
-    function liveInvalid(typed, raw) {
-      return raw !== "" && (!Number.isInteger(typed) || typed < 5 || typed > 720);
-    }
-    function render() {
-      const raw = minutes.value.trim();
-      const typed = Number(raw);
-      const total = nearestMinutes(Number.isInteger(typed) ? typed : 40);
-      const blocks = core.buildBlocks(total, block, rest);
-      const summary = blocks.map((item) => el(item.focusMinutes + "′ εστίαση", item.focusMinutes + " min focus") +
-        (item.breakAfterMinutes ? " → " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")).join(" · ");
-      preview.textContent = summary;
-      const invalid = liveInvalid(typed, raw);
-      hint.textContent = invalid ? clampMessage(!Number.isInteger(typed) || typed < 5) : clampNote;
-      start.disabled = invalid;
-      start.removeAttribute("title");
-    }
-    function commitMinutes() {
-      const raw = minutes.value.trim();
-      const typed = Number(raw);
-      if (!liveInvalid(typed, raw)) {
-        clampNote = "";
-        render();
-        return typed;
-      }
-      const low = !Number.isInteger(typed) || typed < 5;
-      minutes.value = String(nearestMinutes(Number.isInteger(typed) ? typed : 5));
-      clampNote = clampMessage(low);
-      render();
-      return null;
-    }
-    minutes.addEventListener("input", () => { clampNote = ""; render(); });
-    minutes.addEventListener("blur", commitMinutes);
-    watchLauncherClearance(start);
-    const freeNote = $("freePlanNote");
     function fmt(mins) {
       const h = Math.floor(mins / 60), m = mins % 60;
       if (!h) return el(mins + " λεπτά", mins + " minutes");
       if (!m) return el(h + (h === 1 ? " ώρα" : " ώρες"), h + (h === 1 ? " hour" : " hours"));
       return el(h + "ω " + m + "′", h + "h " + m + "m");
     }
-    function applyFreeTime(free) {
-      let plan;
-      try { plan = core.planFromFreeTime(free, block, rest); } catch (e) {
-        if (freeNote) freeNote.textContent = el("Γράψε από 15 έως 720 λεπτά.", "Enter 15 to 720 minutes.");
-        return;
-      }
-      minutes.value = String(plan.focusMinutes);
-      minutes.dispatchEvent(new Event("input", { bubbles: true }));
+    function freeMinutes() {
+      const typed = Number(minutes.value);
+      return Number.isInteger(typed) ? Math.max(15, Math.min(720, typed)) : 240;
+    }
+    function currentPlan() {
+      try { return core.planWithinFreeTime(freeMinutes(), block, rest); }
+      catch (e) { return null; }
+    }
+    function render() {
+      const plan = currentPlan();
+      const free = freeMinutes();
       document.querySelectorAll("[data-free-minutes]").forEach(b =>
         b.classList.toggle("active", Number(b.dataset.freeMinutes) === free));
-      if (freeNote) freeNote.textContent = el(
-        "Έχεις " + fmt(plan.freeMinutes) + ". Διάβασε " + fmt(plan.focusMinutes) +
-        " με παύσεις, σύνολο " + fmt(plan.elapsedMinutes) + ". Μένει χρόνος για σένα.",
-        "You have " + fmt(plan.freeMinutes) + ". Study " + fmt(plan.focusMinutes) +
-        " with breaks, " + fmt(plan.elapsedMinutes) + " in total. The rest stays yours.");
-      render();
-    }
-    document.querySelectorAll("[data-free-minutes]").forEach(button =>
-      button.addEventListener("click", () => applyFreeTime(Number(button.dataset.freeMinutes))));
-    const freeButton = $("freePlanButton"), freeInput = $("freeMinutes");
-    if (freeButton && freeInput) freeButton.addEventListener("click", () => applyFreeTime(Number(freeInput.value)));
-    patternButtons.forEach(button => button.addEventListener("click", () => {
-      block = Number(button.dataset.customPattern) === 50 ? 50 : 25;
-      rest = block === 50 ? 10 : 5;
+      if (freeInput && document.activeElement !== freeInput) freeInput.value = String(free);
+      if (blockInput && document.activeElement !== blockInput) blockInput.value = String(block);
+      if (breakInput && document.activeElement !== breakInput) breakInput.value = String(rest);
       patternButtons.forEach(item => {
-        const active = item === button;
+        const active = Number(item.dataset.customPattern) === block && Number(item.dataset.customBreak) === rest;
         item.classList.toggle("active", active);
         item.setAttribute("aria-pressed", String(active));
       });
+      const studyBar = $("flowRatioStudy"), breakBar = $("flowRatioBreak");
+      if (studyBar && breakBar) {
+        studyBar.style.width = Math.round(block / (block + rest) * 100) + "%";
+        breakBar.style.width = Math.round(rest / (block + rest) * 100) + "%";
+      }
+      const ratioNote = $("flowRatioNote");
+      if (ratioNote) ratioNote.textContent = el(
+        "Κάθε " + fmt(block) + " διάβασμα, " + fmt(rest) + " ανάσα.",
+        "Every " + fmt(block) + " of study, " + fmt(rest) + " to breathe.");
+      if (!plan) { preview.textContent = ""; start.disabled = true; return; }
+      start.disabled = false;
+      if (freeNote) freeNote.textContent = el(
+        "\u2713 " + fmt(plan.freeMinutes) + " δικά σου. Εμείς το χωρίζουμε.",
+        "\u2713 " + fmt(plan.freeMinutes) + " are yours. We split them for you.");
+      const summary = $("flowPlanSummary");
+      if (summary) summary.textContent = el(
+        "Θα διαβάσεις " + fmt(plan.focusMinutes) + " · θα ξεκουραστείς " + fmt(plan.breakMinutes) +
+        " · Σύνολο " + fmt(plan.elapsedMinutes) +
+        (plan.leftoverMinutes ? " · Μένουν " + fmt(plan.leftoverMinutes) + " δικά σου" : ""),
+        "You’ll study " + fmt(plan.focusMinutes) + " · rest " + fmt(plan.breakMinutes) +
+        " · Total " + fmt(plan.elapsedMinutes) +
+        (plan.leftoverMinutes ? " · " + fmt(plan.leftoverMinutes) + " stays yours" : ""));
+      preview.textContent = plan.blocks.map((item) =>
+        el(item.focusMinutes + "′ διάβασμα", item.focusMinutes + " min study") +
+        (item.breakAfterMinutes ? " → " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")
+      ).join(" · ");
+    }
+    function setFree(free) {
+      const value = Math.max(15, Math.min(720, Math.round(Number(free) || 240)));
+      minutes.value = String(value);
+      minutes.dispatchEvent(new Event("input", { bubbles: true }));
+      render();
+    }
+    // The dial (islands) writes the hidden field: in the flow it sets the
+    // free time on screen 2. Move it into its slot when it appears.
+    minutes.addEventListener("input", render);
+    const dialSlot = $("flowDialSlot");
+    const moveDial = () => {
+      const dial = $("customDial");
+      if (dial && dialSlot && dial.parentElement !== dialSlot) dialSlot.appendChild(dial);
+    };
+    moveDial();
+    new MutationObserver(moveDial).observe(document.body, { childList: true, subtree: true });
+    document.querySelectorAll("[data-free-minutes]").forEach(button =>
+      button.addEventListener("click", () => setFree(Number(button.dataset.freeMinutes))));
+    const freeButton = $("freePlanButton");
+    if (freeButton && freeInput) {
+      freeButton.addEventListener("click", () => setFree(Number(freeInput.value)));
+      freeInput.addEventListener("change", () => setFree(Number(freeInput.value)));
+    }
+    patternButtons.forEach(button => button.addEventListener("click", () => {
+      block = Number(button.dataset.customPattern) || 25;
+      rest = Number(button.dataset.customBreak) || 5;
       render();
     }));
+    const applyCustomRatio = () => {
+      const b = Number(blockInput && blockInput.value), r = Number(breakInput && breakInput.value);
+      if (core.isValidPattern(b, r)) { block = b; rest = r; render(); }
+    };
+    if (blockInput) blockInput.addEventListener("input", applyCustomRatio);
+    if (breakInput) breakInput.addEventListener("input", applyCustomRatio);
+    // Flow navigation: one clear screen at a time, back always available.
+    function showStep(step) {
+      currentStep = step;
+      document.querySelectorAll("[data-flow-step]").forEach(panel => {
+        const active = Number(panel.dataset.flowStep) === step;
+        panel.hidden = !active;
+        panel.classList.toggle("is-active", active);
+      });
+      document.querySelectorAll("[data-flow-dot]").forEach(dot => {
+        const n = Number(dot.dataset.flowDot);
+        dot.classList.toggle("is-active", n === Math.min(step, 3));
+        dot.classList.toggle("is-done", n < Math.min(step, 3) || step === 4);
+      });
+      const builder = $("customStage");
+      if (builder) builder.scrollIntoView({ behavior: "smooth", block: "start" });
+      render();
+    }
+    const readyYes = $("flowReadyYes"), readyNotYet = $("flowReadyNotYet");
+    if (readyYes) readyYes.addEventListener("click", () => showStep(2));
+    if (readyNotYet) readyNotYet.addEventListener("click", () => {
+      const note = $("flowReadyNote");
+      if (note) note.textContent = el("Εντάξει. Όταν γυρίσεις, ξεκινάμε από εδώ.", "OK. When you come back, we start right here.");
+    });
+    const toRatio = $("flowToRatio"), toConfirm = $("flowToConfirm");
+    if (toRatio) toRatio.addEventListener("click", () => showStep(3));
+    if (toConfirm) toConfirm.addEventListener("click", () => showStep(4));
+    document.querySelectorAll("[data-flow-back]").forEach(button =>
+      button.addEventListener("click", () => showStep(Number(button.dataset.flowBack))));
+    watchLauncherClearance(start);
     start.addEventListener("click", () => {
-      const total = commitMinutes();
-      if (total == null) return;
+      const plan = currentPlan();
+      if (!plan) return;
+      const total = plan.focusMinutes;
       const intention = $("customIntention");
       try {
         const text = intention ? intention.value.trim().slice(0, 200) : "";
@@ -155,7 +189,7 @@
     const remaining = Number(params.get("customRemaining"));
     const block = Number(params.get("customBlock"));
     const rest = Number(params.get("customBreak"));
-    if (![current, total, remaining, block, rest].every(Number.isInteger) || current < 5 || total < 5 || total > 720 || remaining < 0 || remaining > total || !((block === 25 && rest === 5) || (block === 50 && rest === 10))) return;
+    if (![current, total, remaining, block, rest].every(Number.isInteger) || current < 5 || total < 5 || total > 720 || remaining < 0 || remaining > total || !core.isValidPattern(block, rest)) return;
     let handled = false;
     window.addEventListener("nepsis:session-completed", function (event) {
       if (handled || !event.detail || event.detail.stage !== "custom") return;
@@ -165,7 +199,7 @@
       else showReflection(total);
     });
   }
-  function overlay(title, copy, actionHref, actionText, countdownSeconds) {
+  function overlay(title, copy, actionHref, actionText, countdownSeconds, extra) {
     let panel = $("customSessionOverlay");
     if (!panel) {
       panel = document.createElement("section");
@@ -188,6 +222,27 @@
         countdownSeconds -= 1; count.textContent = formatTime(Math.max(0, countdownSeconds));
         if (countdownSeconds <= 0) { window.clearInterval(tick); window.location.href = actionHref; }
       }, 1000);
+    } else if (extra) {
+      // Retention loop (Αλέξανδρος 2026-12-17): immediate reward first,
+      // then one small tomorrow commitment tied to an existing cue
+      // (after coffee) — implementation intention, no guilt, no streak
+      // pressure. Reflection stays available as the quiet second action.
+      const planBtn = document.createElement("button"); planBtn.type = "button";
+      planBtn.className = "btn btn-primary"; planBtn.id = "tomorrowPlanBtn";
+      planBtn.textContent = extra.buttonText;
+      planBtn.addEventListener("click", () => {
+        try {
+          const d = new Date(); d.setDate(d.getDate() + 1);
+          localStorage.setItem("nepsis-tomorrow-plan", JSON.stringify({
+            date: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), minutes: 10, cue: "after-coffee"
+          }));
+        } catch (e) {}
+        planBtn.disabled = true;
+        planBtn.textContent = extra.doneText;
+        text.textContent = extra.doneCopy;
+      });
+      const link = document.createElement("a"); link.className = "btn btn-ghost"; link.href = actionHref; link.textContent = actionText;
+      card.append(planBtn, link);
     } else {
       const link = document.createElement("a"); link.className = "btn btn-primary"; link.href = actionHref; link.textContent = actionText; card.appendChild(link);
     }
@@ -212,8 +267,8 @@
     currentUrl.searchParams.set("customBreakUntil",String(until));
     try { history.replaceState({}, "", currentUrl.href); } catch (e) {}
     const secondsLeft = Math.max(0, Math.ceil((until - Date.now()) / 1000));
-    overlay(el("Ώρα για μικρή παύση","Time for a short break"),
-      el("Ολοκλήρωσες ένα μπλοκ. Κάνε το διάλειμμά σου και μετά συνέχισε με το επόμενο μέρος.","You finished a focus block. Take your break, then continue with the next part."),
+    overlay(el("Μπλοκ τέλος. Ανάσα.","Block done. Breathe."),
+      el("Το διάλειμμα είναι μέρος του πλάνου, όχι διάλειμμα από το πλάνο.","The break is part of the plan, not a break from the plan."),
       next.href, el("Άνοιξε την επαναφορά","Open reset"), secondsLeft);
     const link = $("customSessionOverlay").querySelector("a.btn-ghost");
     if (link) link.href = reset.href;
@@ -224,9 +279,15 @@
     try { history.replaceState({}, "", currentUrl.href); } catch (e) {}
     const url = new URL("coach.html", window.location.href);
     url.searchParams.set("reflect","1"); url.searchParams.set("minutes",String(total));
-    overlay(el("Η συνεδρία ολοκληρώθηκε","Session complete"),
-      el("Πάρε μια στιγμή να σκεφτείς πώς πήγε.","Take a moment to reflect on how it went."),
-      url.href, el("Απάντησε στον AI Coach","Reflect with AI Coach"), null);
+    overlay(el("Το έκανες.","You did it."),
+      el(total + " λεπτά συγκέντρωσης μπήκαν στη μέρα σου. Αύριο, μετά τον καφέ σου, γύρνα για άλλα 10′ — το ίδιο απλό ξεκίνημα θα σε περιμένει.",
+         total + " minutes of focus are in your day. Tomorrow, after your coffee, come back for 10 more — the same simple start will be waiting."),
+      url.href, el("Πες πώς πήγε","Say how it went"), null, {
+        buttonText: el("Κλείσε το αυριανό 10′","Book tomorrow’s 10 minutes"),
+        doneText: el("✓ Κλεισμένο για αύριο","✓ Booked for tomorrow"),
+        doneCopy: el("Κλεισμένο. Αύριο μετά τον καφέ, 10 λεπτά. Τίποτα άλλο να θυμάσαι.",
+                     "Booked. Tomorrow after coffee, 10 minutes. Nothing else to remember.")
+      });
   }
   initBuilder();
   initRunningSession();

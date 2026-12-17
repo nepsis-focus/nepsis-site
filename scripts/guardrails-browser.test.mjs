@@ -394,6 +394,73 @@ for (const vp of VIEWPORTS) {
       `ring ${Math.round(t.ringH)}px time ${Math.round(t.timeH)}px scrollW ${t.scrollW}/${t.vw}`);
     await page._ctx.close();
   }
+  // Stages flow 3 screens (Αλέξανδρος 2026-12-16): ready -> free time
+  // (one dial) -> own study/break ratio -> plan confirmation -> timer.
+  {
+    const page = await newPage(vp);
+    await goto(page, "practice.html#customStage");
+    await page.locator("#flowReadyYes").scrollIntoViewIfNeeded();
+    const step1 = await page.locator("[data-flow-step='1']").isVisible();
+    await page.locator("#flowReadyYes").click();
+    await page.waitForTimeout(400);
+    const step2 = await page.locator("[data-flow-step='2']").isVisible();
+    const dialVisible = await page.locator("#customDial").isVisible().catch(() => false);
+    await page.locator('[data-free-minutes="240"]').click();
+    await page.locator("#flowToRatio").click();
+    await page.waitForTimeout(400);
+    const step3 = await page.locator("[data-flow-step='3']").isVisible();
+    await page.locator('[data-custom-pattern="60"]').click();
+    await page.locator("#flowToConfirm").click();
+    await page.waitForTimeout(400);
+    const summary = (await page.locator("#flowPlanSummary").textContent()) || "";
+    const plan = (await page.locator("#customPlanPreview").textContent()) || "";
+    const intentionVisible = await page.locator("#customIntention").isVisible();
+    check(`stages-flow-3-screens [${vp.name}]`,
+      step1 && step2 && step3 && dialVisible && intentionVisible &&
+      /60/.test(plan) && /20/.test(plan) && summary.length > 10,
+      JSON.stringify({ step1, step2, step3, dialVisible, intentionVisible, summary, plan }));
+    await page._ctx.close();
+  }
+  // Retention copy + tomorrow plan (Αλέξανδρος 2026-12-17): catchy simple
+  // words, one action per screen, session end rewards first then books a
+  // small tomorrow 10' tied to an existing cue. No guilt, no streak.
+  {
+    const page = await newPage(vp, "el");
+    await goto(page, "practice.html#customStage");
+    const step1Text = await page.locator("[data-flow-step='1']").innerText();
+    await page.locator("#flowReadyYes").click();
+    await page.waitForTimeout(400);
+    const step2Text = await page.locator("[data-flow-step='2']").innerText();
+    check(`retention-copy-stages [${vp.name}]`,
+      /πρώτο βήμα/.test(step1Text) && /δίνεις στον εαυτό σου/.test(step2Text),
+      JSON.stringify({ step1Text: step1Text.slice(0, 120), step2Text: step2Text.slice(0, 120) }));
+    // Stages = only the flow (Αλέξανδρος 2026-12-17): nothing confusing
+    // under the flow card — no 1-2-3-4 guide, quiz, progress, calendar,
+    // music or extra cards; Bot bubble never covers this page.
+    await page.waitForTimeout(3400);
+    const belowFlow = await page.evaluate(() => {
+      const sels = ["#rbFirstSession", "#stages .notify-row", "#stages .break-option",
+        "#stages #challenge", "#stages #progress", "#stages #calendar", "#stages #quiz",
+        "#stages #knowledge", "#stages #windowsTimer", ".v11-bot__bubble"];
+      return sels.filter(s => {
+        const el = document.querySelector(s);
+        return el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().height > 0;
+      });
+    });
+    check(`stages-only-flow [${vp.name}]`, belowFlow.length === 0, JSON.stringify(belowFlow));
+    await goto(page, "practice.html?custom=1&customCompleted=1&customTotal=40");
+    await page.waitForTimeout(600);
+    const overlayText = await page.locator("#customSessionOverlay").innerText().catch(() => "");
+    await page.locator("#tomorrowPlanBtn").click();
+    await page.waitForTimeout(300);
+    const saved = await page.evaluate(() => localStorage.getItem("nepsis-tomorrow-plan"));
+    const btnText = await page.locator("#tomorrowPlanBtn").innerText();
+    check(`retention-tomorrow-plan [${vp.name}]`,
+      /Το έκανες/.test(overlayText) && /αύριο/i.test(overlayText) &&
+      !!saved && /after-coffee/.test(saved) && /Κλεισμένο/.test(btnText),
+      JSON.stringify({ overlayText: overlayText.slice(0, 160), saved, btnText }));
+    await page._ctx.close();
+  }
   // Menu sheet + language selector (home)
   {
     const page = await newPage(vp);
@@ -951,8 +1018,15 @@ for (const vp of VIEWPORTS) {
     bot && bot.href === "https://t.me/nepsis_start_bot" && bot.w >= 44 && bot.h >= 44 &&
     bot.right >= 0 && bot.right <= 24 && bot.bottom >= 0 && bot.bottom <= 24 && bot.bubbleHidden,
     JSON.stringify(bot));
-  // Bubble appears once after ~3s, then closes itself.
-  await page.waitForTimeout(3400);
+  // Bubble appears once after ~3s, then closes itself. Wait for it
+  // (install prompt can hide the widget by design on its own timer).
+  await page.evaluate(() => {
+    try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
+    document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
+  });
+  await page.waitForFunction(
+    () => { const b = document.querySelector(".v11-bot__bubble"); return b && !b.hidden; },
+    { timeout: 9000 }).catch(() => {});
   const bubbleText = await page.locator(".v11-bot__bubble").textContent().catch(() => "");
   check(`bot-widget-bubble-once [${vp.name}]`,
     (await page.locator(".v11-bot__bubble").isVisible()) && /Θες πλάνο για σήμερα;/.test(bubbleText || ""),

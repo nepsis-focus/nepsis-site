@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages/practice.css?v=129">
+<link rel="stylesheet" href="assets/css/pages/practice.css?v=134">
 <link rel="stylesheet" href="assets/css/stage-picker.css">
 <link rel="stylesheet" href="assets/css/pages/reflection.css">
 <link rel="stylesheet" href="assets/css/pages/study-support.css">
@@ -288,8 +288,8 @@ if ("serviceWorker" in navigator) {
     <div class="wrap">
       <div class="head">
         <span class="eyebrow" data-el="Στάδια" data-en="Stages">Στάδια</span>
-        <h2 data-el="Πόσο χρόνο έχεις;" data-en="How much time do you have?">Πόσο χρόνο έχεις;</h2>
-        <p data-el="Ο ελεύθερος χρόνος τον λες εσύ. Εμείς προτείνουμε στάδια και παύσεις που χωράνε μέσα του." data-en="You say how much free time you have. We suggest stages and breaks that fit inside it.">Ο ελεύθερος χρόνος τον λες εσύ. Εμείς προτείνουμε στάδια και παύσεις που χωράνε μέσα του.</p>
+        <h2 data-el="Ξεκίνα να διαβάζεις" data-en="Start studying">Ξεκίνα να διαβάζεις</h2>
+        <p data-el="Τρεις ερωτήσεις. Μετά ξεκινά το χρονόμετρο." data-en="Three questions. Then the timer starts.">Τρεις ερωτήσεις. Μετά ξεκινά το χρονόμετρο.</p>
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
@@ -310,40 +310,85 @@ if ("serviceWorker" in navigator) {
       
       
 
-      <section class="card custom-stage-builder" id="customStage">
-        <span class="eyebrow" data-el="Το χρονόμετρό σου" data-en="Your timer">Το χρονόμετρό σου</span>
-        <h3 data-el="Το δικό μου" data-en="My own">Το δικό μου</h3>
-        <p data-el="Πες τον ελεύθερο χρόνο σου ή γύρνα τον κύκλο. Το πλάνο φτιάχνεται για σένα." data-en="Say your free time or turn the dial. The plan is built for you.">Πες τον ελεύθερο χρόνο σου ή γύρνα τον κύκλο. Το πλάνο φτιάχνεται για σένα.</p>
-        <!-- Only the circular dial sets custom time (Αλέξανδρος 2026-12-15:
-             no second/old timer). Hidden field keeps plan/start logic. -->
-        <input id="customMinutes" type="hidden" value="40">
-        <div class="free-time-box">
-          <span class="eyebrow" data-el="Έχω ελεύθερο χρόνο" data-en="I have free time">Έχω ελεύθερο χρόνο</span>
-          <div class="free-time-chips" role="group" aria-label="Free time">
-            <button type="button" class="pill" data-free-minutes="60" data-el="1 ώρα" data-en="1 hour">1 ώρα</button>
-            <button type="button" class="pill" data-free-minutes="120" data-el="2 ώρες" data-en="2 hours">2 ώρες</button>
-            <button type="button" class="pill" data-free-minutes="180" data-el="3 ώρες" data-en="3 hours">3 ώρες</button>
-            <button type="button" class="pill" data-free-minutes="240" data-el="4 ώρες" data-en="4 hours">4 ώρες</button>
+      <section class="card custom-stage-builder stages-flow" id="customStage">
+        <!-- Stages flow 3 screens (Αλέξανδρος 2026-12-16): 1 ready?
+             2 free time (dial) 3 own study/break ratio, then plan
+             confirmation with intention, then the timer. One dial design. -->
+        <input id="customMinutes" type="hidden" value="240">
+        <div class="flow-progress" aria-hidden="true">
+          <span class="flow-dot is-active" data-flow-dot="1"><i>1</i><em data-el="Έτοιμος" data-en="Ready">Έτοιμος</em></span>
+          <span class="flow-line"></span>
+          <span class="flow-dot" data-flow-dot="2"><i>2</i><em data-el="Χρόνος" data-en="Time">Χρόνος</em></span>
+          <span class="flow-line"></span>
+          <span class="flow-dot" data-flow-dot="3"><i>3</i><em data-el="Ρυθμός" data-en="Rhythm">Ρυθμός</em></span>
+        </div>
+
+        <div class="flow-step is-active" data-flow-step="1">
+          <div class="flow-art flow-art--ready" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none"><path d="M14 70c10-6 22-6 34 2 12-8 24-8 34-2V26c-10-6-22-6-34 2-12-8-24-8-34-2v44Z" fill="#fff7ec" stroke="#BB4D00" stroke-width="3" stroke-linejoin="round"/><path d="M48 28v44" stroke="#CA5310" stroke-width="3" stroke-linecap="round"/><path d="M24 38c6-3 12-3 17 0M24 48c6-3 12-3 17 0M55 38c5-3 11-3 17 0M55 48c5-3 11-3 17 0" stroke="#FBBA72" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="18" r="9" fill="#CA5310"/><path d="M43 18c3-4 7-4 10 0-3 4-7 4-10 0Z" fill="#FBBA72"/><path d="M78 10l1.8 4.2L84 16l-4.2 1.8L78 22l-1.8-4.2L72 16l4.2-1.8L78 10Z" fill="#FBBA72"/></svg>
           </div>
-          <div class="free-time-row">
-            <label for="freeMinutes" data-el="Ή γράψε λεπτά" data-en="Or enter minutes">Ή γράψε λεπτά</label>
-            <input id="freeMinutes" type="number" inputmode="numeric" min="15" max="720" step="5" placeholder="180">
-            <button type="button" id="freePlanButton" class="btn btn-ghost" data-el="Πρότεινε πλάνο" data-en="Suggest a plan">Πρότεινε πλάνο</button>
+          <h3 data-el="Έτοιμος για το πρώτο βήμα;" data-en="Ready for the first step?">Έτοιμος για το πρώτο βήμα;</h3>
+          <p class="flow-sub" data-el="Δεν χρειάζεται όρεξη για όλα. Μόνο να ξεκινήσεις." data-en="You don’t need motivation for everything. Just start.">Δεν χρειάζεται όρεξη για όλα. Μόνο να ξεκινήσεις.</p>
+          <button type="button" id="flowReadyYes" class="btn btn-primary flow-main-btn" data-el="Ξεκινάμε" data-en="Let’s start">Ξεκινάμε</button>
+          <button type="button" id="flowReadyNotYet" class="btn btn-ghost flow-ghost-btn" data-el="Σε λίγο" data-en="In a bit">Σε λίγο</button>
+          <p id="flowReadyNote" class="flow-note" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="flow-step" data-flow-step="2" hidden>
+          <div class="flow-art flow-art--time" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="52" r="31" fill="#fff7ec" stroke="#BB4D00" stroke-width="3"/><path d="M48 52V36M48 52l12 8" stroke="#8F250C" stroke-width="4" stroke-linecap="round"/><path d="M48 21v6M48 77v6M17 52h6M73 52h6" stroke="#FBBA72" stroke-width="4" stroke-linecap="round"/><path d="M35 12h26M48 12v9" stroke="#CA5310" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="52" r="5" fill="#CA5310"/><path d="M79 14l1.6 3.8L84.4 19.4l-3.8 1.6L79 24.8l-1.6-3.8-3.8-1.6 3.8-1.6L79 14Z" fill="#FBBA72"/></svg></div>
+          <h3 data-el="Πόσο χρόνο δίνεις στον εαυτό σου;" data-en="How much time are you giving yourself?">Πόσο χρόνο δίνεις στον εαυτό σου;</h3>
+          <div class="free-time-box">
+            <div class="free-time-chips" role="group" aria-label="Free time">
+              <button type="button" class="pill" data-free-minutes="60" data-el="1 ώρα" data-en="1 hour">1 ώρα</button>
+              <button type="button" class="pill" data-free-minutes="120" data-el="2 ώρες" data-en="2 hours">2 ώρες</button>
+              <button type="button" class="pill" data-free-minutes="180" data-el="3 ώρες" data-en="3 hours">3 ώρες</button>
+              <button type="button" class="pill active" data-free-minutes="240" data-el="4 ώρες" data-en="4 hours">4 ώρες</button>
+            </div>
+            <p id="freePlanNote" class="free-plan-note" role="status" aria-live="polite"></p>
           </div>
-          <p id="freePlanNote" class="free-plan-note" role="status" aria-live="polite"></p>
+          <div id="flowDialSlot"></div>
+          <div class="flow-nav">
+            <button type="button" class="btn btn-ghost flow-back" data-flow-back="1" data-el="← Πίσω" data-en="← Back">← Πίσω</button>
+            <button type="button" id="flowToRatio" class="btn btn-primary flow-main-btn" data-el="Αυτόν έχω →" data-en="That’s my time →">Αυτόν έχω →</button>
+          </div>
         </div>
-        <div class="custom-stage-patterns" role="group" aria-label="Break pattern">
-          <button type="button" class="pill active" data-custom-pattern="25" aria-pressed="true">25′ / 5′</button>
-          <button type="button" class="pill" data-custom-pattern="50" aria-pressed="false">50′ / 10′</button>
+
+        <div class="flow-step" data-flow-step="3" hidden>
+          <div class="flow-art flow-art--rhythm" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><path d="M14 62c8-26 18-38 26-38s10 20 18 20 10-20 24-20" stroke="#CA5310" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="48" r="9" fill="#FBBA72"/><circle cx="48" cy="52" r="12" fill="#CA5310"/><path d="M43 52c3-4 7-4 10 0-3 4-7 4-10 0Z" fill="#fff7ec"/><circle cx="74" cy="38" r="8" fill="#8F250C"/><path d="M18 78h60" stroke="#FBBA72" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/></svg></div>
+          <h3 data-el="Διάλειμμα πριν κουραστείς." data-en="A break before you get tired.">Διάλειμμα πριν κουραστείς.</h3>
+          <p class="flow-sub" data-el="Διάλεξε ρυθμό. Το πλάνο τον κρατάει για σένα." data-en="Pick a rhythm. The plan keeps it for you.">Διάλεξε ρυθμό. Το πλάνο τον κρατάει για σένα.</p>
+          <div class="custom-stage-patterns" role="group" aria-label="Break pattern">
+            <button type="button" class="pill" data-custom-pattern="30" data-custom-break="5" aria-pressed="false">30′ / 5′</button>
+            <button type="button" class="pill active" data-custom-pattern="60" data-custom-break="20" aria-pressed="true">60′ / 20′</button>
+          </div>
+          <div class="flow-ratio-custom">
+            <label><span data-el="Διάβασμα" data-en="Study">Διάβασμα</span><span class="flow-ratio-input"><input id="flowBlockMinutes" type="number" inputmode="numeric" min="5" max="180" step="5" value="60"><em>′</em></span></label>
+            <span class="flow-ratio-slash" aria-hidden="true">/</span>
+            <label><span data-el="Διάλειμμα" data-en="Break">Διάλειμμα</span><span class="flow-ratio-input"><input id="flowBreakMinutes" type="number" inputmode="numeric" min="1" max="60" step="1" value="20"><em>′</em></span></label>
+          </div>
+          <p id="flowRatioNote" class="flow-note" role="status" aria-live="polite"></p>
+          <div class="flow-nav">
+            <button type="button" class="btn btn-ghost flow-back" data-flow-back="2" data-el="← Πίσω" data-en="← Back">← Πίσω</button>
+            <button type="button" id="flowToConfirm" class="btn btn-primary flow-main-btn" data-el="Δες πού πας →" data-en="See where you’re headed →">Δες πού πας →</button>
+          </div>
         </div>
-        <label class="focus-intention-field custom-intention-field" for="customIntention"><span data-el="Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;" data-en="What is the ONE thing you will do now?">Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;</span>
-          <input type="text" id="customIntention" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Προαιρετικά · μία σύντομη πρόθεση" data-placeholder-el="Προαιρετικά · μία σύντομη πρόθεση" data-placeholder-en="Optional · one short intention">
-        </label>
-        <div class="custom-stage-plan">
-          <span class="eyebrow" data-el="Το πλάνο σου" data-en="Your plan">Το πλάνο σου</span>
-          <p id="customPlanPreview" aria-live="polite"></p>
+
+        <div class="flow-step" data-flow-step="4" hidden>
+          <div class="flow-art flow-art--plan" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><rect x="22" y="16" width="52" height="64" rx="14" fill="#fff7ec" stroke="#BB4D00" stroke-width="3"/><path d="M36 38h24M36 50h18" stroke="#FBBA72" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="64" r="15" fill="#CA5310"/><path d="m55 64 5 5 10-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 16c2-6 18-6 20 0" stroke="#8F250C" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3 data-el="Έτοιμο. Μένει μόνο να πατήσεις." data-en="Ready. One tap left.">Έτοιμο. Μένει μόνο να πατήσεις.</h3>
+          <p id="flowPlanSummary" class="flow-summary" aria-live="polite"></p>
+          <div class="custom-stage-plan">
+            <p id="customPlanPreview" aria-live="polite"></p>
+          </div>
+          <label class="focus-intention-field custom-intention-field" for="customIntention"><span data-el="Το ένα πράγμα σου τώρα;" data-en="Your one thing now?">Το ένα πράγμα σου τώρα;</span>
+            <input type="text" id="customIntention" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="π.χ. Κεφάλαιο 3, σελίδα 1" data-placeholder-el="π.χ. Κεφάλαιο 3, σελίδα 1" data-placeholder-en="e.g. Chapter 3, page 1">
+          </label>
+          <button type="button" id="customStart" class="btn btn-primary flow-main-btn" data-el="Ξεκίνα τώρα" data-en="Start now">Ξεκίνα τώρα</button>
+          <div class="flow-nav flow-nav--center">
+            <button type="button" class="btn btn-ghost flow-back" data-flow-back="3" data-el="← Άλλαξε ρυθμό" data-en="← Change rhythm">← Άλλαξε ρυθμό</button>
+            <button type="button" class="btn btn-ghost flow-back" data-flow-back="2" data-el="Άλλαξε χρόνο" data-en="Change time">Άλλαξε χρόνο</button>
+          </div>
         </div>
-        <button type="button" id="customStart" class="btn btn-primary" data-el="Ξεκίνα το δικό μου στάδιο" data-en="Start my own stage">Ξεκίνα το δικό μου στάδιο</button>
       </section>
       <div class="stages" id="stageGrid"></div>
       <div class="break-option">
@@ -555,8 +600,8 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/course-focus.js"></script>
 <script src="assets/js/pages/practice-1.js?v=123"></script>
 <script src="assets/js/voice-intention.js"></script>
-<script src="assets/js/coach-core.js"></script>
-<script src="assets/js/pages/custom-stage.js"></script>
+<script src="assets/js/coach-core.js?v=134"></script>
+<script src="assets/js/pages/custom-stage.js?v=134"></script>
 <script src="assets/js/pages/reflection.js"></script>
 <script src="assets/js/pages/study-support.js"></script>
 <script src="assets/js/pages/coach-timer-bridge.js"></script>
@@ -581,7 +626,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/warm-pages.js" defer></script>
 <script src="assets/js/islands.js?v=27" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/v11.js?v=28" defer></script>
+<script src="assets/js/v11.js?v=30" defer></script>
 <script src="assets/js/newsletter-form.js?v=97" defer></script>
 </body>
 </html>
