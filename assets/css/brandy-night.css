@@ -1,0 +1,139 @@
+/* Nepsis Brandy night (2026-12-17, Alexandros approved preview).
+   Same structure, same functions — only design: more red, less white.
+   Deep brandy scene, bronze/ember zones, caramel only as light/glow,
+   cream only for text and small reading surfaces. Loaded last. */
+:root{
+  --ds-canvas:#2B0D03; --ds-surface:#3D1407; --ds-surface-warm:#4A1A08;
+  --ds-surface-soft:#451708; --ds-ink:#FFF3E2; --ds-ink-warm:#FFE8CF;
+  --ds-muted:#F0C49A; --ds-border:rgba(251,186,114,.28);
+  --ds-caramel-50:#4A1A08; --ds-caramel-100:#571F0A; --ds-caramel-200:#6B2A0E; --ds-caramel-300:#8A3A12;
+  --background:#2B0D03; --foreground:#FFF3E2; --card:#3D1407; --card-foreground:#FFF3E2;
+  --popover:#3D1407; --popover-foreground:#FFF3E2; --secondary:#4A1A08;
+  --secondary-foreground:#FFF3E2; --muted:#451708; --muted-foreground:#F0C49A;
+  --border:rgba(251,186,114,.28); --input:rgba(251,186,114,.35);
+  --v11-paper:#2B0D03; --v11-ink:#FFF3E2; --v11-peach:#571F0A; --v11-sage:#571F0A;
+  --bg:#2B0D03; --fg:#FFF3E2; --ink:#FFF3E2; --muted:#F0C49A; --card:#3D1407;
+  --line:rgba(251,186,114,.28);
+  --np-canvas:#2B0D03; --np-border:rgba(251,186,114,.28);
+}
+html{background:#2B0D03}
+body,body.v11{
+  background:
+    radial-gradient(1100px 620px at 85% -10%, rgba(202,83,16,.55), transparent 62%),
+    radial-gradient(900px 560px at -15% 30%, rgba(143,37,12,.65), transparent 60%),
+    linear-gradient(180deg,#3A1205 0%,#2B0D03 42%,#200A02 100%) !important;
+  color:#FFF3E2 !important;
+}
+body.v11::before{opacity:.5}
+/* text: cream everywhere, caramel for quiet lines */
+body :is(h1,h2,h3,h4,h5,h6){color:#FFF6E9 !important}
+body :is(p,li,td,th,label,figcaption,blockquote){color:#FFE8CF}
+body :is(small,.muted,.note,.wh-note,.wh-lead){color:#F0C49A}
+body a{color:#FBBA72}
+body a:hover{color:#FFD09A}
+/* header / nav: dark glass, no white bar */
+body.v11 header,body.v11 .site-header,body.v11 .coach-header,header.site-header{
+  background:rgba(43,13,3,.82) !important;
+  border-bottom:1px solid rgba(251,186,114,.22) !important;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+body .v11-wordmark,body .wordmark,body .logo{color:#FFF3E2 !important}
+body .nepsis-lang-select,body .home-nav__lang,body .language-switch{
+  background:rgba(87,31,10,.75) !important; color:#FFF3E2 !important;
+  border:1px solid rgba(251,186,114,.35) !important;
+}
+body .nepsis-lang-select select,body select{color:#FFF3E2 !important;background:transparent !important}
+/* hero: brandy scene, huge cream title, caramel outline word */
+body .wh-hero{background:transparent !important}
+body .wh-hero h1{color:#FFF6E9 !important}
+body .wh-hero h1 .out{-webkit-text-stroke:2px #FBBA72;color:transparent !important}
+body .wh-hero h1 em{color:#FBBA72 !important}
+body .wh-eyebrow{
+  background:rgba(87,31,10,.8) !important;color:#FBBA72 !important;
+  border:1px solid rgba(251,186,114,.45) !important;
+}
+body .wh-btn,body .btn-primary,body button[type="submit"],body .cta-btn{
+  background:linear-gradient(120deg,#FBBA72,#CA5310 70%,#BB4D00) !important;
+  color:#2B0D03 !important;border:none !important;
+  box-shadow:0 18px 38px -14px rgba(202,83,16,.75) !important;
+}
+body .wh-btn span,body .wh-btn b{color:#2B0D03 !important}
+body .wh-note{background:rgba(87,31,10,.65) !important;border:1px solid rgba(251,186,114,.3) !important}
+/* cards & surfaces: warm dark, never white boxes */
+body :is(.card,.panel,.sheet,.modal,.drawer,.v11-sheet,.np-card,.info-card,
+  .library-card,.article-card,.premium-card,.plan-card,.stage-card,.quiz-card,
+  .diary-card,.progress-card,.exam-card,.student-card,.community-card,
+  [class*="-card"],[class*="__card"]){
+  background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96)) !important;
+  border:1px solid rgba(251,186,114,.26) !important;
+  color:#FFF3E2 !important;
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.65) !important;
+}
+body :is(section,.section,.wh-promise,.wh-wrap){background:transparent}
+body footer,body .site-footer,body .v11-footer{
+  background:linear-gradient(180deg,rgba(61,20,7,.6),#1C0802) !important;
+  color:#F0C49A !important;border-top:1px solid rgba(251,186,114,.22) !important;
+}
+body footer :is(p,li,a,span,small){color:#F0C49A !important}
+/* chips & secondary buttons */
+body :is(.chip,.tag,.pill,.badge,[class*="chip"]){
+  background:rgba(87,31,10,.85) !important;color:#FFE8CF !important;
+  border:1px solid rgba(251,186,114,.35) !important;
+}
+body button{color:#FFF3E2}
+body :is(.btn,.button,.btn-secondary,.btn-ghost){
+  background:rgba(87,31,10,.85) !important;color:#FFF3E2 !important;
+  border:1px solid rgba(251,186,114,.4) !important;
+}
+/* inputs: small cream reading surface, dark text, readable */
+body :is(input,textarea,select){
+  background:#FFF6E9 !important;color:#2B0D03 !important;
+  border:1px solid rgba(251,186,114,.55) !important;
+}
+body :is(input,textarea)::placeholder{color:#8A5A3A !important}
+/* sheets/modals/drawer text */
+body :is(.v11-sheet,.drawer,.modal,.sheet) :is(h1,h2,h3,p,li,a,span,strong){color:#FFF3E2}
+body .v11-sheet a,body .drawer a{color:#FFE8CF !important}
+/* bot widget stays, warm ring */
+body .nepsis-bot-fab,body [class*="bot-fab"],body [class*="bot-widget"]{
+  box-shadow:0 14px 34px -10px rgba(202,83,16,.8) !important;
+}
+::selection{background:#CA5310;color:#FFF6E9}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* stronger pass: page CSS with !important must not leave dark-on-dark */
+html body.v11 header,html body.v11 .site-header,html body.v11 .coach-header{
+  background:rgba(43,13,3,.88) !important;color:#FFF3E2 !important;
+}
+html body.v11 main :is(h1,h2,h3,h4,h5,h6){color:#FFF6E9 !important}
+html body.v11 main :is(p,li,span,div,strong,small,label,td,th){color:#FFE8CF}
+html body.v11 main :is(.wh-eyebrow,[class*="eyebrow"],[class*="kicker"]){color:#FBBA72 !important}
+html body.home-page .wh-chip{background:rgba(87,31,10,.92) !important;color:#FFE8CF !important;border-color:rgba(251,186,114,.4) !important}
+html body .wh-note{display:inline-block;max-width:fit-content}
+html body.v11 main :is(.wh-btn,.btn-primary) :is(span,b){color:#2B0D03 !important}
+html body.v11 main a[class*="btn"],html body.v11 main button[class*="btn"]{color:#FFF3E2}
+html body.v11 :is(.v11-sheet,.drawer,.modal) :is(h1,h2,h3,p,li,a,span,strong,div){color:#FFF3E2 !important}
+html body.v11 > header.site-header,html body.v11 header.site-header .site-header__inner{
+  background-color:rgba(43,13,3,.92) !important;background-image:none !important;
+}
+html body.v11 main :is(p,li,span,div,strong,small,label,td,th){color:#FFE8CF !important}
+html body.v11 main :is(.wh-btn,.btn-primary) :is(span,b){color:#2B0D03 !important}
+html body.v11 main :is(input,textarea,select){color:#2B0D03 !important}
+html body.v11 main button{color:#FFF3E2 !important}
+html body.v11 main :is(.wh-chip,.chip,.tag){background-color:rgba(87,31,10,.92) !important;color:#FFE8CF !important}
+html body.v11 :is(header,.nepsis-home-nav,.site-header__inner,.top-in,.wrap.top){
+  background-color:rgba(43,13,3,.92) !important;background-image:none !important;
+}
+html body.v11 main button:not(.wh-btn):not([class*="primary"]){
+  background-color:rgba(87,31,10,.92) !important;color:#FFE8CF !important;
+  border:1px solid rgba(251,186,114,.4) !important;
+}
+html body.v11 :is(.wh-hero,[class*="hero"]) p{color:#FFE8CF !important}
+html body.home-page .wh-chip{background-color:rgba(87,31,10,.94) !important}
+html body.v11 :is(.wp-head,.wp-sub,.hero p,.wh-lead){color:#FFE8CF !important}
+html body.v11 .wp-head{background:linear-gradient(150deg,rgba(143,37,12,.92),rgba(61,20,7,.96)) !important;border:1px solid rgba(251,186,114,.3) !important}
+html body.v11 :is(.v11-sheet,.drawer,.modal,.sheet){
+  background-color:#3D1407 !important;background-image:linear-gradient(160deg,#571F0A,#3D1407) !important;
+}
+
+html body.v11 .v11-sticker{background-color:rgba(87,31,10,.94) !important;color:#FFE8CF !important;border:1px solid rgba(251,186,114,.4) !important}

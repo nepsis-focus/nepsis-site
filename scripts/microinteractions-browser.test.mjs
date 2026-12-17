@@ -14,7 +14,7 @@ const check = (name, ok, detail = "") => {
 };
 
 check("spring token in tokens.css", read("assets/css/tokens.css").includes("--ds-ease-spring"));
-check("cache v143", read("sw.js").includes("nepsis-v143"));
+check("cache v144", read("sw.js").includes("nepsis-v144"));
 
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 async function page(vp, reduced = false) {
