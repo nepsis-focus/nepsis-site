@@ -23,6 +23,21 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     console.error("SECRET SCAN RED — remove and rotate the secret before anything else.");
     process.exit(scanCode);
   }
+  /* Pre-publish audit gate (2026-12-17, 3/5): broken links/anchors,
+     alt text, ορθογραφία, meta — πριν τα guardrails, γιατί είναι
+     στατικό και γρήγορο. docs/automations-signup-analytics-audit.md */
+  const audit = fileURLToPath(new URL("./pre-publish-audit.mjs", import.meta.url));
+  const auditCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [audit], {
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (auditCode !== 0) {
+    console.error("PRE-PUBLISH AUDIT RED — broken link/alt/meta, fix until green (AGENTS.md).");
+    process.exit(auditCode);
+  }
   const guardrails = fileURLToPath(new URL("./guardrails-browser.test.mjs", import.meta.url));
   const code = await new Promise(resolve => {
     const child = execFile(process.execPath, [guardrails], {

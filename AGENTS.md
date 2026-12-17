@@ -51,3 +51,16 @@ Discord/community page; white low-contrast footer box; huge empty gap
 above the footer; bottom pill covering social/footer buttons; Menu item
 larger than the rest of the pill. If one fails, the failure message names
 exactly what broke.
+
+## Pre-publish audit + automations (2026-12-17)
+
+Permanent gate inside the 4 checks: `scripts/pre-publish-audit.mjs`
+(broken internal links/anchors, duplicate ids, sitemap targets, img
+alt text incl. JS templates, EL/EN spelling heuristics, title/meta
+description/lang) runs in the watchdog before the guardrails — red
+blocks merge. External links only with `--external` (warnings, never
+red CI from someone else's downtime). Daily numbers:
+`scripts/daily-numbers-diff.mjs` (yesterday vs today + 2-3 actions,
+unavailable is never 0). Signup→Notion flow and its approval steps:
+`docs/automations-signup-analytics-audit.md` — no Brevo/Notion
+setting, subscription or send without Αλέξανδρος' approval.
