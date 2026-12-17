@@ -35,7 +35,7 @@ body.home-page .wh-btn--ghost b { border-color: var(--ink); }
 body.home-page .wh-btn--whop { background: var(--whop); box-shadow: var(--ds-shadow-md); }
 
 /* Type */
-body.home-page .wh-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .74rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+body.home-page .wh-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
 body.home-page .wh-eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--sun); border-radius: 2px; }
 body.home-page .wh-main h1 { font-size: clamp(3rem, 6.4vw, 6rem); line-height: .98; letter-spacing: -.065em; font-weight: 900; margin: 18px 0 22px; color: var(--ink); max-width: none; }
 body.home-page .wh-main h1 em { display: block; font-size: .8em; letter-spacing: -.05em; line-height: 1.05; }
@@ -90,7 +90,7 @@ body.home-page .wh-go { position: absolute; right: 20px; top: 20px; z-index: 1; 
 body.home-page .wh-card:hover .wh-go { transform: rotate(45deg); }
 body.home-page .wh-ill { position: absolute; right: -6px; top: -2px; width: 46%; max-width: 210px; height: auto; transition: transform var(--ds-duration-slow); }
 body.home-page .wh-card:hover .wh-ill { transform: scale(1.06) rotate(3deg); }
-body.home-page .wh-tag { position: relative; align-self: flex-start; margin-bottom: 10px; padding: 4px 11px; border-radius: var(--ds-radius-pill); background: rgba(255, 255, 255, .7); font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+body.home-page .wh-tag { position: relative; align-self: flex-start; margin-bottom: 10px; padding: 4px 11px; border-radius: var(--ds-radius-pill); background: rgba(255, 255, 255, .7); font-size: .75rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
 body.home-page .k1 { grid-column: span 3; background: var(--peach); min-height: 330px; }
 body.home-page .k2 { grid-column: span 3; background: var(--lilac); min-height: 330px; }
 body.home-page .k3 { grid-column: span 2; background: var(--sage); }
@@ -116,7 +116,7 @@ body.home-page .wh-wk { background: rgba(255, 255, 255, .78); border-radius: var
 body.home-page .wh-wk:nth-child(2) { margin-bottom: 22px; } body.home-page .wh-wk:nth-child(3) { margin-bottom: 44px; } body.home-page .wh-wk:nth-child(4) { margin-bottom: 66px; }
 body.home-page .wh-wk svg { width: 72px; height: 72px; }
 body.home-page .wh-wk b { display: block; font-size: 2rem; letter-spacing: -.04em; line-height: 1; }
-body.home-page .wh-wk span { font-size: .72rem; font-weight: 900; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+body.home-page .wh-wk span { font-size: .75rem; font-weight: 900; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
 body.home-page .wh-wk p { font-size: .92rem; color: var(--ds-muted); margin: 6px 0 0; }
 
 /* Community + Nepsis+ */
@@ -167,7 +167,7 @@ body.home-page footer { padding-bottom: calc(36px + var(--wc-end-clearance, 152p
   body.home-page .k3, body.home-page .k4, body.home-page .k5 { grid-column: span 6; min-height: 200px; }
   body.home-page .wh-card { padding-top: 120px; min-height: 240px; }
   body.home-page .wh-ill { width: 38%; max-width: 150px; top: 4px; }
-  body.home-page .wh-chip { font-size: .74rem; padding: 7px 11px; }
+  body.home-page .wh-chip { font-size: .75rem; padding: 7px 11px; }
   body.home-page .wh-wkrow { grid-template-columns: 1fr; }
   body.home-page .wh-marq > div { font-size: 1.2rem; }
   body.home-page .wh-btn { padding: 12px 12px 12px 20px; }
@@ -220,7 +220,7 @@ body.home-page .wh-art .arc { stroke-dasharray: 640; stroke-dashoffset: 640; ani
   body.home-page .wh-cta { margin-top: 8px; gap: 6px; }
   body.home-page .wh-btn { padding: 7px 8px 7px 14px; }
   body.home-page .hero__find { margin-top: 6px; font-size: .8rem; }
-  body.home-page .wh-note { margin-top: 6px; font-size: .72rem; }
+  body.home-page .wh-note { margin-top: 6px; font-size: .75rem; }
 }
 
 

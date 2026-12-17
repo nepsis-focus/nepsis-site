@@ -36,6 +36,22 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     console.error("GUARDRAILS RED — fix until green before anything else (AGENTS.md).");
     process.exit(code);
   }
+  /* Design polish checklist gate (2026-12-17): tinted shadows, svh,
+     12px text floor, meta/OG every page, no-wrap buttons, focus ring,
+     mobile fps. docs/design-polish-checklist.md */
+  const polish = fileURLToPath(new URL("./polish-checklist.test.mjs", import.meta.url));
+  const polishCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [polish], {
+      env: { ...process.env, SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" },
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (polishCode !== 0) {
+    console.error("POLISH CHECKLIST RED — docs/design-polish-checklist.md");
+    process.exit(polishCode);
+  }
 }
 
 const base = (process.env.SITE_URL || "https://nepsis-focus.github.io/nepsis-site/").replace(/\/$/, "");

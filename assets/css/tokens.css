@@ -30,7 +30,10 @@
   --ds-on-accent: #FFFDF8;
   --ds-focus: var(--ds-ember);
   --ds-danger: #B3261E;
-  --ds-gradient: linear-gradient(120deg, var(--ds-caramel), var(--ds-bronze) 55%, var(--ds-brandy));
+  /* Eased gradient: many stops so large surfaces never band (polish checklist) */
+  --ds-gradient: linear-gradient(120deg, var(--ds-caramel) 0%, #F0A35E 22%, #E07F38 42%, var(--ds-bronze) 58%, #A8430D 76%, var(--ds-brandy) 100%);
+  --ds-focus-ring: 0 0 0 3px rgba(187, 77, 0, .45);
+  --ds-text-min: 12px; /* polish checklist: no text below this */
 
   /* One typeface everywhere */
   --ds-font-sans: Nunito, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;

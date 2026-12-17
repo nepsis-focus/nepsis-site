@@ -101,7 +101,7 @@ body.wp .wp-head__copy > .eyebrow:first-child {
   padding: 0 ;
   border: 0 ;
   background: none ;
-  font-size: .74rem ;
+  font-size: .75rem ;
   font-weight: 900 ;
   letter-spacing: .16em ;
   text-transform: uppercase;
@@ -218,7 +218,7 @@ body.wp :is(.section-heading h2, .block > .wrap > .head h2, .wp-title) {
 body.wp :is(.section-heading, .block > .wrap > .head) .eyebrow,
 body.wp .wp-kicker {
   display: inline-flex; align-items: center; gap: 10px;
-  font-size: .74rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--wp-accent);
+  font-size: .75rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--wp-accent);
   background: none; border: 0; padding: 0;
 }
 body.wp :is(.section-heading, .block > .wrap > .head) .eyebrow::before,
@@ -248,7 +248,7 @@ body.wp--stages #progress:empty, body.wp--stages #quiz:empty { display: none; }
 
 /* Newsletter card (the Brevo form itself stays as it is) */
 body.wp .sub-card { background: var(--wp-paper) ; border: 1px solid var(--wp-line) ; }
-body.wp .sub-card .eyebrow { color: var(--wp-accent); font-weight: 900; letter-spacing: .16em; text-transform: uppercase; font-size: .74rem; }
+body.wp .sub-card .eyebrow { color: var(--wp-accent); font-weight: 900; letter-spacing: .16em; text-transform: uppercase; font-size: .75rem; }
 body.wp .sub-card .sub-frame { border-radius: var(--ds-radius-card); background: #fff; border: 1px solid var(--wp-line); }
 
 /* Coach */
@@ -510,7 +510,7 @@ body.wp--plus .wp-btn--whop{padding:12px 8px;font-size:14px;text-align:center}
 body.wp .wp-workbooks__list li{font-size:13px;padding:8px}
 }
 @media(max-width:700px){
-body.wp--plus .wp-plan__tag{position:static;display:inline-block;margin-bottom:8px;font-size:11px}
+body.wp--plus .wp-plan__tag{position:static;display:inline-block;margin-bottom:8px;font-size:12px}
 body.wp--plus .wp-plan__price{font-size:27px;line-height:1.05}
 body.wp--plus .wp-plan__price small{display:block;font-size:14px}
 }

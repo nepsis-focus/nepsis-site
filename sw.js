@@ -1,7 +1,7 @@
-/* Nepsis v141: Focus Zone PC without camera */
+/* Nepsis v144: Design polish checklist */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v141';
+const CACHE_VERSION = 'nepsis-v144';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

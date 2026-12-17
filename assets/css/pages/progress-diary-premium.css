@@ -305,7 +305,7 @@ body.wp--mine .next .eyebrow, body.wp--mine .final-cta .eyebrow {
 body.wp--mine .next .btn.secondary, body.wp--mine .final-cta .btn.secondary {
   background: linear-gradient(122deg, var(--ds-caramel), #E8873F) !important;
   color: var(--ds-brandy) !important; border: 0 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 18px 32px -14px rgba(0,0,0,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 18px 32px -14px rgba(74, 30, 10,.55);
 }
 
 /* Modal σύνδεσης: ίδιο premium ύφος */
