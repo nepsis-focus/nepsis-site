@@ -813,11 +813,16 @@ for (const vp of VIEWPORTS) {
         locale: !!f?.querySelector('input[name="locale"]'),
         inputH: ir?.height || 0, buttonH: br?.height || 0,
         inputFont: input ? parseFloat(getComputedStyle(input).fontSize) : 0,
-        cardL: cr?.left || -1, cardR: cr?.right || 9999, vw: innerWidth
+        cardL: cr?.left || -1, cardR: cr?.right || 9999, vw: innerWidth,
+        cardText: card?.textContent || ""
       };
     });
     check(`[${vp.name}] newsletter-custom-form ${path}`,
       form.exists && !form.iframe && form.actionOk && form.honeypot && form.locale, JSON.stringify(form));
+    check(`[${vp.name}] newsletter-brandy-design ${path}`,
+      form.cardText.includes("Μηδέν θόρυβος") && form.cardText.includes("Τετάρτη") &&
+      form.cardText.includes("Παρασκευή") && form.cardText.includes("Θέλω να γραφτώ"),
+      form.cardText.slice(0, 200));
     check(`[${vp.name}] newsletter-controls-tappable ${path}`,
       form.inputH >= 44 && form.buttonH >= 44 && form.inputFont >= 16 && form.cardL >= 0 && form.cardR <= form.vw + 1,
       JSON.stringify(form));

@@ -43,7 +43,7 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v143");
+    const cacheName = names.find(name => name === "nepsis-static-nepsis-v144");
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
@@ -107,13 +107,15 @@ try {
   await page.locator("#flowToConfirm").click();
   const builderLabel = page.locator(".custom-intention-field span");
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
-  assert.equal((await builderLabel.textContent()).trim(), "What is the ONE thing you will do now?", "intention label should localize to English");
+  await page.waitForFunction(() => document.querySelector(".custom-intention-field span")?.textContent.trim() === "Your one thing now?", null, { timeout: 10000 });
+  assert.equal((await builderLabel.textContent()).trim(), "Your one thing now?", "intention label should localize to English");
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="el"]').click()]);
   await page.locator("#flowReadyYes").click();
   await page.locator("#flowToRatio").click();
   await page.locator("#flowToConfirm").click();
   assert.equal(await page.locator("#customIntention").isVisible(), true, "intention field should appear before the timer starts");
-  assert.equal((await builderLabel.textContent()).trim(), "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;", "intention label should localize to Greek");
+  await page.waitForFunction(() => document.querySelector(".custom-intention-field span")?.textContent.trim() === "Το ένα πράγμα σου τώρα;", null, { timeout: 10000 });
+  assert.equal((await builderLabel.textContent()).trim(), "Το ένα πράγμα σου τώρα;", "intention label should localize to Greek");
   await page.evaluate(() => {
     const m = document.getElementById("customMinutes");
     m.value = "15"; m.dispatchEvent(new Event("input", { bubbles: true }));

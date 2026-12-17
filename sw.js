@@ -1,7 +1,7 @@
-/* Nepsis v143: Microinteractions (spring press, sliding tabs, count-up, undo) */
+/* Nepsis v144: brandy newsletter form (approved design) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v143';
+const CACHE_VERSION = 'nepsis-v144';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
