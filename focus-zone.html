@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css?v=1">
 <link rel="stylesheet" href="assets/css/theme.css"><link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/v11.css?v=27">
-<link rel="stylesheet" href="assets/css/pages/focus-zone.css?v=2">
+<link rel="stylesheet" href="assets/css/pages/focus-zone.css?v=3">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4A1E0A">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nepsis">
 </head>
@@ -64,7 +64,7 @@
     </div>
 
     <div class="fz-perms" id="fzPerms">
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span data-el="Κάμερα μόνο για να δεις τη ζώνη στο γραφείο. Δεν ανεβαίνει τίποτα." data-en="Camera only to place the zone on your desk. Nothing is uploaded.">Κάμερα μόνο για να δεις τη ζώνη στο γραφείο. Δεν ανεβαίνει τίποτα.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span data-el="Χωρίς κάμερα στο PC: σύνδεσε το κινητό με QR ή κωδικό. Κάμερα μόνο αν τη διαλέξεις, τίποτα δεν ανεβαίνει." data-en="No camera on PC: pair your phone with a QR or code. Camera only if you choose it, nothing is uploaded.">Χωρίς κάμερα στο PC: σύνδεσε το κινητό με QR ή κωδικό. Κάμερα μόνο αν τη διαλέξεις, τίποτα δεν ανεβαίνει.</span></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg><span data-el="Κίνηση για να πιάνουμε σήκωμα κινητού, όσο η σελίδα είναι ανοιχτή." data-en="Motion to catch phone pickups while this page is open.">Κίνηση για να πιάνουμε σήκωμα κινητού, όσο η σελίδα είναι ανοιχτή.</span></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg><span data-el="Ειλικρινά: από web δεν κλειδώνουμε άλλες εφαρμογές. Πιάνουμε έξοδο και σήκωμα, δεν τα απαγορεύουμε." data-en="Honestly: the web cannot lock other apps. We catch leaving and pickups, we cannot forbid them.">Ειλικρινά: από web δεν κλειδώνουμε άλλες εφαρμογές. Πιάνουμε έξοδο και σήκωμα, δεν τα απαγορεύουμε.</span></div>
     </div>
@@ -79,9 +79,30 @@
         <span class="fz-zone-label" data-el="Η ζώνη σου" data-en="Your zone">Η ζώνη σου</span>
         <span class="fz-zone-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
       </div>
+      <div class="fz-pc" id="fzPc" hidden>
+        <div class="fz-pc-tabs" role="group" aria-label="Τρόπος PC">
+          <button type="button" class="active" data-pc-view="pair"><span data-el="Χωρίς κάμερα" data-en="No camera">Χωρίς κάμερα</span></button>
+          <button type="button" data-pc-view="camera"><span data-el="Κάμερα, προαιρετικά" data-en="Camera, optional">Κάμερα, προαιρετικά</span></button>
+        </div>
+        <div class="fz-pair" id="fzPair">
+          <div class="fz-qr" id="fzQr" aria-label="QR σύνδεσης κινητού"></div>
+          <div class="fz-pair-copy">
+            <p class="fz-pair-kicker" data-el="ΚΙΝΗΤΟ ΔΙΠΛΑ ΣΤΟ PC" data-en="PHONE BESIDE THE PC">ΚΙΝΗΤΟ ΔΙΠΛΑ ΣΤΟ PC</p>
+            <h2 data-el="Σκάναρε. Γύρνα το ανάποδα. Ξεκίνα." data-en="Scan. Flip it face down. Start.">Σκάναρε. Γύρνα το ανάποδα. Ξεκίνα.</h2>
+            <ol>
+              <li data-el="Σκάναρε το QR με το κινητό" data-en="Scan the QR with your phone">Σκάναρε το QR με το κινητό</li>
+              <li data-el="Πάτα «Είμαι ανάποδα» και άφησέ το δίπλα" data-en="Tap “I am face down” and leave it beside you">Πάτα «Είμαι ανάποδα» και άφησέ το δίπλα</li>
+              <li data-el="Ο timer ανοίγει fullscreen εδώ" data-en="The timer opens fullscreen here">Ο timer ανοίγει fullscreen εδώ</li>
+            </ol>
+            <p class="fz-code-label" data-el="Ή γράψε τον κωδικό στο κινητό" data-en="Or type the code on your phone">Ή γράψε τον κωδικό στο κινητό</p>
+            <div class="fz-pair-code" id="fzPairCode">······</div>
+            <p class="fz-pair-status" id="fzPairStatus" role="status" data-el="Περιμένω το κινητό σου…" data-en="Waiting for your phone…">Περιμένω το κινητό σου…</p>
+          </div>
+        </div>
+      </div>
       <div class="fz-stage-top"><span id="fzStageStatus" data-el="Σύρε τη ζώνη εκεί που θα βάλεις το κινητό" data-en="Drag the zone where the phone will rest">Σύρε τη ζώνη εκεί που θα βάλεις το κινητό</span></div>
       <div class="fz-stage-actions">
-        <button type="button" class="fz-ghost" id="fzCameraBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span data-el="Δες το γραφείο σου" data-en="See your desk">Δες το γραφείο σου</span></button>
+        <button type="button" class="fz-ghost" id="fzCameraBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span data-el="Άνοιξε κάμερα, προαιρετικά" data-en="Open camera, optional">Άνοιξε κάμερα, προαιρετικά</span></button>
         <label class="fz-size"><span data-el="Μέγεθος" data-en="Size">Μέγεθος</span><input id="fzZoneSize" type="range" min="46" max="86" value="64" aria-label="Μέγεθος ζώνης"></label>
       </div>
     </div>
@@ -89,9 +110,23 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
       <span data-el="Ξεκίνα τη ζώνη" data-en="Start the zone">Ξεκίνα τη ζώνη</span>
     </button>
+    <button type="button" class="fz-code-link" id="fzCodeLink"><span data-el="Έχω κωδικό από PC" data-en="I have a PC code">Έχω κωδικό από PC</span></button>
     <p class="fz-start-note" id="fzStartNote" data-el="Θα ζητήσουμε άδεια κίνησης. Μετά γύρνα το κινητό ανάποδα και άφησέ το." data-en="We will ask for motion permission. Then flip the phone face down and leave it.">Θα ζητήσουμε άδεια κίνησης. Μετά γύρνα το κινητό ανάποδα και άφησέ το.</p>
   </section>
 </main>
+
+<section class="fz-companion" id="fzCompanion" hidden aria-label="Σύνδεση κινητού με PC">
+  <p class="fz-eyebrow"><span data-el="FOCUS ZONE · ΚΙΝΗΤΟ" data-en="FOCUS ZONE · PHONE">FOCUS ZONE · ΚΙΝΗΤΟ</span></p>
+  <h1 data-el="Βάλε με ανάποδα, δίπλα στο PC." data-en="Put me face down, beside the PC.">Βάλε με ανάποδα, δίπλα στο PC.</h1>
+  <p class="fz-lead" data-el="Χωρίς κάμερα. Εγώ πιάνω το σήκωμα, το PC κρατάει timer και credits." data-en="No camera. I catch pickups, the PC keeps the timer and credits.">Χωρίς κάμερα. Εγώ πιάνω το σήκωμα, το PC κρατάει timer και credits.</p>
+  <form class="fz-companion-form" id="fzCompanionForm">
+    <label class="fz-label" for="fzCompanionCode" data-el="Κωδικός PC" data-en="PC code">Κωδικός PC</label>
+    <input class="fz-input fz-companion-input" id="fzCompanionCode" maxlength="12" autocomplete="one-time-code" autocapitalize="characters" placeholder="ABC123">
+    <button type="submit" class="fz-start" id="fzCompanionBtn"><span data-el="Είμαι ανάποδα, σύνδεσέ με" data-en="I am face down, pair me">Είμαι ανάποδα, σύνδεσέ με</span></button>
+  </form>
+  <p class="fz-companion-status" id="fzCompanionStatus" role="status"></p>
+  <button type="button" class="fz-code-link" id="fzCompanionBack"><span data-el="Πίσω στο Focus Zone" data-en="Back to Focus Zone">Πίσω στο Focus Zone</span></button>
+</section>
 
 <div class="fz-zen" id="fzZen" hidden role="dialog" aria-modal="true" aria-label="Focus Zone timer">
   <div class="fz-zen-bg" aria-hidden="true"></div>
@@ -126,7 +161,8 @@
 </div>
 
 <footer><div class="wrap foot"><a class="logo" href="index.html"><span class="dot"></span>Nepsis</a><span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span><span><a href="privacy.html">Απόρρητο</a> · © 2026 Nepsis</span></div></footer>
-<script src="assets/js/v11.js?v=34" defer></script>
+<script src="assets/js/v11.js?v=35" defer></script>
+<script src="assets/js/qrcode.js?v=1" defer></script>
 <script src="assets/js/pages/focus-zone-core.js?v=1" defer></script>
-<script src="assets/js/pages/focus-zone.js?v=1" defer></script>
+<script src="assets/js/pages/focus-zone.js?v=3" defer></script>
 </body></html>
