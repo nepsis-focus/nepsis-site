@@ -1402,7 +1402,8 @@
   }
   function currentStreak(p) {
     const d = new Date();
-    const has = function (k) { return p.days[k] && p.days[k].length > 0; };
+    const cardDates = (window.NepsisDailyCard ? window.NepsisDailyCard.doneDates() : []);
+    const has = function (k) { return (p.days[k] && p.days[k].length > 0) || cardDates.includes(k); };
     if (!has(fmtKey(d))) d.setDate(d.getDate() - 1);
     let n = 0;
     while (has(fmtKey(d))) { n++; d.setDate(d.getDate() - 1); }

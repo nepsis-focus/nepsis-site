@@ -1052,3 +1052,5 @@ body.v11:not(:has(footer)){padding-bottom:76px}
 @media (prefers-reduced-motion:reduce){
   .v11-bot__btn,.v11-bot__bubble{transition:none}
 }
+
+body:has(.nepsis-home-panel) .v11-bot{display:none!important}

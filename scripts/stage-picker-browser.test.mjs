@@ -16,8 +16,8 @@ async function closeHomePanel(page) {
 }
 async function openSideMenu(page) {
   await openHomePanel(page);
-  await page.locator(".nepsis-home-menu").click();
-  await page.waitForFunction(() => document.getElementById("v11MenuSheet")?.classList.contains("open"));
+  await page.locator(".nepsis-home-panel a[href^='more.html']").click();
+  await page.waitForURL(/more\.html/);
 }
 
 try {
@@ -38,9 +38,12 @@ try {
   const mainItems = await page.locator(".nepsis-home-panel a").count();
   assert.equal(mainItems, 4, "the home panel should contain four primary destinations plus Menu");
   await closeHomePanel(page);
-  const studentLink = page.locator('.v11-menuitem[href$="students.html"]');
+  await openSideMenu(page);
+  const studentLink = page.locator('.more-card[href$="students.html"]');
   assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /students\.html$/, "Student navigation should open the separate Students page");
+  await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }).catch(async () => { await page.locator("#flowReadyYes").click(); await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }); });
   // One timer design (Αλέξανδρος 2026-12-16): no preset picker/cards for
   // choosing time — only the dial and the free-time plan.
   assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 0, "old preset picker must not render");

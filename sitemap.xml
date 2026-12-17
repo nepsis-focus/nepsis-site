@@ -97,4 +97,9 @@
   </url>
   <url><loc>https://nepsis-focus.github.io/nepsis-site/students.html</loc></url>
   <url><loc>https://nepsis-focus.github.io/nepsis-site/focus-zone.html</loc></url>
+  <url>
+    <loc>https://nepsis-focus.github.io/nepsis-site/more.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

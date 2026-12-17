@@ -63,3 +63,4 @@ firestore.rules
 package.json
 package-lock.json
 render.yaml
+more/index.html

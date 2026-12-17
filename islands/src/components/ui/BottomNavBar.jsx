@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Home, Layers, LineChart, Trophy, Menu } from "lucide-react";
+import { Home, Layers, LineChart, Menu } from "lucide-react";
 
 /* Nepsis home pill (Αλέξανδρος 2026-12-15, confirmed «Ναι, έτσι κάντο»):
    the vertical left bar is gone — it ate space and shrank every page.
@@ -10,10 +10,10 @@ import { Home, Layers, LineChart, Trophy, Menu } from "lucide-react";
    the existing general menu sheet, while which this pill hides.
    Palette tokens, Nunito, Lucide, motion spring, reduced-motion safe. */
 const ITEMS = [
-  { label: "Αρχική", en: "Home", href: "index.html", page: "index", Icon: Home },
-  { label: "Στάδια", en: "Stages", href: "practice.html#stageGrid", page: "practice", Icon: Layers },
-  { label: "Πρόοδος", en: "Progress", href: "my-nepsis.html", page: "my-nepsis", Icon: LineChart },
-  { label: "Nepsis+", en: "Nepsis+", href: "premium.html", page: "premium", Icon: Trophy },
+  { label: "Αρχή", en: "Start", href: "index.html", page: "index", Icon: Home },
+  { label: "Εξάσκηση", en: "Practice", href: "practice.html", page: "practice", Icon: Layers },
+  { label: "Εγώ", en: "Me", href: "my-nepsis.html", page: "my-nepsis", Icon: LineChart },
+  { label: "Περισσότερα", en: "More", href: "more.html", page: "more", Icon: Menu },
 ];
 
 export default function BottomNavBar() {
@@ -122,7 +122,7 @@ export default function BottomNavBar() {
         }}
       >
         <Home size={18} style={{ flex: "none" }} />
-        <span>{el ? "Αρχική" : "Home"}</span>
+        <span>{el ? "Αρχή" : "Start"}</span>
       </motion.button>
       <AnimatePresence>
         {open && (
@@ -161,23 +161,6 @@ export default function BottomNavBar() {
                 </motion.a>
               );
             })}
-            <motion.button
-              type="button"
-              className="nepsis-home-menu"
-              aria-label={el ? "Μενού" : "Menu"}
-              onClick={() => {
-                setOpen(false);
-                document.getElementById("v11MenuBtn")?.click();
-              }}
-              whileTap={reduce ? undefined : { scale: 0.97 }}
-              style={{
-                ...itemStyle(false),
-                border: 0, background: "transparent", cursor: "pointer", textAlign: "left",
-              }}
-            >
-              <Menu size={19} style={{ position: "relative", flex: "none" }} />
-              <span className="nepsis-nav-label" style={{ position: "relative" }}>{el ? "Μενού" : "Menu"}</span>
-            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>

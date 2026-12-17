@@ -31,16 +31,16 @@ try {
     await page.waitForSelector(".v11-pill");
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Comfortaa")), true);
     assert.equal(await page.locator(".v11-pill a").count(), 4);
-    assert.match(await page.locator("#v11MenuBtn").innerText(), /Μενού/);
+    assert.match(await page.locator(".v11-pill").innerText(), /Περισσότερα|More/);
     assert.equal(await page.locator("header #menuBtn").isVisible().catch(() => false), false);
     assert.equal(await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth)), 0);
-    await page.locator("#v11MenuBtn").click();
-    await page.waitForSelector(".v11-sheet.open");
-    const menuHrefs = await page.locator(".v11-menuitem[href]").evaluateAll(els => els.map(e => e.getAttribute("href")));
-    for (const needed of ["practice.html", "coach.html", "library.html", "premium.html", "contact.html", "privacy.html"]) {
-      assert.ok(menuHrefs.some(h => h.includes(needed)), "menu missing " + needed);
+    await page.locator(".v11-pill a[href*='more']").click();
+    await page.waitForURL(/more\.html/);
+    const menuHrefs = await page.locator(".more-card[href]").evaluateAll(els => els.map(e => e.getAttribute("href")));
+    for (const needed of ["library.html", "premium.html", "contact.html", "students.html", "focus-zone.html"]) {
+      assert.ok(menuHrefs.some(h => h.includes(needed)), "more missing " + needed);
     }
-    await page.keyboard.press("Escape");
+    await page.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
     // Regressions: one language box + custom sheet, no old sticker/Zen card,
     // clean CTA (no underline line), footer links never overlap Get in touch.
     assert.equal(await page.locator(".nepsis-lang-btn").count(), 1);
