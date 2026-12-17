@@ -708,3 +708,43 @@ header .acc-btn,
 header .account-btn,
 header #communityAccountBtn,
 header a.back { display: none !important; }
+
+/* Menu buttons = «Αρχή» pill language (Αλέξανδρος 2026-12-17): dark brandy
+   pill, caramel icon + label, Περισσότερα included, same for all four. */
+#drawer > a.drawer-link {
+  display: flex !important; align-items: center; gap: 10px;
+  min-height: 48px; margin: 0 0 8px; padding: 0 18px;
+  border: 0 !important; border-radius: 999px !important;
+  background: #8F250C !important; color: #FBBA72 !important;
+  font-size: 1rem; font-weight: 800; text-decoration: none;
+  box-shadow: 0 10px 28px rgba(143, 37, 12, .28);
+  box-sizing: border-box; width: 100%;
+  transition: transform var(--ds-duration-fast) var(--ds-ease);
+}
+#drawer > a.drawer-link:active { transform: scale(.97); }
+#drawer > a.drawer-link .drawer-link-ic { width: 19px; height: 19px; flex: none; }
+#drawer > a.drawer-link[aria-current="page"] {
+  background: #FBBA72 !important; color: #8F250C !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #drawer > a.drawer-link { transition: none; }
+  #drawer > a.drawer-link:active { transform: none; }
+}
+
+/* Sign-in on phones: a readable pill like «Προφίλ», never text clipped
+   inside a 40px circle (Αλέξανδρος screenshot 2026-12-17). */
+@media (max-width: 767px) {
+  html body header :is(#accBtn, #accountBtn, .v11-profile) {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    flex: none !important; width: auto !important; min-width: 0 !important;
+    height: 44px !important; min-height: 44px !important;
+    padding: 0 16px !important; margin: 0 !important;
+    border: 0 !important; border-radius: 999px !important;
+    background: #8F250C !important; color: #FBBA72 !important;
+    font-size: 13.5px !important; font-weight: 800; line-height: 1 !important;
+    white-space: nowrap; overflow: visible;
+    box-shadow: 0 10px 28px rgba(143, 37, 12, .28) !important;
+  }
+  html body header :is(#accBtn, #accountBtn) > * { display: revert !important; }
+  html body header :is(#accBtn, #accountBtn)::before { content: none !important; }
+}

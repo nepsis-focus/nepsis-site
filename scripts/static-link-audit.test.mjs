@@ -54,7 +54,7 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
   const [html, js, nav, sw] = await Promise.all([
     readFile(join(repoRoot, "break.html"), "utf8"),
     readFile(join(repoRoot, "assets/js/pages/break.js"), "utf8"),
-    readFile(join(repoRoot, "assets/js/site-navigation.js"), "utf8"),
+    readFile(join(repoRoot, "more.html"), "utf8"),
     readFile(join(repoRoot, "sw.js"), "utf8")
   ]);
   for (const name of ["Μνήμη Καμάρας", "Λέξεις", "Χρώματα", "Κυνήγι Αριθμών", "Μοτίβα"]) {
@@ -72,7 +72,7 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
   assert.match(js, /"practice\.html", true/);
   assert.match(js, /"Nepsis Bot"[\s\S]{0,40}t\.me\/nepsis_start_bot/);
   assert.match(js, /"library\.html", false/);
-  assert.match(nav, /\["break\.html", "Το Διάλειμμα", "The Break"\]/);
+  assert.match(nav, /href="break\.html"[\s\S]{0,900}Το Διάλειμμα/);
   assert.match(sw, /asset\('break\.html'\)/);
 });
 

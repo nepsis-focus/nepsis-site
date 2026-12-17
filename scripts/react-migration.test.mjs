@@ -9,7 +9,7 @@ test("React island bundle remains loaded on all public root pages", async () => 
   const files = (await readdir(new URL(".", root))).filter((name) => name.endsWith(".html"));
   const failures = [];
   for (const file of files) {
-    if (file === "google10c8a8f5b89c30d9.html") continue;
+    if (file === "google10c8a8f5b89c30d9.html" || file === "focus-zone.html") continue; // focus-zone: camera page, no islands by design
     const html = await read(file);
     if (!html.includes("assets/js/islands.js")) failures.push(file);
   }

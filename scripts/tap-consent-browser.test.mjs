@@ -16,7 +16,7 @@ function check(name, ok, detail = "") {
 
 // Static locks: forced SW/cache refresh + fail-safe pill navigation.
 const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-check("sw cache bumped to v105", sw.includes("nepsis-v145"));
+check("sw cache bumped to v105", sw.includes("nepsis-v148"));
 const v11 = readFileSync(new URL("../assets/js/v11.js", import.meta.url), "utf8");
 check("pill navigation scheduled before animation", /setTimeout\(go/.test(v11) && v11.indexOf("setTimeout(go") < v11.indexOf("pressPillItem(a);", v11.indexOf("setTimeout(go") - 400));
 
@@ -93,20 +93,12 @@ for (const vp of [
     /^\(\d+:\d+\)/.test(document.title));
   check(`${vp.name} timer starts with consent panel`, running);
 
-  // Menu button opens the sheet.
-  await tap("#v11MenuBtn").catch(e => check(`${vp.name} menu tap`, false, String(e).slice(0, 160)));
-  await page.waitForTimeout(500);
-  const sheetOpen = await page.evaluate(() => {
-    const s = document.getElementById("v11MenuSheet");
-    return Boolean(s && !s.hidden);
-  });
-  check(`${vp.name} menu sheet opens`, sheetOpen);
-  await page.keyboard.press("Escape").catch(() => {});
-  await page.evaluate(() => {
-    const s = document.getElementById("v11MenuSheet");
-    if (s && !s.hidden) document.querySelector(".v11-close")?.click();
-  });
-  await page.waitForTimeout(400);
+  // Περισσότερα pill link opens more.html collector.
+  await tap(".v11-pill a[href*='more']").catch(e => check(`${vp.name} more tap`, false, String(e).slice(0, 160)));
+  await page.waitForURL(/more/, { timeout: 5000 }).catch(() => {});
+  check(`${vp.name} more page opens`, /more/.test(page.url()), page.url());
+  await page.goBack().catch(() => {});
+  await page.waitForTimeout(600);
 
   // Pill link navigates (the reported dead-button path).
   await tap(".v11-pill a[href*='my-nepsis']").catch(e =>

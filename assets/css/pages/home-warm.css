@@ -355,3 +355,13 @@ html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd):not(.in) 
 html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(even):not(.in) { transform: rotate(.7deg) translateY(26px); }
 html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(odd).in { transform: rotate(-.7deg); }
 html.wh-motion body.home-page.home-sage .wh-prod .wh-pc:nth-child(even).in { transform: rotate(.7deg); }
+
+/* How it works, 3 steps in the hero right column (2026-12-17) */
+body.home-page .wh-steps{list-style:none;margin:0;padding:22px;display:grid;gap:14px;border-radius:24px;background:rgba(143,37,12,.08);border:1px solid rgba(143,37,12,.16)}
+body.home-page .wh-steps li{display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.05rem}
+body.home-page .wh-steps b{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#8F250C;color:#FBBA72}
+
+@media(min-width:861px){body.home-page.v11 .wh-hero__grid{grid-template-columns:1.1fr .9fr!important;justify-content:initial}}
+@media(max-width:860px){body.home-page .wh-steps{margin-top:22px}}
+body.home-page .wh-steps{display:grid!important;grid-template-columns:1fr!important}
+body.home-page .wh-steps li{display:flex!important;width:100%}

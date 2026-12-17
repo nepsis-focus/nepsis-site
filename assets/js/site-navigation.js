@@ -2,7 +2,7 @@
    Loaded from here because this script is already on every page. */
 (() => {
   const me = document.currentScript;
-  if (!me || document.getElementById("nepsisNavPolishJs")) return;
+  if (!me || document.getElementById("nepsisNavPolishJs") || document.querySelector('script[src*="nav-polish.js"]')) return;
   // Pages link nav-polish.css in <head> (id nepsisNavPolish) so it applies before first paint;
   // inject it here only for a page that does not.
   if (!document.getElementById("nepsisNavPolish")) {
@@ -22,15 +22,10 @@
   // Menu links are resolved from the site root so pages in sub-folders (tips/) do not 404.
   const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
   const links = [
-    ["index.html", "Αρχική", "Home"], ["practice.html", "Εξάσκηση", "Practice"],
-    ["desktop.html", "Χρονόμετρο για Windows", "Windows timer"],
-    ["my-nepsis.html", "Το Nepsis μου", "My Nepsis"], ["diary.html", "Ημερολόγιο", "Diary"],
-    ["library.html", "Βιβλιοθήκη", "Library"], ["community.html", "Discord", "Discord"],
-    ["exams.html", "Εξετάσεις", "Exams"], ["practice.html#newsletter", "Newsletter", "Newsletter"],
-    ["reset.html", "Μικρή παύση", "Reset"], ["break.html", "Το Διάλειμμα", "The Break"],
-    ["about.html", "Σχετικά", "About"], ["how.html", "Πώς λειτουργεί", "How it works"],
-    ["faq.html", "Συχνές ερωτήσεις", "FAQ"], ["privacy.html", "Απόρρητο", "Privacy"],
-    ["terms.html", "Όροι χρήσης", "Terms"]
+    ["index.html", "Αρχή", "Start", '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'],
+    ["practice.html", "Εξάσκηση", "Practice", '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>'],
+    ["my-nepsis.html", "Εγώ", "Me", '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>'],
+    ["more.html", "Περισσότερα", "More", '<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>']
   ];
   let drawer = document.getElementById("drawer");
   let button = document.getElementById("menuBtn");
@@ -100,18 +95,21 @@
   }
 
   if (drawer) {
-    const seen = new Set();
-    drawer.querySelectorAll("a[href]").forEach((a) => seen.add(linkKey(a.getAttribute("href"))));
-    for (const [href, el, en] of links) {
-      const key = linkKey(href);
-      if (seen.has(key)) continue;
-      seen.add(key);
+    // Main menu is exactly 4 paths everywhere (Αλέξανδρος 2026-12-17).
+    // Everything else lives on more.html + footer; nothing is deleted.
+    drawer.querySelectorAll(".drawer__group, details.menu-group, a[href]").forEach((n) => n.remove());
+    for (const [href, el, en, iconPath] of links) {
       const a = document.createElement("a");
       a.href = new URL(href, SITE_ROOT).href;
-      a.className = "drawer-link";
-      a.dataset.el = el;
-      a.dataset.en = en;
-      a.textContent = document.documentElement.lang === "en" ? en : el;
+      a.className = "drawer-link" + (href === "more.html" ? " drawer-link--more" : "");
+      // Same language as the top «Αρχή» pill (Αλέξανδρος 2026-12-17):
+      // dark brandy pill, Lucide icon + label, for every menu button.
+      a.innerHTML = '<svg class="drawer-link-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconPath + "</svg>";
+      const label = document.createElement("span");
+      label.dataset.el = el;
+      label.dataset.en = en;
+      label.textContent = document.documentElement.lang === "en" ? en : el;
+      a.append(label);
       drawer.append(a);
     }
   }
@@ -221,4 +219,24 @@
   a.setAttribute("aria-label", "Discord");
   a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5Z"/><circle cx="9" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg><span>Discord</span>';
   row.append(a);
+})();
+
+/* Footer: contact, Telegram, Whop on every page (nav simplification). */
+(() => {
+  const row = document.querySelector(".footer-social");
+  const foot = row || document.querySelector("footer");
+  if (!foot) return;
+  const root = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
+  const add = (href, label, external) => {
+    if (foot.querySelector('a[href*="' + href.replace(/^https?:\/\//, "") + '"]')) return;
+    const a = document.createElement("a");
+    a.href = external ? href : new URL(href, root).href;
+    if (external) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    a.setAttribute("aria-label", label);
+    a.innerHTML = "<span>" + label + "</span>";
+    foot.append(a);
+  };
+  add("contact.html", document.documentElement.lang === "en" ? "Contact" : "Επικοινωνία", false);
+  add("https://t.me/nepsis_start_bot", "Telegram", true);
+  add("https://whop.com/nepsis-focus", "Whop", true);
 })();
