@@ -1,3 +1,4 @@
+/* Nepsis v141: Focus Zone PC without camera */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v141';
