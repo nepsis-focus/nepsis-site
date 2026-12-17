@@ -23,7 +23,12 @@
     pause: $("fzPauseBtn"), end: $("fzEndBtn"), endFill: $("fzEndFill"),
     sheetWrap: $("fzSheetWrap"), sheetTitle: $("fzSheetTitle"),
     sheetText: $("fzSheetText"), sheetBtn: $("fzSheetBtn"),
-    sheetAlt: $("fzSheetAlt"), sheetCount: $("fzSheetCount"), sheetIcon: $("fzSheetIcon")
+    sheetAlt: $("fzSheetAlt"), sheetCount: $("fzSheetCount"), sheetIcon: $("fzSheetIcon"),
+    pc: $("fzPc"), pair: $("fzPair"), qr: $("fzQr"), pairCode: $("fzPairCode"),
+    pairStatus: $("fzPairStatus"), codeLink: $("fzCodeLink"),
+    companion: $("fzCompanion"), companionForm: $("fzCompanionForm"),
+    companionCode: $("fzCompanionCode"), companionStatus: $("fzCompanionStatus"),
+    companionBack: $("fzCompanionBack"), main: document.querySelector(".fz-main")
   };
   var ICON = {
     stamp: '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -159,6 +164,190 @@
   }
   function releaseWake() { if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; } }
 
+
+  /* ---------- PC without camera: QR/code phone pairing ----------
+     Camera is optional. On PC the main road is: QR/code -> phone face
+     down beside the PC -> fullscreen timer here. Pairing rides an
+     ephemeral Supabase Realtime broadcast channel named by a random
+     code; no intention, credits or personal data cross it, only
+     ready / pickup / down / start / end signals. Credits and stamps
+     stay on the PC card, same as mobile. */
+  var isDesktop = window.matchMedia("(min-width: 920px) and (pointer: fine)").matches;
+  var params = new URLSearchParams(location.search);
+  var pairCode = "", pairChannel = null, pairRef = 0, phoneReady = false, pairJoined = false, pairPendingReady = false;
+  var companionMode = false, companionBaseline = null, companionCalibrateUntil = 0, companionPickupSince = null;
+  function makeCode() {
+    var alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
+    var buf = new Uint8Array(8);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+    else for (var i = 0; i < 8; i++) buf[i] = Math.floor(Math.random() * 256);
+    for (var j = 0; j < 8; j++) out += alphabet[buf[j] % alphabet.length];
+    return out;
+  }
+  function pairSend(event, payload) {
+    if (pairChannel && pairChannel.readyState === 1) {
+      try { pairChannel.send(JSON.stringify({ topic: "realtime:nepsis-fz-pair-" + pairCode,
+        event: "broadcast", payload: { type: "broadcast", event: event, payload: payload || {} },
+        ref: String(++pairRef) })); } catch (e) {}
+    }
+    try { new BroadcastChannel("nepsis-fz-pair-" + pairCode).postMessage({ event: event, payload: payload || {} }); } catch (e) {}
+  }
+  function setPairStatus(ready, text) {
+    phoneReady = !!ready;
+    if (els.pairStatus) {
+      els.pairStatus.textContent = text;
+      els.pairStatus.classList.toggle("ready", !!ready);
+    }
+    if (isDesktop && !session) els.startNote.textContent = ready
+      ? t("Το κινητό είναι έτοιμο ανάποδα. Πάτα έναρξη, ο timer ανοίγει fullscreen.", "Your phone is ready face down. Press start, the timer opens fullscreen.")
+      : t("Χωρίς κάμερα. Σκάναρε το QR ή ξεκίνα και χωρίς κινητό, fullscreen.", "No camera. Scan the QR or start without a phone, fullscreen.");
+  }
+  function onPairEvent(event, payload) {
+    if (event === "phone-ready") setPairStatus(true, t("Το κινητό συνδέθηκε. Βάλτο ανάποδα δίπλα σου.", "Phone paired. Put it face down beside you."));
+    else if (event === "phone-pickup") { if (session && session.phase === "running") { lastDistractAt = 0; onDistract("pickup"); } }
+    else if (event === "phone-down") {
+      setPairStatus(true, t("Το κινητό είναι κάτω. Συνεχίζουμε.", "Phone is down. We continue."));
+      if (session && session.phase === "warning" && returnFromWarning) returnFromWarning();
+    }
+    else if (event === "pc-start" && companionMode) {
+      els.companionStatus.textContent = t("Ξεκίνησε στο PC. Μείνε ανάποδα, εγώ φυλάω τη ζώνη.", "Started on the PC. Stay face down, I guard the zone.");
+    }
+    else if (event === "pc-end" && companionMode) {
+      els.companionStatus.textContent = t("Τέλος. Μπορείς να με σηκώσεις.", "Done. You can pick me up.");
+    }
+  }
+  function joinPairChannel(code) {
+    pairCode = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!pairCode) return;
+    try {
+      var bc = new BroadcastChannel("nepsis-fz-pair-" + pairCode);
+      bc.onmessage = function (m) { if (m.data) onPairEvent(m.data.event, m.data.payload); };
+    } catch (e) {}
+    /* Lightweight Phoenix/Realtime broadcast client: no SDK download,
+       publishable key only, ephemeral signals, nothing stored. */
+    try {
+      var ws = new WebSocket("wss://emhukqvetlhjgadgskbl.supabase.co/realtime/v1/websocket" +
+        "?apikey=sb_publishable_sdWqagLvXYQsmveUrmmw9g_neLoRMCl&vsn=1.0.0");
+      pairChannel = ws;
+      ws.onopen = function () {
+        ws.send(JSON.stringify({ topic: "realtime:nepsis-fz-pair-" + pairCode, event: "phx_join",
+          payload: { config: { broadcast: { ack: false, self: false }, presence: { key: "" } } },
+          ref: String(++pairRef) }));
+        setInterval(function () {
+          if (ws.readyState === 1) ws.send(JSON.stringify({ topic: "phoenix", event: "heartbeat", payload: {}, ref: String(++pairRef) }));
+        }, 25000);
+      };
+      ws.onmessage = function (m) {
+        try {
+          var msg = JSON.parse(m.data);
+          if (msg.event === "phx_reply" && msg.payload && msg.payload.status === "ok") {
+            pairJoined = true;
+            if (pairPendingReady) { pairPendingReady = false; pairSend("phone-ready"); }
+          }
+          if (msg.event === "broadcast" && msg.payload && msg.payload.event)
+            onPairEvent(msg.payload.event, msg.payload.payload);
+        } catch (e) {}
+      };
+      ws.onerror = function () {
+        if (isDesktop && !phoneReady) setPairStatus(false,
+          t("Η σύνδεση κινητού δεν άνοιξε εδώ. Ξεκίνα fullscreen και χωρίς κινητό.", "Phone pairing did not open here. Start fullscreen without a phone."));
+        if (companionMode) els.companionStatus.textContent =
+          t("Η σύνδεση δεν άνοιξε. Έλεγξε internet και ξαναπάτα.", "Pairing did not open. Check internet and tap again.");
+      };
+    } catch (e) { pairChannel = null; }
+  }
+  function setupPcPairing() {
+    if (!isDesktop || !els.pc) return;
+    document.body.classList.add("fz-is-desktop");
+    els.stage.classList.add("fz-pc-mode");
+    els.pc.hidden = false;
+    var code = makeCode();
+    els.pairCode.textContent = code.slice(0, 4) + " " + code.slice(4);
+    var url = location.origin + location.pathname + "?pair=" + code + "&role=phone&lang=" + lang;
+    try {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+      var qr = qrcode(0, "M"); qr.addData(url); qr.make();
+      els.qr.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) { els.qr.textContent = code; }
+    joinPairChannel(code);
+    setPairStatus(false, t("Περιμένω το κινητό σου…", "Waiting for your phone…"));
+    els.start.querySelector("span").textContent = t("Ξεκίνα fullscreen", "Start fullscreen");
+    var lead = document.querySelector(".fz-lead");
+    if (lead) lead.textContent = t("Στο PC χωρίς κάμερα: κινητό ανάποδα δίπλα σου, timer fullscreen εδώ, κάθε λεπτό ένα credit. Αν αλλάξεις tab, εφαρμογή ή σηκώσεις το κινητό, το πιάνουμε.",
+      "On PC with no camera: phone face down beside you, fullscreen timer here, one credit per minute. Switch tab or app, or pick the phone up, and we catch it.");
+    document.querySelectorAll("[data-pc-view]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-pc-view]").forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        var camera = b.dataset.pcView === "camera";
+        els.stage.classList.toggle("fz-camera-view", camera);
+        if (!camera) stopCamera();
+      });
+    });
+  }
+  function showCompanion(code) {
+    companionMode = true;
+    if (els.main) els.main.hidden = true;
+    els.companion.hidden = false;
+    if (code) els.companionCode.value = code;
+    window.scrollTo(0, 0);
+  }
+  function companionMotion(e) {
+    var g = e.accelerationIncludingGravity;
+    if (!g || g.x == null) return;
+    var lin = e.acceleration;
+    var sample = { x: g.x, y: g.y, z: g.z, linear: lin && lin.x != null ? Math.hypot(lin.x, lin.y, lin.z) : 0 };
+    var now = Date.now();
+    if (now < companionCalibrateUntil || !companionBaseline) {
+      companionBaseline = companionBaseline
+        ? { x: companionBaseline.x * 0.85 + sample.x * 0.15, y: companionBaseline.y * 0.85 + sample.y * 0.15, z: companionBaseline.z * 0.85 + sample.z * 0.15 }
+        : sample;
+      return;
+    }
+    if (core.isPickup(companionBaseline, sample)) {
+      if (!companionPickupSince) companionPickupSince = now;
+      else if (now - companionPickupSince > 800) {
+        companionPickupSince = null;
+        els.companionStatus.textContent = t("Με σήκωσες. Άσε με κάτω για να συνεχίσει το PC.", "You picked me up. Put me down so the PC can continue.");
+        pairSend("phone-pickup");
+        companionBaseline = null; companionCalibrateUntil = now + 4000;
+      }
+    } else companionPickupSince = null;
+  }
+  if (els.codeLink) els.codeLink.addEventListener("click", function () { showCompanion(""); });
+  if (els.companionBack) els.companionBack.addEventListener("click", function () {
+    companionMode = false; els.companion.hidden = true; if (els.main) els.main.hidden = false;
+  });
+  if (els.companionForm) els.companionForm.addEventListener("submit", function (e) {
+    e.preventDefault(); unlockAudio();
+    var code = els.companionCode.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length < 6) {
+      els.companionStatus.textContent = t("Γράψε τον κωδικό από την οθόνη του PC.", "Type the code from the PC screen.");
+      return;
+    }
+    joinPairChannel(code);
+    function ready() {
+      companionBaseline = null; companionCalibrateUntil = Date.now() + 4000;
+      window.addEventListener("devicemotion", companionMotion);
+      els.companionStatus.textContent = pairJoined
+        ? t("Συνδέθηκα. Γύρνα με ανάποδα δίπλα στο PC και άφησέ με.", "Paired. Flip me face down beside the PC and leave me.")
+        : t("Συνδέομαι με το PC… Γύρνα με ανάποδα δίπλα του.", "Pairing with the PC… Flip me face down beside it.");
+      if (pairJoined) pairSend("phone-ready"); else pairPendingReady = true;
+      setTimeout(function () { if (pairJoined) pairSend("phone-ready"); }, 1500);
+    }
+    var DME = window.DeviceMotionEvent;
+    if (DME && typeof DME.requestPermission === "function")
+      DME.requestPermission().then(function () { ready(); }).catch(function () { ready(); });
+    else ready();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!companionMode || !pairCode) return;
+    if (document.hidden) pairSend("phone-pickup");
+    else { pairSend("phone-down"); companionBaseline = null; companionCalibrateUntil = Date.now() + 3000; }
+  });
+  if (params.get("role") === "phone" || params.get("pair")) showCompanion(params.get("pair") || "");
+  setupPcPairing();
+
   /* ---------- session ---------- */
   var session = null, timerId = null, baseline = null, calibrateUntil = 0;
   var motionOK = false, pickupSince = null, lastDistractAt = 0, hiddenAt = null;
@@ -212,6 +401,7 @@
     if (stamp) card.stamps += 1;
     saveCard(); renderCard();
     els.zen.hidden = true;
+    pairSend("pc-end");
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
     if (session.phase === "complete") {
       doneSignal();
@@ -235,7 +425,7 @@
     }
   }
 
-  var warningTimer = null;
+  var warningTimer = null, returnFromWarning = null, sessionGraceUntil = 0;
   function onDistract(reason) {
     if (!session || session.phase !== "running") return;
     var now = Date.now();
@@ -267,14 +457,17 @@
         " " + t("Γύρνα το πίσω και συνέχισε.", "Put it back and continue."),
       count: "10",
       button: t("Το άφησα κάτω, συνεχίζω", "It is down, continue"),
-      onButton: function () {
-        clearInterval(warningTimer); hideSheet();
-        core.returned(session, Date.now());
-        baseline = null; calibrateUntil = Date.now() + 2500; pickupSince = null;
-        els.zenStatus.textContent = t("Ωραία. Πίσω στο ένα πράγμα.", "Good. Back to the one thing.");
-        renderZen(); persist();
-      }
+      onButton: function () { if (returnFromWarning) returnFromWarning(); }
     });
+    returnFromWarning = function () {
+      if (!session || session.phase !== "warning") return;
+      clearInterval(warningTimer); hideSheet();
+      core.returned(session, Date.now());
+      baseline = null; calibrateUntil = Date.now() + 2500; pickupSince = null;
+      sessionGraceUntil = Date.now() + 1500;
+      els.zenStatus.textContent = t("Ωραία. Πίσω στο ένα πράγμα.", "Good. Back to the one thing.");
+      renderZen(); persist();
+    };
     clearInterval(warningTimer);
     warningTimer = setInterval(paint, 200); paint();
   }
@@ -327,8 +520,16 @@
   });
   window.addEventListener("pagehide", persist);
   window.addEventListener("blur", function () {
-    /* Blur alone is noisy on mobile (notifications); only trust it when
-       the page also becomes hidden, handled above. */
+    /* Mobile: blur is noisy (notifications), visibility handles it.
+       Desktop: blur means another app/window took focus = tab exit. */
+    if (!isDesktop || !session || session.phase !== "running") return;
+    if (Date.now() < sessionGraceUntil || !els.sheetWrap.hidden) return;
+    onDistract("left");
+  });
+  document.addEventListener("fullscreenchange", function () {
+    if (!isDesktop || document.fullscreenElement) return;
+    if (!session || session.phase !== "running" || Date.now() < sessionGraceUntil) return;
+    onDistract("left");
   });
 
   els.pause.addEventListener("click", function () {
@@ -366,15 +567,21 @@
     session = core.createSession({ durationMs: minutes * 60000, intention: els.intention.value.trim() });
     core.start(session, Date.now());
     els.zenIntention.textContent = session.intention || t("Ένα πράγμα κάθε φορά", "One thing at a time");
-    els.zen.classList.toggle("facedown", mode === "facedown");
-    els.zenStatus.textContent = mode === "facedown"
-      ? t("Γύρνα το κινητό ανάποδα τώρα. Έχεις λίγα δευτερόλεπτα.", "Flip the phone face down now. You have a few seconds.")
-      : t("Κινητό κάτω, timer ανοιχτός. Εσύ στο ένα πράγμα.", "Phone down, timer open. You on the one thing.");
+    els.zen.classList.toggle("facedown", !isDesktop && mode === "facedown");
+    els.zenStatus.textContent = isDesktop
+      ? (phoneReady
+        ? t("Κινητό ανάποδα δίπλα σου. Εσύ στο ένα πράγμα, εδώ.", "Phone face down beside you. You on the one thing, here.")
+        : t("Fullscreen, χωρίς κάμερα. Αν αλλάξεις tab ή εφαρμογή, το πιάνουμε.", "Fullscreen, no camera. Switch tab or app and we catch it."))
+      : mode === "facedown"
+        ? t("Γύρνα το κινητό ανάποδα τώρα. Έχεις λίγα δευτερόλεπτα.", "Flip the phone face down now. You have a few seconds.")
+        : t("Κινητό κάτω, timer ανοιχτός. Εσύ στο ένα πράγμα.", "Phone down, timer open. You on the one thing.");
     els.zen.hidden = false;
     baseline = null; calibrateUntil = Date.now() + 5000; pickupSince = null; lastDistractAt = Date.now();
     requestWake();
-    if (document.documentElement.requestFullscreen && mode === "visible")
+    sessionGraceUntil = Date.now() + 2500;
+    if (document.documentElement.requestFullscreen && (isDesktop || mode === "visible"))
       document.documentElement.requestFullscreen().catch(function () {});
+    pairSend("pc-start", { minutes: minutes });
     renderZen(); persist();
     clearInterval(timerId); timerId = setInterval(tickLoop, 250);
     if (motionOK) window.addEventListener("devicemotion", onMotion);
@@ -382,6 +589,7 @@
 
   els.start.addEventListener("click", function () {
     unlockAudio();
+    if (isDesktop) { motionOK = false; begin(); return; }
     var DME = window.DeviceMotionEvent;
     if (DME && typeof DME.requestPermission === "function") {
       DME.requestPermission().then(function (res) {
@@ -410,7 +618,7 @@
           session = saved.session; mode = saved.mode || "facedown";
           if (session.phase === "warning") session.phase = "paused";
           els.zenIntention.textContent = session.intention || "";
-          els.zen.classList.toggle("facedown", mode === "facedown");
+          els.zen.classList.toggle("facedown", !isDesktop && mode === "facedown");
           els.zen.hidden = false;
           core.resume(session, Date.now());
           baseline = null; calibrateUntil = Date.now() + 3000;
@@ -432,6 +640,9 @@
     session: function () { return session; },
     card: function () { return card; },
     distract: function (r) { lastDistractAt = 0; onDistract(r || "pickup"); },
-    setMinutes: function (m) { minutes = m; }
+    setMinutes: function (m) { minutes = m; },
+    pairCode: function () { return pairCode; },
+    isDesktop: function () { return isDesktop; },
+    simulatePhone: function (ev) { onPairEvent(ev || "phone-ready"); }
   };
 })();
