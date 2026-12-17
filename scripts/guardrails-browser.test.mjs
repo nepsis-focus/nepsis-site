@@ -494,11 +494,12 @@ for (const vp of VIEWPORTS) {
       const hrefs = cards.map(a => a.getAttribute("href") || "");
       return { count: cards.length, hrefs,
         heights: cards.map(a => Math.round(a.getBoundingClientRect().height)),
+        icons: document.querySelectorAll(".more-card .more-ic svg").length,
         hasMusic: !!document.querySelector("#moreMusic"),
         hasBot: hrefs.some(h => h === "https://t.me/nepsis_start_bot") };
     });
     check(`REGRESSION more-collector-cards [${vp.name}]`,
-      grouped.count >= 20 && grouped.heights.every(h => h >= 44), JSON.stringify(grouped));
+      grouped.count >= 20 && grouped.icons >= grouped.count && grouped.heights.every(h => h >= 44), JSON.stringify(grouped));
     const wantHrefs = ["focus-zone.html", "t.me/nepsis_start_bot", "reset.html", "break.html",
       "diary.html", "card.html", "students.html", "exams.html",
       "library.html", "how.html", "research.html", "faq.html", "community.html",
