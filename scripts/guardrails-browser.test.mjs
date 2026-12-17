@@ -1006,6 +1006,20 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Reset 2 λεπτών guide (FAQ) ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "faq.html#reset-2");
+  check(`reset2-guide-visible [${vp.name}]`, await page.locator("#reset-2").isVisible());
+  check(`reset2-steps [${vp.name}]`, (await page.locator(".reset-steps li").count()) === 4);
+  const hook = await page.locator(".reset-hook").textContent().catch(() => "");
+  check(`reset2-hook [${vp.name}]`, /αντίχειρας/.test(hook || ""), hook || "no hook");
+  const cta = await page.locator(".reset-cta").boundingBox();
+  check(`reset2-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  check(`reset2-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);
