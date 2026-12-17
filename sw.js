@@ -1,4 +1,4 @@
-/* Nepsis v151: brandy screenshot fix (πλαίσια, header, γράμματα) *
+/* Nepsis v151: brandy screenshot fix (πλαίσια, header, γράμματα) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v151';
