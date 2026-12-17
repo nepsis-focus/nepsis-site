@@ -36,6 +36,21 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     console.error("GUARDRAILS RED — fix until green before anything else (AGENTS.md).");
     process.exit(code);
   }
+  /* Contrast gate (2026-12-17): Brandy v145 left invisible text on
+     practice/reset; every text element there must stay readable. */
+  const contrast = fileURLToPath(new URL("./contrast-practice-reset.test.mjs", import.meta.url));
+  const contrastCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [contrast], {
+      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (contrastCode !== 0) {
+    console.error("CONTRAST RED — letters must be visible before anything else.");
+    process.exit(contrastCode);
+  }
 }
 
 const base = (process.env.SITE_URL || "https://nepsis-focus.github.io/nepsis-site/").replace(/\/$/, "");

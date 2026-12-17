@@ -137,3 +137,81 @@ html body.v11 :is(.v11-sheet,.drawer,.modal,.sheet){
 }
 
 html body.v11 .v11-sticker{background-color:rgba(87,31,10,.94) !important;color:#FFE8CF !important;border:1px solid rgba(251,186,114,.4) !important}
+
+/* Contrast fix 2026-12-17 (Alexandros: «να φαίνονται τα γράμματα»):
+   practice/reset bodies are .wp, not .v11, so the strong pass above never
+   reached them and Brandy left dark-on-dark / cream-on-white text.
+   Page-scoped to stages + pause only, same tokens. */
+body.wp--stages .wp-head .wp-sub,
+body.wp--pause .wp-head .wp-sub{color:#FFE8CF !important}
+body.wp--stages .wp-head h1 em,
+body.wp--pause .wp-head h1 em{color:#FBBA72 !important}
+body.wp--stages .wp-head .wp-eyebrow,
+body.wp--pause .wp-head .wp-eyebrow{color:#FFD09A !important}
+body.wp--stages main :is(h2,h3){color:#FFF6E9 !important}
+body.wp--stages main .eyebrow{color:#FFD09A !important}
+body.wp--stages main em{color:#FBBA72 !important}
+body.wp--stages .vi-entry__cta{color:#2B0D03 !important}
+body.wp--stages :is(.btn-primary,.btn.primary),
+body.wp--pause :is(.btn-primary,.btn.primary){
+  background:linear-gradient(120deg,#FBBA72,#F09A4A) !important;
+  color:#2B0D03 !important;
+}
+body.wp--stages footer .footer-social a,
+body.wp--pause footer .footer-social a{color:#2B0D03 !important}
+body.wp--stages footer .footer-social a span,
+body.wp--pause footer .footer-social a span{color:#2B0D03 !important}
+body.wp--stages .v11-build,
+body.wp--pause .v11-build{opacity:1 !important;color:#F0C49A !important}
+/* reset breathing room + tip cards: dark brandy surfaces, cream text */
+body.wp--pause .wp-room{
+  background:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border:1px solid rgba(251,186,114,.3) !important;
+  color:#FFF3E2 !important;
+}
+body.wp--pause .wp-room .mode-label{color:#FFD09A !important}
+body.wp--pause .wp-room .orb{
+  background:radial-gradient(circle at 35% 30%,#FFD09A,#FBBA72 55%,#CA5310) !important;
+}
+body.wp--pause .wp-room :is(.phase,.count){color:#2B0D03 !important}
+body.wp--pause .wp-room .timer{color:#FFF6E9 !important}
+body.wp--pause .wp-room .note{color:#FFE8CF !important}
+body.wp--pause .wp-room .progress{background:rgba(251,186,114,.25) !important}
+body.wp--pause .tip{
+  background:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border:1px solid rgba(251,186,114,.28) !important;
+  color:#FFF3E2 !important;
+}
+body.wp--pause .tip :is(h2,p,span){color:#FFE8CF !important}
+body.wp--pause .tip h2{color:#FFF6E9 !important}
+body.wp--pause .step b{
+  background:#FBBA72 !important;color:#2B0D03 !important;
+  border-radius:999px;padding:1px 9px;
+}
+html body.wp--stages #stages .head h2,
+html body.wp--stages .block .head h2{color:#FFF6E9 !important;-webkit-text-fill-color:#FFF6E9 !important}
+html body.wp--stages .eyebrow{color:#FFD09A !important;-webkit-text-fill-color:#FFD09A !important}
+html body.wp--stages .wp-head h1 em,
+html body.wp--pause .wp-head h1 em,
+html body.wp--stages main em{color:#FBBA72 !important;-webkit-text-fill-color:#FBBA72 !important}
+html body.wp--stages main :is(.btn-primary,.btn.primary),
+html body.wp--pause main :is(.btn-primary,.btn.primary){
+  background-color:#F09A4A !important;
+  background-image:linear-gradient(120deg,#FBBA72,#F09A4A) !important;
+  color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important;
+}
+html body.wp--pause .wp-room .orb{
+  background:radial-gradient(circle at 35% 30%,#FFD09A,#FBBA72 55%,#E07B2A) !important;
+}
+body.wp--stages,body.wp--pause{--np-accent:#F09A4A;--np-accent-hover:#FBBA72;--wp-accent:#F09A4A}
+html body.wp--stages .flow-dot em{color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
+html body.wp--stages .custom-dial-hint{color:#8F250C !important;-webkit-text-fill-color:#8F250C !important}
+html body.wp--stages .custom-dial svg text{fill:#8F250C !important}
+html body.wp--stages .custom-dial-hint{
+  background:rgba(43,13,3,.88) !important;color:#FFE8CF !important;
+  -webkit-text-fill-color:#FFE8CF !important;
+  width:fit-content;max-width:92%;margin:2px auto 14px;padding:8px 16px;border-radius:999px;
+}
+html body.wp--stages .stages-flow #flowDialSlot{
+  background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.97),rgba(255,227,194,.94) 62%,rgba(251,186,114,.88) 100%) !important;
+}

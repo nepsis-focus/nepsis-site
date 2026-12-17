@@ -1,7 +1,7 @@
-/* Nepsis v148: Nav simplification 4 paths + Daily Card + more.html */
+/* Nepsis v149: contrast fix practice+reset (γράμματα ορατά) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v148';
+const CACHE_VERSION = 'nepsis-v149';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
