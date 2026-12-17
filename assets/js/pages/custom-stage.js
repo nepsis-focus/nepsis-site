@@ -107,10 +107,12 @@
     if (breakInput) breakInput.addEventListener("input", applyCustomRatio);
     // Flow navigation: one clear screen at a time, back always available.
     function showStep(step) {
+      const dir = step > currentStep ? "forward" : step < currentStep ? "back" : "";
       currentStep = step;
       document.querySelectorAll("[data-flow-step]").forEach(panel => {
         const active = Number(panel.dataset.flowStep) === step;
         panel.hidden = !active;
+        if (active && dir) panel.dataset.dir = dir; else delete panel.dataset.dir;
         panel.classList.toggle("is-active", active);
       });
       document.querySelectorAll("[data-flow-dot]").forEach(dot => {
