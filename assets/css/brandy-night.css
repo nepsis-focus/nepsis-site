@@ -326,3 +326,26 @@ html body.wp[class][class] header.coach-header,html body.wp[class][class] .site-
   background:rgba(43,13,3,.94) !important;
   border-bottom:1px solid rgba(251,186,114,.22) !important;
 }
+
+/* Square-frame fix (Alexandros 2026-12-17 23:43): no rectangular frame
+   hugging a pill anywhere; signed-in badge never overlaps the header. */
+/* wh-note: the pill is the inner span; the parent must not draw a box */
+html body .wh-note{
+  background:transparent !important;background-image:none !important;
+  border:0 !important;box-shadow:none !important;outline:0 !important;
+}
+html body .wh-note > span{
+  display:inline-block;border-radius:999px !important;
+  background:rgba(87,31,10,.85) !important;color:#FFE8CF !important;
+  border:1px solid rgba(251,186,114,.45) !important;
+  box-shadow:none !important;
+}
+/* signed-in badge: readable on dark header; on phones the profile pill
+   already shows the state, so the wide badge stays hidden (no overlap) */
+html body header #nepsis-auth-state{
+  background:rgba(87,31,10,.9) !important;color:#FFE8CF !important;
+  border:1px solid rgba(251,186,114,.45) !important;
+}
+@media (max-width:767px){
+  html body header #nepsis-auth-state{display:none !important}
+}
