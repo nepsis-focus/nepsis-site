@@ -201,11 +201,8 @@ try {
         // Avoid issuing repeated preview HTTP requests here; Netlify can reset concurrent requests.
         
         if (route === "/coach.html") {
-          if (!(await page.locator("#coachChatCard").isVisible())) failures.push(`${viewport.name}: AI Coach conversation card is not visible`);
-          if (!(await page.locator("#coachInput").isVisible())) failures.push(`${viewport.name}: AI Coach input is not visible`);
-          if (!(await page.locator("#coachConsent").count())) failures.push(`${viewport.name}: AI Coach consent control is missing`);
-          const firstPrompt = (await page.locator("#chatMessages").innerText()).trim();
-          if (!firstPrompt) failures.push(`${viewport.name}: AI Coach did not render its first question`);
+          if (!(await page.locator('a[href="https://t.me/nepsis_start_bot"]').first().isVisible())) failures.push(`${viewport.name}: Telegram Bot link is not visible`);
+          if (await page.locator("#coachInput").count()) failures.push(`${viewport.name}: AI Coach input must be gone`);
         }
 
         if (route === "/practice.html") {

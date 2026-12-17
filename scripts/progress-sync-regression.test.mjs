@@ -130,7 +130,7 @@ test("calendar and account writes are queued for reconnect under the active user
 });
 
 test("offline pages and sync scripts are precached", () => {
-  assert.match(serviceWorker, /nepsis-v139/);
+  assert.match(serviceWorker, /nepsis-v140/);
   assert.ok(serviceWorker.includes("asset('assets/js/pages/study-support.js')"));
   assert.ok(serviceWorker.includes("asset('assets/js/pwa-install.js')"));
   assert.ok(serviceWorker.includes("asset('assets/css/pwa-install.css')"));
@@ -141,9 +141,9 @@ test("offline pages and sync scripts are precached", () => {
   assert.ok(serviceWorker.includes("asset('assets/js/pages/custom-reset.js')"));
   assert.match(serviceWorker, /asset\('coach\.html'\)/);
   assert.match(serviceWorker, /asset\('assets\/js\/coach-config\.js'\)/);
-  assert.match(serviceWorker, /asset\('assets\/js\/pages\/coach\.js'\)/);
+  assert.ok(!serviceWorker.includes("assets/js/pages/coach.js"));
   assert.match(serviceWorker, /asset\('assets\/js\/pages\/coach-timer-bridge\.js'\)/);
-  assert.match(serviceWorker, /asset\('assets\/css\/pages\/coach\.css'\)/);
+  assert.ok(!serviceWorker.includes("assets/css/pages/coach.css"));
   assert.match(serviceWorker, /asset\('diary\.html'\)/);
   assert.match(serviceWorker, /asset\('my-nepsis\.html'\)/);
   assert.match(serviceWorker, /asset\('assets\/js\/offline-sync-queue\.js'\)/);

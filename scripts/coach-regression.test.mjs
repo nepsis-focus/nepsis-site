@@ -16,16 +16,14 @@ const [coach, html, core, coachPage, coachCss, edge, legacyEdge, timer, migratio
   read("assets/js/site-dock.js")
 ]);
 
-test("Coach is enabled and reachable from the existing Nepsis navigation", () => {
-  assert.ok(html.includes("assets/js/coach-config.js"));
-  assert.ok(html.includes("assets/js/pages/coach.js"));
-  assert.ok(html.includes('id="coachReactRoot"'));
-  assert.ok(html.includes('src="assets/js/islands.js?v=27"'));
-  assert.ok(coachPage.includes('id="coachChatCard"'));
-  assert.ok(coachCss.includes(".coach-page [hidden] { display: none !important; }"));
+test("Telegram bots replace AI Coach everywhere visible", () => {
+  assert.ok(html.includes("https://t.me/nepsis_start_bot"));
+  assert.ok(!html.includes("AI Coach"));
+  assert.ok(!html.includes('id="coachInput"'));
+  assert.ok(html.includes('src="assets/js/islands.js?v=28"'));
   assert.ok(home.includes('src="assets/js/site-dock.js"'));
   // Coach remains in the page menu; the compact bottom dock intentionally has four destinations.
-  assert.ok(practice.includes('href="coach.html"'));
+  assert.ok(practice.includes("https://t.me/nepsis_start_bot")); assert.ok(!practice.includes("AI Coach"));
   assert.match(dock, /key:\s*"stages"[\s\S]{0,180}href:\s*"practice\.html#stageGrid"/);
   assert.match(dock, /key:\s*"community"[\s\S]{0,180}href:\s*"community\.html"/);
 });
@@ -35,15 +33,14 @@ test("the AI Coach asks the three required questions in order, one at a time", (
   const time = coach.indexOf("How much time do you have?");
   const obstacle = coach.indexOf("What is getting in the way?");
   assert.ok(task >= 0 && task < time && time < obstacle);
-  assert.ok(html.includes('id="coachChoices"'));
-  assert.ok(html.includes('id="coachInput"'));
+  assert.ok(!html.includes('id="coachInput"'));
   assert.ok(!coach.includes('$("coachInput").type='));
   assert.ok(libraryJs.includes("article.card[data-save-id]"));
 });
 
-test("the page identifies AI and requires consent before sending answers", () => {
-  assert.ok(html.includes("artificial intelligence (AI)"));
-  assert.ok(html.includes('id="coachConsent"'));
+test("the bots page has no AI form or consent", () => {
+  assert.ok(!html.includes("artificial intelligence (AI)"));
+  assert.ok(!html.includes('id="coachConsent"'));
   assert.ok(coach.includes('coachConsent").checked'));
   assert.ok(edge.includes("body.consent !== true"));
 });
@@ -110,12 +107,12 @@ test("Library suggestions are restricted to existing article IDs", () => {
   assert.ok(core.includes("article-13"));
   assert.ok(edge.includes("LIBRARY_IDS.includes"));
   assert.ok(coach.includes("isValidLibraryId"));
-  assert.ok(library.includes("coach.html"));
+  assert.ok(library.includes("https://t.me/nepsis_start_bot")); assert.ok(!library.includes("AI Coach"));
   assert.ok(libraryJs.includes("coach-library-highlight"));
 });
 
-test("Google account sessions and Premium usage remain supported", () => {
-  assert.ok(html.includes("assets/js/google-oauth.js"));
+test("Google account sessions remain supported elsewhere", () => {
+  assert.ok(practice.includes("assets/js/google-oauth.js"));
   assert.ok(coach.includes("authClient.auth.getSession"));
   assert.ok(edge.includes("PREMIUM_MONTHLY_LIMIT = 50"));
   assert.ok(edge.includes("WHOP_API_KEY"));
@@ -132,7 +129,7 @@ test("reset return flow waits for the planned break and offline assets are refre
   assert.ok(reset.includes("custom-reset.js"));
   assert.ok(customReset.includes("customBreakUntil"));
   assert.ok(customReset.includes("Continue the custom session"));
-  assert.ok(sw.includes("nepsis-v139"));
+  assert.ok(sw.includes("nepsis-v140"));
   assert.ok(sw.includes("assets/js/pages/study-support.js"));
   assert.ok(sw.includes("assets/css/pages/study-support.css"));
   assert.ok(sw.includes("assets/js/coach-core.js"));

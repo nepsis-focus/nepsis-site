@@ -2,9 +2,7 @@
 (function (window, document) {
   "use strict";
   var flags = window.NepsisFeatureFlags || {};
-  var nav = document.querySelector("[data-coach-nav]");
-  if (nav && flags.aiCoach === true) nav.hidden = false;
-  if (flags.aiCoach !== true) return;
+  if (flags.timerHandoff !== true) return;
 
   var params;
   try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
@@ -12,7 +10,7 @@
   var minutes = Number(value);
   if (!value || !Number.isInteger(minutes) || minutes < 5 || minutes > 180) return;
 
-  // Coach-launched focus remains guest-first: hide only this route's OAuth entry point.
+  // Bot/students-launched focus remains guest-first: hide only this route's OAuth entry point.
   document.documentElement.dataset.coachGuestLaunch = "true";
   var accountButton = document.getElementById("accBtn");
   if (accountButton) {

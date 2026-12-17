@@ -1,6 +1,6 @@
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v139';
+const CACHE_VERSION = 'nepsis-v140';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -87,7 +87,6 @@ const CORE_ASSETS = [
   asset('assets/js/coach-config.js'),
   asset('assets/js/google-oauth.js'),
   asset('assets/js/coach-core.js'),
-  asset('assets/js/pages/coach.js'),
   asset('assets/js/pages/custom-stage.js'),
   asset('assets/js/pages/custom-reset.js'),
   asset('assets/js/pages/coach-timer-bridge.js'),
@@ -100,7 +99,6 @@ const CORE_ASSETS = [
   asset('assets/css/pages/index.css'),
   asset('assets/css/pages/home-warm.css'),
   asset('assets/css/pwa-install.css'),
-  asset('assets/css/pages/coach.css'),
   asset('assets/css/pages/practice.css'),
   asset('assets/css/pages/library.css'),
   asset('assets/css/warm-pages.css'),

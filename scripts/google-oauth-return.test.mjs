@@ -222,7 +222,7 @@ test("every Supabase client uses the same persisted auth options", () => {
     assert.equal(options, calls, name + " creates its Supabase client with shared auth options");
     assert.ok(calls > 0, name + " creates a Supabase client");
   }
-  assert.match(pages.coachHtml, /assets\/js\/google-oauth\.js/);
+  assert.ok(!/assets\/js\/google-oauth\.js/.test(pages.coachHtml)); // Telegram bots page needs no account
   assert.doesNotMatch(pages.diary, /createClient\(/);
 });
 

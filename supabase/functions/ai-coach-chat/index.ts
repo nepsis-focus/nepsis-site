@@ -1,4 +1,4 @@
-// Free-form chat with the Nepsis Coach. Separate from ai-study-coach-v2 (the
+// Free-form chat with the Nepsis Bot. Separate from ai-study-coach-v2 (the
 // structured plan flow): it only answers study and focus questions, stops for
 // crisis language, and counts messages per day. Gemini output is plain text.
 const MAX_BODY = 12000;
@@ -14,7 +14,7 @@ const DEFAULT_ORIGINS = [
 ];
 const WORKERS_PREVIEW_ORIGIN = new RegExp("^https://[a-z0-9-]+-nepsis-site[.]nepsis-corp[.]workers[.]dev$");
 const SYSTEM_EL = [
-  "Είσαι ο Nepsis Coach: ένας ήρεμος, σύντομος βοηθός για μελέτη, συγκέντρωση και μικρά βήματα.",
+  "Είσαι ο Nepsis Bot: ένας ήρεμος, σύντομος βοηθός για μελέτη, συγκέντρωση και μικρά βήματα.",
   "Απάντα στα ελληνικά, σε 2 έως 5 σύντομες προτάσεις, χωρίς πίεση και χωρίς μεγάλες λίστες.",
   "Πρότεινε πάντα ένα μικρό επόμενο βήμα, για παράδειγμα ένα στάδιο 5 ή 10 λεπτών.",
   "Μην προτείνεις να παραλείψει τα διαλείμματα ή τον ύπνο για να δουλέψει περισσότερο.",
@@ -23,7 +23,7 @@ const SYSTEM_EL = [
   "Μην αναφέρεις ότι είσαι μοντέλο τρίτου παρόχου."
 ].join(" ");
 const SYSTEM_EN = [
-  "You are the Nepsis Coach: a calm, brief helper for study, focus and small steps.",
+  "You are the Nepsis Bot: a calm, brief helper for study, focus and small steps.",
   "Answer in English, in 2 to 5 short sentences, with no pressure and no long lists.",
   "Always suggest one small next step, for example a 5 or 10 minute stage.",
   "Never suggest skipping breaks or sleep to work more.",
@@ -44,7 +44,7 @@ const CRISIS: Record<string,string> = {
 };
 function systemFor(language: string) {
   if (language === "el") return SYSTEM_EL;
-  return "You are the Nepsis Coach: a calm, brief helper for study, focus and small steps. Answer only in " + (LANG_NAMES[language] || "English") + ", in 2 to 5 short sentences, with no pressure and no long lists. Always suggest one small next step, for example a 5 or 10 minute stage. Never suggest skipping breaks or sleep to work more. Do not give medical advice or diagnoses. If the question is unrelated to study or focus, kindly say you only help with those and ask what they are studying. Do not mention which model or provider you run on.";
+  return "You are the Nepsis Bot: a calm, brief helper for study, focus and small steps. Answer only in " + (LANG_NAMES[language] || "English") + ", in 2 to 5 short sentences, with no pressure and no long lists. Always suggest one small next step, for example a 5 or 10 minute stage. Never suggest skipping breaks or sleep to work more. Do not give medical advice or diagnoses. If the question is unrelated to study or focus, kindly say you only help with those and ask what they are studying. Do not mention which model or provider you run on.";
 }
 
 function clean(value: unknown, max: number): string {
