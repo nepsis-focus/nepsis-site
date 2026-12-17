@@ -1080,6 +1080,25 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Ξεκίνα όταν δεν μπορείς (FAQ, κάτω από Reset) ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "faq.html#start-when-cant");
+  check(`start-when-cant-visible [${vp.name}]`, await page.locator("#start-when-cant").isVisible());
+  check(`start-when-cant-cards [${vp.name}]`, (await page.locator(".swc-card").count()) === 5);
+  check(`start-when-cant-checklist [${vp.name}]`, (await page.locator(".swc-checklist li").count()) === 4);
+  const hook = await page.locator(".swc-hook").textContent().catch(() => "");
+  check(`start-when-cant-hook [${vp.name}]`, /όρεξη/.test(hook || ""), hook || "no hook");
+  const cta = await page.locator(".swc-cta").boundingBox();
+  check(`start-when-cant-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  check(`start-when-cant-cta-href [${vp.name}]`, (await page.locator(".swc-cta").getAttribute("href")) === "practice.html#stageGrid");
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  check(`start-when-cant-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
+  check(`start-when-cant-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
+
 /* ---------- Focus Zone PC: no camera road, QR/code pairing ---------- */
 {
   const page = await newPage(VIEWPORTS[1], "el");
