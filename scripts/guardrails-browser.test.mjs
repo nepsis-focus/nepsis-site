@@ -1091,6 +1091,43 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Focus Zone PC: no camera road, QR/code pairing ---------- */
+{
+  const page = await newPage(VIEWPORTS[1], "el");
+  await goto(page, "focus-zone.html");
+  check("focus-pc-no-camera-default", await page.locator("#fzPair").isVisible());
+  check("focus-pc-qr-rendered", await page.locator("#fzQr svg").count() === 1);
+  const code = await page.evaluate(() => window.__fz && window.__fz.pairCode());
+  check("focus-pc-pair-code", typeof code === "string" && code.length === 8, String(code));
+  check("focus-pc-camera-optional-tab", await page.locator('[data-pc-view="camera"]').isVisible());
+  await page.locator('[data-pc-view="camera"]').click();
+  await page.waitForTimeout(300);
+  check("focus-pc-camera-view-optional", await page.locator("#fzCameraBtn").isVisible());
+  await page.locator('[data-pc-view="pair"]').click();
+  await page.waitForTimeout(300);
+  await page.evaluate(() => window.__fz.simulatePhone("phone-ready"));
+  await page.waitForTimeout(200);
+  check("focus-pc-phone-ready-status", /συνδέθηκε/.test(await page.locator("#fzPairStatus").textContent() || ""));
+  await page.locator("#fzStart").click();
+  await page.waitForTimeout(700);
+  check("focus-pc-fullscreen-zen", await page.locator("#fzZen").isVisible());
+  await page.evaluate(() => window.__fz.simulatePhone("phone-pickup"));
+  await page.waitForTimeout(400);
+  check("focus-pc-phone-pickup-warning", /Άσε το κινητό κάτω/.test(await page.locator("#fzSheetTitle").textContent() || ""));
+  await page.evaluate(() => window.__fz.simulatePhone("phone-down"));
+  await page.waitForTimeout(300);
+  const st = await page.evaluate(() => window.__fz.session());
+  check("focus-pc-phone-down-resumes", st && st.phase === "running" && st.chancesLeft === 2, JSON.stringify(st));
+  check("focus-pc-no-js-errors", page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+  const phone = await newPage(VIEWPORTS[0], "el");
+  await goto(phone, "focus-zone.html?pair=ABCD2345&role=phone");
+  check("focus-phone-companion", await phone.locator("#fzCompanion").isVisible());
+  check("focus-phone-companion-code", (await phone.locator("#fzCompanionCode").inputValue()) === "ABCD2345");
+  check("focus-phone-companion-no-errors", phone._errors.length === 0, phone._errors.join("; "));
+  await phone._ctx.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);
