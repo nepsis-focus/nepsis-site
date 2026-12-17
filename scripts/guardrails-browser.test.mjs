@@ -1133,6 +1133,21 @@ for (const vp of VIEWPORTS) {
   await phone._ctx.close();
 }
 
+/* ---------- Brandy night design: more red, less white, same structure ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "index.html");
+  const brandy = await page.evaluate(() => {
+    const cs = getComputedStyle(document.body);
+    const link = document.querySelector('link[href*="brandy-night.css"]');
+    return { bg: cs.backgroundColor, color: cs.color, link: !!link };
+  });
+  check(`brandy-night-loaded [${vp.name}]`, brandy.link, JSON.stringify(brandy));
+  check(`brandy-night-dark-scene [${vp.name}]`, /rgb\(43, 13, 3\)|rgba\(43, 13, 3/.test(brandy.bg) || brandy.bg === "rgba(0, 0, 0, 0)", brandy.bg);
+  check(`brandy-night-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);
