@@ -15,7 +15,7 @@ body .wc-card { padding-top: 62px !important; }
 }
 .wc-lights button > span {
   width: 12px; height: 12px; border-radius: 50%; background: var(--wc-dot);
-  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .16); transition: filter var(--ds-duration-fast) var(--ds-ease), transform var(--ds-duration-fast) var(--ds-ease);
+  box-shadow: inset 0 0 0 .5px rgba(74, 30, 10, .16); transition: filter var(--ds-duration-fast) var(--ds-ease), transform var(--ds-duration-fast) var(--ds-ease);
 }
 .wc-lights button:hover > span, .wc-lights button:focus-visible > span { filter: brightness(.94); }
 .wc-lights button:active > span { transform: scale(.9); }

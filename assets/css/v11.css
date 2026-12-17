@@ -336,7 +336,7 @@ body.v11 .grid#cards .card{border-radius:var(--ds-radius-card)!important}
 .v11-barcol .snum{width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
   background:#EFE6D6; color:var(--v11-sage); font-weight:700; font-size:12px}
 .v11-barcol.now .snum{background:var(--v11-ember); color:#fff}
-.v11-barcol .sname{font-size:11px; font-weight:700; color:var(--v11-muted);
+.v11-barcol .sname{font-size:12px; font-weight:700; color:var(--v11-muted);
   max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 body.v11 .nepsis-chart-panel{display:none} /* replaced by the V11 analytics card */
 .v11-profiletag{
@@ -459,7 +459,7 @@ body.v11 #accBtn,body.v11 #accountBtn,body.v11 .acc-btn,body.v11 .account-btn{ba
 @media(max-width:560px){body.v11 .nepsis-lang-select{max-width:104px;font-size:12px;padding:8px 24px 8px 10px}body.v11 .v11-profile,body.v11 #accountBtn,body.v11 #accBtn{padding:9px 12px;font-size:12.5px}}
 body.v11.home-sage .wh-hero,body.v11 .wh-hero{background:transparent!important}
 body.v11 .mini-timer{transform:none!important}
-@media(max-width:560px){.v11-pill a,.v11-pill button{padding:9px 9px;font-size:11.5px}}
+@media(max-width:560px){.v11-pill a,.v11-pill button{padding:9px 9px;font-size:12px}}
 
 /* ===== Live regression fixes (user screenshots) ===== */
 /* Nothing overlaps: footer links and Get in touch get their own rows. */
@@ -575,7 +575,7 @@ body.v11>.v11-pill{align-items:center}
 body.v11>.v11-pill a,body.v11>.v11-pill button{
   box-sizing:border-box;height:44px;min-height:44px;padding:0 13px;
   font-size:12.5px!important;line-height:1;justify-content:center}
-@media(max-width:560px){body.v11>.v11-pill a,body.v11>.v11-pill button{padding:0 9px;font-size:11.5px!important}}
+@media(max-width:560px){body.v11>.v11-pill a,body.v11>.v11-pill button{padding:0 9px;font-size:12px!important}}
 /* Header controls: never clipped, always tappable. */
 body.v11 header .nepsis-lang-btn,body.v11 header .nepsis-lang-select,
 body.v11 header #accBtn,body.v11 header #accountBtn,body.v11 header .acc-btn,
@@ -653,7 +653,7 @@ body.v11 footer a{display:inline-flex;align-items:center;min-height:44px;
   color:#FFD0A8!important}
 body.v11 footer .footer-social a{min-height:48px;color:var(--ds-surface-soft)!important}
 body.v11 footer .v11-touch{min-height:48px;color:var(--ds-brandy)!important}
-body.v11 .v11-build{font-size:11px;opacity:.55;font-weight:600}
+body.v11 .v11-build{font-size:12px;opacity:.55;font-weight:600}
 /* Nothing may push the page sideways; long words/URLs wrap. */
 body.v11 main,body.v11 section,body.v11 footer,body.v11 header{max-width:100%}
 body.v11 h1,body.v11 h2,body.v11 h3,body.v11 p,body.v11 li{overflow-wrap:break-word}
@@ -733,7 +733,7 @@ body.v11 .stages .stage:nth-child(6){animation-delay:.5s}
 @media (prefers-reduced-motion: reduce){body.v11 .stages .stage{animation:none!important}}
 
 /* ===== Lucide icons + smooth everywhere (2026-12-14) ===== */
-.v11-pill a,.v11-pill button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 14px 6px;font-size:11px;line-height:1.1}
+.v11-pill a,.v11-pill button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 14px 6px;font-size:12px;line-height:1.1}
 .v11-pill-ic{width:22px;height:22px;display:block}
 .v11-menu-icon{display:block;line-height:0}
 .v11-menuitem .ic{display:grid;place-items:center;color:var(--v11-ember,#D8622A)}

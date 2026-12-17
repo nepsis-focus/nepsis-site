@@ -12,7 +12,7 @@
   --coach-on-accent: #1d1d1f;
   --coach-glow: rgba(240, 112, 42, .12);
   --coach-shadow: var(--ds-shadow-md);
-  min-height: 100vh;
+  min-height: 100svh;
   color: var(--coach-text);
   background-color: var(--coach-canvas);
   background-image: none;
@@ -66,7 +66,7 @@
 .coach-page .scrim.open { opacity: 1; pointer-events: auto; }
 .coach-wrap { padding: clamp(38px, 6vw, 76px) 0 72px; }
 .coach-hero { position: relative; max-width: 760px; margin: 0 0 clamp(30px, 4vw, 48px); }
-.coach-kicker { display: flex; align-items: center; gap: 9px; color: var(--coach-accent); font-size: .73rem; font-weight: 800; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; }
+.coach-kicker { display: flex; align-items: center; gap: 9px; color: var(--coach-accent); font-size: .75rem; font-weight: 800; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; }
 .coach-kicker-mark { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 14px var(--coach-accent); }
 .coach-hero h1 { max-width: 14ch; margin: 17px 0 15px; color: var(--coach-text); font-size: clamp(2.65rem, 6.5vw, 5.15rem); font-weight: 720; letter-spacing: -.065em; line-height: .99; text-wrap: balance; }
 .coach-hero p { max-width: 59ch; margin: 0; color: var(--coach-muted); font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.72; }
@@ -101,7 +101,7 @@
 .coach-energy-option input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
 .coach-energy-card { min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 3px; border: 1px solid var(--coach-border); border-radius: var(--ds-radius-control); color: var(--coach-muted); background: rgba(255,255,255,.025); text-align: center; transition: border-color var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease), background var(--ds-duration-fast) var(--ds-ease), transform var(--ds-duration-fast) var(--ds-ease); }
 .coach-energy-card strong { color: var(--coach-text); font-size: .94rem; font-variant-numeric: tabular-nums; }
-.coach-energy-card span { font-size: .65rem; font-weight: 650; line-height: 1.12; }
+.coach-energy-card span { font-size: .75rem; font-weight: 650; line-height: 1.12; }
 .coach-energy-option:hover .coach-energy-card { border-color: rgba(240,160,107,.5); }
 .coach-energy-option input:checked + .coach-energy-card { border-color: var(--coach-accent); color: var(--coach-text); background: var(--coach-glow); box-shadow: inset 0 0 0 1px rgba(240,160,107,.16); }
 .coach-energy-option input:checked + .coach-energy-card strong { color: var(--coach-accent); }
@@ -178,11 +178,11 @@
 .coach-side-card h2 { max-width: 12ch; margin-bottom: 24px; font-size: clamp(1.55rem, 2.6vw, 2rem); }
 .coach-side-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .coach-side-steps li { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 11px; padding: 15px 0; border-top: 1px solid var(--coach-border); }
-.coach-side-steps li > span { padding-top: 1px; color: var(--coach-accent); font-size: .73rem; font-variant-numeric: tabular-nums; font-weight: 800; }
+.coach-side-steps li > span { padding-top: 1px; color: var(--coach-accent); font-size: .75rem; font-variant-numeric: tabular-nums; font-weight: 800; }
 .coach-side-steps strong { color: var(--coach-text); font-size: .88rem; }
 .coach-side-steps p { margin: 3px 0 0; color: var(--coach-muted); font-size: .8rem; line-height: 1.5; }
 .coach-side-privacy { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 13px; border-radius: var(--ds-radius-control); background: rgba(8,10,12,.24); }
-.coach-side-lock { width: 18px; flex: 0 0 18px; color: var(--coach-accent); font-size: .7rem; line-height: 1.5; }
+.coach-side-lock { width: 18px; flex: 0 0 18px; color: var(--coach-accent); font-size: .75rem; line-height: 1.5; }
 .coach-side-privacy p { margin: 0; color: var(--coach-muted); font-size: .77rem; line-height: 1.55; }
 .coach-upsell { border-color: rgba(240,160,107,.28); background: var(--coach-raised); }
 .coach-upsell p { margin: .65rem 0 1rem; color: var(--coach-muted); line-height: 1.6; }
@@ -235,7 +235,7 @@
   .coach-page .menu-btn { width: 40px; height: 40px; flex-basis: 40px; }
   .coach-energy-options { gap: 4px; }
   .coach-energy-card { min-height: 58px; padding-inline: 2px; border-radius: var(--ds-radius-control); }
-  .coach-energy-card span { font-size: .6rem; }
+  .coach-energy-card span { font-size: .75rem; }
   .coach-step-number { width: 42px; height: 42px; flex-basis: 42px; }
 }
 @media (forced-colors: active) {
@@ -270,7 +270,7 @@
 .coach-chat-message{max-width:min(88%,620px);padding:14px 17px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:var(--card)}
 .coach-chat-message.is-user{align-self:flex-end;background:#fff2df;border-color:#f1d4b1}
 .coach-chat-message.is-coach{align-self:flex-start}
-.coach-chat-speaker{display:block;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin-bottom:5px}
+.coach-chat-speaker{display:block;font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin-bottom:5px}
 .coach-chat-message p{margin:0;line-height:1.55}
 .coach-chat-form{display:grid;gap:10px;margin-top:12px}
 .coach-chat-form textarea,.coach-adjust-form textarea,.coach-reflection-card textarea{width:100%;font:inherit;line-height:1.5;padding:13px 15px;border:1.5px solid var(--border);border-radius:var(--ds-radius-control);background:#fff;color:var(--fg);resize:vertical}
@@ -299,7 +299,7 @@
 
 .coach-research-source{display:inline-flex;width:max-content;max-width:100%;font-size:.82rem;font-weight:800;color:var(--coach-accent);text-decoration:underline;text-underline-offset:3px}
 
-.coach-account-status{font-size:.72rem;font-weight:800;color:var(--coach-muted);max-width:170px;text-align:right}
+.coach-account-status{font-size:.75rem;font-weight:800;color:var(--coach-muted);max-width:170px;text-align:right}
 
 .coach-crisis-sources{display:flex;flex-wrap:wrap;gap:12px}
 .coach-crisis-sources a{font-size:.86rem}

@@ -192,7 +192,7 @@ html.np-side-ready .fr-menu-button {
 .np-side__title {
   margin: 14px 10px 4px;
   color: var(--np-muted);
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -209,7 +209,7 @@ html.np-side-ready .fr-menu-button {
   border-radius: var(--ds-radius-control);
   color: var(--np-muted);
   font: inherit;
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-align: left;

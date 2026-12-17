@@ -67,7 +67,7 @@ body :is(.card,.panel,.sheet,.modal,.drawer,.v11-sheet,.np-card,.info-card,
   background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96)) !important;
   border:1px solid rgba(251,186,114,.26) !important;
   color:#FFF3E2 !important;
-  box-shadow:0 24px 48px -24px rgba(0,0,0,.65) !important;
+  box-shadow:0 24px 48px -24px rgba(74, 30, 10,.65) !important;
 }
 body :is(section,.section,.wh-promise,.wh-wrap){background:transparent}
 body footer,body .site-footer,body .v11-footer{
@@ -292,7 +292,7 @@ html body.wp main .wp-head{
   background-color:rgba(61,20,7,.94) !important;
   background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
   border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
-  box-shadow:0 24px 48px -24px rgba(0,0,0,.65) !important;
+  box-shadow:0 24px 48px -24px rgba(74, 30, 10,.65) !important;
 }
 html body.wp .wp-head .wp-sub,
 html body.wp--mine .welcome :is(h2,p),
