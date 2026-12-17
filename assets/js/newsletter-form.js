@@ -1,14 +1,14 @@
 (() => {
   const copy = {
     el: {
-      placeholder: "το email σου",
+      placeholder: "name@example.com",
       loading: "Στέλνεται…",
       success: "Σχεδόν έτοιμο. Έλεγξε το inbox σου και επιβεβαίωσε την εγγραφή.",
       invalid: "Γράψε ένα έγκυρο email για να συνεχίσεις.",
       error: "Κάτι δεν πήγε καλά. Δοκίμασε ξανά σε λίγο."
     },
     en: {
-      placeholder: "your email address",
+      placeholder: "name@example.com",
       loading: "Sending…",
       success: "Almost there. Check your inbox and confirm your subscription.",
       invalid: "Enter a valid email address to continue.",
@@ -28,8 +28,8 @@
     if (!input || !button || !status) return;
 
     const originalButton = {
-      el: buttonLabel?.dataset.el || "Εγγραφή",
-      en: buttonLabel?.dataset.en || "Subscribe"
+      el: buttonLabel?.dataset.el || "Θέλω να γραφτώ",
+      en: buttonLabel?.dataset.en || "Count me in"
     };
 
     const syncLanguage = () => {
