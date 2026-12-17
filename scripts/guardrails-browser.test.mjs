@@ -989,6 +989,7 @@ for (const vp of VIEWPORTS) {
   await goto(page, "focus-zone.html");
   check(`focus-zone-loads [${vp.name}]`, await page.locator("#fzStart").isVisible());
   check(`focus-zone-card [${vp.name}]`, (await page.locator(".fz-stamp").count()) === 10);
+  check(`focus-zone-ritual [${vp.name}]`, (await page.locator(".fz-ritual li").count()) === 3 && /Κινητό κάτω\. Χρόνος πίσω\./.test(await page.locator(".fz-ritual").textContent() || ""));
   await page.locator("#fzStart").click();
   await page.waitForTimeout(600);
   check(`focus-zone-zen [${vp.name}]`, await page.locator("#fzZen").isVisible());
