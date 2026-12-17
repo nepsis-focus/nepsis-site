@@ -43,7 +43,7 @@ try {
   }, { timeout: 15000 });
   await page.waitForFunction(async () => {
     const names = await caches.keys();
-    const cacheName = names.find(name => name === "nepsis-static-nepsis-v148");
+    const cacheName = names.find(name => /^nepsis-static-nepsis-v\d+$/.test(name));
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
