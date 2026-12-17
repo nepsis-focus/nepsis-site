@@ -63,7 +63,7 @@ body .wh-note{background:rgba(87,31,10,.65) !important;border:1px solid rgba(251
 body :is(.card,.panel,.sheet,.modal,.drawer,.v11-sheet,.np-card,.info-card,
   .library-card,.article-card,.premium-card,.plan-card,.stage-card,.quiz-card,
   .diary-card,.progress-card,.exam-card,.student-card,.community-card,
-  [class*="-card"],[class*="__card"]){
+  [class$="-card"],[class*="-card "],[class$="__card"],[class*="__card "]){
   background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96)) !important;
   border:1px solid rgba(251,186,114,.26) !important;
   color:#FFF3E2 !important;
@@ -214,4 +214,115 @@ html body.wp--stages .custom-dial-hint{
 }
 html body.wp--stages .stages-flow #flowDialSlot{
   background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.97),rgba(255,227,194,.94) 62%,rgba(251,186,114,.88) 100%) !important;
+}
+
+/* Screenshot fix (Alexandros 2026-12-17 22:10): red appearance must keep
+   every letter readable on every page, v11 or not. No square frames around
+   card inner text, no header overlap, no cream text on white cards. */
+/* header: dark full-width on all pages, no white strips at the edges */
+html body header,html body header.top,html body .site-header{
+  background-color:rgba(43,13,3,.94) !important;background-image:none !important;
+  color:#FFF3E2 !important;
+}
+html body header :is(.wrap,.top-in,.site-header__inner,.coach-header-inner){
+  background-color:transparent !important;background-image:none !important;
+}
+/* main text cream on dark, all pages (not only body.v11) */
+html body main :is(h1,h2,h3,h4,h5,h6){color:#FFF6E9 !important}
+html body main :is(p,li,span,div,strong,small,label,td,th){color:#FFE8CF !important}
+html body main :is(.wh-eyebrow,[class*="eyebrow"],[class*="kicker"]){color:#FBBA72 !important}
+html body main :is(.wh-btn,.btn-primary,.btn.primary) :is(span,b){color:#2B0D03 !important}
+html body main :is(input,textarea,select){color:#2B0D03 !important}
+html body main a{color:#FBBA72}
+/* remaining light surfaces go dark brandy so cream letters stay readable */
+html body main :is(.welcome,.tool-panel,.stat,.wp-head,.fz-ritual li,
+  .challenge-item,.goal-list,.routine-note,.sync-status){
+  background-color:rgba(61,20,7,.92) !important;
+  background-image:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96)) !important;
+  border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
+}
+html body main .challenge-track{background-color:rgba(251,186,114,.18) !important}
+html body main .wp-eyebrow{
+  background-color:rgba(87,31,10,.92) !important;color:#FBBA72 !important;
+  border:1px solid rgba(251,186,114,.4) !important;
+}
+/* card inner elements never get their own square frame */
+html body main :is([class*="-card__"],[class*="-card-"]):not([class$="__btn"]):not([class$="-chip"]){
+  border:0 !important;box-shadow:none !important;
+}
+html body main :is(.daily-card__eyebrow,.daily-card__text,.fz-card-top,.fz-card-meta){
+  background:transparent !important;background-image:none !important;
+}
+/* header controls: readable pills, never clipped circles or overlap */
+@media (max-width:767px){
+  html body header :is(.top-in,.wrap.top,.site-header__inner){
+    display:flex !important;flex-wrap:nowrap !important;align-items:center;
+    gap:6px;padding-inline:10px !important;min-width:0;
+  }
+  html body header :is(.nav-left,.head-right,.headright){
+    display:flex !important;flex-wrap:nowrap !important;align-items:center;
+    gap:6px;min-width:0;
+  }
+  html body header .head-right,html body header .headright{margin-left:auto}
+  html body header .logo{flex:none}
+  html body header .v11-wordmark{display:none !important}
+  html body header :is(#accBtn,#accountBtn,#communityAccountBtn,.acc-btn,.account-btn,.v11-profile){
+    display:inline-flex !important;align-items:center;justify-content:center;
+    flex:none !important;width:auto !important;min-width:0 !important;max-width:38vw;
+    height:44px !important;min-height:44px !important;
+    padding:0 12px !important;margin:0 !important;
+    border:0 !important;border-radius:999px !important;
+    background:#8F250C !important;color:#FBBA72 !important;
+    font-size:12.5px !important;font-weight:800;line-height:1 !important;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  html body header .nepsis-lang-btn{
+    flex:none !important;width:auto !important;max-width:32vw;height:44px !important;
+    padding:0 10px !important;border-radius:999px !important;
+    font-size:12.5px !important;white-space:nowrap;overflow:hidden;
+  }
+  html body header .nepsis-lang-btn span{overflow:hidden;text-overflow:ellipsis}
+}
+
+/* specificity pass: premium/v11 page rules must not win over readable text */
+html body.wp--mine main section.welcome,
+html body.wp--mine .dashboard-stats .stat,
+html body.wp main article.tool-panel,
+html body.wp main .wp-head{
+  background-color:rgba(61,20,7,.94) !important;
+  background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
+  box-shadow:0 24px 48px -24px rgba(0,0,0,.65) !important;
+}
+html body.wp .wp-head .wp-sub,
+html body.wp--mine .welcome :is(h2,p),
+html body.wp--mine .stat :is(strong,span,small,p),
+html body.wp article.tool-panel :is(h2,h3,p,strong,small,span){
+  color:#FFE8CF !important;
+}
+html body.wp--mine .welcome .eyebrow,
+html body.wp article.tool-panel .section-kicker{color:#FBBA72 !important;background-color:rgba(87,31,10,.92) !important}
+@media (max-width:767px){
+  html body.v11 header.top :is(#accBtn,#accountBtn,#communityAccountBtn,.acc-btn,.account-btn,.v11-profile),
+  html body.v11 header :is(#accBtn,#accountBtn,#communityAccountBtn,.acc-btn,.account-btn,.v11-profile){
+    flex:0 1 auto !important;width:auto !important;min-width:0 !important;max-width:34vw;
+    padding:0 12px !important;font-size:12.5px !important;
+    background:#8F250C !important;color:#FBBA72 !important;border-radius:999px !important;
+  }
+}
+html body.wp .wp-head .wp-eyebrow{color:#FBBA72 !important;background-color:rgba(87,31,10,.92) !important}
+html body main button.v11-folder{
+  background-color:rgba(61,20,7,.94) !important;
+  background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  color:#FFF3E2 !important;border-color:rgba(251,186,114,.26) !important;
+}
+html body main button.v11-folder :is(span,strong,p){color:#FFE8CF !important}
+html body.wp header.top,html body.v11 header.top,html body.wp .site-header{
+  background-color:rgba(43,13,3,.94) !important;background-image:none !important;
+}
+html body.wp[class][class] > header,html body.wp[class][class] header.top,
+html body[class][class][class] > header,html body[class][class][class] header.top,
+html body.wp[class][class] header.coach-header,html body.wp[class][class] .site-header{
+  background:rgba(43,13,3,.94) !important;
+  border-bottom:1px solid rgba(251,186,114,.22) !important;
 }
