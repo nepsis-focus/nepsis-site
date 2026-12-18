@@ -416,6 +416,44 @@ for (const vp of VIEWPORTS) {
       `ring ${Math.round(t.ringH)}px time ${Math.round(t.timeH)}px scrollW ${t.scrollW}/${t.vw}`);
     await page._ctx.close();
   }
+  // REGRESSION 2026-12-18 (daily check): a stale completed saved session
+  // of the same duration (60') instantly "completed" a brand-new custom
+  // 60/20 plan («Το έκανες. 60 λεπτά…» with no timer run). A custom block
+  // start must drop stale credentials and start fresh server-verified.
+  {
+    const page = await newPage(vp);
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem("nepsis-timer-session-custom:60", JSON.stringify({
+          session_id: "00000000-0000-4000-8000-000000000099", token: "a".repeat(64)
+        }));
+      } catch (e) {}
+    });
+    await page.route("**/functions/v1/focus-timer", async route => {
+      const body = JSON.parse(route.request().postData() || "{}");
+      const stale = body.session_id === "00000000-0000-4000-8000-000000000099";
+      await route.fulfill({
+        status: 200, contentType: "application/json",
+        body: JSON.stringify(stale
+          ? { ok: true, completed: true, active: false, remaining_seconds: 0, session_id: body.session_id }
+          : { ok: true, completed: false, active: true, remaining_seconds: 3599, session_id: "00000000-0000-4000-8000-000000000100" })
+      });
+    });
+    await goto(page, "practice.html?custom=1&coachStart=60&customTotal=60&customBlock=60&customBreak=20&customRemaining=60#stage-60");
+    const running60 = await page.waitForFunction(
+      () => document.querySelector(".stage.is-running"), { timeout: 6000 }
+    ).then(() => true).catch(() => false);
+    await page.waitForTimeout(1200);
+    const t60 = await page.evaluate(() => ({
+      overlay: document.querySelector("#customSessionOverlay")?.innerText || "",
+      time: document.querySelector(".stage.is-running [data-time]")?.getAttribute("aria-label") || "",
+      completedParam: location.search.includes("customCompleted=1")
+    }));
+    check(`REGRESSION custom-60-stale-completed-not-instant [${vp.name}]`,
+      running60 && !t60.overlay && !t60.completedParam && /^59:/.test(t60.time),
+      JSON.stringify({ running60, ...t60 }));
+    await page._ctx.close();
+  }
   // Stages flow 3 screens (Αλέξανδρος 2026-12-16): ready -> free time
   // (one dial) -> own study/break ratio -> plan confirmation -> timer.
   {
