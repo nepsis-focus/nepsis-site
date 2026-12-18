@@ -1,7 +1,7 @@
-/* Nepsis v157: 60 timer stale-session fix */
+/* Nepsis v158: Πακέτο A FAQ τι δουλεύει (μετά 60 timer fix v157) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v157';
+const CACHE_VERSION = 'nepsis-v158';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
