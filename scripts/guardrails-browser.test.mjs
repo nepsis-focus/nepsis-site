@@ -1137,6 +1137,24 @@ for (const vp of VIEWPORTS) {
 }
 
 
+
+/* ---------- Πακέτο A 18/12: Τι δουλεύει πραγματικά (FAQ) ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "faq.html#what-works");
+  check(`package-a-what-works-visible [${vp.name}]`, await page.locator("#what-works").isVisible());
+  check(`package-a-what-works-cards [${vp.name}]`, (await page.locator(".ww-card").count()) === 5);
+  const hook = await page.locator(".ww-hook").textContent().catch(() => "");
+  check(`package-a-what-works-hook [${vp.name}]`, /άλλη εφαρμογή/.test(hook || ""), hook || "no hook");
+  const cta = await page.locator(".ww-cta").boundingBox();
+  check(`package-a-what-works-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  check(`package-a-what-works-cta-href [${vp.name}]`, (await page.locator(".ww-cta").getAttribute("href")) === "practice.html#stageGrid");
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  check(`package-a-what-works-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
+  check(`package-a-what-works-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 /* ---------- Focus Zone PC: no camera road, QR/code pairing ---------- */
 {
   const page = await newPage(VIEWPORTS[1], "el");
