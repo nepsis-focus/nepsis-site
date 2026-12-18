@@ -18,7 +18,7 @@ body.wp--break .lang button:hover,body.wp--break .back:hover{border-color:var(--
 @media (max-width:560px){
   body.wp--break .wrap{width:calc(100% - 24px)}
   body.wp--break .controls{gap:5px}
-  body.wp--break .lang button,body.wp--break .back{padding:6px 9px;font-size:.72rem}
+  body.wp--break .lang button,body.wp--break .back{padding:6px 9px;font-size:.75rem}
 }
 body.wp--break .break-wrap{max-width:640px;margin:0 auto;padding:8px 16px 56px}
 body.wp--break .break-hero{text-align:center;padding:18px 0 6px}
