@@ -740,7 +740,17 @@
       : "Checking timer…";
     renderStageLabels();
     try {
-      const result = await timerRequest("start", state);
+      let result = await timerRequest("start", state);
+      if (result.completed && state.customSession && !state.startedAt) {
+        // A custom block start is always a NEW block (first block of a
+        // plan, or next block after a break). A completed reply here can
+        // only be a stale saved session of the same duration (e.g. 60')
+        // from an earlier plan whose credentials were never cleared —
+        // it must not instantly "complete" the new plan. Drop the stale
+        // credentials and start fresh, still server-verified.
+        clearTimerCredentials(state);
+        result = await timerRequest("start", state);
+      }
       if (result.completed) {
         finishTimer(state);
         return;
@@ -1324,6 +1334,12 @@
   async function restoreTimers() {
     await Promise.all(STAGES.map(async function (stage) {
       const state = timers[stage.min];
+      // Arrival with coachStart is a NEW custom block (plan start or next
+      // block after a break), not a reload: never restore/finish a saved
+      // same-duration session here, or a stale completed 60' instantly
+      // "completes" the new plan. The handoff Start creates/resumes the
+      // server session; a plain reload (no coachStart) still restores.
+      if (state.customSession && timerParams.has("coachStart")) return;
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(timerStorageKey(state)) || "null"); } catch (e) {}
       if (!saved || typeof saved.token !== "string" || !/^[0-9a-f]{64}$/.test(saved.token) ||
