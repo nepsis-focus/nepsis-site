@@ -140,12 +140,12 @@ try {
         const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
         status = response?.status() ?? null;
         await page.locator("body").waitFor({ state: "visible", timeout: 10000 });
-        await page.waitForTimeout(700);
+        await page.waitForTimeout(350);
         // The home page opens with a deliberate full-screen "hello" that any tap closes.
         // Close it the way a visitor would, then check the page underneath.
         if (await page.locator("#welcomeSplash:visible").count()) {
           await page.click("#welcomeSplash");
-          await page.waitForTimeout(450);
+          await page.waitForTimeout(250);
         }
         if (route === "/focus-rooms.html") await page.locator(".dc-join").waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
