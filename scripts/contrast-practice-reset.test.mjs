@@ -31,6 +31,9 @@ async function newPage(vp, lang = "en") {
     try {
       localStorage.setItem("nepsis-lang", l);
       localStorage.setItem("nepsis-analytics-consent-v1", "denied");
+      // PWA install prompt is a site-wide component (daily pair 12); keep
+      // it out of this page-scoped scan so timing cannot flake the gate.
+      localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000));
     } catch (e) {}
   }, lang);
   const page = await ctx.newPage();
@@ -125,6 +128,23 @@ for (const vp of VIEWPORTS) {
       rows.slice(0, 6).map(r => `${r.sel} "${r.txt}" ${r.cr}<${r.need}`).join(" | "));
 
     if (path === "reset.html") {
+      // Daily simplicity 2026-12-18: one timer readout (orb count), one
+      // clear primary action, and a next step back to studying.
+      const resetUi = await page.evaluate(() => {
+        const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0; };
+        const timer = document.querySelector("#timer"), count = document.querySelector("#count");
+        const start = document.querySelector("#start"), reset = document.querySelector("#reset");
+        const next = document.querySelector(".reset-next");
+        return {
+          timerVisible: !!timer && vis(timer), countVisible: !!count && vis(count),
+          startBg: start ? getComputedStyle(start).backgroundImage + getComputedStyle(start).backgroundColor : "",
+          resetBg: reset ? getComputedStyle(reset).backgroundImage + getComputedStyle(reset).backgroundColor : "",
+          nextVisible: !!next && vis(next), nextHref: next ? next.getAttribute("href") : ""
+        };
+      });
+      check(`[${vp.name}] reset shows one timer readout`, resetUi.countVisible && !resetUi.timerVisible, JSON.stringify(resetUi));
+      check(`[${vp.name}] reset Start is the clear primary`, resetUi.startBg !== resetUi.resetBg, JSON.stringify(resetUi));
+      check(`[${vp.name}] reset has next step to practice`, resetUi.nextVisible && /practice/.test(resetUi.nextHref || ""), JSON.stringify(resetUi));
       await page.locator("#start").scrollIntoViewIfNeeded();
       await page.locator("#start").click();
       await page.waitForTimeout(400);
@@ -139,12 +159,37 @@ for (const vp of VIEWPORTS) {
         rows2.slice(0, 4).map(r => `${r.sel} "${r.txt}" ${r.cr}`).join(" | "));
     }
     if (path === "practice.html") {
+      // Daily simplicity 2026-12-18: the hero must offer its one main
+      // action on phones too (it was display:none <=430px, so the first
+      // screen had no way to start).
+      const heroCta = await page.evaluate(() => {
+        const a = document.querySelector(".wp-actions .btn-primary");
+        if (!a) return { visible: false };
+        const s = getComputedStyle(a), r = a.getBoundingClientRect();
+        return { visible: s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height >= 44, h: Math.round(r.height) };
+      });
+      check(`[${vp.name}] practice hero main action visible`, heroCta.visible, JSON.stringify(heroCta));
       await page.locator("#flowReadyYes").scrollIntoViewIfNeeded();
       await page.locator("#flowReadyYes").click();
       await page.waitForTimeout(600);
       const rows2 = await page.evaluate(scanContrast);
       check(`[${vp.name}] practice contrast in flow step 2`, rows2.length === 0,
         rows2.slice(0, 6).map(r => `${r.sel} "${r.txt}" ${r.cr}<${r.need}`).join(" | "));
+      // Walk the whole flow: contrast must hold on every step, including
+      // the confirmation summary cards (cream-on-cream regression found
+      // 2026-12-18 — the old test only reached step 2).
+      await page.locator("#flowToRatio").scrollIntoViewIfNeeded();
+      await page.locator("#flowToRatio").click();
+      await page.waitForTimeout(600);
+      const rows3 = await page.evaluate(scanContrast);
+      check(`[${vp.name}] practice contrast in flow step 3 (rhythm)`, rows3.length === 0,
+        rows3.slice(0, 6).map(r => `${r.sel} "${r.txt}" ${r.cr}<${r.need}`).join(" | "));
+      await page.locator("#flowToConfirm").scrollIntoViewIfNeeded();
+      await page.locator("#flowToConfirm").click();
+      await page.waitForTimeout(600);
+      const rows4 = await page.evaluate(scanContrast);
+      check(`[${vp.name}] practice contrast in flow confirmation`, rows4.length === 0,
+        rows4.slice(0, 6).map(r => `${r.sel} "${r.txt}" ${r.cr}<${r.need}`).join(" | "));
     }
     await page._ctx.close();
   }
