@@ -87,7 +87,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
 const base = (process.env.SITE_URL || "https://nepsis-focus.github.io/nepsis-site/").replace(/\/$/, "");
 const routes = [
   "/", "/practice.html", "/focus-rooms.html", "/coach.html", "/my-nepsis.html", "/reset.html", "/library.html",
-  "/tips/no-mobile-internet.html", "/tips/check-the-source.html", "/tips/ai-in-studying.html", "/tips/phone-in-another-room.html",
+  "/tips/no-mobile-internet.html", "/tips/check-the-source.html", "/tips/ai-in-studying.html", "/tips/phone-in-another-room.html", "/tips/active-recall.html",
   "/diary.html", "/about.html", "/how.html", "/faq.html", "/exams.html", "/privacy.html",
   "/terms.html", "/premium.html", "/desktop.html"
 ];
