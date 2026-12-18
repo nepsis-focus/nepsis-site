@@ -1,7 +1,7 @@
-/* Nepsis v153: design polish checklist (rebase σε live v152 Brandy) */
+/* Nepsis v154: automations pre-publish audit (μετά polish v153) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v153';
+const CACHE_VERSION = 'nepsis-v154';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
