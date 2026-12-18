@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<script>
+/* Light-only boot — Nepsis is always light/white. */
+(function () {
+  try {
+    localStorage.setItem("nepsis-theme", "light");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = "light";
+})();
+</script>
+<meta name="description" content="Το ξαναδιάβασμα σε κάνει να αναγνωρίζεις, όχι να ανακαλείς. Τι λέει η έρευνα για το active recall και ένα απλό πρωτόκολλο Nepsis.">
+<title data-el="Nepsis · Active recall: γιατί ξεχνάς ό,τι διάβασες" data-en="Nepsis · Active recall: why you forget what you read">Nepsis · Active recall: γιατί ξεχνάς ό,τι διάβασες</title>
+<link rel="icon" href="../assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis-focus.github.io/nepsis-site/tips/active-recall.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepsis">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://nepsis-focus.github.io/nepsis-site/tips/active-recall.html">
+<meta property="og:title" content="Nepsis · Active recall: γιατί ξεχνάς ό,τι διάβασες">
+<meta property="og:description" content="Το ξαναδιάβασμα σε κάνει να αναγνωρίζεις, όχι να ανακαλείς. Τι λέει η έρευνα για το active recall και ένα απλό πρωτόκολλο Nepsis.">
+<meta property="og:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepsis · Active recall: γιατί ξεχνάς ό,τι διάβασες">
+<meta name="twitter:description" content="Το ξαναδιάβασμα σε κάνει να αναγνωρίζεις, όχι να ανακαλείς. Τι λέει η έρευνα για το active recall και ένα απλό πρωτόκολλο Nepsis.">
+<meta name="twitter:image" content="https://nepsis-focus.github.io/nepsis-site/assets/brand/nepsis-og.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=1">
+<link rel="stylesheet" href="../assets/css/pages/information.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+
+
+<!-- PWA -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nepsis">
+<link rel="apple-touch-icon" href="../icons/icon-192.png?v=2">
+
+<!-- SEO / Open Graph -->
+<meta name="robots" content="index, follow">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Service Worker registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var scopeUrl = new URL("../", location.href);
+    var swUrl = new URL("../sw.js", location.href);
+    navigator.serviceWorker.register(swUrl, { scope: scopeUrl.pathname, updateViaCache: "none" })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
+
+<link rel="stylesheet" href="../assets/css/warm-pages.css">
+<link rel="stylesheet" href="../assets/css/nav-polish.css" id="nepsisNavPolish">
+<link rel="stylesheet" href="../assets/css/v11.css?v=28">
+<style>
+  .article-body h2 { max-width: 68ch; margin: 40px 0 14px; font-size: 1.45rem; line-height: 1.3; }
+  .article-body .tip-copy { margin: 0 0 18px; }
+  .article-body ol { max-width: 68ch; margin: 0 0 18px; padding-left: 1.4em; font-size: 1.06rem; line-height: 1.75; }
+  .article-body ol li { margin-bottom: 12px; overflow-wrap: anywhere; }
+  .article-sources { max-width: 68ch; margin: 0; padding-left: 1.4em; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+  .article-sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
+  .article-sources a { color: var(--ember); font-weight: 800; overflow-wrap: anywhere; }
+</style>
+<link rel="stylesheet" href="../assets/css/newsletter-form.css?v=144">
+<link rel="stylesheet" href="../assets/css/brandy-night.css?v=153"></head>
+
+<body class="tip-page wp wp--library">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<script src="../assets/js/nav-polish.js"></script>
+
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+  <a href="../index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
+  <a href="../practice.html#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
+  <a href="../practice.html#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
+  <a href="../practice.html#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
+  <a href="../practice.html#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
+  <a href="../reset.html" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
+  <a href="../my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
+  <a href="../diary.html" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
+  <a href="../library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
+  <a href="../about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+  <a href="../how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
+  <a href="../faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
+  <a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+
+<main>
+<div class="wrap">
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Συμβουλή" data-en="Tip">Συμβουλή</span>
+    <h1><span data-el="Active recall: γιατί ξεχνάς" data-en="Active recall: why you forget">Active recall: γιατί ξεχνάς</span> <em data-el="ό,τι διάβασες." data-en="what you read.">ό,τι διάβασες.</em></h1></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="28" y="128" width="148" height="24" rx="8" fill="#8DB37E"/><rect x="40" y="102" width="128" height="24" rx="8" fill="#fff"/><rect x="34" y="76" width="138" height="24" rx="8" fill="#B8D3A9"/><rect x="56" y="108" width="60" height="5" rx="2.5" fill="#8DB37E"/><g class="wp-float"><circle cx="150" cy="44" r="22" fill="#F08A24"/><path d="M150 8v10M150 70v10M114 44h10M176 44h10" stroke="#F08A24" stroke-width="5" stroke-linecap="round"/></g></svg></section>
+  <section class="content-section article-body">
+    <p class="tip-copy" data-el="Διάβασες το κεφάλαιο δύο φορές. Υπογράμμισες τα σημαντικά. Όλα έμοιαζαν οικεία, σχεδόν εύκολα. Και την επόμενη μέρα, μπροστά σε μια απλή ερώτηση, το μυαλό σου άδειασε." data-en="You read the chapter twice. You highlighted the important parts. Everything looked familiar, almost easy. And the next day, faced with a simple question, your mind went blank.">Διάβασες το κεφάλαιο δύο φορές. Υπογράμμισες τα σημαντικά. Όλα έμοιαζαν οικεία, σχεδόν εύκολα. Και την επόμενη μέρα, μπροστά σε μια απλή ερώτηση, το μυαλό σου άδειασε.</p>
+    <p class="tip-copy" data-el="Αυτό δεν σημαίνει ότι δεν διάβασες αρκετά. Σημαίνει ότι διάβασες με τρόπο που δημιουργεί αίσθηση γνώσης, όχι γνώση που μπορείς να ανακαλέσεις όταν τη χρειαστείς." data-en="That does not mean you did not study enough. It means you studied in a way that creates a feeling of knowing, not knowledge you can retrieve when you need it.">Αυτό δεν σημαίνει ότι δεν διάβασες αρκετά. Σημαίνει ότι διάβασες με τρόπο που δημιουργεί αίσθηση γνώσης, όχι γνώση που μπορείς να ανακαλέσεις όταν τη χρειαστείς.</p>
+    <p class="tip-copy" data-el="Η διαφορά είναι απλή: όταν ξαναδιαβάζεις, αναγνωρίζεις το κείμενο. «Α, ναι, αυτό το ξέρω.» Όταν όμως κλείνεις το βιβλίο και προσπαθείς να το πεις με δικά σου λόγια, κάνεις κάτι άλλο: ανασύρεις την πληροφορία από τη μνήμη. Αυτό λέγεται active recall, ή retrieval practice. Και η έρευνα δείχνει ότι αυτή η προσπάθεια ανάσυρσης είναι που κάνει τη μνήμη να κρατάει." data-en="The difference is simple: when you reread, you recognize the text. “Ah yes, I know this.” But when you close the book and try to say it in your own words, you do something else: you pull the information out of memory. That is called active recall, or retrieval practice. And research shows that this effort of pulling is what makes memory last.">Η διαφορά είναι απλή: όταν ξαναδιαβάζεις, αναγνωρίζεις το κείμενο. «Α, ναι, αυτό το ξέρω.» Όταν όμως κλείνεις το βιβλίο και προσπαθείς να το πεις με δικά σου λόγια, κάνεις κάτι άλλο: ανασύρεις την πληροφορία από τη μνήμη. Αυτό λέγεται active recall, ή retrieval practice. Και η έρευνα δείχνει ότι αυτή η προσπάθεια ανάσυρσης είναι που κάνει τη μνήμη να κρατάει.</p>
+    <h2 data-el="Τι λέει η έρευνα" data-en="What the research says">Τι λέει η έρευνα</h2>
+    <p class="tip-copy" data-el="Σε κλασικό πείραμα που δημοσιεύτηκε στο &lt;em&gt;Science&lt;/em&gt; το 2008, φοιτητές μάθαιναν λεξιλόγιο ξένης γλώσσας. Μόλις απαντούσαν σωστά μια λέξη, σε κάποιες ομάδες η λέξη συνέχιζε να εμφανίζεται για διάβασμα αλλά όχι για τεστ, σε άλλες συνέχιζε να τεστάρεται αλλά όχι να διαβάζεται, και σε άλλες έβγαινε εντελώς. Μια εβδομάδα αργότερα, το επαναλαμβανόμενο διάβασμα μετά τη σωστή απάντηση δεν είχε βοηθήσει καθόλου την ανάκληση, ενώ το επαναλαμβανόμενο τεστάρισμα είχε μεγάλο θετικό αποτέλεσμα. Εντυπωσιακό ήταν και κάτι άλλο: οι προβλέψεις των φοιτητών για το πόσο καλά θα τα πήγαιναν δεν είχαν σχέση με την πραγματική τους επίδοση. [1]" data-en="In a classic experiment published in &lt;em&gt;Science&lt;/em&gt; in 2008, students learned foreign-language vocabulary. Once they answered a word correctly, in some groups the word kept appearing for study but not for testing, in others it kept being tested but not studied, and in others it was dropped entirely. A week later, repeated studying after the correct answer had not helped recall at all, while repeated testing had a large positive effect. Just as striking: students’ predictions of how well they would do were unrelated to their actual performance. [1]">Σε κλασικό πείραμα που δημοσιεύτηκε στο <em>Science</em> το 2008, φοιτητές μάθαιναν λεξιλόγιο ξένης γλώσσας. Μόλις απαντούσαν σωστά μια λέξη, σε κάποιες ομάδες η λέξη συνέχιζε να εμφανίζεται για διάβασμα αλλά όχι για τεστ, σε άλλες συνέχιζε να τεστάρεται αλλά όχι να διαβάζεται, και σε άλλες έβγαινε εντελώς. Μια εβδομάδα αργότερα, το επαναλαμβανόμενο διάβασμα μετά τη σωστή απάντηση δεν είχε βοηθήσει καθόλου την ανάκληση, ενώ το επαναλαμβανόμενο τεστάρισμα είχε μεγάλο θετικό αποτέλεσμα. Εντυπωσιακό ήταν και κάτι άλλο: οι προβλέψεις των φοιτητών για το πόσο καλά θα τα πήγαιναν δεν είχαν σχέση με την πραγματική τους επίδοση. [1]</p>
+    <p class="tip-copy" data-el="Δεν ήταν μεμονωμένο εύρημα. Μετα-ανάλυση του 2014 που συγκέντρωσε τη βιβλιογραφία για το λεγόμενο testing effect βρήκε ότι το τεστάρισμα βοηθάει τη διατήρηση περισσότερο από το ξαναδιάβασμα, και ότι οι ασκήσεις που ζητούν να παράγεις την απάντηση από μνήμης βοηθούν περισσότερο από εκείνες όπου απλώς την αναγνωρίζεις ανάμεσα σε επιλογές. [2]" data-en="This was not an isolated finding. A 2014 meta-analysis of the literature on the so-called testing effect found that testing improves retention more than restudying, and that exercises where you produce the answer from memory help more than ones where you merely recognize it among options. [2]">Δεν ήταν μεμονωμένο εύρημα. Μετα-ανάλυση του 2014 που συγκέντρωσε τη βιβλιογραφία για το λεγόμενο testing effect βρήκε ότι το τεστάρισμα βοηθάει τη διατήρηση περισσότερο από το ξαναδιάβασμα, και ότι οι ασκήσεις που ζητούν να παράγεις την απάντηση από μνήμης βοηθούν περισσότερο από εκείνες όπου απλώς την αναγνωρίζεις ανάμεσα σε επιλογές. [2]</p>
+    <p class="tip-copy" data-el="Και σε μεγάλη ανασκόπηση δέκα τεχνικών μάθησης, οι ερευνητές κατέταξαν μόνο δύο ως υψηλής χρησιμότητας: το practice testing, δηλαδή το να τεστάρεις τον εαυτό σου, και την κατανεμημένη εξάσκηση, δηλαδή το να μοιράζεις τις επαναλήψεις στον χρόνο αντί να τα κάνεις όλα μαζεμένα. Το ξαναδιάβασμα και η υπογράμμιση, οι δύο πιο συνηθισμένες συνήθειες, πήραν χαμηλή βαθμολογία. [3]" data-en="And in a large review of ten learning techniques, researchers rated only two as high utility: practice testing, meaning testing yourself, and distributed practice, meaning spreading repetitions over time instead of cramming them together. Rereading and highlighting, the two most common habits, scored low. [3]">Και σε μεγάλη ανασκόπηση δέκα τεχνικών μάθησης, οι ερευνητές κατέταξαν μόνο δύο ως υψηλής χρησιμότητας: το practice testing, δηλαδή το να τεστάρεις τον εαυτό σου, και την κατανεμημένη εξάσκηση, δηλαδή το να μοιράζεις τις επαναλήψεις στον χρόνο αντί να τα κάνεις όλα μαζεμένα. Το ξαναδιάβασμα και η υπογράμμιση, οι δύο πιο συνηθισμένες συνήθειες, πήραν χαμηλή βαθμολογία. [3]</p>
+    <h2 data-el="Πού χρειάζεται ειλικρίνεια" data-en="Where honesty is needed">Πού χρειάζεται ειλικρίνεια</h2>
+    <p class="tip-copy" data-el="Το active recall δεν είναι μαγικό και δεν δουλεύει παντού το ίδιο." data-en="Active recall is not magic, and it does not work equally everywhere.">Το active recall δεν είναι μαγικό και δεν δουλεύει παντού το ίδιο.</p>
+    <p class="tip-copy" data-el="Πρώτον, προϋποθέτει ότι κατάλαβες κάτι για να το ανασύρεις. Αν το υλικό είναι εντελώς νέο και πολύπλοκο, το να κλείσεις το βιβλίο και να «θυμηθείς» μπορεί απλώς να σε μπλοκάρει. Σε πρόσφατη μελέτη με 213 φοιτητές που διάβασαν ένα δημοσιευμένο επιστημονικό άρθρο, οι τεχνικές ανάσυρσης δεν βελτίωσαν την τελική επίδοση σε σχέση με το ξαναδιάβασμα, και αύξησαν το γνωστικό φορτίο. [4] Με απλά λόγια: πρώτα κατανόηση, μετά ανάσυρση, και σε κομμάτια που μπορείς να χειριστείς." data-en="First, it assumes you understood something worth retrieving. If the material is brand new and complex, closing the book and “remembering” may simply block you. In a recent study with 213 undergraduates who read a published scientific article, retrieval techniques did not improve final performance compared with rereading, and they increased cognitive load. [4] In plain words: understanding first, retrieval second, in pieces you can handle.">Πρώτον, προϋποθέτει ότι κατάλαβες κάτι για να το ανασύρεις. Αν το υλικό είναι εντελώς νέο και πολύπλοκο, το να κλείσεις το βιβλίο και να «θυμηθείς» μπορεί απλώς να σε μπλοκάρει. Σε πρόσφατη μελέτη με 213 φοιτητές που διάβασαν ένα δημοσιευμένο επιστημονικό άρθρο, οι τεχνικές ανάσυρσης δεν βελτίωσαν την τελική επίδοση σε σχέση με το ξαναδιάβασμα, και αύξησαν το γνωστικό φορτίο. [4] Με απλά λόγια: πρώτα κατανόηση, μετά ανάσυρση, και σε κομμάτια που μπορείς να χειριστείς.</p>
+    <p class="tip-copy" data-el="Δεύτερον, η ανάσυρση χωρίς έλεγχο μπορεί να κλειδώσει και λάθη. Γι’ αυτό κάθε προσπάθεια θέλει feedback: ανοίγεις το βιβλίο μετά, ελέγχεις τι ξέχασες ή είπες λάθος, και σημειώνεις ακριβώς αυτά τα κενά." data-en="Second, retrieval without checking can lock in mistakes too. That is why every attempt needs feedback: open the book afterwards, check what you missed or got wrong, and mark exactly those gaps.">Δεύτερον, η ανάσυρση χωρίς έλεγχο μπορεί να κλειδώσει και λάθη. Γι’ αυτό κάθε προσπάθεια θέλει feedback: ανοίγεις το βιβλίο μετά, ελέγχεις τι ξέχασες ή είπες λάθος, και σημειώνεις ακριβώς αυτά τα κενά.</p>
+    <p class="tip-copy" data-el="Τρίτον, οι ερωτήσεις πρέπει να μοιάζουν με αυτό που θα χρειαστείς. Αν η εξέταση ζητάει εφαρμογή σε ασκήσεις, το να απαγγέλλεις ορισμούς δεν αρκεί· χρειάζεται να εξασκηθείς λύνοντας ασκήσεις από μνήμης, χωρίς να κοιτάς τη λύση." data-en="Third, your questions should resemble what you will actually need. If the exam asks you to apply ideas in problems, reciting definitions is not enough; you need to practise solving problems from memory, without looking at the solution.">Τρίτον, οι ερωτήσεις πρέπει να μοιάζουν με αυτό που θα χρειαστείς. Αν η εξέταση ζητάει εφαρμογή σε ασκήσεις, το να απαγγέλλεις ορισμούς δεν αρκεί· χρειάζεται να εξασκηθείς λύνοντας ασκήσεις από μνήμης, χωρίς να κοιτάς τη λύση.</p>
+    <h2 data-el="Το πρωτόκολλο Nepsis: διάβασε, κλείσε, πες, έλεγξε" data-en="The Nepsis protocol: read, close, say, check">Το πρωτόκολλο Nepsis: διάβασε, κλείσε, πες, έλεγξε</h2>
+    <ol>
+      <li data-el="&lt;strong&gt;Διάλεξε ένα μικρό κομμάτι.&lt;/strong&gt; Μία ενότητα, όχι όλο το κεφάλαιο. Γράψε έναν ακριβή στόχο: «να μπορώ να εξηγήσω τις τρεις αιτίες και ένα παράδειγμα για καθεμία»." data-en="&lt;strong&gt;Pick one small piece.&lt;/strong&gt; One section, not the whole chapter. Write a precise goal: “be able to explain the three causes and one example of each.”"><strong>Διάλεξε ένα μικρό κομμάτι.</strong> Μία ενότητα, όχι όλο το κεφάλαιο. Γράψε έναν ακριβή στόχο: «να μπορώ να εξηγήσω τις τρεις αιτίες και ένα παράδειγμα για καθεμία».</li>
+      <li data-el="&lt;strong&gt;Διάβασε με timer.&lt;/strong&gt; Βάλε 25 λεπτά στο Nepsis, κινητό σε άλλο δωμάτιο. Διάβασε για να καταλάβεις, όχι για να υπογραμμίσεις τα πάντα." data-en="&lt;strong&gt;Read with a timer.&lt;/strong&gt; Set 25 minutes in Nepsis, phone in another room. Read to understand, not to highlight everything."><strong>Διάβασε με timer.</strong> Βάλε 25 λεπτά στο Nepsis, κινητό σε άλλο δωμάτιο. Διάβασε για να καταλάβεις, όχι για να υπογραμμίσεις τα πάντα.</li>
+      <li data-el="&lt;strong&gt;Κλείσε τα πάντα για 5 λεπτά.&lt;/strong&gt; Βιβλίο, σημειώσεις, οθόνη κλειστά. Σε ένα λευκό χαρτί, γράψε ό,τι θυμάσαι: ορισμούς, βήματα, παραδείγματα, συνδέσεις. Μην σταματάς στα κενά· άφησέ τα κενά και συνέχισε." data-en="&lt;strong&gt;Close everything for 5 minutes.&lt;/strong&gt; Book, notes, screen shut. On a blank page, write everything you remember: definitions, steps, examples, connections. Do not stop at the gaps; leave them blank and keep going."><strong>Κλείσε τα πάντα για 5 λεπτά.</strong> Βιβλίο, σημειώσεις, οθόνη κλειστά. Σε ένα λευκό χαρτί, γράψε ό,τι θυμάσαι: ορισμούς, βήματα, παραδείγματα, συνδέσεις. Μην σταματάς στα κενά· άφησέ τα κενά και συνέχισε.</li>
+      <li data-el="&lt;strong&gt;Άνοιξε και έλεγξε.&lt;/strong&gt; Σύγκρινε με το υλικό. Σημείωσε με άλλο χρώμα τι έλειπε ή ήταν λάθος. Αυτά τα σημεία είναι η πραγματική σου ύλη για επανάληψη, όχι όλο το κεφάλαιο από την αρχή." data-en="&lt;strong&gt;Open and check.&lt;/strong&gt; Compare with the material. Mark in another colour what was missing or wrong. Those points are your real revision material, not the whole chapter from the start."><strong>Άνοιξε και έλεγξε.</strong> Σύγκρινε με το υλικό. Σημείωσε με άλλο χρώμα τι έλειπε ή ήταν λάθος. Αυτά τα σημεία είναι η πραγματική σου ύλη για επανάληψη, όχι όλο το κεφάλαιο από την αρχή.</li>
+      <li data-el="&lt;strong&gt;Μετέτρεψε τα κενά σε ερωτήσεις.&lt;/strong&gt; «Ποια είναι η διαφορά ανάμεσα σε Χ και Ψ;», «Ποιο είναι το επόμενο βήμα και γιατί;». Οι ερωτήσεις είναι το εργαλείο της επόμενης επανάληψης." data-en="&lt;strong&gt;Turn the gaps into questions.&lt;/strong&gt; “What is the difference between X and Y?”, “What is the next step, and why?” The questions are the tool for your next repetition."><strong>Μετέτρεψε τα κενά σε ερωτήσεις.</strong> «Ποια είναι η διαφορά ανάμεσα σε Χ και Ψ;», «Ποιο είναι το επόμενο βήμα και γιατί;». Οι ερωτήσεις είναι το εργαλείο της επόμενης επανάληψης.</li>
+      <li data-el="&lt;strong&gt;Επανάλαβε με απόσταση.&lt;/strong&gt; Την επόμενη μέρα, απάντησε τις ερωτήσεις από μνήμης πριν ξαναδιαβάσεις. Μετά από λίγες μέρες, ξανά. Κάθε φορά που δυσκολεύεσαι λίγο αλλά τα καταφέρνεις, η μνήμη δυναμώνει περισσότερο από μια άνετη επανάγνωση." data-en="&lt;strong&gt;Repeat with distance.&lt;/strong&gt; The next day, answer the questions from memory before rereading. A few days later, again. Each time you struggle a little but succeed, memory strengthens more than it does from a comfortable reread."><strong>Επανάλαβε με απόσταση.</strong> Την επόμενη μέρα, απάντησε τις ερωτήσεις από μνήμης πριν ξαναδιαβάσεις. Μετά από λίγες μέρες, ξανά. Κάθε φορά που δυσκολεύεσαι λίγο αλλά τα καταφέρνεις, η μνήμη δυναμώνει περισσότερο από μια άνετη επανάγνωση.</li>
+    </ol>
+    <p class="tip-copy" data-el="Αν σε ένα κομμάτι δεν μπορείς να ανασύρεις σχεδόν τίποτα, δεν φταις εσύ και δεν χρειάζεται περισσότερη πίεση. Σημαίνει ότι το κομμάτι ήταν μεγάλο ή δεν είχε κατανοηθεί ακόμα. Μίκρυνέ το, ξαναδιάβασέ το με παράδειγμα, και δοκίμασε ξανά." data-en="If you can retrieve almost nothing from a piece, it is not your fault and more pressure is not the answer. It means the piece was too big, or not understood yet. Make it smaller, reread it with an example, and try again.">Αν σε ένα κομμάτι δεν μπορείς να ανασύρεις σχεδόν τίποτα, δεν φταις εσύ και δεν χρειάζεται περισσότερη πίεση. Σημαίνει ότι το κομμάτι ήταν μεγάλο ή δεν είχε κατανοηθεί ακόμα. Μίκρυνέ το, ξαναδιάβασέ το με παράδειγμα, και δοκίμασε ξανά.</p>
+    <p class="tip-action"><a class="btn" href="../practice.html" data-el="Ξεκίνα timer 25′" data-en="Start a 25′ timer">Ξεκίνα timer 25′</a></p>
+    <h2 data-el="Η ειλικρινής σύνοψη" data-en="The honest summary">Η ειλικρινής σύνοψη</h2>
+    <p class="tip-copy" data-el="Ξεχνάς ό,τι διάβασες επειδή το ξαναδιάβασμα σε κάνει να αναγνωρίζεις, όχι να ανακαλείς. Η έρευνα είναι αρκετά σταθερή στο ότι το να τεστάρεις τον εαυτό σου, με feedback και επαναλήψεις μοιρασμένες στον χρόνο, κρατάει τη γνώση καλύτερα από την επανάγνωση. Τα όρια είναι πραγματικά: σε πολύπλοκο νέο υλικό, η ανάσυρση χωρίς κατανόηση μπορεί να μην βοηθήσει. Η πρακτική απάντηση είναι μικρά κομμάτια, κλειστό βιβλίο, έλεγχος, ερωτήσεις, επανάληψη αύριο. Δοκίμασέ το στο επόμενο session σου και κρίνε από το τι θα θυμάσαι την επόμενη μέρα, όχι από το πόσο οικείο φαίνεται το κείμενο σήμερα." data-en="You forget what you read because rereading makes you recognize, not recall. The research is fairly consistent that testing yourself, with feedback and repetitions spread over time, keeps knowledge better than rereading. The limits are real: with complex new material, retrieval without understanding may not help. The practical answer is small pieces, closed book, checking, questions, and repeating tomorrow. Try it in your next session and judge by what you remember the next day, not by how familiar the text feels today.">Ξεχνάς ό,τι διάβασες επειδή το ξαναδιάβασμα σε κάνει να αναγνωρίζεις, όχι να ανακαλείς. Η έρευνα είναι αρκετά σταθερή στο ότι το να τεστάρεις τον εαυτό σου, με feedback και επαναλήψεις μοιρασμένες στον χρόνο, κρατάει τη γνώση καλύτερα από την επανάγνωση. Τα όρια είναι πραγματικά: σε πολύπλοκο νέο υλικό, η ανάσυρση χωρίς κατανόηση μπορεί να μην βοηθήσει. Η πρακτική απάντηση είναι μικρά κομμάτια, κλειστό βιβλίο, έλεγχος, ερωτήσεις, επανάληψη αύριο. Δοκίμασέ το στο επόμενο session σου και κρίνε από το τι θα θυμάσαι την επόμενη μέρα, όχι από το πόσο οικείο φαίνεται το κείμενο σήμερα.</p>
+    <h2 data-el="Πηγές" data-en="Sources">Πηγές</h2>
+    <ol class="article-sources">
+      <li>Karpicke &amp; Roediger (2008), <em>Science</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/18276894/" target="_blank" rel="noopener">PubMed</a></li>
+      <li>Rowland (2014), <em>Psychological Bulletin</em> — <a href="https://www.researchgate.net/publication/264988491_The_Effect_of_Testing_Versus_Restudy_on_Retention_A_Meta-Analytic_Review_of_the_Testing_Effect" target="_blank" rel="noopener">ResearchGate</a></li>
+      <li>Dunlosky, Rawson, Marsh, Nathan &amp; Willingham (2013) — <a href="https://es.aft.org/sites/default/files/dunlosky_0.pdf" target="_blank" rel="noopener">American Educator</a></li>
+      <li>Redifer et al. (2025), <em>Instructional Science</em> — <a href="https://link.springer.com/content/pdf/10.1007/s11251-025-09758-z.pdf" target="_blank" rel="noopener">Springer</a></li>
+    </ol>
+    <section class="article-newsletter np-newsletter-card" id="newsletter" aria-labelledby="articleNewsletterTitle">
+      <span class="eyebrow sub-eyebrow" data-el="Newsletter Nepsis" data-en="Nepsis newsletter">Newsletter Nepsis</span>
+      <div class="np-newsletter-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></div>
+      <h2 id="articleNewsletterTitle"><span data-el="Δύο ήρεμα email." data-en="Two calm emails.">Δύο ήρεμα email.</span> <span class="np-newsletter-accent" data-el="Μηδέν θόρυβος." data-en="Zero noise.">Μηδέν θόρυβος.</span></h2>
+      <p class="sub-lead" data-el="Κάθε εβδομάδα, μια μικρή ώθηση για να ξεκινάς — χωρίς spam, χωρίς πίεση, χωρίς «πρέπει»." data-en="Every week, a small push to help you start — no spam, no pressure, no “you must”.">Κάθε εβδομάδα, μια μικρή ώθηση για να ξεκινάς — χωρίς spam, χωρίς πίεση, χωρίς «πρέπει».</p>
+      <ul class="sub-benefits">
+        <li><b data-el="Τετάρτη" data-en="Wednesday">Τετάρτη</b><span data-el="Μία ιδέα, μία πράξη 2 λεπτών, μία ερώτηση." data-en="One idea, one 2-minute action, one question.">Μία ιδέα, μία πράξη 2 λεπτών, μία ερώτηση.</span></li>
+        <li><b data-el="Παρασκευή" data-en="Friday">Παρασκευή</b><span data-el="Το νέο άρθρο του Nepsis, κατευθείαν στο inbox σου." data-en="The new Nepsis article, straight to your inbox.">Το νέο άρθρο του Nepsis, κατευθείαν στο inbox σου.</span></li>
+      </ul>
+      <form class="np-newsletter-form" data-newsletter-form action="https://19473cf2.sibforms.com/serve/MUIFAMkEqB9sSChSnDcr0Ftuut57yfIjc5IBYBylavwDyffcmiktOmVfqpSm5xXFTr0Ov3cexf_Kk-igMieqlbLcXEAa03kF1ax4ExUerD2nfQ7q84j5b6Y2Xe_02L1juc-zD8Hpnw0-7ZJuKCeJOiFOXqlkNYe23UNpmwfrep-MPrw6ngkbz7F-r1ZBSYDJtDrgPKXLSIQIGr8quA==" method="post" novalidate>
+      <label class="np-newsletter-label" for="articleNewsletterEmail" data-el="Το email σου" data-en="Your email">Το email σου</label>
+      <div class="np-newsletter-row">
+        <input class="np-newsletter-input" id="articleNewsletterEmail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="name@example.com" data-placeholder-el="name@example.com" data-placeholder-en="name@example.com">
+        <button class="np-newsletter-button" type="submit"><span data-newsletter-button-label data-el="Θέλω να γραφτώ" data-en="Count me in">Θέλω να γραφτώ</span><span class="np-newsletter-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="np-newsletter-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="locale" value="el">
+      <p class="np-newsletter-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
+    </form>
+      <p class="sub-note" data-el="Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες." data-en="You will first receive a confirmation email. Unsubscribe in one click, anytime.">Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες.</p>
+    </section>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="../index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span>
+    <span><a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · © 2026 Nepsis</span>
+  </div>
+</footer>
+<script src="../assets/js/pages/tip-1.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js" integrity="sha384-0FwbSMlcCBgRZIAIN+i1xVrAbgrwSmKYej7zCCFlPpv50NGur87UfaeG1l13efmX" crossorigin="anonymous"></script>
+
+<script src="../assets/js/site-interactions.js"></script>
+
+
+<script src="../assets/js/site-motion.js"></script>
+
+
+<script src="../assets/js/dialogs.js"></script>
+<script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/site-navigation.js"></script>
+<script src="../assets/js/site-preferences.js"></script>
+<script src="../assets/js/ambient-sounds.js"></script>
+<script src="../assets/js/warm-pages.js" defer></script>
+<script src="../assets/js/aria-lang.js" defer></script>
+<script src="../assets/js/v11.js?v=36" defer></script>
+<script src="../assets/js/newsletter-form.js?v=144" defer></script>
+</body>
+</html>

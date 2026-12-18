@@ -1,7 +1,7 @@
-/* Nepsis v155: Google Wallet Generic pass (μετά automations v154) */
+/* Nepsis v156: άρθρο Active recall (μετά Wallet pass v155) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v155';
+const CACHE_VERSION = 'nepsis-v156';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
