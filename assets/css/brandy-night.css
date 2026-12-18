@@ -471,3 +471,7 @@ html body[class][class][class][class][class][class][class][class] main a.btn:not
   background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
   -webkit-text-fill-color:#2B0D03 !important;
 }
+html body[class][class][class] main .vi-entry__cta{
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+  -webkit-text-fill-color:#2B0D03 !important;
+}
