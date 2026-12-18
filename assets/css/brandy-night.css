@@ -475,3 +475,34 @@ html body[class][class][class] main .vi-entry__cta{
   background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
   -webkit-text-fill-color:#2B0D03 !important;
 }
+
+/* Daily function design 2026-12-18 — pair 1 Στάδια + Μικρή παύση.
+   Simplicity first, page-scoped, same tokens. */
+/* Confirmation summary cards are light surfaces inside the flow: the
+   site-wide cream-text pass left them cream-on-cream (contrast 1.01).
+   Dark brandy letters on the light card, like the dial hint. */
+html body.wp--stages main .stages-flow :is(.flow-summary,.custom-stage-plan),
+html body.wp--stages main .stages-flow :is(.flow-summary,.custom-stage-plan) :is(p,span,div,strong,li){
+  color:#5C1D08 !important;-webkit-text-fill-color:#5C1D08 !important;
+}
+/* Voice-intention eyebrow: pill hugs its words, no stretched empty frame. */
+html body.wp--stages main .vi-entry__eyebrow{align-self:flex-start;width:fit-content;max-width:100%;padding:4px 12px}
+/* Μικρή παύση: one timer readout (the orb count). The duplicate big
+   02:00 under the orb confused which number to follow. */
+html body.wp--pause main .wp-room .timer{display:none !important}
+/* Μικρή παύση: Ξεκίνα is the one clear primary (caramel, like every
+   primary on the site); Επαναφορά stays a quiet outline. */
+html body.wp--pause[class][class][class][class][class] main .wp-room .actions button.btn.primary{
+  background-color:#FBBA72 !important;
+  background-image:linear-gradient(120deg,#FBBA72,#F09A4A) !important;
+  color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important;
+  border:1px solid rgba(251,186,114,.6) !important;
+}
+/* Μικρή παύση: next step after the pause, back to studying. */
+html body.wp--pause main .reset-next{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;margin-top:14px;padding:10px 22px;border-radius:999px;
+  border:1px solid rgba(251,186,114,.45);background:rgba(87,31,10,.92);
+  color:#FFE8CF !important;-webkit-text-fill-color:#FFE8CF !important;
+  font-weight:900;text-decoration:none;
+}

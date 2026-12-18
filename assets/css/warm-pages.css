@@ -405,7 +405,12 @@ body.wp a.wp-btn--whop, body.wp a.wp-btn--whop:visited, body.wp a.wp-btn--whop:h
   body.wp--stages main > .hero .wp-head { padding: 18px 18px 16px !important; margin: 10px 0 4px !important; }
   body.wp--stages main > .hero .wp-head h1 { font-size: 1.95rem !important; margin: 8px 0 6px !important; }
   body.wp--stages main > .hero .wp-head .wp-sub { font-size: .92rem !important; }
-  body.wp--stages main > .hero .wp-actions { display: none ; }
+  /* Daily simplicity 2026-12-18: phones keep ONE main action in the hero
+     (it was hidden, so the first screen had no way to start); the second
+     ghost button stays desktop-only. */
+  body.wp--stages main > .hero .wp-actions { display: flex ; margin-top: 14px ; }
+  body.wp--stages main > .hero .wp-actions .btn-ghost { display: none ; }
+  body.wp--stages main > .hero .wp-actions .btn-primary { flex: 1 ; justify-content: center ; min-height: 52px ; }
   body.wp--stages #stages > .wrap { width: auto ; padding-inline: 14px ; }
 }
 
