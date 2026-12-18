@@ -1313,6 +1313,31 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Google Wallet Generic pass (2026-12-18) ----------
+   Button tappable on card page, no placeholder issuer/secret text in
+   the page, signing stays server-side. */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "card.html");
+  const r = await page.evaluate(() => {
+    const btn = document.getElementById("googleWalletBtn");
+    if (!btn) return { missing: true };
+    btn.scrollIntoView({ block: "center", behavior: "instant" }); window.scrollBy(0, btn.getBoundingClientRect().top - innerHeight / 2);
+    const rect = btn.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return {
+      label: btn.textContent.trim(),
+      h: rect.height,
+      tappable: hit === btn || btn.contains(hit),
+      placeholder: document.documentElement.innerHTML.includes("REPLACE_WITH_"),
+    };
+  });
+  check(`google-wallet-button [${vp.name}]`,
+    !r.missing && r.label === "Add to Google Wallet" && r.h >= 44 && r.tappable && !r.placeholder,
+    JSON.stringify(r));
+  await page._ctx.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);

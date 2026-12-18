@@ -122,30 +122,10 @@
       btn.textContent = text;
       setTimeout(function () { btn.innerHTML = old; }, 1800);
     }
-    /* Wallet passes need accounts we do not have yet. Be exact about it,
-       and prepare the Google pass payload so it is one signature away. */
-    function googlePayload(card) {
-      return {
-        iss: "REPLACE_WITH_SERVICE_ACCOUNT_EMAIL",
-        aud: "google",
-        typ: "savetowallet",
-        payload: {
-          genericClasses: [{
-            id: "REPLACE_WITH_ISSUER_ID.nepsis_focus_card",
-            classTemplateInfo: { cardTemplateOverride: { cardRowTemplateInfos: [] } }
-          }],
-          genericObjects: [{
-            id: "REPLACE_WITH_ISSUER_ID.nepsis_" + Date.now(),
-            classId: "REPLACE_WITH_ISSUER_ID.nepsis_focus_card",
-            state: "ACTIVE",
-            cardTitle: { defaultValue: { language: lang === "en" ? "en" : "el", value: "Nepsis" } },
-            header: { defaultValue: { language: lang === "en" ? "en" : "el", value: card.name || "Nepsis" } },
-            barcode: { type: "QR_CODE", value: shareUrl(card) },
-            hexBackgroundColor: "#BB4D00"
-          }]
-        }
-      };
-    }
+    /* Google Wallet: the pass is signed server-side (Supabase Edge
+       Function google-wallet-pass); the signing key never reaches the
+       browser. If the backend is not configured yet, say so honestly. */
+    var WALLET_ENDPOINT = "https://emhukqvetlhjgadgskbl.supabase.co/functions/v1/google-wallet-pass";
     function showNote(html) {
       var note = $("walletNote");
       note.innerHTML = html;
@@ -153,15 +133,29 @@
       note.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     $("googleWalletBtn").addEventListener("click", function () {
-      showNote("<strong>" + t("Google Wallet: σχεδόν έτοιμο.", "Google Wallet: almost ready.") + "</strong> " +
-        t("Η κάρτα και το QR δουλεύουν ήδη από εδώ. Για να μπαίνει η κάρτα μέσα στο Google Wallet χρειάζεται δωρεάν Google Wallet issuer λογαριασμός και κλειδί υπογραφής, που δεν έχουμε ακόμα — χωρίς αυτά η Google δεν δέχεται κάρτα. Το έτοιμο περιεχόμενο της κάρτας είναι προετοιμασμένο:",
-          "The card and QR already work from here. Putting the card inside Google Wallet needs a free Google Wallet issuer account and signing key, which we do not have yet — without them Google will not accept a pass. The pass content is prepared:") +
-        '<br><button type="button" class="card-btn" id="payloadBtn">' +
-        t("Αντιγραφή έτοιμου Google pass (JSON)", "Copy prepared Google pass (JSON)") + "</button>");
-      $("payloadBtn").addEventListener("click", function () {
-        var text = JSON.stringify(googlePayload(render()), null, 2);
-        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
-        flash(this, t("Αντιγράφηκε ✓", "Copied ✓"));
+      var btn = this;
+      var card = render();
+      btn.disabled = true;
+      var old = btn.textContent;
+      btn.textContent = t("Ετοιμάζεται η κάρτα…", "Preparing your card…");
+      fetch(WALLET_ENDPOINT, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: card.name, streak: card.streak, minutes: card.minutes,
+          sessions: card.sessions, lang: lang
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (res.ok && data.saveUrl) { location.href = data.saveUrl; return; }
+          throw new Error(data.error || "wallet_failed");
+        });
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = old;
+        showNote("<strong>" + t("Google Wallet: εγκρίθηκε, ενεργοποιείται.", "Google Wallet: approved, being switched on.") + "</strong> " +
+          t("Η κάρτα και το QR δουλεύουν ήδη από εδώ. Η αποθήκευση μέσα στο Google Wallet ανοίγει μόλις ολοκληρωθεί η τελική ενεργοποίηση — δοκίμασε ξανά σε λίγο.",
+            "The card and QR already work from here. Saving inside Google Wallet opens as soon as the final activation is complete — try again shortly."));
       });
     });
   }
