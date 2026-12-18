@@ -19,7 +19,7 @@ body.home-page .mini-timer__actions { display: flex; align-items: center; }
 body.home-page .mini-timer__top { justify-content: space-between; gap: 12px; }
 body.home-page .mini-timer__eyebrow {
   color: var(--home-muted);
-  font-size: .64rem;
+  font-size: .75rem;
   font-weight: 900;
   letter-spacing: .13em;
 }
@@ -113,13 +113,13 @@ body.home-page .wh-sec,
 body.home-page .wh-hero__copy > :not(.mini-timer) { transition: opacity var(--ds-duration-base) var(--ds-ease); }
 @media (max-width: 600px) {
   body.home-page .mini-timer { box-sizing: border-box; margin: 16px 0 18px; padding: 15px 14px 14px; border-radius: var(--ds-radius-card); }
-  body.home-page .mini-timer__eyebrow { font-size: .58rem; letter-spacing: .1em; }
-  body.home-page .mini-timer__preset { min-height: 31px; padding-inline: 10px; font-size: .72rem; }
+  body.home-page .mini-timer__eyebrow { font-size: .75rem; letter-spacing: .1em; }
+  body.home-page .mini-timer__preset { min-height: 31px; padding-inline: 10px; font-size: .75rem; }
   body.home-page .mini-timer__main { gap: 14px; margin-top: 10px; }
   body.home-page .mini-timer__dial { flex-basis: 82px; width: 82px; }
   body.home-page .mini-timer__time { font-size: 1.18rem; }
   body.home-page .mini-timer__start { min-width: 108px; min-height: 40px; }
-  body.home-page .mini-timer__message { font-size: .73rem; }
+  body.home-page .mini-timer__message { font-size: .75rem; }
 }
 @media (max-width: 359px) {
   body.home-page .mini-timer { padding-inline: 11px; }

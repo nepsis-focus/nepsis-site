@@ -64,3 +64,13 @@ red CI from someone else's downtime). Daily numbers:
 unavailable is never 0). Signup→Notion flow and its approval steps:
 `docs/automations-signup-analytics-audit.md` — no Brevo/Notion
 setting, subscription or send without Αλέξανδρος' approval.
+## Design polish checklist (2026-12-17)
+
+Permanent checklist inside the 4 checks: `docs/design-polish-checklist.md`
+(alignment lines, tinted shadows, eased gradients, buttons never wrap,
+no text below 12px or thin, visible focus rings, no horizontal scroll,
+full-screen heights in `svh`, urgency in words not colour alone, meta/OG
+on every page, animation ≥24fps measured on mobile). The measurable part
+is enforced by `scripts/polish-checklist.test.mjs`, run by the watchdog
+with the guardrails — red blocks merge. The rest is checked on the
+390px + 1440px screenshots of every preview.

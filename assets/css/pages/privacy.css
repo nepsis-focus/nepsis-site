@@ -206,7 +206,7 @@ body.home-page .home-link {
   transition:transform var(--ds-duration-base) var(--ds-ease),border-color var(--ds-duration-base) var(--ds-ease),box-shadow var(--ds-duration-base) var(--ds-ease);
 }
 body.home-page .home-link:hover { transform:translateY(-7px); border-color:rgba(216,57,43,.42); box-shadow:var(--ds-shadow-lg); }
-body.home-page .home-link-number { font-size:.72rem; font-weight:850; letter-spacing:.15em; color:var(--orange); }
+body.home-page .home-link-number { font-size:.75rem; font-weight:850; letter-spacing:.15em; color:var(--orange); }
 body.home-page .home-link strong { font-size:1.35rem; line-height:1.2; letter-spacing:-.04em; }
 body.home-page .home-link > span:nth-of-type(2) { max-width:30ch; line-height:1.65; }
 body.home-page .home-link-arrow { right:24px; bottom:22px; font-size:1.45rem; }

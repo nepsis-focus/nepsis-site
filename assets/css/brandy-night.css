@@ -67,7 +67,7 @@ body :is(.card,.panel,.sheet,.modal,.drawer,.v11-sheet,.np-card,.info-card,
   background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96)) !important;
   border:1px solid rgba(251,186,114,.26) !important;
   color:#FFF3E2 !important;
-  box-shadow:0 24px 48px -24px rgba(0,0,0,.65) !important;
+  box-shadow:0 24px 48px -24px rgba(74, 30, 10,.65) !important;
 }
 body :is(section,.section,.wh-promise,.wh-wrap){background:transparent}
 body footer,body .site-footer,body .v11-footer{
@@ -292,7 +292,7 @@ html body.wp main .wp-head{
   background-color:rgba(61,20,7,.94) !important;
   background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
   border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
-  box-shadow:0 24px 48px -24px rgba(0,0,0,.65) !important;
+  box-shadow:0 24px 48px -24px rgba(74, 30, 10,.65) !important;
 }
 html body.wp .wp-head .wp-sub,
 html body.wp--mine .welcome :is(h2,p),
@@ -348,4 +348,130 @@ html body header #nepsis-auth-state{
 }
 @media (max-width:767px){
   html body header #nepsis-auth-state{display:none !important}
+}
+
+/* White-card fix (Alexandros 2026-12-18 01:40, profile card screenshot):
+   page premium CSS (body.wp--mine main.wrap .panel/.tool-panel etc.)
+   outranked Brandy, leaving white cards with cream letters. This pass
+   uses higher specificity so EVERY light surface goes dark brandy and
+   every letter stays readable, on every page. Inputs stay cream/dark. */
+html body[class][class][class] main :is(.panel,.tool-panel,.info-card,.card,.note,
+  .research-panel,.research-item,.lock-panel,.wp-first,.hero-note,
+  [class$="-panel"],[class*="-panel "],[class$="-card"],[class*="-card "],
+  .np-week li,.wp-workbooks li,.reset-steps li,.animated-list__item,.tray-pill){
+  background-color:rgba(61,20,7,.94) !important;
+  background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
+  box-shadow:0 24px 48px -24px rgba(74,30,10,.65) !important;
+}
+html body[class][class][class] main :is(h1,h2,h3,h4,h5,h6){color:#FFF6E9 !important;-webkit-text-fill-color:#FFF6E9 !important}
+html body[class][class][class] main :is(p,li,span,div,strong,small,label,td,th,legend){color:#FFE8CF !important}
+html body[class][class][class] main em{color:#FBBA72 !important;-webkit-text-fill-color:#FBBA72 !important}
+html body[class][class][class] main a{color:#FBBA72 !important}
+html body[class][class][class] main :is(.wh-eyebrow,.wp-eyebrow,.eyebrow,.section-kicker,.research-label,.note-kicker,[class*="eyebrow"],[class*="kicker"]){
+  background-color:rgba(87,31,10,.92) !important;background-image:none !important;color:#FBBA72 !important;
+  border:1px solid rgba(251,186,114,.4) !important;
+}
+/* calendar days: dark tiles, cream numbers; today/active caramel, dark number */
+html body[class][class][class] main .calendar :is(span,.day){
+  background-color:rgba(87,31,10,.85) !important;background-image:none !important;color:#FFE8CF !important;
+  border:1px solid rgba(251,186,114,.25) !important;box-shadow:none !important;
+}
+html body[class][class][class] main .calendar :is(.today,.active){
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+}
+/* animated list (library) tiles dark via its own vars */
+html body[class][class][class] main .animated-list{
+  --al-tile:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97));
+  --al-frame:rgba(61,20,7,.94);--al-ink:#FFF3E2;--al-muted:#F0C49A;
+  --al-well:rgba(87,31,10,.9);--al-tile-edge:rgba(251,186,114,.26);
+}
+/* caramel/orange surfaces carry dark letters, never cream */
+html body[class][class][class] :is(.alive-deck-tag,.level-pill,.wp-workbooks__num,.reset-num){
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+}
+html body[class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary,.tool-button,button[type="submit"],.cta-btn){
+  background-color:#F09A4A !important;
+  background-image:linear-gradient(120deg,#FBBA72,#F09A4A) !important;
+  color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important;
+}
+html body[class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary,.tool-button,button[type="submit"],.cta-btn) :is(span,b,strong){
+  color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important;
+}
+html body[class][class][class] footer .footer-social a,
+html body[class][class][class] footer .footer-social a span{color:#2B0D03 !important}
+/* 404 / misc dark-on-dark */
+html body[class][class][class] main a.btn{color:#FFE8CF !important}
+html body[class][class][class] .v11-touch{
+  background-color:rgba(87,31,10,.92) !important;background-image:none !important;color:#FFE8CF !important;
+}
+html body[class][class][class] header a.logo,html body[class][class][class] a.logo{color:#FFF3E2 !important}
+/* inputs stay small cream reading surfaces with dark letters */
+html body[class][class][class] main :is(input,textarea,select){
+  background-color:#FFF6E9 !important;background-image:none !important;color:#2B0D03 !important;
+  -webkit-text-fill-color:#2B0D03 !important;
+}
+html body[class][class][class] main :is(input,textarea)::placeholder{color:#8A5A3A !important;-webkit-text-fill-color:#8A5A3A !important}
+/* exceptions: outline hero word, numbered dots, dial hint keep their look */
+html body[class][class][class] main .wh-hero h1 .out{color:transparent !important;-webkit-text-fill-color:transparent !important}
+html body[class][class][class] main .flow-dot em{color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
+html body[class][class][class] main .custom-dial-hint{color:#FFE8CF !important;-webkit-text-fill-color:#FFE8CF !important}
+html body[class][class][class] main a[class*="btn"]{color:#2B0D03 !important}
+html body[class][class][class] main a.btn:not(.btn-primary){color:#FFE8CF !important}
+/* remaining light surfaces from the full-site contrast audit */
+html body[class][class][class] main :is(.award,.goal-list li,.routine-note,.sync-status,.diary-note,.import-box){
+  background-color:rgba(61,20,7,.94) !important;
+  background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
+}
+html body[class][class][class] main a.btn.secondary{
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+  -webkit-text-fill-color:#2B0D03 !important;
+}
+html body[class][class][class] main .np-week li b{color:#FBBA72 !important}
+html body[class][class][class] main :is(.phase,.count){color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
+html body[class][class][class] main :is(.goal-row,.history-row,.routine-row,.diary-row,.entry,.privacy,.have-diary,.empty,.account-card){
+  background-color:rgba(61,20,7,.94) !important;
+  background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
+}
+html body[class][class][class] main :is(.pass-toggle,.toolbar button,.toolbar label,.have-diary label){
+  background-color:rgba(87,31,10,.92) !important;background-image:none !important;color:#FFE8CF !important;
+  border:1px solid rgba(251,186,114,.4) !important;
+}
+html body[class][class][class] main :is(.week-metric,.week-metrics>div){
+  background-color:rgba(87,31,10,.9) !important;background-image:none !important;color:#FFE8CF !important;
+  border:1px solid rgba(251,186,114,.3) !important;
+}
+html body[class][class][class] main a.btn{
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+  -webkit-text-fill-color:#2B0D03 !important;
+}
+html body[class][class][class] main :is(.wh-eyebrow,.wp-eyebrow,.eyebrow,.section-kicker,.research-label,.note-kicker){border-radius:999px !important}
+html body[class][class][class] main .v11-contact{
+  background-color:rgba(61,20,7,.94) !important;background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
+  border-color:rgba(251,186,114,.26) !important;color:#FFF3E2 !important;
+}
+html body[class][class][class] main button:disabled{
+  background-color:rgba(87,31,10,.65) !important;background-image:none !important;color:#F0C49A !important;
+  -webkit-text-fill-color:#F0C49A !important;opacity:.75;
+}
+html body[class][class][class][class][class] main a.btn{
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+  -webkit-text-fill-color:#2B0D03 !important;
+}
+html body[class][class][class] main a[href^="mailto:"]{
+  background-color:rgba(87,31,10,.92) !important;background-image:none !important;color:#FBBA72 !important;
+}
+html body[class][class][class] main button:not(.wh-btn):not(.btn-primary):not(.tool-button):not([type="submit"]):not(.on):not(.active){
+  background-color:rgba(87,31,10,.92) !important;background-image:none !important;color:#FFE8CF !important;
+  -webkit-text-fill-color:#FFE8CF !important;border:1px solid rgba(251,186,114,.4) !important;
+}
+html body[class][class][class][class][class][class][class][class] main a.btn:not(.btn-ghost):not(.secondary){
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+  -webkit-text-fill-color:#2B0D03 !important;
+}
+html body[class][class][class] main .vi-entry__cta{
+  background-color:#FBBA72 !important;background-image:none !important;color:#2B0D03 !important;
+  -webkit-text-fill-color:#2B0D03 !important;
 }

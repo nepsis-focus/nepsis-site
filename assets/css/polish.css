@@ -418,4 +418,19 @@ html body .np-undo-toast {
   .np-tab-indicator, .np-undo-toast { transition: none; }
   html body dialog.nepsis-dialog.np-open-from[open] { animation: none; }
   .np-undo-bar { animation: none; }
+/* ---------- Design polish checklist layer (2026-12-17) ----------
+   Permanent rules, docs/design-polish-checklist.md. Low specificity
+   (:where) so page styles keep control; this is only the floor. */
+/* Focus ring visible on every interactive element (keyboard) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 2px;
+  box-shadow: var(--ds-focus-ring);
+}
+/* Pill/chip/tab buttons never wrap to two lines */
+:where(.btn, .btn-primary, .btn-ghost, .primary, .secondary, .tool-button,
+  .coach-btn, .button, .mini-button, .cm-btn, .fr-button, .wh-btn,
+  .filter, .course-focus-tab, .save-article) {
+  white-space: nowrap;
+  max-width: 100%;
 }

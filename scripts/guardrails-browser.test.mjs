@@ -1205,6 +1205,11 @@ for (const vp of VIEWPORTS) {
   await focus._ctx.close();
 }
 
+/* ---------- White-card fix 2026-12-18 01:40 (Alexandros profile screenshot) ----------
+   brandy-no-invisible-letters runs inside the loop below (same page loads):
+   visible text contrast vs its real surface, backgroundImage gradient stops
+   included — checking backgroundColor alone missed white gradient cards with
+   cream text. Ratio < 2.0 = invisible letters, red blocks merge. */
 /* ---------- Square-frame fix 2026-12-17 23:43 (Alexandros) ----------
    No rectangular frame hugging a pill anywhere (wh-note regression),
    signed-in badge never overlaps the header on phones. */
@@ -1236,6 +1241,53 @@ for (const vp of VIEWPORTS) {
       return out;
     });
     check(`no-square-frame-around-pill ${p} [${vp.name}]`, hits.length === 0, hits.join(","));
+    const invisible = await page.evaluate(() => {
+      const parse = (s) => { const m = s && s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const q = m[1].split(",").map(Number); return { r: q[0], g: q[1], b: q[2], a: q.length > 3 ? q[3] : 1 }; };
+      const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+      const ratio = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+      const over = (fg, bg) => ({ r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a), a: 1 });
+      const bgsOf = (el) => {
+        const layers = []; let node = el;
+        while (node && node !== document.documentElement) {
+          const cs = getComputedStyle(node);
+          const stops = [...cs.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map((m) => parse(m[0])).filter((c) => c && c.a > 0.05);
+          const col = parse(cs.backgroundColor);
+          if (stops.length) layers.push(stops); else if (col && col.a > 0.05) layers.push([col]);
+          if (layers.length && layers[layers.length - 1].every((c) => c.a >= 0.98)) break;
+          node = node.parentElement;
+        }
+        let results = [{ r: 43, g: 13, b: 3, a: 1 }];
+        for (let i = layers.length - 1; i >= 0; i--) {
+          const next = [];
+          for (const baseC of results) for (const stop of layers[i]) next.push(stop.a >= 0.98 ? { ...stop, a: 1 } : over(stop, baseC));
+          results = next.slice(0, 24);
+        }
+        return results;
+      };
+      const out = [];
+      document.querySelectorAll("body *").forEach((el) => {
+        if (el.closest("svg,script,style,noscript")) return;
+        const tag = el.tagName.toLowerCase();
+        if (["input", "textarea", "select", "option", "img", "br", "hr"].includes(tag)) return;
+        let text = "";
+        for (const n of el.childNodes) if (n.nodeType === 3) text += n.textContent.trim() + " ";
+        text = text.trim();
+        if (text.length < 2 || !/[\p{L}\p{N}]/u.test(text)) return;
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) return;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === "hidden" || cs.display === "none" || Number(cs.opacity) < 0.35) return;
+        if (cs.webkitBackgroundClip === "text" || cs.backgroundClip === "text") return;
+        const fill = cs.webkitTextFillColor;
+        const fg = parse(fill && fill !== "rgba(0, 0, 0, 0)" ? fill : cs.color);
+        if (!fg || fg.a < 0.35) return;
+        let worst = 99;
+        for (const bg of bgsOf(el)) worst = Math.min(worst, ratio(fg.a < 1 ? over(fg, bg) : fg, bg));
+        if (worst < 2.0) out.push(`${tag}.${String(el.className).split(" ")[0]} "${text.slice(0, 24)}" ${worst.toFixed(2)}`);
+      });
+      return [...new Set(out)].slice(0, 8);
+    });
+    check(`brandy-no-invisible-letters ${p} [${vp.name}]`, invisible.length === 0, invisible.join(" | "));
   }
   await page._ctx.close();
 }
@@ -1268,3 +1320,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("GUARDRAILS GREEN: all pages mobile+desktop, menu/language/sounds/telegram-bots/voice/account interactions OK.");
+
+/* CI rerun 2026-12-18: verify browser-smoke after contrast guardrail. */
