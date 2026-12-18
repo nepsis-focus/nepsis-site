@@ -1205,6 +1205,11 @@ for (const vp of VIEWPORTS) {
   await focus._ctx.close();
 }
 
+/* ---------- White-card fix 2026-12-18 01:40 (Alexandros profile screenshot) ----------
+   brandy-no-invisible-letters runs inside the loop below (same page loads):
+   visible text contrast vs its real surface, backgroundImage gradient stops
+   included — checking backgroundColor alone missed white gradient cards with
+   cream text. Ratio < 2.0 = invisible letters, red blocks merge. */
 /* ---------- Square-frame fix 2026-12-17 23:43 (Alexandros) ----------
    No rectangular frame hugging a pill anywhere (wh-note regression),
    signed-in badge never overlaps the header on phones. */
@@ -1236,40 +1241,7 @@ for (const vp of VIEWPORTS) {
       return out;
     });
     check(`no-square-frame-around-pill ${p} [${vp.name}]`, hits.length === 0, hits.join(","));
-  }
-  await page._ctx.close();
-}
-{
-  const page = await newPage(VIEWPORTS[0], "el");
-  await goto(page, "index.html");
-  const badge = await page.evaluate(() => {
-    const btn = document.getElementById("accountBtn") || document.getElementById("accBtn");
-    if (!btn) return { missing: true };
-    btn.dataset.nepsisSignedIn = "true";
-    const b = document.createElement("span");
-    b.id = "nepsis-auth-state";
-    b.className = "nepsis-auth-state";
-    b.innerHTML = '<span class="nepsis-auth-state-mark">✓</span><span class="nepsis-auth-state-label">Συνδεδεμένος</span>';
-    btn.insertAdjacentElement("afterend", b);
-    const st = document.createElement("style");
-    st.textContent = ".nepsis-auth-state{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px}";
-    document.head.appendChild(st);
-    const r = b.getBoundingClientRect();
-    return { display: getComputedStyle(b).display, w: r.width, h: r.height };
-  });
-  check("auth-badge-hidden-mobile", badge.display === "none" && badge.w === 0, JSON.stringify(badge));
-  await page._ctx.close();
-}
-
-/* ---------- White-card fix 2026-12-18 01:40 (Alexandros profile screenshot) ----------
-   No invisible letters anywhere: visible text contrast vs its real surface
-   (backgroundImage gradient stops included — checking backgroundColor alone
-   missed white gradient cards with cream text). Ratio < 2.0 = invisible. */
-for (const vp of VIEWPORTS) {
-  const page = await newPage(vp, "el");
-  for (const p of PAGES) {
-    await goto(page, p);
-    const hits = await page.evaluate(() => {
+    const invisible = await page.evaluate(() => {
       const parse = (s) => { const m = s && s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const q = m[1].split(",").map(Number); return { r: q[0], g: q[1], b: q[2], a: q.length > 3 ? q[3] : 1 }; };
       const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
       const ratio = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
@@ -1315,8 +1287,29 @@ for (const vp of VIEWPORTS) {
       });
       return [...new Set(out)].slice(0, 8);
     });
-    check(`brandy-no-invisible-letters ${p} [${vp.name}]`, hits.length === 0, hits.join(" | "));
+    check(`brandy-no-invisible-letters ${p} [${vp.name}]`, invisible.length === 0, invisible.join(" | "));
   }
+  await page._ctx.close();
+}
+{
+  const page = await newPage(VIEWPORTS[0], "el");
+  await goto(page, "index.html");
+  const badge = await page.evaluate(() => {
+    const btn = document.getElementById("accountBtn") || document.getElementById("accBtn");
+    if (!btn) return { missing: true };
+    btn.dataset.nepsisSignedIn = "true";
+    const b = document.createElement("span");
+    b.id = "nepsis-auth-state";
+    b.className = "nepsis-auth-state";
+    b.innerHTML = '<span class="nepsis-auth-state-mark">✓</span><span class="nepsis-auth-state-label">Συνδεδεμένος</span>';
+    btn.insertAdjacentElement("afterend", b);
+    const st = document.createElement("style");
+    st.textContent = ".nepsis-auth-state{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px}";
+    document.head.appendChild(st);
+    const r = b.getBoundingClientRect();
+    return { display: getComputedStyle(b).display, w: r.width, h: r.height };
+  });
+  check("auth-badge-hidden-mobile", badge.display === "none" && badge.w === 0, JSON.stringify(badge));
   await page._ctx.close();
 }
 
