@@ -23,6 +23,21 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     console.error("SECRET SCAN RED — remove and rotate the secret before anything else.");
     process.exit(scanCode);
   }
+  /* Pre-publish audit gate (2026-12-17, 3/5): broken links/anchors,
+     alt text, ορθογραφία, meta — πριν τα guardrails, γιατί είναι
+     στατικό και γρήγορο. docs/automations-signup-analytics-audit.md */
+  const audit = fileURLToPath(new URL("./pre-publish-audit.mjs", import.meta.url));
+  const auditCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [audit], {
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (auditCode !== 0) {
+    console.error("PRE-PUBLISH AUDIT RED — broken link/alt/meta, fix until green (AGENTS.md).");
+    process.exit(auditCode);
+  }
   const guardrails = fileURLToPath(new URL("./guardrails-browser.test.mjs", import.meta.url));
   const code = await new Promise(resolve => {
     const child = execFile(process.execPath, [guardrails], {
@@ -125,12 +140,12 @@ try {
         const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
         status = response?.status() ?? null;
         await page.locator("body").waitFor({ state: "visible", timeout: 10000 });
-        await page.waitForTimeout(700);
+        await page.waitForTimeout(350);
         // The home page opens with a deliberate full-screen "hello" that any tap closes.
         // Close it the way a visitor would, then check the page underneath.
         if (await page.locator("#welcomeSplash:visible").count()) {
           await page.click("#welcomeSplash");
-          await page.waitForTimeout(450);
+          await page.waitForTimeout(250);
         }
         if (route === "/focus-rooms.html") await page.locator(".dc-join").waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
