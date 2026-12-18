@@ -1320,3 +1320,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("GUARDRAILS GREEN: all pages mobile+desktop, menu/language/sounds/telegram-bots/voice/account interactions OK.");
+
+/* CI rerun 2026-12-18: verify browser-smoke after contrast guardrail. */
