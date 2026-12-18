@@ -23,7 +23,7 @@ jobs:
       issue_number: ${{ steps.report_issue.outputs.issue_number }}
     steps:
       - name: Check out site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -173,7 +173,7 @@ jobs:
       issues: write
     steps:
       - name: Check out the exact revision that failed
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
 
