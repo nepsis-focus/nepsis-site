@@ -600,6 +600,7 @@ function AliveDeck() {
   const lang = useLanguage();
   const [cards] = useState(() =>
     Array.from(document.querySelectorAll("#cards .card")).slice(0, 6).map((c) => ({
+      id: c.dataset.saveId || "",
       tag: c.querySelector(".tag")?.textContent || "",
       title: c.querySelector("h2")?.textContent || "",
       text: c.querySelector("p")?.textContent || "",
@@ -607,6 +608,15 @@ function AliveDeck() {
   );
   const [top, setTop] = useState(0);
   if (!cards.length) return null;
+  const openCard = (c) => {
+    const grid = document.getElementById("cards");
+    if (grid) grid.classList.add("v11-open");
+    const el = c.id ? document.querySelector(`article.card[data-save-id="${c.id}"]`) : null;
+    if (!el) return;
+    document.querySelectorAll("article.card.deck-opened").forEach((x) => x.classList.remove("deck-opened"));
+    el.classList.add("deck-opened");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
   return (
     <div className="alive-deck" role="group" aria-label={lang === "el" ? "Προτεινόμενα άρθρα" : "Featured articles"}>
       {cards.map((c, i) => {
@@ -616,13 +626,18 @@ function AliveDeck() {
           <article key={i} className="alive-deck-card"
             style={{ transform: `translateY(${depth * 14}px) scale(${1 - depth * 0.045}) rotate(${depth * 1.6 - 1.6}deg)`,
                      opacity: 1 - depth * 0.18, zIndex: 10 - depth }}
-            onClick={() => setTop((top + 1) % cards.length)}>
+            onClick={() => openCard(c)}>
             <span className="alive-deck-tag">{c.tag}</span>
             <h3>{c.title}</h3><p>{c.text}</p>
           </article>
         );
       })}
-      <p className="alive-deck-hint">{lang === "el" ? "Πάτα την κάρτα για την επόμενη" : "Tap the card for the next one"} · {top + 1}/{cards.length}</p>
+      <p className="alive-deck-hint">{lang === "el" ? "Προτεινόμενα άρθρα" : "Featured articles"} · {top + 1}/{cards.length}</p>
+      <div className="alive-deck-actions">
+        <button type="button" className="alive-deck-back" onClick={() => setTop((top - 1 + cards.length) % cards.length)}>{lang === "el" ? "← Πίσω" : "← Back"}</button>
+        <button type="button" className="alive-deck-read" onClick={() => openCard(cards[top])}>{lang === "el" ? "Διάβασε το άρθρο" : "Read the article"}</button>
+        <button type="button" className="alive-deck-next" onClick={() => setTop((top + 1) % cards.length)}>{lang === "el" ? "Επόμενη →" : "Next →"}</button>
+      </div>
     </div>
   );
 }

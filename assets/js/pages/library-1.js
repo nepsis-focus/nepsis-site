@@ -36,10 +36,10 @@
  if(cardsGrid&&!folder){
   folder=document.createElement('button');
   folder.type='button';folder.className='v11-folder';
-  folder.setAttribute('aria-expanded','false');folder.setAttribute('aria-controls','cards');
+  folder.setAttribute('aria-expanded','true');folder.setAttribute('aria-controls','cards');
   folder.innerHTML='<span class="tab" data-el="Τα άρθρα μου" data-en="My articles">Τα άρθρα μου</span>'+
    '<h2 data-el="Ένας φάκελος, όλα μέσα" data-en="One folder, everything inside">Ένας φάκελος, όλα μέσα</h2>'+
-   '<p data-el="Συγκέντρωση · Συνήθειες · Εξετάσεις — πάτα για να ανοίξει." data-en="Focus · Habits · Exams — tap to open.">Συγκέντρωση · Συνήθειες · Εξετάσεις — πάτα για να ανοίξει.</p>';
+   '<p data-el="Συγκέντρωση · Συνήθειες · Εξετάσεις — όλα τα άρθρα ανοιχτά από κάτω." data-en="Focus · Habits · Exams — all articles open below.">Συγκέντρωση · Συνήθειες · Εξετάσεις — όλα τα άρθρα ανοιχτά από κάτω.</p>';
   cardsGrid.parentNode.insertBefore(folder,cardsGrid);
  }
  // A serialized folder survives the re-render without its listener, so
@@ -49,8 +49,10 @@
   folder.__nepsisFolderBound=true;
   folder.addEventListener('click',()=>{const open=cardsGrid.classList.toggle('v11-open');folder.setAttribute('aria-expanded',String(open));});
  }
- if(cardsGrid&&location.hash==='#cards')openCards();
- function filter(){const q=search.value.trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const okCat=active==='all'||(active==='saved'?saved.has(card.dataset.saveId):card.dataset.category===active);const searchable=card.dataset.search+' '+[...card.querySelectorAll('h2,p,.try,.source')].map(el=>el.textContent).join(' ');const okText=!q||searchable.toLocaleLowerCase().includes(q);card.hidden=!(okCat&&okText);if(!card.hidden)visible++;});empty.hidden=visible!==0;}
+ openCards();
+ // Card titles open the article (read-more page if present, else source).
+ cards.forEach(card=>{const h=card.querySelector('h2');if(!h||h.__nepsisTitleBound)return;h.__nepsisTitleBound=true;h.setAttribute('tabindex','0');h.setAttribute('role','link');const open=()=>{const a=card.querySelector('a.read-more')||card.querySelector('.source a');if(a)window.open(a.href,'_blank','noopener');};h.addEventListener('click',open);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+ function filter(){const q=search.value.trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const okCat=active==='all'||(active==='saved'?saved.has(card.dataset.saveId):card.dataset.category===active);const searchable=card.dataset.search+' '+[...card.querySelectorAll('h2,p,.try,.source')].map(el=>el.textContent).join(' ');const okText=!q||searchable.toLocaleLowerCase().includes(q);card.hidden=!(okCat&&okText);if(!card.hidden)visible++;});empty.hidden=visible!==0;if(visible===0){empty.textContent=active==='saved'&&!q?(lang==='el'?'Δεν έχεις αποθηκεύσει κάτι ακόμα. Πάτα «Αποθήκευση» σε μια κάρτα και θα τη βρεις εδώ.':'You have not saved anything yet. Tap Save on a card and you will find it here.'):(lang==='el'?'Δεν βρέθηκε κάτι με αυτούς τους όρους. Δοκίμασε διαφορετική λέξη.':'No results found. Try a different search term.');}}
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{openCards();active=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));filter();}));
  search.addEventListener('input',()=>{if(search.value.trim())openCards();filter();});search.addEventListener('change',()=>{if(window.nepsisAnalytics&&search.value.trim())window.nepsisAnalytics.track('library_searched',{section:'knowledge_library'});});
  function setLang(next){lang=next;document.documentElement.lang=next;document.querySelectorAll('[data-el][data-en]').forEach(el=>{el.innerHTML=el.dataset[next];});search.placeholder=search.dataset['placeholder'+(next==='el'?'El':'En')];document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===next));cards.forEach(card=>{const button=card.querySelector('.save-article');if(button)updateSaveButton(card,button);});filter();}
