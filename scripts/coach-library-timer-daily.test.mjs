@@ -1,0 +1,101 @@
+/* Daily pair 3 (Coach + Library) + timer check, 2026-12-19.
+ * Regressions: Coach final CTA hidden by scroll-reveal, no primary hero
+ * button; Library cards hidden behind folder, deck cards open nothing,
+ * wrong Saved empty state; timer Reset hidden while paused, paused label
+ * said Start instead of Resume, busy label unexplained.
+ * Serves the repo itself via route fulfilment; timer server is mocked. */
+import { chromium } from "playwright";
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const base = "http://nepsis.local";
+const mime = {".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon"};
+const failures = [];
+const check = (n, ok, d="") => { console.log((ok?"PASS ":"FAIL ")+n+(d?" — "+d:"")); if(!ok) failures.push(n); };
+const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH||undefined, args:["--no-sandbox"]});
+async function newPage(vp){
+  const ctx = await browser.newContext({viewport:{width:vp.width,height:vp.height}, isMobile:vp.isMobile, hasTouch:vp.hasTouch});
+  await ctx.addInitScript(()=>{try{localStorage.setItem("nepsis-lang","el");localStorage.setItem("nepsis-analytics-consent-v1","denied");localStorage.setItem("nepsis-pwa-install-dismissed-until",String(Date.now()+86400000));}catch(e){}});
+  const page = await ctx.newPage(); page._ctx = ctx;
+  await page.route("**/*", async r => {
+    const u = new URL(r.request().url());
+    if (u.pathname.includes("/functions/v1/focus-timer")) {
+      let body = {}; try { body = JSON.parse(r.request().postData()||"{}"); } catch(e){}
+      const mins = Number(body.stage_minutes)||60;
+      const resp = body.action==="complete"
+        ? {ok:true, completed:true, active:false, remaining_seconds:0, session_id:"test-session"}
+        : {ok:true, completed:false, active:body.action!=="pause", remaining_seconds:body.action==="start"?65:60, session_id:"test-session"};
+      return r.fulfill({status:200, contentType:"application/json", body:JSON.stringify(resp)});
+    }
+    if (u.origin !== base) return r.abort();
+    let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    const f = path.join(repo, p);
+    if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
+    return r.fulfill({status:404, body:"nf"});
+  });
+  return page;
+}
+const opacityOf = (page, sel) => page.evaluate(s => { const e=document.querySelector(s); if(!e) return -1; let op=1; for(let a=e;a;a=a.parentElement) op*=parseFloat(getComputedStyle(a).opacity||1); const r=e.getBoundingClientRect(); return r.height>0?op:0; }, sel);
+
+for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}]) {
+  // Coach
+  let page = await newPage(vp);
+  await page.goto(`${base}/coach.html`, {waitUntil:"load"}); await page.waitForTimeout(1600);
+  const heroBtn = page.locator(".wp-head a.btn-primary, .wp-head a.btn").first();
+  check(`${vp.name} coach hero primary button`, await heroBtn.count()>0 && await heroBtn.isVisible() && (await heroBtn.getAttribute("href")||"").includes("t.me/nepsis_start_bot"));
+  await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight)); await page.waitForTimeout(900);
+  check(`${vp.name} coach final CTA visible after jump scroll`, await opacityOf(page,"section.cta") > 0.9, String(await opacityOf(page,"section.cta")));
+  check(`${vp.name} coach no overflowX`, await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth) <= 0);
+  await page._ctx.close();
+
+  // Library
+  page = await newPage(vp);
+  await page.goto(`${base}/library.html`, {waitUntil:"load"}); await page.waitForTimeout(2200);
+  const visibleCards = await page.evaluate(()=>[...document.querySelectorAll("article.card[data-save-id]")].filter(c=>!c.hidden&&getComputedStyle(c).display!=="none"&&c.getBoundingClientRect().height>0).length);
+  check(`${vp.name} library cards visible without folder tap`, visibleCards >= 10, String(visibleCards));
+  const readBtn = page.locator(".alive-deck-read").first();
+  check(`${vp.name} library deck has read button`, await readBtn.count()>0 && await readBtn.isVisible());
+  if (await readBtn.count()) { await readBtn.scrollIntoViewIfNeeded(); await readBtn.click(); await page.waitForTimeout(900);
+    check(`${vp.name} library deck read opens card`, await page.evaluate(()=>!!document.querySelector("article.card.coach-library-highlight, article.card.deck-opened"))); }
+  await page.evaluate(()=>scrollTo(0,0));
+  await page.locator('[data-filter="saved"]').first().click(); await page.waitForTimeout(600);
+  const emptyText = await page.evaluate(()=>document.getElementById("empty")?.textContent||"");
+  check(`${vp.name} library saved empty state explains saving`, /αποθηκεύσει|Αποθήκευση/.test(emptyText), emptyText.slice(0,60));
+  await page.locator('[data-filter="all"]').first().click(); await page.waitForTimeout(500);
+  const saveBtn = page.locator("article.card .save-article").first();
+  await saveBtn.scrollIntoViewIfNeeded(); await saveBtn.click(); await page.waitForTimeout(500);
+  await page.evaluate(()=>scrollTo(0,0));
+  await page.locator('[data-filter="saved"]').first().click(); await page.waitForTimeout(600);
+  const savedVisible = await page.evaluate(()=>[...document.querySelectorAll("article.card[data-save-id]")].filter(c=>!c.hidden&&getComputedStyle(c).display!=="none"&&c.getBoundingClientRect().height>0).length);
+  check(`${vp.name} library saved filter shows saved card`, savedVisible === 1, String(savedVisible));
+  check(`${vp.name} library footer privacy+terms`, await page.evaluate(()=>!!document.querySelector('footer a[href="privacy.html"]') && !!document.querySelector('footer a[href="terms.html"]')));
+  check(`${vp.name} library no overflowX`, await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth) <= 0);
+  await page._ctx.close();
+
+  // Timer
+  page = await newPage(vp);
+  await page.goto(`${base}/practice.html`, {waitUntil:"load"}); await page.waitForTimeout(1800);
+  await page.locator("#flowReadyYes").click(); await page.waitForTimeout(700);
+  await page.locator("#flowToRatio").click(); await page.waitForTimeout(700);
+  await page.locator("#flowToConfirm").click(); await page.waitForTimeout(700);
+  await page.locator("#customStart").scrollIntoViewIfNeeded(); await page.locator("#customStart").click(); await page.waitForTimeout(1600);
+  const timeText = () => page.evaluate(()=>{const m=document.body.innerText.match(/\b\d{1,2}:\d{2}\b/);return m?m[0]:null;});
+  const t1 = await timeText(); await page.waitForTimeout(2600); const t2 = await timeText();
+  check(`${vp.name} timer counts down`, t1 && t2 && t1 !== t2, `${t1} -> ${t2}`);
+  const pauseBtn = page.locator("[data-start]").filter({hasText:/Παύση/}).first();
+  check(`${vp.name} timer pause button visible`, await pauseBtn.count()>0 && await pauseBtn.isVisible());
+  if (await pauseBtn.count()) { await pauseBtn.scrollIntoViewIfNeeded(); await pauseBtn.click(); await page.waitForTimeout(1200);
+    const p1 = await timeText(); await page.waitForTimeout(2200); const p2 = await timeText();
+    check(`${vp.name} timer paused time frozen`, p1 && p1 === p2, `${p1} -> ${p2}`);
+    const resumeBtn = page.locator("[data-start]").filter({hasText:/Συνέχεια/}).first();
+    check(`${vp.name} timer resume label while paused`, await resumeBtn.count()>0 && await resumeBtn.isVisible());
+    const resetBtn = page.locator("[data-reset]").filter({hasText:/Επαναφορά/}).first();
+    check(`${vp.name} timer reset visible while paused`, await resetBtn.count()>0 && await resetBtn.isVisible());
+    if (await resetBtn.count() && await resetBtn.isVisible()) { await resetBtn.scrollIntoViewIfNeeded(); await resetBtn.click(); await page.waitForTimeout(1000);
+      check(`${vp.name} timer reset restores start`, await page.evaluate(()=>[...document.querySelectorAll("[data-start]")].some(e=>/Έναρξη/.test(e.textContent)&&e.getBoundingClientRect().height>0))); }
+  }
+  check(`${vp.name} timer no overflowX`, await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth) <= 0);
+  await page._ctx.close();
+}
+await browser.close();
+if (failures.length) { console.error("FAILURES:", failures.join("; ")); process.exit(1); }
+console.log("coach-library-timer daily test GREEN");

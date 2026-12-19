@@ -166,7 +166,7 @@
       renderParkReview();
     });
     card.querySelector("[data-reset]").addEventListener("click", function () {
-      if (state.busy || !state.running) return;
+      if (state.busy) return;
       resetStage(state);
     });
 
@@ -736,8 +736,8 @@
     if (state.busy) return;
     state.busy = true;
     state.el.querySelector("[data-msg]").textContent = currentLang === "el"
-      ? "Έλεγχος χρονόμετρου…"
-      : "Checking timer…";
+      ? "Ένα λεπτό, συνδέεται το χρονόμετρο…"
+      : "One moment, connecting the timer…";
     renderStageLabels();
     try {
       let result = await timerRequest("start", state);
@@ -1312,15 +1312,17 @@
       }
       card.querySelector("[data-start]").disabled = st.busy;
       card.querySelector("[data-start]").textContent = st.busy
-        ? (currentLang === "el" ? "Έλεγχος…" : "Checking…")
+        ? (currentLang === "el" ? "Συνδέεται…" : "Connecting…")
         : st.running
           ? (currentLang === "el" ? "❚❚ Παύση" : "❚❚ Pause")
           : st.finishedAt
             ? (currentLang === "el" ? "Νέα συνεδρία" : "New session")
-            : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
+            : st.startedAt
+              ? (currentLang === "el" ? "▷ Συνέχεια" : "▷ Resume")
+              : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
       var resetBtn = card.querySelector("[data-reset]");
       if (resetBtn) {
-        resetBtn.hidden = !st.running;
+        resetBtn.hidden = !(st.running || (st.startedAt && !st.finishedAt));
         resetBtn.textContent = currentLang === "el" ? "Επαναφορά" : "Reset";
       }
       card.classList.toggle("is-selected", !!(s.custom || st.running || st.startedAt || st.finishedAt || st.busy));

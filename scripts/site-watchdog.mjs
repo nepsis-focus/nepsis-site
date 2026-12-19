@@ -66,6 +66,21 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     console.error("CONTRAST RED — letters must be visible before anything else.");
     process.exit(contrastCode);
   }
+  /* Daily pair 3 + timer gate (2026-12-19): Coach CTA, Library cards,
+     timer pause/resume/reset must stay tappable and visible. */
+  const dailyPair = fileURLToPath(new URL("./coach-library-timer-daily.test.mjs", import.meta.url));
+  const dailyCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [dailyPair], {
+      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (dailyCode !== 0) {
+    console.error("COACH/LIBRARY/TIMER RED — daily pair 3 gate.");
+    process.exit(dailyCode);
+  }
   /* Design polish checklist gate (2026-12-17): tinted shadows, svh,
      12px text floor, meta/OG every page, no-wrap buttons, focus ring,
      mobile fps. docs/design-polish-checklist.md */
