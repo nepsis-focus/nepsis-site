@@ -530,7 +530,7 @@ html body.wp--stages main .stages-flow .flow-dot.is-active i,
 html body.wp--stages main .stages-flow .flow-dot.is-done i{background:#CA5310 !important;color:#FFF6E9 !important}
 html body.wp--stages main .stages-flow .flow-art{
   background:linear-gradient(145deg,rgba(107,42,14,.95),rgba(61,20,7,.97)) !important;
-  border:1px solid rgba(251,186,114,.3) !important;box-shadow:0 26px 44px -24px rgba(0,0,0,.6) !important;
+  border:1px solid rgba(251,186,114,.3) !important;box-shadow:0 26px 44px -24px rgba(70,20,5,.6) !important;
 }
 html body.wp--stages main .stages-flow .flow-art::after{border-color:rgba(251,186,114,.35) !important}
 html body.wp--stages main .stages-flow :is(.flow-summary,.custom-stage-plan){
@@ -563,7 +563,7 @@ html body.wp--stages[class][class][class][class] main .custom-session-card{
   border-radius:36px !important;border:1px solid rgba(251,186,114,.28) !important;
   background-color:rgba(61,20,7,.94) !important;
   background-image:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.65) !important;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(70,20,5,.65) !important;overflow:hidden;
 }
 html body.wp--stages[class][class][class][class] main .stage.is-running{border-color:rgba(251,186,114,.55) !important;box-shadow:0 30px 60px -28px rgba(202,83,16,.55) !important}
 html body.wp--stages main .stage-folder-tab{display:none !important}

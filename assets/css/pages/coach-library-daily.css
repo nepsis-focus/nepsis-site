@@ -9,7 +9,7 @@ body.wp--coach .wp-head__cta .btn-primary {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 54px; padding: 14px 28px; border-radius: 999px;
   background: #FBBA72; background-image: none; color: #2B0D03; -webkit-text-fill-color: #2B0D03; font-weight: 900; font-size: 1.05rem;
-  text-decoration: none; box-shadow: 0 12px 28px rgba(0,0,0,.35);
+  text-decoration: none; box-shadow: 0 12px 28px rgba(70,20,5,.35);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 body.wp--coach .wp-head__cta .btn-primary:hover { transform: translateY(-2px); }
