@@ -81,6 +81,20 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     console.error("COACH/LIBRARY/TIMER RED — daily pair 3 gate.");
     process.exit(dailyCode);
   }
+  /* No white boxes / square frames gate (2026-12-19, Alexandros). */
+  const noWhite = fileURLToPath(new URL("./no-white-boxes.test.mjs", import.meta.url));
+  const noWhiteCode = await new Promise(resolve => {
+    const child = execFile(process.execPath, [noWhite], {
+      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
+      maxBuffer: 16 * 1024 * 1024
+    }, err => resolve(err ? (err.code ?? 1) : 0));
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+  });
+  if (noWhiteCode !== 0) {
+    console.error("NO-WHITE-BOXES RED — white card or square frame gate.");
+    process.exit(noWhiteCode);
+  }
   /* Design polish checklist gate (2026-12-17): tinted shadows, svh,
      12px text floor, meta/OG every page, no-wrap buttons, focus ring,
      mobile fps. docs/design-polish-checklist.md */

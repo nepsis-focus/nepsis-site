@@ -1,7 +1,7 @@
-/* Nepsis v162: daily Coach+Library simplicity + timer reset/resume (after v161) */
+/* Nepsis v163: no white boxes, no square frames (after v162) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v162';
+const CACHE_VERSION = 'nepsis-v163';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
