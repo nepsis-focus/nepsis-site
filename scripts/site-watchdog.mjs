@@ -38,78 +38,34 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     console.error("PRE-PUBLISH AUDIT RED — broken link/alt/meta, fix until green (AGENTS.md).");
     process.exit(auditCode);
   }
-  const guardrails = fileURLToPath(new URL("./guardrails-browser.test.mjs", import.meta.url));
-  const code = await new Promise(resolve => {
-    const child = execFile(process.execPath, [guardrails], {
-      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
+  /* Browser gates run in parallel (2026-12-19): sequential gates pushed
+     browser-smoke past its 10-minute CI timeout (workflow files cannot
+     be edited by the GitHub App). Same gates, same red-blocks-merge. */
+  const runGate = (file, env = {}) => new Promise(resolve => {
+    let out = "";
+    const child = execFile(process.execPath, [file], {
+      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1", ...env },
       maxBuffer: 16 * 1024 * 1024
-    }, err => resolve(err ? (err.code ?? 1) : 0));
-    child.stdout.pipe(process.stdout);
-    child.stderr.pipe(process.stderr);
+    }, err => resolve({ code: err ? (err.code ?? 1) : 0, out }));
+    child.stdout.on("data", d => { out += d; });
+    child.stderr.on("data", d => { out += d; });
   });
-  if (code !== 0) {
-    console.error("GUARDRAILS RED — fix until green before anything else (AGENTS.md).");
-    process.exit(code);
-  }
-  /* Contrast gate (2026-12-17): Brandy v145 left invisible text on
-     practice/reset; every text element there must stay readable. */
-  const contrast = fileURLToPath(new URL("./contrast-practice-reset.test.mjs", import.meta.url));
-  const contrastCode = await new Promise(resolve => {
-    const child = execFile(process.execPath, [contrast], {
-      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
-      maxBuffer: 16 * 1024 * 1024
-    }, err => resolve(err ? (err.code ?? 1) : 0));
-    child.stdout.pipe(process.stdout);
-    child.stderr.pipe(process.stderr);
-  });
-  if (contrastCode !== 0) {
-    console.error("CONTRAST RED — letters must be visible before anything else.");
-    process.exit(contrastCode);
-  }
-  /* Daily pair 3 + timer gate (2026-12-19): Coach CTA, Library cards,
-     timer pause/resume/reset must stay tappable and visible. */
-  const dailyPair = fileURLToPath(new URL("./coach-library-timer-daily.test.mjs", import.meta.url));
-  const dailyCode = await new Promise(resolve => {
-    const child = execFile(process.execPath, [dailyPair], {
-      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
-      maxBuffer: 16 * 1024 * 1024
-    }, err => resolve(err ? (err.code ?? 1) : 0));
-    child.stdout.pipe(process.stdout);
-    child.stderr.pipe(process.stderr);
-  });
-  if (dailyCode !== 0) {
-    console.error("COACH/LIBRARY/TIMER RED — daily pair 3 gate.");
-    process.exit(dailyCode);
-  }
-  /* No white boxes / square frames gate (2026-12-19, Alexandros). */
-  const noWhite = fileURLToPath(new URL("./no-white-boxes.test.mjs", import.meta.url));
-  const noWhiteCode = await new Promise(resolve => {
-    const child = execFile(process.execPath, [noWhite], {
-      env: { ...process.env, NEPSIS_GUARDRAILS_DONE: "1" },
-      maxBuffer: 16 * 1024 * 1024
-    }, err => resolve(err ? (err.code ?? 1) : 0));
-    child.stdout.pipe(process.stdout);
-    child.stderr.pipe(process.stderr);
-  });
-  if (noWhiteCode !== 0) {
-    console.error("NO-WHITE-BOXES RED — white card or square frame gate.");
-    process.exit(noWhiteCode);
-  }
-  /* Design polish checklist gate (2026-12-17): tinted shadows, svh,
-     12px text floor, meta/OG every page, no-wrap buttons, focus ring,
-     mobile fps. docs/design-polish-checklist.md */
-  const polish = fileURLToPath(new URL("./polish-checklist.test.mjs", import.meta.url));
-  const polishCode = await new Promise(resolve => {
-    const child = execFile(process.execPath, [polish], {
-      env: { ...process.env, SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" },
-      maxBuffer: 16 * 1024 * 1024
-    }, err => resolve(err ? (err.code ?? 1) : 0));
-    child.stdout.pipe(process.stdout);
-    child.stderr.pipe(process.stderr);
-  });
-  if (polishCode !== 0) {
-    console.error("POLISH CHECKLIST RED — docs/design-polish-checklist.md");
-    process.exit(polishCode);
+  const gates = [
+    ["GUARDRAILS RED — fix until green before anything else (AGENTS.md).", "./guardrails-browser.test.mjs", {}],
+    ["CONTRAST RED — letters must be visible before anything else.", "./contrast-practice-reset.test.mjs", {}],
+    ["COACH/LIBRARY/TIMER RED — daily pair 3 gate.", "./coach-library-timer-daily.test.mjs", {}],
+    ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
+    ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",
+      { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }]
+  ];
+  const results = await Promise.all(gates.map(([, file, env]) =>
+    runGate(fileURLToPath(new URL(file, import.meta.url)), env)));
+  for (let i = 0; i < gates.length; i++) {
+    process.stdout.write(results[i].out);
+    if (results[i].code !== 0) {
+      console.error(gates[i][0]);
+      process.exit(results[i].code);
+    }
   }
 }
 
