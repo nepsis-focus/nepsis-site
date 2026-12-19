@@ -1,7 +1,7 @@
-/* Nepsis v159: daily stages+pause simplicity (after FAQ v158) */
+/* Nepsis v160: Package A morning+home FAQ EL+EN (after v159) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v159';
+const CACHE_VERSION = 'nepsis-v160';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

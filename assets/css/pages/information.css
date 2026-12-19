@@ -560,3 +560,26 @@ dialog { margin: auto; }
 .ww-note{margin-top:14px;font-size:.94rem;font-weight:700;opacity:.9}
 @media(max-width:760px){.ww-guide{padding:26px 16px}.ww-cards{grid-template-columns:1fr;gap:10px;margin:22px 0}.ww-card{padding:18px 14px}.ww-art{width:96px;height:72px}.ww-cta{display:flex;width:100%}}
 @media(prefers-reduced-motion:reduce){.ww-card{transition:none}.ww-card:hover{transform:none}}
+
+/* Πακέτο A 19/12: Πρωί και σπίτι (FAQ) */
+.mh-guide{max-width:940px;margin:8px 0 36px;padding:34px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:linear-gradient(150deg,rgba(143,37,12,.92),rgba(61,20,7,.96));box-shadow:var(--ds-shadow-md);text-align:center}
+.mh-eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(251,186,114,.16);color:#FBBA72;font-size:.78rem;font-weight:900;letter-spacing:.14em}
+.mh-guide h2{margin-top:14px;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.12;letter-spacing:-.03em}
+.mh-hook{margin-top:10px;font-size:clamp(1.02rem,2.2vw,1.25rem);font-weight:900;color:#FBBA72}
+.mh-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0;text-align:left}
+.mh-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 18px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96));overflow:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s}
+.mh-card:hover{transform:translateY(-3px);box-shadow:var(--ds-shadow-md)}
+.mh-card--task{grid-column:1/-1}
+.mh-art{width:104px;height:78px;max-width:100%}
+.mh-card--home .ra-blob{fill:#F4B27A}.mh-card--allow .ra-blob{fill:#CA5310;opacity:.24}.mh-card--plan .ra-blob{fill:#BB4D00;opacity:.2}.mh-card--task .ra-blob{fill:#8F250C;opacity:.18}
+.mh-sun{fill:#FBBA72;stroke:#8F250C;stroke-width:2.4;stroke-linejoin:round}.mh-ray{fill:none;stroke:#FBBA72;stroke-width:3.4;stroke-linecap:round}.mh-horizon{fill:none;stroke:#FFF0DC;stroke-width:3.4;stroke-linecap:round}
+.mh-roof{fill:none;stroke:#FBBA72;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.mh-wall{fill:rgba(255,240,220,.14);stroke:#FFF0DC;stroke-width:3;stroke-linejoin:round}.mh-desk{fill:none;stroke:#FBBA72;stroke-width:3.2;stroke-linecap:round}.mh-lamp{fill:#FBBA72;stroke:#8F250C;stroke-width:2.2}
+.mh-phone{fill:#3D1407;stroke:#FBBA72;stroke-width:2.6}.mh-check{fill:none;stroke:#FBBA72;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.mh-list{fill:none;stroke:#FFF0DC;stroke-width:3;stroke-linecap:round}
+.mh-cal{fill:#FFF0DC;stroke:#8F250C;stroke-width:2.6}.mh-calhead{fill:none;stroke:#CA5310;stroke-width:3;stroke-linecap:round}.mh-block{fill:#CA5310}.mh-block2{fill:#FBBA72}
+.mh-paper{fill:#FFF0DC;stroke:#8F250C;stroke-width:2.4;stroke-linejoin:round}.mh-fold{fill:#FBBA72;stroke:#8F250C;stroke-width:2.2;stroke-linejoin:round}.mh-taskline{fill:none;stroke:#CA5310;stroke-width:3;stroke-linecap:round}.mh-tick{fill:none;stroke:#BB4D00;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.mh-card h3{font-size:1.05rem;line-height:1.3;text-align:center}
+.mh-card p{font-size:.96rem;line-height:1.5;text-align:center}
+.mh-cta{min-height:52px;padding:14px 30px;font-size:1.02rem}
+.mh-note{margin-top:14px;font-size:.94rem;font-weight:700;opacity:.9}
+@media(max-width:760px){.mh-guide{padding:26px 16px}.mh-cards{grid-template-columns:1fr;gap:10px;margin:22px 0}.mh-card{padding:18px 14px}.mh-art{width:96px;height:72px}.mh-cta{display:flex;width:100%}}
+@media(prefers-reduced-motion:reduce){.mh-card{transition:none}.mh-card:hover{transform:none}}

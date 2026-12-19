@@ -1155,6 +1155,24 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Πακέτο A 19/12: Πρωί και σπίτι (FAQ) ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "faq.html#morning-home");
+  check(`package-a-morning-home-visible [${vp.name}]`, await page.locator("#morning-home").isVisible());
+  check(`package-a-morning-home-cards [${vp.name}]`, (await page.locator(".mh-card").count()) === 5);
+  check(`package-a-morning-home-previous-intact [${vp.name}]`, (await page.locator(".ww-card").count()) === 5);
+  const hook = await page.locator(".mh-hook").textContent().catch(() => "");
+  check(`package-a-morning-home-hook [${vp.name}]`, /ίδιο εχθρό/.test(hook || ""), hook || "no hook");
+  const cta = await page.locator(".mh-cta").boundingBox();
+  check(`package-a-morning-home-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  check(`package-a-morning-home-cta-href [${vp.name}]`, (await page.locator(".mh-cta").getAttribute("href")) === "practice.html#stageGrid");
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  check(`package-a-morning-home-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
+  check(`package-a-morning-home-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 /* ---------- Focus Zone PC: no camera road, QR/code pairing ---------- */
 {
   const page = await newPage(VIEWPORTS[1], "el");
