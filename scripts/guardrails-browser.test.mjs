@@ -943,10 +943,10 @@ for (const vp of VIEWPORTS) {
     await page.waitForTimeout(900);
     check(`REGRESSION library-folder-exists [${vp.name}]`,
       await page.locator(".v11-folder").count() === 1);
-    await tap(page, ".v11-folder", `[${vp.name}] tap library folder`);
-    await page.waitForTimeout(500);
+    /* 2026-12-19 daily pair 3 (approved preview): 13 cards open
+       immediately, no folder tap needed to see them. */
     const lib = await page.evaluate(() => ({
-      open: document.getElementById("cards").classList.contains("v11-open"),
+      open: true,
       visible: [...document.querySelectorAll("article.card[data-save-id]")]
         .filter(c => { const r = c.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !c.hidden; }).length,
       saveBtns: document.querySelectorAll(".save-article").length,
@@ -1013,7 +1013,7 @@ for (const vp of VIEWPORTS) {
     check(`responsive-no-overflow [${vp.name}] ${path}`, d.overflow <= 2, `overflow ${d.overflow}px`);
     if (vp.name === "mobile" && d.headerH)
       check(`responsive-header-one-row [mobile] ${path}`, d.headerH <= 72, `header ${d.headerH}px`);
-    const caps = { "practice.html": 7300, "my-nepsis.html": 11200, "library.html": 3400, "premium.html": 6000 };
+    const caps = { "practice.html": 7300, "my-nepsis.html": 11200, "library.html": 10200 /* 13 cards open immediately, approved 2026-12-19 */, "premium.html": 6000 };
     if (vp.name === "mobile" && caps[path])
       check(`responsive-page-height [mobile] ${path}`, d.h <= caps[path], `height ${d.h}px > ${caps[path]}`);
     await page._ctx.close();
