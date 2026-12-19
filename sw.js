@@ -1,7 +1,7 @@
-/* Nepsis v160: Package A morning+home FAQ EL+EN (after v159) */
+/* Nepsis v161: domain nepsis.dev canonical/OG/CORS (after v160) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v160';
+const CACHE_VERSION = 'nepsis-v161';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

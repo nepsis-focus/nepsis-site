@@ -1,4 +1,6 @@
 const ALLOWED_ORIGINS = new Set([
+  "https://nepsis.dev",
+  "https://www.nepsis.dev",
   "https://nepsis-focus.github.io",
   "https://nepsis-site.pages.dev",
   "https://nepsis-site.nepsis-corp.workers.dev",

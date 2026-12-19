@@ -81,3 +81,20 @@ test("practice ambient panel is not forced into page flow on mobile", async () =
   assert.match(nav, /html body:not\(\.practice-page\) \.nepsis-ambient/);
   assert.doesNotMatch(nav, /html body \.nepsis-ambient \{\s*position: relative !important;/);
 });
+
+test("domain nepsis.dev is canonical everywhere (v161)", async () => {
+  const pages = await htmlFiles(repoRoot);
+  for (const page of pages) {
+    const html = await readFile(page, "utf8");
+    assert.ok(!html.includes("nepsis-focus.github.io"),
+      `${relative(repoRoot, page)}: old github.io URL remains`);
+  }
+  const sitemap = await readFile(join(repoRoot, "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes("https://nepsis.dev/") && !sitemap.includes("github.io"));
+  const robots = await readFile(join(repoRoot, "robots.txt"), "utf8");
+  assert.ok(robots.includes("Sitemap: https://nepsis.dev/sitemap.xml"));
+  const cfg = await readFile(join(repoRoot, "assets/js/site-config.js"), "utf8");
+  assert.ok(cfg.includes('PUBLIC_HOST = "nepsis.dev"'));
+  const proxy = await readFile(join(repoRoot, "cloudflare/student-api-proxy/src/index.js"), "utf8");
+  assert.ok(proxy.includes('"https://nepsis.dev"') && proxy.includes('"https://www.nepsis.dev"'));
+});

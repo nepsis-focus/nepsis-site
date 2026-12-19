@@ -5,6 +5,8 @@
  * Uses only fake credentials. Never put a real student password here. */
 const PROXY = "https://nepsis-student-api-proxy.nepsis-corp.workers.dev";
 const ORIGINS = [
+  "https://nepsis.dev",
+  "https://www.nepsis.dev",
   "https://nepsis-focus.github.io",
   "https://nepsis-site.pages.dev",
   "https://nepsis-site.nepsis-corp.workers.dev",

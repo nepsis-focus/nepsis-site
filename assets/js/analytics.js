@@ -9,7 +9,7 @@
   // Primary = github.io; Cloudflare Workers is a live mirror of the same site.
   const isProductionHost = (window.NepsisSite && typeof window.NepsisSite.isProductionHost === "function")
     ? window.NepsisSite.isProductionHost(host)
-    : (host === "nepsis-focus.github.io" || host === "nepsis-site.nepsis-corp.workers.dev");
+    : (host === "nepsis.dev" || host === "www.nepsis.dev" || host === "nepsis-site.pages.dev" || host === "nepsis-focus.github.io" || host === "nepsis-site.nepsis-corp.workers.dev");
   let posthogStarted = false;
   // Sentry DSN is a public client identifier (not a secret); events are sent
   // only after the same consent as analytics, scrubbed, with no user identification.

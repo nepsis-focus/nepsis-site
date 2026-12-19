@@ -2,6 +2,8 @@ const FOCUS = [5, 10, 25, 45, 60];
 const MAX_BODY = 8000;
 const MAX_DOC = 1000;
 const DEFAULT_ORIGINS = [
+  "https://nepsis.dev",
+  "https://www.nepsis.dev",
   "https://nepsis-focus.github.io",
   "https://nepsis-site.nepsis-corp.workers.dev",
   "http://localhost:4173",
