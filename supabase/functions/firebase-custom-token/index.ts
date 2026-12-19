@@ -57,7 +57,7 @@ function response(status: number, body: Record<string, unknown>, origin: string 
 
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) return true;
-  if (origin === "https://nepsis-focus.github.io" || origin === "https://nepsis-site.pages.dev" || origin === "https://nepsis-site.nepsis-corp.workers.dev") return true;
+  if ((origin === "https://nepsis.dev" || origin === "https://www.nepsis.dev" || origin === "https://nepsis-focus.github.io") || origin === "https://nepsis-site.pages.dev" || origin === "https://nepsis-site.nepsis-corp.workers.dev") return true;
   try {
     const url = new URL(origin);
     if (url.protocol !== "https:") return false;

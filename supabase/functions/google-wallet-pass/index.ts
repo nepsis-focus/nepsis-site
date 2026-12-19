@@ -8,12 +8,14 @@
 
 const encoder = new TextEncoder();
 const ALLOWED_ORIGINS = new Set([
+  "https://nepsis.dev",
+  "https://www.nepsis.dev",
   "https://nepsis-focus.github.io",
   "https://nepsis-site.pages.dev",
   "https://nepsis-site.nepsis-corp.workers.dev",
 ]);
-const CARD_BASE = "https://nepsis-focus.github.io/nepsis-site/card.html";
-const LOGO_URL = "https://nepsis-focus.github.io/nepsis-site/icons/icon-512.png";
+const CARD_BASE = "https://nepsis.dev/card.html";
+const LOGO_URL = "https://nepsis.dev/icons/icon-512.png";
 
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) return true;

@@ -1,12 +1,12 @@
 /* Nepsis public site hosts.
-   Primary (canonical / share / SEO / Watchdog): GitHub Pages.
-   Mirror (Cloudflare Workers preview/deploy): same content, canonical still points at primary. */
+   Primary (canonical / share / SEO): nepsis.dev (Cloudflare Pages).
+   Mirrors (www, pages.dev, workers.dev, github.io): same content, canonical points at primary. */
 (function (global) {
   "use strict";
-  var PUBLIC_HOST = "nepsis-focus.github.io";
-  var PUBLIC_ORIGIN = "https://nepsis-focus.github.io";
-  var PUBLIC_BASE = "https://nepsis-focus.github.io/nepsis-site/";
-  var MIRROR_HOSTS = ["nepsis-site.nepsis-corp.workers.dev"];
+  var PUBLIC_HOST = "nepsis.dev";
+  var PUBLIC_ORIGIN = "https://nepsis.dev";
+  var PUBLIC_BASE = "https://nepsis.dev/";
+  var MIRROR_HOSTS = ["www.nepsis.dev", "nepsis-site.pages.dev", "nepsis-site.nepsis-corp.workers.dev", "nepsis-focus.github.io"];
 
   function hostOf(value) {
     return String(value || "").toLowerCase();

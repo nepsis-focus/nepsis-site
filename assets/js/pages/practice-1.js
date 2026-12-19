@@ -1726,7 +1726,7 @@
     // Bottom URL
     ctx.font = "500 30px Nunito, system-ui, sans-serif";
     ctx.fillStyle = "#8A8A8E";
-    ctx.fillText("nepsis-focus.github.io/nepsis-site", 540, 1780);
+    ctx.fillText("nepsis.dev", 540, 1780);
 
     return c;
   }
@@ -1759,7 +1759,7 @@
     pillG.addColorStop(0, "#F7D15A"); pillG.addColorStop(0.55, "#F0702A"); pillG.addColorStop(1, "#D8392B");
     x.fillStyle = pillG; roundRect(x, 240, 880, 600, 110, 55); x.fill();
     x.fillStyle = "#FFFFFF"; x.font = "800 44px Nunito, sans-serif";
-    x.fillText("nepsis-focus.github.io", 540, 928);
+    x.fillText("nepsis.dev", 540, 928);
     x.fillText("/nepsis-site", 540, 978);
     return c;
   }
@@ -2216,7 +2216,7 @@
     pillG.addColorStop(0, "#F7D15A"); pillG.addColorStop(0.55, "#F0702A"); pillG.addColorStop(1, "#D8392B");
     x.fillStyle = pillG; roundRect(x, 240, 845, 600, 120, 60); x.fill();
     x.fillStyle = "#FFFFFF"; x.font = "800 54px Nunito, sans-serif";
-    x.fillText("nepsis-focus.github.io", 540, 895);
+    x.fillText("nepsis.dev", 540, 895);
     x.fillText("/nepsis-site", 540, 955);
     return c;
   }
@@ -2226,8 +2226,8 @@
     canvas.toBlob(async function (blob) {
       const file = new File([blob], "nepsis-streak.png", { type: "image/png" });
       const text = currentLang === "el"
-        ? "Το σερί μου στο Nepsis\n\nΔοκίμασέ το κι εσύ:\nhttps://nepsis-focus.github.io/nepsis-site/"
-        : "My streak on Nepsis\n\nTry it yourself:\nhttps://nepsis-focus.github.io/nepsis-site/";
+        ? "Το σερί μου στο Nepsis\n\nΔοκίμασέ το κι εσύ:\nhttps://nepsis.dev/"
+        : "My streak on Nepsis\n\nTry it yourself:\nhttps://nepsis.dev/";
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try { await navigator.share({ files: [file], title: "Nepsis", text: text }); return; } catch (e) { /* cancelled */ }
       }

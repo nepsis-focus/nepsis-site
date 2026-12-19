@@ -13,4 +13,4 @@ Disallow: /nepsis-site/my-nepsis.html
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://nepsis-focus.github.io/nepsis-site/sitemap.xml
+Sitemap: https://nepsis.dev/sitemap.xml
