@@ -54,6 +54,28 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   check(`${vp.name} library cards visible without folder tap`, visibleCards >= 10, String(visibleCards));
   const readBtn = page.locator(".alive-deck-read").first();
   check(`${vp.name} library deck has read button`, await readBtn.count()>0 && await readBtn.isVisible());
+  // Deck buttons must sit in their own row below the card — never over
+  // the card, its tag or its title (Αλέξανδρος 2026-12-19 screenshot).
+  const deckGeom = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll(".alive-deck-card")];
+    const top = cards.find(c => getComputedStyle(c).zIndex === "10") || cards[0];
+    const r = e => e ? e.getBoundingClientRect() : null;
+    const card = r(top), tag = r(top?.querySelector(".alive-deck-tag")), title = r(top?.querySelector("h3"));
+    const btns = [...document.querySelectorAll(".alive-deck-actions button")].map(r);
+    const hit = (a,b) => a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    return { n: btns.length, belowCard: btns.every(b => card && b.top >= card.bottom - 1),
+      hitsTagTitle: btns.some(b => hit(b, tag) || hit(b, title)),
+      tappable: btns.every(b => b.height >= 44) };
+  });
+  check(`${vp.name} library deck buttons below card, no overlap`, deckGeom.n === 3 && deckGeom.belowCard && !deckGeom.hitsTagTitle && deckGeom.tappable, JSON.stringify(deckGeom));
+  const hintBefore = await page.evaluate(() => document.querySelector(".alive-deck-hint")?.textContent || "");
+  await page.locator(".alive-deck-next").first().scrollIntoViewIfNeeded();
+  await page.locator(".alive-deck-next").first().click(); await page.waitForTimeout(700);
+  const hintNext = await page.evaluate(() => document.querySelector(".alive-deck-hint")?.textContent || "");
+  check(`${vp.name} library deck next button works`, hintNext !== hintBefore, `${hintBefore} -> ${hintNext}`);
+  await page.locator(".alive-deck-back").first().click(); await page.waitForTimeout(700);
+  const hintBack = await page.evaluate(() => document.querySelector(".alive-deck-hint")?.textContent || "");
+  check(`${vp.name} library deck back button works`, hintBack === hintBefore, `${hintNext} -> ${hintBack}`);
   if (await readBtn.count()) { await readBtn.scrollIntoViewIfNeeded(); await readBtn.click(); await page.waitForTimeout(900);
     check(`${vp.name} library deck read opens card`, await page.evaluate(()=>!!document.querySelector("article.card.coach-library-highlight, article.card.deck-opened"))); }
   await page.evaluate(()=>scrollTo(0,0));

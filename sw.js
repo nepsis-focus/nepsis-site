@@ -1,7 +1,7 @@
-/* Nepsis v163: no white boxes, no square frames (after v162) */
+/* Nepsis v164: library deck buttons below card, no overlap (after v163) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v163';
+const CACHE_VERSION = 'nepsis-v164';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
