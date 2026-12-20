@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script data-nepsis-canonical-redirect>(function(){var h=location.hostname,p=location.pathname,t=null;if(h==="www.nepsis.dev"||h==="nepsis-site.pages.dev"||h==="nepsis-site.nepsis-corp.workers.dev"){t=p}else if(h==="nepsis-focus.github.io"&&(p==="/nepsis-site"||p.indexOf("/nepsis-site/")===0)){t=p.slice(12)||"/"}if(t!==null){location.replace("https://nepsis.dev"+t+location.search+location.hash)}})();</script>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<script>
+/* Light-only boot — Nepsis is always light/white. */
+(function () {
+  try {
+    localStorage.setItem("nepsis-theme", "light");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = "light";
+})();
+</script>
+<meta name="description" content="Δεν σε αποσπά κυρίως αυτό που βλέπεις, αλλά αυτό που σε καλεί. Τι λέει η έρευνα για ήχο, ειδοποιήσεις και σιωπηλό κινητό — και η σειρά σίγαση, απόσταση, έναρξη.">
+<title data-el="Nepsis · Ήχος, όχι θέα: σίγασε το κινητό πριν πατήσεις έναρξη" data-en="Nepsis · Sound, not sight: silence your phone before you press start">Nepsis · Ήχος, όχι θέα: σίγασε το κινητό πριν πατήσεις έναρξη</title>
+<link rel="icon" href="../assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis.dev/tips/sound-not-sight.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepsis">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://nepsis.dev/tips/sound-not-sight.html">
+<meta property="og:title" content="Nepsis · Ήχος, όχι θέα: σίγασε το κινητό πριν πατήσεις έναρξη">
+<meta property="og:description" content="Δεν σε αποσπά κυρίως αυτό που βλέπεις, αλλά αυτό που σε καλεί. Τι λέει η έρευνα για ήχο, ειδοποιήσεις και σιωπηλό κινητό — και η σειρά σίγαση, απόσταση, έναρξη.">
+<meta property="og:image" content="https://nepsis.dev/assets/brand/nepsis-og.png?v=3">
+<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepsis · Ήχος, όχι θέα: σίγασε το κινητό πριν πατήσεις έναρξη">
+<meta name="twitter:description" content="Δεν σε αποσπά κυρίως αυτό που βλέπεις, αλλά αυτό που σε καλεί. Τι λέει η έρευνα για ήχο, ειδοποιήσεις και σιωπηλό κινητό — και η σειρά σίγαση, απόσταση, έναρξη.">
+<meta name="twitter:image" content="https://nepsis.dev/assets/brand/nepsis-og.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=1">
+<link rel="stylesheet" href="../assets/css/pages/information.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+
+
+<!-- PWA -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nepsis">
+<link rel="apple-touch-icon" href="../icons/icon-192.png?v=2">
+
+<!-- SEO / Open Graph -->
+<meta name="robots" content="index, follow">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Service Worker registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var scopeUrl = new URL("../", location.href);
+    var swUrl = new URL("../sw.js", location.href);
+    navigator.serviceWorker.register(swUrl, { scope: scopeUrl.pathname, updateViaCache: "none" })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
+
+<link rel="stylesheet" href="../assets/css/warm-pages.css">
+<link rel="stylesheet" href="../assets/css/nav-polish.css" id="nepsisNavPolish">
+<link rel="stylesheet" href="../assets/css/v11.css?v=28">
+<style>
+  .article-body h2 { max-width: 68ch; margin: 40px 0 14px; font-size: 1.45rem; line-height: 1.3; }
+  .article-body .tip-copy { margin: 0 0 18px; }
+  .article-body ol { max-width: 68ch; margin: 0 0 18px; padding-left: 1.4em; font-size: 1.06rem; line-height: 1.75; }
+  .article-body ol li { margin-bottom: 12px; overflow-wrap: anywhere; }
+  .article-sources { max-width: 68ch; margin: 0; padding-left: 1.4em; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+  .article-sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
+  .article-sources a { color: var(--ember); font-weight: 800; overflow-wrap: anywhere; }
+</style>
+<link rel="stylesheet" href="../assets/css/newsletter-form.css?v=144">
+<link rel="stylesheet" href="../assets/css/brandy-night.css?v=166"></head>
+
+<body class="tip-page wp wp--library">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<script src="../assets/js/nav-polish.js"></script>
+
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+  <a href="../index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
+  <a href="../practice.html#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
+  <a href="../practice.html#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
+  <a href="../practice.html#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
+  <a href="../practice.html#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
+  <a href="../reset.html" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
+  <a href="../my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
+  <a href="../diary.html" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
+  <a href="../library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
+  <a href="../about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+  <a href="../how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
+  <a href="../faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
+  <a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+
+<main>
+<div class="wrap">
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Συμβουλή" data-en="Tip">Συμβουλή</span>
+    <h1><span data-el="Ήχος, όχι θέα:" data-en="Sound, not sight:">Ήχος, όχι θέα:</span> <em data-el="σίγασε το κινητό πριν πατήσεις έναρξη." data-en="silence your phone before you press start.">σίγασε το κινητό πριν πατήσεις έναρξη.</em></h1></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="70" y="34" width="60" height="112" rx="14" fill="#8F250C"/><rect x="80" y="50" width="40" height="66" rx="6" fill="#FBBA72"/><circle cx="100" cy="132" r="6" fill="#FBBA72"/><path d="M146 66c10 12 10 36 0 48M162 52c16 20 16 56 0 76" stroke="#CA5310" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M38 52l124 96" stroke="#BB4D00" stroke-width="9" stroke-linecap="round"/></svg></section>
+  <section class="content-section article-body">
+    <p class="tip-copy" data-el="Διαβάζεις. Είσαι μέσα στο κείμενο, η σκέψη κυλάει. Και τότε το κινητό χτυπάει δίπλα σου. Δεν το πιάνεις. Δεν το κοιτάς καν. Συνεχίζεις να διαβάζεις την ίδια πρόταση — αλλά η σκέψη σου έχει ήδη φύγει: ποιος ήταν; μήπως είναι κάτι σημαντικό; να το δω μετά; Η πρόταση μπροστά σου έγινε απλώς γράμματα." data-en="You are reading. You are inside the text, your thoughts are flowing. Then your phone rings next to you. You do not pick it up. You do not even look at it. You keep reading the same sentence — but your mind has already left: who was that? could it be something important? should I check later? The sentence in front of you has become just letters.">Διαβάζεις. Είσαι μέσα στο κείμενο, η σκέψη κυλάει. Και τότε το κινητό χτυπάει δίπλα σου. Δεν το πιάνεις. Δεν το κοιτάς καν. Συνεχίζεις να διαβάζεις την ίδια πρόταση — αλλά η σκέψη σου έχει ήδη φύγει: ποιος ήταν; μήπως είναι κάτι σημαντικό; να το δω μετά; Η πρόταση μπροστά σου έγινε απλώς γράμματα.</p>
+    <p class="tip-copy" data-el="Οι περισσότεροι, όταν τους ρωτάς τι τους αποσπά, δείχνουν το κινητό που φαίνεται στο γραφείο. Η έρευνα όμως λέει κάτι πιο συγκεκριμένο και πιο χρήσιμο: δεν σε αποσπά κυρίως αυτό που βλέπεις. Σε αποσπά αυτό που σε καλεί." data-en="Ask most people what distracts them and they point at the phone sitting visible on the desk. The research says something more specific, and more useful: it is not mainly what you see that pulls you away. It is what calls you.">Οι περισσότεροι, όταν τους ρωτάς τι τους αποσπά, δείχνουν το κινητό που φαίνεται στο γραφείο. Η έρευνα όμως λέει κάτι πιο συγκεκριμένο και πιο χρήσιμο: δεν σε αποσπά κυρίως αυτό που βλέπεις. Σε αποσπά αυτό που σε καλεί.</p>
+    <h2 data-el="Ήχος εναντίον θέας: τι ξέρουμε για το καθένα" data-en="Sound versus sight: what we know about each">Ήχος εναντίον θέας: τι ξέρουμε για το καθένα</h2>
+    <p class="tip-copy" data-el="Ξεκίνα από τον ήχο. Σε πείραμα του 2015, συμμετέχοντες έκαναν ένα τεστ προσοχής ενώ τα δικά τους κινητά δέχονταν κλήσεις ή μηνύματα. Όσοι κοίταξαν ή άγγιξαν το κινητό τους αποκλείστηκαν από την ανάλυση — έμειναν μόνο όσοι το αγνόησαν εντελώς. Ακόμα κι έτσι, οι κλήσεις και τα μηνύματα αύξησαν τα λάθη τους στο τεστ. Δεν χρειάστηκε να πιάσουν το κινητό για να χάσουν προσοχή· αρκούσε ότι τους κάλεσε. Οι ίδιοι οι ερευνητές σημειώνουν ειλικρινά ότι το εύρημα ήταν καθαρότερο για τις κλήσεις και ζητούν προσοχή στην ερμηνεία για τα μηνύματα. [1]" data-en="Start with sound. In a 2015 experiment, participants took an attention test while their own phones received calls or text messages. Anyone who looked at or touched their phone was excluded from the analysis — only people who ignored it completely remained. Even so, the calls and messages increased their errors on the test. They did not need to pick up the phone to lose attention; being called was enough. The researchers themselves honestly note that the finding was clearer for calls and ask for caution in interpreting the text-message result. [1]">Ξεκίνα από τον ήχο. Σε πείραμα του 2015, συμμετέχοντες έκαναν ένα τεστ προσοχής ενώ τα δικά τους κινητά δέχονταν κλήσεις ή μηνύματα. Όσοι κοίταξαν ή άγγιξαν το κινητό τους αποκλείστηκαν από την ανάλυση — έμειναν μόνο όσοι το αγνόησαν εντελώς. Ακόμα κι έτσι, οι κλήσεις και τα μηνύματα αύξησαν τα λάθη τους στο τεστ. Δεν χρειάστηκε να πιάσουν το κινητό για να χάσουν προσοχή· αρκούσε ότι τους κάλεσε. Οι ίδιοι οι ερευνητές σημειώνουν ειλικρινά ότι το εύρημα ήταν καθαρότερο για τις κλήσεις και ζητούν προσοχή στην ερμηνεία για τα μηνύματα. [1]</p>
+    <p class="tip-copy" data-el="Σε μελέτη του 2016, 221 φοιτητές πέρασαν δύο εβδομάδες εναλλάξ: μία με τις ειδοποιήσεις ανοιχτές και το κινητό κοντά, μία με τις ειδοποιήσεις κλειστές και το κινητό μακριά. Με τις ειδοποιήσεις ανοιχτές δήλωσαν περισσότερη απροσεξία και υπερκινητικότητα — συμπτώματα, όχι διάγνωση, όπως τονίζουν ρητά οι συγγραφείς — και η απροσεξία συνδέθηκε με χαμηλότερη παραγωγικότητα και ευεξία. Το όριο εδώ είναι πραγματικό: ήχος και απόσταση άλλαξαν μαζί, και τα στοιχεία είναι αυτοαναφορές, οπότε δεν ξέρουμε πόσο από το αποτέλεσμα οφείλεται σε ποιο από τα δύο. [2]" data-en="In a 2016 study, 221 students spent two alternating weeks: one with alerts on and the phone nearby, one with alerts off and the phone away. With alerts on, they reported more inattention and hyperactivity — symptoms, not a diagnosis, as the authors explicitly stress — and the inattention was linked to lower productivity and well-being. The limit here is real: sound and distance changed together, and the data are self-reports, so we do not know how much of the effect belongs to which of the two. [2]">Σε μελέτη του 2016, 221 φοιτητές πέρασαν δύο εβδομάδες εναλλάξ: μία με τις ειδοποιήσεις ανοιχτές και το κινητό κοντά, μία με τις ειδοποιήσεις κλειστές και το κινητό μακριά. Με τις ειδοποιήσεις ανοιχτές δήλωσαν περισσότερη απροσεξία και υπερκινητικότητα — συμπτώματα, όχι διάγνωση, όπως τονίζουν ρητά οι συγγραφείς — και η απροσεξία συνδέθηκε με χαμηλότερη παραγωγικότητα και ευεξία. Το όριο εδώ είναι πραγματικό: ήχος και απόσταση άλλαξαν μαζί, και τα στοιχεία είναι αυτοαναφορές, οπότε δεν ξέρουμε πόσο από το αποτέλεσμα οφείλεται σε ποιο από τα δύο. [2]</p>
+    <p class="tip-copy" data-el="Τώρα η θέα: ένα σιωπηλό κινητό που απλώς βρίσκεται στο γραφείο. Εδώ η εικόνα είναι μικτή και το λέμε καθαρά. Μια γνωστή μελέτη του 2017 βρήκε χαμηλότερη γνωστική επίδοση όταν το σιωπηλό κινητό ήταν στο γραφείο σε σχέση με άλλο δωμάτιο. [4] Όμως μια προεγγεγραμμένη επανάληψη του 2022 δεν βρήκε καμία διαφορά θέσης σε κανένα από τα τεστ της. [5] Άρα: για το κινητό που απλώς φαίνεται, τα στοιχεία δεν συμφωνούν. Για τον ήχο που διακόπτει, είναι πιο σταθερά. Αυτό ακριβώς αλλάζει τη σειρά των κινήσεών σου." data-en="Now sight: a silent phone that simply sits on the desk. Here the picture is mixed, and we say so plainly. A well-known 2017 study found lower cognitive performance when the silent phone was on the desk compared with another room. [4] But a preregistered replication in 2022 found no difference by phone location on any of its tests. [5] So: for a phone that is merely visible, the evidence does not agree. For a sound that interrupts, it is more consistent. That is exactly what changes the order of your moves.">Τώρα η θέα: ένα σιωπηλό κινητό που απλώς βρίσκεται στο γραφείο. Εδώ η εικόνα είναι μικτή και το λέμε καθαρά. Μια γνωστή μελέτη του 2017 βρήκε χαμηλότερη γνωστική επίδοση όταν το σιωπηλό κινητό ήταν στο γραφείο σε σχέση με άλλο δωμάτιο. [4] Όμως μια προεγγεγραμμένη επανάληψη του 2022 δεν βρήκε καμία διαφορά θέσης σε κανένα από τα τεστ της. [5] Άρα: για το κινητό που απλώς φαίνεται, τα στοιχεία δεν συμφωνούν. Για τον ήχο που διακόπτει, είναι πιο σταθερά. Αυτό ακριβώς αλλάζει τη σειρά των κινήσεών σου.</p>
+    <h2 data-el="Γιατί ο ήχος κολλάει στο μυαλό" data-en="Why sound sticks in your mind">Γιατί ο ήχος κολλάει στο μυαλό</h2>
+    <p class="tip-copy" data-el="Ο μηχανισμός που προτείνουν οι ερευνητές είναι απλός: μια κλήση ανοίγει μια υποχρέωση. «Κάποιος με ψάχνει. Θα το δω μετά.» Αυτή η ανοιχτή υποχρέωση δεν κλείνει επειδή αποφάσισες να την αγνοήσεις· ένα μέρος της σκέψης σου συνεχίζει να την κρατάει, και οι σκέψεις εκτός εργασίας τραβάνε πόρους από αυτό που κάνεις. Γι’ αυτό η αγνόηση δεν είναι δωρεάν: πληρώνεις σε προσοχή ακόμα κι όταν δεν αγγίζεις τίποτα." data-en="The mechanism the researchers propose is simple: a call opens an obligation. “Someone is looking for me. I will check later.” That open obligation does not close just because you decided to ignore it; part of your mind keeps holding it, and off-task thoughts draw resources from what you are doing. That is why ignoring is not free: you pay in attention even when you touch nothing.">Ο μηχανισμός που προτείνουν οι ερευνητές είναι απλός: μια κλήση ανοίγει μια υποχρέωση. «Κάποιος με ψάχνει. Θα το δω μετά.» Αυτή η ανοιχτή υποχρέωση δεν κλείνει επειδή αποφάσισες να την αγνοήσεις· ένα μέρος της σκέψης σου συνεχίζει να την κρατάει, και οι σκέψεις εκτός εργασίας τραβάνε πόρους από αυτό που κάνεις. Γι’ αυτό η αγνόηση δεν είναι δωρεάν: πληρώνεις σε προσοχή ακόμα κι όταν δεν αγγίζεις τίποτα.</p>
+    <p class="tip-copy" data-el="Η σίγαση δουλεύει επειδή κλείνει την υποχρέωση πριν ανοίξει. Αν το κινητό δεν χτυπήσει, δεν υπάρχει «ποιος ήταν;» να κρατάς. Δεν χρειάζεσαι περισσότερη θέληση· χρειάζεσαι λιγότερες ανοιχτές υποχρεώσεις." data-en="Silencing works because it closes the obligation before it opens. If the phone does not ring, there is no “who was that?” to hold. You do not need more willpower; you need fewer open obligations.">Η σίγαση δουλεύει επειδή κλείνει την υποχρέωση πριν ανοίξει. Αν το κινητό δεν χτυπήσει, δεν υπάρχει «ποιος ήταν;» να κρατάς. Δεν χρειάζεσαι περισσότερη θέληση· χρειάζεσαι λιγότερες ανοιχτές υποχρεώσεις.</p>
+    <h2 data-el="Γιατί όχι όλα κλειστά, για πάντα" data-en="Why not everything off, forever">Γιατί όχι όλα κλειστά, για πάντα</h2>
+    <p class="tip-copy" data-el="Θα περίμενες ότι η ακραία λύση — καμία ειδοποίηση ποτέ — είναι η καλύτερη. Δεν είναι αυτό που βρήκε ένα τυχαιοποιημένο πείραμα πεδίου του 2019 με 237 συμμετέχοντες για δύο εβδομάδες. Όσοι λάμβαναν τις ειδοποιήσεις τους σε τρεις παρτίδες την ημέρα ένιωθαν πιο προσεκτικοί, είχαν καλύτερη διάθεση, περισσότερο αίσθημα ελέγχου και λιγότερο στρες από όσους τις λάμβαναν όπως πάντα. Όσοι δεν λάμβαναν καμία ειδοποίηση είχαν λίγα οφέλη και περισσότερη ανησυχία μήπως χάσουν κάτι. Τα όρια: αυτοαναφορές, συγκεκριμένο δείγμα και πρόγραμμα, και δεν μετρήθηκε μάθηση. [3]" data-en="You might expect the extreme solution — no notifications ever — to be best. That is not what a randomized field experiment in 2019 with 237 participants over two weeks found. Those who received their notifications in three batches a day felt more attentive, were in a better mood, felt more in control, and were less stressed than those who received them as usual. Those who received none at all gained little and felt more anxiety about missing something. The limits: self-reports, a specific sample and schedule, and learning was not measured. [3]">Θα περίμενες ότι η ακραία λύση — καμία ειδοποίηση ποτέ — είναι η καλύτερη. Δεν είναι αυτό που βρήκε ένα τυχαιοποιημένο πείραμα πεδίου του 2019 με 237 συμμετέχοντες για δύο εβδομάδες. Όσοι λάμβαναν τις ειδοποιήσεις τους σε τρεις παρτίδες την ημέρα ένιωθαν πιο προσεκτικοί, είχαν καλύτερη διάθεση, περισσότερο αίσθημα ελέγχου και λιγότερο στρες από όσους τις λάμβαναν όπως πάντα. Όσοι δεν λάμβαναν καμία ειδοποίηση είχαν λίγα οφέλη και περισσότερη ανησυχία μήπως χάσουν κάτι. Τα όρια: αυτοαναφορές, συγκεκριμένο δείγμα και πρόγραμμα, και δεν μετρήθηκε μάθηση. [3]</p>
+    <p class="tip-copy" data-el="Το μάθημα δεν είναι «κλείσε τα πάντα». Είναι «κάν’ τα προβλέψιμα». Εσύ αποφασίζεις πότε θα σε καλέσει ο κόσμος — όχι ο κόσμος εσένα, κάθε λίγα λεπτά." data-en="The lesson is not “turn everything off”. It is “make it predictable”. You decide when the world gets to call you — not the world deciding for you, every few minutes.">Το μάθημα δεν είναι «κλείσε τα πάντα». Είναι «κάν’ τα προβλέψιμα». Εσύ αποφασίζεις πότε θα σε καλέσει ο κόσμος — όχι ο κόσμος εσένα, κάθε λίγα λεπτά.</p>
+    <h2 data-el="Η πράξη των 2 λεπτών: σίγαση, απόσταση, έναρξη" data-en="The 2-minute action: silence, distance, start">Η πράξη των 2 λεπτών: σίγαση, απόσταση, έναρξη</h2>
+    <ol>
+      <li data-el="&lt;strong&gt;Φτιάξε ένα προφίλ Focus «Nepsis».&lt;/strong&gt; Ενεργοποίησε Do Not Disturb με εξαίρεση μόνο μία ή δύο επαφές ανάγκης. Ρύθμισέ το μία φορά· μετά είναι ένα πάτημα." data-en="&lt;strong&gt;Make one “Nepsis” Focus profile.&lt;/strong&gt; Turn on Do Not Disturb with only one or two emergency contacts allowed through. Set it up once; after that it is one tap."><strong>Φτιάξε ένα προφίλ Focus «Nepsis».</strong> Ενεργοποίησε Do Not Disturb με εξαίρεση μόνο μία ή δύο επαφές ανάγκης. Ρύθμισέ το μία φορά· μετά είναι ένα πάτημα.</li>
+      <li data-el="&lt;strong&gt;Κλείσε ήχους και δόνηση ειδοποιήσεων.&lt;/strong&gt; Όχι μόνο τον ήχο κλήσης — και τη δόνηση που σε καλεί από το γραφείο." data-en="&lt;strong&gt;Turn off notification sounds and vibration.&lt;/strong&gt; Not only the ringtone — the buzz on the desk calls you too."><strong>Κλείσε ήχους και δόνηση ειδοποιήσεων.</strong> Όχι μόνο τον ήχο κλήσης — και τη δόνηση που σε καλεί από το γραφείο.</li>
+      <li data-el="&lt;strong&gt;Μετά, απόσταση.&lt;/strong&gt; Κινητό ανάποδα ή σε άλλο δωμάτιο. Η απόσταση έρχεται δεύτερη, όχι πρώτη: πρώτα σίγαση, μετά απόσταση." data-en="&lt;strong&gt;Then, distance.&lt;/strong&gt; Phone face down or in another room. Distance comes second, not first: silence first, distance after."><strong>Μετά, απόσταση.</strong> Κινητό ανάποδα ή σε άλλο δωμάτιο. Η απόσταση έρχεται δεύτερη, όχι πρώτη: πρώτα σίγαση, μετά απόσταση.</li>
+      <li data-el="&lt;strong&gt;Πάτα έναρξη.&lt;/strong&gt; Ίδια σειρά πάντα: σίγαση, απόσταση, στόχος, timer. Όχι «θα το σιγάσω αν χτυπήσει» — τότε η υποχρέωση έχει ήδη ανοίξει." data-en="&lt;strong&gt;Press start.&lt;/strong&gt; The same order every time: silence, distance, goal, timer. Not “I will silence it if it rings” — by then the obligation is already open."><strong>Πάτα έναρξη.</strong> Ίδια σειρά πάντα: σίγαση, απόσταση, στόχος, timer. Όχι «θα το σιγάσω αν χτυπήσει» — τότε η υποχρέωση έχει ήδη ανοίξει.</li>
+    </ol>
+    <p class="tip-copy" data-el="Οι εξαιρέσεις ανάγκης δεν είναι αδυναμία του συστήματος· είναι μέρος του. Αν ξέρεις ότι ο άνθρωπος που πραγματικά χρειάζεται μπορεί να σε βρει, δεν χρειάζεται να ελέγχεις το κινητό «για παν ενδεχόμενο». Χωρίς ενοχές, χωρίς απόλυτο κλείσιμο." data-en="Emergency exceptions are not a weakness of the system; they are part of it. If you know the person who truly needs you can reach you, you do not need to check your phone “just in case”. No guilt, no total shutdown.">Οι εξαιρέσεις ανάγκης δεν είναι αδυναμία του συστήματος· είναι μέρος του. Αν ξέρεις ότι ο άνθρωπος που πραγματικά χρειάζεται μπορεί να σε βρει, δεν χρειάζεται να ελέγχεις το κινητό «για παν ενδεχόμενο». Χωρίς ενοχές, χωρίς απόλυτο κλείσιμο.</p>
+    <p class="tip-action"><a class="btn" href="../practice.html" data-el="Ξεκίνα ένα timer, σιγασμένο πρώτα" data-en="Start one timer, silenced first">Ξεκίνα ένα timer, σιγασμένο πρώτα</a></p>
+    <h2 data-el="Η ειλικρινής σύνοψη" data-en="The honest summary">Η ειλικρινής σύνοψη</h2>
+    <p class="tip-copy" data-el="Δεν σε αποσπά κυρίως αυτό που βλέπεις· σε αποσπά αυτό που σε καλεί. Για τον ήχο που διακόπτει, τα στοιχεία είναι σχετικά σταθερά, ακόμα κι όταν αγνοείς την κλήση. Για το σιωπηλό κινητό που απλώς φαίνεται, τα στοιχεία είναι μικτά και δεν θα σου πουλήσουμε βεβαιότητα που δεν υπάρχει. Και το απόλυτο κλείσιμο δεν νικάει την προβλεψιμότητα. Η πρακτική σειρά είναι μία: σίγαση, απόσταση, στόχος, timer. Δοκίμασέ την στο επόμενο session σου και κρίνε από το πόσες φορές η σκέψη σου έφυγε χωρίς να χτυπήσει τίποτα." data-en="It is not mainly what you see that pulls you away; it is what calls you. For interrupting sound, the evidence is fairly consistent, even when you ignore the call. For a silent phone that is merely visible, the evidence is mixed, and we will not sell you certainty that does not exist. And total shutdown does not beat predictability. The practical order is one: silence, distance, goal, timer. Try it in your next session and judge by how often your mind left without anything ringing.">Δεν σε αποσπά κυρίως αυτό που βλέπεις· σε αποσπά αυτό που σε καλεί. Για τον ήχο που διακόπτει, τα στοιχεία είναι σχετικά σταθερά, ακόμα κι όταν αγνοείς την κλήση. Για το σιωπηλό κινητό που απλώς φαίνεται, τα στοιχεία είναι μικτά και δεν θα σου πουλήσουμε βεβαιότητα που δεν υπάρχει. Και το απόλυτο κλείσιμο δεν νικάει την προβλεψιμότητα. Η πρακτική σειρά είναι μία: σίγαση, απόσταση, στόχος, timer. Δοκίμασέ την στο επόμενο session σου και κρίνε από το πόσες φορές η σκέψη σου έφυγε χωρίς να χτυπήσει τίποτα.</p>
+    <h2 data-el="Πηγές" data-en="Sources">Πηγές</h2>
+    <ol class="article-sources">
+      <li>Stothart, Mitchum &amp; Yehnert (2015), <em>Journal of Experimental Psychology: Human Perception and Performance</em> 41(4), 893–897, DOI 10.1037/xhp0000100 — <a href="https://doi.org/10.1037/xhp0000100" target="_blank" rel="noopener">DOI</a></li>
+      <li>Kushlev, Proulx &amp; Dunn (2016), CHI 2016, DOI 10.1145/2858036.2858359 — <a href="https://doi.org/10.1145/2858036.2858359" target="_blank" rel="noopener">DOI</a></li>
+      <li>Fitz et al. (2019), <em>Computers in Human Behavior</em> 101, 84–94, DOI 10.1016/j.chb.2019.07.016 — <a href="https://doi.org/10.1016/j.chb.2019.07.016" target="_blank" rel="noopener">DOI</a></li>
+      <li>Ward, Duke, Gneezy &amp; Bos (2017), <em>Journal of the Association for Consumer Research</em>, DOI 10.1086/691462 — <a href="https://doi.org/10.1086/691462" target="_blank" rel="noopener">DOI</a></li>
+      <li>Ruiz Pardo &amp; Minda (2022), <em>Acta Psychologica</em> 230, 103717 — <a href="https://pubmed.ncbi.nlm.nih.gov/36007374/" target="_blank" rel="noopener">PubMed</a></li>
+    </ol>
+    <section class="article-newsletter np-newsletter-card" id="newsletter" aria-labelledby="articleNewsletterTitle">
+      <span class="eyebrow sub-eyebrow" data-el="Newsletter Nepsis" data-en="Nepsis newsletter">Newsletter Nepsis</span>
+      <div class="np-newsletter-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></div>
+      <h2 id="articleNewsletterTitle"><span data-el="Δύο ήρεμα email." data-en="Two calm emails.">Δύο ήρεμα email.</span> <span class="np-newsletter-accent" data-el="Μηδέν θόρυβος." data-en="Zero noise.">Μηδέν θόρυβος.</span></h2>
+      <p class="sub-lead" data-el="Κάθε εβδομάδα, μια μικρή ώθηση για να ξεκινάς — χωρίς spam, χωρίς πίεση, χωρίς «πρέπει»." data-en="Every week, a small push to help you start — no spam, no pressure, no “you must”.">Κάθε εβδομάδα, μια μικρή ώθηση για να ξεκινάς — χωρίς spam, χωρίς πίεση, χωρίς «πρέπει».</p>
+      <ul class="sub-benefits">
+        <li><b data-el="Τετάρτη" data-en="Wednesday">Τετάρτη</b><span data-el="Μία ιδέα, μία πράξη 2 λεπτών, μία ερώτηση." data-en="One idea, one 2-minute action, one question.">Μία ιδέα, μία πράξη 2 λεπτών, μία ερώτηση.</span></li>
+        <li><b data-el="Παρασκευή" data-en="Friday">Παρασκευή</b><span data-el="Το νέο άρθρο του Nepsis, κατευθείαν στο inbox σου." data-en="The new Nepsis article, straight to your inbox.">Το νέο άρθρο του Nepsis, κατευθείαν στο inbox σου.</span></li>
+      </ul>
+      <form class="np-newsletter-form" data-newsletter-form action="https://19473cf2.sibforms.com/serve/MUIFAMkEqB9sSChSnDcr0Ftuut57yfIjc5IBYBylavwDyffcmiktOmVfqpSm5xXFTr0Ov3cexf_Kk-igMieqlbLcXEAa03kF1ax4ExUerD2nfQ7q84j5b6Y2Xe_02L1juc-zD8Hpnw0-7ZJuKCeJOiFOXqlkNYe23UNpmwfrep-MPrw6ngkbz7F-r1ZBSYDJtDrgPKXLSIQIGr8quA==" method="post" novalidate>
+      <label class="np-newsletter-label" for="articleNewsletterEmail" data-el="Το email σου" data-en="Your email">Το email σου</label>
+      <div class="np-newsletter-row">
+        <input class="np-newsletter-input" id="articleNewsletterEmail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="name@example.com" data-placeholder-el="name@example.com" data-placeholder-en="name@example.com">
+        <button class="np-newsletter-button" type="submit"><span data-newsletter-button-label data-el="Θέλω να γραφτώ" data-en="Count me in">Θέλω να γραφτώ</span><span class="np-newsletter-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="np-newsletter-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="locale" value="el">
+      <p class="np-newsletter-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
+    </form>
+      <p class="sub-note" data-el="Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες." data-en="You will first receive a confirmation email. Unsubscribe in one click, anytime.">Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες.</p>
+    </section>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="../index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span>
+    <span><a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · © 2026 Nepsis</span>
+  </div>
+</footer>
+<script src="../assets/js/pages/tip-1.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js" integrity="sha384-0FwbSMlcCBgRZIAIN+i1xVrAbgrwSmKYej7zCCFlPpv50NGur87UfaeG1l13efmX" crossorigin="anonymous"></script>
+
+<script src="../assets/js/site-interactions.js"></script>
+
+
+<script src="../assets/js/site-motion.js"></script>
+
+
+<script src="../assets/js/dialogs.js"></script>
+<script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/site-navigation.js"></script>
+<script src="../assets/js/site-preferences.js"></script>
+<script src="../assets/js/ambient-sounds.js"></script>
+<script src="../assets/js/warm-pages.js?v=166" defer></script>
+<script src="../assets/js/aria-lang.js" defer></script>
+<script src="../assets/js/v11.js?v=166" defer></script>
+<script src="../assets/js/newsletter-form.js?v=144" defer></script>
+</body>
+</html>
