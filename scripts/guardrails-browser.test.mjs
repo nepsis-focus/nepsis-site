@@ -1177,6 +1177,24 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Πακέτο A 20/12: Πρόοδος χωρίς μηδενισμό (FAQ) ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "faq.html#gentle-progress");
+  check(`package-a-gentle-progress-visible [${vp.name}]`, await page.locator("#gentle-progress").isVisible());
+  check(`package-a-gentle-progress-cards [${vp.name}]`, (await page.locator(".gp-card").count()) === 6);
+  check(`package-a-gentle-progress-previous-intact [${vp.name}]`, (await page.locator(".mh-card").count()) === 5);
+  const hook = await page.locator(".gp-hook").textContent().catch(() => "");
+  check(`package-a-gentle-progress-hook [${vp.name}]`, /δεν σε τιμωρεί/.test(hook || ""), hook || "no hook");
+  const cta = await page.locator(".gp-cta").boundingBox();
+  check(`package-a-gentle-progress-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  check(`package-a-gentle-progress-cta-href [${vp.name}]`, (await page.locator(".gp-cta").getAttribute("href")) === "practice.html#stageGrid");
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  check(`package-a-gentle-progress-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
+  check(`package-a-gentle-progress-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 /* ---------- Focus Zone PC: no camera road, QR/code pairing ---------- */
 {
   const page = await newPage(VIEWPORTS[1], "el");
