@@ -568,8 +568,16 @@ html body.wp--stages[class][class][class][class] main .custom-session-card{
 html body.wp--stages[class][class][class][class] main .stage.is-running{border-color:rgba(251,186,114,.55) !important;box-shadow:0 30px 60px -28px rgba(202,83,16,.55) !important}
 html body.wp--stages main .stage-folder-tab{display:none !important}
 html body.wp--stages main #stages :is(.block,.wrap,.head){background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important}
-/* headings never half-faded by scroll-reveal */
-html body main .alive-reveal{opacity:1 !important;transform:none !important}
+/* Reveal/blur fallback (2026-12-20): content must never stay hidden or
+   blurred if scroll-reveal / title animation does not complete (jump
+   scroll, anchor, islands re-render restarting the h1 animation). */
+html body main :is(.rv,.alive-reveal){opacity:1 !important;filter:none !important}
+html body main .rv:not(.wh-step):not(.wh-pc),html body main .alive-reveal{transform:none !important}
+html body h1,html body h1 em{animation:none !important;opacity:1 !important;filter:none !important;transform:none !important}
+/* Push button: body.v11>*{position:relative} was overriding its fixed
+   position, clipping it off the left edge while the timer runs. */
+html body.v11>.study-push-trigger{position:fixed !important;right:max(12px,env(safe-area-inset-right)) !important;left:auto !important;bottom:calc(88px + env(safe-area-inset-bottom)) !important;z-index:1200 !important;max-width:calc(100vw - 24px);box-sizing:border-box;min-height:48px}
+@media (max-width:480px){html body.v11>.study-push-trigger{bottom:calc(76px + env(safe-area-inset-bottom)) !important}}
 /* inputs: dark brandy, cream letters (no cream boxes) */
 html body[class][class][class] main :is(input,textarea,select){
   background-color:rgba(87,31,10,.92) !important;background-image:none !important;

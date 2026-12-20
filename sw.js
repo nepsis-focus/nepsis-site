@@ -1,7 +1,7 @@
-/* Nepsis v165: old hosts redirect to nepsis.dev (after v164) */
+/* Nepsis v166: reveal/blur fallback + push button fixed (after v165) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v165';
+const CACHE_VERSION = 'nepsis-v166';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
