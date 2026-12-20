@@ -86,7 +86,10 @@ test("domain nepsis.dev is canonical everywhere (v161)", async () => {
   const pages = await htmlFiles(repoRoot);
   for (const page of pages) {
     const html = await readFile(page, "utf8");
-    assert.ok(!html.includes("nepsis-focus.github.io"),
+    // The only allowed old-host mention is the canonical redirect script
+    // that sends old hosts to nepsis.dev (v165); links/canonical/OG stay clean.
+    const withoutRedirect = html.replace(/<script data-nepsis-canonical-redirect>[\s\S]*?<\/script>/, "");
+    assert.ok(!withoutRedirect.includes("nepsis-focus.github.io"),
       `${relative(repoRoot, page)}: old github.io URL remains`);
   }
   const sitemap = await readFile(join(repoRoot, "sitemap.xml"), "utf8");

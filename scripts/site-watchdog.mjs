@@ -3,6 +3,13 @@ import { writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
+/* Canonical domain (2026-12-20): old live hosts redirect to nepsis.dev,
+   so a watchdog pointed at an old host would only check the redirect.
+   Normalise to the canonical host; localhost/PR previews stay as given. */
+if (/^https:\/\/(nepsis-focus\.github\.io\/nepsis-site|nepsis-site\.pages\.dev|nepsis-site\.nepsis-corp\.workers\.dev|www\.nepsis\.dev)\/?$/.test(process.env.SITE_URL || "")) {
+  process.env.SITE_URL = "https://nepsis.dev";
+}
+
 /* Guardrails gate (AGENTS.md): Αλέξανδρος' standing rules run FIRST, on
    every PR, via this CI step — the GitHub App cannot edit workflow files
    (no `workflows` permission), so the gate lives here until it can move
@@ -56,7 +63,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["COACH/LIBRARY/TIMER RED — daily pair 3 gate.", "./coach-library-timer-daily.test.mjs", {}],
     ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
     ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",
-      { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }]
+      { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }],
+    ["CANONICAL RED — old hosts must redirect to nepsis.dev.", "./canonical-redirect.test.mjs", {}]
   ];
   const results = await Promise.all(gates.map(([, file, env]) =>
     runGate(fileURLToPath(new URL(file, import.meta.url)), env)));
@@ -69,7 +77,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   }
 }
 
-const base = (process.env.SITE_URL || "https://nepsis-focus.github.io/nepsis-site/").replace(/\/$/, "");
+const base = (process.env.SITE_URL || "https://nepsis.dev").replace(/\/$/, "");
 const routes = [
   "/", "/practice.html", "/focus-rooms.html", "/coach.html", "/my-nepsis.html", "/reset.html", "/library.html",
   "/tips/no-mobile-internet.html", "/tips/check-the-source.html", "/tips/ai-in-studying.html", "/tips/phone-in-another-room.html", "/tips/active-recall.html",

@@ -64,7 +64,7 @@ if (!process.env.SITE_URL) {
 }
 const { chromium } = await import("playwright");
 const base = process.env.SITE_URL.replace(/\/$/, "");
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const failures = [];
 const check = (name, ok, detail = "") => { if (!ok) failures.push(`${name} ${detail}`); };
 
