@@ -345,11 +345,15 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    const micro = await page.evaluate(() => ({
-      emAnim: getComputedStyle(document.querySelector("h1 em")).animationName,
-      icon: document.querySelector(".nepsis-top-nav svg") ? "svg" : ""
-    }));
-    check(`micro heading-second-line-reveal [${vp.name}]`, micro.emAnim === "v11-line-in", JSON.stringify(micro));
+    const micro = await page.evaluate(() => {
+      const em = document.querySelector("h1 em"), cs = getComputedStyle(em);
+      return { emAnim: cs.animationName, emOpacity: parseFloat(cs.opacity), emFilter: cs.filter,
+        icon: document.querySelector(".nepsis-top-nav svg") ? "svg" : "" };
+    });
+    // Reveal/blur fallback (2026-12-20): titles are clear at once, never
+    // left blurred by an unfinished heading animation.
+    check(`micro heading-clear-no-blur [${vp.name}]`,
+      micro.emAnim === "none" && micro.emOpacity > 0.9 && micro.emFilter === "none", JSON.stringify(micro));
     check(`micro menu-icon-present [${vp.name}]`, micro.icon === "svg", JSON.stringify(micro));
     await goto(page, "practice.html");
     await page.waitForTimeout(600);

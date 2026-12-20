@@ -3,6 +3,10 @@
  * button; Library cards hidden behind folder, deck cards open nothing,
  * wrong Saved empty state; timer Reset hidden while paused, paused label
  * said Start instead of Resume, busy label unexplained.
+ * Reveal/blur fallback + push button (2026-12-20): sections must never
+ * stay invisible/blurred after jump scroll, h1 never blurred, and the
+ * «Χρειάζομαι ένα push» button must sit fully inside the viewport while
+ * the timer runs (body.v11>* position:relative was clipping it left).
  * Serves the repo itself via route fulfilment; timer server is mocked. */
 import { chromium } from "playwright";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
@@ -46,6 +50,29 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   check(`${vp.name} coach final CTA visible after jump scroll`, await opacityOf(page,"section.cta") > 0.9, String(await opacityOf(page,"section.cta")));
   check(`${vp.name} coach no overflowX`, await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth) <= 0);
   await page._ctx.close();
+
+  // Reveal/blur fallback on the pages Αλέξανδρος photographed blurry/faded
+  for (const name of ["coach","community","premium","exams","privacy"]) {
+    page = await newPage(vp);
+    await page.goto(`${base}/${name}.html`, {waitUntil:"load"}); await page.waitForTimeout(2000);
+    await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight)); await page.waitForTimeout(700);
+    await page.evaluate(()=>scrollTo(0,0)); await page.waitForTimeout(700);
+    const reveal = await page.evaluate(() => {
+      const eff = e => { let op=1; const filters=[];
+        for (let a=e;a;a=a.parentElement){ const cs=getComputedStyle(a); op*=parseFloat(cs.opacity||1);
+          if (cs.filter && cs.filter!=="none" && !/^blur\(0(px)?\)$/.test(cs.filter)) filters.push(cs.filter); }
+        return {op, filters}; };
+      const h1 = document.querySelector("main h1, h1");
+      const secs = [...new Set(document.querySelectorAll("main section, main .rv, main .alive-reveal"))]
+        .filter(e => e.getBoundingClientRect().height > 0);
+      const bad = secs.filter(e => { const r=eff(e); return r.op < 0.9 || r.filters.length; })
+        .map(e => e.className.toString().slice(0,40));
+      const hr = h1 ? eff(h1) : {op:0,filters:["missing"]};
+      return { bad, h1op: hr.op, h1filters: hr.filters };
+    });
+    check(`${vp.name} ${name} reveal completes, title clear`, reveal.bad.length===0 && reveal.h1op>0.9 && reveal.h1filters.length===0, JSON.stringify(reveal));
+    await page._ctx.close();
+  }
 
   // Library
   page = await newPage(vp);
@@ -103,6 +130,19 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   const timeText = () => page.evaluate(()=>{const m=document.body.innerText.match(/\b\d{1,2}:\d{2}\b/);return m?m[0]:null;});
   const t1 = await timeText(); await page.waitForTimeout(2600); const t2 = await timeText();
   check(`${vp.name} timer counts down`, t1 && t2 && t1 !== t2, `${t1} -> ${t2}`);
+  const pushGeom = await page.evaluate(() => {
+    const b = document.querySelector(".study-push-trigger");
+    if (!b) return { found:false };
+    const r = b.getBoundingClientRect();
+    return { found:true, text:b.textContent, left:r.left, right:r.right, top:r.top, bottom:r.bottom,
+      height:r.height, vw:innerWidth, vh:innerHeight, pos:getComputedStyle(b).position };
+  });
+  check(`${vp.name} push button fully inside viewport while timer runs`,
+    pushGeom.found && pushGeom.pos==="fixed" && pushGeom.left>=8 && pushGeom.right<=pushGeom.vw-8 &&
+    pushGeom.top>=0 && pushGeom.bottom<=pushGeom.vh && pushGeom.height>=44, JSON.stringify(pushGeom));
+  if (pushGeom.found) { await page.locator(".study-push-trigger").click(); await page.waitForTimeout(700);
+    check(`${vp.name} push button opens dialog`, await page.evaluate(()=>!!document.querySelector("dialog.study-push[open]")));
+    await page.evaluate(()=>document.querySelector("dialog.study-push[open]")?.close()); await page.waitForTimeout(400); }
   const pauseBtn = page.locator("[data-start]").filter({hasText:/Παύση/}).first();
   check(`${vp.name} timer pause button visible`, await pauseBtn.count()>0 && await pauseBtn.isVisible());
   if (await pauseBtn.count()) { await pauseBtn.scrollIntoViewIfNeeded(); await pauseBtn.click(); await page.waitForTimeout(1200);

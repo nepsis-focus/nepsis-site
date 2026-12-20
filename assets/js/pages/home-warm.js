@@ -16,6 +16,8 @@
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   items.forEach((el) => io.observe(el));
+  // Reveal failsafe: everything completes shortly after load.
+  setTimeout(() => items.forEach((el) => el.classList.add("in")), 1600);
 })();
 
 

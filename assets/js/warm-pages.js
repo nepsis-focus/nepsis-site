@@ -41,4 +41,7 @@
     });
   }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
   items.forEach((el) => { if (!el.classList.contains("in")) io.observe(el); });
+  // Reveal failsafe: jump scroll/anchors can skip the observer, so
+  // everything completes shortly after load regardless.
+  setTimeout(() => items.forEach((el) => el.classList.add("in")), 1600);
 })();
