@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script data-nepsis-canonical-redirect>(function(){var h=location.hostname,p=location.pathname,t=null;if(h==="www.nepsis.dev"||h==="nepsis-site.pages.dev"||h==="nepsis-site.nepsis-corp.workers.dev"){t=p}else if(h==="nepsis-focus.github.io"&&(p==="/nepsis-site"||p.indexOf("/nepsis-site/")===0)){t=p.slice(12)||"/"}if(t!==null){location.replace("https://nepsis.dev"+t+location.search+location.hash)}})();</script>
+<script>/* nepsisLangBoot */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=(q==="en"||q==="el")?q:s;if(l!=="en"&&l!=="el")l=/^el\b/i.test(b)?"el":"en";localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<script>
+/* Light-only boot — Nepsis is always light/white. */
+(function () {
+  try {
+    localStorage.setItem("nepsis-theme", "light");
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.style.colorScheme = "light";
+})();
+</script>
+<meta name="description" content="Η απόσταση κινητού δουλεύει μόνο αν κλείσεις και τη δεύτερη πόρτα: browser και social στο laptop. Τι δείχνει η έρευνα και το πρωτόκολλο «δύο πόρτες».">
+<title data-el="Nepsis · Έδιωξες το κινητό. Σε βρήκε το laptop." data-en="Nepsis · You moved your phone away. Your laptop found you.">Nepsis · Έδιωξες το κινητό. Σε βρήκε το laptop.</title>
+<link rel="icon" href="../assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<link rel="canonical" href="https://nepsis.dev/tips/laptop-escape.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nepsis">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="https://nepsis.dev/tips/laptop-escape.html">
+<meta property="og:title" content="Nepsis · Έδιωξες το κινητό. Σε βρήκε το laptop.">
+<meta property="og:description" content="Η απόσταση κινητού δουλεύει μόνο αν κλείσεις και τη δεύτερη πόρτα: browser και social στο laptop. Τι δείχνει η έρευνα και το πρωτόκολλο «δύο πόρτες».">
+<meta property="og:image" content="https://nepsis.dev/assets/brand/nepsis-og.png?v=3">
+<meta property="og:image:alt" content="Nepsis">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepsis · Έδιωξες το κινητό. Σε βρήκε το laptop.">
+<meta name="twitter:description" content="Η απόσταση κινητού δουλεύει μόνο αν κλείσεις και τη δεύτερη πόρτα: browser και social στο laptop. Τι δείχνει η έρευνα και το πρωτόκολλο «δύο πόρτες».">
+<meta name="twitter:image" content="https://nepsis.dev/assets/brand/nepsis-og.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=1">
+<link rel="stylesheet" href="../assets/css/pages/information.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+
+
+<!-- PWA -->
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nepsis">
+<link rel="apple-touch-icon" href="../icons/icon-192.png?v=2">
+
+<!-- SEO / Open Graph -->
+<meta name="robots" content="index, follow">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Service Worker registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    var scopeUrl = new URL("../", location.href);
+    var swUrl = new URL("../sw.js", location.href);
+    navigator.serviceWorker.register(swUrl, { scope: scopeUrl.pathname, updateViaCache: "none" })
+      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
+      .catch(function (err) { console.warn("SW registration failed:", err); });
+  });
+}
+</script>
+
+<link rel="stylesheet" href="../assets/css/warm-pages.css">
+<link rel="stylesheet" href="../assets/css/nav-polish.css" id="nepsisNavPolish">
+<link rel="stylesheet" href="../assets/css/v11.css?v=28">
+<style>
+  .article-body h2 { max-width: 68ch; margin: 40px 0 14px; font-size: 1.45rem; line-height: 1.3; }
+  .article-body .tip-copy { margin: 0 0 18px; }
+  .article-body ol { max-width: 68ch; margin: 0 0 18px; padding-left: 1.4em; font-size: 1.06rem; line-height: 1.75; }
+  .article-body ol li { margin-bottom: 12px; overflow-wrap: anywhere; }
+  .article-sources { max-width: 68ch; margin: 0; padding-left: 1.4em; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+  .article-sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
+  .article-sources a { color: var(--ember); font-weight: 800; overflow-wrap: anywhere; }
+</style>
+<link rel="stylesheet" href="../assets/css/newsletter-form.css?v=144">
+<link rel="stylesheet" href="../assets/css/brandy-night.css?v=166"></head>
+
+<body class="tip-page wp wp--library">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../index.html" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="el" class="active">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<script src="../assets/js/nav-polish.js"></script>
+
+<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
+  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
+  <a href="../index.html#top" data-el="Αρχική" data-en="Home">Αρχική</a>
+  <a href="../practice.html#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
+  <a href="../practice.html#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
+  <a href="../practice.html#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
+  <a href="../practice.html#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
+  <a href="../reset.html" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
+  <a href="../my-nepsis.html" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
+  <a href="../diary.html" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
+  <a href="../library.html" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
+  <a href="../about.html" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
+  <a href="../how.html" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
+  <a href="../faq.html" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
+  <a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+
+<main>
+<div class="wrap">
+  <section class="page-heading wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Συμβουλή" data-en="Tip">Συμβουλή</span>
+    <h1><span data-el="Έδιωξες το κινητό." data-en="You moved your phone away.">Έδιωξες το κινητό.</span> <em data-el="Σε βρήκε το laptop." data-en="Your laptop found you.">Σε βρήκε το laptop.</em></h1></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><rect x="36" y="44" width="128" height="84" rx="12" fill="#8F250C"/><rect x="48" y="56" width="104" height="60" rx="7" fill="#FBBA72"/><rect x="60" y="68" width="52" height="9" rx="4.5" fill="#BB4D00"/><rect x="60" y="86" width="80" height="9" rx="4.5" fill="#CA5310"/><path d="M24 140h152l-10 16H34z" fill="#CA5310"/><g class="wp-float"><circle cx="162" cy="34" r="17" fill="#F08A24"/><path d="M155 27l14 14M169 27l-14 14" stroke="#8F250C" stroke-width="5" stroke-linecap="round"/></g></svg></section>
+  <section class="content-section article-body">
+    <p class="tip-copy" data-el="Έκανες το σωστό. Έβαλες το κινητό σε άλλο δωμάτιο, σιγασμένο. Κάθισες στο γραφείο με μια μικρή περηφάνια: τώρα θα διαβάσεις. Άνοιξες το laptop για τις σημειώσεις. Και κάπου ανάμεσα στο αρχείο και την πρώτη παράγραφο, άνοιξες «για ένα λεπτό» ένα social. Το λεπτό έγινε δέκα. Το κινητό έμεινε μακριά. Ο περισπασμός ήρθε από αλλού." data-en="You did the right thing. You put your phone in another room, silenced. You sat at your desk with a small pride: now you will study. You opened your laptop for your notes. And somewhere between the file and the first paragraph, you opened a social feed “for a minute”. The minute became ten. The phone stayed away. The distraction came from somewhere else.">Έκανες το σωστό. Έβαλες το κινητό σε άλλο δωμάτιο, σιγασμένο. Κάθισες στο γραφείο με μια μικρή περηφάνια: τώρα θα διαβάσεις. Άνοιξες το laptop για τις σημειώσεις. Και κάπου ανάμεσα στο αρχείο και την πρώτη παράγραφο, άνοιξες «για ένα λεπτό» ένα social. Το λεπτό έγινε δέκα. Το κινητό έμεινε μακριά. Ο περισπασμός ήρθε από αλλού.</p>
+    <p class="tip-copy" data-el="Αυτό δεν σημαίνει ότι η απόσταση του κινητού δεν δουλεύει. Σημαίνει ότι έκλεισες τη μία πόρτα και άφησες ανοιχτή τη δεύτερη. Το laptop είναι εργαλείο εργασίας και διαφυγής στο ίδιο παράθυρο — γι’ αυτό η διαφυγή είναι ένα κλικ, χωρίς καν να σηκωθείς." data-en="That does not mean phone distance does not work. It means you closed one door and left the second one open. Your laptop is a work tool and an escape hatch in the same window — which is why escaping is one click, without even standing up.">Αυτό δεν σημαίνει ότι η απόσταση του κινητού δεν δουλεύει. Σημαίνει ότι έκλεισες τη μία πόρτα και άφησες ανοιχτή τη δεύτερη. Το laptop είναι εργαλείο εργασίας και διαφυγής στο ίδιο παράθυρο — γι’ αυτό η διαφυγή είναι ένα κλικ, χωρίς καν να σηκωθείς.</p>
+    <h2 data-el="Ο περισπασμός μεταφέρεται, δεν εξαφανίζεται" data-en="Distraction moves screens; it does not disappear">Ο περισπασμός μεταφέρεται, δεν εξαφανίζεται</h2>
+    <p class="tip-copy" data-el="Κάθε φορά που αλλάζεις εργασία — από τις σημειώσεις στο feed και πίσω — η προσοχή σου δεν μεταφέρεται καθαρά. Ένα μέρος της μένει κολλημένο στην προηγούμενη δραστηριότητα, και το μυαλό σου πρέπει να φιλτράρει άσχετα ερεθίσματα για να ξαναμπεί σε αυτό που έκανες. Αυτό το κόστος αλλαγής είναι ο μηχανισμός: δεν χάνεις μόνο τα λεπτά στο feed· πληρώνεις και για την επιστροφή." data-en="Every time you switch tasks — from your notes to the feed and back — your attention does not transfer cleanly. Part of it stays stuck on the previous activity, and your mind has to filter irrelevant stimuli to get back into what you were doing. That switching cost is the mechanism: you do not only lose the minutes in the feed; you also pay for the return trip.">Κάθε φορά που αλλάζεις εργασία — από τις σημειώσεις στο feed και πίσω — η προσοχή σου δεν μεταφέρεται καθαρά. Ένα μέρος της μένει κολλημένο στην προηγούμενη δραστηριότητα, και το μυαλό σου πρέπει να φιλτράρει άσχετα ερεθίσματα για να ξαναμπεί σε αυτό που έκανες. Αυτό το κόστος αλλαγής είναι ο μηχανισμός: δεν χάνεις μόνο τα λεπτά στο feed· πληρώνεις και για την επιστροφή.</p>
+    <h2 data-el="Τι δείχνουν οι μελέτες, με τα όριά τους" data-en="What the studies show, with their limits">Τι δείχνουν οι μελέτες, με τα όριά τους</h2>
+    <p class="tip-copy" data-el="Σε προσομοιωμένη τάξη του 2013, φοιτητές που έκαναν multitasking στο laptop κατά τη διάρκεια διάλεξης σκόραραν χαμηλότερα σε τεστ κατανόησης από όσους δεν έκαναν. Και δεν ήταν μόνο οι ίδιοι: όσοι κάθονταν δίπλα σε κάποιον που έκανε multitasking και έβλεπαν την οθόνη του σκόραραν επίσης χαμηλότερα. Το όριο είναι σαφές: διάλεξη σε εργαστηριακή προσομοίωση, όχι διάβασμα στο σπίτι. Αλλά η κατεύθυνση είναι δύσκολο να αγνοηθεί — η δεύτερη οθόνη κοστίζει κατανόηση, ακόμα και σε όποιον απλώς τη βλέπει. [1]" data-en="In a simulated classroom in 2013, students who multitasked on a laptop during a lecture scored lower on a comprehension test than those who did not. And it was not only them: students sitting next to a multitasker, able to see their screen, also scored lower. The limit is clear: a lecture in a laboratory simulation, not studying at home. But the direction is hard to ignore — the second screen costs comprehension, even for someone who merely sees it. [1]">Σε προσομοιωμένη τάξη του 2013, φοιτητές που έκαναν multitasking στο laptop κατά τη διάρκεια διάλεξης σκόραραν χαμηλότερα σε τεστ κατανόησης από όσους δεν έκαναν. Και δεν ήταν μόνο οι ίδιοι: όσοι κάθονταν δίπλα σε κάποιον που έκανε multitasking και έβλεπαν την οθόνη του σκόραραν επίσης χαμηλότερα. Το όριο είναι σαφές: διάλεξη σε εργαστηριακή προσομοίωση, όχι διάβασμα στο σπίτι. Αλλά η κατεύθυνση είναι δύσκολο να αγνοηθεί — η δεύτερη οθόνη κοστίζει κατανόηση, ακόμα και σε όποιον απλώς τη βλέπει. [1]</p>
+    <p class="tip-copy" data-el="Σε μελέτη του 2009 στο &lt;em&gt;PNAS&lt;/em&gt;, οι «βαριοί» media multitaskers — άνθρωποι που συνήθως χρησιμοποιούν πολλές ροές media ταυτόχρονα — ήταν πιο ευάλωτοι σε άσχετα ερεθίσματα και χειρότεροι σε τεστ αλλαγής εργασίας από τους ελαφριούς. Ειλικρινά: αυτή είναι σύγκριση ομάδων, όχι απόδειξη ότι το multitasking προκαλεί αυτό το προφίλ· μπορεί να ισχύει και το αντίστροφο, δηλαδή άνθρωποι με αυτό το προφίλ να επιλέγουν περισσότερο multitasking. [2]" data-en="In a 2009 study in &lt;em&gt;PNAS&lt;/em&gt;, “heavy” media multitaskers — people who habitually use many media streams at once — were more vulnerable to irrelevant stimuli and worse at task-switching tests than light multitaskers. Honestly: this is a comparison of groups, not proof that multitasking causes this profile; the reverse may also hold, with people of this profile choosing more multitasking. [2]">Σε μελέτη του 2009 στο <em>PNAS</em>, οι «βαριοί» media multitaskers — άνθρωποι που συνήθως χρησιμοποιούν πολλές ροές media ταυτόχρονα — ήταν πιο ευάλωτοι σε άσχετα ερεθίσματα και χειρότεροι σε τεστ αλλαγής εργασίας από τους ελαφριούς. Ειλικρινά: αυτή είναι σύγκριση ομάδων, όχι απόδειξη ότι το multitasking προκαλεί αυτό το προφίλ· μπορεί να ισχύει και το αντίστροφο, δηλαδή άνθρωποι με αυτό το προφίλ να επιλέγουν περισσότερο multitasking. [2]</p>
+    <p class="tip-copy" data-el="Σε έρευνα του 2012 με 1.839 φοιτητές, η χρήση Facebook και τα μηνύματα κατά το διάβασμα συνδέθηκαν αρνητικά με τον μέσο όρο βαθμολογίας, ενώ δεν συνδέθηκαν έτσι όλες οι χρήσεις τεχνολογίας. Τα όρια: συσχετιστικά στοιχεία από αυτοαναφορές, και πλατφόρμες του 2012. Δεν αποδεικνύει αιτία· δείχνει όμως ότι το είδος της χρήσης μετράει, όχι απλώς η παρουσία οθόνης. [3]" data-en="In a 2012 survey of 1,839 students, Facebook use and texting while studying were negatively associated with grade point average, while not all technology uses were associated that way. The limits: correlational data from self-reports, and the platforms of 2012. It does not prove causation; it does show that the kind of use matters, not merely the presence of a screen. [3]">Σε έρευνα του 2012 με 1.839 φοιτητές, η χρήση Facebook και τα μηνύματα κατά το διάβασμα συνδέθηκαν αρνητικά με τον μέσο όρο βαθμολογίας, ενώ δεν συνδέθηκαν έτσι όλες οι χρήσεις τεχνολογίας. Τα όρια: συσχετιστικά στοιχεία από αυτοαναφορές, και πλατφόρμες του 2012. Δεν αποδεικνύει αιτία· δείχνει όμως ότι το είδος της χρήσης μετράει, όχι απλώς η παρουσία οθόνης. [3]</p>
+    <h2 data-el="Η λεπτή πλευρά: γρηγορότερα, αλλά με στρες" data-en="The nuance: faster, but more stressed">Η λεπτή πλευρά: γρηγορότερα, αλλά με στρες</h2>
+    <p class="tip-copy" data-el="Δεν θα σου πουλήσουμε έναν ψεύτικο αριθμό χαμένου χρόνου. Σε πείραμα του 2008, άνθρωποι που διακόπτονταν κατά την εργασία τελείωσαν γρηγορότερα, χωρίς διαφορά στην ποιότητα — αλλά με περισσότερο στρες, απογοήτευση, πίεση χρόνου και προσπάθεια. [4] Άρα το κόστος δεν είναι πάντα λεπτά στο ρολόι. Είναι στρες, προσοχή που δεν επιστρέφει καθαρά, και — όταν πρόκειται για μάθηση, όπως έδειξε η μελέτη της τάξης — κατανόηση. Το «για ένα λεπτό» μπορεί να μην σου κλέβει χρόνο· σου κλέβει την ηρεμία της επιστροφής." data-en="We will not sell you a fake number of lost time. In a 2008 experiment, people who were interrupted while working finished faster, with no difference in quality — but with more stress, frustration, time pressure, and effort. [4] So the cost is not always minutes on the clock. It is stress, attention that does not return cleanly, and — when learning is involved, as the classroom study showed — comprehension. “For a minute” may not steal your time; it steals the calm of coming back.">Δεν θα σου πουλήσουμε έναν ψεύτικο αριθμό χαμένου χρόνου. Σε πείραμα του 2008, άνθρωποι που διακόπτονταν κατά την εργασία τελείωσαν γρηγορότερα, χωρίς διαφορά στην ποιότητα — αλλά με περισσότερο στρες, απογοήτευση, πίεση χρόνου και προσπάθεια. [4] Άρα το κόστος δεν είναι πάντα λεπτά στο ρολόι. Είναι στρες, προσοχή που δεν επιστρέφει καθαρά, και — όταν πρόκειται για μάθηση, όπως έδειξε η μελέτη της τάξης — κατανόηση. Το «για ένα λεπτό» μπορεί να μην σου κλέβει χρόνο· σου κλέβει την ηρεμία της επιστροφής.</p>
+    <h2 data-el="Η πράξη των 2 λεπτών: κλείσε και τις δύο πόρτες" data-en="The 2-minute action: close both doors">Η πράξη των 2 λεπτών: κλείσε και τις δύο πόρτες</h2>
+    <ol>
+      <li data-el="&lt;strong&gt;Μία καρτέλα μόνο.&lt;/strong&gt; Αυτή της εργασίας σου. Κλείσε τις καρτέλες social και ειδήσεων — κλείσιμο, όχι ελαχιστοποίηση. Η ελαχιστοποιημένη καρτέλα είναι πόρτα μισάνοιχτη." data-en="&lt;strong&gt;One tab only.&lt;/strong&gt; The one for your task. Close the social and news tabs — close them, do not minimize them. A minimized tab is a door left half open."><strong>Μία καρτέλα μόνο.</strong> Αυτή της εργασίας σου. Κλείσε τις καρτέλες social και ειδήσεων — κλείσιμο, όχι ελαχιστοποίηση. Η ελαχιστοποιημένη καρτέλα είναι πόρτα μισάνοιχτη.</li>
+      <li data-el="&lt;strong&gt;Κλείσε τις ειδοποιήσεις του browser.&lt;/strong&gt; Η δεύτερη πόρτα δεν πρέπει να χτυπάει ούτε αυτή." data-en="&lt;strong&gt;Turn off browser notifications.&lt;/strong&gt; The second door should not knock either."><strong>Κλείσε τις ειδοποιήσεις του browser.</strong> Η δεύτερη πόρτα δεν πρέπει να χτυπάει ούτε αυτή.</li>
+      <li data-el="&lt;strong&gt;Χαρτί δίπλα σου.&lt;/strong&gt; Ό,τι σου έρθει να ψάξεις «μετά», γράψ’ το στο χαρτί. Η σκέψη καταγράφεται, η καρτέλα δεν ανοίγει." data-en="&lt;strong&gt;Paper next to you.&lt;/strong&gt; Whatever you feel like looking up “later”, write it on the paper. The thought gets recorded; the tab does not open."><strong>Χαρτί δίπλα σου.</strong> Ό,τι σου έρθει να ψάξεις «μετά», γράψ’ το στο χαρτί. Η σκέψη καταγράφεται, η καρτέλα δεν ανοίγει.</li>
+      <li data-el="&lt;strong&gt;Κινητό σιγασμένο μακριά, ένας στόχος γραμμένος, έναρξη.&lt;/strong&gt; Ίδιο τελετουργικό κάθε φορά: σίγαση κινητού, κλείσιμο καρτελών διαφυγής, ένας στόχος, timer. Αν η εργασία δεν θέλει laptop, καπάκι κλειστό." data-en="&lt;strong&gt;Phone silenced and away, one goal written down, start.&lt;/strong&gt; The same ritual every time: silence the phone, close the escape tabs, one goal, timer. If the task does not need a laptop, lid closed."><strong>Κινητό σιγασμένο μακριά, ένας στόχος γραμμένος, έναρξη.</strong> Ίδιο τελετουργικό κάθε φορά: σίγαση κινητού, κλείσιμο καρτελών διαφυγής, ένας στόχος, timer. Αν η εργασία δεν θέλει laptop, καπάκι κλειστό.</li>
+    </ol>
+    <p class="tip-copy" data-el="Το περιβάλλον αποφασίζει πριν από τη θέληση. Αν η διαφυγή θέλει τρία βήματα αντί για ένα κλικ, τις περισσότερες φορές δεν θα γίνει — όχι επειδή έγινες πιο πειθαρχημένος, αλλά επειδή η πόρτα ήταν κλειστή." data-en="Your environment decides before your willpower does. If escaping takes three steps instead of one click, most of the time it will not happen — not because you became more disciplined, but because the door was closed.">Το περιβάλλον αποφασίζει πριν από τη θέληση. Αν η διαφυγή θέλει τρία βήματα αντί για ένα κλικ, τις περισσότερες φορές δεν θα γίνει — όχι επειδή έγινες πιο πειθαρχημένος, αλλά επειδή η πόρτα ήταν κλειστή.</p>
+    <p class="tip-action"><a class="btn" href="../practice.html" data-el="Ξεκίνα ένα timer με μία καρτέλα" data-en="Start one timer with one tab">Ξεκίνα ένα timer με μία καρτέλα</a></p>
+    <h2 data-el="Η ειλικρινής σύνοψη" data-en="The honest summary">Η ειλικρινής σύνοψη</h2>
+    <p class="tip-copy" data-el="Έδιωξες το κινητό και σε βρήκε το laptop, επειδή ο περισπασμός μεταφέρεται σε όποια οθόνη μένει ανοιχτή. Τα στοιχεία δείχνουν κόστος σε κατανόηση όταν το multitasking γίνεται πάνω στη μάθηση, μεγαλύτερη ευαλωτότητα σε άσχετα ερεθίσματα στους βαριούς multitaskers, και αρνητική σύνδεση συγκεκριμένων χρήσεων με βαθμούς — με πραγματικά όρια σε κάθε μελέτη, που τα είπαμε. Και όταν ο χρόνος δεν χάνεται, πληρώνεις σε στρες. Η απάντηση είναι πρακτική, όχι ηθική: δύο πόρτες κλειστές, μία καρτέλα, ένας στόχος, ένα timer." data-en="You moved your phone away and your laptop found you, because distraction transfers to whichever screen stays open. The evidence shows a cost to comprehension when multitasking happens on top of learning, greater vulnerability to irrelevant stimuli among heavy multitaskers, and a negative association between specific uses and grades — with real limits in every study, which we stated. And when time is not lost, you pay in stress. The answer is practical, not moral: two doors closed, one tab, one goal, one timer.">Έδιωξες το κινητό και σε βρήκε το laptop, επειδή ο περισπασμός μεταφέρεται σε όποια οθόνη μένει ανοιχτή. Τα στοιχεία δείχνουν κόστος σε κατανόηση όταν το multitasking γίνεται πάνω στη μάθηση, μεγαλύτερη ευαλωτότητα σε άσχετα ερεθίσματα στους βαριούς multitaskers, και αρνητική σύνδεση συγκεκριμένων χρήσεων με βαθμούς — με πραγματικά όρια σε κάθε μελέτη, που τα είπαμε. Και όταν ο χρόνος δεν χάνεται, πληρώνεις σε στρες. Η απάντηση είναι πρακτική, όχι ηθική: δύο πόρτες κλειστές, μία καρτέλα, ένας στόχος, ένα timer.</p>
+    <h2 data-el="Πηγές" data-en="Sources">Πηγές</h2>
+    <ol class="article-sources">
+      <li>Sana, Weston &amp; Cepeda (2013), <em>Computers &amp; Education</em> 62, 24–31, DOI 10.1016/j.compedu.2012.10.003 — <a href="https://doi.org/10.1016/j.compedu.2012.10.003" target="_blank" rel="noopener">DOI</a></li>
+      <li>Ophir, Nass &amp; Wagner (2009), <em>PNAS</em> 106(37), 15583–15587, DOI 10.1073/pnas.0903620106 — <a href="https://doi.org/10.1073/pnas.0903620106" target="_blank" rel="noopener">DOI</a></li>
+      <li>Junco &amp; Cotten (2012), <em>Computers &amp; Education</em> 59(2), 505–514, DOI 10.1016/j.compedu.2011.12.023 — <a href="https://doi.org/10.1016/j.compedu.2011.12.023" target="_blank" rel="noopener">DOI</a></li>
+      <li>Mark, Gudith &amp; Klocke (2008), CHI 2008, 107–110, DOI 10.1145/1357054.1357072 — <a href="https://doi.org/10.1145/1357054.1357072" target="_blank" rel="noopener">DOI</a></li>
+    </ol>
+    <section class="article-newsletter np-newsletter-card" id="newsletter" aria-labelledby="articleNewsletterTitle">
+      <span class="eyebrow sub-eyebrow" data-el="Newsletter Nepsis" data-en="Nepsis newsletter">Newsletter Nepsis</span>
+      <div class="np-newsletter-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></div>
+      <h2 id="articleNewsletterTitle"><span data-el="Δύο ήρεμα email." data-en="Two calm emails.">Δύο ήρεμα email.</span> <span class="np-newsletter-accent" data-el="Μηδέν θόρυβος." data-en="Zero noise.">Μηδέν θόρυβος.</span></h2>
+      <p class="sub-lead" data-el="Κάθε εβδομάδα, μια μικρή ώθηση για να ξεκινάς — χωρίς spam, χωρίς πίεση, χωρίς «πρέπει»." data-en="Every week, a small push to help you start — no spam, no pressure, no “you must”.">Κάθε εβδομάδα, μια μικρή ώθηση για να ξεκινάς — χωρίς spam, χωρίς πίεση, χωρίς «πρέπει».</p>
+      <ul class="sub-benefits">
+        <li><b data-el="Τετάρτη" data-en="Wednesday">Τετάρτη</b><span data-el="Μία ιδέα, μία πράξη 2 λεπτών, μία ερώτηση." data-en="One idea, one 2-minute action, one question.">Μία ιδέα, μία πράξη 2 λεπτών, μία ερώτηση.</span></li>
+        <li><b data-el="Παρασκευή" data-en="Friday">Παρασκευή</b><span data-el="Το νέο άρθρο του Nepsis, κατευθείαν στο inbox σου." data-en="The new Nepsis article, straight to your inbox.">Το νέο άρθρο του Nepsis, κατευθείαν στο inbox σου.</span></li>
+      </ul>
+      <form class="np-newsletter-form" data-newsletter-form action="https://19473cf2.sibforms.com/serve/MUIFAMkEqB9sSChSnDcr0Ftuut57yfIjc5IBYBylavwDyffcmiktOmVfqpSm5xXFTr0Ov3cexf_Kk-igMieqlbLcXEAa03kF1ax4ExUerD2nfQ7q84j5b6Y2Xe_02L1juc-zD8Hpnw0-7ZJuKCeJOiFOXqlkNYe23UNpmwfrep-MPrw6ngkbz7F-r1ZBSYDJtDrgPKXLSIQIGr8quA==" method="post" novalidate>
+      <label class="np-newsletter-label" for="articleNewsletterEmail" data-el="Το email σου" data-en="Your email">Το email σου</label>
+      <div class="np-newsletter-row">
+        <input class="np-newsletter-input" id="articleNewsletterEmail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="name@example.com" data-placeholder-el="name@example.com" data-placeholder-en="name@example.com">
+        <button class="np-newsletter-button" type="submit"><span data-newsletter-button-label data-el="Θέλω να γραφτώ" data-en="Count me in">Θέλω να γραφτώ</span><span class="np-newsletter-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="np-newsletter-honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="email_address_check" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="locale" value="el">
+      <p class="np-newsletter-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
+    </form>
+      <p class="sub-note" data-el="Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες." data-en="You will first receive a confirmation email. Unsubscribe in one click, anytime.">Θα λάβεις πρώτα ένα email επιβεβαίωσης. Διαγραφή με ένα κλικ, όποτε θες.</p>
+    </section>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="../index.html"><span class="dot" aria-hidden="true"></span>Nepsis</a>
+    <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span>
+    <span><a href="../privacy.html" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · © 2026 Nepsis</span>
+  </div>
+</footer>
+<script src="../assets/js/pages/tip-1.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js" integrity="sha384-0FwbSMlcCBgRZIAIN+i1xVrAbgrwSmKYej7zCCFlPpv50NGur87UfaeG1l13efmX" crossorigin="anonymous"></script>
+
+<script src="../assets/js/site-interactions.js"></script>
+
+
+<script src="../assets/js/site-motion.js"></script>
+
+
+<script src="../assets/js/dialogs.js"></script>
+<script src="../assets/js/site-config.js"></script>
+<script src="../assets/js/analytics.js"></script>
+<script src="../assets/js/site-navigation.js"></script>
+<script src="../assets/js/site-preferences.js"></script>
+<script src="../assets/js/ambient-sounds.js"></script>
+<script src="../assets/js/warm-pages.js?v=166" defer></script>
+<script src="../assets/js/aria-lang.js" defer></script>
+<script src="../assets/js/v11.js?v=166" defer></script>
+<script src="../assets/js/newsletter-form.js?v=144" defer></script>
+</body>
+</html>

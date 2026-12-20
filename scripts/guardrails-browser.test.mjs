@@ -21,7 +21,7 @@ const PAGES = [
   "faq.html", "exams.html", "students.html", "card.html", "focus-zone.html", "break.html", "diary.html", "desktop.html",
   "privacy.html", "terms.html", "community-rules.html", "focus-rooms.html",
   "premium-success.html", "reset.html", "404.html", "more.html",
-  "tips/index.html", "tips/ai-in-studying.html", "tips/phone-in-another-room.html", "tips/active-recall.html", "tips/sound-not-sight.html"
+  "tips/index.html", "tips/ai-in-studying.html", "tips/phone-in-another-room.html", "tips/active-recall.html", "tips/sound-not-sight.html", "tips/laptop-escape.html"
 ];
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
@@ -823,7 +823,7 @@ for (const vp of VIEWPORTS) {
     await page._ctx.close();
   }
   // Newsletter: premium custom Brevo form (never the plain iframe again).
-  for (const path of ["practice.html#newsletter", "tips/phone-in-another-room.html#newsletter", "tips/active-recall.html#newsletter", "tips/sound-not-sight.html#newsletter"]) {
+  for (const path of ["practice.html#newsletter", "tips/phone-in-another-room.html#newsletter", "tips/active-recall.html#newsletter", "tips/sound-not-sight.html#newsletter", "tips/laptop-escape.html#newsletter"]) {
     const page = await newPage(vp, "el");
     await goto(page, path);
     await page.locator("[data-newsletter-form]").scrollIntoViewIfNeeded();
