@@ -1052,8 +1052,11 @@ for (const vp of VIEWPORTS) {
     () => { const b = document.querySelector(".v11-bot__bubble"); return b && !b.hidden; },
     { timeout: 9000 }).catch(() => {});
   const bubbleText = await page.locator(".v11-bot__bubble").textContent().catch(() => "");
+  // v168: bubble shows on desktop only; on mobile it covered content.
   check(`bot-widget-bubble-once [${vp.name}]`,
-    (await page.locator(".v11-bot__bubble").isVisible()) && /Θες πλάνο για σήμερα;/.test(bubbleText || ""),
+    vp.name === "mobile"
+      ? !(await page.locator(".v11-bot__bubble").isVisible())
+      : (await page.locator(".v11-bot__bubble").isVisible()) && /Θες πλάνο για σήμερα;/.test(bubbleText || ""),
     bubbleText || "no bubble");
   await page.waitForTimeout(7000);
   check(`bot-widget-bubble-autocloses [${vp.name}]`,
@@ -1431,6 +1434,25 @@ for (const vp of VIEWPORTS) {
   check(`google-wallet-button [${vp.name}]`,
     !r.missing && r.label === "Add to Google Wallet" && r.h >= 44 && r.tappable && !r.placeholder,
     JSON.stringify(r));
+  await page._ctx.close();
+}
+
+/* Heavy-audit fix pack v168: no blurred focus words, premium price/button
+   one line mobile, bot bubble never covers mobile content, tap >=44. */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "index.html"); await page.waitForTimeout(600);
+  const home = await page.evaluate(() => ({
+    blurred: [...document.querySelectorAll(".focus-word")].filter(e => getComputedStyle(e).filter.includes("blur") && getComputedStyle(e).filter !== "blur(0px)").length,
+    bubbleVisible: (() => { const b = document.querySelector(".v11-bot__bubble"); return !!b && !b.hidden && getComputedStyle(b).display !== "none"; })(),
+  }));
+  check(`heavy-audit-home [${vp.name}]`, home.blurred === 0 && (vp.name !== "mobile" || !home.bubbleVisible), JSON.stringify(home));
+  await goto(page, "premium.html");
+  const prem = await page.evaluate(() => [...document.querySelectorAll(".wp-plan__price,.wp-btn--whop")].slice(0,4).map(e => Math.round(e.getBoundingClientRect().height)));
+  check(`heavy-audit-premium [${vp.name}]`, prem.every(h => h >= 34 && h <= 60), JSON.stringify(prem));
+  await goto(page, "library.html");
+  const tap = await page.evaluate(() => { const a = document.querySelector(".read-more"); return a ? Math.round(a.getBoundingClientRect().height) : 0; });
+  check(`heavy-audit-tap [${vp.name}]`, tap >= 44, String(tap));
   await page._ctx.close();
 }
 
