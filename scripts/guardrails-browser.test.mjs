@@ -864,7 +864,10 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp, "el");
     await page.addInitScript(() => {
-      window.__nepsisEvents = [];
+      // Persist captured events across the article -> practice navigation,
+      // which resets window state (article_cta_clicked fires at click).
+      try { window.__nepsisEvents = JSON.parse(sessionStorage.getItem("nepsis-test-events") || "[]"); }
+      catch (e) { window.__nepsisEvents = []; }
       // Mock Brevo in-page: a routed cross-origin response without CORS
       // headers is blocked by the browser before the form can read it.
       const realFetch = window.fetch.bind(window);
@@ -876,7 +879,10 @@ for (const vp of VIEWPORTS) {
         }
         return realFetch(input, init);
       };
-      window.addEventListener("nepsis:analytics", e => window.__nepsisEvents.push(e.detail));
+      window.addEventListener("nepsis:analytics", e => {
+        window.__nepsisEvents.push(e.detail);
+        try { sessionStorage.setItem("nepsis-test-events", JSON.stringify(window.__nepsisEvents)); } catch (err) {}
+      });
       // newPage() forces consent=denied on every navigation; this later init
       // script restores granted once the test opts in via sessionStorage.
       try {
