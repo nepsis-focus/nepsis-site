@@ -866,6 +866,13 @@ for (const vp of VIEWPORTS) {
     await page.addInitScript(() => {
       window.__nepsisEvents = [];
       window.addEventListener("nepsis:analytics", e => window.__nepsisEvents.push(e.detail));
+      // newPage() forces consent=denied on every navigation; this later init
+      // script restores granted once the test opts in via sessionStorage.
+      try {
+        if (sessionStorage.getItem("nepsis-test-granted") === "1") {
+          localStorage.setItem("nepsis-analytics-consent-v1", "granted");
+        }
+      } catch (e) {}
     });
     await page.route("**/*.sibforms.com/**", route => route.fulfill({
       status: 200, contentType: "application/json", body: JSON.stringify({ success: true })
@@ -875,7 +882,10 @@ for (const vp of VIEWPORTS) {
     await page.waitForTimeout(650);
     check(`[${vp.name}] article-cta-no-attribution-without-consent`,
       await page.evaluate(() => !sessionStorage.getItem("nepsis-article-source-v1")));
-    await page.evaluate(() => localStorage.setItem("nepsis-analytics-consent-v1", "granted"));
+    await page.evaluate(() => {
+      sessionStorage.setItem("nepsis-test-granted", "1");
+      localStorage.setItem("nepsis-analytics-consent-v1", "granted");
+    });
     await goto(page, "tips/sound-not-sight.html?utm_source=brevo&utm_medium=email&utm_campaign=newsletter-2026-12-23&utm_term=drop-me");
     await page.locator("[data-newsletter-form]").scrollIntoViewIfNeeded();
     await page.fill('[data-newsletter-form] input[name="EMAIL"]', "nepsis.corp@gmail.com");
