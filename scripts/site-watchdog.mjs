@@ -80,6 +80,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   }));
   for (let i = 0; i < gates.length; i++) {
     process.stdout.write(results[i].out);
+    if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"}::${gates[i][1]} exit ${results[i].code}`);
     if (results[i].code !== 0) {
       console.error(gates[i][0]);
       if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
@@ -334,6 +335,7 @@ const report = {
 };
 await writeFile("nepsis-watchdog-report.json", JSON.stringify(report, null, 2), "utf8");
 
+if (process.env.GITHUB_ACTIONS) for (const f of failures) console.log(`::error title=Watchdog route::${f}`);
 console.log("NEPSIS RESPONSIVE HEALTH REPORT");
 console.log(JSON.stringify(report, null, 2));
 
