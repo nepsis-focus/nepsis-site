@@ -112,7 +112,9 @@ function isCrossOrigin(url) {
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
 try {
-  for (const viewport of viewports) {
+  /* Viewports in parallel (2026-12-21): sequential 63 page loads pushed
+     browser-smoke to its 10-minute CI timeout. Same checks per viewport. */
+  await Promise.all(viewports.map(async (viewport) => {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
       isMobile: viewport.isMobile,
@@ -316,7 +318,7 @@ try {
     }
 
     await context.close();
-  }
+  }));
 } finally {
   await browser.close();
 }

@@ -64,7 +64,7 @@ const lightScan = (rootSel) => {
 for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}]) {
   /* ---- Break games ---- */
   const page = await newPage(vp);
-  await page.goto(`${base}/break.html`, {waitUntil:"load"}); await page.waitForTimeout(700);
+  await page.goto(`${base}/break.html`, {waitUntil:"load"}); await page.waitForTimeout(1400);
   const home = await page.evaluate(() => ({
     cards: document.querySelectorAll(".break-card").length,
     diffOn: document.querySelector("[data-difficulty].on")?.textContent.trim(),
@@ -90,7 +90,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
 
   for (let i=0;i<10;i++) {
     await page.locator(".break-card").nth(i).scrollIntoViewIfNeeded();
-    await page.locator(".break-card").nth(i).click(); await page.waitForTimeout(500);
+    await page.locator(".break-card").nth(i).click(); await page.waitForTimeout(900);
     const st = await page.evaluate(() => ({
       visible: !document.getElementById("breakStage").hidden,
       title: document.getElementById("breakTitle").textContent,
@@ -116,7 +116,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
 
   /* ---- Community / Discord ---- */
   const cp = await newPage(vp);
-  await cp.goto(`${base}/community.html`, {waitUntil:"load"}); await cp.waitForTimeout(700);
+  await cp.goto(`${base}/community.html`, {waitUntil:"load"}); await cp.waitForTimeout(1400);
   const cm = await cp.evaluate(() => {
     const cards = [...document.querySelectorAll(".dc-card")];
     const tops = [...new Set(cards.map(c=>Math.round(c.getBoundingClientRect().top)))];
