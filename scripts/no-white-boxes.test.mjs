@@ -45,7 +45,7 @@ const lightScan = () => {
   }
   return [...new Set(out)].slice(0,10);
 };
-const pages = ["index","practice","library","coach","my-nepsis","diary","break","community","faq","contact","students","exams","focus-zone","card","premium","desktop","reset","more"];
+const pages = ["index","practice","library","coach","my-nepsis","diary","break","community","faq","contact","exams","focus-zone","card","premium","desktop","reset","more"];
 for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}]) {
   for (const p of pages) {
     const page = await newPage(vp);

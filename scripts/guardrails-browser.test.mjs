@@ -18,7 +18,7 @@ const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, ""
 const PAGES = [
   "index.html", "practice.html", "coach.html", "my-nepsis.html", "premium.html",
   "library.html", "community.html", "contact.html", "about.html", "how.html",
-  "faq.html", "exams.html", "students.html", "card.html", "focus-zone.html", "break.html", "diary.html", "desktop.html",
+  "faq.html", "exams.html", "card.html", "focus-zone.html", "break.html", "diary.html", "desktop.html",
   "privacy.html", "terms.html", "community-rules.html", "focus-rooms.html",
   "premium-success.html", "reset.html", "404.html", "more.html",
   "tips/index.html", "tips/ai-in-studying.html", "tips/phone-in-another-room.html", "tips/active-recall.html", "tips/sound-not-sight.html"
@@ -543,7 +543,7 @@ for (const vp of VIEWPORTS) {
     check(`REGRESSION more-collector-cards [${vp.name}]`,
       grouped.count >= 20 && grouped.icons >= grouped.count && grouped.heights.every(h => h >= 44), JSON.stringify(grouped));
     const wantHrefs = ["focus-zone.html", "t.me/nepsis_start_bot", "reset.html", "break.html",
-      "diary.html", "card.html", "students.html", "exams.html",
+      "diary.html", "card.html", "exams.html",
       "library.html", "how.html", "research.html", "faq.html", "community.html",
       "premium.html", "desktop.html", "contact.html", "tips/"];
     check(`REGRESSION more-all-links-present [${vp.name}]`,
@@ -565,98 +565,47 @@ for (const vp of VIEWPORTS) {
     }
     await page._ctx.close();
   }
-  // UniStudents course workspace: seeded plan, four tabs really tap and
-  // check mistakes return in Review, mobile + desktop separately.
+  // Exam plan merge (2026-12-21, Αλέξανδρος): UniStudents sign-in removed
+  // completely. students.html redirects to exams.html, manual courses from
+  // the old Students page migrate, priorities/hours/today block + four
+  // tabs Σήμερα/Έλεγχος/Επανάληψη/Mock tap, mobile + desktop separately.
   {
     const page = await newPage(vp, "el");
     await page.addInitScript(() => {
-      const course = { id: "guardrail-course", name: "Ψηφιακό Μάρκετινγκ", ects: 6, examDate: "" };
-      localStorage.setItem("nepsis-course-focus", JSON.stringify({ courses: [{ ...course, status: "owed" }] }));
+      localStorage.setItem("nepsis-course-focus", JSON.stringify({ courses: [
+        { id: "dm", name: "Ψηφιακό Μάρκετινγκ", ects: 6, examDate: "" },
+        { id: "st", name: "Στατιστική", ects: 5, examDate: "" }
+      ] }));
       localStorage.setItem("nepsis-study-plan", JSON.stringify({
-        createdAt: new Date().toISOString(), hoursPerDay: 2, totalPerDay: 0, partialPerDay: true,
-        items: [{ course, answer: { goal: "good", knowledge: "little", examDate: "" }, est: { low: 10, high: 16, mid: 13 }, days: null, perDay: null }]
+        hoursPerDay: 2, items: [{ course: { id: "dm", name: "Ψηφιακό Μάρκετινγκ" }, est: { low: 10, high: 16, mid: 13 } }]
       }));
     });
     await goto(page, "students.html");
     await page.waitForTimeout(900);
-    const tabs = page.locator(".uni-tab");
-    check(`REGRESSION unistudents-four-tabs [${vp.name}]`, await tabs.count() === 4, `tabs ${await tabs.count()}`);
-    const tabHeights = await page.evaluate(() => [...document.querySelectorAll(".uni-tab")].map(e => Math.round(e.getBoundingClientRect().height)));
-    check(`REGRESSION unistudents-tabs-tappable [${vp.name}]`, tabHeights.every(h => h >= 44), tabHeights.join(","));
-    await tabs.nth(1).scrollIntoViewIfNeeded(); await tabs.nth(1).click(); await page.waitForTimeout(350);
-    await page.fill(".uni-textarea", "Guardrail λάθος ορισμού");
-    await page.locator(".uni-panel-cta").click(); await page.waitForTimeout(350);
-    check(`REGRESSION unistudents-check-returns-review [${vp.name}]`,
-      await page.evaluate(() => document.querySelector(".uni-review-box")?.textContent.includes("Guardrail")));
+    check(`REGRESSION exam-plan-students-redirects [${vp.name}]`, page.url().includes("exams.html"), page.url());
+    check(`REGRESSION exam-plan-manual-migrated [${vp.name}]`,
+      await page.evaluate(() => document.body.textContent.includes("Ψηφιακό Μάρκετινγκ") &&
+        document.querySelector("#planToday")?.textContent.includes("Ψηφιακό Μάρκετινγκ")));
+    check(`REGRESSION exam-plan-no-university-signin [${vp.name}]`,
+      await page.evaluate(() => !document.querySelector("#uniUniversity,#uniUsername,#uniPassword,.uni-connect") &&
+        !document.body.textContent.includes("UniStudents")));
+    const tabs = page.locator("[data-plan-tab]");
+    check(`REGRESSION exam-plan-four-tabs [${vp.name}]`, await tabs.count() === 4, `tabs ${await tabs.count()}`);
+    const tabHeights = await page.evaluate(() => [...document.querySelectorAll("[data-plan-tab]")].map(e => Math.round(e.getBoundingClientRect().height)));
+    check(`REGRESSION exam-plan-tabs-tappable [${vp.name}]`, tabHeights.every(h => h >= 44), tabHeights.join(","));
+    await tabs.nth(1).scrollIntoViewIfNeeded(); await tabs.nth(1).click(); await page.waitForTimeout(300);
+    check(`REGRESSION exam-plan-check-tab [${vp.name}]`,
+      await page.evaluate(() => document.querySelector("#planTabPanel")?.textContent.includes("Έλεγχος 3 λεπτών")));
     await tabs.nth(3).click(); await page.waitForTimeout(300);
-    check(`REGRESSION unistudents-mock-tab [${vp.name}]`,
-      await page.evaluate(() => document.querySelector(".uni-tab-panel")?.textContent.includes("Mock")));
-    check(`REGRESSION unistudents-no-overflow [${vp.name}]`,
+    check(`REGRESSION exam-plan-mock-tab [${vp.name}]`,
+      await page.evaluate(() => document.querySelector("#planTabPanel")?.textContent.includes("Mock")));
+    check(`REGRESSION exam-plan-no-overflow [${vp.name}]`,
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await page._ctx.close();
-  }
-  // UniStudents 2026-12-16: everything on Students page. Only separate
-  // screen is academic sign-in; success returns to courses on same page.
-  // My Nepsis has no UniStudents block, only a clean Students link.
-  {
-    const page = await newPage(vp, "el");
-    let proxyDown = true;
-    await page.route("https://nepsis-student-api-proxy.nepsis-corp.workers.dev/**", route => proxyDown
-      ? route.fulfill({ status: 405, contentType: "text/html", body: "<html>wrong worker</html>" })
-      : route.fulfill({
-      status: 200, contentType: "application/json",
-      body: JSON.stringify({ student: { grades: { semesters: [{ id: 5, courses: [
-        { id: "dm1", name: "Ψηφιακό Μάρκετινγκ", ects: 6, grade: null },
-        { id: "st1", name: "Στατιστική", ects: 5, grade: null }
-      ] }] } } })
-    }));
-    await goto(page, "students.html");
-    await page.waitForTimeout(700);
-    const beforeUrl = page.url();
-    await page.locator(".uni-connect").click(); await page.waitForTimeout(350);
-    check(`REGRESSION unistudents-academic-screen-same-page [${vp.name}]`,
-      page.url() === beforeUrl && await page.locator(".uni-connect-screen").isVisible() &&
-      await page.locator("#uniUniversity").isVisible());
-    // Header must never cover the connect screen (2026-12-16 phone photo).
-    check(`REGRESSION unistudents-connect-header-clear [${vp.name}]`,
-      await page.evaluate(() => {
-        const header = document.querySelector("header.top,.topbar,header");
-        const back = document.querySelector(".uni-back");
-        if (!header || !back) return true;
-        return back.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1;
-      }));
-    // Official portal button only for verified institutions (IHU).
-    await page.selectOption("#uniUniversity", "ihu"); await page.waitForTimeout(250);
-    check(`REGRESSION unistudents-official-portal-link [${vp.name}]`,
-      await page.evaluate(() => document.querySelector('.uni-alt-btn[href="https://uniportal.ihu.gr/"]') !== null));
-    await page.fill("#uniUsername", "guardrail-user");
-    await page.fill("#uniPassword", "guardrail-secret");
-    // Service down (405 wrong Worker) must say so, never blame credentials.
-    await page.locator(".uni-connect-submit").click(); await page.waitForTimeout(700);
-    check(`REGRESSION unistudents-service-down-message [${vp.name}]`,
-      await page.evaluate(() => document.body.textContent.includes("υπηρεσία σύνδεσης είναι κάτω") &&
-        document.body.textContent.includes("Δεν φταίνε τα στοιχεία σου")));
-    proxyDown = false;
-    await page.fill("#uniPassword", "guardrail-secret");
-    await page.locator(".uni-connect-submit").click(); await page.waitForTimeout(700);
-    check(`REGRESSION unistudents-connect-returns-courses [${vp.name}]`,
-      page.url() === beforeUrl &&
-      await page.evaluate(() => document.body.textContent.includes("Συνδέθηκες") &&
-        document.body.textContent.includes("Ψηφιακό Μάρκετινγκ") &&
-        !document.querySelector(".uni-connect-screen")));
-    check(`REGRESSION unistudents-password-not-stored [${vp.name}]`,
-      await page.evaluate(() => !Object.values(localStorage).join(" ").includes("guardrail-secret")));
-    // Manual courses are a clear first-class path, focused on return.
-    await page.locator(".uni-connect").click(); await page.waitForTimeout(350);
-    await page.locator(".uni-alt-btn", { hasText: "χειροκίνητα" }).click(); await page.waitForTimeout(450);
-    check(`REGRESSION unistudents-manual-courses [${vp.name}]`,
-      await page.evaluate(() => document.body.textContent.includes("Χειροκίνητα μαθήματα") &&
-        document.activeElement?.id === "uniManualName" && !document.querySelector(".uni-connect-screen")));
     await goto(page, "my-nepsis.html");
     await page.waitForTimeout(500);
-    check(`REGRESSION my-nepsis-no-unistudents-block [${vp.name}]`,
-      await page.evaluate(() => !document.querySelector("#studentPortal,#studentPortalForm,#courseFocus") &&
-        !!document.querySelector('a[href="students.html"]')));
+    check(`REGRESSION my-nepsis-exam-plan-link [${vp.name}]`,
+      await page.evaluate(() => !!document.querySelector('a[href="exams.html"]') &&
+        !document.querySelector('a[href="students.html"]')));
     await page._ctx.close();
   }
   // REGRESSION: Focus sounds must not overlap the Get-in-touch email form.

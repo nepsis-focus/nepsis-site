@@ -40,9 +40,9 @@ try {
   assert.equal(mainItems, 4, "the home panel should contain exactly four primary destinations");
   await closeHomePanel(page);
   await openSideMenu(page);
-  const studentLink = page.locator('.more-card[href$="students.html"]');
-  assert.equal(await studentLink.count(), 1, "Student Portal should have a dedicated navigation destination");
-  assert.match(await studentLink.getAttribute("href"), /students\.html$/, "Student navigation should open the separate Students page");
+  const studentLink = page.locator('.more-card[href$="exams.html"]');
+  assert.equal(await studentLink.count(), 1, "Exam plan should have a dedicated navigation destination");
+  assert.match(await studentLink.getAttribute("href"), /exams\.html$/, "Exam navigation should open the Exam plan page");
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }).catch(async () => { await page.locator("#flowReadyYes").click(); await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }); });
   // One timer design (Αλέξανδρος 2026-12-16): no preset picker/cards for
