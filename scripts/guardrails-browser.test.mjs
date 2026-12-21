@@ -859,6 +859,78 @@ for (const vp of VIEWPORTS) {
       }));
     await page._ctx.close();
   }
+  // Article measurement (2026-12-21): signup + CTA -> timer attribution,
+  // UTM whitelist, consent gate. Brevo submit is mocked; nothing real is sent.
+  {
+    const page = await newPage(vp, "el");
+    await page.addInitScript(() => {
+      window.__nepsisEvents = [];
+      // Mock Brevo in-page: a routed cross-origin response without CORS
+      // headers is blocked by the browser before the form can read it.
+      const realFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => {
+        const url = typeof input === "string" ? input : input.url;
+        if (url.includes(".sibforms.com/")) {
+          return Promise.resolve(new Response(JSON.stringify({ success: true }),
+            { status: 200, headers: { "Content-Type": "application/json" } }));
+        }
+        return realFetch(input, init);
+      };
+      window.addEventListener("nepsis:analytics", e => window.__nepsisEvents.push(e.detail));
+      // newPage() forces consent=denied on every navigation; this later init
+      // script restores granted once the test opts in via sessionStorage.
+      try {
+        if (sessionStorage.getItem("nepsis-test-granted") === "1") {
+          localStorage.setItem("nepsis-analytics-consent-v1", "granted");
+        }
+      } catch (e) {}
+    });
+    await page.route("**/*.sibforms.com/**", route => route.fulfill({
+      status: 200, contentType: "application/json",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: JSON.stringify({ success: true })
+    }));
+    await goto(page, "tips/sound-not-sight.html");
+    await page.evaluate(() => document.querySelector(".tip-action a").click());
+    await page.waitForTimeout(650);
+    check(`[${vp.name}] article-cta-no-attribution-without-consent`,
+      await page.evaluate(() => !sessionStorage.getItem("nepsis-article-source-v1")));
+    await page.evaluate(() => {
+      sessionStorage.setItem("nepsis-test-granted", "1");
+      localStorage.setItem("nepsis-analytics-consent-v1", "granted");
+    });
+    await goto(page, "tips/sound-not-sight.html?utm_source=brevo&utm_medium=email&utm_campaign=newsletter-2026-12-23&utm_term=drop-me");
+    await page.locator("[data-newsletter-form]").scrollIntoViewIfNeeded();
+    await page.fill('[data-newsletter-form] input[name="EMAIL"]', "nepsis.corp@gmail.com");
+    await page.click('[data-newsletter-form] button[type="submit"]');
+    await page.waitForFunction(() =>
+      window.__nepsisEvents.some(e => e.name === "newsletter_signup_submitted"),
+      null, { timeout: 5000 }).catch(() => {});
+    const signup = await page.evaluate(() =>
+      window.__nepsisEvents.find(e => e.name === "newsletter_signup_submitted"));
+    check(`[${vp.name}] newsletter-signup-event-slug-utm-no-pii`,
+      !!signup && signup.properties.section === "sound-not-sight" &&
+      signup.properties.utm_source === "brevo" && signup.properties.utm_medium === "email" &&
+      signup.properties.utm_campaign === "newsletter-2026-12-23" &&
+      !("utm_term" in signup.properties) && !JSON.stringify(signup).includes("@"),
+      JSON.stringify(signup));
+    await page.evaluate(() => document.querySelector(".tip-action a").click());
+    await page.waitForTimeout(900);
+    const flow = await page.evaluate(() => {
+      window.nepsisAnalytics.track("timer_started", { stage: 25, duration: 25 });
+      window.nepsisAnalytics.track("timer_started", { stage: 25, duration: 25 });
+      return window.__nepsisEvents.filter(e =>
+        e.name === "article_cta_clicked" || e.name === "timer_started");
+    });
+    check(`[${vp.name}] article-cta-and-timer-attribution-once`,
+      flow.length === 3 && flow[0].name === "article_cta_clicked" &&
+      flow[0].properties.section === "sound-not-sight" &&
+      flow[1].properties.item_id === "sound-not-sight" &&
+      flow[1].properties.utm_campaign === "newsletter-2026-12-23" &&
+      !flow[2].properties.item_id,
+      JSON.stringify(flow));
+    await page._ctx.close();
+  }
   // Break games (Αλέξανδρος 2026-12-15: «τα παιχνίδια γιατί δεν παίζουν;»
   // on phone AND desktop). The islands shell re-renders <main> from
   // serialized markup; if break.js is not re-run afterwards the ten cards
@@ -1477,7 +1549,12 @@ for (const vp of VIEWPORTS) {
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);
-  for (const f of failures) console.error(" ✗ " + f);
+  for (const f of failures) {
+    console.error(" ✗ " + f);
+    /* GitHub annotation: failing check visible in the checks UI even
+       when workflow logs are not accessible. */
+    if (process.env.GITHUB_ACTIONS) console.log(`::error title=Guardrails::${f.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")}`);
+  }
   process.exit(1);
 }
 console.log("GUARDRAILS GREEN: all pages mobile+desktop, menu/language/sounds/telegram-bots/voice/account interactions OK.");

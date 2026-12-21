@@ -92,6 +92,13 @@
         form.reset();
         syncLanguage();
         showStatus("success", copy[lang].success);
+        // Measurement only: article/page slug, never the email address.
+        // Consent gating lives in analytics.js (no consent = nothing sent).
+        try {
+          const section = (window.location.pathname.split("/").filter(Boolean).pop() || "index")
+            .replace(/\.html?$/i, "").replace(/[^a-z0-9_-]/gi, "").toLowerCase() || "index";
+          window.nepsisAnalytics?.track("newsletter_signup_submitted", { section });
+        } catch (_) {}
       } catch (_) {
         input.setAttribute("aria-invalid", "true");
         showStatus("error", copy[lang].error);

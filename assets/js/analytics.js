@@ -1,7 +1,7 @@
 (() => {
   const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
-  const EVENTS = new Set(["page_view","stage_selected","timer_started","timer_paused","timer_resumed","session_completed","quiz_started","quiz_completed","calendar_opened","login_started","library_searched","library_saved","whop_upsell_clicked"]);
-  const ALLOWED_PROPERTIES = new Set(["stage","duration","result","section","item_id"]);
+  const EVENTS = new Set(["page_view","stage_selected","timer_started","timer_paused","timer_resumed","session_completed","quiz_started","quiz_completed","calendar_opened","login_started","library_searched","library_saved","whop_upsell_clicked","newsletter_signup_submitted","article_cta_clicked"]);
+  const ALLOWED_PROPERTIES = new Set(["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign"]);
   const CONSENT_KEY = "nepsis-analytics-consent-v1";
   const POSTHOG_PROJECT_TOKEN = "phc_wSd6sLNCj3UjGVo82Ti8rWCdt4CS7T755jm3TKus7VKt"; // Add the public phc_ project token for the staging project. Never use a personal API key.
   const POSTHOG_API_HOST = "https://eu.i.posthog.com";
@@ -40,6 +40,39 @@
       else if(typeof value==="string"&&value.length<=80&&/^[a-zA-Z0-9_.-]+$/.test(value)) safe[key]=value;
     }
     return safe;
+  }
+  const UTM_KEYS = ["utm_source","utm_medium","utm_campaign"];
+  const UTM_STORAGE_KEY = "nepsis-utm-v1";
+  const ARTICLE_SOURCE_KEY = "nepsis-article-source-v1";
+  function currentUtm() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = {};
+    for (const key of UTM_KEYS) { const v = params.get(key); if (v) raw[key] = v; }
+    return safeProperties(raw);
+  }
+  function storedUtm() {
+    try { return safeProperties(JSON.parse(sessionStorage.getItem(UTM_STORAGE_KEY) || "{}")); }
+    catch (_) { return {}; }
+  }
+  function utmProperties() { return { ...storedUtm(), ...currentUtm() }; }
+  function rememberUtm() {
+    const utm = currentUtm();
+    if (!Object.keys(utm).length) return;
+    try { sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(utm)); } catch (_) {}
+  }
+  function articleSource() {
+    try {
+      const data = JSON.parse(sessionStorage.getItem(ARTICLE_SOURCE_KEY) || "null");
+      if (data && typeof data.slug === "string" && /^[a-z0-9-]{1,80}$/.test(data.slug)) return data;
+    } catch (_) {}
+    return null;
+  }
+  function flushArticleCta() {
+    const source = articleSource();
+    if (!source || source.ctaFired || readConsent() !== "granted") return;
+    source.ctaFired = true;
+    try { sessionStorage.setItem(ARTICLE_SOURCE_KEY, JSON.stringify(source)); } catch (_) {}
+    window.nepsisAnalytics.track("article_cta_clicked", { section: source.slug, item_id: "timer" });
   }
   function installPostHogStub() {
     if(window.posthog&&window.posthog.__SV) return;
@@ -121,16 +154,20 @@
   }
   function startAnalytics() {
     startSentry();
-    if(readConsent()!=="granted"||posthogStarted||!canLoadPostHog()) return;
-    if(loadPostHog()) {
+    if(readConsent()!=="granted") return;
+    rememberUtm();
+    if(!posthogStarted&&canLoadPostHog()&&loadPostHog()) {
       // Use PostHog's reserved pageview event for Web Analytics, with a sanitized URL.
       // Query strings and fragments are excluded so user-entered task text cannot leak.
+      // Only the three whitelisted UTM props ride along, never the raw query string.
       window.posthog.capture("$pageview", {
         "$current_url": location.origin + location.pathname,
-        "$pathname": location.pathname
+        "$pathname": location.pathname,
+        ...utmProperties()
       });
       window.nepsisAnalytics.track("page_view",{section:pageSection()});
     }
+    flushArticleCta();
   }
 
   window.nepsisAnalytics=Object.freeze({
@@ -140,7 +177,18 @@
     clearIdentity() { return true; },
     track(name,properties={}) {
       if(!EVENTS.has(name)) return false;
-      const safe=safeProperties(properties);
+      // Consent gate: denied/undecided means no event at all, not even local.
+      if(readConsent()!=="granted") return false;
+      // Consent gate: denied/undecided means no event at all, not even local.
+      if(readConsent()!=="granted") return false;
+      const safe={...utmProperties(),...safeProperties(properties)};
+      if(name==="timer_started"&&!safe.item_id) {
+        const source=articleSource();
+        if(source) {
+          safe.item_id=source.slug;
+          try { sessionStorage.removeItem(ARTICLE_SOURCE_KEY); } catch (_) {}
+        }
+      }
       window.dispatchEvent(new CustomEvent("nepsis:analytics",{detail:{name,properties:safe}}));
       if(readConsent()==="granted"&&posthogStarted&&window.posthog&&typeof window.posthog.capture==="function") window.posthog.capture(name,safe);
       return true;
@@ -291,6 +339,13 @@
   document.addEventListener("click",event=>{
     if(event.target.closest("#accBtn, #accountBtn, #googleSignIn, #drawerAccBtn")) window.nepsisAnalytics.track("login_started",{section:pageSection()});
     if(pageSection()==="practice" && event.target.closest('a[href*="#progress"]')) window.nepsisAnalytics.track("calendar_opened",{section:"practice_calendar"});
+    const articleCta=event.target.closest(".tip-action a");
+    if(articleCta&&window.location.pathname.includes("/tips/")&&readConsent()==="granted") {
+      // Attribution only, no PII: remember which article sent this visitor to
+      // the timer. article_cta_clicked fires on the practice page (navigation
+      // would drop it here) and the next timer_started carries the slug.
+      try { sessionStorage.setItem(ARTICLE_SOURCE_KEY, JSON.stringify({slug:pageSection(),ctaFired:false})); } catch (_) {}
+    }
     const whop=event.target.closest("[data-whop-upsell]");
     if(whop) window.nepsisAnalytics.track("whop_upsell_clicked",{section:pageSection(),item_id:whop.getAttribute("data-whop-upsell")||"whop"});
   });
