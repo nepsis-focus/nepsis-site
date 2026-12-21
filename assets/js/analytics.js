@@ -177,6 +177,8 @@
     clearIdentity() { return true; },
     track(name,properties={}) {
       if(!EVENTS.has(name)) return false;
+      // Consent gate: denied/undecided means no event at all, not even local.
+      if(readConsent()!=="granted") return false;
       const safe={...utmProperties(),...safeProperties(properties)};
       if(name==="timer_started"&&!safe.item_id) {
         const source=articleSource();
