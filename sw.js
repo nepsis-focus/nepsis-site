@@ -1,4 +1,4 @@
-/* Nepsis v170: holidays light FAQ
+/* Nepsis v170: holidays light FAQ */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v170';
