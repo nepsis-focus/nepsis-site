@@ -46,7 +46,9 @@ test("every visitor page has a relative trailing-slash stub", async () => {
   const problems = [];
   for (const page of pages) {
     const file = page.split("/").pop();
-    const href = "../" + file;
+    // students.html is a redirect page to the exam plan (UniStudents removed
+    // 2026-12-21): its stub points at exams, canonical is absolute.
+    const href = page === "students.html" ? "../exams.html" : "../" + file;
     const rel = stubPath(page);
     let html = "";
     try {
@@ -56,7 +58,8 @@ test("every visitor page has a relative trailing-slash stub", async () => {
       continue;
     }
     if (!html.includes('content="noindex"')) problems.push(rel + " is missing noindex");
-    if (!html.includes('rel="canonical" href="' + href + '"')) problems.push(rel + " canonical is not " + href);
+    const canonical = page === "students.html" ? "https://nepsis.dev/exams.html" : href;
+    if (!html.includes('rel="canonical" href="' + canonical + '"')) problems.push(rel + " canonical is not " + canonical);
     if (!html.includes('http-equiv="refresh" content="0; url=' + href + '"')) problems.push(rel + " is missing the meta refresh");
     if (!html.includes('location.replace("' + href + '" + location.search + location.hash)')) {
       problems.push(rel + " does not keep the query and hash");

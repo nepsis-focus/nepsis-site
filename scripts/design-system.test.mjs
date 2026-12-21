@@ -48,7 +48,7 @@ assert.ok(!JSON.stringify(pkg).includes("hugeicons"), "HugeIcons still in packag
 for (const file of walk("islands/src", ".jsx")) {
   assert.ok(!read(file).includes("hugeicons"), `${file} still uses HugeIcons`);
 }
-for (const page of ["index.html", "practice.html", "students.html", "card.html", "premium.html"]) {
+for (const page of ["index.html", "practice.html", "exams.html", "card.html", "premium.html"]) {
   const html = read(page);
   assert.ok(html.includes("assets/css/tokens.css"), `${page} does not load tokens.css`);
   assert.ok(!/family=(Literata|Manrope)/.test(html), `${page} loads a second font`);
