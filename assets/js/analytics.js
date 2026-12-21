@@ -179,8 +179,6 @@
       if(!EVENTS.has(name)) return false;
       // Consent gate: denied/undecided means no event at all, not even local.
       if(readConsent()!=="granted") return false;
-      // Consent gate: denied/undecided means no event at all, not even local.
-      if(readConsent()!=="granted") return false;
       const safe={...utmProperties(),...safeProperties(properties)};
       if(name==="timer_started"&&!safe.item_id) {
         const source=articleSource();
@@ -342,9 +340,13 @@
     const articleCta=event.target.closest(".tip-action a");
     if(articleCta&&window.location.pathname.includes("/tips/")&&readConsent()==="granted") {
       // Attribution only, no PII: remember which article sent this visitor to
-      // the timer. article_cta_clicked fires on the practice page (navigation
-      // would drop it here) and the next timer_started carries the slug.
+      // the timer, fire article_cta_clicked now (practice landing may be an
+      // in-page transition with no fresh analytics start), and let the next
+      // timer_started carry the slug. ctaFired stops the practice-page
+      // fallback in startAnalytics() from double-firing.
+      rememberUtm();
       try { sessionStorage.setItem(ARTICLE_SOURCE_KEY, JSON.stringify({slug:pageSection(),ctaFired:false})); } catch (_) {}
+      flushArticleCta();
     }
     const whop=event.target.closest("[data-whop-upsell]");
     if(whop) window.nepsisAnalytics.track("whop_upsell_clicked",{section:pageSection(),item_id:whop.getAttribute("data-whop-upsell")||"whop"});
