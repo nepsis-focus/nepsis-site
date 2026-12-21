@@ -1,0 +1,109 @@
+/* Daily pair 4 (2026-12-21): Break games + Community/Discord.
+   Loaded after brandy-night.css on these two pages only. Fixes the
+   cream-on-cream game stage (white box), emoji icons, dead-end
+   community cards and the missing final Discord CTA. One system:
+   deep brandy surfaces, caramel light, cream text, rounded cards,
+   no square frames or lines around panels. */
+
+/* ---------- Break games ---------- */
+body.wp--break .break-hero{border-radius:36px;padding:36px 40px 34px}
+body.wp--break .break-diff{background:#3D1407;border:0;border-radius:999px;box-shadow:0 14px 30px rgba(43,13,3,.28)}
+body.wp--break .break-diff button{color:#F0C49A;border-radius:999px;min-height:48px}
+body.wp--break .break-diff button:hover{color:#FFF3E2}
+body.wp--break .break-diff button.on{background:linear-gradient(120deg,#FBBA72,#F09A4A);color:#2B0D03;box-shadow:0 8px 20px rgba(202,83,16,.35)}
+body.wp--break .break-card{background:linear-gradient(150deg,#4A1A08,#3D1407);border:0;border-radius:28px;color:#FFF3E2;box-shadow:0 16px 32px rgba(43,13,3,.30)}
+body.wp--break .break-card::after{border-color:rgba(251,186,114,.14)}
+body.wp--break .break-card b{color:#FFF6E9}
+body.wp--break .break-card small{color:#F0C49A}
+body.wp--break .break-num,body.wp--break .break-card:nth-child(3n+2) .break-num,body.wp--break .break-card:nth-child(3n) .break-num{
+  background:linear-gradient(145deg,#FBBA72,#CA5310);color:#2B0D03;border-radius:20px;box-shadow:0 10px 22px rgba(202,83,16,.35)}
+body.wp--break .break-icon svg{width:28px;height:28px;display:block}
+body.wp--break .break-go{background:#FBBA72;color:#2B0D03}
+
+body.wp--break .break-stage{background:linear-gradient(165deg,#4A1A08,#3D1407 70%);border:0;border-radius:36px;color:#FFF3E2;box-shadow:0 24px 48px rgba(43,13,3,.38)}
+body.wp--break .break-stage h2{color:#FFF6E9}
+body.wp--break .break-msg{color:#FFE8CF}
+body.wp--break .break-back{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:rgba(251,186,114,.14);color:#FBBA72;font-weight:900;cursor:pointer}
+body.wp--break .break-back:hover{background:rgba(251,186,114,.24);color:#FFD09A}
+body.wp--break .break-opt,body.wp--break .break-word,body.wp--break .break-cell,body.wp--break .break-pill{
+  background:#571F0A;border:1.5px solid rgba(251,186,114,.28);border-radius:20px;color:#FFF3E2;box-shadow:0 8px 18px rgba(43,13,3,.25)}
+body.wp--break .break-opt:hover,body.wp--break .break-word:hover,body.wp--break .break-cell:hover,body.wp--break .break-pill:hover{background:#6B2A0E;border-color:rgba(251,186,114,.55)}
+body.wp--break .break-pill{border-radius:999px;display:inline-flex;align-items:center;gap:8px;min-height:48px}
+body.wp--break .break-pill svg{width:18px;height:18px;flex:0 0 18px}
+body.wp--break .break-pill--primary{background:linear-gradient(120deg,#FBBA72,#F09A4A);border-color:transparent;color:#2B0D03}
+body.wp--break .break-pill--primary:hover{background:linear-gradient(120deg,#FFD09A,#FBBA72)}
+body.wp--break .break-cell.done{background:#FBBA72;border-color:#FBBA72;color:#2B0D03}
+body.wp--break .break-cell.wrong{background:#8F250C;color:#FFF3E2}
+body.wp--break .break-end-title{color:#FFF6E9}
+body.wp--break .break-stone{background:#571F0A;border:1.5px solid rgba(251,186,114,.28);border-radius:20px;color:#FFF3E2}
+body.wp--break .break-stone.lit{background:#FBBA72;color:#2B0D03;box-shadow:0 12px 26px rgba(251,186,114,.45)}
+body.wp--break .break-board{background:#2B0D03;border:0;border-radius:28px;box-shadow:inset 0 2px 14px rgba(43,13,3,.45),0 16px 34px rgba(43,13,3,.32)}
+body.wp--break .break-bcell{background:#4A1A08;border:1.5px solid rgba(251,186,114,.22);border-radius:16px;color:#FBBA72;box-shadow:none}
+body.wp--break .break-bcell svg{width:62%;height:62%;display:block}
+body.wp--break .break-bcell.has-arch{background:#FBBA72!important;color:#2B0D03;box-shadow:none}
+body.wp--break .break-bcell.is-sun{color:#FBBA72;background:rgba(251,186,114,.20)}
+body.wp--break .break-bcell.is-moon{color:#FFD09A;background:rgba(143,37,12,.55)}
+body.wp--break .break-bcell.is-given{box-shadow:inset 0 0 0 2px rgba(251,186,114,.65)}
+body.wp--break .break-bcell[data-sign-r]::after,body.wp--break .break-bcell[data-sign-b]::before{background:#2B0D03;color:#FBBA72}
+body.wp--break .break-bcell.on-path{background:rgba(251,186,114,.28);border-color:#FBBA72;color:#FFF3E2}
+body.wp--break .break-bcell.path-head{background:#FBBA72;border-color:#FBBA72;color:#2B0D03}
+body.wp--break .break-bcell.conflict{background:#8F250C!important;color:#FFF3E2}
+body.wp--break .break-bcell.hinted{outline:3px solid #FBBA72;outline-offset:-3px}
+body.wp--break .break-word.on{background:#FBBA72;border-color:#FBBA72;color:#2B0D03}
+body.wp--break .break-solved-row{background:rgba(251,186,114,.16);border:1.5px solid rgba(251,186,114,.45);border-radius:20px;color:#FFF3E2}
+body.wp--break .break-chip{background:rgba(251,186,114,.16);border:1.5px solid rgba(251,186,114,.45);color:#FFF3E2;border-radius:999px;box-shadow:none}
+body.wp--break footer a{color:#FBBA72}
+@media(max-width:680px){
+  body.wp--break .break-hero{padding:24px 22px 22px;border-radius:32px}
+  body.wp--break .break-hero h1{font-size:40px;margin:12px 0 10px}
+  body.wp--break .break-hero p{font-size:16px}
+  body.wp--break .break-tree{width:60px;right:10px;opacity:.85}
+  body.wp--break .break-diff{margin:18px auto 14px}
+  body.wp--break .break-stage{border-radius:32px;padding:22px 16px}
+}
+
+/* ---------- Community / Discord ---------- */
+body.wp--community .dc-wrap{max-width:1080px}
+body.wp--community .cm-hero{background:linear-gradient(135deg,#8F250C,#CA5310 130%);border:0;border-radius:36px;box-shadow:0 24px 48px rgba(43,13,3,.35)}
+body.wp--community .cm-hero h1{color:#FFF6E9}
+body.wp--community .cm-hero h1 em{color:#FBBA72!important}
+body.wp--community .cm-hero .cm-lead{color:#FFE8CF!important}
+body.wp--community .wp-eyebrow{color:#FBBA72}
+body.wp--community .dc-join{background:linear-gradient(120deg,#FBBA72,#F09A4A);color:#2B0D03;border-radius:999px;min-height:54px;box-shadow:0 12px 26px rgba(43,13,3,.30)}
+body.wp--community .dc-join:hover{background:linear-gradient(120deg,#FFD09A,#FBBA72)}
+body.wp--community .dc-note{color:#FFE8CF}
+body.wp--community .dc-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+body.wp--community .dc-card{display:block;background:linear-gradient(150deg,#4A1A08,#3D1407);border:0;border-radius:28px;color:#FFF3E2;text-decoration:none;box-shadow:0 16px 32px rgba(43,13,3,.30);transition:transform .18s ease,box-shadow .18s ease}
+body.wp--community .dc-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px rgba(43,13,3,.38)}
+body.wp--community .dc-card:focus-visible{outline:3px solid #FBBA72;outline-offset:3px}
+body.wp--community .dc-card h2{color:#FFF6E9}
+body.wp--community .dc-card p{color:#FFE8CF}
+body.wp--community .dc-tag{background:rgba(251,186,114,.18);color:#FBBA72;border-radius:999px}
+body.wp--community .dc-card__go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:900;color:#FBBA72}
+body.wp--community .dc-steps{background:linear-gradient(150deg,#4A1A08,#3D1407);border:0;border-radius:32px;color:#FFF3E2;box-shadow:0 16px 32px rgba(43,13,3,.30)}
+body.wp--community .dc-steps h2{color:#FFF6E9}
+body.wp--community .dc-steps ol{color:#FFE8CF}
+body.wp--community .dc-final{margin-top:22px;text-align:center;background:linear-gradient(135deg,#8F250C,#CA5310 130%);border-radius:36px;padding:34px 24px 30px;box-shadow:0 24px 48px rgba(43,13,3,.35)}
+body.wp--community .dc-final h2{color:#FFF6E9;font-size:clamp(26px,4vw,36px);margin:0 0 8px}
+body.wp--community .dc-final p{color:#FFE8CF;margin:0 auto;max-width:46ch;font-weight:600}
+body.wp--community .dc-final .dc-join{margin-top:20px}
+@media(max-width:860px){body.wp--community .dc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  body.wp--community .dc-grid{grid-template-columns:1fr}
+  body.wp--community .cm-hero{border-radius:32px}
+  body.wp--community .dc-final{border-radius:32px;padding:28px 18px 24px}
+  body.wp--community .dc-final .dc-join{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  body.wp--community .dc-card{transition:none}
+  body.wp--community .dc-card:hover{transform:none}
+}
+
+/* Contrast/palette fixes from screenshot review 2026-12-21 */
+html body.wp--break main .break-diff button.on{color:#2B0D03!important}
+html body.wp--break main .break-pill--primary,html body.wp--break main .break-pill--primary span{color:#2B0D03!important}
+html body.wp--community main a.dc-join,html body.wp--community main .dc-final a.dc-join span,html body.wp--community main .cm-hero a.dc-join span{color:#2B0D03!important}
+html body.wp--community main header.cm-hero.wp-head{background:linear-gradient(135deg,#8F250C,#CA5310 130%)!important;border:0!important}
+html body.wp--community main header.cm-hero.wp-head::before{background:radial-gradient(circle,rgba(251,186,114,.38),rgba(251,186,114,0) 68%)!important}
+body.wp--break .break-tree{opacity:.9}
+@media(max-width:680px){body.wp--break .break-tree{display:none}}
