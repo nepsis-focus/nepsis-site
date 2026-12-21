@@ -859,6 +859,53 @@ for (const vp of VIEWPORTS) {
       }));
     await page._ctx.close();
   }
+  // Article measurement (2026-12-21): signup + CTA -> timer attribution,
+  // UTM whitelist, consent gate. Brevo submit is mocked; nothing real is sent.
+  {
+    const page = await newPage(vp, "el");
+    await page.addInitScript(() => {
+      window.__nepsisEvents = [];
+      window.addEventListener("nepsis:analytics", e => window.__nepsisEvents.push(e.detail));
+    });
+    await page.route("**/*.sibforms.com/**", route => route.fulfill({
+      status: 200, contentType: "application/json", body: JSON.stringify({ success: true })
+    }));
+    await goto(page, "tips/sound-not-sight.html");
+    await page.evaluate(() => document.querySelector(".tip-action a").click());
+    await page.waitForTimeout(650);
+    check(`[${vp.name}] article-cta-no-attribution-without-consent`,
+      await page.evaluate(() => !sessionStorage.getItem("nepsis-article-source-v1")));
+    await page.evaluate(() => localStorage.setItem("nepsis-analytics-consent-v1", "granted"));
+    await goto(page, "tips/sound-not-sight.html?utm_source=brevo&utm_medium=email&utm_campaign=newsletter-2026-12-23&utm_term=drop-me");
+    await page.locator("[data-newsletter-form]").scrollIntoViewIfNeeded();
+    await page.fill('[data-newsletter-form] input[name="EMAIL"]', "nepsis.corp@gmail.com");
+    await page.click('[data-newsletter-form] button[type="submit"]');
+    await page.waitForTimeout(450);
+    const signup = await page.evaluate(() =>
+      window.__nepsisEvents.find(e => e.name === "newsletter_signup_submitted"));
+    check(`[${vp.name}] newsletter-signup-event-slug-utm-no-pii`,
+      !!signup && signup.properties.section === "sound-not-sight" &&
+      signup.properties.utm_source === "brevo" && signup.properties.utm_medium === "email" &&
+      signup.properties.utm_campaign === "newsletter-2026-12-23" &&
+      !("utm_term" in signup.properties) && !JSON.stringify(signup).includes("@"),
+      JSON.stringify(signup));
+    await page.evaluate(() => document.querySelector(".tip-action a").click());
+    await page.waitForTimeout(900);
+    const flow = await page.evaluate(() => {
+      window.nepsisAnalytics.track("timer_started", { stage: 25, duration: 25 });
+      window.nepsisAnalytics.track("timer_started", { stage: 25, duration: 25 });
+      return window.__nepsisEvents.filter(e =>
+        e.name === "article_cta_clicked" || e.name === "timer_started");
+    });
+    check(`[${vp.name}] article-cta-and-timer-attribution-once`,
+      flow.length === 3 && flow[0].name === "article_cta_clicked" &&
+      flow[0].properties.section === "sound-not-sight" &&
+      flow[1].properties.item_id === "sound-not-sight" &&
+      flow[1].properties.utm_campaign === "newsletter-2026-12-23" &&
+      !flow[2].properties.item_id,
+      JSON.stringify(flow));
+    await page._ctx.close();
+  }
   // Break games (Αλέξανδρος 2026-12-15: «τα παιχνίδια γιατί δεν παίζουν;»
   // on phone AND desktop). The islands shell re-renders <main> from
   // serialized markup; if break.js is not re-run afterwards the ten cards

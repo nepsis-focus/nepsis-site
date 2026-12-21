@@ -71,3 +71,19 @@ test("PostHog Web Analytics receives sanitized pageviews", async () => {
   assert.match(text, /location\.origin \+ location\.pathname/);
   assert.doesNotMatch(text, /\$current_url[^\n]*location\.href/);
 });
+
+test("article signup/timer measurement events are allowlisted without PII", async () => {
+  const analytics = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
+  assert.match(analytics, /"newsletter_signup_submitted"/);
+  assert.match(analytics, /"article_cta_clicked"/);
+  // Only the three UTM props are whitelisted; raw query strings never ride along.
+  assert.match(analytics, /const UTM_KEYS = \["utm_source","utm_medium","utm_campaign"\];/);
+  assert.doesNotMatch(analytics, /utm_term|utm_content/);
+  assert.doesNotMatch(analytics, /location\.search[^\n]*capture/);
+  // Article attribution is stored only after consent, slug only.
+  assert.match(analytics, /articleCta&&window\.location\.pathname\.includes\("\/tips\/"\)&&readConsent\(\)==="granted"/);
+  assert.match(analytics, /if\(name==="timer_started"&&!safe\.item_id\)/);
+  const form = await readFile(join(repoRoot, "assets/js/newsletter-form.js"), "utf8");
+  assert.match(form, /track\("newsletter_signup_submitted", \{ section \}\)/);
+  assert.doesNotMatch(form, /track\([^)]*email/i);
+});
