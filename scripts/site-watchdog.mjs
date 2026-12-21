@@ -67,12 +67,12 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
       { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }],
     ["CANONICAL RED — old hosts must redirect to nepsis.dev.", "./canonical-redirect.test.mjs", {}]
   ];
-  /* Concurrency cap 4 (2026-12-21): 7 parallel Chromium gates thrash the
-     2-core CI runner and browser-smoke hit its 10-minute timeout
-     (cancelled on PR #367). Same gates, same red-blocks-merge. */
+  /* All gates parallel (2026-12-21): cap 4 was slower overall and
+     browser-smoke still hit its 10-minute timeout on PR #367;
+     routes below now run viewports in parallel too. */
   const results = new Array(gates.length);
   let nextGate = 0;
-  await Promise.all(Array.from({ length: 4 }, async () => {
+  await Promise.all(Array.from({ length: 7 }, async () => {
     while (nextGate < gates.length) {
       const i = nextGate++;
       results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
@@ -154,7 +154,7 @@ try {
           await page.click("#welcomeSplash");
           await page.waitForTimeout(250);
         }
-        if (route === "/focus-rooms.html") await page.locator(".dc-join").waitFor({ state: "visible", timeout: 8000 });
+        if (route === "/focus-rooms.html") await page.locator(".dc-join").first().waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
 
         if (!response || status >= 400) failures.push(`${viewport.name} ${route}: HTTP ${status ?? "no response"}`);
