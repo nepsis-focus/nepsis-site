@@ -72,6 +72,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     process.stdout.write(results[i].out);
     if (results[i].code !== 0) {
       console.error(gates[i][0]);
+      if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
       process.exit(results[i].code);
     }
   }

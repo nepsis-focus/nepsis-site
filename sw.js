@@ -1,7 +1,7 @@
-/* Nepsis v170: holidays light FAQ */
+/* Nepsis v171: article signup/timer measurement (after v170 holidays light) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v170';
+const CACHE_VERSION = 'nepsis-v171';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
