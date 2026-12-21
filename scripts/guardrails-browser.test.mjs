@@ -865,6 +865,17 @@ for (const vp of VIEWPORTS) {
     const page = await newPage(vp, "el");
     await page.addInitScript(() => {
       window.__nepsisEvents = [];
+      // Mock Brevo in-page: a routed cross-origin response without CORS
+      // headers is blocked by the browser before the form can read it.
+      const realFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => {
+        const url = typeof input === "string" ? input : input.url;
+        if (url.includes(".sibforms.com/")) {
+          return Promise.resolve(new Response(JSON.stringify({ success: true }),
+            { status: 200, headers: { "Content-Type": "application/json" } }));
+        }
+        return realFetch(input, init);
+      };
       window.addEventListener("nepsis:analytics", e => window.__nepsisEvents.push(e.detail));
       // newPage() forces consent=denied on every navigation; this later init
       // script restores granted once the test opts in via sessionStorage.
@@ -875,7 +886,9 @@ for (const vp of VIEWPORTS) {
       } catch (e) {}
     });
     await page.route("**/*.sibforms.com/**", route => route.fulfill({
-      status: 200, contentType: "application/json", body: JSON.stringify({ success: true })
+      status: 200, contentType: "application/json",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: JSON.stringify({ success: true })
     }));
     await goto(page, "tips/sound-not-sight.html");
     await page.evaluate(() => document.querySelector(".tip-action a").click());
@@ -890,7 +903,9 @@ for (const vp of VIEWPORTS) {
     await page.locator("[data-newsletter-form]").scrollIntoViewIfNeeded();
     await page.fill('[data-newsletter-form] input[name="EMAIL"]', "nepsis.corp@gmail.com");
     await page.click('[data-newsletter-form] button[type="submit"]');
-    await page.waitForTimeout(450);
+    await page.waitForFunction(() =>
+      window.__nepsisEvents.some(e => e.name === "newsletter_signup_submitted"),
+      null, { timeout: 5000 }).catch(() => {});
     const signup = await page.evaluate(() =>
       window.__nepsisEvents.find(e => e.name === "newsletter_signup_submitted"));
     check(`[${vp.name}] newsletter-signup-event-slug-utm-no-pii`,
