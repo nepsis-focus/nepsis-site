@@ -596,3 +596,50 @@ html body[class][class][class] main .tray-field{background:rgba(87,31,10,.92) !i
 html body.wp--stages[class][class][class][class] main .stages-flow .flow-dot em{color:#FFE8CF !important;-webkit-text-fill-color:#FFE8CF !important}
 html body.wp--stages main .stages-flow .pill.active{background:#FBBA72 !important;color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
 html body.wp--stages[class][class][class] main .custom-dial svg text{fill:#FFF6E9 !important}
+/* Heavy-audit fix pack v168 (2026-12-20) */
+/* 1. TrueFocus words: clear, never blurred */
+html body .focus-word{filter:none !important;opacity:1 !important}
+html body .focus-frame{opacity:.55}
+/* 2. Bot: bubble never covers content on mobile; smaller icon, room at end */
+@media (max-width:767px){
+  html body.v11>.v11-bot{right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+  html body .v11-bot__bubble,html body .v11-bot__close{display:none !important}
+  html body .v11-bot__btn{width:46px;height:46px}
+  html body main{padding-bottom:84px}
+}
+html body .v11-bot__bubble{min-height:44px;display:inline-flex;align-items:center}
+html body .v11-bot__bubble[hidden]{display:none !important}
+/* 3. Premium mobile: plans one column, price + button on one line */
+@media (max-width:640px){
+  html body.wp--plus .wp-plans{grid-template-columns:minmax(0,1fr) !important}
+  html body.wp--plus .wp-plan__price{font-size:34px;white-space:nowrap}
+  html body.wp--plus .wp-plan__price small{display:inline !important;font-size:16px;margin-left:4px}
+  html body.wp--plus .wp-btn--whop{white-space:nowrap;font-size:16px;padding:14px 18px;min-height:52px}
+}
+/* 4. More/all wp pages: dark brandy scene to the bottom, no cream tail;
+      sticky header never covers title (scroll margin + head offset) */
+html body.wp,html body.wp.v11{
+  background:
+    radial-gradient(1100px 620px at 85% -10%, rgba(202,83,16,.5), transparent 62%),
+    radial-gradient(900px 560px at -15% 30%, rgba(143,37,12,.6), transparent 60%),
+    linear-gradient(180deg,#3A1205 0%,#2B0D03 42%,#200A02 100%) !important;
+}
+html body main :is(h1,h2,h3,section){scroll-margin-top:84px}
+html body .more-card{background:linear-gradient(160deg,rgba(107,42,14,.94),rgba(61,20,7,.97)) !important;color:#FFF3E2 !important}
+html body .more-card small{color:#F0C49A !important;opacity:1}
+/* 5. Faded/clipped first letter + square labels */
+html body main :is(h1,h2){overflow:visible;padding-left:.08em;margin-left:-.08em}
+html body main :is(.vi-entry__eyebrow,.card-eyebrow,.card-label){border-radius:999px !important}
+/* 6. Tap targets >=44px */
+html body footer a,html body .site-footer a{min-height:44px;display:inline-flex;align-items:center;padding-top:6px;padding-bottom:6px}
+html body .logo,html body .v11-wordmark{min-width:44px;min-height:44px;display:inline-flex;align-items:center}
+html body main .read-more{min-height:44px;display:inline-flex;align-items:center;padding:6px 2px}
+html body main a[href^="tel:"]{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 8px}
+html body main .text-btn{min-height:44px;padding:10px 14px}
+html body main label:has(>input[type="checkbox"]){min-height:44px;display:flex;align-items:center;gap:10px}
+html body main input[type="checkbox"]{width:32px;height:32px;flex:none}
+html body main .filter{min-height:44px}
+html body main :is(p,li) a{min-height:44px;display:inline-flex;align-items:center;padding-top:4px;padding-bottom:4px}
+html body main a[href^="tel:"]{padding-top:12px;padding-bottom:12px}
+html body main input[type="checkbox"]{width:32px !important;height:32px !important;min-width:32px}
+html body[class][class] main :is(p,li,div) > a:not(.more-card):not(.wp-btn--whop){min-height:44px !important}
