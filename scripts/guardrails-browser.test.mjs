@@ -1198,6 +1198,24 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Πακέτο A 21/12: Γιορτές ελαφριά (FAQ) ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "faq.html#holidays-light");
+  check(`package-a-holidays-light-visible [${vp.name}]`, await page.locator("#holidays-light").isVisible());
+  check(`package-a-holidays-light-cards [${vp.name}]`, (await page.locator(".hl-card").count()) === 4);
+  check(`package-a-holidays-light-previous-intact [${vp.name}]`, (await page.locator(".gp-card").count()) === 6);
+  const hook = await page.locator(".hl-hook").textContent().catch(() => "");
+  check(`package-a-holidays-light-hook [${vp.name}]`, /Γράψε, διάλεξε λίγα, ξεκουράσου/.test(hook || ""), hook || "no hook");
+  const cta = await page.locator(".hl-cta").boundingBox();
+  check(`package-a-holidays-light-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  check(`package-a-holidays-light-cta-href [${vp.name}]`, (await page.locator(".hl-cta").getAttribute("href")) === "practice.html#stageGrid");
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  check(`package-a-holidays-light-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
+  check(`package-a-holidays-light-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 /* ---------- Focus Zone PC: no camera road, QR/code pairing ---------- */
 {
   const page = await newPage(VIEWPORTS[1], "el");
