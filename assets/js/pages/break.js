@@ -14,7 +14,7 @@
   const EN = document.documentElement.lang === "en";
   const L = (el, en) => (EN ? en : el);
   const DIFF_NAMES = EN ? ["Easy", "Medium", "Hard"] : ["Εύκολο", "Μεσαίο", "Δύσκολο"];
-  let difficulty = 1;
+  let difficulty = 0;
   try {
     const raw = localStorage.getItem("nepsis-break-difficulty");
     const saved = raw === null ? NaN : Number(raw);
@@ -53,7 +53,23 @@
     [L("Τι τα συνδέει;", "What Connects Them?"), L("Μάντεψε την κατηγορία", "Guess the category"), connectsGame]
   ];
 
-  const GAME_ICONS = ["🧠", "🔤", "🎨", "🔢", "🧩", "∩", "☀☾", "🛤", "🗂", "🔗"];
+  const lucide = (paths) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + paths + '</svg>';
+  const GAME_ICONS = [
+    lucide('<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"/><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.465"/><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/>'),
+    lucide('<path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/>'),
+    lucide('<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>'),
+    lucide('<line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/>'),
+    lucide('<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>'),
+    lucide('<path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/>'),
+    lucide('<path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/>'),
+    lucide('<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/>'),
+    lucide('<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'),
+    lucide('<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>')
+  ];
+  const SUN_ICON = lucide('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>');
+  const MOON_ICON = lucide('<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>');
+  const HINT_ICON = lucide('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>');
+  const SHUFFLE_ICON = lucide('<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>');
   games.forEach((game, index) => { game[3] = GAME_ICONS[index]; game[4] = index; });
   // Persistent level per game (device only).
   let levels = {};
@@ -70,12 +86,12 @@
     card.className = "break-card";
     const num = document.createElement("span");
     num.className = "break-num";
-    num.textContent = game[3]; num.classList.add("break-icon");
+    num.innerHTML = game[3]; num.classList.add("break-icon"); num.setAttribute("aria-hidden","true");
     const text = document.createElement("span");
     const name = document.createElement("b");
     name.textContent = game[0];
     const hint = document.createElement("small");
-    hint.textContent = game[1] + " · " + L("Επίπεδο ", "Level ") + levelOf(game);
+    hint.textContent = game[1] + " · " + L("2 λεπτά", "2 minutes");
     text.append(name, hint);
     const go = document.createElement("span");
     go.className = "break-go";
@@ -91,7 +107,7 @@
     currentGame = game;
     home.hidden = true;
     stage.hidden = false;
-    title.textContent = game[0] + " · " + DIFF_NAMES[difficulty] + " · " + L("Επίπεδο ", "Level ") + levelOf(game);
+    title.textContent = game[0] + " · " + DIFF_NAMES[difficulty];
     play.innerHTML = "";
     end.innerHTML = "";
     game[2]();
@@ -116,7 +132,7 @@
     party.setAttribute("aria-hidden", "true");
     for (let i = 0; i < 22; i += 1) {
       const bit = document.createElement("span");
-      bit.textContent = ["∩", "●", "☀", "☾", "✦"][i % 5];
+      bit.textContent = ["∩", "●", "✦"][i % 3];
       bit.style.left = (4 + (i * 37) % 92) + "%";
       bit.style.animationDelay = ((i % 7) * 0.09) + "s";
       party.append(bit);
@@ -246,9 +262,9 @@
 
   function stroopGame() {
     const colors = EN
-      ? [["RED", "#c0392b"], ["GREEN", "#2e7d4f"], ["BLUE", "#2764a5"], ["ORANGE", "#d96c2c"], ["PURPLE", "#7d4fa5"]]
-      : [["ΚΟΚΚΙΝΟ", "#c0392b"], ["ΠΡΑΣΙΝΟ", "#2e7d4f"], ["ΜΠΛΕ", "#2764a5"],
-         ["ΠΟΡΤΟΚΑΛΙ", "#d96c2c"], ["ΜΩΒ", "#7d4fa5"]];
+      ? [["RED", "#ff6b5e"], ["GREEN", "#4ade80"], ["BLUE", "#60a5fa"], ["ORANGE", "#fb923c"], ["PURPLE", "#c084fc"]]
+      : [["ΚΟΚΚΙΝΟ", "#ff6b5e"], ["ΠΡΑΣΙΝΟ", "#4ade80"], ["ΜΠΛΕ", "#60a5fa"],
+         ["ΠΟΡΤΟΚΑΛΙ", "#fb923c"], ["ΜΩΒ", "#c084fc"]];
     const total = [6, 8, 12][difficulty];
     const pool = colors.slice(0, [3, 4, 5][difficulty]);
     let index = 0;
@@ -394,7 +410,7 @@
   /* ---- Five new calm games (Καμάρες, Ήλιος & Φεγγάρι, Μονοπάτι,
      Τέσσερις Ομάδες, Τι τα συνδέει;) ---- */
   const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
-  const REGION_COLORS = ["#f6d9b8", "#cfe0c3", "#f3c6c6", "#c3d4e8", "#e6d3ee", "#f7ecc8", "#c8e6dd", "#f0d0b8"];
+  const REGION_COLORS = ["rgba(251,186,114,.06)","rgba(202,83,16,.45)","rgba(251,186,114,.30)","rgba(187,77,0,.30)","rgba(251,186,114,.16)","rgba(143,37,12,.65)","rgba(240,154,74,.38)","rgba(202,83,16,.22)"];
 
   function boardGrid(n, cls) {
     const grid = document.createElement("div");
@@ -408,7 +424,9 @@
     row.className = "break-tools";
     buttons.forEach(([label, fn]) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "break-pill"; b.textContent = label;
+      b.type = "button"; b.className = "break-pill";
+      const icon = /Υπόδειξη|Hint/.test(label) ? HINT_ICON : /Ανακάτεμα|Shuffle/.test(label) ? SHUFFLE_ICON : "";
+      if (icon) { b.innerHTML = icon; b.append(document.createTextNode(label)); } else b.textContent = label;
       b.addEventListener("click", fn); row.append(b);
     });
     play.append(row);
@@ -481,7 +499,7 @@
       grid.append(cell); cells.push(cell);
     }
     toolRow([
-      [L("💡 Υπόδειξη", "💡 Hint"), () => {
+      [L("Υπόδειξη", "Hint"), () => {
         const missing = cols.map((c, r) => r * n + c).filter((i) => state[i] !== 1);
         if (!missing.length) return;
         const i = missing[Math.floor(Math.random() * missing.length)];
@@ -546,12 +564,12 @@
       signs[a + dir] = sol[a] === sol[b] ? "=" : "×";
     });
     const state = sol.map((v, i) => givens.has(i) ? v : -1);
-    msg.textContent = L("Γέμισε με ☀ και ☾: ίσος αριθμός σε κάθε σειρά και στήλη, ποτέ τρία ίδια στη σειρά. = ίδια, × διαφορετικά.",
-      "Fill with ☀ and ☾: equal numbers in every row and column, never three alike in a row. = same, × different.");
+    msg.textContent = L("Γέμισε με ήλιο και φεγγάρι: ίσος αριθμός σε κάθε σειρά και στήλη, ποτέ τρία ίδια στη σειρά. = ίδια, × διαφορετικά.",
+      "Fill with sun and moon: equal numbers in every row and column, never three alike in a row. = same, × different.");
     const grid = boardGrid(n, "break-board--sunmoon");
     const cells = [];
     function paint(i) {
-      cells[i].textContent = state[i] === 0 ? "☀" : state[i] === 1 ? "☾" : "";
+      cells[i].innerHTML = state[i] === 0 ? SUN_ICON : state[i] === 1 ? MOON_ICON : "";
       cells[i].classList.toggle("is-sun", state[i] === 0);
       cells[i].classList.toggle("is-moon", state[i] === 1);
     }
@@ -597,7 +615,7 @@
       grid.append(cell); cells.push(cell); paint(i);
     }
     toolRow([
-      [L("💡 Υπόδειξη", "💡 Hint"), () => {
+      [L("Υπόδειξη", "Hint"), () => {
         const wrong = state.map((v, i) => (!givens.has(i) && v !== sol[i]) ? i : -1).filter((i) => i >= 0);
         if (!wrong.length) return;
         const i = wrong[Math.floor(Math.random() * wrong.length)];
@@ -687,7 +705,7 @@
     }
     paint();
     toolRow([
-      [L("💡 Υπόδειξη", "💡 Hint"), () => {
+      [L("Υπόδειξη", "Hint"), () => {
         const onSolution = visited.every((cell, k) => path[k] === cell);
         if (!onSolution) {
           msg.textContent = L("Η διαδρομή σου ξέφυγε — γύρνα λίγα βήματα πίσω.", "Your route drifted — undo a few steps.");
@@ -761,7 +779,7 @@
       });
     }
     render();
-    toolRow([[L("🔀 Ανακάτεμα", "🔀 Shuffle"), () => { remaining = shuffle(remaining); render(); }],
+    toolRow([[L("Ανακάτεμα", "Shuffle"), () => { remaining = shuffle(remaining); render(); }],
     [L("Έλεγχος ομάδας", "Check group"), () => {
       if (selected.size !== 4) {
         msg.textContent = L("Διάλεξε πρώτα 4 λέξεις.", "Pick 4 words first.");

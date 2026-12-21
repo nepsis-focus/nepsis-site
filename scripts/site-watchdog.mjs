@@ -62,14 +62,25 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["CONTRAST RED — letters must be visible before anything else.", "./contrast-practice-reset.test.mjs", {}],
     ["COACH/LIBRARY/TIMER RED — daily pair 3 gate.", "./coach-library-timer-daily.test.mjs", {}],
     ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
+    ["BREAK/COMMUNITY RED — daily pair 4 gate.", "./break-community-daily.test.mjs", {}],
     ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",
       { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }],
     ["CANONICAL RED — old hosts must redirect to nepsis.dev.", "./canonical-redirect.test.mjs", {}]
   ];
-  const results = await Promise.all(gates.map(([, file, env]) =>
-    runGate(fileURLToPath(new URL(file, import.meta.url)), env)));
+  /* All gates parallel (2026-12-21): cap 4 was slower overall and
+     browser-smoke still hit its 10-minute timeout on PR #367;
+     routes below now run viewports in parallel too. */
+  const results = new Array(gates.length);
+  let nextGate = 0;
+  await Promise.all(Array.from({ length: 7 }, async () => {
+    while (nextGate < gates.length) {
+      const i = nextGate++;
+      results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
+    }
+  }));
   for (let i = 0; i < gates.length; i++) {
     process.stdout.write(results[i].out);
+    if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"}::${gates[i][1]} exit ${results[i].code}`);
     if (results[i].code !== 0) {
       console.error(gates[i][0]);
       if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
@@ -102,7 +113,9 @@ function isCrossOrigin(url) {
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
 try {
-  for (const viewport of viewports) {
+  /* Viewports in parallel (2026-12-21): sequential 63 page loads pushed
+     browser-smoke to its 10-minute CI timeout. Same checks per viewport. */
+  await Promise.all(viewports.map(async (viewport) => {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
       isMobile: viewport.isMobile,
@@ -141,7 +154,7 @@ try {
           await page.click("#welcomeSplash");
           await page.waitForTimeout(250);
         }
-        if (route === "/focus-rooms.html") await page.locator(".dc-join").waitFor({ state: "visible", timeout: 8000 });
+        if (route === "/focus-rooms.html") await page.locator(".dc-join").first().waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
 
         if (!response || status >= 400) failures.push(`${viewport.name} ${route}: HTTP ${status ?? "no response"}`);
@@ -306,7 +319,7 @@ try {
     }
 
     await context.close();
-  }
+  }));
 } finally {
   await browser.close();
 }
@@ -322,6 +335,7 @@ const report = {
 };
 await writeFile("nepsis-watchdog-report.json", JSON.stringify(report, null, 2), "utf8");
 
+if (process.env.GITHUB_ACTIONS) for (const f of failures) console.log(`::error title=Watchdog route::${f}`);
 console.log("NEPSIS RESPONSIVE HEALTH REPORT");
 console.log(JSON.stringify(report, null, 2));
 
