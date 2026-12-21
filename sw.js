@@ -1,7 +1,7 @@
-/* Nepsis v171: daily break games + community */
+/* Nepsis v172: daily break games + community (after v171 article measurement) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v171';
+const CACHE_VERSION = 'nepsis-v172';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
