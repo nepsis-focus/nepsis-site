@@ -67,8 +67,17 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
       { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }],
     ["CANONICAL RED — old hosts must redirect to nepsis.dev.", "./canonical-redirect.test.mjs", {}]
   ];
-  const results = await Promise.all(gates.map(([, file, env]) =>
-    runGate(fileURLToPath(new URL(file, import.meta.url)), env)));
+  /* Concurrency cap 4 (2026-12-21): 7 parallel Chromium gates thrash the
+     2-core CI runner and browser-smoke hit its 10-minute timeout
+     (cancelled on PR #367). Same gates, same red-blocks-merge. */
+  const results = new Array(gates.length);
+  let nextGate = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (nextGate < gates.length) {
+      const i = nextGate++;
+      results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
+    }
+  }));
   for (let i = 0; i < gates.length; i++) {
     process.stdout.write(results[i].out);
     if (results[i].code !== 0) {
