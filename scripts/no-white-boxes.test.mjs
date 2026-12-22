@@ -53,11 +53,14 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
     const hits = await page.evaluate(lightScan);
     check(`${vp.name} ${p} no white boxes`, hits.length===0, hits.join(" | "));
     const outlines = await page.evaluate(() => {
-      const sel='main :is([class$="-card"],[class*="-card "],[class$="__card"],[class*="__card "],.card,.panel,.info-card,.research-card,.wp-head,.wh-note,.note,[class*="eyebrow"],[class*="kicker"],.section-kicker,.research-label), header :is(.nepsis-lang-select,.home-nav__lang,.language-switch)';
+      // Alexandros 2026-12-22: «πολλά σύνορα/κουτάκια» — NO decorative border
+      // on ANY visible element (the old card/eyebrow-only selector missed
+      // pills, filters, list items, sections: 676 bordered elements).
       const out=[];
-      for(const e of document.querySelectorAll(sel)){
+      for(const e of document.querySelectorAll("main *, header *, footer *")){
+        if(e.closest("svg") || e.classList.contains("nepsis-oauth-spinner")) continue;
         const r=e.getBoundingClientRect(); if(r.width<40||r.height<16) continue;
-        const cs=getComputedStyle(e); if(cs.display==="none"||cs.visibility==="hidden") continue;
+        const cs=getComputedStyle(e); if(cs.display==="none"||cs.visibility==="hidden"||parseFloat(cs.opacity)<0.5) continue;
         const bw=Math.max(...[cs.borderTopWidth,cs.borderRightWidth,cs.borderBottomWidth,cs.borderLeftWidth].map(parseFloat));
         const alpha=parseFloat((cs.borderTopColor.match(/[\d.]+/g)||[])[3]??1);
         if(bw>0&&alpha>0.05) out.push(`${e.tagName.toLowerCase()}.${String(e.className).split(/\s+/).join(".")}`);
@@ -65,6 +68,15 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
       return [...new Set(out)].slice(0,8);
     });
     check(`${vp.name} ${p} no outline frames`, outlines.length===0, outlines.join(" | "));
+    if (p !== "index") {
+      const back = await page.evaluate(() => {
+        const b = document.querySelector("[data-nepsis-back]");
+        if (!b) return null;
+        const r = b.getBoundingClientRect();
+        return { visible: getComputedStyle(b).display !== "none" && r.width >= 44 && r.height >= 44, href: b.getAttribute("href") };
+      });
+      check(`${vp.name} ${p} back arrow visible`, !!back && back.visible, JSON.stringify(back));
+    }
     await page._ctx.close();
   }
   // Timer panel: start a session, panel rounded, no folder line, heading visible

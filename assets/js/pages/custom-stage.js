@@ -222,7 +222,27 @@
       const count = document.createElement("strong"); count.className = "custom-break-count"; count.textContent = formatTime(countdownSeconds); card.appendChild(count);
       const tick = window.setInterval(() => {
         countdownSeconds -= 1; count.textContent = formatTime(Math.max(0, countdownSeconds));
-        if (countdownSeconds <= 0) { window.clearInterval(tick); window.location.href = actionHref; }
+        if (countdownSeconds <= 0) {
+          // Break over: chime/vibrate and WAIT. The next block starts only
+          // from the user's tap (Alexandros 2026-12-22: it restarted alone).
+          window.clearInterval(tick);
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) { const ctx = new Ctx(); if (ctx.state === "suspended") ctx.resume();
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = "sine"; o.frequency.value = 659.25;
+              g.gain.setValueAtTime(0.0001, ctx.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
+              o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.75); }
+          } catch (e) {}
+          heading.textContent = el("Διάλειμμα τέλος.", "Break over.");
+          text.textContent = el("Όταν είσαι έτοιμος, ξεκίνα εσύ το επόμενο μπλοκ. Τίποτα δεν ξεκινά μόνο του.",
+                                 "Start the next block when you are ready. Nothing starts on its own.");
+          const link = panel.querySelector("a.btn-ghost");
+          if (link) { link.className = "btn btn-primary"; link.removeAttribute("target"); if (link.dataset.nextHref) link.href = link.dataset.nextHref; link.textContent = el("Ξεκίνα το επόμενο μπλοκ", "Start the next block"); }
+        }
       }, 1000);
     } else if (extra) {
       // Retention loop (Αλέξανδρος 2026-12-17): immediate reward first,
@@ -254,7 +274,7 @@
     panel.appendChild(card);
     panel.hidden = false;
   }
-  function formatTime(seconds) { return String(Math.floor(seconds / 60)).padStart(2,"0") + ":" + String(seconds % 60).padStart(2,"0"); }
+  function formatTime(seconds) { seconds = Math.max(0, Math.floor(seconds)); const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), ss = seconds % 60; return h > 0 ? h + ":" + String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0") : String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0"); }
   function showBreak(remaining, total, block, rest, savedUntil) {
     const nextFocus = Math.min(block, remaining);
     const next = new URL("practice.html", window.location.href);
@@ -273,7 +293,7 @@
       el("Το διάλειμμα είναι μέρος του πλάνου, όχι διάλειμμα από το πλάνο.","The break is part of the plan, not a break from the plan."),
       next.href, el("Άνοιξε την επαναφορά","Open reset"), secondsLeft);
     const link = $("customSessionOverlay").querySelector("a.btn-ghost");
-    if (link) link.href = reset.href;
+    if (link) { link.dataset.nextHref = next.href; link.href = reset.href; }
   }
   function showReflection(total) {
     const currentUrl = new URL(window.location.href);

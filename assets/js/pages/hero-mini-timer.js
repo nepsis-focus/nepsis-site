@@ -16,14 +16,14 @@
       ready: "Πέντε λεπτά μόνο για σένα.",
       running: "Μείνε σε αυτό που κάνεις.",
       paused: "Η συνεδρία είναι σε παύση.",
-      done: "Μπράβο. Ένα βήμα τη φορά."
+      done: "Τέλος. Μπράβο — τώρα διάλειμμα."
     },
     en: {
       start: "Start", pause: "Pause", resume: "Resume", again: "Start again",
       ready: "Five minutes, just for you.",
       running: "Stay with what you are doing.",
       paused: "Your session is paused.",
-      done: "Well done. One step at a time."
+      done: "Done. Well done — break now."
     }
   };
 
@@ -96,6 +96,7 @@
     state = "complete";
     render();
     chime();
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
   }
   function tick() {
     remaining = Math.max(0, (endsAt - Date.now()) / 1000);

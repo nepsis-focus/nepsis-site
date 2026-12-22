@@ -136,7 +136,7 @@
       '<div class="msg" data-msg aria-live="polite"></div>' +
       '<div class="after" data-after></div>';
     grid.appendChild(card);
-    renderTime(card.querySelector("[data-time]"), String(s.min).padStart(2, "0") + ":00");
+    renderTime(card.querySelector("[data-time]"), fmt(s.min * 60));
 
     const state = {
       min: s.min,
@@ -158,6 +158,7 @@
     timers[s.min] = state;
 
     card.querySelector("[data-start]").addEventListener("click", function () {
+      unlockStageAudio();
       if (state.busy) return;
       if (state.finishedAt) resetStage(state);
       else if (state.running) pause(state);
@@ -350,7 +351,12 @@
   });
 
   function fmt(sec) {
-    return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+    sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), ss = sec % 60;
+    // Hours shown as hours (Alexandros 2026-12-22): 172:26 -> 2:52:26
+    return h > 0
+      ? h + ":" + String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0")
+      : String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
   }
 
   // Smooth rolling (odometer) digits inside the original circular timer.
@@ -358,12 +364,13 @@
   // so there is no jitter. A visually-hidden copy keeps the exact time
   // readable for screen readers and tests.
   function renderTime(el, text) {
+    if (el._odo && el._odo.len !== text.length) { el._odo = null; el.textContent = ""; }
     if (!el._odo) {
       el.textContent = "";
       const sr = document.createElement("span");
       sr.className = "time-sr";
       el.appendChild(sr);
-      el._odo = { sr: sr, strips: [] };
+      el._odo = { sr: sr, strips: [], len: text.length };
       text.split("").forEach(function (ch) {
         if (ch === ":") {
           const colon = document.createElement("span");
@@ -654,12 +661,25 @@
     }
   }
 
-  function playStageChime() {
+  // Unlock audio on the Start tap (user gesture) so the finish chime can
+  // actually play on iPhone an hour later (Alexandros 2026-12-22: timer
+  // ended silently). Creating the context only at finish left it suspended.
+  let stageAudioCtx = null;
+  function unlockStageAudio() {
     try {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
-      const ctx = new Ctx();
+      stageAudioCtx = stageAudioCtx || new Ctx();
+      if (stageAudioCtx.state === "suspended") stageAudioCtx.resume();
+    } catch (e) {}
+  }
+  function playStageChime() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = stageAudioCtx || new Ctx();
+      stageAudioCtx = ctx;
+      if (ctx.state === "suspended") ctx.resume();
       const now = ctx.currentTime;
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.0001, now);
@@ -679,7 +699,7 @@
         osc.start(now + i * 0.06);
         osc.stop(now + 0.75);
       });
-      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 900);
+      /* keep the unlocked context alive for the break-end chime too */
     } catch (e) { /* audio may be blocked until a gesture; completion still shows toast */ }
   }
   function showStageDoneToast(min) {
@@ -708,6 +728,66 @@
       setTimeout(function () { toast.hidden = true; }, 220);
     }, 4500);
   }
+  // Finish screen that STAYS until the user chooses (Alexandros 2026-12-22:
+  // timer ended, no notification/break shown, next hour just restarted).
+  // Break counts down here; when it ends we chime again and wait — a new
+  // session only ever starts from the user's own tap.
+  function showTimerFinish(state) {
+    const isEl = currentLang === "el";
+    const breakMin = state.min >= 45 ? 10 : 5;
+    let overlay = document.getElementById("timerFinishOverlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "timerFinishOverlay";
+      overlay.className = "timer-finish-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-live", "polite");
+      document.body.appendChild(overlay);
+    }
+    let breakTimer = null;
+    const close = () => { clearInterval(breakTimer); overlay.hidden = true; overlay.innerHTML = ""; };
+    const render = (mode, secondsLeft) => {
+      const title = mode === "break" ? (isEl ? "Διάλειμμα." : "Break.")
+        : mode === "ready" ? (isEl ? "Διάλειμμα τέλος." : "Break over.")
+        : (isEl ? "Τέλος. Το έκανες." : "Done. You did it.");
+      const copy = mode === "break" ? (isEl ? "Σήκω, νερό, μακριά από οθόνη. Εμείς μετράμε." : "Stand up, water, away from the screen. We count.")
+        : mode === "ready" ? (isEl ? "Όταν είσαι έτοιμος, ξεκίνα εσύ. Τίποτα δεν ξεκινά μόνο του." : "Start when you are ready. Nothing starts on its own.")
+        : (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά. Τώρα διάλειμμα — είναι μέρος του πλάνου." : "You finished " + state.min + " minutes. Break now — it is part of the plan.");
+      overlay.innerHTML =
+        '<div class="timer-finish-card"><h2>' + title + '</h2><p>' + copy + '</p>' +
+        (mode === "break" ? '<strong class="timer-finish-count" data-break-count>' + fmt(secondsLeft) + '</strong>' : "") +
+        '<div class="timer-finish-actions">' +
+        (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' : "") +
+        (mode === "ready" ? '<button type="button" class="is-main" data-finish-new>' + (isEl ? "Νέα συνεδρία" : "New session") + '</button>' : "") +
+        '<button type="button" class="is-quiet" data-finish-close>' + (mode === "break" ? (isEl ? "Παράλειψη διαλείμματος" : "Skip break") : (isEl ? "Τέλος για τώρα" : "Done for now")) + '</button>' +
+        '</div></div>';
+      overlay.hidden = false;
+      const breakBtn = overlay.querySelector("[data-finish-break]");
+      if (breakBtn) breakBtn.addEventListener("click", () => {
+        unlockStageAudio();
+        let left = breakMin * 60;
+        render("break", left);
+        breakTimer = setInterval(() => {
+          left -= 1;
+          const count = overlay.querySelector("[data-break-count]");
+          if (count) count.textContent = fmt(Math.max(0, left));
+          if (left <= 0) {
+            clearInterval(breakTimer);
+            playStageChime();
+            try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+            render("ready");
+          }
+        }, 1000);
+      });
+      const newBtn = overlay.querySelector("[data-finish-new]");
+      if (newBtn) newBtn.addEventListener("click", () => { close(); resetStage(state); });
+      overlay.querySelector("[data-finish-close]").addEventListener("click", close);
+      const main = overlay.querySelector(".is-main");
+      if (main) main.focus({ preventScroll: true });
+    };
+    render("done");
+  }
   function finishTimer(state) {
     if (pipState === state) pipHoldFinished = true;
     stopTimerLocally(state);
@@ -722,8 +802,12 @@
     saveContinueRecord(state, "");
     window.dispatchEvent(new CustomEvent("nepsis:session-completed", { detail: { minutes: state.min, stage: state.customSession ? "custom" : "standard" } }));
     playStageChime();
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]); } catch (e) {}
     showStageDoneToast(state.min);
     notifyDone(state);
+    // Custom plans get their own break/reflection overlay; standard stages
+    // get the persistent finish+break screen. Never auto-restart.
+    if (!state.customSession) showTimerFinish(state);
     showAfter(state);
     state.el.classList.add("is-complete");
     state.el.querySelector("[data-msg]").textContent = currentLang === "el"
