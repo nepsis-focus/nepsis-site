@@ -140,8 +140,8 @@ try {
     assert.match(await page.locator(".v11-limitpill").innerText(), /50/);
 
     await page.goto(base + "/premium.html", { waitUntil: "domcontentloaded" });
-    assert.match(await page.locator("main").innerText(), /€3,99|€3\.99/);
-    assert.match(await page.locator("main").innerText(), /€29,99|€29\.99/);
+    assert.match(await page.locator("main").innerText(), /€6,99|€6\.99/);
+    assert.match(await page.locator("main").innerText(), /€49,99|€49\.99/);
 
     await page.goto(base + "/contact.html", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#v11ContactForm");
