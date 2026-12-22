@@ -741,3 +741,23 @@ html body.wp main .wp-workbooks__list li{display:grid;grid-template-columns:auto
 html body.wp main .wp-workbooks__num{justify-self:start;width:auto}
 html body.wp main .wb-progress{grid-column:1/-1}
 @media(max-width:760px){html body.wp main .wp-workbooks__list{grid-template-columns:1fr}}
+
+/* Schoger trial (home only): one dominant action. The free note and the
+   three stickers under the CTA were button-looking pills competing with
+   it; they become quiet text grouped tight under the CTA. */
+html body.home-page .wh-note{margin-top:14px !important}
+html body.home-page .wh-note > span{
+  background:transparent !important;background-image:none !important;
+  border:0 !important;box-shadow:none !important;padding:0 !important;
+  color:#F0C49A !important;font-size:.92rem;font-weight:700;
+}
+html body.home-page .v11-stickers{margin-top:10px !important;gap:6px 18px !important}
+html body.home-page .v11-sticker{
+  background:transparent !important;background-color:transparent !important;
+  border:0 !important;box-shadow:none !important;transform:none !important;
+  padding:0 !important;color:rgba(255,232,207,.74) !important;
+  font-size:13px;font-weight:700;
+}
+html body.home-page .v11-sticker + .v11-sticker::before{
+  content:"·";margin-right:18px;color:rgba(251,186,114,.65);
+}
