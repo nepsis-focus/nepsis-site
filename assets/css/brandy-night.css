@@ -862,7 +862,7 @@ html body.practice-page.wp--stages main #stages .head p{color:#FFE8CF !important
 html body.practice-page.wp--stages main #customStage{border:0 !important;outline:none !important}
 html body.practice-page.wp--stages main #customStage .flow-main-btn{
   min-height:58px !important;width:100%;max-width:420px;
-  background:linear-gradient(135deg,#FBBA72,#CA5310) !important;color:#2B0D03 !important;
+  background:linear-gradient(135deg,#FBBA72,#E08A3C) !important;color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important;
   font-weight:900 !important;box-shadow:0 16px 34px -14px rgba(202,83,16,.75) !important;border:0 !important}
 html body.practice-page.wp--stages main #customStage .flow-ghost-btn,
 html body.practice-page.wp--stages main #customStage .flow-back{
