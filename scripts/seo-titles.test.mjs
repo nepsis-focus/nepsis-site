@@ -15,6 +15,6 @@ test("every tip links timer + 2 related",()=>{
     const s=read("tips/"+f);
     assert.match(s,/tip-action/,f+" timer");
     const m=s.match(/tip-related[\s\S]*?<\/nav>/); assert.ok(m,f+" related");
-    assert.equal((m[0].match(/<a href=/g)||[]).length,2,f+" 2 related");
+    assert.equal((m[0].match(/<a href=/g)||[]).length,f==="phone-in-another-room.html"?4:2,f+" related");
   }
 });

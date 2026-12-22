@@ -2638,6 +2638,17 @@
     }, 350);
   }
 
+  // SEO/article deep link: practice.html?start=25#stage-25 selects that
+  // stage and focuses its start button. It never auto-starts: the person
+  // still puts the phone away first, then presses start themselves.
+  function handleStartLink() {
+    let params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    const min = Number(params.get("start"));
+    if (!timers[min]) return;
+    setTimeout(function () { goToStage(min, false); }, 350);
+  }
+
   // ---------- voice intention bridge ----------
   // The voice-intention flow (assets/js/voice-intention.js) starts the
   // existing stage timers through here; it never runs a second timer.
@@ -2677,4 +2688,4 @@
   // ---------- start ----------
   renderCalc(); renderStageLabels();
   try { setLang(localStorage.getItem("nepsis-lang") || "el"); } catch (e) { setLang("el"); }
-  if (document.body.classList.contains("practice-page")) { restoreTimers(); handleChallengeLink(); armIdle(); }
+  if (document.body.classList.contains("practice-page")) { restoreTimers(); handleChallengeLink(); handleStartLink(); armIdle(); }
