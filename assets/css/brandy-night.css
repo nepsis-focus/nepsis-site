@@ -708,3 +708,33 @@ html body .nepsis-consent-close{background:rgba(251,186,114,.18) !important;colo
   html body.wp--info main .daily-hero-cta{width:100%}
   html body.wp--info main .daily-hero-actions span{text-align:center}
 }
+/* Nepsis+ workbooks preview 22/12: status card + progress, no outline frames */
+html body main .plus-status{margin:20px 0;padding:22px;border-radius:24px;background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96));color:#FFF3E2;text-align:left}
+html body main .plus-status h3{font-size:1.25rem;margin:14px 0 6px;color:#FFF3E2}
+html body main .plus-status p{font-size:1rem;line-height:1.55;color:#FFF3E2}
+html body main .plus-status__tabs{display:flex;gap:8px;flex-wrap:wrap}
+html body main .plus-status__tabs button{min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:rgba(251,186,114,.16);color:#FFF3E2;font:inherit;font-weight:700;cursor:pointer;transition:background .18s ease,transform .18s ease}
+html body main .plus-status__tabs button.is-on{background:#FBBA72;color:#4A1C05}
+html body main .plus-status__tabs button:active{transform:scale(.97)}
+html body main .plus-status__cta{min-height:52px;margin-top:14px;display:inline-flex;align-items:center;justify-content:center}
+html body main .plus-status__note{font-size:.88rem;opacity:.85;margin-top:10px}
+html body main .wb-progress{display:flex;align-items:center;gap:10px;margin-top:10px;width:100%}
+html body main .wb-bar{flex:1;height:8px;border-radius:999px;background:rgba(251,186,114,.22);overflow:hidden}
+html body main .wb-bar i{display:block;height:100%;width:0;border-radius:999px;background:#FBBA72;transition:width .28s ease}
+html body main .wb-pct{font-weight:800;min-width:42px;text-align:right}
+html body main .wb-btn{min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:#CA5310;color:#FFF3E2;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+html body main .wb-btn:disabled{background:rgba(251,186,114,.16);color:#F0C49A;cursor:default}
+html body main .wp-workbooks__list li{flex-wrap:wrap}
+html body main .wp-workbooks__list li.is-locked .wp-workbooks__copy{opacity:.75}
+@media(max-width:760px){html body main .plus-status{padding:18px 14px}html body main .plus-status__cta{display:flex;width:100%}html body main .wb-progress{flex-wrap:wrap}html body main .wb-btn{flex:1}}
+@media(prefers-reduced-motion:reduce){html body main .wb-bar i,html body main .plus-status__tabs button{transition:none}}
+html body main .wb-progress{position:relative;z-index:2}
+html body main .wb-btn{position:relative;z-index:3}
+html body main .wp-workbooks__list li{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+html body main .wp-workbooks__num{align-self:flex-start}
+html body main .wb-progress{margin-top:auto;padding-top:8px}
+@media(max-width:760px){html body main .wp-workbooks__list{grid-template-columns:1fr}}
+html body.wp main .wp-workbooks__list li{display:grid;grid-template-columns:auto minmax(0,1fr)}
+html body.wp main .wp-workbooks__num{justify-self:start;width:auto}
+html body.wp main .wb-progress{grid-column:1/-1}
+@media(max-width:760px){html body.wp main .wp-workbooks__list{grid-template-columns:1fr}}

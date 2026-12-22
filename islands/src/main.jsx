@@ -546,6 +546,7 @@ const STATIC_PAGE_SCRIPTS = {
   "library.html": ["assets/js/pages/library-1.js"],
   "my-nepsis.html": ["assets/js/pages/my-nepsis-1.js"],
   "exams.html": ["assets/js/pages/exams-1.js"],
+  "premium.html": ["assets/js/plus-workbooks.js"],
   "reset.html": [
     "assets/js/pages/reset-1.js",
     "assets/js/pages/custom-reset.js",
