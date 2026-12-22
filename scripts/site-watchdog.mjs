@@ -63,6 +63,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["COACH/LIBRARY/TIMER RED — daily pair 3 gate.", "./coach-library-timer-daily.test.mjs", {}],
     ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
     ["BREAK/COMMUNITY RED — daily pair 4 gate.", "./break-community-daily.test.mjs", {}],
+    ["HOW/RESEARCH RED — daily pair 5 gate.", "./how-research-daily.test.mjs", {}],
     ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",
       { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }],
     ["CANONICAL RED — old hosts must redirect to nepsis.dev.", "./canonical-redirect.test.mjs", {}]
