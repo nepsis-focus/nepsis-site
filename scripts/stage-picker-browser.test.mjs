@@ -8,6 +8,17 @@ const browser = await chromium.launch({ headless: true, executablePath: process.
 // opens the panel with exactly 4 paths (2026-12-17): Αρχή / Εξάσκηση /
 // Εγώ / Περισσότερα. Περισσότερα opens more.html, the collector page.
 async function openHomePanel(page) {
+  // v180: sub-pages show the back arrow instead of the Αρχή pill, so the
+  // panel is opened from home like a real user: back arrow, then pill.
+  if (!(await page.locator(".nepsis-home-pill").isVisible().catch(() => false))) {
+    const back = page.locator(".nav-home-back");
+    if (await back.isVisible().catch(() => false)) {
+      await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => {}), back.click()]);
+    }
+    if (!(await page.locator(".nepsis-home-pill").isVisible().catch(() => false))) {
+      await page.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+    }
+  }
   await page.locator(".nepsis-home-pill").click();
   await page.locator(".nepsis-home-panel").waitFor({ state: "visible", timeout: 10000 });
 }
@@ -80,7 +91,7 @@ try {
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#customStage").isVisible(), false, "builder hides while the chosen timer is shown");
   await openHomePanel(page);
-  assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html"]').getAttribute("aria-current"), "page");
+  assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html"]').count(), 1, "panel keeps the practice path");
   await closeHomePanel(page);
 
   // «Εγώ» is a primary panel path now (no old drawer menu items).
@@ -89,7 +100,7 @@ try {
     page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').click()]);
   assert.match(page.url(), /my-nepsis\.html$/);
   await openHomePanel(page);
-  assert.equal(await page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').getAttribute("aria-current"), "page", "progress navigation should become active on the progress page");
+  assert.equal(await page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').count(), 1, "panel keeps the progress path");
   await closeHomePanel(page);
   await page.goto(base + "/practice.html?custom=1&coachStart=45&customTotal=45&customBlock=45&customBreak=5&customRemaining=45#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });

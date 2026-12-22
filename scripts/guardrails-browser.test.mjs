@@ -1078,7 +1078,7 @@ for (const vp of VIEWPORTS) {
   });
   check(`bot-widget-icon [${vp.name}]`,
     bot && bot.href === "https://t.me/nepsis_start_bot" && bot.w >= 44 && bot.h >= 44 &&
-    bot.right >= 0 && bot.right <= 24 && bot.bottom >= 0 && bot.bottom <= 24 && bot.bubbleHidden,
+    bot.right >= 0 && bot.right <= 24 && bot.bottom >= 80 && bot.bottom <= 110 && bot.bubbleHidden, // v180 Steve: bot sits above the bottom pill (96px), not in the corner under it
     JSON.stringify(bot));
   // Bubble appears once after ~3s, then closes itself. Wait for it
   // (install prompt can hide the widget by design on its own timer).
