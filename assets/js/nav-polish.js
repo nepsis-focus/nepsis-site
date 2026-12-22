@@ -16,22 +16,35 @@
     return document.documentElement.lang === "el" ? "el" : "en";
   }
 
-  /* 1. Back-to-home arrow */
+  /* 1. Back arrow (Alexandros 2026-12-22): always visible phone+desktop.
+     Goes back where the user came from; with no same-site history it falls
+     back to Περισσότερα for sub-pages and Αρχή for the main tabs, so nobody
+     has to go Αρχή > Περισσότερα to pick the next thing. */
   var logo = document.querySelector("header .logo");
   if (!isHome && logo && !document.querySelector(".nav-home-back")) {
+    var mainTabs = ["/practice", "/my-nepsis", "/more"];
+    var isMainTab = mainTabs.some(function (p) { return here.endsWith(p); });
+    var fallback = new URL(isMainTab ? "index.html" : "more.html", root);
     var back = document.createElement("a");
     back.className = "nav-home-back";
-    back.href = homeUrl.href;
+    back.href = fallback.href;
+    back.dataset.nepsisBack = "1";
+    back.setAttribute("aria-label", lang() === "en" ? "Back" : "Πίσω");
     back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var label = document.createElement("span");
     label.className = "nav-home-back-label";
-    label.dataset.el = "Αρχική";
-    label.dataset.en = "Home";
-    label.textContent = lang() === "en" ? "Home" : "Αρχική";
+    label.dataset.el = "Πίσω";
+    label.dataset.en = "Back";
+    label.textContent = lang() === "en" ? "Back" : "Πίσω";
     back.appendChild(label);
-    /* Pages that already have their own "back" link in the header keep it;
-       on phones the arrow steps aside there so the header fits on one line. */
-    if (logo.closest("header").querySelector("a.back")) back.classList.add("nav-has-back");
+    back.addEventListener("click", function (event) {
+      var ref = null;
+      try { ref = document.referrer ? new URL(document.referrer) : null; } catch (e) {}
+      if (ref && ref.origin === location.origin && clean(ref.pathname) !== here && history.length > 1) {
+        event.preventDefault();
+        history.back();
+      }
+    });
     var left = document.createElement("div");
     left.className = "nav-left";
     logo.parentNode.insertBefore(left, logo);

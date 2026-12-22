@@ -257,9 +257,19 @@ async function tap(page, sel, name) {
 }
 /* Main menu is exactly 4 paths; Περισσότερα opens more.html. */
 async function openGeneralMenu(page, vp) {
-  await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
-  await page.waitForTimeout(500);
-  await tap(page, ".nepsis-home-panel a[href^='more.html']", `[${vp.name}] tap panel more`);
+  // v179: sub-pages show the back arrow instead of the duplicate home
+  // pill; Περισσότερα is reached from the bottom pill there.
+  const homeVisible = await page.evaluate(() => {
+    const h = document.querySelector(".nepsis-home-pill");
+    return !!h && getComputedStyle(h).display !== "none" && h.getBoundingClientRect().width > 0;
+  });
+  if (homeVisible) {
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
+    await page.waitForTimeout(500);
+    await tap(page, ".nepsis-home-panel a[href^='more.html']", `[${vp.name}] tap panel more`);
+  } else {
+    await tap(page, ".nav-home-back", `[${vp.name}] tap back arrow to more`);
+  }
   await page.waitForURL(/more\.html/, { timeout: 8000 }).catch(() => {});
 }
 for (const vp of VIEWPORTS) {
@@ -387,7 +397,8 @@ for (const vp of VIEWPORTS) {
     await page.waitForTimeout(1400); // across a second change, mid-roll
     const t = await page.evaluate(() => {
       const pill = document.querySelector(".v11-pill");
-      const home = document.querySelector(".nepsis-home-pill");
+      // v179: back arrow replaces the duplicate home pill on sub-pages.
+      const home = document.querySelector(".nav-home-back");
       const time = document.querySelector(".stage.is-running [data-time]");
       const ring = document.querySelector(".stage.is-running .ring");
       const digits = [...document.querySelectorAll(".stage.is-running .odo-digit")].map(d => {
