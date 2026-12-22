@@ -30,7 +30,7 @@ for (const vp of [{name:"mobile",width:390,height:844},{name:"desktop",width:144
     overflow: document.documentElement.scrollWidth - innerWidth,
     ctaH: document.querySelector("[data-plus-cta]")?.getBoundingClientRect().height || 0,
     tabH: Math.min(...[...document.querySelectorAll("[data-plus-state]")].map(b=>b.getBoundingClientRect().height)),
-    prices: document.body.innerText.includes("€3,99") && document.body.innerText.includes("€29,99"),
+    prices: document.body.innerText.includes("€6,99") && document.body.innerText.includes("€49,99"),
     title: document.querySelector("[data-plus-title]")?.textContent || ""
   }));
   check(`${vp.name} status card + 3 states`, r.card && r.tabs===3, JSON.stringify(r));
