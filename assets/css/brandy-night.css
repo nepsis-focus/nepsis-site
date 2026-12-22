@@ -880,7 +880,9 @@ html body.practice-page.wp--stages main .vi-entry-section{margin-top:18px}
 html body.practice-page.wp--stages main .vi-entry__title{font-size:clamp(1.25rem,4.5vw,1.7rem) !important;font-weight:800 !important}
 html body.practice-page.wp--stages main .vi-entry__sub{opacity:.82;font-weight:600}
 html body.practice-page.wp--stages main .vi-entry__cta{background:rgba(251,186,114,.18) !important;color:#FFE8CF !important;box-shadow:none !important}
-/* Hero after the function: explanation, not a second primary */
+/* Hero after the function: explanation, not a second primary.
+   text-fill must match color: generic a.btn sets dark fill on caramel,
+   hero is transparent on dark, cream fill keeps letters visible. */
 html body.practice-page.wp--stages main #globe{margin-top:26px}
 html body.practice-page.wp--stages main #globe .wp-head h1{font-size:clamp(1.8rem,6vw,2.7rem) !important;line-height:1.08 !important}
 html body.practice-page.wp--stages main #globe .wp-sub{opacity:.82;font-weight:600}
