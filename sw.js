@@ -1,7 +1,7 @@
-/* Nepsis v182: Dunford positioning title/meta/English OG (home + premium) */
+/* Nepsis v186: Nepsis+ prices €6.99/month €49.99/year (LAUNCH100 unchanged) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v182';
+const CACHE_VERSION = 'nepsis-v186';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
