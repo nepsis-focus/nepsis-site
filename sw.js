@@ -1,4 +1,4 @@
-/* Nepsis v186: Nepsis+ prices €6.99/month €49.99/year (LAUNCH100 unchanged) */
+/* Nepsis v186: SEO phone-in-another-room one-tap 25 (supersedes #388, rebased on v184) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v186';
