@@ -107,3 +107,5 @@ html body.wp--community main header.cm-hero.wp-head{background:linear-gradient(1
 html body.wp--community main header.cm-hero.wp-head::before{background:radial-gradient(circle,rgba(251,186,114,.38),rgba(251,186,114,0) 68%)!important}
 body.wp--break .break-tree{opacity:.9}
 @media(max-width:680px){body.wp--break .break-tree{display:none}}
+/* No outline frames on break/more cards (Alexandros 2026-12-22) */
+html body[class][class][class][class][class][class][class][class][class][class][class][class] main :is(.break-card,.more-card){border:0 !important}

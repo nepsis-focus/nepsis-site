@@ -45,13 +45,26 @@ const lightScan = () => {
   }
   return [...new Set(out)].slice(0,10);
 };
-const pages = ["index","practice","library","coach","my-nepsis","diary","break","community","faq","contact","exams","focus-zone","card","premium","desktop","reset","more"];
+const pages = ["index","practice","library","coach","my-nepsis","diary","break","community","faq","contact","exams","focus-zone","card","premium","desktop","reset","more","research","about","how"];
 for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}]) {
   for (const p of pages) {
     const page = await newPage(vp);
     await page.goto(`${base}/${p}.html`, {waitUntil:"load"}); await page.waitForTimeout(1300);
     const hits = await page.evaluate(lightScan);
     check(`${vp.name} ${p} no white boxes`, hits.length===0, hits.join(" | "));
+    const outlines = await page.evaluate(() => {
+      const sel='main :is([class$="-card"],[class*="-card "],[class$="__card"],[class*="__card "],.card,.panel,.info-card,.research-card,.wp-head,.wh-note,.note,[class*="eyebrow"],[class*="kicker"],.section-kicker,.research-label), header :is(.nepsis-lang-select,.home-nav__lang,.language-switch)';
+      const out=[];
+      for(const e of document.querySelectorAll(sel)){
+        const r=e.getBoundingClientRect(); if(r.width<40||r.height<16) continue;
+        const cs=getComputedStyle(e); if(cs.display==="none"||cs.visibility==="hidden") continue;
+        const bw=Math.max(...[cs.borderTopWidth,cs.borderRightWidth,cs.borderBottomWidth,cs.borderLeftWidth].map(parseFloat));
+        const alpha=parseFloat((cs.borderTopColor.match(/[\d.]+/g)||[])[3]??1);
+        if(bw>0&&alpha>0.05) out.push(`${e.tagName.toLowerCase()}.${String(e.className).split(/\s+/).join(".")}`);
+      }
+      return [...new Set(out)].slice(0,8);
+    });
+    check(`${vp.name} ${p} no outline frames`, outlines.length===0, outlines.join(" | "));
     await page._ctx.close();
   }
   // Timer panel: start a session, panel rounded, no folder line, heading visible

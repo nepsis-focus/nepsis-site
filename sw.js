@@ -1,7 +1,7 @@
-/* Nepsis v174: SEO titles keyword-first + tip related links (after v173 exam plan) */
+/* Nepsis v175: SEO titles keyword-first + tip related links (after v173 exam plan) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v174';
+const CACHE_VERSION = 'nepsis-v175';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

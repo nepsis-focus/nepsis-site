@@ -646,3 +646,10 @@ html body[class][class] main :is(p,li,div) > a:not(.more-card):not(.wp-btn--whop
 /* SEO titles v174: related links under tip timer */
 html body main .tip-related{margin:14px 0 22px;color:#F0C49A;font-size:1rem;line-height:1.6}
 html body main .tip-related a{color:#FBBA72;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:4px 2px}
+/* No outline frames (Alexandros 2026-12-22, research screenshot):
+   thin caramel lines around eyebrow pills, cards, panels and page heads
+   removed site-wide. Surfaces keep bg/shadow; focus outline stays. */
+html body[class][class][class][class][class][class][class][class][class][class][class][class] main :is([class$="-card"],[class*="-card "],[class$="__card"],[class*="__card "],.card,.panel,.info-card,.research-card,.wp-head,.wh-note,.note,[class*="eyebrow"],[class*="kicker"],.section-kicker,.research-label),
+html body[class][class][class][class][class][class][class][class][class][class][class][class] header :is(.nepsis-lang-select,.home-nav__lang,.language-switch,.nepsis-lang-btn,.lang){
+  border:0 !important;
+}
