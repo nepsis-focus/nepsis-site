@@ -1280,6 +1280,25 @@ for (const vp of VIEWPORTS) {
   await phone._ctx.close();
 }
 
+/* ---------- Hero positioning 2026-12-22: start what you keep putting off ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "index.html");
+  const hero = await page.evaluate(() => {
+    const h = document.querySelector("#heroTitle");
+    const cta = document.querySelector(".wh-btn");
+    return { text: h ? h.textContent.replace(/\s+/g, " ").trim() : "",
+             ctaH: cta ? cta.getBoundingClientRect().height : 0,
+             ov: document.documentElement.scrollWidth - innerWidth };
+  });
+  check(`hero-positioning-title [${vp.name}]`, /Ξεκίνα αυτό που αναβάλλεις/.test(hero.text), hero.text);
+  check(`hero-positioning-sub [${vp.name}]`, /Κινητό κάτω, πρώτο βήμα, 5–60 λεπτά/.test(hero.text), hero.text);
+  check(`hero-positioning-cta-tappable [${vp.name}]`, hero.ctaH >= 44, `${Math.round(hero.ctaH)}px`);
+  check(`hero-positioning-overflow [${vp.name}]`, hero.ov <= 0, `${hero.ov}px`);
+  check(`hero-positioning-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 /* ---------- Brandy night design: more red, less white, same structure ---------- */
 for (const vp of VIEWPORTS) {
   const page = await newPage(vp, "el");
