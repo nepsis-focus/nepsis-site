@@ -163,7 +163,7 @@ for (const vp of VIEWPORTS) {
       // action on phones too (it was display:none <=430px, so the first
       // screen had no way to start).
       const heroCta = await page.evaluate(() => {
-        const a = document.querySelector(".wp-actions .btn-primary");
+        const a = document.querySelector(".wp-actions .btn"); // Steve v184: hero action is a quiet link, timer flow is the one primary
         if (!a) return { visible: false };
         const s = getComputedStyle(a), r = a.getBoundingClientRect();
         return { visible: s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height >= 44, h: Math.round(r.height) };
