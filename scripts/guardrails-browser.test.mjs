@@ -1044,7 +1044,7 @@ for (const vp of VIEWPORTS) {
     check(`responsive-no-overflow [${vp.name}] ${path}`, d.overflow <= 2, `overflow ${d.overflow}px`);
     if (vp.name === "mobile" && d.headerH)
       check(`responsive-header-one-row [mobile] ${path}`, d.headerH <= 72, `header ${d.headerH}px`);
-    const caps = { "practice.html": 7300, "my-nepsis.html": 11200, "library.html": 10200 /* 13 cards open immediately, approved 2026-12-19 */, "premium.html": 6000 };
+    const caps = { "practice.html": 7300, "my-nepsis.html": 11200, "library.html": 10200 /* 13 cards open immediately, approved 2026-12-19 */, "premium.html": 7000 /* 15 workbook cards + status, approved 2026-12-22 */ };
     if (vp.name === "mobile" && caps[path])
       check(`responsive-page-height [mobile] ${path}`, d.h <= caps[path], `height ${d.h}px > ${caps[path]}`);
     await page._ctx.close();
