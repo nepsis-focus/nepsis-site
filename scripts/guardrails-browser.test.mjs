@@ -268,7 +268,7 @@ async function openGeneralMenu(page, vp) {
     await page.waitForTimeout(500);
     await tap(page, ".nepsis-home-panel a[href^='more.html']", `[${vp.name}] tap panel more`);
   } else {
-    await tap(page, ".v11-pill a[href$='more.html']", `[${vp.name}] tap bottom pill more`);
+    await tap(page, ".nav-home-back", `[${vp.name}] tap back arrow to more`);
   }
   await page.waitForURL(/more\.html/, { timeout: 8000 }).catch(() => {});
 }
