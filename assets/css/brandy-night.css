@@ -653,3 +653,14 @@ html body[class][class][class][class][class][class][class][class][class][class][
 html body[class][class][class][class][class][class][class][class][class][class][class][class] header :is(.nepsis-lang-select,.home-nav__lang,.language-switch,.nepsis-lang-btn,.lang){
   border:0 !important;
 }
+
+/* Package A 22/12: recall, not re-reading (exams + FAQ) */
+html body main .rc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0;text-align:left}
+html body main .rc-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96));color:#FFF3E2;overflow:hidden}
+html body main .rc-card h3{font-size:1.05rem;line-height:1.3;text-align:center;color:#FFF3E2}
+html body main .rc-card p{font-size:.96rem;line-height:1.5;text-align:center;color:#FFF3E2}
+html body main .rc-steps{margin:0;padding-left:22px;font-size:.96rem;line-height:1.55;color:#FFF3E2}
+html body main .rc-steps li{margin:6px 0}
+html body main .rc-cta{min-height:52px;padding:14px 30px;font-size:1.02rem;display:inline-flex;align-items:center;justify-content:center}
+html body main .recall-guide{margin:28px 0}
+@media(max-width:760px){html body main .rc-cards{grid-template-columns:1fr}html body main .rc-card{padding:18px 14px}html body main .rc-cta{display:flex;width:100%}}
