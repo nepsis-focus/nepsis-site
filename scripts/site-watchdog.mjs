@@ -66,6 +66,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["HOW/RESEARCH RED — daily pair 5 gate.", "./how-research-daily.test.mjs", {}],
     ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",
       { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }],
+    ["PLUS-WORKBOOKS RED — status card/workbooks gate.", "./plus-workbooks.test.mjs", {}],
     ["CANONICAL RED — old hosts must redirect to nepsis.dev.", "./canonical-redirect.test.mjs", {}],
     ["ARTICLE PLUS RED — quiet Nepsis+ line / Premium tracking gate.", "./article-plus.test.mjs", {}]
   ];
