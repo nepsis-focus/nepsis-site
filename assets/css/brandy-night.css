@@ -886,8 +886,8 @@ html body.practice-page.wp--stages main #globe .wp-head h1{font-size:clamp(1.8re
 html body.practice-page.wp--stages main #globe .wp-sub{opacity:.82;font-weight:600}
 html body.practice-page.wp--stages main #globe .wp-eyebrow{opacity:.72}
 html body.practice-page.wp--stages main #globe .wp-actions .btn{
-  background:transparent !important;color:#8F250C !important;box-shadow:none !important;border:0 !important;
-  font-weight:800 !important;min-height:48px;text-decoration:underline;text-underline-offset:4px}
+  background:#2B0D03 !important;color:#FFE8CF !important;box-shadow:none !important;border:0 !important;
+  font-weight:800 !important;min-height:48px;text-decoration:underline;text-underline-offset:4px;padding:6px 18px;border-radius:999px}
 @media(max-width:640px){
   html body.practice-page.wp--stages main #stages{padding-top:10px !important}
   html body.practice-page.wp--stages main #globe .wp-head__art{display:none !important}
