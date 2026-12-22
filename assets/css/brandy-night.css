@@ -850,3 +850,55 @@ html body .return-banner-actions .is-main{background:linear-gradient(135deg,#FBB
 html body .return-banner-actions .is-quiet{background:rgba(251,186,114,.18);color:#FFE8CF}
 @media(max-width:767px){html body .return-banner{flex-direction:column;align-items:stretch;text-align:center}html body .return-banner-actions{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html body .timer-return-actions button{transition:none}}
+/* Steve Schoger v184 — Practice (Εξάσκηση): function first.
+   Timer/stages are the first block; Daily Card, intention and hero are
+   quiet neighbours after it. One dominant primary (the timer flow),
+   hierarchy by weight/colour before size, spacing before borders.
+   Scoped to practice-page only; no function/price/copy changes. */
+html body.practice-page.wp--stages main #stages{padding-top:18px !important}
+html body.practice-page.wp--stages main #stages .head{margin-bottom:14px !important}
+html body.practice-page.wp--stages main #stages .head .eyebrow{opacity:.72;font-weight:700 !important;letter-spacing:.14em}
+html body.practice-page.wp--stages main #stages .head p{color:#FFE8CF !important;opacity:.82;font-weight:600}
+html body.practice-page.wp--stages main #customStage{border:0 !important;outline:none !important}
+html body.practice-page.wp--stages main #customStage .flow-main-btn{
+  min-height:58px !important;width:100%;max-width:420px;
+  background:linear-gradient(135deg,#FBBA72,#CA5310) !important;color:#2B0D03 !important;
+  font-weight:900 !important;box-shadow:0 16px 34px -14px rgba(202,83,16,.75) !important;border:0 !important}
+html body.practice-page.wp--stages main #customStage .flow-ghost-btn,
+html body.practice-page.wp--stages main #customStage .flow-back{
+  background:transparent !important;color:#FFE8CF !important;opacity:.78;box-shadow:none !important;border:0 !important;font-weight:700 !important}
+/* Daily Card: quiet line after the timer, not a competing card */
+html body.practice-page.wp--stages #dailyCard .daily-card{
+  background:rgba(251,186,114,.10) !important;box-shadow:none !important;border:0 !important;
+  margin:26px auto 6px !important;padding:14px 18px !important}
+html body.practice-page.wp--stages #dailyCard .daily-card__eyebrow{color:#FBBA72 !important;opacity:.8}
+html body.practice-page.wp--stages #dailyCard .daily-card__text{font-weight:700 !important;color:#FFF3E2 !important}
+html body.practice-page.wp--stages #dailyCard .daily-card__btn{
+  background:rgba(251,186,114,.18) !important;color:#FFE8CF !important;min-height:44px;font-weight:800 !important;border:0 !important}
+/* Intention: secondary, quieter title/CTA */
+html body.practice-page.wp--stages main .vi-entry-section{margin-top:18px}
+html body.practice-page.wp--stages main .vi-entry__title{font-size:clamp(1.25rem,4.5vw,1.7rem) !important;font-weight:800 !important}
+html body.practice-page.wp--stages main .vi-entry__sub{opacity:.82;font-weight:600}
+html body.practice-page.wp--stages main .vi-entry__cta{background:rgba(251,186,114,.18) !important;color:#FFE8CF !important;box-shadow:none !important}
+/* Hero after the function: explanation, not a second primary */
+html body.practice-page.wp--stages main #globe{margin-top:26px}
+html body.practice-page.wp--stages main #globe .wp-head h1{font-size:clamp(1.8rem,6vw,2.7rem) !important;line-height:1.08 !important}
+html body.practice-page.wp--stages main #globe .wp-sub{opacity:.82;font-weight:600}
+html body.practice-page.wp--stages main #globe .wp-eyebrow{opacity:.72}
+html body.practice-page.wp--stages main #globe .wp-actions .btn{
+  background:transparent !important;color:#FFE8CF !important;box-shadow:none !important;border:0 !important;
+  font-weight:800 !important;min-height:48px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){
+  html body.practice-page.wp--stages main #stages{padding-top:10px !important}
+  html body.practice-page.wp--stages main #globe .wp-head__art{display:none !important}
+  html body.practice-page.wp--stages main #customStage .flow-main-btn{max-width:none}
+}
+@media(max-width:430px){
+  /* v184: beat the old hero-first phone order (warm-pages order:-2) */
+  html body.practice-page.wp--stages main > #stages{order:-4 !important}
+  html body.practice-page.wp--stages main > #dailyCard{order:-3 !important}
+  html body.practice-page.wp--stages main > .vi-entry-section{order:-2 !important}
+  html body.practice-page.wp--stages main > .hero{order:-1 !important}
+  html body.practice-page.wp--stages main #globe .wp-actions{display:flex !important;flex-wrap:wrap;gap:6px 18px}
+  html body.practice-page.wp--stages main #globe .wp-actions .btn-ghost{display:inline-flex !important;align-items:center;padding:6px 2px}
+}
