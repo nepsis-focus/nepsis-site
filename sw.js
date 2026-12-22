@@ -1,7 +1,7 @@
-/* Nepsis v176: Package A 22/12 recall not re-reading (exams + FAQ) */
+/* Nepsis v180: timer finish/break + back arrow + no borders + Steve fixes */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v179';
+const CACHE_VERSION = 'nepsis-v180';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
