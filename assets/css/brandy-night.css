@@ -664,3 +664,47 @@ html body main .rc-steps li{margin:6px 0}
 html body main .rc-cta{min-height:52px;padding:14px 30px;font-size:1.02rem;display:inline-flex;align-items:center;justify-content:center}
 html body main .recall-guide{margin:28px 0}
 @media(max-width:760px){html body main .rc-cards{grid-template-columns:1fr}html body main .rc-card{padding:18px 14px}html body main .rc-cta{display:flex;width:100%}}
+
+/* Daily pair 5 (2026-12-22): How/About + Research.
+   Content always visible (no reveal/blur trap), one main action on the
+   first screen, Research same width/footer rhythm + final CTA, language
+   menu + stats dialog in palette (no white box, no outline frame). */
+html body.wp--info main :is(section,.info-card,.research-panel,.research-card,.cta,.wp-head),
+html body.wp--info main :is(h1,h2,h3,p,span,em,a){
+  opacity:1 !important;filter:none !important;transform:none !important;animation:none !important;
+}
+html body.wp--info main .daily-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:22px 0 0}
+html body.wp--info[class][class][class][class] main :is(.daily-hero-cta,.daily-final-cta,.cta .btn){
+  display:inline-flex;align-items:center;justify-content:center;min-height:56px;
+  padding:14px 30px;border:0 !important;border-radius:999px;
+  background-color:#CA5310 !important;background-image:linear-gradient(135deg,#CA5310,#BB4D00) !important;
+  color:#FFF6E9 !important;-webkit-text-fill-color:#FFF6E9 !important;
+  font-weight:900;font-size:1.05rem;text-decoration:none;white-space:nowrap;
+  box-shadow:0 18px 36px -16px rgba(202,83,16,.75);
+}
+html body.wp--info main .daily-hero-actions span{color:#F0C49A;font-weight:800;font-size:.95rem}
+html body.wp--info main .daily-final{margin:28px auto 8px;max-width:1130px}
+html body.wp--info .page-wrap{max-width:1130px;margin:0 auto;box-sizing:border-box}
+html body.wp--info .research-grid{max-width:1130px;margin:0 auto}
+html body.wp--info footer.page-footer{flex-wrap:wrap;gap:10px 18px;max-width:1130px;margin:0 auto;box-sizing:border-box}
+html body .nepsis-lang-sheet{
+  background:linear-gradient(160deg,rgba(87,31,10,.98),rgba(43,13,3,.98)) !important;
+  color:#FFF3E2 !important;border:0 !important;border-radius:20px !important;
+  box-shadow:0 24px 48px -20px rgba(20,6,1,.8) !important;width:210px !important;
+}
+html body .nepsis-lang-sheet :is(button,a){color:#FFF3E2 !important;-webkit-text-fill-color:#FFF3E2 !important;background:transparent !important;border:0 !important;white-space:nowrap;min-height:44px}
+html body .nepsis-consent-panel{
+  background:linear-gradient(160deg,rgba(87,31,10,.98),rgba(43,13,3,.98)) !important;
+  color:#FFF3E2 !important;border:0 !important;border-radius:24px !important;
+  box-shadow:0 24px 48px -20px rgba(20,6,1,.8) !important;opacity:1 !important;
+}
+html body .nepsis-consent-panel :is(h2,p){color:#FFF3E2 !important}
+html body .nepsis-consent-panel button{min-height:48px;border:0 !important;border-radius:999px;font-weight:900;cursor:pointer}
+html body .nepsis-consent-actions button.primary{background:linear-gradient(135deg,#CA5310,#BB4D00) !important;color:#FFF6E9 !important}
+html body .nepsis-consent-actions button:not(.primary){background:rgba(251,186,114,.18) !important;color:#FFE8CF !important;-webkit-text-fill-color:#FFE8CF !important}
+html body .nepsis-consent-close{background:rgba(251,186,114,.18) !important;color:#FFE8CF !important}
+@media(max-width:640px){
+  html body.wp--info main .daily-hero-actions{flex-direction:column;align-items:stretch}
+  html body.wp--info main .daily-hero-cta{width:100%}
+  html body.wp--info main .daily-hero-actions span{text-align:center}
+}
