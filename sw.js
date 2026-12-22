@@ -1,7 +1,7 @@
-/* Nepsis v183: Growth completion return loop (supersedes #387, rebased on v182) */
+/* Nepsis v184: Steve Schoger Practice function-first (merge after v180 timer, v181 Schoger home, v182 Dunford, v183 Growth) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v183';
+const CACHE_VERSION = 'nepsis-v184';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
