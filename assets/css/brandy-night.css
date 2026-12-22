@@ -917,15 +917,15 @@ html body main .article-body h3{max-width:68ch;margin:26px 0 8px;font-size:1.15r
 /* v187 Blender hero + icons (preview) */
 html body.home-page .wh-hero__grid{display:grid;gap:28px}
 html body.home-page .blender-hero{margin:0}
-html body.home-page .blender-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+html body.home-page .blender-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:28px;box-shadow:0 24px 60px rgba(143,37,12,.45)}
 html body.home-page .blender-icons{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 html body.home-page .blender-icons a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#FFE8CF;font-weight:800;font-size:.82rem;text-align:center}
 html body.home-page .blender-icons img{width:64px;height:64px;object-fit:contain}
 @media(max-width:760px){
- html body.home-page .wh-eyebrow{white-space:nowrap;font-size:.72rem;letter-spacing:.08em}
+ html body.home-page .wh-eyebrow{white-space:nowrap;font-size:.75rem;letter-spacing:.08em}
  html body.home-page .blender-hero img{aspect-ratio:16/10}
  html body.home-page .blender-icons img{width:48px;height:48px}
- html body.home-page .blender-icons a{font-size:.68rem}
+ html body.home-page .blender-icons a{font-size:.75rem}
 }
 @media(min-width:960px){
  html body.home-page .wh-hero__grid{grid-template-columns:1.05fr .95fr;align-items:center;column-gap:44px}
