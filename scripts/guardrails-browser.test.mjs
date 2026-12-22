@@ -1243,6 +1243,25 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+/* ---------- Πακέτο A 22/12: ανάκληση, όχι ξαναδιάβασμα ---------- */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  await goto(page, "exams.html#recall-guide");
+  check(`package-a-recall-exams-visible [${vp.name}]`, await page.locator("#recall-guide").isVisible());
+  check(`package-a-recall-exams-cards [${vp.name}]`, (await page.locator("#recall-guide .rc-card").count()) === 2);
+  check(`package-a-recall-exams-steps [${vp.name}]`, (await page.locator("#recall-guide .rc-steps li").count()) === 4);
+  const cta = await page.locator("#recall-guide .rc-cta").boundingBox();
+  check(`package-a-recall-exams-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  await goto(page, "faq.html#recall-not-reread");
+  check(`package-a-recall-faq-visible [${vp.name}]`, await page.locator("#recall-not-reread").isVisible());
+  check(`package-a-recall-faq-cards [${vp.name}]`, (await page.locator("#recall-not-reread .rc-card").count()) === 2);
+  check(`package-a-recall-previous-intact [${vp.name}]`, (await page.locator(".hl-card").count()) === 4);
+  const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  check(`package-a-recall-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
+  check(`package-a-recall-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page._ctx.close();
+}
+
 /* ---------- Focus Zone PC: no camera road, QR/code pairing ---------- */
 {
   const page = await newPage(VIEWPORTS[1], "el");
