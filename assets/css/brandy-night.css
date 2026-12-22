@@ -807,7 +807,7 @@ html body .timer-finish-actions button:focus-visible{outline:none !important;box
 html body .stage-custom .top,html body .stage-custom .desc{display:none !important}
 html body #stages .head,html body #stages .head h2{overflow:visible !important}
 html body #stages .head h2{padding-left:6px;margin-left:-2px;line-height:1.15}
-html body #subBtn{background:rgba(251,186,114,.16) !important;color:#FFE8CF !important;box-shadow:none !important}
+html body #subBtn{background:#FBBA72 !important;color:#2B0D03 !important;box-shadow:none !important}
 html body footer{padding-bottom:150px !important}
 html body .v11-bot{bottom:96px !important}
 html body.wp--library .search-more summary{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:rgba(251,186,114,.2);color:#FFF3E2;font-weight:900;cursor:pointer}
