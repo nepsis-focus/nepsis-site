@@ -728,6 +728,84 @@
       setTimeout(function () { toast.hidden = true; }, 220);
     }, 4500);
   }
+
+  // Completion return loop (Growth/Balfour, approved 2026-12-22): after a
+  // finished stage, one gentle opt-in — same time tomorrow, no guilt, no
+  // streak, nothing resets. Reminder is local: a banner here when due and,
+  // if the visitor allowed notifications and Nepsis is open, a notification.
+  // No push backend exists, so we never promise a closed-app push.
+  const RETURN_KEY = "nepsis-return-reminder-v1";
+  function readReturnReminder() {
+    try {
+      const r = JSON.parse(localStorage.getItem(RETURN_KEY) || "null");
+      if (r && Number.isFinite(r.at) && Number.isInteger(r.min) && r.min >= 5 && r.min <= 180) return r;
+    } catch (e) {}
+    return null;
+  }
+  function clearReturnReminder() { try { localStorage.removeItem(RETURN_KEY); } catch (e) {} }
+  function showReturnBanner(rem) {
+    if (!grid || document.getElementById("returnBanner")) return;
+    const isEl = currentLang === "el";
+    const banner = document.createElement("section");
+    banner.id = "returnBanner";
+    banner.className = "return-banner";
+    banner.setAttribute("role", "status");
+    banner.innerHTML = "<div><strong>" + (isEl ? "Ήρθε η ώρα σου." : "Your time is here.") + "</strong><span>" +
+      (isEl ? "Ίδιο πρώτο βήμα, " + rem.min + " λεπτά;" : "Same first step, " + rem.min + " minutes?") + "</span></div>" +
+      '<div class="return-banner-actions"><button type="button" class="is-main" data-return-start>' +
+      (isEl ? "Ξεκίνα " + rem.min + "′" : "Start " + rem.min + " min") + "</button>" +
+      '<button type="button" class="is-quiet" data-return-dismiss>' + (isEl ? "Όχι τώρα" : "Not now") + "</button></div>";
+    grid.parentNode.insertBefore(banner, grid);
+    banner.querySelector("[data-return-dismiss]").addEventListener("click", function () {
+      clearReturnReminder(); banner.remove();
+    });
+    banner.querySelector("[data-return-start]").addEventListener("click", function () {
+      clearReturnReminder();
+      if (window.nepsisAnalytics) window.nepsisAnalytics.track("return_start", { duration: rem.min, stage: rem.min });
+      banner.remove();
+      const card = document.getElementById("stage-" + rem.min);
+      const btn = card && card.querySelector("[data-start]");
+      if (btn) { card.scrollIntoView({ behavior: "smooth", block: "center" }); btn.click(); }
+      else if (grid) grid.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  let returnTimer = null;
+  function scheduleReturnReminder() {
+    clearTimeout(returnTimer);
+    const rem = readReturnReminder();
+    if (!rem) return;
+    const delay = rem.at - Date.now();
+    if (delay <= 0) {
+      if (delay > -12 * 3600 * 1000) showReturnBanner(rem); else clearReturnReminder();
+      return;
+    }
+    returnTimer = setTimeout(function () {
+      const r = readReturnReminder();
+      if (!r) return;
+      showReturnBanner(r);
+      try {
+        if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+          new Notification("Nepsis", { body: currentLang === "el" ? "Ήρθε η ώρα σου. Ίδιο πρώτο βήμα, " + r.min + " λεπτά;" : "Your time is here. Same first step, " + r.min + " minutes?", icon: "assets/brand/nepsis-mark.svg" });
+        }
+      } catch (e) {}
+    }, Math.min(delay, 2147483647));
+  }
+  async function optInReturnReminder(min) {
+    const at = Date.now() + 24 * 3600 * 1000;
+    let result = "in_site";
+    try { localStorage.setItem(RETURN_KEY, JSON.stringify({ at: at, min: min })); } catch (e) {}
+    if ("Notification" in window) {
+      try {
+        const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+        result = perm === "granted" ? "granted" : "denied";
+        if (perm === "granted") { try { localStorage.setItem("nepsis-timer-notify", "1"); } catch (e) {} }
+      } catch (e) { result = "denied"; }
+    }
+    if (window.nepsisAnalytics) window.nepsisAnalytics.track("completion_return_optin", { duration: min, stage: min, result: result });
+    scheduleReturnReminder();
+    return { at: at, result: result };
+  }
+
   // Finish screen that STAYS until the user chooses (Alexandros 2026-12-22:
   // timer ended, no notification/break shown, next hour just restarted).
   // Break counts down here; when it ends we chime again and wait — a new
@@ -750,7 +828,7 @@
     const render = (mode, secondsLeft) => {
       const title = mode === "break" ? (isEl ? "Διάλειμμα." : "Break.")
         : mode === "ready" ? (isEl ? "Διάλειμμα τέλος." : "Break over.")
-        : (isEl ? "Τέλος. Το έκανες." : "Done. You did it.");
+        : (isEl ? "Μπράβο, πρώτο βήμα έγινε." : "Well done — first step done.");
       const copy = mode === "break" ? (isEl ? "Σήκω, νερό, μακριά από οθόνη. Εμείς μετράμε." : "Stand up, water, away from the screen. We count.")
         : mode === "ready" ? (isEl ? "Όταν είσαι έτοιμος, ξεκίνα εσύ. Τίποτα δεν ξεκινά μόνο του." : "Start when you are ready. Nothing starts on its own.")
         : (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά. Τώρα διάλειμμα — είναι μέρος του πλάνου." : "You finished " + state.min + " minutes. Break now — it is part of the plan.");
@@ -761,7 +839,11 @@
         (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' : "") +
         (mode === "ready" ? '<button type="button" class="is-main" data-finish-new>' + (isEl ? "Νέα συνεδρία" : "New session") + '</button>' : "") +
         '<button type="button" class="is-quiet" data-finish-close>' + (mode === "break" ? (isEl ? "Παράλειψη διαλείμματος" : "Skip break") : (isEl ? "Τέλος για τώρα" : "Done for now")) + '</button>' +
-        '</div></div>';
+        '</div>' +
+        (mode === "done" ? '<div class="timer-return" data-return-block><p>' + (isEl ? "Αύριο ίδια ώρα;" : "Same time tomorrow?") + '</p><div class="timer-return-actions">' +
+          '<button type="button" data-return-optin>' + (isEl ? "Ναι, θύμισέ μου" : "Yes, remind me") + '</button>' +
+          '<button type="button" class="is-quiet" data-return-no>' + (isEl ? "Όχι, ευχαριστώ" : "No, thanks") + '</button></div></div>' : "") +
+        '</div>';
       overlay.hidden = false;
       const breakBtn = overlay.querySelector("[data-finish-break]");
       if (breakBtn) breakBtn.addEventListener("click", () => {
@@ -783,6 +865,15 @@
       const newBtn = overlay.querySelector("[data-finish-new]");
       if (newBtn) newBtn.addEventListener("click", () => { close(); resetStage(state); });
       overlay.querySelector("[data-finish-close]").addEventListener("click", close);
+      const returnBlock = overlay.querySelector("[data-return-block]");
+      if (returnBlock) {
+        returnBlock.querySelector("[data-return-no]").addEventListener("click", () => { returnBlock.remove(); });
+        returnBlock.querySelector("[data-return-optin]").addEventListener("click", async () => {
+          const r = await optInReturnReminder(state.min);
+          const time = new Date(r.at).toLocaleTimeString(isEl ? "el-GR" : "en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+          returnBlock.innerHTML = "<p>" + (isEl ? "Έγινε. Αύριο στις " + time + ", χωρίς πίεση." : "Done. Tomorrow at " + time + ", no pressure.") + "</p>";
+        });
+      }
       const main = overlay.querySelector(".is-main");
       if (main) main.focus({ preventScroll: true });
     };
@@ -1374,6 +1465,7 @@
     });
   });
   renderNotifyBtn();
+  scheduleReturnReminder();
 
   function renderStageLabels() {
     renderNotifyBtn();
