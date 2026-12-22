@@ -74,4 +74,24 @@ const security = read("SECURITY.md");
 assert.ok(security.includes("nepsis.corp@gmail.com"), "SECURITY.md contact missing");
 assert.ok(!security.includes("Tell them where to go"), "SECURITY.md still template");
 
+
+// README/SECURITY stay current: canonical domain, no removed features
+// presented as live, private reporting route.
+const readme = read("README.md");
+assert.ok(readme.includes("https://nepsis.dev"), "README canonical domain missing");
+assert.ok(!readme.includes("coach.html`: AI Coach"), "README still presents AI Coach as live");
+assert.ok(readme.includes("SECURITY.md"), "README must link SECURITY.md");
+assert.ok(security.includes("Do **not** open a public GitHub issue"), "SECURITY private reporting missing");
+assert.ok(!security.includes("student API proxy seriously"), "SECURITY scope is stale");
+
+// Workflows: least-privilege permissions declared, never pull_request_target
+// (which would run untrusted PR code with repo secrets).
+import { readdirSync as readdir2 } from "node:fs";
+for (const f of readdir2(new URL("../.github/workflows/", import.meta.url))) {
+  if (!f.endsWith(".yml")) continue;
+  const wf = read(".github/workflows/" + f);
+  assert.ok(!wf.includes("pull_request_target"), `${f}: pull_request_target is forbidden`);
+  assert.ok(wf.includes("permissions:"), `${f}: permissions block missing`);
+}
+
 console.log("security-package: ok");
