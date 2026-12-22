@@ -53,3 +53,5 @@ for (const vp of [{name:"mobile",width:390,height:844},{name:"desktop",width:144
 await browser.close();
 if (failures.length) { console.log("PLUS-WORKBOOKS RED:", failures.join(", ")); process.exit(1); }
 console.log("PLUS-WORKBOOKS GREEN");
+
+// CI rerun 2026-12-22: browser-smoke failure check
