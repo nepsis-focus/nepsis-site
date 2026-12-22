@@ -69,6 +69,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
       { SITE_URL: process.env.SITE_URL || "http://127.0.0.1:4173" }],
     ["PLUS-WORKBOOKS RED — status card/workbooks gate.", "./plus-workbooks.test.mjs", {}],
     ["CANONICAL RED — old hosts must redirect to nepsis.dev.", "./canonical-redirect.test.mjs", {}],
+    ["GROWTH-RETURN RED — completion return loop gate.", "./growth-return-loop.test.mjs", {}],
     ["ARTICLE PLUS RED — quiet Nepsis+ line / Premium tracking gate.", "./article-plus.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
