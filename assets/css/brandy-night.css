@@ -643,3 +643,6 @@ html body main :is(p,li) a{min-height:44px;display:inline-flex;align-items:cente
 html body main a[href^="tel:"]{padding-top:12px;padding-bottom:12px}
 html body main input[type="checkbox"]{width:32px !important;height:32px !important;min-width:32px}
 html body[class][class] main :is(p,li,div) > a:not(.more-card):not(.wp-btn--whop){min-height:44px !important}
+/* SEO titles v174: related links under tip timer */
+html body main .tip-related{margin:14px 0 22px;color:#F0C49A;font-size:1rem;line-height:1.6}
+html body main .tip-related a{color:#FBBA72;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:4px 2px}
