@@ -1,4 +1,4 @@
-/* Nepsis v186: fix Practice hero invisible letters (guardrails red from v185) */
+/* Nepsis v186: fix Practice hero + flow-main-btn contrast (red from v185) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v186';
