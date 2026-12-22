@@ -1,7 +1,7 @@
-/* Nepsis v179: Plus workbooks status card + 15 workbooks preview */
+/* Nepsis v182: Dunford positioning title/meta/English OG (home + premium) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v179';
+const CACHE_VERSION = 'nepsis-v182';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
