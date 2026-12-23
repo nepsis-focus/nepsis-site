@@ -1037,3 +1037,12 @@ html body.home-page .motion-b.is-down .notif-layer{opacity:0;transform:scale(.97
   html body.wp--plus main .info-card{padding:16px}
   html body.wp--plus main .faq-list{gap:6px}
 }
+
+/* Premium mobile height safety: quiet weekly-book choice (v191) */
+@media(max-width:760px){
+  html body.wp--plus .book-vs-plus{margin:16px 0 2px}
+  html body.wp--plus .bvp-panel{padding:16px}
+  html body.wp--plus .bvp-list{gap:6px;margin-bottom:12px}
+  html body.wp--plus .np-h{margin:10px 0 6px}
+  html body.wp--plus .content-section{margin-top:10px}
+}
