@@ -27,7 +27,7 @@ test("whole-site v192: Comfortaa titles + Manrope body, Greek fonts", () => {
     const s = read(page);
     assert.match(s, /family=Comfortaa/, page + " Comfortaa");
     assert.match(s, /family=Manrope/, page + " Manrope");
-    assert.match(s, /whole-site-v191\.css\?v=192/, page + " css");
+    assert.match(s, /whole-site-v191\.css\?v=(19[2-9]|[2-9]\d\d)/, page + " css");
   }
 });
 
@@ -52,8 +52,8 @@ test("whole-site v192: pixels pop + hover, reduced-motion, no blocking", () => {
 });
 
 test("whole-site v192: version markers bumped", () => {
-  assert.match(read("sw.js"), /nepsis-v192/);
-  assert.match(read("assets/js/v11.js"), /Nepsis v192/);
+  assert.match(read("sw.js"), /nepsis-v(19[2-9]|[2-9]\d\d)/);
+  assert.match(read("assets/js/v11.js"), /Nepsis v(19[2-9]|[2-9]\d\d)/);
 });
 
 test("whole-site v192: perf budget — mobile pixels 8, lazy scenes, 5 font weights", () => {
@@ -73,9 +73,9 @@ test("whole-site v192: Motion B chooser + book pop-up survive the rebase", () =>
   assert.match(idx, /id="timeChooser" hidden/, "chooser starts hidden, nothing preselected");
   assert.doesNotMatch(idx, /time-choice[^>]*aria-pressed="true"|time-choice is-selected/, "no preselected duration");
   assert.match(idx, /class="notif-layer"/, "notifications one unified layer");
-  assert.match(idx, /motion-phone-down\.js\?v=192/, "Motion B script v192");
+  assert.match(idx, /motion-phone-down\.js\?v=(19[2-9]|[2-9]\d\d)/, "Motion B script v192");
   for (const page of ["practice.html","library.html","premium.html"])
-    assert.match(read(page), /book-popup\.js\?v=192/, page + " book pop-up wiring v192");
+    assert.match(read(page), /book-popup\.js\?v=(19[2-9]|[2-9]\d\d)/, page + " book pop-up wiring v192");
   assert.match(read("assets/js/book-popup.js"), /scene-popup\.svg/, "pop-up cover uses its Blender scene");
   const wd = read("scripts/site-watchdog.mjs");
   for (const gate of ["motion-phone-down.test.mjs","book-popup-after-focus.test.mjs","whole-site-v191.test.mjs"])

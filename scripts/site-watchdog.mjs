@@ -80,7 +80,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["DUNFORD META RED — positioning title/meta/English OG gate.", "./dunford-meta.test.mjs", {}],
     ["SEO PHONE25 RED — one-tap 25 deep link / FAQ gate.", "./seo-phone25.test.mjs", {}],
     ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}],
-    ["WHOLE-SITE V192 RED — Blender scenes/pixels/fonts/unified hero gate.", "./whole-site-v191.test.mjs", {}]
+    ["WHOLE-SITE V192 RED — Blender scenes/pixels/fonts/unified hero gate.", "./whole-site-v191.test.mjs", {}],
+    ["PACKAGE-A RED — tired studying gate.", "./package-a-tired-studying.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
@@ -113,7 +114,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   /* Gates overlap the route sweep below (2026-12-23): sequential
      gates+routes exceeded the 10-minute CI job timeout. Same gates,
      same red-blocks-merge; checked after routes, before the report. */
-  gatesPromise = runPhase([...heavyIdx, ...lightIdx], 4).then(() => {
+  gatesPromise = runPhase([...heavyIdx, ...lightIdx], 5).then(() => {
     for (let i = 0; i < gates.length; i++) {
       process.stdout.write(results[i].out);
       console.log(`Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"} ${gates[i][1]} exit ${results[i].code}`);
