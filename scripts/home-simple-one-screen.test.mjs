@@ -44,6 +44,14 @@ async function run(vp, lang){
   await page.locator(".np-menu-toggle").first().click(); await page.waitForTimeout(600);
   const menu = await page.evaluate(() => { const el=document.querySelector(".np-side.open"); if(!el) return null; const cs=getComputedStyle(el); const lab=el.querySelector(".wc-label"); const tile=el.querySelector(".wc-tile"); return {bg:cs.backgroundImage+" "+cs.backgroundColor, opacity:cs.opacity, label:lab?getComputedStyle(lab).color:"", tileR:tile?getComputedStyle(tile).borderRadius:"", w:el.getBoundingClientRect().width}; });
   check(`${tag} menu opaque brandy orange`, !!menu && menu.opacity==="1" && /rgb\(43, 13, 3\)|rgb\(58, 20, 4\)|rgb\(87, 31, 10\)/.test(menu.bg) && !/255, 255, 255/.test(menu.bg) && menu.label==="rgb(255, 208, 154)" && parseFloat(menu.tileR)>=20, JSON.stringify(menu));
+  const mv2 = await page.evaluate(() => { const el=document.querySelector(".np-side.open"); const vis=(n)=>!!n && getComputedStyle(n).display!=="none" && n.getBoundingClientRect().height>0;
+    return { links:[...el.querySelectorAll(".np-side__list .wc-app")].filter(vis).length,
+      counts:[...el.querySelectorAll(".np-side__count")].map(n=>n.textContent.trim()+":"+vis(n)),
+      hints:[...el.querySelectorAll(".np-side__hint")].filter(vis).length,
+      labelPx:parseFloat(getComputedStyle(el.querySelector(".wc-label")).fontSize),
+      rowH:el.querySelector(".wc-app").getBoundingClientRect().height }; });
+  if (vp.isMobile) check(`${tag} menu v2 mobile all 16 open + categories`, mv2.links===16 && mv2.hints===3 && mv2.counts.join()==="5:true,7:true,4:true" && mv2.labelPx>=17 && mv2.rowH>=56, JSON.stringify(mv2));
+  else check(`${tag} menu desktop unchanged hints hidden`, mv2.hints===0 && mv2.counts.every(c=>c.endsWith(":false")), JSON.stringify(mv2));
   await ctx.close();
 }
 for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}])

@@ -1101,3 +1101,17 @@ html body .np-side__foot a{color:#F0A868!important}
 html body .np-side-scrim{background:rgba(20,6,1,.72)!important}
 @media(max-width:640px){html body .np-side{width:min(340px,88vw);padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px))}html body .np-side .wc-label{font-size:1.05rem}}
 @media(min-width:641px){html body .np-side{width:340px}html body .np-side .wc-app{min-height:52px}}
+/* Mobile menu v2 (Αλέξανδρος 2026-12-23): categories clear on mobile only,
+   same 16 functions as PC, original structure. Desktop unchanged. */
+html body .np-side__count,html body .np-side__hint{display:none}
+@media(max-width:640px){
+html body .np-side__head{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:18px 4px 8px}
+html body .np-side__title,html body .np-side__fold{font-size:1.15rem!important;font-weight:800;letter-spacing:.02em;margin:0;padding:0;background:none!important;border:0!important;min-height:32px;text-align:left}
+html body .np-side__count{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:rgba(202,83,16,.45);color:#FBBA72;font-size:.85rem;font-weight:800}
+html body .np-side__hint{display:block;flex-basis:100%;margin:0;color:#F0A868;font-size:.95rem;line-height:1.35}
+html body .np-side__list{display:block!important}
+html body .np-side .wc-app{min-height:56px;padding-right:34px;position:relative}
+html body .np-side .wc-app::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#F0A868;font-size:1.5rem;line-height:1}
+html body .np-side .wc-label{font-size:17px}
+}
+@media(max-width:640px){html body .np-side__fold{width:auto!important;flex:0 1 auto}html body .np-side__fold::after{display:none!important}}
