@@ -22,7 +22,7 @@
     setLabel("Διάλεξε χρόνο", "Choose your time");
     var arrow = btn.querySelector("b");
     if (arrow) arrow.textContent = "↓";
-    if (chooser) chooser.hidden = false;
+    if (chooser) { chooser.hidden = false; var reduce2 = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; chooser.scrollIntoView({behavior: reduce2 ? "auto" : "smooth", block: "nearest"}); }
   });
   if (reset) reset.addEventListener("click", function () {
     hero.classList.remove("is-down");

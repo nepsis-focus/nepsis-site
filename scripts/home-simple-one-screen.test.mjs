@@ -1,0 +1,50 @@
+/* Simple home v191 (Αλέξανδρος 2026-12-23): whole site simple, no fillers.
+ * Home = ring + one sentence + one button; tap -> durations, none preselected.
+ * No eyebrow/steps/icons/blender card/second CTA/price/social footer. */
+import { chromium } from "playwright";
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const base = "http://nepsis.local";
+const mime = {".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon"};
+const failures = [];
+const check = (n, ok, d="") => { console.log((ok?"PASS ":"FAIL ")+n+(d?" — "+d:"")); if(!ok) failures.push(n); };
+const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH||undefined, args:["--no-sandbox"]});
+async function run(vp, lang){
+  const ctx = await browser.newContext({viewport:{width:vp.width,height:vp.height}, isMobile:vp.isMobile, hasTouch:vp.hasTouch});
+  await ctx.addInitScript((l)=>{ try{localStorage.setItem("nepsis-lang",l);localStorage.setItem("nepsis-pwa-install-dismissed-until",String(Date.now()+86400000));}catch(e){} }, lang);
+  const page = await ctx.newPage();
+  await page.route("**/*", async r => {
+    const u = new URL(r.request().url());
+    if (u.origin !== base) return r.abort();
+    let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    const f = path.join(repo, p);
+    if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
+    return r.fulfill({status:404, body:"nf"});
+  });
+  await page.goto(`${base}/index.html`, {waitUntil:"load"}); await page.waitForTimeout(1000);
+  const tag = `${vp.name} ${lang}`;
+  const st = await page.evaluate(() => ({
+    fillers: document.querySelectorAll(".wh-eyebrow,.wh-steps,.blender-icons,.blender-hero,.phone-down-direct,.footer-social,.wh-promise").length,
+    ring: !!document.querySelector(".home-ring"),
+    primary: document.querySelectorAll("#phoneDownBtn").length,
+    chooserHidden: document.getElementById("timeChooser").hidden,
+    footer: document.querySelector("footer").innerText,
+    height: document.documentElement.scrollHeight,
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    h1: document.getElementById("heroTitle").innerText
+  }));
+  check(`${tag} no fillers`, st.fillers === 0, JSON.stringify(st));
+  check(`${tag} ring + one primary + chooser hidden`, st.ring && st.primary === 1 && st.chooserHidden);
+  check(`${tag} footer no price/social`, !/6,99|6\.99|Instagram|TikTok/.test(st.footer), st.footer);
+  check(`${tag} overflow 0`, st.overflow <= 0, String(st.overflow));
+  if (vp.isMobile) check(`${tag} near one screen`, st.height <= vp.height * 1.45, `${st.height}/${vp.height}`);
+  await page.locator("#phoneDownBtn").click(); await page.waitForTimeout(500);
+  const ch = await page.evaluate(() => [...document.querySelectorAll(".time-choice")].map(a=>({m:a.dataset.minutes,href:a.getAttribute("href"),r:getComputedStyle(a).borderRadius,pre:a.classList.contains("active")||a.getAttribute("aria-pressed")==="true"})));
+  check(`${tag} durations none preselected, round`, ch.length===5 && ch.every(c=>!c.pre && parseFloat(c.r)>=30), JSON.stringify(ch));
+  await ctx.close();
+}
+for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}])
+  for (const lang of ["el","en"]) await run(vp, lang);
+await browser.close();
+if (failures.length) { console.error("HOME-SIMPLE RED: "+failures.join("; ")); process.exit(1); }
+console.log("HOME-SIMPLE GREEN");
