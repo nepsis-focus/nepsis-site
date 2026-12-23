@@ -34,7 +34,7 @@ html body main input,html body main select,html body main textarea{min-height:52
 
 /* More: 2 columns, large icon tiles 72px, labels readable */
 html body .more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-html body .more-card{min-height:118px;border-radius:28px;padding:16px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px}
+html body .more-card{min-height:118px;border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:8px}
 html body .more-ic{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;font-size:30px}
 html body .more-ic svg{width:34px;height:34px}
 html body .more-card b,html body .more-card strong{font-size:16px;line-height:1.25}
@@ -59,7 +59,7 @@ html body footer a{min-height:48px;display:inline-flex;align-items:center}
   html body.home-page .wh-hero h1{font-size:56px}
   html body.home-page .wh-lead{font-size:19px;max-width:34ch}
   html body.home-page .wh-cta{display:flex;flex-wrap:wrap;gap:14px}
-  html body.home-page .wh-btn{width:auto;min-height:56px!important;padding-inline:32px}
+  html body.home-page .wh-btn{width:auto;min-height:56px;padding-inline:32px}
   html body.home-page .time-choice{min-width:56px;min-height:48px;font-size:16px}
   html body main button,html body main .btn,html body main [role="button"]{min-height:48px}
   /* More: 3 columns, smaller icons — desktop hierarchy, not mobile enlarged */

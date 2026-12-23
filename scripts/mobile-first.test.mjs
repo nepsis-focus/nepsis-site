@@ -1,4 +1,4 @@
-/* Mobile-first gate v194: TWO separate designs.
+/* Mobile-first gate v199: TWO separate designs.
    Mobile 390: one column, body>=16, primary>=56 full-width-ish, tap>=48,
    overflow 0. Desktop 1440: separate layout (hero 2 cols / more 3 cols,
    smaller icons). EL+EN, home/practice/more. */
