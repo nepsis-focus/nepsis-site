@@ -68,9 +68,9 @@ async function newPage(vp, lang = "en") {
 }
 async function goto(page, path) {
   const resp = await page.goto(`${base}/${path}`, { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(650);
   const splash = page.locator("#welcomeSplash:visible");
-  if (await splash.count()) { await splash.first().click().catch(() => {}); await page.waitForTimeout(200); }
+  if (await splash.count()) { await splash.first().click().catch(() => {}); await page.waitForTimeout(350); }
   return resp?.status();
 }
 

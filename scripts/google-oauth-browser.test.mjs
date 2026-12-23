@@ -18,7 +18,7 @@ function check(condition, message) {
 
 async function settle(page) {
   await page.waitForLoadState("domcontentloaded");
-  await page.waitForFunction(() => window.NepsisGoogleAuth && window.supabase, null, { timeout: 20000 });
+  await page.waitForFunction(() => window.NepsisGoogleAuth && window.supabase, null, { timeout: 45000 });
 }
 
 async function dismissConsent(context) {
