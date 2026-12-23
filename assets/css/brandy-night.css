@@ -1074,3 +1074,7 @@ html body.home-simple .phone-down-reset{border-radius:999px!important;padding:10
 html body.home-simple .wh-hero h1,html body.home-simple .wh-hero h1 *{color:#FBBA72!important}
 html body.home-simple .wh-lead,html body.home-simple .wh-note{color:#F5C88F!important}
 html body.home-simple .np-menu-toggle{border-radius:50%!important;color:#FBBA72!important}
+html body.home-simple .wh-btn{border:0!important}
+html body.home-simple[class][class] main .wh-btn{border:0!important;border-width:0!important}
+html body.home-simple #accBtn{display:none!important}
+html body.home-simple .wh-hero::before,html body.home-simple .wh-hero::after{display:none!important}
