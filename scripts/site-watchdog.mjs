@@ -59,6 +59,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   });
   const gates = [
     ["GUARDRAILS RED — fix until green before anything else (AGENTS.md).", "./guardrails-browser.test.mjs", {}],
+    ["MOTION-PHONE-DOWN RED — Motion B phone-down hero gate.", "./motion-phone-down.test.mjs", {}],
+    ["BOOK-POPUP-AFTER-FOCUS RED — book only after finished stage gate.", "./book-popup-after-focus.test.mjs", {}],
     ["CONTRAST RED — letters must be visible before anything else.", "./contrast-practice-reset.test.mjs", {}],
     ["COACH/LIBRARY/TIMER RED — daily pair 3 gate.", "./coach-library-timer-daily.test.mjs", {}],
     ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
@@ -74,16 +76,14 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["ARTICLE PLUS RED — quiet Nepsis+ line / Premium tracking gate.", "./article-plus.test.mjs", {}],
     ["DUNFORD META RED — positioning title/meta/English OG gate.", "./dunford-meta.test.mjs", {}],
     ["SEO PHONE25 RED — one-tap 25 deep link / FAQ gate.", "./seo-phone25.test.mjs", {}],
-    ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}],
-    ["MOTION-PHONE-DOWN RED — Motion B phone-down hero gate.", "./motion-phone-down.test.mjs", {}],
-    ["BOOK-POPUP-AFTER-FOCUS RED — book only after finished stage gate.", "./book-popup-after-focus.test.mjs", {}]
+    ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
      routes below now run viewports in parallel too. */
   const results = new Array(gates.length);
   let nextGate = 0;
-  await Promise.all(Array.from({ length: 7 }, async () => {
+  await Promise.all(Array.from({ length: 9 }, async () => {
     while (nextGate < gates.length) {
       const i = nextGate++;
       results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
