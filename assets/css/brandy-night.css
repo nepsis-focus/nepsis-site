@@ -965,7 +965,7 @@ html body.wp--plus .bvp-note{margin:18px 0 0;padding-right:72px;color:#F0C49A;fo
 }
 @media(prefers-reduced-motion:reduce){html body.wp--plus .bvp-cta-primary,html body.wp--plus .bvp-cta-quiet{transition:none}}
 html body.wp--plus main .book-vs-plus .bvp-plus h3{color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
-/* v190 Motion B «Κινητό κάτω» — homepage hero only */
+/* v191 Motion B «Κινητό κάτω» — homepage hero only */
 html body.home-page .motion-b .hl-line{display:block;animation:hlReveal .6s cubic-bezier(.16,1,.3,1) both}
 html body.home-page .motion-b .hl-line:nth-child(2){animation-delay:.06s}
 @keyframes hlReveal{from{opacity:0;transform:translateY(26px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
@@ -998,7 +998,7 @@ html body.home-page .motion-b [hidden]{display:none!important}
  html body.home-page .motion-b .notif-chip,html body.home-page .motion-b .blender-hero,html body.home-page .motion-b .wh-btn,html body.home-page .motion-b .time-choice{transition:none!important}
 }
 
-/* v190 correction: notifications = ONE unified layer BEHIND the hero image,
+/* v191 correction: notifications = ONE unified layer BEHIND the hero image,
    like a background photo — never separate chips in front (Αλέξανδρος 23/12) */
 html body.home-page .motion-b .blender-hero{isolation:isolate}
 html body.home-page .motion-b .blender-hero picture{position:relative;z-index:1;display:block}
