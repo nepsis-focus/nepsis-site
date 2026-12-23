@@ -1037,3 +1037,73 @@ html body.home-page .motion-b.is-down .notif-layer{opacity:0;transform:scale(.97
   html body.wp--plus main .info-card{padding:16px}
   html body.wp--plus main .faq-list{gap:6px}
 }
+
+/* ===== Wow designer pass v198 (Αλέξανδρος 2026-12-23, approved) =====
+   Every button/control round, no square/white box anywhere, ONE same
+   Brandy-night background on every page/function, letters orange/caramel
+   on red/brandy and always readable. Wow + simple understanding:
+   one primary action, quiet neighbours. Tokens first, then enforcement. */
+:root{
+  --wow-bg:#2B0D03;
+  --wow-hero:linear-gradient(150deg,rgba(143,37,12,.92),rgba(61,20,7,.96));
+  --wow-title:#FBBA72;      /* caramel titles on brandy */
+  --wow-ink:#FFD09A;        /* light orange body text, contrast >9:1 */
+  --wow-muted:#F0A868;      /* darker orange quiet text, contrast >7:1 */
+  --wow-surface:#3D1407;
+  --wow-pill:999px;
+  --wow-card-radius:32px;
+  --ds-ink:var(--wow-ink); --ds-ink-warm:var(--wow-ink);
+  --ds-muted:var(--wow-muted); --foreground:var(--wow-ink);
+  --card-foreground:var(--wow-ink); --popover-foreground:var(--wow-ink);
+  --secondary-foreground:var(--wow-ink); --muted-foreground:var(--wow-muted);
+  --v11-ink:var(--wow-ink); --fg:var(--wow-ink); --ink:var(--wow-ink);
+}
+html{background:var(--wow-bg) !important}
+html body,html body.v11{color:var(--wow-ink) !important}
+/* orange letter hierarchy: caramel titles, light-orange body, muted orange quiet */
+html body[class][class][class][class] :is(h1,h2,h3,h4,h5,h6){color:var(--wow-title) !important;-webkit-text-fill-color:var(--wow-title) !important}
+html body[class][class][class] :is(p,li,td,th,label,figcaption,blockquote,span,strong,div){color:var(--wow-ink)}
+html body :is(small,.muted,.note,.wh-note,.wh-lead,.wp-sub){color:var(--wow-muted) !important}
+html body a{color:var(--wow-title)}
+html body a:hover{color:var(--wow-ink)}
+html body .v11-wordmark,html body .wordmark,html body .logo{color:var(--wow-title) !important}
+/* primary stays dark letters on caramel gradient (readable), everything else orange */
+html body :is(.wh-btn,.btn-primary,button[type="submit"],.cta-btn,.np-newsletter-button){
+  color:#2B0D03 !important;border-radius:var(--wow-pill) !important}
+html body :is(.wh-btn,.btn-primary,.cta-btn) :is(span,b){color:#2B0D03 !important}
+/* EVERY control round: buttons, inputs, selects, textareas, role=button, chips */
+html body :is(button,input,select,textarea,[role="button"],.btn,.button,.chip,.tag,.pill,.badge){
+  border-radius:var(--wow-pill) !important}
+html body :is(button,.btn,.button,.chip,.tag,.pill,.badge){
+  color:var(--wow-ink) !important}
+html body :is(.wh-btn,.btn-primary,button[type="submit"],.cta-btn,.np-newsletter-button){
+  color:#2B0D03 !important}
+/* inputs: dark brandy surface, orange letters — no cream/white boxes */
+html body :is(input,textarea,select){
+  background:var(--wow-surface) !important;color:var(--wow-ink) !important;
+  border:1px solid rgba(251,186,114,.55) !important}
+html body :is(input,textarea)::placeholder{color:var(--wow-muted) !important;opacity:1}
+html body select option{background:var(--wow-surface);color:var(--wow-ink)}
+/* cards rounder, one radius token */
+html body :is(.card,.panel,.sheet,.modal,.drawer,.v11-sheet,.np-card,.info-card,
+  [class$="-card"],[class*="-card "],[class$="__card"],[class*="__card "]){
+  border-radius:var(--wow-card-radius) !important;color:var(--wow-ink) !important}
+/* ONE hero background everywhere (home unified scene stays transparent above body) */
+html body :is(.wp-head,.cm-hero,.dc-hero){
+  background:var(--wow-hero) !important;border-radius:var(--wow-card-radius) !important}
+html body .wp-head__art,html body .cm-hero__art{background:transparent !important}
+/* newsletter row: brandy, never cream */
+html body .np-newsletter-row{background:var(--wow-surface) !important;
+  border:1px solid rgba(251,186,114,.4) !important;border-radius:var(--wow-pill) !important}
+html body .np-newsletter-input{background:transparent !important;color:var(--wow-ink) !important}
+html body .np-newsletter-input::placeholder{color:var(--wow-muted) !important}
+html body .np-newsletter-label{color:var(--wow-title) !important}
+/* QR: only the QR interior stays light for scanning, round brandy frame */
+html body :is(.wc-qr,.fz-qr){border-radius:var(--wow-card-radius) !important;
+  box-shadow:0 0 0 6px var(--wow-surface),0 24px 48px -24px rgba(74,30,10,.75) !important}
+/* footer/header orange letters on same brandy */
+html body footer :is(p,li,a,span,small){color:var(--wow-muted) !important}
+html body :is(.nepsis-lang-select,.home-nav__lang,.language-switch){color:var(--wow-ink) !important}
+::selection{background:#CA5310;color:#FFD09A}
+html body .wp-head::before,html body .cm-hero::before{
+  background:radial-gradient(circle,rgba(251,186,114,.22),rgba(251,186,114,0) 68%) !important}
