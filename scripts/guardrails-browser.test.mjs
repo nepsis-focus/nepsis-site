@@ -86,7 +86,7 @@ async function parallelLimit(items, width, fn) {
 }
 
 /* ---------- every page, mobile + desktop ---------- */
-await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 6, async ([vp, path]) => {
+await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 3, async ([vp, path]) => {
 
     const page = await newPage(vp);
     const status = await goto(page, path);
@@ -229,7 +229,7 @@ await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 6, a
 
 
 /* ---------- key pages in Greek too (long words must wrap) ---------- */
-await parallelLimit(VIEWPORTS.flatMap(vp => ["index.html", "practice.html", "community.html", "contact.html", "premium.html", "coach.html"].map(path => [vp, path])), 6, async ([vp, path]) => {
+await parallelLimit(VIEWPORTS.flatMap(vp => ["index.html", "practice.html", "community.html", "contact.html", "premium.html", "coach.html"].map(path => [vp, path])), 3, async ([vp, path]) => {
 
     const page = await newPage(vp, "el");
     await goto(page, path);
@@ -1034,7 +1034,7 @@ for (const vp of VIEWPORTS) {
 /* Responsive system (Αλέξανδρος 2026-12-15): phone and desktop adapt
    separately. Header one row on phone, no blank band over the cap,
    page heights cannot silently balloon again, zero overflow. */
-await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 6, async ([vp, path]) => {
+await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 3, async ([vp, path]) => {
 
     const page = await newPage(vp);
     await goto(page, path);
