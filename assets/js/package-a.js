@@ -1,0 +1,2 @@
+/* Package A: energy chooser, nothing preselected (2026-12-23) */
+(function(){var root=document.getElementById("tired-studying");if(!root)return;var choices=root.querySelectorAll("[data-energy]");var panels=root.querySelectorAll("[data-energy-panel]");choices.forEach(function(btn){btn.addEventListener("click",function(){choices.forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");b.classList.toggle("is-selected",b===btn)});panels.forEach(function(p){p.hidden=p.getAttribute("data-energy-panel")!==btn.getAttribute("data-energy")})})})})();

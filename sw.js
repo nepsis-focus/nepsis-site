@@ -1,7 +1,7 @@
-/* Nepsis v189: Premium book vs Plus preview (after B) */
+/* Nepsis v193 provisional: Package A tired studying (after #405/#403/#404) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v189';
+const CACHE_VERSION = 'nepsis-v193';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
