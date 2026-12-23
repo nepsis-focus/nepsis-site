@@ -86,6 +86,10 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     while (nextGate < gates.length) {
       const i = nextGate++;
       results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
+      if (process.env.GITHUB_ACTIONS) {
+        console.log(`::notice title=Gate done::${gates[i][1]} exit ${results[i].code}`);
+        if (results[i].code !== 0) console.log(`::error title=Gate failed ${gates[i][1]}::${results[i].out.trim().split("\n").slice(-6).join(" | ").slice(0, 900)}`);
+      }
     }
   }));
   for (let i = 0; i < gates.length; i++) {
