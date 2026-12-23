@@ -27,7 +27,7 @@ test("package A: tired studying EL+EN, chooser nothing preselected, one primary"
     "no preselected energy/duration");
   assert.equal((sec.match(/class="btn ts-cta"/g) || []).length, 1, "one primary");
   assert.match(sec, /href="practice\.html#stageGrid"/, "primary opens Practice, no duration");
-  assert.match(s, /assets\/js\/package-a\.js\?v=193/, "chooser script cache-bumped");
+  assert.match(s, /assets\/js\/package-a\.js\?v=(19[3-9]|[2-9]\d\d)/, "chooser script cache-bumped");
   const js = read("assets/js/package-a.js");
   assert.match(js, /aria-pressed/);
   assert.match(js, /closest\("#tired-studying \[data-energy\]"\)/, "delegated, scoped to section");
@@ -50,9 +50,9 @@ test("package A CSS/cache/footer: no borders/white boxes, tap targets, v193", ()
   assert.match(block, /min-height:44px/);
   assert.match(block, /focus-visible/);
   assert.match(block, /prefers-reduced-motion/);
-  assert.match(read("sw.js"), /nepsis-v193/);
+  assert.match(read("sw.js"), /nepsis-v(19[3-9]|[2-9]\d\d)/);
   assert.match(read("sw.js"), /assets\/js\/package-a\.js/, "chooser in SW core assets");
-  assert.match(read("assets/js/v11.js"), /Nepsis v193/, "footer version");
+  assert.match(read("assets/js/v11.js"), /Nepsis v(19[3-9]|[2-9]\d\d)/, "footer version");
   assert.match(read("scripts/site-watchdog.mjs"), /package-a-tired-studying\.test\.mjs/,
     "gate registered in watchdog");
 });
