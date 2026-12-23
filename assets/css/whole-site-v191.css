@@ -9,7 +9,7 @@ html body h1,html body h2,html body h3,html body .wh-eyebrow,html body .wp-eyebr
    the page head, joined in the middle, copy clean above it. */
 .ws-host{position:relative;overflow:hidden;isolation:isolate}
 .ws-host>*:not(.ws-scene){position:relative;z-index:1}
-.ws-scene{position:absolute;inset:0;margin:0;border-radius:inherit;
+.ws-scene{pointer-events:none;position:absolute;inset:0;margin:0;border-radius:inherit;
   overflow:hidden;line-height:0;z-index:0}
 .ws-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:68% center}
 .ws-scene::after{content:"";position:absolute;inset:0;
@@ -36,13 +36,13 @@ html body h1,html body h2,html body h3,html body .wh-eyebrow,html body .wp-eyebr
 /* Home hero: ONE unified Blender scene behind the whole hero, joined in the
    middle — full-bleed continuous background, no small piece, no card seam,
    no frame. Copy/CTA/steps/icons sit clean above it. */
-html body.home-page .wh-hero{position:relative;overflow:hidden;isolation:isolate;width:100%;border-radius:0 !important}
-html body.home-page .blender-hero{position:absolute;inset:0;margin:0;z-index:-2}
+html body.home-page .wh-hero{position:relative;overflow:hidden;isolation:isolate;width:auto;margin-left:0;margin-right:0;border-radius:0 !important}
+html body.home-page .blender-hero{pointer-events:none;position:absolute;inset:0;margin:0;z-index:-2}
 html body.home-page .blender-hero picture{display:block;width:100%;height:100%}
 html body.home-page .blender-hero img{display:block;width:100%;height:100%;
   aspect-ratio:auto;object-fit:cover;object-position:68% center;
   border-radius:0;box-shadow:none}
-html body.home-page .wh-hero::after{content:"";position:absolute;inset:0;z-index:-1;
+html body.home-page .wh-hero::after{pointer-events:none;content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(100deg,rgba(43,13,3,.93) 0%,rgba(61,20,7,.78) 42%,rgba(61,20,7,.18) 75%,rgba(43,13,3,.30) 100%)}
 html body.home-page .wh-hero__grid{position:relative;z-index:1}
 @media(min-width:960px){
