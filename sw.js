@@ -1,7 +1,7 @@
-/* Nepsis v192: whole-site Blender scenes/pixels/fonts + book pop-up after focus (on Motion B v190) */
+/* Nepsis v193: whole-site Blender scenes/pixels/fonts + book pop-up after focus (on Motion B v190) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v192';
+const CACHE_VERSION = 'nepsis-v193';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -20,6 +20,7 @@ const CORE_ASSETS = [
   asset('community-rules.html'),
   asset('research.html'),
   asset('exams.html'),
+  asset('assets/js/package-a.js'),
   asset('students.html'),
   asset('card.html'),
   asset('premium-success.html'),
