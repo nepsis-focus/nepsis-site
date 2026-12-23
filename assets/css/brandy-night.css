@@ -934,3 +934,34 @@ html body.home-page .blender-icons img{width:64px;height:64px;object-fit:contain
  html body.home-page .blender-hero img{aspect-ratio:8/5}
 }
 @media(prefers-reduced-motion:reduce){html body.home-page .blender-hero img{animation:none!important;transition:none!important}}
+
+/* Premium book vs Plus (preview after B): one primary, book quiet */
+html body.wp--plus .book-vs-plus{margin:34px 0 8px}
+html body.wp--plus .book-vs-plus h2{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:900;line-height:1.12;margin:0 0 10px;color:#FFF3E2}
+html body.wp--plus .bvp-sub{margin:0 0 22px;max-width:62ch;color:#F0C49A;font-weight:600;line-height:1.55}
+html body.wp--plus .bvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+html body.wp--plus .bvp-panel{border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;border:0 !important;outline:none !important}
+html body.wp--plus .bvp-book{background:rgba(251,186,114,.09);color:#FFE8CF;box-shadow:none}
+html body.wp--plus main .book-vs-plus .bvp-plus{background:linear-gradient(160deg,#FBBA72,#E08A3C) !important;color:#2B0D03 !important;box-shadow:0 24px 48px -18px rgba(202,83,16,.65)}
+html body.wp--plus main .book-vs-plus .bvp-plus :is(h3,p,li,span,small){color:#2B0D03 !important}
+html body.wp--plus .bvp-tag{font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+html body.wp--plus .bvp-panel h3{font-size:1.45rem;font-weight:900;margin:8px 0 2px}
+html body.wp--plus .bvp-book-name{margin:0;font-weight:700;color:#FBBA72}
+html body.wp--plus .bvp-price{font-size:1.9rem;font-weight:900;margin:14px 0 16px;white-space:nowrap}
+html body.wp--plus .bvp-price small{font-size:.95rem;font-weight:800;opacity:.85}
+html body.wp--plus .bvp-list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;font-weight:700;line-height:1.45}
+html body.wp--plus .bvp-book .bvp-list{color:#FFE8CF}
+html body.wp--plus .bvp-no{opacity:.62;font-weight:600}
+html body.wp--plus .bvp-cta-primary{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 22px;border-radius:999px;background:#8F250C;color:#FFF3E2 !important;font-weight:900;font-size:1.02rem;text-decoration:none;white-space:nowrap;transition:transform 120ms ease-out}
+html body.wp--plus .bvp-cta-quiet{margin-top:auto;display:inline-flex;align-items:center;min-height:48px;padding:8px 2px;color:#FBBA72 !important;font-weight:800;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;transition:transform 120ms ease-out}
+html body.wp--plus .bvp-cta-primary:active,html body.wp--plus .bvp-cta-quiet:active{transform:scale(.97)}
+@media(hover:hover){html body.wp--plus .bvp-cta-primary:hover{transform:translateY(-1px)}}
+html body.wp--plus .bvp-note{margin:18px 0 0;padding-right:72px;color:#F0C49A;font-weight:600;line-height:1.55;max-width:68ch}
+@media(max-width:760px){
+  html body.wp--plus .bvp-grid{grid-template-columns:1fr}
+  html body.wp--plus main .book-vs-plus .bvp-plus{order:-1}
+  html body.wp--plus .bvp-panel{padding:22px 20px}
+  html body.wp--plus .bvp-price{font-size:1.65rem}
+}
+@media(prefers-reduced-motion:reduce){html body.wp--plus .bvp-cta-primary,html body.wp--plus .bvp-cta-quiet{transition:none}}
+html body.wp--plus main .book-vs-plus .bvp-plus h3{color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
