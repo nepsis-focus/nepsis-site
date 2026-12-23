@@ -49,14 +49,14 @@
   };
 
   const SECTIONS = [
-    { id: "main", title: { el: "Κύρια", en: "Main" }, items: [
+    { id: "main", title: { el: "Κύρια", en: "Main" }, hint: { el: "Τα βασικά, πρώτα", en: "The basics, first" }, items: [
       { key: "stages", el: "Εστίαση", en: "Focus", href: "practice.html#stageGrid", icon: ICON.clock },
       { key: "progress", el: "Πρόοδος", en: "Progress", href: "practice.html#progress", icon: ICON.bars },
       { key: "community", el: "Discord", en: "Discord", href: "community.html", icon: ICON.people },
       { key: "student", el: "Φοιτητές", en: "Students", href: "students.html", icon: ICON.cap },
       { key: "account", el: "Προφίλ", en: "Profile", account: true, icon: ICON.person }
     ] },
-    { id: "tools", title: { el: "Εργαλεία", en: "Tools" }, fold: true, items: [
+    { id: "tools", title: { el: "Εργαλεία", en: "Tools" }, hint: { el: "Ό,τι σε βοηθάει κάθε μέρα", en: "What helps you every day" }, fold: true, items: [
       { key: "bot", el: "Nepsis Bot", en: "Nepsis Bot", href: "https://t.me/nepsis_start_bot", icon: ICON.chat },
       { key: "diary", el: "Ημερολόγιο", en: "Diary", href: "diary.html", icon: ICON.book },
       { key: "library", el: "Βιβλιοθήκη γνώσης", en: "Library", href: "library.html", icon: ICON.stack },
@@ -65,7 +65,7 @@
       { key: "break", el: "Το Διάλειμμα · 10 παιχνίδια", en: "The Break · 10 games", href: "break.html", icon: ICON.spark },
       { key: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer", href: "desktop.html", icon: ICON.monitor }
     ] },
-    { id: "learn", title: { el: "Μάθε", en: "Learn" }, fold: true, items: [
+    { id: "learn", title: { el: "Μάθε", en: "Learn" }, hint: { el: "Τι είναι και πώς δουλεύει", en: "What it is and how it works" }, fold: true, items: [
       { key: "about", el: "Τι είναι το Nepsis", en: "What is Nepsis", href: "about.html", icon: ICON.info },
       { key: "how", el: "Πώς δουλεύει", en: "How it works", href: "how.html", icon: ICON.steps },
       { key: "faq", el: "Συχνές ερωτήσεις", en: "FAQ", href: "faq.html", icon: ICON.question },
@@ -244,10 +244,19 @@
   });
 
   const body = el("div", "np-side__body");
+  const folds = [];
   SECTIONS.forEach((section) => {
     const wrap = el("div", "np-side__section");
     const list = el("div", "np-side__list");
     list.id = "np-side-" + section.id;
+    // Mobile menu v2 (Αλέξανδρος 2026-12-23): clear categories on mobile
+    // only — title + count + one plain line, everything open, no fold hunt.
+    // Desktop keeps the original folded menu (count/hint hidden there).
+    const head = el("div", "np-side__head");
+    const count = el("span", "np-side__count");
+    count.textContent = String(section.items.length);
+    count.setAttribute("aria-hidden", "true");
+    const hint = bind(el("p", "np-side__hint"), section.hint);
     if (section.fold) {
       const fold = el("button", "np-side__fold");
       fold.type = "button";
@@ -257,18 +266,29 @@
       fold.setAttribute("aria-expanded", String(expanded));
       list.hidden = !expanded;
       fold.addEventListener("click", () => {
+        if (window.matchMedia("(max-width: 640px)").matches) return;
         const next = fold.getAttribute("aria-expanded") !== "true";
         fold.setAttribute("aria-expanded", String(next));
         list.hidden = !next;
       });
-      wrap.append(fold);
+      folds.push({ fold, list, expanded });
+      head.append(fold, count, hint);
     } else {
-      wrap.append(bind(el("p", "np-side__title"), section.title));
+      head.append(bind(el("p", "np-side__title"), section.title), count, hint);
     }
+    wrap.append(head);
     section.items.forEach((item) => list.append(makeLink(item)));
     wrap.append(list);
     body.append(wrap);
   });
+  const mobileMenu = window.matchMedia("(max-width: 640px)");
+  const syncFolds = () => folds.forEach(({ fold, list, expanded }) => {
+    const open = mobileMenu.matches ? true : expanded;
+    fold.setAttribute("aria-expanded", String(open));
+    list.hidden = !open;
+  });
+  syncFolds();
+  if (mobileMenu.addEventListener) mobileMenu.addEventListener("change", syncFolds);
 
   const foot = el("div", "np-side__foot");
   FOOT.forEach((item) => {
