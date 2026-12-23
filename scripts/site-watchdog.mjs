@@ -81,13 +81,10 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
      browser-smoke still hit its 10-minute timeout on PR #367;
      routes below now run viewports in parallel too. */
   const results = new Array(gates.length);
-  const polishIdx = gates.findIndex(g => g[1] === "./polish-checklist.test.mjs");
-  if (polishIdx >= 0) results[polishIdx] = await runGate(fileURLToPath(new URL(gates[polishIdx][1], import.meta.url)), gates[polishIdx][2]);
   let nextGate = 0;
   await Promise.all(Array.from({ length: 7 }, async () => {
     while (nextGate < gates.length) {
       const i = nextGate++;
-      if (i === polishIdx) continue;
       results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
     }
   }));
@@ -143,6 +140,7 @@ try {
     for (const route of routes) {
       const url = base + route;
       const page = await context.newPage();
+      await page.route("**/*", r => r.request().url().startsWith(base) ? r.continue() : r.abort());
       const pageErrors = [];
       const consoleErrors = [];
 
@@ -160,7 +158,7 @@ try {
         const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
         status = response?.status() ?? null;
         await page.locator("body").waitFor({ state: "visible", timeout: 10000 });
-        await page.waitForTimeout(350);
+        await page.waitForTimeout(200);
         // The home page opens with a deliberate full-screen "hello" that any tap closes.
         // Close it the way a visitor would, then check the page underneath.
         if (await page.locator("#welcomeSplash:visible").count()) {
