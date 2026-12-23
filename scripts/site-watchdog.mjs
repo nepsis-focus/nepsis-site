@@ -2,6 +2,8 @@ import { chromium } from "playwright";
 import { writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
+process.on("unhandledRejection", e => { console.log(`::error title=Watchdog crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
+process.on("uncaughtException", e => { console.log(`::error title=Watchdog crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
 
 /* Canonical domain (2026-12-20): old live hosts redirect to nepsis.dev,
    so a watchdog pointed at an old host would only check the redirect.
