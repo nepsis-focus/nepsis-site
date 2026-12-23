@@ -56,3 +56,13 @@ html body.home-page .wh-hero__grid{position:relative;z-index:1}
 @media(max-width:760px){.ws-pixel{width:5px;height:5px}}
 
 /* v191 */
+
+/* Premium mobile: book-vs-plus stays compact, page must not balloon. */
+@media(max-width:760px){
+  html body.wp--plus .book-vs-plus{margin:22px 0 4px}
+  html body.wp--plus .bvp-sub{margin-bottom:14px}
+  html body.wp--plus .bvp-panel{padding:18px}
+  html body.wp--plus .bvp-list{gap:7px;margin-bottom:16px}
+  html body.wp--plus .bvp-price{margin:10px 0 12px}
+  html body.wp--plus .bvp-note{margin-top:12px}
+}
