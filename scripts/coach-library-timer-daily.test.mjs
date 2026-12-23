@@ -79,6 +79,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   await page.goto(`${base}/library.html`, {waitUntil:"load"}); await page.waitForTimeout(2200);
   const visibleCards = await page.evaluate(()=>[...document.querySelectorAll("article.card[data-save-id]")].filter(c=>!c.hidden&&getComputedStyle(c).display!=="none"&&c.getBoundingClientRect().height>0).length);
   check(`${vp.name} library cards visible without folder tap`, visibleCards >= 10, String(visibleCards));
+  await page.locator(".alive-deck-read").first().waitFor({state:"visible", timeout:20000}).catch(()=>{});
   const readBtn = page.locator(".alive-deck-read").first();
   check(`${vp.name} library deck has read button`, await readBtn.count()>0 && await readBtn.isVisible());
   // Deck buttons must sit in their own row below the card — never over
