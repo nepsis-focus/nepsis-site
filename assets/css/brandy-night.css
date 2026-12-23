@@ -1050,3 +1050,27 @@ html body.practice-page .growth-quick__choice:hover{background:#CA5310;color:#FF
 html body.practice-page .growth-quick__choice:active{transform:scale(.97)}
 html body.practice-page .growth-quick__choice:focus-visible{outline:3px solid #FBBA72;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){html body.practice-page .growth-quick__choice{transition:none!important}}
+/* Growth chooser A «Δαχτυλίδι» (Αλέξανδρος επέλεξε 2026-12-23): μεγάλος δακτύλιος,
+   διάρκειες σε τροχιά, κέντρο «?» → arc γεμίζει. Premium, όχι pills. */
+html body.home-page .motion-b .time-ring{position:relative;width:min(320px,84vw);aspect-ratio:1;margin:18px auto 6px}
+html body.home-page .motion-b .time-ring__glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(251,186,114,.34),rgba(202,83,16,.16) 55%,transparent 72%);pointer-events:none}
+html body.home-page .motion-b .time-ring__svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+html body.home-page .motion-b .time-ring__track{fill:none;stroke:rgba(251,186,114,.18);stroke-width:9}
+html body.home-page .motion-b .time-ring__arc{fill:none;stroke:#FBBA72;stroke-width:9;stroke-linecap:round;stroke-dasharray:527.8;stroke-dashoffset:527.8;filter:drop-shadow(0 0 10px rgba(251,186,114,.55));transition:stroke-dashoffset .38s cubic-bezier(.16,1,.3,1)}
+html body.home-page .motion-b .time-ring__center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;pointer-events:none;text-align:center}
+html body.home-page .motion-b .time-ring__center strong{font-size:4.4rem;line-height:1;font-weight:900;color:#FFE8CF;text-shadow:0 10px 34px rgba(143,37,12,.55)}
+html body.home-page .motion-b .time-ring__center span{color:#FBBA72;font-weight:800;font-size:.92rem;letter-spacing:.04em}
+html body.home-page .motion-b .time-ring .time-choice{position:absolute;left:50%;top:50%;width:76px;height:76px;min-width:76px;min-height:76px;padding:0;border-radius:50%;flex-direction:column;gap:0;background:radial-gradient(circle at 34% 28%,#CA5310,#8F250C 72%);color:#FFE8CF;box-shadow:0 18px 38px rgba(87,31,10,.55),inset 0 1px 0 rgba(251,186,114,.45);transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(min(320px,84vw) * -.42)) rotate(calc(var(--a) * -1));transition:transform .16s cubic-bezier(.16,1,.3,1),background .18s ease}
+html body.home-page .motion-b .time-ring .time-choice b{font-size:1.55rem;line-height:1;font-weight:900}
+html body.home-page .motion-b .time-ring .time-choice small{font-size:.68rem;font-weight:800;color:#FBBA72;letter-spacing:.06em}
+html body.home-page .motion-b .time-ring .time-choice:hover,html body.home-page .motion-b .time-ring .time-choice:focus-visible{background:radial-gradient(circle at 34% 28%,#FBBA72,#CA5310 74%);color:#571F0A}
+html body.home-page .motion-b .time-ring .time-choice:hover small,html body.home-page .motion-b .time-ring .time-choice:focus-visible small{color:#8F250C}
+html body.home-page .motion-b .time-ring .time-choice:active{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(min(320px,84vw) * -.42)) rotate(calc(var(--a) * -1)) scale(.94)}
+html body.home-page .motion-b .time-ring__pixels{position:absolute;inset:0;pointer-events:none}
+html body.home-page .motion-b .time-ring__pixels i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:2px;background:#FBBA72;opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(calc(min(320px,84vw) * -.52)) scale(.4);animation:ringPixel .5s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--p)*28ms)}
+html body.home-page .motion-b .time-ring__pixels i:nth-child(3n){background:#CA5310}
+html body.home-page .motion-b .time-ring__pixels i:nth-child(4n){background:#FFE8CF;width:5px;height:5px}
+@keyframes ringPixel{to{opacity:.9;transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(calc(min(320px,84vw) * -.56)) scale(1)}}
+@media(min-width:900px){html body.home-page .motion-b .time-ring{width:360px;margin-left:0}html body.home-page .motion-b .time-ring .time-choice{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-151px) rotate(calc(var(--a) * -1))}html body.home-page .motion-b .time-ring .time-choice:active{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-151px) rotate(calc(var(--a) * -1)) scale(.94)}html body.home-page .motion-b .time-ring__pixels i{transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(-187px) scale(.4)}@keyframes ringPixel{to{opacity:.9;transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(-201px) scale(1)}}}
+@media(prefers-reduced-motion:reduce){html body.home-page .motion-b .time-ring__arc,html body.home-page .motion-b .time-ring .time-choice{transition:none!important}html body.home-page .motion-b .time-ring__pixels i{animation:none!important;opacity:.7}}
+html body.home-page .motion-b .time-ring .time-choice b{color:inherit}

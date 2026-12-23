@@ -36,8 +36,34 @@
     if (chooser) chooser.hidden = true;
     btn.focus();
   });
+  /* A «Δαχτυλίδι»: hover/focus προεπισκόπηση arc+κέντρου, tap γεμίζει και ξεκινά. */
+  var arc = document.getElementById("timeRingArc");
+  var center = document.getElementById("timeRingCenter");
+  var hint = document.getElementById("timeRingHint");
+  var CIRC = 527.8;
+  function ringPreview(minutes) {
+    if (arc) arc.style.strokeDashoffset = String(CIRC * (1 - Math.max(minutes / 60, 0.14)));
+    if (center) center.textContent = minutes + "′";
+    if (hint) hint.textContent = document.documentElement.lang === "el" ? "πάτα και ξεκίνα" : "tap to start";
+  }
+  function ringReset() {
+    if (arc) arc.style.strokeDashoffset = String(CIRC);
+    if (center) center.textContent = "?";
+    if (hint) hint.textContent = document.documentElement.lang === "el" ? "διάλεξε χρόνο" : "pick a time";
+  }
   document.querySelectorAll(".time-choice[data-minutes]").forEach(function (choice) {
-    choice.addEventListener("click", function () {
+    choice.addEventListener("pointerenter", function () { ringPreview(Number(choice.dataset.minutes)); });
+    choice.addEventListener("focus", function () { ringPreview(Number(choice.dataset.minutes)); });
+    choice.addEventListener("pointerleave", ringReset);
+    choice.addEventListener("blur", ringReset);
+    choice.addEventListener("click", function (event) {
+      ringPreview(Number(choice.dataset.minutes));
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        var href = choice.getAttribute("href");
+        setTimeout(function () { window.location.href = href; }, 380);
+      }
       var minutes = Number(choice.dataset.minutes);
       try {
         var one = document.getElementById("growthOneThing");
