@@ -68,9 +68,9 @@ async function newPage(vp, lang = "en") {
 }
 async function goto(page, path) {
   const resp = await page.goto(`${base}/${path}`, { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForTimeout(650);
+  await page.waitForTimeout(250);
   const splash = page.locator("#welcomeSplash:visible");
-  if (await splash.count()) { await splash.first().click().catch(() => {}); await page.waitForTimeout(350); }
+  if (await splash.count()) { await splash.first().click().catch(() => {}); await page.waitForTimeout(150); }
   return resp?.status();
 }
 
@@ -844,7 +844,7 @@ for (const vp of VIEWPORTS) {
     }));
     await goto(page, "tips/sound-not-sight.html");
     await page.evaluate(() => document.querySelector(".tip-action a").click());
-    await page.waitForTimeout(650);
+    await page.waitForTimeout(250);
     check(`[${vp.name}] article-cta-no-attribution-without-consent`,
       await page.evaluate(() => !sessionStorage.getItem("nepsis-article-source-v1")));
     await page.evaluate(() => {
