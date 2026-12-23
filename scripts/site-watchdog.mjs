@@ -108,7 +108,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   };
   const heavyIdx = gates.map((g, i) => i).filter(i => heavy.has(gates[i][1]));
   const lightIdx = gates.map((g, i) => i).filter(i => !heavy.has(gates[i][1]));
-  await runPhase([...heavyIdx, ...lightIdx], 4);
+  await runPhase([...heavyIdx, ...lightIdx], 5);
   for (let i = 0; i < gates.length; i++) {
     process.stdout.write(results[i].out);
     console.log(`Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"} ${gates[i][1]} exit ${results[i].code}`);
