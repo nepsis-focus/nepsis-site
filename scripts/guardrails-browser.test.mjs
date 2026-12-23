@@ -309,7 +309,7 @@ for (const vp of VIEWPORTS) {
       await page.evaluate(() => !document.querySelector(".np-side.open")));
     await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu again`);
     await page.waitForTimeout(500);
-    await page.evaluate(() => document.querySelector(".np-side.open a[href^='practice.html']")?.click());
+    await page.evaluate(() => { const a=[...document.querySelectorAll(".np-side.open a[href*='practice.html']")].find(x=>x.offsetParent); a?.click(); });
     await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
     check(`REGRESSION simple-home-menu-navigates [${vp.name}]`,
       /practice\.html/.test(page.url()), page.url());
