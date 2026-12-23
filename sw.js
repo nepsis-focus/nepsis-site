@@ -1,7 +1,7 @@
-/* Nepsis v193: whole-site Blender scenes/pixels/fonts + book pop-up after focus (on Motion B v190) */
+/* Nepsis v194: mobile-first separate mobile/desktop designs */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v193';
+const CACHE_VERSION = 'nepsis-v194';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

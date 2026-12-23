@@ -1,0 +1,72 @@
+/* Nepsis mobile-first v194 (Αλέξανδρος 2026-12-23)
+   TWO separate designs, never one shrunk into the other:
+   1) BASE = MOBILE (390px first): one column, body >=16px, tap >=48px,
+      thumb-zone primary, large icons+labels, no zoom needed.
+   2) @media (min-width:900px) = DESKTOP: its own layout (two columns,
+      grid, smaller icons, top hierarchy) — decided separately.
+   No new content, no fillers. Wow rule: round controls, same Brandy-night
+   background, orange/caramel letters readable. Transform/opacity only. */
+
+/* ---------- 1) MOBILE design (base) ---------- */
+html body{font-size:16px;line-height:1.55}
+html body main{max-width:100%;overflow-x:clip}
+html body h1{font-size:34px;line-height:1.12;letter-spacing:-.01em}
+html body h2{font-size:24px;line-height:1.2}
+html body p,html body li{font-size:16px}
+
+/* Header: compact, thumb-friendly, menu toggle 48px round */
+html body .np-menu-toggle{flex-basis:48px;width:48px;height:48px;border-radius:999px}
+html body .menu-btn,html body .menu-button{min-width:48px;min-height:48px;border-radius:999px}
+html body .language-switch,html body .lang,html body .home-nav__lang{min-height:48px;border-radius:999px}
+
+/* Home hero: one column, one action, primary full-width in thumb zone */
+html body.home-page .wh-hero__grid{display:grid;grid-template-columns:1fr;gap:20px}
+html body.home-page .wh-hero h1{font-size:34px}
+html body.home-page .wh-lead{font-size:17px}
+html body.home-page .wh-cta{display:grid;grid-template-columns:1fr;gap:12px}
+html body.home-page .wh-btn{min-height:60px!important;width:100%;border-radius:999px;font-size:17px;justify-content:center}
+html body.home-page .time-chooser__row{display:flex;flex-wrap:wrap;gap:10px}
+html body.home-page .time-choice{min-width:60px;min-height:56px;border-radius:999px;font-size:17px}
+
+/* Practice: timer first, controls >=52px, one column */
+html body main button,html body main .btn,html body main [role="button"]{min-height:52px;border-radius:999px}
+html body main input,html body main select,html body main textarea{min-height:52px;font-size:16px;border-radius:999px}
+
+/* More: 2 columns, large icon tiles 72px, labels readable */
+html body .more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+html body .more-card{min-height:118px;border-radius:28px;padding:16px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px}
+html body .more-ic{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;font-size:30px}
+html body .more-ic svg{width:34px;height:34px}
+html body .more-card b,html body .more-card strong{font-size:16px;line-height:1.25}
+html body .more-card small{font-size:14px;line-height:1.35}
+
+/* Footer stacks, links tappable, nothing covered by bottom UI */
+html body footer{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+html body footer a{min-height:48px;display:inline-flex;align-items:center}
+
+@media (prefers-reduced-motion:reduce){
+  html body *{transition:none!important;animation:none!important}
+}
+
+/* ---------- 2) DESKTOP design (separate, min-width only) ---------- */
+@media (min-width:900px){
+  html body{font-size:17px}
+  html body h1{font-size:56px;line-height:1.05}
+  html body h2{font-size:32px}
+  html body .np-menu-toggle{flex-basis:44px;width:44px;height:44px}
+  /* Home: two columns, primary auto width, quieter neighbours */
+  html body.home-page .wh-hero__grid{grid-template-columns:1.05fr .95fr;align-items:center;column-gap:48px;gap:48px}
+  html body.home-page .wh-hero h1{font-size:56px}
+  html body.home-page .wh-lead{font-size:19px;max-width:34ch}
+  html body.home-page .wh-cta{display:flex;flex-wrap:wrap;gap:14px}
+  html body.home-page .wh-btn{width:auto;min-height:56px!important;padding-inline:32px}
+  html body.home-page .time-choice{min-width:56px;min-height:48px;font-size:16px}
+  html body main button,html body main .btn,html body main [role="button"]{min-height:48px}
+  /* More: 3 columns, smaller icons — desktop hierarchy, not mobile enlarged */
+  html body .more-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  html body .more-card{min-height:132px;padding:22px;border-radius:28px}
+  html body .more-ic{width:52px;height:52px;border-radius:18px;font-size:24px}
+  html body .more-ic svg{width:26px;height:26px}
+  html body footer{flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px}
+  html body footer a{min-height:44px}
+}

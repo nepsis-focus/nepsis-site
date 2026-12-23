@@ -1,0 +1,67 @@
+/* Mobile-first gate v194: TWO separate designs.
+   Mobile 390: one column, body>=16, primary>=56 full-width-ish, tap>=48,
+   overflow 0. Desktop 1440: separate layout (hero 2 cols / more 3 cols,
+   smaller icons). EL+EN, home/practice/more. */
+import { chromium } from "playwright";
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const base = "http://nepsis.local";
+const mime = {".html":"text/html",".css":"text/css",".js":"text/javascript",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon"};
+const failures = [];
+const check = (n, ok, d="") => { console.log((ok?"PASS ":"FAIL ")+n+(d?" — "+d:"")); if(!ok) failures.push(n); };
+const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH||undefined, args:["--no-sandbox"]});
+async function run(vp, lang){
+  const ctx = await browser.newContext({viewport:{width:vp.width,height:vp.height}, isMobile:vp.isMobile, hasTouch:vp.hasTouch});
+  await ctx.addInitScript((l)=>{ try{localStorage.setItem("nepsis-lang",l);localStorage.setItem("nepsis-analytics-consent-v1","granted");localStorage.setItem("nepsis-pwa-install-dismissed-until",String(Date.now()+86400000));}catch(e){} }, lang);
+  const page = await ctx.newPage();
+  await page.route("**/*", async r => {
+    const u = new URL(r.request().url());
+    if (u.origin !== base) return r.abort();
+    let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    const f = path.join(repo, p);
+    if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
+    return r.fulfill({status:404, body:"nf"});
+  });
+  for (const route of ["index.html","practice.html","more.html"]) {
+    await page.goto(`${base}/${route}`, {waitUntil:"load"}); await page.waitForTimeout(900);
+    const tag = `${vp.name} ${lang} ${route}`;
+    const s = await page.evaluate(() => {
+      const cs = getComputedStyle(document.body);
+      const primary = document.querySelector(".wh-btn");
+      const pb = primary ? primary.getBoundingClientRect() : null;
+      const grid = document.querySelector(".more-grid");
+      const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : null;
+      const icon = document.querySelector(".more-ic");
+      const ib = icon ? icon.getBoundingClientRect() : null;
+      const hero = document.querySelector(".wh-hero__grid");
+      const heroCols = hero ? getComputedStyle(hero).gridTemplateColumns.split(" ").length : null;
+      return { bodyFont: parseFloat(cs.fontSize), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        primaryH: pb?.height ?? null, primaryW: pb?.width ?? null, cols, iconW: ib?.width ?? null, heroCols,
+        mf: !!document.querySelector('link[href*="mobile-first.css"]') };
+    });
+    check(`${tag} mobile-first css loaded`, s.mf);
+    check(`${tag} body font >=16`, s.bodyFont >= 16, String(s.bodyFont));
+    check(`${tag} overflow 0`, s.overflow <= 0, String(s.overflow));
+    if (route === "index.html" && vp.isMobile) {
+      check(`${tag} hero one column (mobile design)`, s.heroCols === 1, JSON.stringify(s));
+      check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
+    }
+    if (route === "index.html" && !vp.isMobile) {
+      check(`${tag} hero two columns (desktop design)`, s.heroCols === 2, JSON.stringify(s));
+    }
+    if (route === "more.html" && vp.isMobile) {
+      check(`${tag} more 2 cols large icons (mobile)`, s.cols === 2 && s.iconW >= 64, JSON.stringify(s));
+    }
+    if (route === "more.html" && !vp.isMobile) {
+      check(`${tag} more 3 cols smaller icons (desktop)`, s.cols === 3 && s.iconW <= 56, JSON.stringify(s));
+    }
+  }
+  await ctx.close();
+}
+for (const lang of ["el","en"]) {
+  await run({name:"mobile390",width:390,height:844,isMobile:true,hasTouch:true}, lang);
+  await run({name:"desktop1440",width:1440,height:1000,isMobile:false,hasTouch:false}, lang);
+}
+await browser.close();
+if (failures.length) { console.error("MOBILE-FIRST RED:", failures.join("; ")); process.exit(1); }
+console.log("MOBILE-FIRST GREEN");
