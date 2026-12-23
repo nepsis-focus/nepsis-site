@@ -1,6 +1,6 @@
 (() => {
   const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
-  const EVENTS = new Set(["page_view","stage_selected","timer_started","timer_paused","timer_resumed","session_completed","quiz_started","quiz_completed","calendar_opened","login_started","library_searched","library_saved","whop_upsell_clicked","newsletter_signup_submitted","article_cta_clicked","completion_return_optin","return_start"]);
+  const EVENTS = new Set(["page_view","hero_cta_clicked","stage_selected","timer_started","timer_paused","timer_resumed","session_completed","quiz_started","quiz_completed","calendar_opened","login_started","library_searched","library_saved","whop_upsell_clicked","newsletter_signup_submitted","article_cta_clicked","completion_return_optin","return_start","book_popup_viewed","book_popup_clicked","book_popup_dismissed"]);
   const ALLOWED_PROPERTIES = new Set(["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign"]);
   const CONSENT_KEY = "nepsis-analytics-consent-v1";
   const POSTHOG_PROJECT_TOKEN = "phc_wSd6sLNCj3UjGVo82Ti8rWCdt4CS7T755jm3TKus7VKt"; // Add the public phc_ project token for the staging project. Never use a personal API key.
@@ -334,6 +334,39 @@
   reject.addEventListener("click",()=>choose("denied"));
   settings.addEventListener("click",showPanel);
   document.querySelectorAll("[data-lang], [data-set-lang]").forEach(button=>button.addEventListener("click",()=>window.setTimeout(renderLanguage,0)));
+  // Funnel intent/value (v194): decision-led only, same consent gate and
+  // property allowlist. Capture phase so Motion B state is still "chips"
+  // and the book sheet is still open when dismissal is recorded.
+  function bookSlug() {
+    const sheet=document.getElementById("bookPopupSheet");
+    const explicit=sheet&&sheet.getAttribute("data-book-slug");
+    if(explicit&&/^[a-z0-9-]{1,80}$/.test(explicit)) return explicit;
+    const title=window.nepsisBookPopup&&window.nepsisBookPopup.config&&window.nepsisBookPopup.config.title;
+    const slug=typeof title==="string"?title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80):"";
+    return slug||"weekly-book";
+  }
+  function bookPopupOpen() {
+    const sheet=document.getElementById("bookPopupSheet");
+    return !!(sheet&&!sheet.hidden&&(document.body.classList.contains("book-popup-open")||document.documentElement.classList.contains("book-popup-open")));
+  }
+  let bookPopupViewed=false;
+  function syncBookPopupViewed() {
+    if(!bookPopupOpen()) { bookPopupViewed=false; return; }
+    if(bookPopupViewed) return;
+    if(window.nepsisAnalytics.track("book_popup_viewed",{item_id:bookSlug()})) bookPopupViewed=true;
+  }
+  new MutationObserver(syncBookPopupViewed).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});
+  document.addEventListener("click",event=>{
+    const hero=event.target.closest("#phoneDownBtn");
+    if(hero&&hero.dataset.state==="chips") window.nepsisAnalytics.track("hero_cta_clicked",{section:"home",item_id:"phone_down"});
+    else if(event.target.closest(".phone-down-direct")) window.nepsisAnalytics.track("hero_cta_clicked",{section:"home",item_id:"direct_start"});
+    if(event.target.closest("[data-book-popup-book]")) window.nepsisAnalytics.track("book_popup_clicked",{item_id:bookSlug(),result:"book"});
+    else if(event.target.closest("[data-book-popup-plus]")) window.nepsisAnalytics.track("book_popup_clicked",{item_id:bookSlug(),result:"plus"});
+    else if(bookPopupOpen()&&event.target.closest("[data-book-popup-close],[data-book-popup-scrim]")) window.nepsisAnalytics.track("book_popup_dismissed",{item_id:bookSlug()});
+  },true);
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&bookPopupOpen()) window.nepsisAnalytics.track("book_popup_dismissed",{item_id:bookSlug()});
+  },true);
   document.addEventListener("click",event=>{
     if(event.target.closest("#accBtn, #accountBtn, #googleSignIn, #drawerAccBtn")) window.nepsisAnalytics.track("login_started",{section:pageSection()});
     if(pageSection()==="practice" && event.target.closest('a[href*="#progress"]')) window.nepsisAnalytics.track("calendar_opened",{section:"practice_calendar"});

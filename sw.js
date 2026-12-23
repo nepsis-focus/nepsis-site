@@ -1,7 +1,7 @@
-/* Nepsis v190: Premium book vs Plus preview (after B) */
+/* Nepsis v194 provisional: analytics funnel consent (after #407/#404/#406) */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v190';
+const CACHE_VERSION = 'nepsis-v194';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
