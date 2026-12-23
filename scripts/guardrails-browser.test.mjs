@@ -74,9 +74,20 @@ async function goto(page, path) {
   return resp?.status();
 }
 
+
+/* Page sweeps in parallel (2026-12-23): sequential 30 pages x 2
+   viewports made this gate 421s in CI and browser-smoke timed out.
+   Same checks, 6 pages at a time. */
+async function parallelLimit(items, width, fn) {
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(width, items.length) }, async () => {
+    while (next < items.length) await fn(items[next++]);
+  }));
+}
+
 /* ---------- every page, mobile + desktop ---------- */
-for (const vp of VIEWPORTS) {
-  for (const path of PAGES) {
+await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 6, async ([vp, path]) => {
+
     const page = await newPage(vp);
     const status = await goto(page, path);
     check(`[${vp.name}] ${path} loads`, status === 200, `HTTP ${status}`);
@@ -214,19 +225,19 @@ for (const vp of VIEWPORTS) {
     check(`REGRESSION no-bottom-pill-anywhere [${vp.name}] ${path}`, !bottomPillVisible);
     check(`[${vp.name}] ${path} no-page-errors`, page._errors.length === 0, page._errors.join("; "));
     await page._ctx.close();
-  }
-}
+});
+
 
 /* ---------- key pages in Greek too (long words must wrap) ---------- */
-for (const vp of VIEWPORTS) {
-  for (const path of ["index.html", "practice.html", "community.html", "contact.html", "premium.html", "coach.html"]) {
+await parallelLimit(VIEWPORTS.flatMap(vp => ["index.html", "practice.html", "community.html", "contact.html", "premium.html", "coach.html"].map(path => [vp, path])), 6, async ([vp, path]) => {
+
     const page = await newPage(vp, "el");
     await goto(page, path);
     const d = await page.evaluate(() => ({ vw: innerWidth, scrollW: document.documentElement.scrollWidth }));
     check(`[el ${vp.name}] ${path} no-horizontal-overflow`, d.scrollW <= d.vw + 1, `scrollWidth ${d.scrollW} > ${d.vw}`);
     await page._ctx.close();
-  }
-}
+});
+
 
 /* ---------- interactions: menu, language, sounds, coach, voice, account ---------- */
 async function rectOf(page, sel) {
@@ -1023,8 +1034,8 @@ for (const vp of VIEWPORTS) {
 /* Responsive system (Αλέξανδρος 2026-12-15): phone and desktop adapt
    separately. Header one row on phone, no blank band over the cap,
    page heights cannot silently balloon again, zero overflow. */
-for (const vp of VIEWPORTS) {
-  for (const path of PAGES) {
+await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 6, async ([vp, path]) => {
+
     const page = await newPage(vp);
     await goto(page, path);
     const d = await page.evaluate(() => {
@@ -1059,8 +1070,8 @@ for (const vp of VIEWPORTS) {
     if (vp.name === "mobile" && caps[path])
       check(`responsive-page-height [mobile] ${path}`, d.h <= caps[path], `height ${d.h}px > ${caps[path]}`);
     await page._ctx.close();
-  }
-}
+});
+
 
 /* ---------- Nepsis Bot widget: discreet icon, bubble once ---------- */
 for (const vp of VIEWPORTS) {
