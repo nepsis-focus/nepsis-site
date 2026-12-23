@@ -71,6 +71,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nepsis.dev/tips/laptop-escape.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://nepsis.dev/desktop.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
