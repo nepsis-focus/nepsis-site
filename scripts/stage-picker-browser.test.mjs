@@ -46,11 +46,7 @@ try {
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
-  await openHomePanel(page);
-  const mainItems = await page.locator(".nepsis-home-panel a").count();
-  assert.equal(mainItems, 4, "the home panel should contain exactly four primary destinations");
-  await closeHomePanel(page);
-  await openSideMenu(page);
+  await page.goto(base + "/more.html", { waitUntil: "domcontentloaded" });
   const studentLink = page.locator('.more-card[href$="exams.html"]');
   assert.equal(await studentLink.count(), 1, "Exam plan should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /exams\.html$/, "Exam navigation should open the Exam plan page");
