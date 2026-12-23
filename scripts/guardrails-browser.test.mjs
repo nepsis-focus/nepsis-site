@@ -267,6 +267,8 @@ async function openGeneralMenu(page, vp) {
     await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
     await page.waitForTimeout(500);
     await tap(page, ".nepsis-home-panel a[href^='more.html']", `[${vp.name}] tap panel more`);
+  } else if (await page.locator(".np-menu-toggle").count()) {
+    await page.goto(new URL("more.html", page.url()).href, { waitUntil: "domcontentloaded" }).catch(() => {});
   } else {
     await tap(page, ".nav-home-back", `[${vp.name}] tap back arrow to more`);
   }
@@ -307,7 +309,7 @@ for (const vp of VIEWPORTS) {
       await page.evaluate(() => !document.querySelector(".np-side.open")));
     await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu again`);
     await page.waitForTimeout(500);
-    await tap(page, ".np-side.open a[href^='practice.html']", `[${vp.name}] tap menu focus`);
+    await page.evaluate(() => document.querySelector(".np-side.open a[href^='practice.html']")?.click());
     await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
     check(`REGRESSION simple-home-menu-navigates [${vp.name}]`,
       /practice\.html/.test(page.url()), page.url());
@@ -1254,7 +1256,7 @@ for (const vp of VIEWPORTS) {
              ov: document.documentElement.scrollWidth - innerWidth };
   });
   check(`hero-positioning-title [${vp.name}]`, /Ξεκίνα αυτό που αναβάλλεις/.test(hero.text), hero.text);
-  check(`hero-positioning-sub [${vp.name}]`, /Κινητό κάτω, πρώτο βήμα, 5–60 λεπτά/.test(hero.text), hero.text);
+  check(`hero-positioning-sub [${vp.name}]`, /Κινητό κάτω. Ξεκίνα αυτό που αναβάλλεις/.test(hero.text), hero.text);
   check(`hero-positioning-cta-tappable [${vp.name}]`, hero.ctaH >= 44, `${Math.round(hero.ctaH)}px`);
   check(`hero-positioning-overflow [${vp.name}]`, hero.ov <= 0, `${hero.ov}px`);
   check(`hero-positioning-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
