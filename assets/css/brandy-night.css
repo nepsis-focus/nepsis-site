@@ -965,7 +965,7 @@ html body.wp--plus .bvp-note{margin:18px 0 0;padding-right:72px;color:#F0C49A;fo
 }
 @media(prefers-reduced-motion:reduce){html body.wp--plus .bvp-cta-primary,html body.wp--plus .bvp-cta-quiet{transition:none}}
 html body.wp--plus main .book-vs-plus .bvp-plus h3{color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
-/* v190 Motion B «Κινητό κάτω» — homepage hero only */
+/* v192 Motion B «Κινητό κάτω» — homepage hero only */
 html body.home-page .motion-b .hl-line{display:block;animation:hlReveal .6s cubic-bezier(.16,1,.3,1) both}
 html body.home-page .motion-b .hl-line:nth-child(2){animation-delay:.06s}
 @keyframes hlReveal{from{opacity:0;transform:translateY(26px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
@@ -998,7 +998,7 @@ html body.home-page .motion-b [hidden]{display:none!important}
  html body.home-page .motion-b .notif-chip,html body.home-page .motion-b .blender-hero,html body.home-page .motion-b .wh-btn,html body.home-page .motion-b .time-choice{transition:none!important}
 }
 
-/* v190 correction: notifications = ONE unified layer BEHIND the hero image,
+/* v192 correction: notifications = ONE unified layer BEHIND the hero image,
    like a background photo — never separate chips in front (Αλέξανδρος 23/12) */
 html body.home-page .motion-b .blender-hero{isolation:isolate}
 html body.home-page .motion-b .blender-hero picture{position:relative;z-index:1;display:block}
@@ -1038,6 +1038,51 @@ html body.home-page .motion-b.is-down .notif-layer{opacity:0;transform:scale(.97
   html body.wp--plus main .faq-list{gap:6px}
 }
 
+/* Premium mobile height safety: quiet weekly-book choice (v191) */
+@media(max-width:760px){
+  html body.wp--plus .book-vs-plus{margin:16px 0 2px}
+  html body.wp--plus .bvp-panel{padding:16px}
+  html body.wp--plus .bvp-list{gap:6px;margin-bottom:12px}
+  html body.wp--plus .np-h{margin:10px 0 6px}
+  html body.wp--plus .content-section{margin-top:10px}
+}
+@media(max-width:760px){
+  html body.wp--plus main .rb-spotlights{gap:4px}
+  html body.wp--plus main .spotlight-card{padding:10px 12px}
+  html body.wp--plus main .np-grid{gap:6px}
+  html body.wp--plus main .np-grid>*{padding:10px}
+  html body.wp--plus main .info-card{padding:14px}
+  html body.wp--plus main .faq-list{gap:4px}
+  html body.wp--plus .bvp-sub{margin-bottom:10px}
+  html body.wp--plus .bvp-price{margin:8px 0 10px}
+}
+
+/* Package A tired studying v193 */
+html body main .ts-guide{text-align:left}
+html body main .ts-hook{max-width:62ch;color:#F0C49A;font-weight:600;line-height:1.55}
+html body main .ts-chooser{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+html body main .ts-choice{min-height:88px;padding:18px;border-radius:24px;border:0;background:rgba(251,186,114,.10);color:#FFF3E2;text-align:left;cursor:pointer;transition:transform 120ms ease-out,background 160ms ease-out}
+html body main .ts-choice strong{display:block;font-size:1.08rem;margin-bottom:6px}
+html body main .ts-choice span{color:#F0C49A;font-weight:600;line-height:1.4}
+html body main .ts-choice:active{transform:scale(.97)}
+html body main .ts-choice.is-selected{background:linear-gradient(160deg,#FBBA72,#E08A3C);color:#2B0D03}
+html body main .ts-choice.is-selected span{color:#2B0D03}
+html body main .ts-result{padding:22px;border-radius:24px;background:rgba(251,186,114,.08);color:#FFF3E2;margin:0 0 18px}
+html body main .ts-result h3{margin:0 0 8px}
+html body main .ts-result p{margin:0;color:#F0C49A;line-height:1.55;font-weight:600}
+html body main .ts-rule{font-weight:800;color:#FBBA72;line-height:1.5}
+html body main .ts-faqs{display:grid;gap:10px;margin:20px 0;text-align:left}
+html body main .ts-faqs details{padding:16px 18px;border-radius:20px;background:rgba(251,186,114,.07)}
+html body main .ts-faqs summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:#FFF3E2}
+html body main .ts-faqs p{color:#F0C49A;line-height:1.6;font-weight:600}
+html body main .ts-cta{min-height:56px;padding:14px 28px;display:inline-flex;align-items:center;justify-content:center}
+html body main .ts-exams-card{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:28px 0;padding:24px;border-radius:24px;background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96));color:#FFF3E2}
+html body main .ts-exams-card h2{margin:8px 0}
+html body main .ts-exams-card p{margin:0;color:#F0C49A;font-weight:600;line-height:1.5}
+html body main .ts-exams-link{min-height:48px;display:inline-flex;align-items:center;white-space:nowrap;color:#FBBA72;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){html body main .ts-chooser{grid-template-columns:1fr}html body main .ts-choice{min-height:72px}html body main .ts-cta{display:flex;width:100%}html body main .ts-exams-card{flex-direction:column;align-items:flex-start;padding:20px}}
+html body main .ts-choice:focus-visible,html body main .ts-faqs summary:focus-visible,html body main .ts-exams-link:focus-visible,html body main .ts-cta:focus-visible{outline:3px solid #FBBA72;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html body main .ts-choice{transition:none}}
 /* Simple home v191 (Αλέξανδρος 2026-12-23): one screen, one action, no fillers.
    Wow from ring/light/empty space. Round controls, same Brandy bg, orange letters. */
 html body.home-simple .wh-hero{min-height:calc(100svh - 150px);display:flex;align-items:center}
@@ -1115,3 +1160,7 @@ html body .np-side .wc-app::after{content:"›";position:absolute;right:16px;top
 html body .np-side .wc-label{font-size:17px}
 }
 @media(max-width:640px){html body .np-side__fold{width:auto!important;flex:0 1 auto}html body .np-side__fold::after{display:none!important}}
+/* Simple home on whole-site background (v194 rebase): notifications are
+   background only — on mobile they must never sit over the one action. */
+@media(max-width:760px){html body.home-page.home-simple .wh-hero.motion-b .blender-hero .notif-layer{display:none!important}}
+html body.home-simple footer{background:none!important;box-shadow:none!important;border:0!important}

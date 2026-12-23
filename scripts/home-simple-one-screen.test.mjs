@@ -1,6 +1,6 @@
 /* Simple home v191 (Αλέξανδρος 2026-12-23): whole site simple, no fillers.
  * Home = ring + one sentence + one button; tap -> durations, none preselected.
- * No eyebrow/steps/icons/blender card/second CTA/price/social footer. */
+ * No eyebrow/steps/icons/second CTA/price/social footer. Blender hero stays only as one unified background behind the simple home (whole-site rule). */
 import { chromium } from "playwright";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -24,7 +24,7 @@ async function run(vp, lang){
   await page.goto(`${base}/index.html`, {waitUntil:"load"}); await page.waitForTimeout(1000);
   const tag = `${vp.name} ${lang}`;
   const st = await page.evaluate(() => ({
-    fillers: document.querySelectorAll(".wh-eyebrow,.wh-steps,.blender-icons,.blender-hero,.phone-down-direct,.footer-social,.wh-promise").length,
+    fillers: document.querySelectorAll(".wh-eyebrow,.wh-steps,.blender-icons,.phone-down-direct,.footer-social,.wh-promise").length,
     ring: !!document.querySelector(".home-ring"),
     primary: document.querySelectorAll("#phoneDownBtn").length,
     chooserHidden: document.getElementById("timeChooser").hidden,

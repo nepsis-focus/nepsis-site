@@ -2,6 +2,8 @@ import { chromium } from "playwright";
 import { writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
+process.on("unhandledRejection", e => { console.log(`::error title=Watchdog crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
+process.on("uncaughtException", e => { console.log(`::error title=Watchdog crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
 
 /* Canonical domain (2026-12-20): old live hosts redirect to nepsis.dev,
    so a watchdog pointed at an old host would only check the redirect.
@@ -14,6 +16,7 @@ if (/^https:\/\/(nepsis-focus\.github\.io\/nepsis-site|nepsis-site\.pages\.dev|n
    every PR, via this CI step — the GitHub App cannot edit workflow files
    (no `workflows` permission), so the gate lives here until it can move
    to its own workflow step. A red guardrail stops this check. */
+let gatesPromise = null;
 if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   /* Secret-scan gate, same reason as guardrails below: the GitHub App
      cannot add the gitleaks workflow (403). Ready workflow file:
@@ -59,6 +62,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   });
   const gates = [
     ["GUARDRAILS RED — fix until green before anything else (AGENTS.md).", "./guardrails-browser.test.mjs", {}],
+    ["MOTION-PHONE-DOWN RED — Motion B phone-down hero gate.", "./motion-phone-down.test.mjs", {}],
+    ["BOOK-POPUP-AFTER-FOCUS RED — book only after finished stage gate.", "./book-popup-after-focus.test.mjs", {}],
     ["CONTRAST RED — letters must be visible before anything else.", "./contrast-practice-reset.test.mjs", {}],
     ["COACH/LIBRARY/TIMER RED — daily pair 3 gate.", "./coach-library-timer-daily.test.mjs", {}],
     ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
@@ -75,6 +80,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["DUNFORD META RED — positioning title/meta/English OG gate.", "./dunford-meta.test.mjs", {}],
     ["SEO PHONE25 RED — one-tap 25 deep link / FAQ gate.", "./seo-phone25.test.mjs", {}],
     ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}],
+    ["WHOLE-SITE V192 RED — Blender scenes/pixels/fonts/unified hero gate.", "./whole-site-v191.test.mjs", {}],
+    ["PACKAGE-A RED — tired studying gate.", "./package-a-tired-studying.test.mjs", {}],
     ["MOTION-PHONE-DOWN RED — phone-down chooser gate.", "./motion-phone-down.test.mjs", {}],
     ["HOME-SIMPLE RED — one screen, one action, no fillers gate.", "./home-simple-one-screen.test.mjs", {}]
   ];
@@ -82,22 +89,44 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
      browser-smoke still hit its 10-minute timeout on PR #367;
      routes below now run viewports in parallel too. */
   const results = new Array(gates.length);
-  let nextGate = 0;
-  await Promise.all(Array.from({ length: 7 }, async () => {
-    while (nextGate < gates.length) {
-      const i = nextGate++;
-      results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
+  /* Two phases (2026-12-23): 9 parallel Chromium gates thrash the
+     4-vCPU CI runner and browser-smoke hits its 10-minute timeout with
+     the heavy gates still running. Heavy gates first at 4 parallel,
+     then the light gates at 9. Same gates, same red-blocks-merge. */
+  const heavy = new Set(["./guardrails-browser.test.mjs", "./book-popup-after-focus.test.mjs",
+    "./coach-library-timer-daily.test.mjs", "./polish-checklist.test.mjs",
+    "./no-white-boxes.test.mjs", "./break-community-daily.test.mjs",
+    "./plus-workbooks.test.mjs", "./growth-return-loop.test.mjs"]);
+  const runPhase = async (indices, width) => {
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(width, indices.length) }, async () => {
+      while (next < indices.length) {
+        const i = indices[next++];
+        const started = Date.now();
+        results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
+        if (process.env.GITHUB_ACTIONS) {
+          console.log(`Gate done ${gates[i][1]} exit ${results[i].code} ${Math.round((Date.now() - started) / 1000)}s`);
+          if (results[i].code !== 0) console.log(`::error title=Gate failed ${gates[i][1]}::${results[i].out.trim().split("\n").slice(-6).join(" | ").slice(0, 900)}`);
+        }
+      }
+    }));
+  };
+  const heavyIdx = gates.map((g, i) => i).filter(i => heavy.has(gates[i][1]));
+  const lightIdx = gates.map((g, i) => i).filter(i => !heavy.has(gates[i][1]));
+  /* Gates overlap the route sweep below (2026-12-23): sequential
+     gates+routes exceeded the 10-minute CI job timeout. Same gates,
+     same red-blocks-merge; checked after routes, before the report. */
+  gatesPromise = runPhase([...heavyIdx, ...lightIdx], 5).then(() => {
+    for (let i = 0; i < gates.length; i++) {
+      process.stdout.write(results[i].out);
+      console.log(`Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"} ${gates[i][1]} exit ${results[i].code}`);
+      if (results[i].code !== 0) {
+        console.error(gates[i][0]);
+        if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
+        process.exit(results[i].code);
+      }
     }
-  }));
-  for (let i = 0; i < gates.length; i++) {
-    process.stdout.write(results[i].out);
-    if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"}::${gates[i][1]} exit ${results[i].code}`);
-    if (results[i].code !== 0) {
-      console.error(gates[i][0]);
-      if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
-      process.exit(results[i].code);
-    }
-  }
+  });
 }
 
 const base = (process.env.SITE_URL || "https://nepsis.dev").replace(/\/$/, "");
@@ -138,9 +167,11 @@ try {
       try { localStorage.setItem("nepsis-analytics-consent-v1", "denied"); } catch (error) {}
     });
 
-    for (const route of routes) {
+    let nextRoute = 0;
+    await Promise.all(Array.from({ length: 2 }, async () => { while (nextRoute < routes.length) { const route = routes[nextRoute++];
       const url = base + route;
       const page = await context.newPage();
+      await page.route("**/*", r => r.request().url().startsWith(base) ? r.continue() : r.abort());
       const pageErrors = [];
       const consoleErrors = [];
 
@@ -158,7 +189,7 @@ try {
         const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
         status = response?.status() ?? null;
         await page.locator("body").waitFor({ state: "visible", timeout: 10000 });
-        await page.waitForTimeout(350);
+        await page.waitForTimeout(200);
         // The home page opens with a deliberate full-screen "hello" that any tap closes.
         // Close it the way a visitor would, then check the page underneath.
         if (await page.locator("#welcomeSplash:visible").count()) {
@@ -327,7 +358,7 @@ try {
       } finally {
         await page.close();
       }
-    }
+    } }));
 
     await context.close();
   }));
@@ -335,6 +366,7 @@ try {
   await browser.close();
 }
 
+if (gatesPromise) await gatesPromise;
 const report = {
   checkedAt: new Date().toISOString(),
   base,

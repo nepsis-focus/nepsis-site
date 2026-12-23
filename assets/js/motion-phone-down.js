@@ -1,4 +1,4 @@
-/* Motion B «Κινητό κάτω» (v190): one focal moment — notifications leave,
+/* Motion B «Κινητό κάτω» (v192): one focal moment — notifications leave,
    then a time menu appears with NO preselected duration — the person
    chooses (Αλέξανδρος 2026-12-23). Direct start stays quiet, no time imposed. */
 (function () {
