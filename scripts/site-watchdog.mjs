@@ -98,7 +98,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
         const started = Date.now();
         results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
         if (process.env.GITHUB_ACTIONS) {
-          console.log(`::notice title=Gate done::${gates[i][1]} exit ${results[i].code} ${Math.round((Date.now() - started) / 1000)}s`);
+          console.log(`Gate done ${gates[i][1]} exit ${results[i].code} ${Math.round((Date.now() - started) / 1000)}s`);
           if (results[i].code !== 0) console.log(`::error title=Gate failed ${gates[i][1]}::${results[i].out.trim().split("\n").slice(-6).join(" | ").slice(0, 900)}`);
         }
       }
