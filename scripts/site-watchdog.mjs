@@ -16,6 +16,7 @@ if (/^https:\/\/(nepsis-focus\.github\.io\/nepsis-site|nepsis-site\.pages\.dev|n
    every PR, via this CI step — the GitHub App cannot edit workflow files
    (no `workflows` permission), so the gate lives here until it can move
    to its own workflow step. A red guardrail stops this check. */
+let gatesPromise = null;
 if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   /* Secret-scan gate, same reason as guardrails below: the GitHub App
      cannot add the gitleaks workflow (403). Ready workflow file:
@@ -108,16 +109,20 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   };
   const heavyIdx = gates.map((g, i) => i).filter(i => heavy.has(gates[i][1]));
   const lightIdx = gates.map((g, i) => i).filter(i => !heavy.has(gates[i][1]));
-  await runPhase([...heavyIdx, ...lightIdx], 5);
-  for (let i = 0; i < gates.length; i++) {
-    process.stdout.write(results[i].out);
-    console.log(`Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"} ${gates[i][1]} exit ${results[i].code}`);
-    if (results[i].code !== 0) {
-      console.error(gates[i][0]);
-      if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
-      process.exit(results[i].code);
+  /* Gates overlap the route sweep below (2026-12-23): sequential
+     gates+routes exceeded the 10-minute CI job timeout. Same gates,
+     same red-blocks-merge; checked after routes, before the report. */
+  gatesPromise = runPhase([...heavyIdx, ...lightIdx], 4).then(() => {
+    for (let i = 0; i < gates.length; i++) {
+      process.stdout.write(results[i].out);
+      console.log(`Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"} ${gates[i][1]} exit ${results[i].code}`);
+      if (results[i].code !== 0) {
+        console.error(gates[i][0]);
+        if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
+        process.exit(results[i].code);
+      }
     }
-  }
+  });
 }
 
 const base = (process.env.SITE_URL || "https://nepsis.dev").replace(/\/$/, "");
@@ -357,6 +362,7 @@ try {
   await browser.close();
 }
 
+if (gatesPromise) await gatesPromise;
 const report = {
   checkedAt: new Date().toISOString(),
   base,
