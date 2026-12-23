@@ -82,7 +82,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}],
     ["WHOLE-SITE V192 RED — Blender scenes/pixels/fonts/unified hero gate.", "./whole-site-v191.test.mjs", {}],
     ["PACKAGE-A RED — tired studying gate.", "./package-a-tired-studying.test.mjs", {}],
-    ["MOBILE-FIRST RED — separate mobile/desktop design gate.", "./mobile-first.test.mjs", {}]
+    ["MOBILE-FIRST RED — separate mobile/desktop design gate.", "./mobile-first.test.mjs", {}],
+    ["HOME-SIMPLE RED — one screen, one action, no fillers gate.", "./home-simple-one-screen.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
