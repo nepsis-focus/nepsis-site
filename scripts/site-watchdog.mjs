@@ -82,17 +82,32 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
      browser-smoke still hit its 10-minute timeout on PR #367;
      routes below now run viewports in parallel too. */
   const results = new Array(gates.length);
-  let nextGate = 0;
-  await Promise.all(Array.from({ length: 9 }, async () => {
-    while (nextGate < gates.length) {
-      const i = nextGate++;
-      results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
-      if (process.env.GITHUB_ACTIONS) {
-        console.log(`::notice title=Gate done::${gates[i][1]} exit ${results[i].code}`);
-        if (results[i].code !== 0) console.log(`::error title=Gate failed ${gates[i][1]}::${results[i].out.trim().split("\n").slice(-6).join(" | ").slice(0, 900)}`);
+  /* Two phases (2026-12-23): 9 parallel Chromium gates thrash the
+     4-vCPU CI runner and browser-smoke hits its 10-minute timeout with
+     the heavy gates still running. Heavy gates first at 4 parallel,
+     then the light gates at 9. Same gates, same red-blocks-merge. */
+  const heavy = new Set(["./guardrails-browser.test.mjs", "./book-popup-after-focus.test.mjs",
+    "./coach-library-timer-daily.test.mjs", "./polish-checklist.test.mjs",
+    "./no-white-boxes.test.mjs", "./break-community-daily.test.mjs",
+    "./plus-workbooks.test.mjs", "./growth-return-loop.test.mjs"]);
+  const runPhase = async (indices, width) => {
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(width, indices.length) }, async () => {
+      while (next < indices.length) {
+        const i = indices[next++];
+        const started = Date.now();
+        results[i] = await runGate(fileURLToPath(new URL(gates[i][1], import.meta.url)), gates[i][2]);
+        if (process.env.GITHUB_ACTIONS) {
+          console.log(`::notice title=Gate done::${gates[i][1]} exit ${results[i].code} ${Math.round((Date.now() - started) / 1000)}s`);
+          if (results[i].code !== 0) console.log(`::error title=Gate failed ${gates[i][1]}::${results[i].out.trim().split("\n").slice(-6).join(" | ").slice(0, 900)}`);
+        }
       }
-    }
-  }));
+    }));
+  };
+  const heavyIdx = gates.map((g, i) => i).filter(i => heavy.has(gates[i][1]));
+  const lightIdx = gates.map((g, i) => i).filter(i => !heavy.has(gates[i][1]));
+  await runPhase(heavyIdx, 4);
+  await runPhase(lightIdx, 9);
   for (let i = 0; i < gates.length; i++) {
     process.stdout.write(results[i].out);
     if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"}::${gates[i][1]} exit ${results[i].code}`);
