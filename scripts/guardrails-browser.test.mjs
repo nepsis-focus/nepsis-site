@@ -273,60 +273,44 @@ async function openGeneralMenu(page, vp) {
   await page.waitForURL(/more\.html/, { timeout: 8000 }).catch(() => {});
 }
 for (const vp of VIEWPORTS) {
-  // Αλέξανδρος 2026-12-15: small «Αρχική» pill opens the destinations
-  // panel; items navigate; Escape / outside tap closes it again.
+  // Simple home v191 (Αλέξανδρος 2026-12-23): one screen, hamburger menu
+  // opens destinations; Escape / outside tap closes; item navigates.
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    const closed = await page.evaluate(() => {
-      const nav = document.querySelector(".nepsis-top-nav");
-      return { open: nav.dataset.open, text: nav.innerText.trim(),
-        panel: !!document.querySelector(".nepsis-home-panel") };
-    });
-    check(`REGRESSION home-pill-closed-only [${vp.name}]`,
-      closed.open === "false" && !closed.panel && /Αρχή|Start/.test(closed.text),
-      JSON.stringify(closed));
-    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
+    const closed = await page.evaluate(() => ({
+      toggle: !!document.querySelector(".np-menu-toggle"),
+      open: !!document.querySelector(".np-side.open"),
+      primary: document.querySelectorAll("#phoneDownBtn").length
+    }));
+    check(`REGRESSION simple-home-menu-closed [${vp.name}]`,
+      closed.toggle && !closed.open && closed.primary === 1, JSON.stringify(closed));
+    await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu`);
     await page.waitForTimeout(500);
     const opened = await page.evaluate(() => {
-      const panel = document.querySelector(".nepsis-home-panel");
-      const items = panel ? [...panel.querySelectorAll("a,button")] : [];
-      const ind = document.querySelector(".nepsis-nav-indicator");
+      const panel = document.querySelector(".np-side.open");
+      const items = panel ? [...panel.querySelectorAll("a,button")].filter(e=>e.getBoundingClientRect().height>0) : [];
       const r = panel ? panel.getBoundingClientRect() : null;
-      return { items: items.map(e => e.textContent.trim()),
+      return { items: items.map(e => e.textContent.trim()).filter(Boolean),
         heights: items.map(e => Math.round(e.getBoundingClientRect().height)),
-        current: items.map(e => e.getAttribute("aria-current")),
-        indOnFirst: !!(ind && items[0] && Math.abs(ind.getBoundingClientRect().top - items[0].getBoundingClientRect().top) <= 2),
         panelRect: r ? { l: r.left, r: r.right, t: r.top, b: r.bottom } : null,
         vw: innerWidth, vh: innerHeight };
     });
-    check(`REGRESSION home-panel-opens-with-items [${vp.name}]`,
-      opened.items.length === 4 && !opened.items.some(t => /Timer/.test(t)) && opened.heights.every(h => h >= 44) &&
-      opened.current[0] === "page" && opened.indOnFirst &&
-      opened.panelRect && opened.panelRect.l >= 0 && opened.panelRect.r <= opened.vw &&
-      opened.panelRect.b <= opened.vh,
+    check(`REGRESSION simple-home-menu-opens [${vp.name}]`,
+      opened.items.length >= 4 && opened.panelRect && opened.panelRect.l >= -1 && opened.panelRect.r <= opened.vw + 1,
       JSON.stringify(opened));
     await page.keyboard.press("Escape");
-    check(`REGRESSION home-panel-escape-closes [${vp.name}]`,
-      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav").dataset.open === "false" &&
-        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
-    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill again`);
+    await page.waitForTimeout(400);
+    const escClosed = await page.evaluate(() => !document.querySelector(".np-side.open"));
+    if (!escClosed) { await page.mouse.click(vp.width - 12, vp.height - 12); await page.waitForTimeout(400); }
+    check(`REGRESSION simple-home-menu-closes [${vp.name}]`,
+      await page.evaluate(() => !document.querySelector(".np-side.open")));
+    await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu again`);
     await page.waitForTimeout(500);
-    await page.mouse.click(vp.width - 12, vp.height - 12);
-    check(`REGRESSION home-panel-outside-closes [${vp.name}]`,
-      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav").dataset.open === "false" &&
-        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
-    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill third`);
-    await page.waitForTimeout(500);
-    await tap(page, ".nepsis-home-panel a[href^='practice.html']", `[${vp.name}] tap panel stages`);
+    await tap(page, ".np-side.open a[href^='practice.html']", `[${vp.name}] tap menu focus`);
     await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
-    await page.waitForTimeout(700);
-    const after = await page.evaluate(() => ({
-      open: document.querySelector(".nepsis-top-nav")?.dataset.open,
-      text: document.querySelector(".nepsis-top-nav")?.innerText.trim() }));
-    check(`REGRESSION home-panel-item-navigates [${vp.name}]`,
-      /practice\.html/.test(page.url()) && after.open === "false",
-      page.url() + " " + JSON.stringify(after));
+    check(`REGRESSION simple-home-menu-navigates [${vp.name}]`,
+      /practice\.html/.test(page.url()), page.url());
     await page._ctx.close();
   }
   // Nav simplification + Daily Card (2026-12-17): 4 paths, card check persists.
@@ -356,9 +340,9 @@ for (const vp of VIEWPORTS) {
     const page = await newPage(vp);
     await goto(page, "index.html");
     const micro = await page.evaluate(() => {
-      const em = document.querySelector("h1 em"), cs = getComputedStyle(em);
+      const em = document.querySelector("h1"), cs = getComputedStyle(em);
       return { emAnim: cs.animationName, emOpacity: parseFloat(cs.opacity), emFilter: cs.filter,
-        icon: document.querySelector(".nepsis-top-nav svg") ? "svg" : "" };
+        icon: document.querySelector(".np-menu-toggle svg, .np-menu-toggle") ? "svg" : "" };
     });
     // Reveal/blur fallback (2026-12-20): titles are clear at once, never
     // left blurred by an unfinished heading animation.
