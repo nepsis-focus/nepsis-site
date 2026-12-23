@@ -1,4 +1,4 @@
-/* Motion B «Κινητό κάτω» gate (v191): chips present -> tap hides them and
+/* Motion B «Κινητό κάτω» gate (v192): chips present -> tap hides them and
  * opens a time menu with NO preselected duration (Αλέξανδρος 2026-12-23:
  * never default 5 minutes; the person chooses). Choices are the real
  * Practice stages 5/10/25/45/60 via ?start=N#stage-N. Reset restores,

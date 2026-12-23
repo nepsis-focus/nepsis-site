@@ -563,6 +563,7 @@ body.my-nepsis-dashboard .mini-button {
   line-height: 1.35;
   white-space: normal;
 }
+body.my-nepsis-dashboard .welcome .btn { white-space: nowrap; }
 body.my-nepsis-dashboard .btn.primary,
 body.my-nepsis-dashboard .tool-button,
 body.my-nepsis-dashboard .account-card .email-submit {

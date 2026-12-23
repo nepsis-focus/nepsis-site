@@ -1,0 +1,117 @@
+/* Nepsis v192 whole-site: Comfortaa titles + Manrope body (Αλέξανδρος A),
+   distinct Blender scene per function, quiet pixels, unified home hero bg. */
+html body,html body button,html body input,html body select,html body textarea{
+  font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif !important}
+html body h1,html body h2,html body h3,html body .wh-eyebrow,html body .wp-eyebrow{
+  font-family:Comfortaa,Manrope,system-ui,sans-serif !important}
+
+/* Distinct Blender scene per function: ONE unified background layer inside
+   the page head, joined in the middle, copy clean above it. */
+.ws-host{position:relative;overflow:hidden;isolation:isolate}
+.ws-host>*:not(.ws-scene){position:relative;z-index:1}
+.ws-scene{pointer-events:none;position:absolute;inset:0;margin:0;border-radius:inherit;
+  overflow:hidden;line-height:0;z-index:0}
+.ws-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:68% center}
+.ws-scene::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(43,13,3,.84) 0%,rgba(61,20,7,.52) 46%,rgba(61,20,7,.06) 80%,rgba(43,13,3,.16) 100%)}
+.ws-host .wp-head__art{display:none}
+@media(max-width:760px){
+  .ws-scene img{object-position:62% 30%}
+  .ws-scene::after{background:linear-gradient(180deg,rgba(43,13,3,.86) 0%,rgba(61,20,7,.46) 55%,rgba(43,13,3,.34) 100%)}}
+
+/* Pixels: pop in once around the focal visual, hover/tap reaction,
+   never over text/CTA/menu (pointer-events none, inside scene/hero only). */
+.ws-pixels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ws-pixel{position:absolute;width:7px;height:7px;border-radius:2px;opacity:0;
+  animation:ws-pixel-pop .45s cubic-bezier(.2,1.4,.4,1) forwards;
+  transition:transform .25s ease-out,opacity .25s ease-out}
+@keyframes ws-pixel-pop{0%{opacity:0;transform:scale(.2) translateY(10px)}
+  100%{opacity:.9;transform:scale(1) translateY(0)}}
+@media(hover:hover) and (pointer:fine){
+  .ws-scene:hover .ws-pixel,.wh-hero:hover .ws-pixel{transform:scale(1.7) translateY(-6px);opacity:1}}
+.ws-scene:active .ws-pixel,.wh-hero:active .ws-pixel{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){
+  .ws-pixel{animation:none;opacity:.55;transition:none}}
+
+/* Home hero: ONE unified Blender scene behind the whole hero, joined in the
+   middle — full-bleed continuous background, no small piece, no card seam,
+   no frame. Copy/CTA/steps/icons sit clean above it. */
+html body.home-page .wh-hero{position:relative;overflow:hidden;isolation:isolate;width:auto;margin-left:0;margin-right:0;border-radius:0 !important}
+html body.home-page .blender-hero{pointer-events:none;position:absolute;inset:0;margin:0;z-index:-2}
+html body.home-page .blender-hero picture{display:block;width:100%;height:100%}
+html body.home-page .blender-hero img{display:block;width:100%;height:100%;
+  aspect-ratio:auto;object-fit:cover;object-position:68% center;
+  border-radius:0;box-shadow:none}
+html body.home-page .wh-hero::after{pointer-events:none;content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(43,13,3,.93) 0%,rgba(61,20,7,.78) 42%,rgba(61,20,7,.18) 75%,rgba(43,13,3,.30) 100%)}
+html body.home-page .wh-hero__grid{position:relative;z-index:1}
+@media(min-width:960px){
+  html body.home-page .wh-hero__grid{grid-template-columns:minmax(0,620px);column-gap:0}
+  html body.home-page .blender-icons{max-width:760px;margin:0}}
+@media(max-width:760px){
+  html body.home-page .wh-hero::after{background:linear-gradient(180deg,rgba(43,13,3,.90) 0%,rgba(61,20,7,.62) 52%,rgba(43,13,3,.48) 100%)}
+  html body.home-page .blender-hero img{object-position:62% 28%}}
+/* Scroll paint budget: decorative layers stay cheap on mobile — no forced
+   compositing layers (layer memory + repaint cost on iOS), pixels smaller. */
+@media(max-width:760px){.ws-pixel{width:5px;height:5px}}
+
+/* v192 */
+
+/* Premium mobile: book-vs-plus stays compact, page must not balloon. */
+@media(max-width:760px){
+  html body.wp--plus .book-vs-plus{margin:22px 0 4px}
+  html body.wp--plus .bvp-sub{margin-bottom:14px}
+  html body.wp--plus .bvp-panel{padding:18px}
+  html body.wp--plus .bvp-list{gap:7px;margin-bottom:16px}
+  html body.wp--plus .bvp-price{margin:10px 0 12px}
+  html body.wp--plus .bvp-note{margin-top:12px}
+  html body.wp--plus .wp-workbooks__copy span{display:none}
+  html body.wp--plus main .wb-progress{margin-top:0;padding-top:0}
+}
+
+/* v192 Motion B on unified hero: notifications stay ONE layer in the
+   background (above the scene, below the hero gradient and copy), never
+   floating chips in front of text/CTA. Tap still fades the whole layer. */
+html body.home-page .motion-b .blender-hero .notif-layer{
+  inset:0;z-index:2;border-radius:0;filter:none;
+  justify-content:flex-start;align-items:flex-end;gap:14px;
+  padding:5% 6% 0 0;background:none}
+html body.home-page .motion-b .blender-hero .notif-layer .notif-chip:nth-of-type(2){align-self:flex-end;margin-right:9%}
+html body.home-page .motion-b .blender-hero .notif-layer .notif-chip:nth-of-type(3){align-self:flex-end;margin-right:3%}
+@media(max-width:760px){
+  html body.home-page .motion-b .blender-hero .notif-layer{padding:16% 5% 0 0;gap:10px;opacity:.8}}
+
+/* Motion B brandy rule (.motion-b .blender-hero{position:relative}) must not
+   turn the unified background back into an in-flow card. */
+html body.home-page .wh-hero.motion-b .blender-hero{position:absolute;inset:0;z-index:-2}
+html body.home-page .wh-hero.motion-b .blender-hero picture{height:100%}
+html body.home-page .wh-hero.motion-b .blender-hero img{height:100%}
+/* Home pixels live over the scene side only, never over copy/CTA. */
+html body.home-page .wh-hero .ws-pixels{left:54%}
+@media(max-width:760px){
+  html body.home-page .wh-hero .ws-pixels{left:0;top:auto;height:42%}}
+
+/* Figure lives inside the grid: keep grid static so the scene covers the
+   whole hero section, copy above it, gradient over scene+notifications. */
+html body.home-page .wh-hero.motion-b .wh-hero__grid{position:static}
+html body.home-page .wh-hero.motion-b :is(.wh-hero__copy,.wh-steps,.blender-icons){position:relative;z-index:1}
+html body.home-page .wh-hero.motion-b .blender-hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,rgba(43,13,3,.93) 0%,rgba(61,20,7,.78) 42%,rgba(61,20,7,.18) 75%,rgba(43,13,3,.30) 100%)}
+@media(max-width:760px){
+  html body.home-page .wh-hero.motion-b .blender-hero::after{
+    background:linear-gradient(180deg,rgba(43,13,3,.92) 0%,rgba(61,20,7,.72) 46%,rgba(43,13,3,.55) 100%)}
+  html body.home-page .motion-b .blender-hero .notif-layer{padding:400px 5% 0 0}}
+
+/* Notifications above the scene gradient, still below copy/CTA (figure is
+   its own stacking context under the hero copy): one background layer. */
+html body.home-page .motion-b .blender-hero .notif-layer{z-index:4}
+@media(max-width:760px){
+  html body.home-page .motion-b .blender-hero .notif-layer{padding-top:540px;opacity:.92}}
+
+/* Old calm-sage caramel panel would cover the right half of the unified
+   scene (and the notification layer): the Blender scene is the background. */
+html body.home-page .wh-hero::before{display:none !important}
+
+@media(max-width:760px){
+  html body.home-page .motion-b .blender-hero .notif-layer{padding-top:452px;gap:8px;opacity:.88}
+  html body.home-page .motion-b .blender-hero .notif-chip{font-size:.72rem;padding:6px 10px}}
