@@ -156,7 +156,8 @@ try {
       try { localStorage.setItem("nepsis-analytics-consent-v1", "denied"); } catch (error) {}
     });
 
-    for (const route of routes) {
+    let nextRoute = 0;
+    await Promise.all(Array.from({ length: 2 }, async () => { while (nextRoute < routes.length) { const route = routes[nextRoute++];
       const url = base + route;
       const page = await context.newPage();
       await page.route("**/*", r => r.request().url().startsWith(base) ? r.continue() : r.abort());
@@ -346,7 +347,7 @@ try {
       } finally {
         await page.close();
       }
-    }
+    } }));
 
     await context.close();
   }));
