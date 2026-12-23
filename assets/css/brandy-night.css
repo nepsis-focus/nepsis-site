@@ -1079,3 +1079,25 @@ html body.home-simple[class][class] main .wh-btn{border:0!important;border-width
 html body.home-simple #accBtn{display:none!important}
 html body.home-simple .wh-hero::before,html body.home-simple .wh-hero::after{display:none!important}
 html body.home-simple{touch-action:manipulation}
+/* Mobile menu orange/brandy opaque (Αλέξανδρος 2026-12-23 screenshot):
+   panel was white translucent, hero text showed through. Two separate
+   changes: mobile base below, desktop variation in min-width block. */
+html body .np-side{background:linear-gradient(165deg,#3A1404 0%,#2B0D03 55%,#571F0A 100%)!important;color:#FFD09A!important;border-right:0!important;box-shadow:24px 0 48px -20px rgba(0,0,0,.65)!important;opacity:1!important}
+html body .np-side__brand{color:#FBBA72!important}
+html body .np-side__mark{background:#CA5310!important;box-shadow:0 0 0 6px rgba(251,186,114,.18)}
+html body .np-side__close{background:rgba(202,83,16,.35)!important;border:0!important;color:#FBBA72!important;width:48px;height:48px}
+html body .np-side__search-input{background:rgba(87,31,10,.65)!important;border:0!important;border-radius:999px!important;color:#FFD09A!important;height:48px}
+html body .np-side__search-input::placeholder{color:#F0A868!important;opacity:1}
+html body .np-side__search-results{background:#3A1404!important;border:0!important;border-radius:24px!important}
+html body .np-side__search-result{color:#FFD09A!important;border-radius:999px!important}
+html body .np-side__title,html body .np-side__fold{color:#F0A868!important}
+html body .np-side .wc-app{color:#FFD09A!important;border-radius:999px!important;min-height:56px}
+html body .np-side .wc-app:hover,html body .np-side .wc-app:active{background:rgba(202,83,16,.28)!important;color:#FBBA72!important}
+html body .np-side .wc-app[aria-current="page"]{background:rgba(202,83,16,.4)!important;color:#FBBA72!important;box-shadow:none!important}
+html body .np-side .wc-tile{background:rgba(251,186,114,.14)!important;border:0!important;border-radius:50%!important;color:#FBBA72!important;width:44px;height:44px;flex-basis:44px}
+html body .np-side .wc-app[aria-current="page"] .wc-tile,html body .np-side .wc-app.is-running .wc-tile{background:#CA5310!important;color:#FBBA72!important}
+html body .np-side__foot{border-top:1px solid rgba(251,186,114,.18)!important}
+html body .np-side__foot a{color:#F0A868!important}
+html body .np-side-scrim{background:rgba(20,6,1,.72)!important}
+@media(max-width:640px){html body .np-side{width:min(340px,88vw);padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px))}html body .np-side .wc-label{font-size:1.05rem}}
+@media(min-width:641px){html body .np-side{width:340px}html body .np-side .wc-app{min-height:52px}}

@@ -41,6 +41,9 @@ async function run(vp, lang){
   await page.locator("#phoneDownBtn").click(); await page.waitForTimeout(500);
   const ch = await page.evaluate(() => [...document.querySelectorAll(".time-choice")].map(a=>({m:a.dataset.minutes,href:a.getAttribute("href"),r:getComputedStyle(a).borderRadius,pre:a.classList.contains("active")||a.getAttribute("aria-pressed")==="true"})));
   check(`${tag} durations none preselected, round`, ch.length===5 && ch.every(c=>!c.pre && parseFloat(c.r)>=30), JSON.stringify(ch));
+  await page.locator(".np-menu-toggle").first().click(); await page.waitForTimeout(600);
+  const menu = await page.evaluate(() => { const el=document.querySelector(".np-side.open"); if(!el) return null; const cs=getComputedStyle(el); const lab=el.querySelector(".wc-label"); const tile=el.querySelector(".wc-tile"); return {bg:cs.backgroundImage+" "+cs.backgroundColor, opacity:cs.opacity, label:lab?getComputedStyle(lab).color:"", tileR:tile?getComputedStyle(tile).borderRadius:"", w:el.getBoundingClientRect().width}; });
+  check(`${tag} menu opaque brandy orange`, !!menu && menu.opacity==="1" && /rgb\(43, 13, 3\)|rgb\(58, 20, 4\)|rgb\(87, 31, 10\)/.test(menu.bg) && !/255, 255, 255/.test(menu.bg) && menu.label==="rgb(255, 208, 154)" && parseFloat(menu.tileR)>=20, JSON.stringify(menu));
   await ctx.close();
 }
 for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}])
