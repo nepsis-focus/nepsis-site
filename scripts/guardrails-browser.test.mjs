@@ -1046,66 +1046,14 @@ for (const vp of VIEWPORTS) {
   }
 }
 
-/* ---------- Nepsis Bot widget: discreet icon, bubble once ---------- */
+/* ---------- Simple home: no bot filler (v191) ---------- */
 for (const vp of VIEWPORTS) {
   const page = await newPage(vp, "el");
   await goto(page, "index.html");
-  const bot = await page.evaluate(() => {
-    const btn = document.querySelector(".v11-bot__btn");
-    if (!btn) return null;
-    const r = btn.getBoundingClientRect();
-    return {
-      href: btn.href, w: Math.round(r.width), h: Math.round(r.height),
-      right: Math.round(innerWidth - r.right), bottom: Math.round(innerHeight - r.bottom),
-      bubbleHidden: document.querySelector(".v11-bot__bubble").hidden
-    };
-  });
-  check(`bot-widget-icon [${vp.name}]`,
-    bot && bot.href === "https://t.me/nepsis_start_bot" && bot.w >= 44 && bot.h >= 44 &&
-    bot.right >= 0 && bot.right <= 24 && bot.bottom >= 80 && bot.bottom <= 110 && bot.bubbleHidden, // v180 Steve: bot sits above the bottom pill (96px), not in the corner under it
-    JSON.stringify(bot));
-  // Bubble appears once after ~3s, then closes itself. Wait for it
-  // (install prompt can hide the widget by design on its own timer).
-  await page.evaluate(() => {
-    try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
-    document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
-  });
-  await page.waitForFunction(
-    () => { const b = document.querySelector(".v11-bot__bubble"); return b && !b.hidden; },
-    { timeout: 9000 }).catch(() => {});
-  const bubbleText = await page.locator(".v11-bot__bubble").textContent().catch(() => "");
-  // v168: bubble shows on desktop only; on mobile it covered content.
-  check(`bot-widget-bubble-once [${vp.name}]`,
-    vp.name === "mobile"
-      ? !(await page.locator(".v11-bot__bubble").isVisible())
-      : (await page.locator(".v11-bot__bubble").isVisible()) && /Θες πλάνο για σήμερα;/.test(bubbleText || ""),
-    bubbleText || "no bubble");
-  await page.waitForTimeout(7000);
-  check(`bot-widget-bubble-autocloses [${vp.name}]`,
-    await page.evaluate(() => document.querySelector(".v11-bot__bubble").hidden));
-  // Remembered: reload does not pop it again.
-  await goto(page, "index.html");
-  await page.waitForTimeout(3400);
-  check(`bot-widget-bubble-remembered [${vp.name}]`,
-    await page.evaluate(() => document.querySelector(".v11-bot__bubble").hidden));
-  // Menu open hides the widget; closing brings the icon back.
-  // (Dismiss the PWA install prompt first: it also hides the widget,
-  // by design, and appears on its own timer during the long waits.)
-  await page.evaluate(() => {
-    try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
-    document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
-  });
-  await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill bot`);
-  await page.waitForTimeout(600);
-  check(`bot-widget-hidden-under-menu [${vp.name}]`,
-    await page.evaluate(() => getComputedStyle(document.querySelector(".v11-bot")).display === "none"));
-  await page.keyboard.press("Escape");
-  check(`bot-widget-back-after-menu [${vp.name}]`,
-    await page.waitForFunction(() => {
-      const b = document.querySelector(".v11-bot__btn");
-      return b && getComputedStyle(document.querySelector(".v11-bot")).display !== "none";
-    }, { timeout: 4000 }).then(() => true).catch(() => false));
-  check(`bot-widget-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  await page.waitForTimeout(1200);
+  check(`simple-home-no-bot [${vp.name}]`,
+    await page.evaluate(() => !document.querySelector(".v11-bot, .v11-bot__btn, .v11-bot__bubble")));
+  check(`simple-home-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
   await page._ctx.close();
 }
 
