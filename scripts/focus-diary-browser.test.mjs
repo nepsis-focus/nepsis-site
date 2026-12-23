@@ -23,6 +23,7 @@ try {
     try {
       localStorage.setItem("nepsis-analytics-consent-v1", "denied");
       localStorage.setItem("nepsis-lang", "el");
+      sessionStorage.setItem("nepsis-book-popup-session", "1"); // pop-up has its own gate; keep clicks unobstructed
     } catch (error) {}
   });
   const page = await context.newPage();
