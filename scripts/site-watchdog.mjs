@@ -109,7 +109,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   await runPhase([...heavyIdx, ...lightIdx], 4);
   for (let i = 0; i < gates.length; i++) {
     process.stdout.write(results[i].out);
-    if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"}::${gates[i][1]} exit ${results[i].code}`);
+    console.log(`Browser gate ${results[i].code === 0 ? "PASS" : "FAIL"} ${gates[i][1]} exit ${results[i].code}`);
     if (results[i].code !== 0) {
       console.error(gates[i][0]);
       if (process.env.GITHUB_ACTIONS) console.log(`::error title=Browser gate::${gates[i][0]}`);
