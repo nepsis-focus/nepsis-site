@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+process.on("uncaughtException", e => { console.log(`::error title=scripts/google-oauth-browser.test.mjs crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
 process.on("unhandledRejection", e => { console.log(`::error title=scripts/google-oauth-browser.test.mjs crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
 
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
@@ -273,6 +274,7 @@ await writeFile("nepsis-google-oauth-browser-report.json", JSON.stringify(report
 console.log(JSON.stringify(report, null, 2));
 if (failures.length) {
   console.error("Google sign-in browser checks FAILED with " + failures.length + " problem(s).");
+  for (const f of failures) console.log(`::error title=Google OAuth gate::${String(f).slice(0,900)}`);
   process.exitCode = 1;
 } else {
   console.log("Google sign-in browser checks passed.");
