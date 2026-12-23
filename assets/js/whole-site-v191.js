@@ -22,7 +22,7 @@
     var layer = document.createElement("span");
     layer.className = "ws-pixels";
     layer.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 16; i++) {
+    for (var i = 0; i < 12; i++) {
       var p = document.createElement("span");
       p.className = "ws-pixel";
       p.style.left = (4 + (i * 37) % 92) + "%";
