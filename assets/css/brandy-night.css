@@ -965,3 +965,75 @@ html body.wp--plus .bvp-note{margin:18px 0 0;padding-right:72px;color:#F0C49A;fo
 }
 @media(prefers-reduced-motion:reduce){html body.wp--plus .bvp-cta-primary,html body.wp--plus .bvp-cta-quiet{transition:none}}
 html body.wp--plus main .book-vs-plus .bvp-plus h3{color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
+/* v190 Motion B «Κινητό κάτω» — homepage hero only */
+html body.home-page .motion-b .hl-line{display:block;animation:hlReveal .6s cubic-bezier(.16,1,.3,1) both}
+html body.home-page .motion-b .hl-line:nth-child(2){animation-delay:.06s}
+@keyframes hlReveal{from{opacity:0;transform:translateY(26px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
+html body.home-page .motion-b .blender-hero{position:relative;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+html body.home-page .motion-b .notif-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:rgba(87,31,10,.88);color:#FFE8CF;font-weight:800;font-size:.82rem;box-shadow:0 14px 34px rgba(143,37,12,.45);backdrop-filter:blur(6px);transition:opacity .28s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.16,1,.3,1),filter .28s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms);pointer-events:none;white-space:nowrap}
+html body.home-page .motion-b .notif-chip svg{width:16px;height:16px;color:#FBBA72;flex:none}
+html body.home-page .motion-b .notif-chip:nth-of-type(1){top:7%;left:5%}
+html body.home-page .motion-b .notif-chip:nth-of-type(2){top:24%;right:5%}
+html body.home-page .motion-b .notif-chip:nth-of-type(3){bottom:9%;left:8%}
+html body.home-page .motion-b.is-down .notif-chip{opacity:0;transform:translateY(-18px) scale(.94);filter:blur(6px)}
+html body.home-page .motion-b .wh-btn{transition:transform .12s cubic-bezier(.16,1,.3,1)}
+html body.home-page .motion-b .wh-btn:active{transform:scale(.97)}
+html body.home-page .motion-b .phone-down-direct{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:#FBBA72;font-weight:800;font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+html body.home-page .motion-b .time-chooser{margin-top:14px;animation:chooserIn .3s cubic-bezier(.16,1,.3,1) both}
+html body.home-page .motion-b .time-chooser__label{margin:0 0 10px;color:#FFE8CF;font-weight:800;font-size:.95rem}
+html body.home-page .motion-b .time-chooser__row{display:flex;flex-wrap:wrap;gap:8px}
+html body.home-page .motion-b .time-choice{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:48px;padding:10px 14px;border-radius:999px;background:rgba(87,31,10,.88);color:#FBBA72;font-weight:900;font-size:1rem;text-decoration:none;box-shadow:0 12px 28px rgba(143,37,12,.4);transition:transform .12s cubic-bezier(.16,1,.3,1),background .18s ease,color .18s ease}
+html body.home-page .motion-b .time-choice:hover{background:#CA5310;color:#FFE8CF}
+html body.home-page .motion-b .time-choice:active{transform:scale(.97)}
+html body.home-page .motion-b .time-choice:focus-visible{outline:3px solid #FBBA72;outline-offset:2px}
+@keyframes chooserIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+html body.home-page .motion-b .phone-down-reset{min-height:44px;margin-top:4px;padding:4px 8px;background:transparent!important;box-shadow:none!important;border:none;color:#F0C49A;font:inherit;font-weight:800;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+html body.home-page .motion-b [hidden]{display:none!important}
+@media(max-width:760px){
+ html body.home-page .motion-b .notif-chip{font-size:.75rem;padding:7px 11px}
+ html body.home-page .motion-b .notif-chip:nth-of-type(2){top:20%}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.home-page .motion-b .hl-line,html body.home-page .motion-b .time-chooser{animation:none!important}
+ html body.home-page .motion-b .notif-chip,html body.home-page .motion-b .blender-hero,html body.home-page .motion-b .wh-btn,html body.home-page .motion-b .time-choice{transition:none!important}
+}
+
+/* v190 correction: notifications = ONE unified layer BEHIND the hero image,
+   like a background photo — never separate chips in front (Αλέξανδρος 23/12) */
+html body.home-page .motion-b .blender-hero{isolation:isolate}
+html body.home-page .motion-b .blender-hero picture{position:relative;z-index:1;display:block}
+html body.home-page .motion-b .notif-layer{position:absolute;inset:-5% -4%;z-index:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:4% 5%;border-radius:36px;background:radial-gradient(120% 120% at 30% 20%,rgba(251,186,114,.34),rgba(143,37,12,.18) 55%,rgba(87,31,10,.05));filter:blur(1px);opacity:.95;transition:opacity .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1);pointer-events:none}
+html body.home-page .motion-b .notif-layer .notif-chip{position:static;box-shadow:none;backdrop-filter:none;background:rgba(87,31,10,.55)}
+html body.home-page .motion-b .notif-layer .notif-chip:nth-of-type(2){align-self:flex-end}
+html body.home-page .motion-b .notif-layer .notif-chip:nth-of-type(3){align-self:center}
+html body.home-page .motion-b.is-down .notif-layer{opacity:0;transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){html body.home-page .motion-b .notif-layer{transition:none!important}}
+
+/* Premium mobile compact book-vs-plus (height gate) */
+@media(max-width:760px){
+  html body.wp--plus .book-vs-plus{margin:22px 0 4px}
+  html body.wp--plus .bvp-sub{margin-bottom:14px}
+  html body.wp--plus .bvp-panel{padding:18px}
+  html body.wp--plus .bvp-list{gap:7px;margin-bottom:16px}
+  html body.wp--plus .bvp-price{margin:10px 0 12px}
+  html body.wp--plus .bvp-note{margin-top:12px}
+}
+
+/* Premium mobile height safety margin (CI fonts render taller) */
+@media(max-width:760px){
+  html body.wp--plus main .rb-spotlights{gap:6px}
+  html body.wp--plus main .spotlight-card{padding:12px 14px}
+  html body.wp--plus main .np-value{margin-top:10px}
+  html body.wp--plus main .np-h{margin:14px 0 8px}
+  html body.wp--plus main .np-grid{gap:8px}
+  html body.wp--plus main .np-grid>*{padding:12px}
+  html body.wp--plus main .np-week{gap:6px}
+  html body.wp--plus main .np-week li{padding:8px 10px}
+  html body.wp--plus main .np-always{padding:14px}
+  html body.wp--plus main .wp-workbooks__list{gap:5px!important}
+  html body.wp--plus main .wp-workbooks__list li{padding:5px 7px!important;line-height:1.25}
+  html body.wp--plus main .plus-status{padding:12px}
+  html body.wp--plus main .content-section{margin-top:14px}
+  html body.wp--plus main .info-card{padding:16px}
+  html body.wp--plus main .faq-list{gap:6px}
+}
