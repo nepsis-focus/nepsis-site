@@ -30,7 +30,7 @@ async function closeHomePanel(page) {
 }
 async function openSideMenu(page) {
   await openHomePanel(page);
-  await page.locator(".nepsis-home-panel a[href^='more.html']").click();
+  await page.locator(".nepsis-home-panel a[href^='more']").click();
   await page.waitForURL(/more\.html/);
 }
 
@@ -53,9 +53,9 @@ try {
   assert.equal(mainItems, 4, "the home panel should contain exactly four primary destinations");
   await closeHomePanel(page);
   await openSideMenu(page);
-  const studentLink = page.locator('.more-card[href$="exams.html"]');
+  const studentLink = page.locator('.more-card[href$="exams.html"], .more-card[href$="exams"]');
   assert.equal(await studentLink.count(), 1, "Exam plan should have a dedicated navigation destination");
-  assert.match(await studentLink.getAttribute("href"), /exams\.html$/, "Exam navigation should open the Exam plan page");
+  assert.match(await studentLink.getAttribute("href"), /exams(\.html)?$/, "Exam navigation should open the Exam plan page");
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }).catch(async () => { await page.locator("#flowReadyYes").click(); await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }); });
   // One timer design (Αλέξανδρος 2026-12-16): no preset picker/cards for
@@ -93,16 +93,16 @@ try {
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#customStage").isVisible(), false, "builder hides while the chosen timer is shown");
   await openHomePanel(page);
-  assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html"]').count(), 1, "panel keeps the practice path");
+  assert.equal(await page.locator('.nepsis-home-panel a[href$="practice.html"], .nepsis-home-panel a[href$="practice"]').count(), 1, "panel keeps the practice path");
   await closeHomePanel(page);
 
   // «Εγώ» is a primary panel path now (no old drawer menu items).
   await openHomePanel(page);
   await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }),
-    page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').click()]);
+    page.locator('.nepsis-home-panel a[href$="my-nepsis.html"], .nepsis-home-panel a[href$="my-nepsis"]').click()]);
   assert.match(page.url(), /my-nepsis\.html$/);
   await openHomePanel(page);
-  assert.equal(await page.locator('.nepsis-home-panel a[href$="my-nepsis.html"]').count(), 1, "panel keeps the progress path");
+  assert.equal(await page.locator('.nepsis-home-panel a[href$="my-nepsis.html"], .nepsis-home-panel a[href$="my-nepsis"]').count(), 1, "panel keeps the progress path");
   await closeHomePanel(page);
   await page.goto(base + "/practice.html?custom=1&coachStart=45&customTotal=45&customBlock=45&customBreak=5&customRemaining=45#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
