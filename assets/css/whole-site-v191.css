@@ -114,4 +114,4 @@ html body.home-page .wh-hero::before{display:none !important}
 
 @media(max-width:760px){
   html body.home-page .motion-b .blender-hero .notif-layer{padding-top:452px;gap:8px;opacity:.88}
-  html body.home-page .motion-b .blender-hero .notif-chip{font-size:.72rem;padding:6px 10px}}
+  html body.home-page .motion-b .blender-hero .notif-chip{font-size:.75rem;padding:6px 10px}}
