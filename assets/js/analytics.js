@@ -1,6 +1,6 @@
 (() => {
   const SITE_ROOT = new URL("../../", (document.currentScript && document.currentScript.src) || location.href);
-  const EVENTS = new Set(["page_view","stage_selected","timer_started","timer_paused","timer_resumed","session_completed","quiz_started","quiz_completed","calendar_opened","login_started","library_searched","library_saved","whop_upsell_clicked","newsletter_signup_submitted","article_cta_clicked","completion_return_optin","return_start"]);
+  const EVENTS = new Set(["page_view","stage_selected","timer_started","timer_paused","timer_resumed","session_completed","quiz_started","quiz_completed","calendar_opened","login_started","library_searched","library_saved","whop_upsell_clicked","newsletter_signup_submitted","article_cta_clicked","completion_return_optin","return_start","hero_cta_clicked","duration_chosen","chooser_closed"]);
   const ALLOWED_PROPERTIES = new Set(["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign"]);
   const CONSENT_KEY = "nepsis-analytics-consent-v1";
   const POSTHOG_PROJECT_TOKEN = "phc_wSd6sLNCj3UjGVo82Ti8rWCdt4CS7T755jm3TKus7VKt"; // Add the public phc_ project token for the staging project. Never use a personal API key.

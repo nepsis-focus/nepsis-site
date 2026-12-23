@@ -2644,6 +2644,19 @@
   function handleStartLink() {
     let params;
     try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    const growthMin = Number(params.get("growthStart"));
+    if (timers[growthMin]) {
+      // Growth A v2: the person already tapped a duration on Home/Practice,
+      // so that tap starts the timer — no second Start, no questions first.
+      try {
+        const one = sessionStorage.getItem("nepsis-growth-one-thing");
+        const input = timers[growthMin].el.querySelector("[data-intention-input]");
+        if (one && input) { input.value = one.slice(0, 120); input.dispatchEvent(new Event("input", { bubbles: true })); }
+        sessionStorage.removeItem("nepsis-growth-one-thing");
+      } catch (e) {}
+      setTimeout(function () { goToStage(growthMin, true); }, 350);
+      return;
+    }
     const min = Number(params.get("start"));
     if (!timers[min]) return;
     setTimeout(function () { goToStage(min, false); }, 350);
@@ -2684,6 +2697,16 @@
       return { ok: true };
     }
   };
+
+  document.querySelectorAll(".growth-quick__choice[data-minutes]").forEach(function (choice) {
+    choice.addEventListener("click", function (event) {
+      const min = Number(choice.dataset.minutes);
+      if (!timers[min]) return;
+      event.preventDefault();
+      if (window.nepsisAnalytics) window.nepsisAnalytics.track("duration_chosen", { section: "practice", duration: min });
+      goToStage(min, true);
+    });
+  });
 
   // ---------- start ----------
   renderCalc(); renderStageLabels();

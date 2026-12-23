@@ -1037,3 +1037,16 @@ html body.home-page .motion-b.is-down .notif-layer{opacity:0;transform:scale(.97
   html body.wp--plus main .info-card{padding:16px}
   html body.wp--plus main .faq-list{gap:6px}
 }
+
+/* Growth A v2 (v195 provisional): 2 taps, no preselected duration. */
+html body.home-page .motion-b .growth-one-thing{display:grid;gap:6px;max-width:420px;margin:0 0 12px;color:#FFE8CF;font-weight:800;font-size:.9rem}
+html body.home-page .motion-b .growth-one-thing input{min-height:48px;padding:10px 14px;border:none;border-radius:999px;background:rgba(87,31,10,.88);color:#FFE8CF;font:inherit;font-weight:700}
+html body.home-page .motion-b .growth-one-thing input::placeholder{color:#F0C49A}
+html body.practice-page .growth-quick{margin:0 0 16px;text-align:center}
+html body.practice-page .growth-quick p{margin:0 0 10px;color:#FFE8CF;font-weight:800}
+html body.practice-page .growth-quick__row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+html body.practice-page .growth-quick__choice{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:48px;padding:10px 16px;border-radius:999px;background:rgba(87,31,10,.88);color:#FBBA72;font-weight:900;font-size:1rem;text-decoration:none;box-shadow:0 12px 28px rgba(143,37,12,.35);transition:transform .12s cubic-bezier(.16,1,.3,1),background .18s ease,color .18s ease}
+html body.practice-page .growth-quick__choice:hover{background:#CA5310;color:#FFE8CF}
+html body.practice-page .growth-quick__choice:active{transform:scale(.97)}
+html body.practice-page .growth-quick__choice:focus-visible{outline:3px solid #FBBA72;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html body.practice-page .growth-quick__choice{transition:none!important}}

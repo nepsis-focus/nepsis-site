@@ -75,7 +75,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["DUNFORD META RED — positioning title/meta/English OG gate.", "./dunford-meta.test.mjs", {}],
     ["SEO PHONE25 RED — one-tap 25 deep link / FAQ gate.", "./seo-phone25.test.mjs", {}],
     ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}],
-    ["MOTION-PHONE-DOWN RED — Motion B phone-down hero gate.", "./motion-phone-down.test.mjs", {}]
+    ["MOTION-PHONE-DOWN RED — Motion B phone-down hero gate.", "./motion-phone-down.test.mjs", {}],
+    ["GROWTH-EXP-A RED — two-tap chooser/timer gate (v195).", "./growth-exp-a-two-tap.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;

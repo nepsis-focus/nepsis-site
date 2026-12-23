@@ -1,4 +1,4 @@
-/* Motion B «Κινητό κάτω» (v190): one focal moment — notifications leave,
+/* Growth A v2 (v195 provisional) + Motion B «Κινητό κάτω»: one focal moment — notifications leave,
    then a time menu appears with NO preselected duration — the person
    chooses (Αλέξανδρος 2026-12-23). Direct start stays quiet, no time imposed. */
 (function () {
@@ -20,6 +20,7 @@
     btn.dataset.state = "choose";
     btn.setAttribute("aria-expanded", "true");
     setLabel("Διάλεξε χρόνο", "Choose your time");
+    if (window.nepsisAnalytics) window.nepsisAnalytics.track("hero_cta_clicked", { section: "home", item_id: "choose_time" });
     var arrow = btn.querySelector("b");
     if (arrow) arrow.textContent = "↓";
     if (chooser) chooser.hidden = false;
@@ -28,11 +29,23 @@
     hero.classList.remove("is-down");
     btn.dataset.state = "chips";
     btn.setAttribute("aria-expanded", "false");
-    setLabel("Βάλε το κινητό κάτω", "Put your phone down");
+    setLabel("Διάλεξε χρόνο και ξεκίνα", "Choose a time and start");
+    if (window.nepsisAnalytics) window.nepsisAnalytics.track("chooser_closed", { section: "home" });
     var arrow = btn.querySelector("b");
     if (arrow) arrow.textContent = "↓";
     if (chooser) chooser.hidden = true;
     btn.focus();
+  });
+  document.querySelectorAll(".time-choice[data-minutes]").forEach(function (choice) {
+    choice.addEventListener("click", function () {
+      var minutes = Number(choice.dataset.minutes);
+      try {
+        var one = document.getElementById("growthOneThing");
+        if (one && one.value.trim()) sessionStorage.setItem("nepsis-growth-one-thing", one.value.trim().slice(0, 120));
+        else sessionStorage.removeItem("nepsis-growth-one-thing");
+      } catch (e) {}
+      if (window.nepsisAnalytics) window.nepsisAnalytics.track("duration_chosen", { section: "home", duration: minutes });
+    });
   });
   /* Desktop-only subtle parallax on the visual (transform only, max 6px). */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
