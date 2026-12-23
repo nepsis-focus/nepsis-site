@@ -22,7 +22,8 @@
     var layer = document.createElement("span");
     layer.className = "ws-pixels";
     layer.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 12; i++) {
+    var count = window.innerWidth <= 760 ? 8 : 12;
+    for (var i = 0; i < count; i++) {
       var p = document.createElement("span");
       p.className = "ws-pixel";
       p.style.left = (4 + (i * 37) % 92) + "%";
@@ -54,7 +55,7 @@
     var img = document.createElement("img");
     img.src = prefix + "assets/blender/scene-" + scene[0] + ".svg";
     img.width = 900; img.height = 648;
-    img.loading = "lazy"; img.decoding = "async";
+    img.loading = "lazy"; img.decoding = "async"; img.fetchPriority = "low";
     img.alt = lang() === "en" ? scene[2] : scene[1];
     img.setAttribute("data-alt-el", scene[1]);
     img.setAttribute("data-alt-en", scene[2]);
@@ -79,7 +80,7 @@
         var fresh = findAnchor();
         if (fresh) { fresh.classList.add("ws-host"); fresh.appendChild(fig); }
       }
-      if (tries >= 20) clearInterval(timer);
+      if (tries >= 8) clearInterval(timer);
     }, 500);
   }
   if (document.readyState === "loading") {

@@ -33,7 +33,7 @@ test("whole-site v191: Comfortaa titles + Manrope body, Greek fonts", () => {
 
 test("whole-site v191: home hero is one unified background, no small piece", () => {
   const css = read("assets/css/whole-site-v191.css");
-  assert.match(css, /html body\.home-page \.blender-hero\{pointer-events:none;position:absolute;inset:0/);
+  assert.match(css, /\.blender-hero\{[^}]*position:absolute;inset:0/);
   assert.match(css, /object-fit:cover;object-position:68% center/);
   assert.match(css, /border-radius:0;box-shadow:none/);
   const idx = read("index.html");

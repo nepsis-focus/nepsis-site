@@ -51,7 +51,8 @@ html body.home-page .wh-hero__grid{position:relative;z-index:1}
 @media(max-width:760px){
   html body.home-page .wh-hero::after{background:linear-gradient(180deg,rgba(43,13,3,.90) 0%,rgba(61,20,7,.62) 52%,rgba(43,13,3,.48) 100%)}
   html body.home-page .blender-hero img{object-position:62% 28%}}
-/* Scroll paint budget: decorative layers composite, never repaint page. */
-.ws-scene,.ws-pixels,html body.home-page .blender-hero{contain:strict;transform:translateZ(0)}
+/* Scroll paint budget: decorative layers stay cheap on mobile — no forced
+   compositing layers (layer memory + repaint cost on iOS), pixels smaller. */
+@media(max-width:760px){.ws-pixel{width:5px;height:5px}}
 
 /* v191 */
