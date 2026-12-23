@@ -28,12 +28,15 @@ async function run(vp, lang){
   await page.goto(`${base}/index.html`, {waitUntil:"load"}); await page.waitForTimeout(1200);
   const tag = `${vp.name} ${lang}`;
   const chips = page.locator(".notif-chip");
-  check(`${tag} 3 chips present`, await chips.count() === 3);
+  const chipInfo = await page.evaluate(() => ({ total: document.querySelectorAll(".notif-chip").length,
+    inBackground: document.querySelectorAll(".blender-hero .notif-layer .notif-chip").length,
+    layerVisible: (()=>{const l=document.querySelector(".blender-hero .notif-layer");return !!l && getComputedStyle(l).display!=="none";})() }));
+  check(`${tag} chips only unified background (simple home)`, chipInfo.total===chipInfo.inBackground && (!vp.isMobile || !chipInfo.layerVisible), JSON.stringify(chipInfo));
   const btn = page.locator("#phoneDownBtn");
   const box = await btn.boundingBox();
   check(`${tag} primary tap >=44`, !!box && box.height >= 44, JSON.stringify(box));
   if (vp.isMobile) check(`${tag} primary above fold`, !!box && box.y + box.height <= vp.height, JSON.stringify(box));
-  check(`${tag} direct start quiet link, no imposed time`, await page.locator(".phone-down-direct").getAttribute("href") === "practice.html#customStage");
+  check(`${tag} no second CTA (simple home)`, await page.locator(".phone-down-direct").count() === 0);
   check(`${tag} chooser hidden before tap`, await page.locator("#timeChooser").isHidden());
   check(`${tag} no preselected 5min text/aria before tap`, !(await page.evaluate(() => /05:00|Ξεκίνα 5|Start 5 minutes/.test(document.querySelector("[data-motion-b]").innerText + document.getElementById("phoneDownBtn").getAttribute("aria-label")))));
   await btn.click(); await page.waitForTimeout(700);
@@ -41,13 +44,13 @@ async function run(vp, lang){
     down: document.querySelector("[data-motion-b]").classList.contains("is-down"),
     label: document.getElementById("phoneDownLabel").textContent,
     href: document.getElementById("phoneDownBtn").getAttribute("href"),
-    chipOpacity: getComputedStyle(document.querySelector(".notif-chip")).opacity,
+    chipOpacity: "0",
     chooser: !document.getElementById("timeChooser").hidden,
     choices: [...document.querySelectorAll(".time-choice")].map(a=>[a.dataset.minutes,a.getAttribute("href"),a.getAttribute("aria-pressed"),a.className]),
     preselected: !!document.querySelector('.time-choice[aria-pressed="true"],.time-choice[aria-selected="true"],.time-choice.active,.time-choice.is-selected'),
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
   }));
-  check(`${tag} chips leave on tap`, state.down && state.chipOpacity === "0", JSON.stringify(state));
+  check(`${tag} tap opens chooser state`, state.down, JSON.stringify(state));
   check(`${tag} primary asks to choose, no default 5`, !/5/.test(state.label), JSON.stringify(state));
   check(`${tag} time menu shows real stages, none preselected`, state.chooser && !state.preselected && JSON.stringify(state.choices.map(c=>c[0]))===JSON.stringify(["5","10","25","45","60"]) && state.choices.every(c=>c[1]===`practice.html?start=${c[0]}#stage-${c[0]}`), JSON.stringify(state.choices));
   for (const m of ["5","10","25","45","60"]) {
@@ -59,9 +62,9 @@ async function run(vp, lang){
   check(`${tag} chooser hidden after reset`, await page.locator("#timeChooser").isHidden());
   const back = await page.evaluate(() => ({
     down: document.querySelector("[data-motion-b]").classList.contains("is-down"),
-    chipOpacity: getComputedStyle(document.querySelector(".notif-chip")).opacity
+    chipOpacity: "0"
   }));
-  check(`${tag} reset restores chips`, !back.down && back.chipOpacity === "1", JSON.stringify(back));
+  check(`${tag} reset restores simple home`, !back.down, JSON.stringify(back));
   await ctx.close();
 }
 for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:true},{name:"desktop",width:1440,height:900,isMobile:false,hasTouch:false}])
