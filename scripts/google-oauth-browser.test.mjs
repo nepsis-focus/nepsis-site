@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+process.on("unhandledRejection", e => { console.log(`::error title=scripts/google-oauth-browser.test.mjs crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
 
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const artifacts = process.env.ARTIFACTS_DIR || join(tmpdir(), "nepsis-oauth-artifacts");

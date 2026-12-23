@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+process.on("unhandledRejection", e => { console.log(`::error title=scripts/focus-diary-browser.test.mjs crash::${String(e && e.stack || e).slice(0,900)}`); process.exit(1); });
 
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
