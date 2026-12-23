@@ -1,6 +1,8 @@
-/* Motion B «Κινητό κάτω» gate (v188): chips present -> tap hides them,
- * primary becomes 5-minute deep link, reset restores, direct start stays,
- * overflow 0. Mobile 390 + desktop 1440, EL + EN. */
+/* Motion B «Κινητό κάτω» gate (v190): chips present -> tap hides them and
+ * opens a time menu with NO preselected duration (Αλέξανδρος 2026-12-23:
+ * never default 5 minutes; the person chooses). Choices are the real
+ * Practice stages 5/10/25/45/60 via ?start=N#stage-N. Reset restores,
+ * direct start imposes no time, overflow 0. Mobile 390 + desktop 1440, EL+EN. */
 import { chromium } from "playwright";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -31,21 +33,30 @@ async function run(vp, lang){
   const box = await btn.boundingBox();
   check(`${tag} primary tap >=44`, !!box && box.height >= 44, JSON.stringify(box));
   if (vp.isMobile) check(`${tag} primary above fold`, !!box && box.y + box.height <= vp.height, JSON.stringify(box));
-  check(`${tag} direct start quiet link`, await page.locator(".phone-down-direct").count() === 1);
+  check(`${tag} direct start quiet link, no imposed time`, await page.locator(".phone-down-direct").getAttribute("href") === "practice.html#customStage");
+  check(`${tag} chooser hidden before tap`, await page.locator("#timeChooser").isHidden());
+  check(`${tag} no preselected 5min text/aria before tap`, !(await page.evaluate(() => /05:00|Ξεκίνα 5|Start 5 minutes/.test(document.querySelector("[data-motion-b]").innerText + document.getElementById("phoneDownBtn").getAttribute("aria-label")))));
   await btn.click(); await page.waitForTimeout(700);
   const state = await page.evaluate(() => ({
     down: document.querySelector("[data-motion-b]").classList.contains("is-down"),
     label: document.getElementById("phoneDownLabel").textContent,
     href: document.getElementById("phoneDownBtn").getAttribute("href"),
     chipOpacity: getComputedStyle(document.querySelector(".notif-chip")).opacity,
-    ready: !document.getElementById("timerReady").hidden,
+    chooser: !document.getElementById("timeChooser").hidden,
+    choices: [...document.querySelectorAll(".time-choice")].map(a=>[a.dataset.minutes,a.getAttribute("href"),a.getAttribute("aria-pressed"),a.className]),
+    preselected: !!document.querySelector('.time-choice[aria-pressed="true"],.time-choice[aria-selected="true"],.time-choice.active,.time-choice.is-selected'),
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
   }));
   check(`${tag} chips leave on tap`, state.down && state.chipOpacity === "0", JSON.stringify(state));
-  check(`${tag} primary becomes 5-min start`, /5/.test(state.label) && state.href.includes("start=5"), JSON.stringify(state));
-  check(`${tag} timer ready chip shows`, state.ready);
+  check(`${tag} primary asks to choose, no default 5`, !/5/.test(state.label), JSON.stringify(state));
+  check(`${tag} time menu shows real stages, none preselected`, state.chooser && !state.preselected && JSON.stringify(state.choices.map(c=>c[0]))===JSON.stringify(["5","10","25","45","60"]) && state.choices.every(c=>c[1]===`practice.html?start=${c[0]}#stage-${c[0]}`), JSON.stringify(state.choices));
+  for (const m of ["5","10","25","45","60"]) {
+    const box2 = await page.locator(`.time-choice[data-minutes="${m}"]`).boundingBox();
+    check(`${tag} choice ${m} tap >=44`, !!box2 && box2.height>=44 && box2.width>=44, JSON.stringify(box2));
+  }
   check(`${tag} no horizontal overflow`, state.overflow <= 0, String(state.overflow));
   await page.locator("#phoneDownReset").click(); await page.waitForTimeout(700);
+  check(`${tag} chooser hidden after reset`, await page.locator("#timeChooser").isHidden());
   const back = await page.evaluate(() => ({
     down: document.querySelector("[data-motion-b]").classList.contains("is-down"),
     chipOpacity: getComputedStyle(document.querySelector(".notif-chip")).opacity

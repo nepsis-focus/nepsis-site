@@ -1,11 +1,12 @@
-/* Motion B «Κινητό κάτω» (v188): one focal moment — notifications leave,
-   then the primary becomes the 5-minute start. Direct start stays quiet. */
+/* Motion B «Κινητό κάτω» (v190): one focal moment — notifications leave,
+   then a time menu appears with NO preselected duration — the person
+   chooses (Αλέξανδρος 2026-12-23). Direct start stays quiet, no time imposed. */
 (function () {
   var hero = document.querySelector("[data-motion-b]");
   if (!hero) return;
   var btn = document.getElementById("phoneDownBtn");
   var label = document.getElementById("phoneDownLabel");
-  var ready = document.getElementById("timerReady");
+  var chooser = document.getElementById("timeChooser");
   var reset = document.getElementById("phoneDownReset");
   if (!btn || !label) return;
   function setLabel(el, en) {
@@ -13,25 +14,24 @@
     label.setAttribute("data-en", en);
     label.textContent = document.documentElement.lang === "el" ? el : en;
   }
-  btn.addEventListener("click", function (event) {
-    if (btn.dataset.state !== "chips") return; /* ready: follow deep link */
-    event.preventDefault();
+  btn.addEventListener("click", function () {
+    if (btn.dataset.state !== "chips") return;
     hero.classList.add("is-down");
-    btn.dataset.state = "ready";
-    setLabel("Ξεκίνα 5 λεπτά", "Start 5 minutes");
+    btn.dataset.state = "choose";
+    btn.setAttribute("aria-expanded", "true");
+    setLabel("Διάλεξε χρόνο", "Choose your time");
     var arrow = btn.querySelector("b");
-    if (arrow) arrow.textContent = "→";
-    if (ready) ready.hidden = false;
-    if (reset) reset.hidden = false;
+    if (arrow) arrow.textContent = "↓";
+    if (chooser) chooser.hidden = false;
   });
   if (reset) reset.addEventListener("click", function () {
     hero.classList.remove("is-down");
     btn.dataset.state = "chips";
+    btn.setAttribute("aria-expanded", "false");
     setLabel("Βάλε το κινητό κάτω", "Put your phone down");
     var arrow = btn.querySelector("b");
     if (arrow) arrow.textContent = "↓";
-    if (ready) ready.hidden = true;
-    reset.hidden = true;
+    if (chooser) chooser.hidden = true;
     btn.focus();
   });
   /* Desktop-only subtle parallax on the visual (transform only, max 6px). */
