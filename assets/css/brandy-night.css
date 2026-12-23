@@ -1018,3 +1018,22 @@ html body.home-page .motion-b.is-down .notif-layer{opacity:0;transform:scale(.97
   html body.wp--plus .bvp-price{margin:10px 0 12px}
   html body.wp--plus .bvp-note{margin-top:12px}
 }
+
+/* Premium mobile height safety margin (CI fonts render taller) */
+@media(max-width:760px){
+  html body.wp--plus main .rb-spotlights{gap:6px}
+  html body.wp--plus main .spotlight-card{padding:12px 14px}
+  html body.wp--plus main .np-value{margin-top:10px}
+  html body.wp--plus main .np-h{margin:14px 0 8px}
+  html body.wp--plus main .np-grid{gap:8px}
+  html body.wp--plus main .np-grid>*{padding:12px}
+  html body.wp--plus main .np-week{gap:6px}
+  html body.wp--plus main .np-week li{padding:8px 10px}
+  html body.wp--plus main .np-always{padding:14px}
+  html body.wp--plus main .wp-workbooks__list{gap:5px!important}
+  html body.wp--plus main .wp-workbooks__list li{padding:5px 7px!important;line-height:1.25}
+  html body.wp--plus main .plus-status{padding:12px}
+  html body.wp--plus main .content-section{margin-top:14px}
+  html body.wp--plus main .info-card{padding:16px}
+  html body.wp--plus main .faq-list{gap:6px}
+}
