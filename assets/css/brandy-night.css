@@ -1046,3 +1046,13 @@ html body.home-page .motion-b.is-down .notif-layer{opacity:0;transform:scale(.97
   html body.wp--plus .np-h{margin:10px 0 6px}
   html body.wp--plus .content-section{margin-top:10px}
 }
+@media(max-width:760px){
+  html body.wp--plus main .rb-spotlights{gap:4px}
+  html body.wp--plus main .spotlight-card{padding:10px 12px}
+  html body.wp--plus main .np-grid{gap:6px}
+  html body.wp--plus main .np-grid>*{padding:10px}
+  html body.wp--plus main .info-card{padding:14px}
+  html body.wp--plus main .faq-list{gap:4px}
+  html body.wp--plus .bvp-sub{margin-bottom:10px}
+  html body.wp--plus .bvp-price{margin:8px 0 10px}
+}
