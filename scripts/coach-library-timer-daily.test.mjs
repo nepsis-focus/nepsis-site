@@ -135,20 +135,11 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   await page.waitForFunction((prev) => { const m = document.body.innerText.match(/\b\d{1,2}:\d{2}(?::\d{2})?\b/); return m && m[0] !== prev; }, t1, { timeout: 20000 }).catch(() => {});
   const t2 = await timeText();
   check(`${vp.name} timer counts down`, t1 && t2 && t1 !== t2, `${t1} -> ${t2}`);
-  await page.locator(".study-push-trigger").waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
-  const pushGeom = await page.evaluate(() => {
-    const b = document.querySelector(".study-push-trigger");
-    if (!b) return { found:false };
-    const r = b.getBoundingClientRect();
-    return { found:true, text:b.textContent, left:r.left, right:r.right, top:r.top, bottom:r.bottom,
-      height:r.height, vw:innerWidth, vh:innerHeight, pos:getComputedStyle(b).position };
-  });
-  check(`${vp.name} push button fully inside viewport while timer runs`,
-    pushGeom.found && pushGeom.pos==="fixed" && pushGeom.left>=8 && pushGeom.right<=pushGeom.vw-8 &&
-    pushGeom.top>=0 && pushGeom.bottom<=pushGeom.vh && pushGeom.height>=44, JSON.stringify(pushGeom));
-  if (pushGeom.found) { await page.locator(".study-push-trigger").click(); await page.waitForTimeout(700);
-    check(`${vp.name} push button opens dialog`, await page.evaluate(()=>!!document.querySelector("dialog.study-push[open]")));
-    await page.evaluate(()=>document.querySelector("dialog.study-push[open]")?.close()); await page.waitForTimeout(400); }
+  // Push button removed (Αλέξανδρος 2026-12-24): it floated over every
+  // page while the timer ran. It must never come back.
+  await page.waitForTimeout(800);
+  check(`${vp.name} no push button while timer runs`,
+    await page.evaluate(()=>document.querySelectorAll(".study-push-trigger").length) === 0);
   const pauseBtn = page.locator("[data-start]").filter({hasText:/Παύση/}).first();
   check(`${vp.name} timer pause button visible`, await pauseBtn.count()>0 && await pauseBtn.isVisible());
   if (await pauseBtn.count()) { await pauseBtn.scrollIntoViewIfNeeded(); await pauseBtn.click(); await page.waitForTimeout(1200);

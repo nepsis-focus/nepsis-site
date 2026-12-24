@@ -93,7 +93,7 @@ html.np-side-ready .fr-menu-button {
   border-radius: 999px;
   background: linear-gradient(160deg, #571F0A, #3A1404);
   border: 1px solid rgba(251, 186, 114, .45);
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .65);
+  box-shadow: 0 10px 24px -14px rgba(43, 13, 3, .65);
   color: #FBBA72;
   text-decoration: none;
   touch-action: manipulation;
