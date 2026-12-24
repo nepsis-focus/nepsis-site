@@ -522,7 +522,9 @@ for (const vp of VIEWPORTS) {
         "#stages #knowledge", "#stages #windowsTimer", ".v11-bot__bubble"];
       return sels.filter(s => {
         const el = document.querySelector(s);
-        return el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().height > 0;
+        // v197: extras live inside a closed <details> — checkVisibility
+        // is the honest test (closed = not shown, function kept).
+        return el && el.checkVisibility();
       });
     });
     check(`stages-only-flow [${vp.name}]`, belowFlow.length === 0, JSON.stringify(belowFlow));

@@ -72,7 +72,7 @@ const scanContrast = () => {
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
     if (!own || e.disabled) continue;
     const s = getComputedStyle(e), r = e.getBoundingClientRect();
-    if (s.display === "none" || s.visibility === "hidden" || r.width === 0 || r.height === 0) continue;
+    if (!e.checkVisibility() || s.display === "none" || s.visibility === "hidden" || r.width === 0 || r.height === 0) continue; // closed <details> (v197) is not visible text
     let op = 1;
     const chain = [];
     for (let a = e; a; a = a.parentElement) { chain.push(a); op *= parseFloat(getComputedStyle(a).opacity || 1); }

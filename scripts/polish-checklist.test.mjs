@@ -91,7 +91,7 @@ for (const vp of [{ name: "mobile", width: 390, height: 844 },
       document.querySelectorAll(".btn, .btn-primary, .primary, .tool-button, .coach-btn")
         .forEach((el) => {
           const s = getComputedStyle(el), rect = el.getBoundingClientRect();
-          if (!rect.width || s.display === "none") return;
+          if (!el.checkVisibility() || !rect.width || s.display === "none") return; // closed <details> (v197)
           const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.2;
           const inner = rect.height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
           const txt = (el.innerText || "").trim().replace(/\s+/g, " ");
