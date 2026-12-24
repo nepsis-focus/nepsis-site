@@ -127,3 +127,15 @@ html body.home-page .nepsis-analytics-link{display:inline-block!important;paddin
   html body.practice-page main details>summary{min-height:52px;padding-block:10px}
   html body.practice-page .growth-quick__choice{min-height:56px!important}
 }
+@media (max-width:899px){
+  /* Footer mobile own design: 2-column tappable grid, not a tall desktop stack */
+  html body footer{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  html body footer a{min-height:48px}
+}
+@media (max-width:899px){
+  html body footer .foot{display:block}
+  html body footer .foot>span{display:block;margin-block:6px}
+  html body footer .foot a{display:inline;min-height:0;padding-block:6px}
+  html body footer .footer-social{display:flex;flex-wrap:wrap;gap:8px}
+  html body footer .footer-social a{min-height:48px}
+}
