@@ -43,7 +43,7 @@ html body .more-card small{font-size:14px;line-height:1.35}
 /* Footer stacks, links tappable, nothing covered by bottom UI */
 html body footer{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 html body footer a{min-height:48px;display:inline-flex;align-items:center}
-html body.home-page .nepsis-analytics-link{color:#FFD09A!important}
+html body.home-page .nepsis-analytics-link{display:inline-block!important;padding:6px 12px!important;border-radius:999px!important;background:#3A1404!important;color:#FFD09A!important;-webkit-text-fill-color:#FFD09A!important}
 
 @media (prefers-reduced-motion:reduce){
   html body *{transition:none!important;animation:none!important}
@@ -72,28 +72,74 @@ html body.home-page .nepsis-analytics-link{color:#FFD09A!important}
   html body footer a{min-height:44px}
 }
 
+/* ---------- 3) MOBILE design on EVERY page (2026-12-24) ----------
+   Αλέξανδρος: οι αλλαγές δεν φαίνονταν στο κινητό γιατί το mobile-first
+   φόρτωνε μόνο Αρχική/Εξάσκηση/Περισσότερα. Τώρα όλες οι σελίδες:
+   κινητό = δική του διάταξη (μία στήλη, μεγάλα tap, ευανάγνωστα),
+   PC = δική του (πολλές στήλες, πλατύ container). Ίδιες λειτουργίες. */
+@media (max-width:899px){
+  html body:not(.home-page) main{padding-inline:16px}
+  html body main section{margin-block:20px}
+  html body h1{font-size:32px!important;line-height:1.15}
+  html body h2{font-size:23px!important;line-height:1.25}
+  html body h3{font-size:19px;line-height:1.3}
+  html body main p,html body main li{font-size:16px;line-height:1.6}
+  html body main small{font-size:14px;line-height:1.45}
+  /* One column: desktop grids never squeeze into the phone */
+  html body main [class*="grid"]:not(.more-grid){grid-template-columns:1fr!important}
+  html body main [class*="cols"]{grid-template-columns:1fr!important}
+  html body main img,html body main video{max-width:100%;height:auto;border-radius:24px}
+  html body main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* Every tappable thing thumb-size, round, orange-readable */
+  html body main a[class*="btn"],html body main a[class*="chip"],html body main a[class*="pill"],
+  html body main button[class*="chip"],html body main [class*="filter"] button,
+  html body main [class*="tab"] button{min-height:48px;display:inline-flex;align-items:center;border-radius:999px;padding-inline:18px}
+  html body main input,html body main select,html body main textarea{min-height:52px;font-size:16px;width:100%}
+  /* Cards full-width, own mobile radius/padding */
+  html body main [class*="card"]{border-radius:28px}
+  /* Header not squeezed desktop: controls 48px, no crowding */
+  html body header button,html body header a{min-height:48px}
+  /* Floating bot never covers content/CTA on phone */
+  html body [class*="bot-fab"],html body [class*="floating"]{width:52px;height:52px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  html body{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
 @media (min-width:900px){
-  html body.home-page.home-simple .wh-hero{min-height:calc(100svh - 66px);display:flex;align-items:center}
-  html body.home-page.home-simple .wh-hero__grid{
-    display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;
-    align-items:center;gap:clamp(36px,5vw,72px);max-width:1240px;box-sizing:border-box;
-    margin-inline:auto;padding:clamp(28px,4vh,48px) clamp(32px,5vw,72px);text-align:left
-  }
-  html body.home-page.home-simple .wh-hero__copy{
-    grid-column:1;grid-row:1;align-items:flex-start;max-width:560px;text-align:left
-  }
-  html body.home-page.home-simple .home-ring{display:none}
-  html body.home-page.home-simple .wh-hero h1{max-width:none;font-size:clamp(3rem,4vw,3.8rem)!important;line-height:1.04;text-align:left}
-  html body.home-page.home-simple .wh-lead{max-width:38ch;text-align:left}
-  html body.home-page.home-simple .wh-cta{width:100%;justify-content:flex-start}
-  html body.home-page.home-simple .wh-note{align-self:flex-start}
-  html body.home-page.home-simple .wh-hero.motion-b .blender-hero{
-    grid-column:2;grid-row:1;position:relative;inset:auto;z-index:0;width:100%;max-width:560px;
-    height:auto;aspect-ratio:4/3;margin:0;opacity:1
-  }
-  html body.home-page.home-simple .wh-hero.motion-b .blender-hero picture{height:100%}
-  html body.home-page.home-simple .wh-hero.motion-b .blender-hero img{
-    width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:32px;
-    box-shadow:0 24px 60px rgba(143,37,12,.38)
-  }
+  /* Desktop own design: wide centred container, multi-column stays */
+  html body main{max-width:1200px;margin-inline:auto;padding-inline:32px}
+  html body main p,html body main li{font-size:17px;line-height:1.65}
+}
+@media (max-width:899px){
+  html body main button,html body main .filter{min-height:48px!important}
+  html body main p a{padding-block:8px}
+}
+@media (max-width:899px){
+  /* Practice stays near one screen on phone (gate <=1500px incl. CI fonts) */
+  html body.practice-page main section{margin-block:6px}
+  html body.practice-page h1{font-size:28px!important}
+  html body.practice-page main p{font-size:15px;line-height:1.45}
+}
+@media (max-width:899px){
+  html body.practice-page footer{gap:4px;padding-bottom:12px}
+  html body.practice-page main{padding-top:8px}
+}
+@media (max-width:899px){
+  html body.practice-page main .card{padding:18px}
+  html body.practice-page main details>summary{min-height:52px;padding-block:10px}
+  html body.practice-page .growth-quick__choice{min-height:56px!important}
+}
+@media (max-width:899px){
+  /* Footer mobile own design: 2-column tappable grid, not a tall desktop stack */
+  html body footer{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  html body footer a{min-height:48px}
+}
+@media (max-width:899px){
+  html body footer .foot{display:block}
+  html body footer .foot>span{display:block;margin-block:6px}
+  html body footer .foot a{display:inline;min-height:0;padding-block:6px}
+  html body footer .footer-social{display:flex;flex-wrap:wrap;gap:8px}
+  html body footer .footer-social a{min-height:48px}
+}
+@media (max-width:899px){
+  html body.wp--plus main section{margin-block:12px}
+  html body.wp--plus main .card{padding:18px}
 }
