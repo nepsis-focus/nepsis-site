@@ -86,6 +86,7 @@ for (const vp of [[390, 844], [1440, 900]]) {
     const chips = document.querySelector(".free-time-chips .np-tab-indicator");
     const spring = getComputedStyle(document.querySelector(".flow-main-btn") || document.body)
       .transitionTimingFunction;
+    const _pd=document.getElementById("practicePlan"); if(_pd) _pd.open=true;
     document.getElementById("customStage")?.scrollIntoView();
     document.getElementById("flowReadyYes")?.click();
     await new Promise((r) => setTimeout(r, 120));

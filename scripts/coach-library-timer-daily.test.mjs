@@ -125,6 +125,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   // Timer
   page = await newPage(vp);
   await page.goto(`${base}/practice.html`, {waitUntil:"load"}); await page.waitForTimeout(1800);
+  await page.locator("#practicePlanSummary").click(); await page.waitForTimeout(300);
   await page.locator("#flowReadyYes").click(); await page.waitForTimeout(700);
   await page.locator("#flowToRatio").click(); await page.waitForTimeout(700);
   await page.locator("#flowToConfirm").click(); await page.waitForTimeout(700);

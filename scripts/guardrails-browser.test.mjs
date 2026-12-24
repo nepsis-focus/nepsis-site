@@ -334,6 +334,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp, "el");
     await goto(page, "practice.html");
+    await page.locator("#practiceIntention > summary").click();
     await page.waitForSelector(".daily-card__btn", { timeout: 8000 }).catch(() => {});
     const before = await page.evaluate(() => ({
       card: !!document.querySelector(".daily-card"),
@@ -741,6 +742,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "practice.html");
+    await page.locator("#practiceIntention > summary").click();
     const entry = page.locator("#voiceIntentionEntry");
     await entry.scrollIntoViewIfNeeded();
     await entry.click();
