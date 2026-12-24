@@ -134,7 +134,7 @@ for (const vp of [
   check(`${vp.name} diary passphrase toggles present`, diary.toggles === 3, JSON.stringify(diary));
   check(`${vp.name} diary already-have import present`, diary.haveDiary);
   check(`${vp.name} diary footer privacy+terms`,
-    diary.footer.includes("privacy.html") && diary.footer.includes("terms.html"),
+    diary.footer.some(h=>/(^|\/)privacy$/.test(h)) && diary.footer.some(h=>/(^|\/)terms$/.test(h)),
     JSON.stringify(diary.footer));
   await page.fill("#newPass", "dokimi-frasis-123");
   await page.click('[data-pass-toggle="newPass"]');

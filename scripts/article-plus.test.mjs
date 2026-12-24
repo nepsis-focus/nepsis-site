@@ -6,7 +6,7 @@ test("every article ends with quiet Nepsis+ line to premium",()=>{
   for(const f of readdirSync(new URL("../tips/",import.meta.url)).filter(x=>x.endsWith(".html")&&x!=="index.html")){
     const s=read("tips/"+f);
     assert.equal((s.match(/class="tip-plus"/g)||[]).length,1,f+" one line");
-    assert.match(s,/tip-plus[\s\S]*?href="\.\.\/premium\.html" data-whop-upsell="article"/,f+" premium link+tracking");
+    assert.match(s,/tip-plus[\s\S]*?href="\.\.\/premium" data-whop-upsell="article"/,f+" premium link+tracking");
     assert.match(s,/Θες ρυθμό κάθε μέρα;/,f+" EL");
     assert.match(s,/Want a daily rhythm\?/,f+" EN");
   }

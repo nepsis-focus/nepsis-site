@@ -1083,6 +1083,7 @@ html body main .ts-exams-link{min-height:48px;display:inline-flex;align-items:ce
 @media(max-width:760px){html body main .ts-chooser{grid-template-columns:1fr}html body main .ts-choice{min-height:72px}html body main .ts-cta{display:flex;width:100%}html body main .ts-exams-card{flex-direction:column;align-items:flex-start;padding:20px}}
 html body main .ts-choice:focus-visible,html body main .ts-faqs summary:focus-visible,html body main .ts-exams-link:focus-visible,html body main .ts-cta:focus-visible{outline:3px solid #FBBA72;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html body main .ts-choice{transition:none}}
+
 /* Simple home v191 (Αλέξανδρος 2026-12-23): one screen, one action, no fillers.
    Wow from ring/light/empty space. Round controls, same Brandy bg, orange letters. */
 html body.home-simple .wh-hero{min-height:calc(100svh - 150px);display:flex;align-items:center}
@@ -1160,10 +1161,153 @@ html body .np-side .wc-app::after{content:"›";position:absolute;right:16px;top
 html body .np-side .wc-label{font-size:17px}
 }
 @media(max-width:640px){html body .np-side__fold{width:auto!important;flex:0 1 auto}html body .np-side__fold::after{display:none!important}}
-/* Simple home on whole-site background (v194 rebase): notifications are
-   background only — on mobile they must never sit over the one action. */
-@media(max-width:760px){html body.home-page.home-simple .wh-hero.motion-b .blender-hero .notif-layer{display:none!important}}
-html body.home-simple footer{background:none!important;box-shadow:none!important;border:0!important}
-/* v195 mobile-first merge: primary full-width thumb zone on mobile only,
-   desktop keeps its own auto-width centred button (separate designs). */
-@media(max-width:899px){html body.home-simple .wh-cta{width:100%}html body.home-simple .wh-btn{width:100%}}
+
+
+/* Growth A v2 (v195 provisional): 2 taps, no preselected duration. */
+html body.practice-page .growth-quick{margin:0 0 16px;text-align:center}
+html body.practice-page .growth-quick p{margin:0 0 10px;color:#FFE8CF;font-weight:800}
+html body.practice-page .growth-quick__row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+html body.practice-page .growth-quick__choice{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:48px;padding:10px 16px;border-radius:999px;background:rgba(87,31,10,.88);color:#FBBA72;font-weight:900;font-size:1rem;text-decoration:none;box-shadow:0 12px 28px rgba(143,37,12,.35);transition:transform .12s cubic-bezier(.16,1,.3,1),background .18s ease,color .18s ease}
+html body.practice-page .growth-quick__choice:hover{background:#CA5310;color:#FFE8CF}
+html body.practice-page .growth-quick__choice:active{transform:scale(.97)}
+html body.practice-page .growth-quick__choice:focus-visible{outline:3px solid #FBBA72;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html body.practice-page .growth-quick__choice{transition:none!important}}
+/* Growth chooser A «Δαχτυλίδι» (Αλέξανδρος επέλεξε 2026-12-23): μεγάλος δακτύλιος,
+   διάρκειες σε τροχιά, κέντρο «?» → arc γεμίζει. Premium, όχι pills. */
+html body.home-page .motion-b .time-ring{position:relative;width:min(320px,84vw);aspect-ratio:1;margin:18px auto 6px}
+html body.home-page .motion-b .time-ring__glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(251,186,114,.34),rgba(202,83,16,.16) 55%,transparent 72%);pointer-events:none}
+html body.home-page .motion-b .time-ring__svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+html body.home-page .motion-b .time-ring__track{fill:none;stroke:rgba(251,186,114,.18);stroke-width:9}
+html body.home-page .motion-b .time-ring__arc{fill:none;stroke:#FBBA72;stroke-width:9;stroke-linecap:round;stroke-dasharray:527.8;stroke-dashoffset:527.8;filter:drop-shadow(0 0 10px rgba(251,186,114,.55));transition:stroke-dashoffset .38s cubic-bezier(.16,1,.3,1)}
+html body.home-page .motion-b .time-ring__center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;pointer-events:none;text-align:center}
+html body.home-page .motion-b .time-ring__center strong{font-size:4.4rem;line-height:1;font-weight:900;color:#FFE8CF;text-shadow:0 10px 34px rgba(143,37,12,.55)}
+html body.home-page .motion-b .time-ring__center span{color:#FBBA72;font-weight:800;font-size:.92rem;letter-spacing:.04em}
+html body.home-page .motion-b .time-ring .time-choice{position:absolute;left:50%;top:50%;width:76px;height:76px;min-width:76px;min-height:76px;padding:0;border-radius:50%;flex-direction:column;gap:0;background:radial-gradient(circle at 34% 28%,#CA5310,#8F250C 72%);color:#FFE8CF;box-shadow:0 18px 38px rgba(87,31,10,.55),inset 0 1px 0 rgba(251,186,114,.45);transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(min(320px,84vw) * -.42)) rotate(calc(var(--a) * -1));transition:transform .16s cubic-bezier(.16,1,.3,1),background .18s ease}
+html body.home-page .motion-b .time-ring .time-choice b{font-size:1.55rem;line-height:1;font-weight:900}
+html body.home-page .motion-b .time-ring .time-choice small{font-size:.75rem;font-weight:800;color:#FBBA72;letter-spacing:.06em}
+html body.home-page .motion-b .time-ring .time-choice:hover,html body.home-page .motion-b .time-ring .time-choice:focus-visible{background:radial-gradient(circle at 34% 28%,#FBBA72,#CA5310 74%);color:#571F0A}
+html body.home-page .motion-b .time-ring .time-choice:hover small,html body.home-page .motion-b .time-ring .time-choice:focus-visible small{color:#8F250C}
+html body.home-page .motion-b .time-ring .time-choice:active{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(min(320px,84vw) * -.42)) rotate(calc(var(--a) * -1)) scale(.94)}
+html body.home-page .motion-b .time-ring__pixels{position:absolute;inset:0;pointer-events:none}
+html body.home-page .motion-b .time-ring__pixels i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:2px;background:#FBBA72;opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(calc(min(320px,84vw) * -.52)) scale(.4);animation:ringPixel .5s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--p)*28ms)}
+html body.home-page .motion-b .time-ring__pixels i:nth-child(3n){background:#CA5310}
+html body.home-page .motion-b .time-ring__pixels i:nth-child(4n){background:#FFE8CF;width:5px;height:5px}
+@keyframes ringPixel{to{opacity:.9;transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(calc(min(320px,84vw) * -.56)) scale(1)}}
+@media(min-width:900px){html body.home-page .motion-b .time-ring{width:360px;margin-inline:auto}html body.home-page .motion-b .time-ring .time-choice{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-151px) rotate(calc(var(--a) * -1))}html body.home-page .motion-b .time-ring .time-choice:active{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-151px) rotate(calc(var(--a) * -1)) scale(.94)}html body.home-page .motion-b .time-ring__pixels i{transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(-187px) scale(.4)}@keyframes ringPixel{to{opacity:.9;transform:translate(-50%,-50%) rotate(calc(var(--p)*30deg)) translateY(-201px) scale(1)}}}
+@media(prefers-reduced-motion:reduce){html body.home-page .motion-b .time-ring__arc,html body.home-page .motion-b .time-ring .time-choice{transition:none!important}html body.home-page .motion-b .time-ring__pixels i{animation:none!important;opacity:.7}}
+html body.home-page .motion-b .time-ring .time-choice b{color:inherit}
+
+/* ===== Wow designer pass v198 (Αλέξανδρος 2026-12-23, approved) =====
+   Every button/control round, no square/white box anywhere, ONE same
+   Brandy-night background on every page/function, letters orange/caramel
+   on red/brandy and always readable. Wow + simple understanding:
+   one primary action, quiet neighbours. Tokens first, then enforcement. */
+:root{
+  --wow-bg:#2B0D03;
+  --wow-hero:linear-gradient(150deg,rgba(143,37,12,.92),rgba(61,20,7,.96));
+  --wow-title:#FBBA72;      /* caramel titles on brandy */
+  --wow-ink:#FFD09A;        /* light orange body text, contrast >9:1 */
+  --wow-muted:#F0A868;      /* darker orange quiet text, contrast >7:1 */
+  --wow-surface:#3D1407;
+  --wow-pill:999px;
+  --wow-card-radius:32px;
+  --ds-ink:var(--wow-ink); --ds-ink-warm:var(--wow-ink);
+  --ds-muted:var(--wow-muted); --foreground:var(--wow-ink);
+  --card-foreground:var(--wow-ink); --popover-foreground:var(--wow-ink);
+  --secondary-foreground:var(--wow-ink); --muted-foreground:var(--wow-muted);
+  --v11-ink:var(--wow-ink); --fg:var(--wow-ink); --ink:var(--wow-ink);
+}
+html{background:var(--wow-bg) !important}
+html body,html body.v11{color:var(--wow-ink) !important}
+/* orange letter hierarchy: caramel titles, light-orange body, muted orange quiet */
+html body[class][class][class][class] :is(h1,h2,h3,h4,h5,h6){color:var(--wow-title) !important;-webkit-text-fill-color:var(--wow-title) !important}
+html body[class][class][class] :is(p,li,td,th,label,figcaption,blockquote,span,strong,div){color:var(--wow-ink)}
+html body :is(small,.muted,.note,.wh-note,.wh-lead,.wp-sub){color:var(--wow-muted) !important}
+html body a{color:var(--wow-title)}
+html body a:hover{color:var(--wow-ink)}
+html body .v11-wordmark,html body .wordmark,html body .logo{color:var(--wow-title) !important}
+/* primary stays dark letters on caramel gradient (readable), everything else orange */
+html body :is(.wh-btn,.btn-primary,button[type="submit"],.cta-btn,.np-newsletter-button){
+  color:#2B0D03 !important;border-radius:var(--wow-pill) !important}
+html body :is(.wh-btn,.btn-primary,.cta-btn) :is(span,b){color:#2B0D03 !important}
+/* EVERY control round: buttons, inputs, selects, textareas, role=button, chips */
+html body :is(button,input,select,textarea,[role="button"],.btn,.button,.chip,.tag,.pill,.badge){
+  border-radius:var(--wow-pill) !important}
+html body :is(button,.btn,.button,.chip,.tag,.pill,.badge){
+  color:var(--wow-ink) !important}
+html body :is(.wh-btn,.btn-primary,button[type="submit"],.cta-btn,.np-newsletter-button){
+  color:#2B0D03 !important}
+/* inputs: dark brandy surface, orange letters — no cream/white boxes */
+html body :is(input,textarea,select){
+  background:var(--wow-surface) !important;color:var(--wow-ink) !important;
+  border:1px solid rgba(251,186,114,.55) !important}
+html body :is(input,textarea)::placeholder{color:var(--wow-muted) !important;opacity:1}
+html body select option{background:var(--wow-surface);color:var(--wow-ink)}
+/* cards rounder, one radius token */
+html body :is(.card,.panel,.sheet,.modal,.drawer,.v11-sheet,.np-card,.info-card,
+  [class$="-card"],[class*="-card "],[class$="__card"],[class*="__card "]){
+  border-radius:var(--wow-card-radius) !important;color:var(--wow-ink) !important}
+/* ONE hero background everywhere (home unified scene stays transparent above body) */
+html body :is(.wp-head,.cm-hero,.dc-hero){
+  background:var(--wow-hero) !important;border-radius:var(--wow-card-radius) !important}
+html body .wp-head__art,html body .cm-hero__art{background:transparent !important}
+/* newsletter row: brandy, never cream */
+html body .np-newsletter-row{background:var(--wow-surface) !important;
+  border:1px solid rgba(251,186,114,.4) !important;border-radius:var(--wow-pill) !important}
+html body .np-newsletter-input{background:transparent !important;color:var(--wow-ink) !important}
+html body .np-newsletter-input::placeholder{color:var(--wow-muted) !important}
+html body .np-newsletter-label{color:var(--wow-title) !important}
+/* QR: only the QR interior stays light for scanning, round brandy frame */
+html body :is(.wc-qr,.fz-qr){border-radius:var(--wow-card-radius) !important;
+  box-shadow:0 0 0 6px var(--wow-surface),0 24px 48px -24px rgba(74,30,10,.75) !important}
+/* footer/header orange letters on same brandy */
+html body footer :is(p,li,a,span,small){color:var(--wow-muted) !important}
+html body :is(.nepsis-lang-select,.home-nav__lang,.language-switch){color:var(--wow-ink) !important}
+::selection{background:#CA5310;color:#FFD09A}
+html body .wp-head::before,html body .cm-hero::before{
+  background:radial-gradient(circle,rgba(251,186,114,.22),rgba(251,186,114,0) 68%) !important}
+
+
+/* v194 combined: chooser ring replaces home ring (one ring at a time);
+   Blender scene stays unified background behind hero, never a card. */
+html body.home-simple .wh-hero.is-down .home-ring{display:none}
+html body.home-simple .blender-hero{opacity:.38}
+html body.home-simple .blender-hero .notif-layer{display:none!important}
+html body.home-page .motion-b .time-ring{margin-inline:auto}
+html body.home-simple .time-chooser__label{color:#FBBA72;font-weight:800;font-size:1.05rem}
+/* v194 menu v2 must be reachable: v11 hid the shared side menu; restore
+   toggle/panel/scrim (original structure, opaque brandy above). */
+html body.v11 .np-menu-toggle{display:grid!important}
+html body.v11 .np-side{display:flex!important}
+html body.v11 .np-side-scrim{display:block!important}
+/* v194 menu toggle fixed top-left round brandy; Αρχή pill beside it,
+   header content shifted so nothing overlaps (mobile/desktop separate). */
+html body .np-menu-toggle{position:fixed!important;top:calc(9px + env(safe-area-inset-top,0px));left:12px;z-index:1004;width:48px;height:48px;border-radius:50%!important;background:rgba(87,31,10,.92)!important;border:0!important;color:#FBBA72!important;box-shadow:0 12px 28px -12px rgba(43,13,3,.6)}
+html body.home-page .nepsis-top-nav{margin-left:56px}
+@media(max-width:640px){
+  html body.home-page .site-header__start .wordmark{display:none!important}
+  html body:not(.home-page) header .logo,html body:not(.home-page) header .wordmark{margin-left:52px}
+}
+@media(min-width:641px){
+  html body.home-page .site-header__inner{padding-left:176px}
+  html body:not(.home-page) header .logo,html body:not(.home-page) header .wordmark{margin-left:52px}
+}
+html body.v11 .np-side{position:fixed!important;top:0;bottom:0;left:0;z-index:1002}
+html body.v11 .np-side-scrim{position:fixed!important;inset:0;z-index:1001}
+html body.home-simple .wh-hero__grid{grid-template-columns:1fr!important}
+html body.home-simple .wh-cta{width:100%}
+@media(max-width:640px){html body.home-simple .wh-btn{width:min(100%,420px)}}
+html body.home-page.home-simple .wh-hero__grid{grid-template-columns:1fr!important}
+/* v194 guardrail fixes: readable dark letters on caramel Plus panel,
+   round card actions, desktop home pill beside toggle without covering
+   wordmark, back arrow clear of menu toggle, toggle hidden under menu. */
+html body[class][class][class][class][class] main .book-vs-plus .bvp-plus :is(h3,p,li,span,small,strong){color:#2B0D03 !important;-webkit-text-fill-color:#2B0D03 !important}
+html body .card-actions{border-radius:32px !important;box-shadow:none !important}
+html body.home-page .site-header__start .wordmark{display:none !important}
+@media(min-width:641px){
+  html body.home-page .site-header__inner{padding-left:0}
+  /* Desktop separate: Αρχή pill beside the menu toggle, never over it. */
+  html body.home-page .nepsis-top-nav{margin-left:56px}
+}
+html body:not(.home-page) .nav-home-back{margin-left:56px !important}
+html body.v11-menu-open .np-menu-toggle{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}

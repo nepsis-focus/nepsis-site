@@ -147,7 +147,7 @@
         else localStorage.removeItem("nepsis-pending-intention");
       } catch (e) {}
       const first = Math.min(block, total);
-      const next = new URL("practice.html", window.location.href);
+      const next = new URL("practice", window.location.href);
       next.searchParams.set("custom", "1");
       next.searchParams.set("coachStart", String(first));
       next.searchParams.set("customTotal", String(total));
@@ -277,12 +277,12 @@
   function formatTime(seconds) { seconds = Math.max(0, Math.floor(seconds)); const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), ss = seconds % 60; return h > 0 ? h + ":" + String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0") : String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0"); }
   function showBreak(remaining, total, block, rest, savedUntil) {
     const nextFocus = Math.min(block, remaining);
-    const next = new URL("practice.html", window.location.href);
+    const next = new URL("practice", window.location.href);
     next.searchParams.set("custom","1"); next.searchParams.set("coachStart",String(nextFocus));
     next.searchParams.set("customTotal",String(total)); next.searchParams.set("customBlock",String(block));
     next.searchParams.set("customBreak",String(rest)); next.searchParams.set("customRemaining",String(remaining));
     next.hash = "stage-" + nextFocus;
-    const reset = new URL("reset.html", window.location.href);
+    const reset = new URL("reset", window.location.href);
     reset.searchParams.set("customBreak",String(rest)); reset.searchParams.set("customNext",next.href); reset.searchParams.set("customBreakUntil",String(savedUntil || (Date.now() + rest * 60 * 1000)));
     const until = savedUntil || (Date.now() + rest * 60 * 1000);
     const currentUrl = new URL(window.location.href);

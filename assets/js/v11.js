@@ -42,7 +42,7 @@
   var el = lang === "el";
   function t(greek, english) { return el ? greek : english; }
   function url(path) { return new URL(path, SITE_ROOT).href; }
-  var page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  var page = (location.pathname.split("/").filter(Boolean).pop() || "index").replace(/\.html$/, "") || "index";
   if (page === "") page = "index";
 
   /* ---- top: visible logo wordmark, language select, profile ---- */
@@ -66,7 +66,7 @@
       prof.type = "button";
       prof.addEventListener("click", function () { acc.click(); });
     } else {
-      prof.href = url("my-nepsis.html");
+      prof.href = url("my-nepsis");
     }
     prof.textContent = t("Προφίλ", "Profile");
     actions.appendChild(prof);
@@ -120,10 +120,10 @@
   pillIndicator.setAttribute("aria-hidden", "true");
   pill.appendChild(pillIndicator);
   var pillItems = [];
-  [["index.html", t("Αρχή", "Start"), "index", "house"],
-   ["practice.html", t("Εξάσκηση", "Practice"), "practice", "timer"],
-   ["my-nepsis.html", t("Εγώ", "Me"), "my-nepsis", "chart-column"],
-   ["more.html", t("Περισσότερα", "More"), "more", "menu"]].forEach(function (item) {
+  [["./", t("Αρχή", "Start"), "index", "house"],
+   ["practice", t("Εξάσκηση", "Practice"), "practice", "timer"],
+   ["my-nepsis", t("Εγώ", "Me"), "my-nepsis", "chart-column"],
+   ["more", t("Περισσότερα", "More"), "more", "menu"]].forEach(function (item) {
     var a = document.createElement("a");
     a.href = url(item[0]);
     a.innerHTML = icon(item[3], "v11-pill-ic") + "<span>" + item[1] + "</span>";
@@ -276,7 +276,7 @@
       document.body.classList.contains("vi-open") ||
       document.body.classList.contains("v11-send-open") ||
       !!document.querySelector(
-        ".acc-modal.open,.drawer.open,.nepsis-lang-sheet.open,.nepsis-home-panel," +
+        ".acc-modal.open,.drawer.open,.np-side.open,.nepsis-lang-sheet.open,.nepsis-home-panel," +
         ".nepsis-dialog[open],.np-install-prompt.is-visible," +
         ".cc-panel:not([hidden]),#nepsisAmbientPanel:not([hidden])," +
         "#fzZen:not([hidden]),#customSessionOverlay:not([hidden])");
@@ -327,13 +327,13 @@
   if (footer && !footer.querySelector(".v11-touch")) {
     var touch = document.createElement("a");
     touch.className = "v11-touch";
-    touch.href = url("contact.html");
+    touch.href = url("contact");
     touch.innerHTML = '<span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span>' +
       '<span class="eye"><span class="pupil"></span></span></span>Get in touch';
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v195";
+    build.textContent = "Nepsis v196";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {

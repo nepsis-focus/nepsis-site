@@ -5,7 +5,7 @@
 (function () {
   var me = document.currentScript;
   var root = new URL("../../", (me && me.src) || location.href);
-  var homeUrl = new URL("index.html", root);
+  var homeUrl = new URL("./", root);
 
   // /about, /about.html and /about/ are the same page (the host serves clean URLs).
   function clean(path) { return path.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/+$/, "$1").replace(/\/+$/, "/"); }
@@ -24,7 +24,7 @@
   if (!isHome && logo && !document.querySelector(".nav-home-back")) {
     var mainTabs = ["/practice", "/my-nepsis", "/more"];
     var isMainTab = mainTabs.some(function (p) { return here.endsWith(p); });
-    var fallback = new URL(isMainTab ? "index.html" : "more.html", root);
+    var fallback = new URL(isMainTab ? "./" : "more", root);
     var back = document.createElement("a");
     back.className = "nav-home-back";
     back.href = fallback.href;

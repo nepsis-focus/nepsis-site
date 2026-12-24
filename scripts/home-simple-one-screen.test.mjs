@@ -1,6 +1,6 @@
-/* Simple home v191 (Αλέξανδρος 2026-12-23): whole site simple, no fillers.
+/* Simple home v194 (Αλέξανδρος 2026-12-23): whole site simple, no fillers.
  * Home = ring + one sentence + one button; tap -> durations, none preselected.
- * No eyebrow/steps/icons/second CTA/price/social footer. Blender hero stays only as one unified background behind the simple home (whole-site rule). */
+ * No eyebrow/steps/icons/blender card/second CTA/price/social footer. */
 import { chromium } from "playwright";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -17,6 +17,7 @@ async function run(vp, lang){
     const u = new URL(r.request().url());
     if (u.origin !== base) return r.abort();
     let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    if (!path.extname(p) && fs.existsSync(path.join(repo, p + ".html"))) p += ".html"; // SEO extensionless URLs
     const f = path.join(repo, p);
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
     return r.fulfill({status:404, body:"nf"});
@@ -33,7 +34,7 @@ async function run(vp, lang){
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     h1: document.getElementById("heroTitle").innerText
   }));
-  check(`${tag} no fillers`, st.fillers === 0, JSON.stringify(st));
+  check(`${tag} no fillers (blender scene = unified bg only, v192 kept)`, st.fillers === 0, JSON.stringify(st));
   check(`${tag} ring + one primary + chooser hidden`, st.ring && st.primary === 1 && st.chooserHidden);
   check(`${tag} footer no price/social`, !/6,99|6\.99|Instagram|TikTok/.test(st.footer), st.footer);
   check(`${tag} overflow 0`, st.overflow <= 0, String(st.overflow));

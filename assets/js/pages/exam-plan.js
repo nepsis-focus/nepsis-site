@@ -92,7 +92,7 @@
       todayBox.innerHTML = `<p class="plan-empty">${t('Διάλεξε προτεραιότητα για να βγει το σημερινό μπλοκ.', 'Pick a priority and today’s block appears.')}</p>`;
     } else {
       todayBox.innerHTML = `<span class="plan-label">${t('Σημερινό μπλοκ', 'Today’s block')} · ${hours}${t('ω', 'h')}</span>` +
-        bs.map(b => `<div class="plan-block"><strong>${esc(b.name)}</strong><span>${b.mins}′${b.topic ? ' · ' + esc(b.topic) : ''} · ${b.days < 0 ? t('πέρασε', 'passed') : b.days === 0 ? t('σήμερα!', 'today!') : b.days + ' ' + t('μέρες', 'days')}</span><a class="plan-timer" href="practice.html?task=${encodeURIComponent(b.topic || b.name)}#stageGrid">${t('Ξεκίνα timer', 'Start timer')} →</a></div>`).join('');
+        bs.map(b => `<div class="plan-block"><strong>${esc(b.name)}</strong><span>${b.mins}′${b.topic ? ' · ' + esc(b.topic) : ''} · ${b.days < 0 ? t('πέρασε', 'passed') : b.days === 0 ? t('σήμερα!', 'today!') : b.days + ' ' + t('μέρες', 'days')}</span><a class="plan-timer" href="practice?task=${encodeURIComponent(b.topic || b.name)}#stageGrid">${t('Ξεκίνα timer', 'Start timer')} →</a></div>`).join('');
     }
 
     document.querySelectorAll('[data-plan-tab]').forEach(b => {
@@ -105,7 +105,7 @@
     const todayKey = new Date().toISOString().slice(0, 10);
     if (tab === 'today') {
       panel.innerHTML = first
-        ? `<p>${t('Μία καθαρή συνεδρία κάθε φορά. Ξεκίνα από', 'One clear session at a time. Start with')} <strong>${esc(first.name)}</strong> (${first.mins}′).</p><a class="btn primary" href="practice.html?task=${encodeURIComponent(first.topic || first.name)}#stageGrid">${t('Ξεκίνα το σημερινό μπλοκ', 'Start today’s block')} →</a>`
+        ? `<p>${t('Μία καθαρή συνεδρία κάθε φορά. Ξεκίνα από', 'One clear session at a time. Start with')} <strong>${esc(first.name)}</strong> (${first.mins}′).</p><a class="btn primary" href="practice?task=${encodeURIComponent(first.topic || first.name)}#stageGrid">${t('Ξεκίνα το σημερινό μπλοκ', 'Start today’s block')} →</a>`
         : `<p>${t('Διάλεξε προτεραιότητα παραπάνω.', 'Pick a priority above.')}</p>`;
     } else if (tab === 'check') {
       panel.innerHTML = `<p>${t('Έλεγχος 3 λεπτών: κλείσε τις σημειώσεις και γράψε από μνήμης τα βασικά. Ό,τι δεν βγαίνει, αυτό διαβάζεις μετά.', '3-minute check: close your notes and write the basics from memory. Whatever does not come out is what you study next.')}</p>` +

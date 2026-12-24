@@ -98,7 +98,7 @@ export default function CoachPage() {
             <span className="coach-kicker" data-el="Προγραμματισμένα μπλοκ" data-en="Planned blocks">Προγραμματισμένα μπλοκ</span>
             <p id="coachPlanBlocks" />
           </div>
-          <a id="coachPlanStart" className="coach-btn" href="practice.html#stageGrid" data-el="Ξεκίνα το πλάνο στο Nepsis" data-en="Start this plan in Nepsis">
+          <a id="coachPlanStart" className="coach-btn" href="practice#stageGrid" data-el="Ξεκίνα το πλάνο στο Nepsis" data-en="Start this plan in Nepsis">
             Ξεκίνα το πλάνο στο Nepsis
           </a>
           <div id="coachLibrarySuggestion" className="coach-library-suggestion" hidden />

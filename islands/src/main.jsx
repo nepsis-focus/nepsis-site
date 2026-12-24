@@ -289,7 +289,7 @@ function HomeIsland() {
         </div>
         <a
           className="np-island-cta"
-          href={"practice.html#stage-" + summary.next.min}
+          href={"practice#stage-" + summary.next.min}
         >
           {t.cta} {summary.next.min}′ →
         </a>
@@ -599,15 +599,26 @@ function AliveMarquee() {
 
 function AliveDeck() {
   const lang = useLanguage();
-  const [cards] = useState(() =>
+  const readCards = () =>
     Array.from(document.querySelectorAll("#cards .card")).slice(0, 6).map((c) => ({
       id: c.dataset.saveId || "",
       tag: c.querySelector(".tag")?.textContent || "",
       title: c.querySelector("h2")?.textContent || "",
       text: c.querySelector("p")?.textContent || "",
-    })).filter((c) => c.title)
-  );
+    })).filter((c) => c.title);
+  const [cards, setCards] = useState(readCards);
   const [top, setTop] = useState(0);
+  // StaticPage re-render can land after first mount; keep retrying until
+  // the real cards exist instead of staying empty forever (slow phones).
+  useEffect(() => {
+    if (cards.length) return;
+    const iv = setInterval(() => {
+      const next = readCards();
+      if (next.length) { setCards(next); clearInterval(iv); }
+    }, 500);
+    const stop = setTimeout(() => clearInterval(iv), 60000);
+    return () => { clearInterval(iv); clearTimeout(stop); };
+  }, [cards.length]);
   if (!cards.length) return null;
   const openCard = (c) => {
     const grid = document.getElementById("cards");
@@ -647,16 +658,18 @@ function mountAlive() {
   const page = currentPage();
   if (page === "library.html") {
     // StaticPage re-renders <main> first; wait until it settles, then mount.
-    let tries = 0;
+    // Keep watching for a minute: a late StaticPage re-render can wipe
+    // the host after a successful mount on slow devices; remount then.
+    const started = Date.now();
     const tryDeck = () => {
       const grid = document.getElementById("cards");
-      if (grid && grid.querySelector(".card") && !document.getElementById("aliveDeck")) {
-        const host = document.createElement("div"); host.id = "aliveDeck";
-        grid.parentNode.insertBefore(host, grid);
-        createRoot(host).render(<AliveDeck />);
-      } else if (!document.getElementById("aliveDeck") && tries++ < 8) {
-        setTimeout(tryDeck, 400);
+      const host = document.getElementById("aliveDeck");
+      if (grid && grid.querySelector(".card") && (!host || !host.querySelector(".alive-deck"))) {
+        const el = host || document.createElement("div");
+        if (!host) { el.id = "aliveDeck"; grid.parentNode.insertBefore(el, grid); }
+        createRoot(el).render(<AliveDeck />);
       }
+      if (Date.now() - started < 60000) setTimeout(tryDeck, 1000);
     };
     setTimeout(tryDeck, 500);
   }
@@ -731,7 +744,7 @@ function RbBento() {
     { title: "Nepsis+", description: "Courses and PDF workbooks", visual: "plus" },
     { title: "Community", description: "Study with others on Discord", visual: "community" },
   ];
-  const links = ["practice.html#stageGrid", "diary.html", "https://t.me/nepsis_start_bot", "premium.html", "community.html"];
+  const links = ["practice#stageGrid", "diary", "https://t.me/nepsis_start_bot", "premium", "community"];
   return (
     <section className="rb-section" aria-label="Nepsis">
       <MagicBento items={items} rowHeight={150} theme="light" glowColor="202, 83, 16" enableStars={false}
@@ -905,7 +918,7 @@ function mountReactBits() {
       const done = page === "library.html"
         ? insert("rbLibraryList", document.getElementById("cards"), "afterend", <RbLibraryList />)
         : insert("rbPremium", document.querySelector(".wp-plans"), "afterend", <RbPremium />);
-      if (!done && tries++ < 8) setTimeout(tryMount, 400);
+      if (!done && tries++ < 150) setTimeout(tryMount, 400);
     };
     setTimeout(tryMount, 500);
   }

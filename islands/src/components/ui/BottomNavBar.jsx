@@ -10,10 +10,10 @@ import { Home, Layers, LineChart, Menu } from "lucide-react";
    the existing general menu sheet, while which this pill hides.
    Palette tokens, Nunito, Lucide, motion spring, reduced-motion safe. */
 const ITEMS = [
-  { label: "Αρχή", en: "Start", href: "index.html", page: "index", Icon: Home },
-  { label: "Εξάσκηση", en: "Practice", href: "practice.html", page: "practice", Icon: Layers },
-  { label: "Εγώ", en: "Me", href: "my-nepsis.html", page: "my-nepsis", Icon: LineChart },
-  { label: "Περισσότερα", en: "More", href: "more.html", page: "more", Icon: Menu },
+  { label: "Αρχή", en: "Start", href: "./", page: "index", Icon: Home },
+  { label: "Εξάσκηση", en: "Practice", href: "practice", page: "practice", Icon: Layers },
+  { label: "Εγώ", en: "Me", href: "my-nepsis", page: "my-nepsis", Icon: LineChart },
+  { label: "Περισσότερα", en: "More", href: "more", page: "more", Icon: Menu },
 ];
 
 export default function BottomNavBar() {

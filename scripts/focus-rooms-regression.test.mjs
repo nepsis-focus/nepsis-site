@@ -24,9 +24,9 @@ test("Old Focus Rooms links land on the Discord page", () => {
   assert.doesNotMatch(focusRooms, /data-room-card/);
   assert.doesNotMatch(dock, /focus-rooms\.html/);
   assert.doesNotMatch(navigation, /focus-rooms\.html/);
-  assert.match(dock, /href: "community\.html"/);
-  assert.match(practicePage, /href="community\.html"/);
-  assert.doesNotMatch(practicePage, /href="focus-rooms\.html"/);
+  assert.match(dock, /href: "community"/);
+  assert.match(practicePage, /href="community"/);
+  assert.doesNotMatch(practicePage, /href="focus-rooms"/);
 });
 
 test("Discord is discoverable and the new pages are cached", () => {

@@ -2,113 +2,146 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nepsis.dev/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/practice.html</loc>
+    <loc>https://nepsis.dev/practice</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/exams.html</loc>
+    <loc>https://nepsis.dev/exams</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/about.html</loc>
+    <loc>https://nepsis.dev/about</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/how.html</loc>
+    <loc>https://nepsis.dev/how</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/faq.html</loc>
+    <loc>https://nepsis.dev/faq</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/library.html</loc>
+    <loc>https://nepsis.dev/library</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nepsis.dev/tips/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/tips/no-mobile-internet.html</loc>
+    <loc>https://nepsis.dev/tips/no-mobile-internet</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/tips/check-the-source.html</loc>
+    <loc>https://nepsis.dev/tips/check-the-source</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/tips/ai-in-studying.html</loc>
+    <loc>https://nepsis.dev/tips/ai-in-studying</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/tips/phone-in-another-room.html</loc>
+    <loc>https://nepsis.dev/tips/phone-in-another-room</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/tips/active-recall.html</loc>
+    <loc>https://nepsis.dev/tips/active-recall</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/tips/sound-not-sight.html</loc>
+    <loc>https://nepsis.dev/tips/sound-not-sight</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/desktop.html</loc>
+    <loc>https://nepsis.dev/desktop</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/premium.html</loc>
+    <loc>https://nepsis.dev/premium</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/privacy.html</loc>
+    <loc>https://nepsis.dev/privacy</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/terms.html</loc>
+    <loc>https://nepsis.dev/terms</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/reset.html</loc>
+    <loc>https://nepsis.dev/reset</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/break.html</loc>
+    <loc>https://nepsis.dev/break</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://nepsis.dev/contact.html</loc>
+    <loc>https://nepsis.dev/contact</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url><loc>https://nepsis.dev/focus-zone.html</loc></url>
   <url>
-    <loc>https://nepsis.dev/more.html</loc>
+    <loc>https://nepsis.dev/focus-zone</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nepsis.dev/more</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nepsis.dev/card</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>

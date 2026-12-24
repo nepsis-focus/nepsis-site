@@ -69,7 +69,7 @@
     '<form class="cc-form" autocomplete="off"><textarea class="cc-input" rows="2" maxlength="' + MAX_CHARS + '"></textarea>',
     '<button type="submit" class="cc-send"></button></form>',
     '<p class="cc-status" role="status"></p>',
-    '<a class="cc-full" href="' + new URL("coach.html", SITE_ROOT).href + '"></a>'
+    '<a class="cc-full" href="' + new URL("coach", SITE_ROOT).href + '"></a>'
   ].join("");
   const $ = (sel) => panel.querySelector(sel);
   const log = $(".cc-log"), form = $(".cc-form"), input = $(".cc-input"), status = $(".cc-status");

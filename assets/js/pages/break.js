@@ -143,9 +143,9 @@
     heading.textContent = L("Τέλος διαλείμματος. Επόμενο βήμα;", "Break over. Next step?");
     const row = document.createElement("div");
     row.className = "break-next";
-    [[L("Επόμενο χρονόμετρο", "Next timer"), "practice.html", true],
+    [[L("Επόμενο χρονόμετρο", "Next timer"), "practice", true],
      [L("Nepsis Bot", "Nepsis Bot"), "https://t.me/nepsis_start_bot", false],
-     [L("Βιβλιοθήκη", "Library"), "library.html", false]].forEach(([label, href, primary]) => {
+     [L("Βιβλιοθήκη", "Library"), "library", false]].forEach(([label, href, primary]) => {
       const a = document.createElement("a");
       a.className = "break-pill" + (primary ? " break-pill--primary" : "");
       a.href = href;

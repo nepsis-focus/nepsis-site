@@ -1,7 +1,7 @@
-/* Nepsis v195: whole-site Blender scenes/pixels/fonts + book pop-up after focus (on Motion B v190) */
+/* Nepsis v196: simple home+ring, menu v2, analytics, Brick, wow, mobile-first, SEO extensionless */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v195';
+const CACHE_VERSION = 'nepsis-v196';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -21,6 +21,8 @@ const CORE_ASSETS = [
   asset('research.html'),
   asset('exams.html'),
   asset('assets/js/package-a.js'),
+  asset('assets/js/brick-ritual.js'),
+  asset('assets/css/mobile-first.css'),
   asset('students.html'),
   asset('card.html'),
   asset('premium-success.html'),

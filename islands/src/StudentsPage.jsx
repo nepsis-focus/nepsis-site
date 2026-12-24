@@ -324,7 +324,7 @@ export default function StudentsPage() {
   const startTimer = (minutes) => {
     const total = Math.max(5, Number(minutes) || dialMinutes);
     const first = Math.min(25, total);
-    const next = new URL("practice.html", window.location.href);
+    const next = new URL("practice", window.location.href);
     next.searchParams.set("custom", "1");
     next.searchParams.set("coachStart", String(first));
     next.searchParams.set("customTotal", String(total));
@@ -512,7 +512,7 @@ export default function StudentsPage() {
     setSignInBusy(true);
     const { error } = await client.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: new URL("students.html", window.location.href).toString() },
+      options: { emailRedirectTo: new URL("students", window.location.href).toString() },
     });
     setSignInBusy(false);
     setAccountStatus(error
@@ -585,7 +585,7 @@ export default function StudentsPage() {
           {t("Σύνδεση πανεπιστημίου", "Connect university")}
         </button>
         {connectStatus && <p className="uni-connect-return" role="status">{connectStatus}</p>}
-        <a className="uni-faq-link" href="faq.html#unistudents">
+        <a className="uni-faq-link" href="faq#unistudents">
           {t("Πώς δουλεύει;", "How does it work?")}
         </a>
       </header>

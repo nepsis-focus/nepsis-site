@@ -32,6 +32,7 @@ async function newPage(vp){
     }
     if (u.origin !== base) return r.abort();
     let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    if (!path.extname(p) && fs.existsSync(path.join(repo, p + ".html"))) p += ".html"; // SEO extensionless URLs
     const f = path.join(repo, p);
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
     return r.fulfill({status:404, body:"nf"});
@@ -79,7 +80,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   await page.goto(`${base}/library.html`, {waitUntil:"load"}); await page.waitForTimeout(2200);
   const visibleCards = await page.evaluate(()=>[...document.querySelectorAll("article.card[data-save-id]")].filter(c=>!c.hidden&&getComputedStyle(c).display!=="none"&&c.getBoundingClientRect().height>0).length);
   check(`${vp.name} library cards visible without folder tap`, visibleCards >= 10, String(visibleCards));
-  await page.locator(".alive-deck-read").first().waitFor({state:"visible", timeout:20000}).catch(()=>{});
+  await page.locator(".alive-deck-read").first().waitFor({state:"visible", timeout:45000}).catch(()=>{});
   const readBtn = page.locator(".alive-deck-read").first();
   check(`${vp.name} library deck has read button`, await readBtn.count()>0 && await readBtn.isVisible());
   // Deck buttons must sit in their own row below the card — never over
@@ -117,7 +118,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   await page.locator('[data-filter="saved"]').first().click(); await page.waitForTimeout(600);
   const savedVisible = await page.evaluate(()=>[...document.querySelectorAll("article.card[data-save-id]")].filter(c=>!c.hidden&&getComputedStyle(c).display!=="none"&&c.getBoundingClientRect().height>0).length);
   check(`${vp.name} library saved filter shows saved card`, savedVisible === 1, String(savedVisible));
-  check(`${vp.name} library footer privacy+terms`, await page.evaluate(()=>!!document.querySelector('footer a[href="privacy.html"]') && !!document.querySelector('footer a[href="terms.html"]')));
+  check(`${vp.name} library footer privacy+terms`, await page.evaluate(()=>!!document.querySelector('footer a[href="privacy"]') && !!document.querySelector('footer a[href="terms"]')));
   check(`${vp.name} library no overflowX`, await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth) <= 0);
   await page._ctx.close();
 

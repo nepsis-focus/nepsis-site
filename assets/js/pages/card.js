@@ -58,7 +58,7 @@
     };
   }
   function shareUrl(card) {
-    var u = new URL("card.html", location.href);
+    var u = new URL("card", location.href);
     u.search = "";
     u.searchParams.set("n", card.name || "Nepsis");
     if (card.streak !== null) u.searchParams.set("s", String(card.streak));
