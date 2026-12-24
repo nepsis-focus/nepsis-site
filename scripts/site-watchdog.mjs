@@ -121,7 +121,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   /* Gates overlap the route sweep below (2026-12-23): sequential
      gates+routes exceeded the 10-minute CI job timeout. Same gates,
      same red-blocks-merge; checked after routes, before the report. */
-  gatesPromise = runPhase([...heavyIdx, ...lightIdx], 3).then(async () => {
+  gatesPromise = runPhase([...heavyIdx, ...lightIdx], 5).then(async () => {
     /* Flake guard (2026-12-24): a gate that failed under parallel load
        gets ONE sequential retry; still red = red, merge blocked. */
     for (let i = 0; i < gates.length; i++) {
