@@ -1,7 +1,7 @@
-/* Nepsis v199: mobile design on every page, desktop own layout */
+/* Nepsis v200: calendar month one phone screen, easy back *
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v199';
+const CACHE_VERSION = 'nepsis-v200';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

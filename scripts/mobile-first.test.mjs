@@ -25,6 +25,7 @@ async function run(vp, lang){
   });
   for (const route of ["index.html","practice.html","more.html","my-nepsis.html","premium.html","library.html","exams.html","faq.html","coach.html","community.html","how.html","about.html","break.html","focus-zone.html","contact.html","diary.html","card.html","privacy.html","terms.html","reset.html","tips/index.html"]) {
     await page.goto(`${base}/${route}`, {waitUntil:"load"}); await page.waitForTimeout(900);
+    if (route === "practice.html") { await page.evaluate(() => { document.querySelectorAll("details").forEach(d => d.open = true); }); await page.waitForTimeout(300); }
     const tag = `${vp.name} ${lang} ${route}`;
     const s = await page.evaluate(() => {
       const cs = getComputedStyle(document.body);
@@ -44,11 +45,20 @@ async function run(vp, lang){
         primaryH: pb?.height ?? null, primaryW: pb?.width ?? null, cols, iconW: ib?.width ?? null, heroCols,
         visualVisible: !!visualStyle && visualStyle.display !== "none" && visualBox.width > 0 && visualBox.height > 0,
         visualPosition: visualStyle?.position ?? null, h1Font,
-        mf: !!document.querySelector('link[href*="mobile-first.css"]') };
+        mf: !!document.querySelector('link[href*="mobile-first.css"]'),
+        calCols: (()=>{const c=document.querySelector(".cal-grid,.calendar");return c?getComputedStyle(c).gridTemplateColumns.split(" ").length:null})(),
+        calH: (()=>{const c=document.querySelector(".cal-grid,.calendar");return c?c.getBoundingClientRect().height:null})(),
+        backH: (()=>{const b=document.querySelector(".nav-home-back");return b?b.getBoundingClientRect().height:null})(),
+        home: (()=>{const h=document.querySelector(".np-home-toggle");if(!h)return null;const r=h.getBoundingClientRect();return {w:r.width,h:r.height,top:r.top,href:h.getAttribute("href"),label:h.getAttribute("aria-label")}})(),
+        push: document.querySelectorAll(".study-push-trigger").length,
+        headerClip: (()=>{let worst=0;document.querySelectorAll("header button,header a").forEach(e=>{const r=e.getBoundingClientRect();if(r.width)worst=Math.max(worst,r.right-innerWidth)});return worst})() };
     });
     check(`${tag} mobile-first css loaded`, s.mf);
     check(`${tag} body font >=16`, s.bodyFont >= 16, String(s.bodyFont));
     check(`${tag} overflow 0`, s.overflow <= 0, String(s.overflow));
+    check(`${tag} home house always on top`, !!s.home && s.home.h >= 44 && s.home.top <= 24, JSON.stringify(s.home));
+    check(`${tag} no push button`, s.push === 0, String(s.push));
+    check(`${tag} header nothing clipped right`, s.headerClip <= 1, String(s.headerClip));
     if (route === "index.html" && vp.isMobile) {
       check(`${tag} hero one column (mobile design)`, s.heroCols === 1, JSON.stringify(s));
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
@@ -57,6 +67,10 @@ async function run(vp, lang){
       check(`${tag} simple home desktop own design: one centred column and visual`, s.heroCols === 1 && s.visualVisible, JSON.stringify(s));
       check(`${tag} desktop title uses its own readable scale`, s.h1Font >= 48 && s.h1Font <= 80, `${s.h1Font}px`);
       check(`${tag} desktop primary remains a single compact action`, s.primaryW < 600, JSON.stringify(s));
+    }
+    if ((route === "practice.html" || route === "my-nepsis.html") && vp.isMobile) {
+      check(`${tag} calendar 7 cols month one screen`, s.calCols === 7 && s.calH <= 420, JSON.stringify(s));
+      check(`${tag} back control thumb-size >=48`, s.backH >= 48, String(s.backH));
     }
     if (route === "more.html" && vp.isMobile) {
       check(`${tag} more 2 cols large icons (mobile)`, s.cols === 2 && s.iconW >= 64, JSON.stringify(s));

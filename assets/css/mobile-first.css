@@ -86,7 +86,7 @@ html body.home-page .nepsis-analytics-link{display:inline-block!important;paddin
   html body main p,html body main li{font-size:16px;line-height:1.6}
   html body main small{font-size:14px;line-height:1.45}
   /* One column: desktop grids never squeeze into the phone */
-  html body main [class*="grid"]:not(.more-grid){grid-template-columns:1fr!important}
+  html body main [class*="grid"]:not(.more-grid):not(.cal-grid){grid-template-columns:1fr!important}
   html body main [class*="cols"]{grid-template-columns:1fr!important}
   html body main img,html body main video{max-width:100%;height:auto;border-radius:24px}
   html body main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -142,4 +142,51 @@ html body.home-page .nepsis-analytics-link{display:inline-block!important;paddin
 @media (max-width:899px){
   html body.wp--plus main section{margin-block:12px}
   html body.wp--plus main .card{padding:18px}
+}
+
+/* ---------- 4) Calendar month on ONE phone screen + easy back (2026-12-24) ----------
+   Αλέξανδρος screenshot: calendar days were huge, one per row, month needed
+   endless scroll. Cause: the one-column rule above also caught .cal-grid.
+   Mobile own design: 7 columns always, compact round days, whole month
+   visible without scrolling the calendar itself. Desktop own design below:
+   larger days. Back control: big 52px round thumb target, transform-only
+   press feedback (no lag, no blur animation). */
+@media (max-width:899px){
+  html body main .cal-grid,html body main .calendar{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px}
+  html body main .cal-grid .day,html body main .calendar span,html body main .calendar .day{
+    aspect-ratio:auto;height:40px;min-height:40px;border-radius:999px;
+    display:grid;place-items:center;font-size:14px;font-weight:800}
+  html body main .cal-grid .dow{height:24px;display:grid;place-items:center;font-size:12px;font-weight:800}
+  html body main .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  html body main .cal-head .nav{width:48px;height:48px;min-height:48px;border-radius:999px;font-size:22px}
+  html body header .nav-home-back{width:52px!important;height:52px!important;flex:0 0 52px;border-radius:999px;transition:transform .12s ease-out}
+  html body header .nav-home-back:active{transform:scale(.94)}
+}
+@media (min-width:900px){
+  html body main .cal-grid,html body main .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  html body main .cal-grid .day{aspect-ratio:auto;height:48px;border-radius:999px;display:grid;place-items:center}
+}
+
+/* ---------- 5) Home house always + header no-overlap + no push (2026-12-24) ----------
+   Αλέξανδρος: σπιτάκι πάντα πάνω για Αρχική, έλεγχος όλες οι λειτουργίες
+   κινητό να μην πατάει το ένα πάνω στο άλλο, έξω το «Χρειάζομαι ένα push».
+   Mobile own design: header content starts after menu+house (132px),
+   account/language compact pills, nothing clipped at the right edge.
+   Desktop own design: header starts after menu+house (120px). */
+html body .study-push-trigger{display:none!important}
+html body>.np-home-toggle{position:fixed!important;top:calc(9px + env(safe-area-inset-top,0px))!important;left:68px!important;z-index:1004!important}
+@media (max-width:899px){
+  html body header :is(.top-in,.wrap.top,.site-header__inner,.coach-header-inner,.wrap){
+    padding-left:132px!important;gap:6px;min-width:0}
+  html body header .logo{flex-shrink:1;min-width:0}
+  html body header :is(.controls,.top-actions,.head-right){gap:6px;min-width:0;flex-shrink:1}
+  html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){
+    min-height:48px;padding-inline:14px;font-size:15px;white-space:nowrap}
+  html body header :is(.language-switch,.lang,.home-nav__lang) button,
+  html body header button[data-lang]{
+    min-height:48px;padding-inline:12px;font-size:15px;white-space:nowrap}
+}
+@media (min-width:900px){
+  html body header :is(.top-in,.wrap.top,.site-header__inner,.coach-header-inner){
+    padding-left:120px!important}
 }
