@@ -597,7 +597,9 @@ for (const vp of VIEWPORTS) {
     });
     await goto(page, "students.html");
     await page.waitForTimeout(900);
-    check(`REGRESSION exam-plan-students-redirects [${vp.name}]`, page.url().includes("exams.html"), page.url());
+    const examPath = new URL(page.url()).pathname;
+    check(`REGRESSION exam-plan-students-redirects [${vp.name}]`,
+      /(?:^|\/)exams(?:\.html)?\/?$/.test(examPath), page.url());
     check(`REGRESSION exam-plan-manual-migrated [${vp.name}]`,
       await page.evaluate(() => document.body.textContent.includes("Ψηφιακό Μάρκετινγκ") &&
         document.querySelector("#planToday")?.textContent.includes("Ψηφιακό Μάρκετινγκ")));

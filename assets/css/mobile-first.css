@@ -43,6 +43,7 @@ html body .more-card small{font-size:14px;line-height:1.35}
 /* Footer stacks, links tappable, nothing covered by bottom UI */
 html body footer{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 html body footer a{min-height:48px;display:inline-flex;align-items:center}
+html body.home-page .nepsis-analytics-link{color:#FFD09A!important}
 
 @media (prefers-reduced-motion:reduce){
   html body *{transition:none!important;animation:none!important}
