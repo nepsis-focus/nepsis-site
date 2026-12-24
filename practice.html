@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages/practice.css?v=139">
+<link rel="stylesheet" href="assets/css/pages/practice.css?v=197">
 <link rel="stylesheet" href="assets/css/stage-picker.css">
 <link rel="stylesheet" href="assets/css/pages/reflection.css">
 <link rel="stylesheet" href="assets/css/pages/study-support.css">
@@ -85,7 +85,7 @@ if ("serviceWorker" in navigator) {
 <link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=4"></script>
 <link rel="stylesheet" href="assets/css/v11.css?v=28"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
 <link rel="stylesheet" href="assets/css/newsletter-form.css?v=144">
-<link rel="stylesheet" href="assets/css/brandy-night.css?v=196"><link rel="stylesheet" href="assets/css/whole-site-v191.css?v=196"><link rel="stylesheet" href="assets/css/mobile-first.css?v=197"></head>
+<link rel="stylesheet" href="assets/css/brandy-night.css?v=197"><link rel="stylesheet" href="assets/css/whole-site-v191.css?v=197"><link rel="stylesheet" href="assets/css/mobile-first.css?v=197"></head>
 <body class="practice-page wp wp--stages">
 
 <header class="top">
@@ -101,7 +101,7 @@ if ("serviceWorker" in navigator) {
     </div>
   </div>
 </header>
-<script src="assets/js/nav-polish.js?v=196"></script>
+<script src="assets/js/nav-polish.js?v=197"></script>
 
 <nav class="drawer" id="drawer" aria-label="Menu">
   <button type="button" class="close" id="closeBtn" aria-label="Close">✕</button>
@@ -152,8 +152,8 @@ if ("serviceWorker" in navigator) {
     <div class="wrap">
       <div class="head">
         <span class="eyebrow" data-el="Στάδια" data-en="Stages">Στάδια</span>
-        <h2 data-el="Ξεκίνα να διαβάζεις" data-en="Start studying">Ξεκίνα να διαβάζεις</h2>
-        <p data-el="Διάλεξε χρόνο και ξεκίνα αμέσως. Το πλάνο μένει ήσυχο από κάτω." data-en="Choose a time and start right away. The plan stays quiet below.">Διάλεξε χρόνο και ξεκίνα αμέσως. Το πλάνο μένει ήσυχο από κάτω.</p>
+        <h1 class="practice-simple-title" data-el="Ξεκίνα να διαβάζεις" data-en="Start studying">Ξεκίνα να διαβάζεις</h1>
+        <p class="practice-simple-sub" data-el="Διάλεξε χρόνο. Το χρονόμετρο ξεκινά αμέσως." data-en="Choose a time. The timer starts right away.">Διάλεξε χρόνο. Το χρονόμετρο ξεκινά αμέσως.</p>
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
@@ -175,6 +175,7 @@ if ("serviceWorker" in navigator) {
       
 
       <div class="growth-quick" role="group" aria-labelledby="growthQuickLabel"><p id="growthQuickLabel" data-el="Πόση ώρα θες; Διάλεξε εσύ." data-en="How long do you want? You choose.">Πόση ώρα θες; Διάλεξε εσύ.</p><div class="growth-quick__row"><a class="growth-quick__choice" href="practice?growthStart=5#stage-5" data-minutes="5" aria-label="Ξεκίνα 5 λεπτά" data-aria-el="Ξεκίνα 5 λεπτά" data-aria-en="Start 5 minutes">5′</a><a class="growth-quick__choice" href="practice?growthStart=10#stage-10" data-minutes="10" aria-label="Ξεκίνα 10 λεπτά" data-aria-el="Ξεκίνα 10 λεπτά" data-aria-en="Start 10 minutes">10′</a><a class="growth-quick__choice" href="practice?growthStart=25#stage-25" data-minutes="25" aria-label="Ξεκίνα 25 λεπτά" data-aria-el="Ξεκίνα 25 λεπτά" data-aria-en="Start 25 minutes">25′</a><a class="growth-quick__choice" href="practice?growthStart=45#stage-45" data-minutes="45" aria-label="Ξεκίνα 45 λεπτά" data-aria-el="Ξεκίνα 45 λεπτά" data-aria-en="Start 45 minutes">45′</a><a class="growth-quick__choice" href="practice?growthStart=60#stage-60" data-minutes="60" aria-label="Ξεκίνα 60 λεπτά" data-aria-el="Ξεκίνα 60 λεπτά" data-aria-en="Start 60 minutes">60′</a></div></div>
+      <details class="practice-more" id="practicePlan"><summary class="practice-more__summary" id="practicePlanSummary"><span data-el="Ή φτιάξε το δικό σου πλάνο" data-en="Or build your own plan">Ή φτιάξε το δικό σου πλάνο</span><span class="practice-more__chev" aria-hidden="true">⌄</span></summary>
       <section class="card custom-stage-builder stages-flow" id="customStage">
         <!-- Stages flow 3 screens (Αλέξανδρος 2026-12-16): 1 ready?
              2 free time (dial) 3 own study/break ratio, then plan
@@ -254,8 +255,9 @@ if ("serviceWorker" in navigator) {
             <button type="button" class="btn btn-ghost flow-back" data-flow-back="2" data-el="Άλλαξε χρόνο" data-en="Change time">Άλλαξε χρόνο</button>
           </div>
         </div>
-      </section>
+      </section></details>
       <div class="stages" id="stageGrid"></div>
+      <details class="practice-more" id="practiceExtras"><summary class="practice-more__summary"><span data-el="Διάλειμμα, πρόκληση, μουσική &amp; πρόοδος" data-en="Break, challenge, music &amp; progress">Διάλειμμα, πρόκληση, μουσική &amp; πρόοδος</span><span class="practice-more__chev" aria-hidden="true">⌄</span></summary>
       <div class="break-option">
         <div>
           <span class="eyebrow" data-el="Διάλειμμα" data-en="Break">Διάλειμμα</span>
@@ -310,11 +312,13 @@ if ("serviceWorker" in navigator) {
         <p data-el="Δωρεάν εφαρμογή για Windows 10 και 11. Χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή." data-en="A free app for Windows 10 and 11. No account, and no data leaves the computer.">Δωρεάν εφαρμογή για Windows 10 και 11. Χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή.</p>
         <a class="btn btn-primary" href="desktop" data-el="Δες το χρονόμετρο" data-en="See the timer">Δες το χρονόμετρο</a>
       </div>
+</details>
     </div>
   
     </section>
 
 
+<section class="practice-more-wrap"><div class="wrap"><details class="practice-more" id="practiceIntention"><summary class="practice-more__summary"><span data-el="Πρόθεση &amp; κάρτα ημέρας" data-en="Intention &amp; daily card">Πρόθεση &amp; κάρτα ημέρας</span><span class="practice-more__chev" aria-hidden="true">⌄</span></summary>
 <div id="dailyCard"></div><script src="assets/js/daily-card.js"></script>
 
   <!-- VOICE INTENTION ENTRY -->
@@ -332,148 +336,11 @@ if ("serviceWorker" in navigator) {
     </div>
   </section>
 
-  <!-- HERO -->
-  <section class="hero" id="globe">
-    <div class="wrap">
-      <div class="wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Στάδια εστίασης" data-en="Focus stages">Στάδια εστίασης</span><h1><span data-el="Ένα χρονόμετρο," data-en="One timer,">Ένα χρονόμετρο,</span> <em data-el="ο δικός σου χρόνος." data-en="your own time.">ο δικός σου χρόνος.</em></h1><p class="wp-sub" data-el="Πες μας πόσο ελεύθερο χρόνο έχεις και φτιάχνουμε πλάνο με στάδια και παύσεις. Καμία στάνταρ ώρα για όλους." data-en="Tell us how much free time you have and we build a plan of stages and breaks. No standard duration for everyone.">Πες μας πόσο ελεύθερο χρόνο έχεις και φτιάχνουμε πλάνο με στάδια και παύσεις. Καμία στάνταρ ώρα για όλους.</p><div class="btns wp-actions">
-          <a class="btn btn-ghost" href="#customStage" id="subBtn" data-el="Ξεκίνα χωρίς λογαριασμό" data-en="Start without an account">Ξεκίνα χωρίς λογαριασμό</a>
-          <a class="btn btn-ghost" href="practice#customStage" data-el="Φτιάξε το πλάνο σου ↓" data-en="Build your plan ↓">Φτιάξε το πλάνο σου ↓</a>
-        </div></div><svg class="wp-head__art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="#fff" opacity=".7"/><circle cx="100" cy="100" r="70" fill="none" stroke="#F4B27A" stroke-width="12" opacity=".45"/><circle cx="100" cy="100" r="70" fill="none" stroke="#CA5310" stroke-width="12" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="250" transform="rotate(-90 100 100)"/><circle class="wp-float" cx="100" cy="100" r="30" fill="#CA5310"/><g fill="#B8501A"><circle cx="100" cy="14" r="6"/><circle cx="182" cy="74" r="6"/><circle cx="150" cy="170" r="6"/><circle cx="50" cy="170" r="6"/><circle cx="18" cy="74" r="6"/></g></svg></div>
-    </div>
-  </section>
-
-
-  <!-- SIMPLE HOME OVERVIEW -->
-  <section class="home-discovery" id="discover">
-    <div class="wrap">
-      <div class="home-intro">
-        <span class="eyebrow" data-el="Μικρά βήματα, κάθε μέρα" data-en="Small steps, every day">Μικρά βήματα, κάθε μέρα</span>
-        <h2 data-el="Η συγκέντρωση χτίζεται στην πράξη." data-en="Focus is built through practice.">Η συγκέντρωση χτίζεται στην πράξη.</h2>
-        <p data-el="Το Nepsis σε βοηθά να ξεκινήσεις απλά και να προχωράς με τον δικό σου ρυθμό. Δεν χρειάζεται να τα κάνεις όλα σήμερα." data-en="Nepsis helps you start simply and move at your own pace. You do not have to do everything today.">Το Nepsis σε βοηθά να ξεκινήσεις απλά και να προχωράς με τον δικό σου ρυθμό. Δεν χρειάζεται να τα κάνεις όλα σήμερα.</p>
-      </div>
-      <div class="home-links">
-        <a class="home-link" href="practice#challenge">
-          <span class="home-link-number">01</span>
-          <strong data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</strong>
-          <span data-el="Μία μικρή άσκηση για να ξεκινήσεις." data-en="One small exercise to get started.">Μία μικρή άσκηση για να ξεκινήσεις.</span>
-          <span class="home-link-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-link" href="practice#customStage">
-          <span class="home-link-number">02</span>
-          <strong data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</strong>
-          <span data-el="Πες τον ελεύθερο χρόνο σου, πάρε πλάνο." data-en="Say your free time, get a plan.">Πες τον ελεύθερο χρόνο σου, πάρε πλάνο.</span>
-          <span class="home-link-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-link" href="practice#quiz">
-          <span class="home-link-number">03</span>
-          <strong data-el="Βρες από πού να αρχίσεις" data-en="Find where to start">Βρες από πού να αρχίσεις</strong>
-          <span data-el="Κάνε το σύντομο κουίζ." data-en="Take the short quiz.">Κάνε το σύντομο κουίζ.</span>
-          <span class="home-link-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-link" href="practice#progress">
-          <span class="home-link-number">04</span>
-          <strong data-el="Η πρόοδός σου" data-en="Your progress">Η πρόοδός σου</strong>
-          <span data-el="Δες το ημερολόγιο και τις μέρες που επέστρεψες." data-en="See your calendar and the days you came back.">Δες το ημερολόγιο και τις μέρες που επέστρεψες.</span>
-          <span class="home-link-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-link" href="practice#knowledge">
-          <span class="home-link-number">05</span>
-          <strong data-el="Μάθε περισσότερα" data-en="Learn more">Μάθε περισσότερα</strong>
-          <span data-el="Σύντομα επιστημονικά στοιχεία μετά την εξάσκηση." data-en="Short science notes after each session.">Σύντομα επιστημονικά στοιχεία μετά την εξάσκηση.</span>
-          <span class="home-link-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-link" href="about">
-          <span class="home-link-number">06</span>
-          <strong data-el="Γνώρισε το Nepsis" data-en="Get to know Nepsis">Γνώρισε το Nepsis</strong>
-          <span data-el="Τι είναι και πώς μπορεί να σε βοηθήσει." data-en="What it is and how it can help.">Τι είναι και πώς μπορεί να σε βοηθήσει.</span>
-          <span class="home-link-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-      <p class="home-footnote" data-el="Η πρόοδός σου παραμένει προσωπική. Οι λειτουργίες και οι ασκήσεις είναι διαθέσιμες χωρίς να χρειάζεται να συνδεθείς." data-en="Your progress stays personal. The tools and exercises are available without signing in.">Η πρόοδός σου παραμένει προσωπική. Οι λειτουργίες και οι ασκήσεις είναι διαθέσιμες χωρίς να χρειάζεται να συνδεθείς.</p>
-    </div>
-  </section>
-
-  <!-- ABOUT + CALCULATOR -->
-  <section class="block" id="about">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow" data-el="Τι είναι" data-en="What it is">Τι είναι</span>
-        <h2 data-el="Λεπτά από το κινητό, ώρες συγκέντρωσης." data-en="Minutes from the phone, hours of focus.">Λεπτά από το κινητό, ώρες συγκέντρωσης.</h2>
-        <p data-el="Το Nepsis σε βοηθά να μετατρέπεις λίγο χρόνο οθόνης κάθε μέρα σε χρόνο πραγματικής συγκέντρωσης." data-en="Nepsis helps you turn a little screen time every day into real focus time.">Το Nepsis σε βοηθά να μετατρέπεις λίγο χρόνο οθόνης κάθε μέρα σε χρόνο πραγματικής συγκέντρωσης.</p>
-      </div>
-      <div class="card calc">
-        <div>
-          <span class="pill" style="background:var(--sun);color:var(--fg);margin:0 0 14px" data-el="✦ Παράδειγμα" data-en="✦ Example">✦ Παράδειγμα</span>
-          <p class="lbl" data-el="Λεπτά την ημέρα που μετατρέπεις από το κινητό" data-en="Minutes a day you turn from the phone">Λεπτά την ημέρα που μετατρέπεις από το κινητό</p>
-          <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
-            <div id="calcBox" style="font-size:1.8rem;font-weight:800;border:1.5px solid var(--border);border-radius:14px;padding:6px 16px;background:#fff">5</div>
-            <span data-el="λεπτά" data-en="minutes">λεπτά</span>
-          </div>
-          <input id="calcMin" type="range" min="5" max="120" step="5" value="5">
-          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)"><span>5</span><span>120</span></div>
-        </div>
-        <div class="result">
-          <div style="font-size:.85rem;color:var(--muted)" data-el="Κερδίζεις περίπου" data-en="You gain about">Κερδίζεις περίπου</div>
-          <div class="big" id="calcOut">2,5</div>
-          <div style="font-weight:800" data-el="ώρες συγκέντρωσης τον μήνα" data-en="hours of focus a month">ώρες συγκέντρωσης τον μήνα</div>
-          <div class="formula" id="calcFormula"></div>
-        </div>
-      </div>
-      <p class="note" data-el="Ενδεικτικός υπολογισμός για μήνα 30 ημερών. Δεν είναι υπόσχεση αποτελέσματος." data-en="An estimate for a 30-day month. It is not a promise of results.">Ενδεικτικός υπολογισμός για μήνα 30 ημερών. Δεν είναι υπόσχεση αποτελέσματος.</p>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS / COMPARE -->
-  <section class="block" id="how">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span>
-        <h2 data-el="Το ίδιο βράδυ, δύο εκδοχές." data-en="The same evening, two ways.">Το ίδιο βράδυ, δύο εκδοχές.</h2>
-      </div>
-      <div class="compare">
-        <div class="cmp off">
-          <h3 data-el="Χωρίς Nepsis" data-en="Without Nepsis">Χωρίς Nepsis</h3>
-          <ul>
-            <li><time>21:00</time><span data-el="«Μόνο ένα βίντεο και ξεκινάω.»" data-en="“Just one video, then I'll start.”">«Μόνο ένα βίντεο και ξεκινάω.»</span></li>
-            <li><time>21:40</time><span data-el="Ειδοποιήσεις, scroll, άλλη μία εφαρμογή." data-en="Notifications, scrolling, another app.">Ειδοποιήσεις, scroll, άλλη μία εφαρμογή.</span></li>
-            <li><time>23:15</time><span data-el="Το διάβασμα είναι ακόμα στη σελίδα 1." data-en="The reading is still on page 1.">Το διάβασμα είναι ακόμα στη σελίδα 1.</span></li>
-            <li><time>00:30</time><span data-el="Κούραση — και η ώρα χάθηκε κάπου." data-en="Tiredness — and the hours disappeared.">Κούραση — και η ώρα χάθηκε κάπου.</span></li>
-          </ul>
-          <span class="pill" data-el="0 λεπτά συγκέντρωσης" data-en="0 minutes of focus">0 λεπτά συγκέντρωσης</span>
-        </div>
-        <div class="cmp on">
-          <h3 data-el="Με Nepsis" data-en="With Nepsis">Με Nepsis</h3>
-          <ul>
-            <li><time>21:00</time><span data-el="Ανοίγεις το Nepsis και διαλέγεις στάδιο 25 λεπτών." data-en="You open Nepsis and choose the 25-minute stage.">Ανοίγεις το Nepsis και διαλέγεις στάδιο 25 λεπτών.</span></li>
-            <li><time>21:25</time><span data-el="Ένα κεφάλαιο τελείωσε. Σύντομο διάλειμμα." data-en="One chapter done. A short break.">Ένα κεφάλαιο τελείωσε. Σύντομο διάλειμμα.</span></li>
-            <li><time>21:35</time><span data-el="Άλλο ένα στάδιο, αν το θέλεις." data-en="Another stage, if you want.">Άλλο ένα στάδιο, αν το θέλεις.</span></li>
-            <li><time>23:00</time><span data-el="Κλείνεις τη μέρα με κάτι ολοκληρωμένο." data-en="You close the day with something finished.">Κλείνεις τη μέρα με κάτι ολοκληρωμένο.</span></li>
-          </ul>
-          <span class="pill" data-el="50 λεπτά συγκέντρωσης" data-en="50 minutes of focus">50 λεπτά συγκέντρωσης</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="block" id="faq">
-    <div class="wrap faq">
-      <div>
-        <span class="eyebrow" data-el="Ερωτήσεις" data-en="FAQ">Ερωτήσεις</span>
-        <h2 data-el="Συχνές ερωτήσεις" data-en="Common questions">Συχνές ερωτήσεις</h2>
-      </div>
-      <div class="faq-list">
-        <details><summary data-el="Τι σημαίνει Nepsis;" data-en="What does Nepsis mean?">Τι σημαίνει Nepsis;</summary>
-          <p data-el="Μια εφαρμογή που βοηθά να χτίζεις συγκέντρωση σταδιακά, με μικρά καθημερινά βήματα." data-en="An app that helps you build focus gradually, with small daily steps.">Μια εφαρμογή που βοηθά να χτίζεις συγκέντρωση σταδιακά, με μικρά καθημερινά βήματα.</p></details>
-        <details><summary data-el="Για ποιους είναι;" data-en="Who is it for?">Για ποιους είναι;</summary>
-          <p data-el="Για νέους 18 έως 25 ετών που νιώθουν ότι το κινητό τους κλέβει ώρες στη σχολή, τη δουλειά ή το διάβασμα." data-en="For people aged 18 to 25 who feel their phone steals hours from school, work or studying.">Για νέους 18 έως 25 ετών που νιώθουν ότι το κινητό τους κλέβει ώρες στη σχολή, τη δουλειά ή το διάβασμα.</p></details>
-        <details><summary data-el="Από ποιο στάδιο να ξεκινήσω;" data-en="Which stage should I start with?">Από ποιο στάδιο να ξεκινήσω;</summary>
-          <p data-el="Από τα 5 λεπτά. Ανέβα στο επόμενο όταν το τρέχον σου φαίνεται φυσικό." data-en="Start with 5 minutes. Move to the next one when the current one feels natural.">Από τα 5 λεπτά. Ανέβα στο επόμενο όταν το τρέχον σου φαίνεται φυσικό.</p></details>
-        <details><summary data-el="Είναι πραγματικά τα νούμερα του υπολογιστή;" data-en="Are the calculator numbers real?">Είναι πραγματικά τα νούμερα του υπολογιστή;</summary>
-          <p data-el="Όχι. Είναι ένα παράδειγμα που υπολογίζεται από τα λεπτά που διαλέγεις." data-en="No. It is an example calculated from the minutes you choose.">Όχι. Είναι ένα παράδειγμα που υπολογίζεται από τα λεπτά που διαλέγεις.</p></details>
-      </div>
-    </div>
-  </section>
+</details></div></section>
+  <section class="practice-end"><div class="wrap practice-end__row">
+    <a class="practice-end__link" href="faq" data-el="Συχνές ερωτήσεις" data-en="Common questions">Συχνές ερωτήσεις</a>
+    <a class="practice-end__link" href="#newsletter" data-el="Newsletter" data-en="Newsletter">Newsletter</a>
+  </div></section>
 
 </main>
 
@@ -603,7 +470,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/js/offline-sync-queue.js"></script>
 <script src="assets/js/coach-config.js"></script>
 <script src="assets/js/course-focus.js"></script>
-<script src="assets/js/pages/practice-1.js?v=196"></script>
+<script src="assets/js/pages/practice-1.js?v=197"></script>
 <script src="assets/js/voice-intention.js"></script>
 <script src="assets/js/coach-core.js?v=139"></script>
 <script src="assets/js/pages/custom-stage.js?v=192"></script>
@@ -620,17 +487,17 @@ if ("serviceWorker" in navigator) {
 
 <script src="assets/js/dialogs.js"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/analytics.js?v=196"></script>
-<script src="assets/js/site-navigation.js?v=196"></script>
+<script src="assets/js/analytics.js?v=197"></script>
+<script src="assets/js/site-navigation.js?v=197"></script>
 <script src="assets/js/site-preferences.js"></script>
 <script src="assets/js/ambient-sounds.js"></script>
 <script src="assets/js/window-chrome.js" defer></script>
-<script src="assets/js/site-dock.js?v=196" defer></script>
+<script src="assets/js/site-dock.js?v=197" defer></script>
 
 <script src="assets/js/warm-pages.js?v=166" defer></script>
 <script src="assets/js/islands.js?v=31" defer></script>
 <script src="assets/js/aria-lang.js" defer></script>
 <script src="assets/js/microinteractions.js?v=143" defer></script><script src="assets/js/v11.js?v=197" defer></script>
 <script src="assets/js/newsletter-form.js?v=171" defer></script>
-<script src="assets/js/whole-site-v191.js?v=196" defer></script><script src="assets/js/book-popup.js?v=196" defer></script></body>
+<script src="assets/js/whole-site-v191.js?v=197" defer></script><script src="assets/js/book-popup.js?v=197" defer></script><script>/* practice-simple v197: deep links open their quiet section */(function(){function openForHash(){var id=(location.hash||"").slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var d=el.closest("details.practice-more");if(d&&!d.open){d.open=true;setTimeout(function(){el.scrollIntoView({block:"start"});},60);}}window.addEventListener("hashchange",openForHash);openForHash();})();</script></body>
 </html>

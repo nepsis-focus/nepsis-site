@@ -1841,16 +1841,8 @@ body.practice-page .stages-flow .custom-intention-field input{min-height:54px;bo
    page so nothing covers the flow; the small Bot icon remains. */
 body.practice-page #rbFirstSession,
 body.practice-page #stages .notify-row,
-body.practice-page #stages .break-option,
-body.practice-page #stages #challenge,
 body.practice-page #stages #liveFocusCount,
-body.practice-page #stages #progress,
-body.practice-page #stages #calendar,
-body.practice-page #stages #quiz,
-body.practice-page #stages #knowledge,
-body.practice-page #stages .card:has(#musicPicks),
-body.practice-page #stages .stage-note,
-body.practice-page #stages #windowsTimer{display:none!important}
+body.practice-page #stages .stage-note{display:none!important}
 body.practice-page .v11-bot__bubble,body.practice-page .v11-bot__close{display:none!important}
 body.practice-page #stages > .wrap > #customStage{grid-column:1/-1}
 
@@ -1861,3 +1853,45 @@ body.practice-page #stages > .wrap > #customStage{grid-column:1/-1}
 @keyframes flowInForward{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
 @keyframes flowInBack{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.flow-step[data-dir]{animation:none}}
+
+/* ===== Practice simple v197 (Αλέξανδρος: μία διαδρομή έναρξης) =====
+   Mobile first: durations are the one primary path, thumb-size pills,
+   none preselected, tap starts. Plan/extras/intention live behind one
+   quiet closed tap each; functions restored, marketing/FAQ/newsletter
+   leave the page (one quiet end row). Desktop gets its own layout. */
+html body.practice-page .practice-simple-title{font-family:Comfortaa,Manrope,sans-serif;font-size:34px;line-height:1.12;margin:6px 0 8px;color:#FFE8CF}
+body.practice-page #stages .head .practice-simple-sub{display:block!important;color:#FFD09A;font-weight:700;font-size:16px;margin:0 0 18px}
+html body.practice-page .growth-quick{margin:0 0 18px}
+html body.practice-page .growth-quick__row{display:grid!important;grid-template-columns:repeat(5,1fr);gap:8px}
+html body.practice-page .growth-quick__choice{min-width:0!important;min-height:60px!important;font-size:18px!important;border-radius:999px}
+body.practice-page .practice-more{margin:0 0 14px}
+body.practice-page .practice-more__summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 22px;border-radius:999px;background:rgba(87,31,10,.72);color:#FBBA72;font-weight:800;font-size:16px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+body.practice-page .practice-more:not([open])>:not(summary){display:none!important}
+body.practice-page .practice-more__summary::-webkit-details-marker{display:none}
+body.practice-page .practice-more__summary:active{transform:scale(.98)}
+body.practice-page .practice-more__summary:focus-visible{outline:3px solid #FBBA72;outline-offset:2px}
+body.practice-page .practice-more__chev{font-size:20px;line-height:1;transition:transform .18s ease}
+body.practice-page .practice-more[open]>.practice-more__summary .practice-more__chev{transform:rotate(180deg)}
+body.practice-page .practice-more[open]>*:not(summary){margin-top:14px}
+body.practice-page .practice-more-wrap{padding:0 0 6px}
+body.practice-page .practice-end{padding:10px 0 26px}
+body.practice-page .practice-end__row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+body.practice-page .practice-end__link{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;background:rgba(87,31,10,.55);color:#FFD09A;font-weight:800;text-decoration:none}
+body.practice-page .practice-end__link:focus-visible{outline:3px solid #FBBA72;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){body.practice-page .practice-more__chev{transition:none}}
+@media (min-width:900px){
+  html body.practice-page .practice-simple-title{font-size:52px}
+  body.practice-page #stages .head .practice-simple-sub{font-size:19px}
+  html body.practice-page .growth-quick__row{display:flex!important;justify-content:center;gap:14px}
+  html body.practice-page .growth-quick__choice{min-width:96px!important;min-height:72px!important;font-size:22px!important;padding:14px 22px}
+  body.practice-page .practice-more{max-width:820px;margin-inline:auto}
+  body.practice-page .practice-more__summary{min-height:60px;font-size:17px;padding:16px 28px}
+}
+
+html body.practice-page #stages>.wrap{display:block!important}
+html body.practice-page .practice-more{width:100%}
+@media (min-width:900px){html body.practice-page .growth-quick{max-width:820px;margin-inline:auto}}
+html body[class][class].practice-page main .growth-quick__choice{min-height:60px!important}
+@media (min-width:900px){html body[class][class].practice-page main .growth-quick__choice{min-height:72px!important}}
+html body.practice-page #stages .growth-quick__choice{min-height:60px!important}
+@media (min-width:900px){html body.practice-page #stages .growth-quick__choice{min-height:72px!important}}

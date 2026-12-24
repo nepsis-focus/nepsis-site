@@ -1,4 +1,4 @@
-/* Nepsis v197: desktop home composition, mobile-first layout, and v196 feature set */
+/* Nepsis v197: separate desktop/mobile layouts and a simple one-start-path practice flow */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v197';
