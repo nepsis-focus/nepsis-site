@@ -104,6 +104,7 @@ try {
   // One timer design (2026-12-16): intention is typed in the dial builder,
   // then the custom session starts with it on the timer card.
   await page.goto(base + "/practice.html#customStage", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => { const d=document.getElementById("practicePlan"); if(d) d.open=true; }); await page.waitForTimeout(200);
   await page.locator("#flowReadyYes").click();
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
   await page.locator("#flowToRatio").click();
@@ -113,6 +114,7 @@ try {
   await page.waitForFunction(() => document.querySelector(".custom-intention-field span")?.textContent.trim() === "Your one thing now?", null, { timeout: 10000 });
   assert.equal((await builderLabel.textContent()).trim(), "Your one thing now?", "intention label should localize to English");
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="el"]').click()]);
+  await page.evaluate(() => { const d=document.getElementById("practicePlan"); if(d) d.open=true; }); await page.waitForTimeout(200);
   await page.locator("#flowReadyYes").click();
   await page.locator("#flowToRatio").click();
   await page.locator("#flowToConfirm").click();
