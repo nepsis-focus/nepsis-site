@@ -129,9 +129,10 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   await page.locator("#flowToRatio").click(); await page.waitForTimeout(700);
   await page.locator("#flowToConfirm").click(); await page.waitForTimeout(700);
   await page.locator("#customStart").scrollIntoViewIfNeeded(); await page.locator("#customStart").click(); await page.waitForTimeout(1600);
-  const timeText = () => page.evaluate(()=>{const m=document.body.innerText.match(/\b\d{1,2}:\d{2}\b/);return m?m[0]:null;});
+  const timeText = () => page.evaluate(()=>{const m=document.body.innerText.match(/\b\d{1,2}:\d{2}(?::\d{2})?\b/);return m?m[0]:null;});
   const t1 = await timeText(); await page.waitForTimeout(2600); const t2 = await timeText();
   check(`${vp.name} timer counts down`, t1 && t2 && t1 !== t2, `${t1} -> ${t2}`);
+  await page.locator(".study-push-trigger").waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
   const pushGeom = await page.evaluate(() => {
     const b = document.querySelector(".study-push-trigger");
     if (!b) return { found:false };
