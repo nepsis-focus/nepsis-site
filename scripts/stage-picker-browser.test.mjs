@@ -52,6 +52,7 @@ try {
 
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
   // Stages flow screen 1: ready? Screen 2 holds the one dial.
+  await page.locator("#practicePlanSummary").click(); await page.waitForTimeout(300);
   await page.locator("#flowReadyYes").waitFor({ state: "visible", timeout: 15000 });
   await page.locator("#flowReadyYes").click();
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
@@ -68,7 +69,7 @@ try {
   assert.equal(await studentLink.count(), 1, "Exam plan should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /exams$/, "Exam navigation should open the Exam plan page");
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
-  await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }).catch(async () => { await page.locator("#flowReadyYes").click(); await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }); });
+  await page.locator("#practicePlanSummary").click(); await page.waitForTimeout(300); await page.locator("#flowReadyYes").click(); await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }).catch(async () => { await page.locator("#flowReadyYes").click(); await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }); });
   // One timer design (Αλέξανδρος 2026-12-16): no preset picker/cards for
   // choosing time — only the dial and the free-time plan.
   assert.equal(await page.locator("#stagePicker .stage-picker__button").count(), 0, "old preset picker must not render");
@@ -96,6 +97,7 @@ try {
 
   await page.locator('.nepsis-lang-btn').first().click(); await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}), page.locator('[data-lang-option="en"]').click()]);
   await page.waitForFunction(() => document.documentElement.lang === "en");
+  await page.locator("#practicePlanSummary").click(); await page.waitForTimeout(300);
   await page.locator("#flowReadyYes").click();
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#stageGrid .stage:visible").count(), 0, "preset cards stay hidden in English too");

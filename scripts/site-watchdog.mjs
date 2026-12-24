@@ -83,6 +83,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["WHOLE-SITE V192 RED — Blender scenes/pixels/fonts/unified hero gate.", "./whole-site-v191.test.mjs", {}],
     ["PACKAGE-A RED — tired studying gate.", "./package-a-tired-studying.test.mjs", {}],
     ["HOME-SIMPLE RED — one screen/one action/menu v2 gate.", "./home-simple-one-screen.test.mjs", {}],
+    ["PRACTICE-SIMPLE RED — one start path/quiet secondary gate.", "./practice-simple.test.mjs", {}],
     ["ANALYTICS-FUNNEL-CONSENT RED — consent-only funnel gate.", "./analytics-funnel-consent.test.mjs", {}],
     ["GROWTH-EXP-A RED — two-tap ring gate.", "./growth-exp-a-two-tap.test.mjs", {}],
     ["BRICK-FAQ-RITUAL RED — phone-down ritual gate.", "./brick-faq-ritual.test.mjs", {}],
@@ -306,9 +307,11 @@ try {
         }
 
         if (route === "/practice.html") {
-          // One timer design (2026-12-16): only the circular dial + free-time
-          // plan are visible for choosing time; preset cards stay hidden
-          // until a timer actually runs.
+          // Practice simple v197: durations first; plan behind one quiet
+          // tap. Open it, then the dial/free-time flow must work as before;
+          // preset cards stay hidden until a timer actually runs.
+          await page.locator("#practicePlanSummary").click().catch(() => {});
+          await page.waitForTimeout(300);
           await page.locator("#flowReadyYes").click().catch(() => {});
           await page.waitForTimeout(400);
           if (!(await page.locator("#customDial").isVisible())) {
@@ -323,10 +326,13 @@ try {
           }
 
           // Functional smoke checks for the guest flow (no account needed).
+          await page.evaluate(() => { const d=document.getElementById("practiceExtras"); if(d) d.open=true; });
+          await page.waitForTimeout(300);
           const quizText = (await page.locator("#quiz").innerText()).trim();
           if (quizText.length < 20) failures.push(`${viewport.name}: quiz rendered no content`);
           const calendarText = (await page.locator("#calendar").innerText()).trim();
           if (calendarText.length < 20) failures.push(`${viewport.name}: calendar rendered no content`);
+          await page.evaluate(() => { const d=document.getElementById("practiceExtras"); if(d) d.open=false; });
 
           // Mock the server timer so the check exercises the page wiring only and writes nothing to the database.
           await page.route("**/functions/v1/focus-timer", (route) => route.fulfill({

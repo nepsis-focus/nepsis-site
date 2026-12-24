@@ -83,8 +83,9 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   // Timer panel: start a session, panel rounded, no folder line, heading visible
   const page = await newPage(vp);
   await page.goto(`${base}/practice.html`, {waitUntil:"load"}); await page.waitForTimeout(1600);
-  const headOp = await page.evaluate(()=>{const h=document.querySelector("#stages .head h2");let op=1;for(let a=h;a;a=a.parentElement)op*=parseFloat(getComputedStyle(a).opacity||1);return op;});
+  const headOp = await page.evaluate(()=>{const h=document.querySelector("#stages .head h1");let op=1;for(let a=h;a;a=a.parentElement)op*=parseFloat(getComputedStyle(a).opacity||1);return op;});
   check(`${vp.name} stages heading fully visible`, headOp>0.95, String(headOp));
+  await page.locator("#practicePlanSummary").click(); await page.waitForTimeout(300);
   await page.locator("#flowReadyYes").click(); await page.waitForTimeout(600);
   await page.locator("#flowToRatio").click(); await page.waitForTimeout(600);
   await page.locator("#flowToConfirm").click(); await page.waitForTimeout(600);

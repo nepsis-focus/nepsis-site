@@ -1,8 +1,7 @@
-/* Steve Schoger v184 gate — Practice (Εξάσκηση) function first.
- * Locks: timer/stages before Daily Card, intention and hero; the timer
- * flow visible in the first mobile viewport; exactly one dominant
- * primary (.btn-primary) in the first viewport; no horizontal overflow;
- * no border/outline frame on the timer card or Daily Card.
+/* Steve Schoger gate — Practice (Εξάσκηση) function first, v197 simple:
+ * durations are the one start path in the first viewport, none preselected;
+ * plan/extras/intention closed behind one quiet tap; no marketing hero;
+ * no competing .btn-primary visible first; no overflow/frames.
  * Mobile 390 + desktop 1440, EL + EN. */
 import { chromium } from "playwright";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
@@ -31,13 +30,16 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
     const m = await page.evaluate(() => {
       const top = s => { const e=document.querySelector(s); if(!e) return null; const b=e.getBoundingClientRect(); return Math.round(b.top+scrollY); };
       const primaries = [...document.querySelectorAll(".btn-primary")]
-        .filter(e=>{const b=e.getBoundingClientRect(); return b.height>0 && b.top<innerHeight && b.bottom>0;})
+        .filter(e=>{const b=e.getBoundingClientRect(); return e.checkVisibility() && b.height>0 && b.top<innerHeight && b.bottom>0;})
         .map(e=>e.id||e.textContent.trim().slice(0,24));
       const borderOf = s => { const e=document.querySelector(s); if(!e) return "missing"; const cs=getComputedStyle(e);
         return [cs.borderTopWidth,cs.borderRightWidth,cs.borderBottomWidth,cs.borderLeftWidth,cs.outlineStyle].join("/"); };
       return {
-        stages: top("#stages"), custom: top("#customStage"), flowYes: top("#flowReadyYes"),
-        daily: top("#dailyCard"), vi: top(".vi-entry-section"), hero: top("#globe"),
+        stages: top("#stages"), growth: top(".growth-quick"), hero: top("#globe"),
+        planOpen: document.getElementById("practicePlan")?.open ?? null,
+        extrasOpen: document.getElementById("practiceExtras")?.open ?? null,
+        intentionOpen: document.getElementById("practiceIntention")?.open ?? null,
+        choices: [...document.querySelectorAll(".growth-quick__choice")].map(e=>({m:e.dataset.minutes,h:Math.round(e.getBoundingClientRect().height),pre:e.classList.contains("active")||e.getAttribute("aria-pressed")==="true",r:parseFloat(getComputedStyle(e).borderRadius)})),
         overflow: document.documentElement.scrollWidth - innerWidth,
         primaries, vh: innerHeight,
         customBorder: borderOf("#customStage"), dailyBorder: borderOf("#dailyCard .daily-card"),
@@ -46,12 +48,11 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
       };
     });
     const tag = `practice ${vp.name} ${lang}`;
-    check(`${tag}: timer/stages before Daily Card`, m.stages !== null && m.daily !== null && m.stages < m.daily, `stages=${m.stages} daily=${m.daily}`);
-    check(`${tag}: timer/stages before intention`, m.vi !== null && m.stages < m.vi, `stages=${m.stages} vi=${m.vi}`);
-    check(`${tag}: timer/stages before hero`, m.hero !== null && m.stages < m.hero, `stages=${m.stages} hero=${m.hero}`);
-    check(`${tag}: timer flow in first viewport`, m.custom !== null && m.custom < m.vh && m.flowYes !== null && m.flowYes < m.vh, `custom=${m.custom} flowYes=${m.flowYes} vh=${m.vh}`);
-    check(`${tag}: exactly one primary in first viewport`, m.primaries.length === 1 && m.primaries[0] === "flowReadyYes", JSON.stringify(m.primaries));
-    check(`${tag}: hero start link is not primary`, m.subPrimary === false);
+    check(`${tag}: durations in first viewport`, m.growth !== null && m.growth < m.vh, `growth=${m.growth} vh=${m.vh}`);
+    check(`${tag}: no marketing hero`, m.hero === null, `hero=${m.hero}`);
+    check(`${tag}: plan/extras/intention closed`, m.planOpen===false && m.extrasOpen===false && m.intentionOpen===false, JSON.stringify(m));
+    check(`${tag}: 5 round durations, none preselected, tap>=56`, m.choices.length===5 && m.choices.every(c=>!c.pre && c.h>=56 && c.r>=28), JSON.stringify(m.choices));
+    check(`${tag}: no competing primary in first viewport`, m.primaries.length === 0, JSON.stringify(m.primaries));
     check(`${tag}: no horizontal overflow`, m.overflow <= 0, `overflow=${m.overflow}`);
     check(`${tag}: no border/outline frame on timer/Daily cards`,
       /^(0px\/){4}none$/.test(m.customBorder) && /^(0px\/){4}none$/.test(m.dailyBorder),
