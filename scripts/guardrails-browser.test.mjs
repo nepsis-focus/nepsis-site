@@ -312,7 +312,8 @@ for (const vp of VIEWPORTS) {
       await page.waitForFunction(() => !document.querySelector(".np-side.open"), { timeout: 4000 }).then(() => true).catch(() => false));
     await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu lines third`);
     await page.waitForTimeout(500);
-    await tap(page, ".np-side.open a[href$='practice']", `[${vp.name}] tap menu practice`);
+    await page.locator(".np-side.open a[data-key='stages']").scrollIntoViewIfNeeded().catch(() => {});
+    await tap(page, ".np-side.open a[data-key='stages']", `[${vp.name}] tap menu practice`);
     await page.waitForURL(/practice(\.html)?(\?|#|$)/, { timeout: 8000 }).catch(() => {});
     check(`REGRESSION menu-navigates [${vp.name}]`,
       /practice(\.html)?(\?|#|$)/.test(page.url()), page.url());

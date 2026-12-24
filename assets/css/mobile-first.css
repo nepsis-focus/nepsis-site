@@ -140,8 +140,8 @@ html body.home-page .nepsis-analytics-link{display:inline-block!important;paddin
   html body footer .footer-social a{min-height:48px}
 }
 @media (max-width:899px){
-  html body.wp--plus main section{margin-block:12px}
-  html body.wp--plus main .card{padding:18px}
+  html body.wp--plus main section{margin-block:8px}
+  html body.wp--plus main .card{padding:16px}
 }
 
 /* ---------- 4) Calendar month on ONE phone screen + easy back (2026-12-24) ----------
