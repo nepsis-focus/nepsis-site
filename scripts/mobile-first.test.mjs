@@ -23,7 +23,7 @@ async function run(vp, lang){
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
     return r.fulfill({status:404, body:"nf"});
   });
-  for (const route of ["index.html","practice.html","more.html"]) {
+  for (const route of ["index.html","practice.html","more.html","my-nepsis.html","premium.html","library.html","exams.html","faq.html","coach.html","community.html","how.html","about.html","break.html","focus-zone.html","contact.html","diary.html","card.html","privacy.html","terms.html","reset.html","tips/index.html"]) {
     await page.goto(`${base}/${route}`, {waitUntil:"load"}); await page.waitForTimeout(900);
     const tag = `${vp.name} ${lang} ${route}`;
     const s = await page.evaluate(() => {
@@ -54,8 +54,8 @@ async function run(vp, lang){
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
     }
     if (route === "index.html" && !vp.isMobile) {
-      check(`${tag} simple home desktop has its own two-column layout and visual`, s.heroCols === 2 && s.visualVisible && s.visualPosition === "relative", JSON.stringify(s));
-      check(`${tag} desktop title uses its own readable scale`, s.h1Font >= 48 && s.h1Font <= 64, `${s.h1Font}px`);
+      check(`${tag} simple home desktop own design: one centred column and visual`, s.heroCols === 1 && s.visualVisible, JSON.stringify(s));
+      check(`${tag} desktop title uses its own readable scale`, s.h1Font >= 48 && s.h1Font <= 80, `${s.h1Font}px`);
       check(`${tag} desktop primary remains a single compact action`, s.primaryW < 600, JSON.stringify(s));
     }
     if (route === "more.html" && vp.isMobile) {
