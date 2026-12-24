@@ -329,11 +329,11 @@
     touch.className = "v11-touch";
     touch.href = url("contact");
     touch.innerHTML = '<span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span>' +
-      '<span class="eye"><span class="pupil"></span></span></span>Get in touch';
+      '<span class="eye"><span class="pupil"></span></span></span>' + t("Επικοινωνία", "Get in touch");
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v199";
+    build.textContent = "Nepsis v202";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
@@ -536,9 +536,30 @@
     if (!e.target || e.target.id !== "v11ContactForm") return;
     e.preventDefault();
     var name = document.getElementById("v11Name").value.trim();
-    var email = document.getElementById("v11Email").value.trim();
-    var topic = document.getElementById("v11Topic").value;
+    var emailEl = document.getElementById("v11Email");
+    var email = emailEl.value.trim();
+    var topicEl = document.getElementById("v11Topic");
+    var topic = topicEl ? topicEl.value : "Ερώτηση για το Nepsis";
     var msg = document.getElementById("v11Msg").value.trim();
+    /* Visible in-page error (daily pair 6, 2026-12-24): an invalid email
+       used to fail silently. Nothing is sent/opened until it is fixed. */
+    var errEl = document.getElementById("v11EmailError");
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!name || !emailOk || !msg) {
+      if (errEl) {
+        errEl.textContent = !emailOk
+          ? t("Γράψε ένα σωστό email, π.χ. onoma@example.com — αλλιώς δεν μπορούμε να σου απαντήσουμε.",
+              "Write a valid email, e.g. name@example.com — otherwise we cannot reply to you.")
+          : t("Συμπλήρωσε όνομα, email και μήνυμα (με *).",
+              "Fill in your name, email and message (marked *).");
+        errEl.hidden = false;
+      }
+      emailEl.setAttribute("aria-invalid", emailOk ? "false" : "true");
+      (emailOk ? document.getElementById(!name ? "v11Name" : "v11Msg") : emailEl).focus();
+      return;
+    }
+    if (errEl) errEl.hidden = true;
+    emailEl.removeAttribute("aria-invalid");
     var body = msg + "\n\n— " + name + " (" + email + ")";
     var subject = "[Nepsis] " + topic;
     var to = "nepsis.corp@gmail.com";

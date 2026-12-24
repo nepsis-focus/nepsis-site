@@ -1166,8 +1166,11 @@ for (const vp of VIEWPORTS) {
   check(`reset2-steps [${vp.name}]`, (await page.locator(".reset-steps li").count()) === 4);
   const hook = await page.locator(".reset-hook").textContent().catch(() => "");
   check(`reset2-hook [${vp.name}]`, /αντίχειρας/.test(hook || ""), hook || "no hook");
-  const cta = await page.locator(".reset-cta").boundingBox();
-  check(`reset2-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  /* Daily pair 6 (2026-12-24): guides carry no repeated start CTA;
+     exactly one «Ξεκίνα» (no preset time) at the end of the FAQ. */
+  check(`reset2-no-repeated-cta [${vp.name}]`, (await page.locator(".reset-cta").count()) === 0);
+  const cta = await page.locator(".faq-start-cta").boundingBox();
+  check(`faq-one-start-cta-tappable [${vp.name}]`, (await page.locator('main a[href="practice#stageGrid"]').count()) === 1 && !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
   check(`reset2-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
   await page._ctx.close();
 }
@@ -1181,9 +1184,7 @@ for (const vp of VIEWPORTS) {
   check(`start-when-cant-checklist [${vp.name}]`, (await page.locator(".swc-checklist li").count()) === 4);
   const hook = await page.locator(".swc-hook").textContent().catch(() => "");
   check(`start-when-cant-hook [${vp.name}]`, /όρεξη/.test(hook || ""), hook || "no hook");
-  const cta = await page.locator(".swc-cta").boundingBox();
-  check(`start-when-cant-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`start-when-cant-cta-href [${vp.name}]`, (await page.locator(".swc-cta").getAttribute("href")) === "practice#stageGrid");
+  check(`start-when-cant-no-repeated-cta [${vp.name}]`, (await page.locator(".swc-cta").count()) === 0);
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`start-when-cant-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`start-when-cant-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1200,9 +1201,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-what-works-cards [${vp.name}]`, (await page.locator(".ww-card").count()) === 5);
   const hook = await page.locator(".ww-hook").textContent().catch(() => "");
   check(`package-a-what-works-hook [${vp.name}]`, /άλλη εφαρμογή/.test(hook || ""), hook || "no hook");
-  const cta = await page.locator(".ww-cta").boundingBox();
-  check(`package-a-what-works-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-what-works-cta-href [${vp.name}]`, (await page.locator(".ww-cta").getAttribute("href")) === "practice#stageGrid");
+  check(`package-a-what-works-no-repeated-cta [${vp.name}]`, (await page.locator(".ww-cta").count()) === 0);
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-what-works-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-what-works-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1218,9 +1217,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-morning-home-previous-intact [${vp.name}]`, (await page.locator(".ww-card").count()) === 5);
   const hook = await page.locator(".mh-hook").textContent().catch(() => "");
   check(`package-a-morning-home-hook [${vp.name}]`, /ίδιο εχθρό/.test(hook || ""), hook || "no hook");
-  const cta = await page.locator(".mh-cta").boundingBox();
-  check(`package-a-morning-home-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-morning-home-cta-href [${vp.name}]`, (await page.locator(".mh-cta").getAttribute("href")) === "practice#stageGrid");
+  check(`package-a-morning-home-no-repeated-cta [${vp.name}]`, (await page.locator(".mh-cta").count()) === 0);
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-morning-home-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-morning-home-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1236,9 +1233,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-gentle-progress-previous-intact [${vp.name}]`, (await page.locator(".mh-card").count()) === 5);
   const hook = await page.locator(".gp-hook").textContent().catch(() => "");
   check(`package-a-gentle-progress-hook [${vp.name}]`, /δεν σε τιμωρεί/.test(hook || ""), hook || "no hook");
-  const cta = await page.locator(".gp-cta").boundingBox();
-  check(`package-a-gentle-progress-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-gentle-progress-cta-href [${vp.name}]`, (await page.locator(".gp-cta").getAttribute("href")) === "practice#stageGrid");
+  check(`package-a-gentle-progress-no-repeated-cta [${vp.name}]`, (await page.locator(".gp-cta").count()) === 0);
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-gentle-progress-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-gentle-progress-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1254,9 +1249,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-holidays-light-previous-intact [${vp.name}]`, (await page.locator(".gp-card").count()) === 6);
   const hook = await page.locator(".hl-hook").textContent().catch(() => "");
   check(`package-a-holidays-light-hook [${vp.name}]`, /Γράψε, διάλεξε λίγα, ξεκουράσου/.test(hook || ""), hook || "no hook");
-  const cta = await page.locator(".hl-cta").boundingBox();
-  check(`package-a-holidays-light-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-holidays-light-cta-href [${vp.name}]`, (await page.locator(".hl-cta").getAttribute("href")) === "practice#stageGrid");
+  check(`package-a-holidays-light-no-repeated-cta [${vp.name}]`, (await page.locator(".hl-cta").count()) === 0);
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-holidays-light-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-holidays-light-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
