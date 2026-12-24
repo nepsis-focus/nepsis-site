@@ -36,8 +36,14 @@ async function run(vp, lang){
       const ib = icon ? icon.getBoundingClientRect() : null;
       const hero = document.querySelector(".wh-hero__grid");
       const heroCols = hero ? getComputedStyle(hero).gridTemplateColumns.split(" ").length : null;
+      const visual = document.querySelector(".blender-hero");
+      const visualStyle = visual ? getComputedStyle(visual) : null;
+      const visualBox = visual ? visual.getBoundingClientRect() : null;
+      const h1Font = parseFloat(getComputedStyle(document.querySelector("h1")).fontSize);
       return { bodyFont: parseFloat(cs.fontSize), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         primaryH: pb?.height ?? null, primaryW: pb?.width ?? null, cols, iconW: ib?.width ?? null, heroCols,
+        visualVisible: !!visualStyle && visualStyle.display !== "none" && visualBox.width > 0 && visualBox.height > 0,
+        visualPosition: visualStyle?.position ?? null, h1Font,
         mf: !!document.querySelector('link[href*="mobile-first.css"]') };
     });
     check(`${tag} mobile-first css loaded`, s.mf);
@@ -48,7 +54,9 @@ async function run(vp, lang){
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
     }
     if (route === "index.html" && !vp.isMobile) {
-      check(`${tag} simple home desktop own design: one centred column, primary auto width`, s.heroCols === 1 && s.primaryW < 600, JSON.stringify(s));
+      check(`${tag} simple home desktop has its own two-column layout and visual`, s.heroCols === 2 && s.visualVisible && s.visualPosition === "relative", JSON.stringify(s));
+      check(`${tag} desktop title uses its own readable scale`, s.h1Font >= 48 && s.h1Font <= 64, `${s.h1Font}px`);
+      check(`${tag} desktop primary remains a single compact action`, s.primaryW < 600, JSON.stringify(s));
     }
     if (route === "more.html" && vp.isMobile) {
       check(`${tag} more 2 cols large icons (mobile)`, s.cols === 2 && s.iconW >= 64, JSON.stringify(s));

@@ -1,7 +1,7 @@
-/* Nepsis v196: simple home+ring, menu v2, analytics, Brick, wow, mobile-first, SEO extensionless */
+/* Nepsis v197: desktop home composition, mobile-first layout, and v196 feature set */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v196';
+const CACHE_VERSION = 'nepsis-v197';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
