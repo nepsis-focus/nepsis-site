@@ -1283,7 +1283,7 @@ html body.v11 .np-side-scrim{display:block!important}
 /* v194 menu toggle fixed top-left round brandy; Αρχή pill beside it,
    header content shifted so nothing overlaps (mobile/desktop separate). */
 html body .np-menu-toggle{position:fixed!important;top:calc(9px + env(safe-area-inset-top,0px));left:12px;z-index:1004;width:48px;height:48px;border-radius:50%!important;background:rgba(87,31,10,.92)!important;border:0!important;color:#FBBA72!important;box-shadow:0 12px 28px -12px rgba(43,13,3,.6)}
-html body.home-page .nepsis-top-nav{margin-left:56px}
+html body .nepsis-top-nav{margin-left:56px}
 @media(max-width:640px){
   html body.home-page .site-header__start .wordmark{display:none!important}
   html body:not(.home-page) header .logo,html body:not(.home-page) header .wordmark{margin-left:52px}
@@ -1307,7 +1307,7 @@ html body.home-page .site-header__start .wordmark{display:none !important}
 @media(min-width:641px){
   html body.home-page .site-header__inner{padding-left:0}
   /* Desktop separate: Αρχή pill beside the menu toggle, never over it. */
-  html body.home-page .nepsis-top-nav{margin-left:56px}
+  html body .nepsis-top-nav{margin-left:56px}
 }
 html body:not(.home-page) .nav-home-back{margin-left:56px !important}
 html body.v11-menu-open .np-menu-toggle{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
