@@ -1,4 +1,4 @@
-/* Nepsis v197: practice simple one start path, quiet plan/extras/intention
+/* Nepsis v197: practice simple one start path, quiet plan/extras/intention */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v197';
