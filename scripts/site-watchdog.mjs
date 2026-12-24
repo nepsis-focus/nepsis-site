@@ -69,6 +69,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
     ["BREAK/COMMUNITY RED — daily pair 4 gate.", "./break-community-daily.test.mjs", {}],
     ["HOW/RESEARCH RED — daily pair 5 gate.", "./how-research-daily.test.mjs", {}],
+    ["FAQ/CONTACT RED — daily pair 6 gate.", "./faq-contact-daily.test.mjs", {}],
     ["TIMER-FINISH RED — finish/break screen gate.", "./timer-finish-break.test.mjs", {}],
     ["STEVE-PRACTICE-FIRST RED — Practice function-first gate (v184).", "./steve-practice-first.test.mjs", {}],
     ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",

@@ -15,9 +15,9 @@ test("package A: tired studying EL+EN, chooser nothing preselected, one primary"
   const sec = s.slice(start, end);
   for (const t of ["Μην διαβάσεις σαν ξεκούραστος.", "Don't study like you're rested.",
     "Χαμηλή", "Μέτρια", "Υψηλή", "Low", "Medium", "High",
-    "Το μυαλό μου είναι fried", "My brain is fried",
+    "Το μυαλό μου είναι καμένο", "My brain is fried",
     "Το μυαλό μου φεύγει συνέχεια", "My mind keeps wandering",
-    "Άνοιξε την Εξάσκηση", "Open Practice", "Διάλεξε εσύ πόση ώρα", "You choose how long"])
+    "Διάλεξε εσύ πόση ώρα", "You choose how long"])
     assert.ok(sec.includes(t), "missing: " + t);
   assert.equal((sec.match(/data-energy=/g) || []).length, 3, "3 energy choices");
   assert.equal((sec.match(/data-energy-panel=/g) || []).length, 3, "3 result panels");
@@ -25,8 +25,10 @@ test("package A: tired studying EL+EN, chooser nothing preselected, one primary"
   assert.equal((sec.match(/aria-pressed="false"/g) || []).length, 3, "none preselected");
   assert.doesNotMatch(sec, /is-selected|aria-pressed="true"|start=|Ξεκίνα \d|Start \d/,
     "no preselected energy/duration");
-  assert.equal((sec.match(/class="btn ts-cta"/g) || []).length, 1, "one primary");
-  assert.match(sec, /href="practice#stageGrid"/, "primary opens Practice, no duration");
+  /* Daily pair 6 (2026-12-24): no repeated start CTA in guides;
+     the FAQ has exactly one «Ξεκίνα» at the end, no preset time. */
+  assert.equal((sec.match(/class="btn ts-cta"/g) || []).length, 0, "no repeated primary in section");
+  assert.equal((s.match(/class="btn faq-start-cta"/g) || []).length, 1, "one FAQ start CTA");
   assert.match(s, /assets\/js\/package-a\.js\?v=(19[3-9]|[2-9]\d\d)/, "chooser script cache-bumped");
   const js = read("assets/js/package-a.js");
   assert.match(js, /aria-pressed/);
