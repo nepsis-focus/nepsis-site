@@ -1,4 +1,4 @@
-/* Nepsis v200: calendar month one phone screen, easy back *
+/* Nepsis v200: calendar month one phone screen, easy back */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v200';
