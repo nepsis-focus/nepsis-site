@@ -112,3 +112,9 @@ html body.home-page .nepsis-analytics-link{display:inline-block!important;paddin
   html body main button,html body main .filter{min-height:48px!important}
   html body main p a{padding-block:8px}
 }
+@media (max-width:899px){
+  /* Practice stays near one screen on phone (gate <=1500px incl. CI fonts) */
+  html body.practice-page main section{margin-block:6px}
+  html body.practice-page h1{font-size:28px!important}
+  html body.practice-page main p{font-size:15px;line-height:1.45}
+}
