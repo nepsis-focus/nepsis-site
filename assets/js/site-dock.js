@@ -134,6 +134,13 @@
   toggle.setAttribute("aria-controls", "wcDock");
   toggle.append(el("span"), el("span"), el("span"));
 
+  // Home house (Αλέξανδρος 2026-12-24): always on top, next to the menu
+  // lines, on every page — one tap straight back to Αρχική.
+  const homeBtn = el("a", "np-home-toggle");
+  homeBtn.href = new URL("./", SITE_ROOT).href;
+  homeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/></svg>';
+  bind(homeBtn, { el: "Αρχική", en: "Home" }, "aria-label");
+
   const setOpen = (open) => {
     const wasOpen = menuOpen;
     menuOpen = open;
@@ -303,7 +310,7 @@
   // Toggle lives on body (v194): inside the header its fixed position
   // broke under transformed ancestors and taps hit the header instead.
   toggle.classList.add("np-menu-toggle--fixed");
-  document.body.append(toggle);
+  document.body.append(toggle, homeBtn);
   document.documentElement.classList.add("np-side-ready");
 
   function syncCurrent() {

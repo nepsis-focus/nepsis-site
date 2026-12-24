@@ -268,66 +268,60 @@ async function tap(page, sel, name) {
 }
 /* Main menu is exactly 4 paths; Περισσότερα opens more.html. */
 async function openGeneralMenu(page, vp) {
-  // v179: sub-pages show the back arrow instead of the duplicate home
-  // pill; Περισσότερα is reached from the bottom pill there.
-  const homeVisible = await page.evaluate(() => {
-    const h = document.querySelector(".nepsis-home-pill");
-    return !!h && getComputedStyle(h).display !== "none" && h.getBoundingClientRect().width > 0;
-  });
-  if (homeVisible) {
-    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
-    await page.waitForTimeout(500);
-    await tap(page, ".nepsis-home-panel a[href$='more']", `[${vp.name}] tap panel more`);
-  } else {
-    await tap(page, ".nav-home-back", `[${vp.name}] tap back arrow to more`);
-  }
-  await page.waitForURL(/more\.html/, { timeout: 8000 }).catch(() => {});
+  // v200: side menu lists every function directly; Περισσότερα collector
+  // page is reached by its own address.
+  await goto(page, "more.html");
 }
 for (const vp of VIEWPORTS) {
-  // Simple home v191 (Αλέξανδρος 2026-12-23): one screen, hamburger menu
-  // opens destinations; Escape / outside tap closes; item navigates.
+  // Simple home + home house (Αλέξανδρος 2026-12-24): house always on
+  // top beside the menu lines, one tap to Αρχική; menu lines open the
+  // side menu with every function; Escape / outside tap closes.
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    await page.waitForSelector(".nepsis-top-nav", { timeout: 10000 });
+    await page.waitForSelector(".np-home-toggle", { timeout: 10000 });
     const closed = await page.evaluate(() => {
-      const nav = document.querySelector(".nepsis-top-nav");
-      return { open: nav.dataset.open, text: nav.innerText.trim(),
-        panel: !!document.querySelector(".nepsis-home-panel") };
+      const house = document.querySelector(".np-home-toggle");
+      const r = house.getBoundingClientRect();
+      return { houseH: r.height, houseTop: r.top, label: house.getAttribute("aria-label"),
+        menuOpen: document.querySelector(".np-side")?.classList.contains("open"),
+        oldPillVisible: [...document.querySelectorAll(".nepsis-home-pill")].some(e => e.getBoundingClientRect().height > 0) };
     });
-    check(`REGRESSION home-pill-closed-only [${vp.name}]`,
-      closed.open === "false" && !closed.panel && /Αρχή|Start/.test(closed.text),
+    check(`REGRESSION home-house-always-on-top [${vp.name}]`,
+      closed.houseH >= 44 && closed.houseTop <= 24 && /Αρχική|Home/.test(closed.label || "") &&
+      !closed.menuOpen && !closed.oldPillVisible,
       JSON.stringify(closed));
-    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
+    await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu lines`);
     await page.waitForTimeout(500);
     const opened = await page.evaluate(() => {
-      const panel = document.querySelector(".nepsis-home-panel");
-      const items = panel ? [...panel.querySelectorAll("a,button")].filter(e=>e.getBoundingClientRect().height>0) : [];
+      const panel = document.querySelector(".np-side.open");
+      const items = panel ? [...panel.querySelectorAll("a.np-link,button.np-link")].filter(e=>e.getBoundingClientRect().height>0) : [];
       const r = panel ? panel.getBoundingClientRect() : null;
-      return { items: items.map(e => e.textContent.trim()).filter(Boolean),
-        heights: items.map(e => Math.round(e.getBoundingClientRect().height)),
-        panelRect: r ? { l: r.left, r: r.right, t: r.top, b: r.bottom } : null,
-        vw: innerWidth, vh: innerHeight };
+      return { items: items.length, panelRect: r ? { l: r.left, r: r.right } : null, vw: innerWidth };
     });
-    check(`REGRESSION simple-home-menu-opens [${vp.name}]`,
-      opened.items.length === 4 && opened.panelRect && opened.panelRect.l >= -1 && opened.panelRect.r <= opened.vw + 1,
+    check(`REGRESSION menu-lines-open-functions [${vp.name}]`,
+      opened.items >= 5 && opened.panelRect && opened.panelRect.l >= -1 && opened.panelRect.r <= opened.vw + 1,
       JSON.stringify(opened));
     await page.keyboard.press("Escape");
-    check(`REGRESSION home-panel-escape-closes [${vp.name}]`,
-      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav")?.dataset.open === "false" &&
-        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
-    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill again`);
+    check(`REGRESSION menu-escape-closes [${vp.name}]`,
+      await page.waitForFunction(() => !document.querySelector(".np-side.open"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu lines again`);
     await page.waitForTimeout(500);
     await page.mouse.click(vp.width - 12, vp.height - 12);
-    check(`REGRESSION home-panel-outside-closes [${vp.name}]`,
-      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav")?.dataset.open === "false" &&
-        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
-    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill third`);
+    check(`REGRESSION menu-outside-closes [${vp.name}]`,
+      await page.waitForFunction(() => !document.querySelector(".np-side.open"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu lines third`);
     await page.waitForTimeout(500);
-    await tap(page, ".nepsis-home-panel a[href$='practice']", `[${vp.name}] tap panel stages`);
+    await page.locator(".np-side.open a[data-key='stages']").scrollIntoViewIfNeeded().catch(() => {});
+    await tap(page, ".np-side.open a[data-key='stages']", `[${vp.name}] tap menu practice`);
     await page.waitForURL(/practice(\.html)?(\?|#|$)/, { timeout: 8000 }).catch(() => {});
-    check(`REGRESSION simple-home-menu-navigates [${vp.name}]`,
+    check(`REGRESSION menu-navigates [${vp.name}]`,
       /practice(\.html)?(\?|#|$)/.test(page.url()), page.url());
+    // House takes him straight back to Αρχική from inside a function.
+    await tap(page, ".np-home-toggle", `[${vp.name}] tap home house`);
+    await page.waitForTimeout(800);
+    check(`REGRESSION home-house-goes-home [${vp.name}]`,
+      /\/(index\.html)?$/.test(new URL(page.url()).pathname), page.url());
     await page._ctx.close();
   }
   // Nav simplification + Daily Card (2026-12-17): 4 paths, card check persists.
@@ -357,7 +351,7 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    await page.waitForSelector(".nepsis-top-nav", { timeout: 10000 });
+    await page.waitForSelector(".np-home-toggle", { timeout: 10000 });
     const micro = await page.evaluate(() => {
       // Simple home v194: no h1 em; the H1 itself must be clear, no blur.
       const em = document.querySelector("h1 em") || document.querySelector("h1"), cs = getComputedStyle(em);
