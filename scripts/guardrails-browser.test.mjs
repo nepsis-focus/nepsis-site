@@ -1426,6 +1426,10 @@ for (const vp of VIEWPORTS) {
   const page = await newPage(vp, "el");
   for (const p of PAGES) {
     await goto(page, p);
+    if (p === "index.html") {
+      await page.locator(".nepsis-analytics-link").first().waitFor({ state: "attached", timeout: 8000 });
+      await page.locator(".nepsis-analytics-link").evaluateAll(links => links.forEach(link => { link.hidden = false; }));
+    }
     const hits = await page.evaluate(() => {
       const out = [];
       const rad = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;

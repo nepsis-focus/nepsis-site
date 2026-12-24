@@ -1,7 +1,7 @@
-/* Nepsis v198: accessible analytics settings and canonical exam redirects */
+/* Nepsis v199: accessible analytics settings text fill */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v198';
+const CACHE_VERSION = 'nepsis-v199';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
