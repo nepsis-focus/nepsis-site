@@ -139,3 +139,7 @@ html body.home-page .nepsis-analytics-link{display:inline-block!important;paddin
   html body footer .footer-social{display:flex;flex-wrap:wrap;gap:8px}
   html body footer .footer-social a{min-height:48px}
 }
+@media (max-width:899px){
+  html body.premium-page main section{margin-block:12px}
+  html body.premium-page main .card{padding:18px}
+}
