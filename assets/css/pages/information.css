@@ -589,3 +589,39 @@ dialog { margin: auto; }
 .gp-hook{margin-top:10px;font-size:clamp(1.02rem,2.2vw,1.25rem);font-weight:900;color:#FBBA72}
 .hl-cards{grid-template-columns:repeat(2,1fr)}@media(max-width:760px){.hl-cards{grid-template-columns:1fr}}
 .hl-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 18px;border:1px solid var(--border);border-radius:var(--ds-radius-card);background:linear-gradient(160deg,rgba(107,42,14,.92),rgba(61,20,7,.96));overflow:hidden}.hl-card h3{font-size:1.05rem;line-height:1.3;text-align:center}.hl-card p{font-size:.96rem;line-height:1.5;text-align:center}.hl-cta{min-height:52px;padding:14px 30px;font-size:1.02rem}@media(max-width:760px){.hl-card{padding:18px 14px}.hl-cta{display:flex;width:100%}}
+
+/* Brick FAQ ritual (v197): phone-down without a device. Wow rule:
+   every control round, no white/square boxes, orange on brandy. */
+.brick-guide{overflow:hidden}
+.brick-hook{max-width:620px;margin:14px auto 0;color:#FBBA72;font-size:1.05rem;line-height:1.55}
+.brick-stage{position:relative;display:flex;justify-content:center;padding:34px 0 8px;perspective:900px}
+.brick-phone{position:relative;width:170px;height:300px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.brick-guide.is-down .brick-phone{transform:rotateY(180deg)}
+.brick-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;border-radius:38px;background:linear-gradient(160deg,#8F250C,#3d1407);box-shadow:0 24px 50px rgba(43,13,3,.45),inset 0 0 0 2px rgba(251,186,114,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#FBBA72;padding:22px;text-align:center}
+.brick-back{transform:rotateY(180deg);font-size:1.5rem;font-weight:800}
+.brick-notifs{font-size:.92rem;line-height:1.6;color:#f5c48f;transition:opacity .45s ease}
+.brick-guide.is-down .brick-notifs{opacity:0}
+.brick-ring{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,transparent 58%,#FBBA72 60%,#CA5310 72%,transparent 74%);box-shadow:0 0 34px rgba(251,186,114,.45)}
+.brick-knot{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FBBA72,#CA5310 55%,#8F250C);box-shadow:0 0 30px rgba(251,186,114,.5)}
+.brick-pixel{position:absolute;width:9px;height:9px;border-radius:50%;background:#FBBA72;opacity:.85;animation:brickPop .7s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
+.brick-pixel.p1{left:18%;top:16%}.brick-pixel.p2{left:26%;top:66%;background:#CA5310;animation-delay:.08s}.brick-pixel.p3{right:20%;top:22%;animation-delay:.16s}.brick-pixel.p4{right:27%;top:70%;background:#BB4D00;animation-delay:.24s}.brick-pixel.p5{left:12%;top:44%;background:#BB4D00;animation-delay:.32s}.brick-pixel.p6{right:13%;top:46%;animation-delay:.4s}
+@keyframes brickPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:.85}}
+.brick-status{min-height:28px;color:#FBBA72;font-weight:800;font-size:1.05rem}
+.brick-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0;text-align:left;list-style:none;padding:0}
+.brick-steps li{padding:20px 18px;border-radius:28px;background:linear-gradient(160deg,rgba(143,37,12,.92),rgba(61,20,7,.96));box-shadow:inset 0 0 0 1px rgba(251,186,114,.25)}
+.brick-steps span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#CA5310;color:#FBBA72;font-weight:900;margin-bottom:10px}
+.brick-steps strong{display:block;color:#FBBA72;line-height:1.3}
+.brick-steps p{color:#f5c48f;line-height:1.5;font-size:.95rem}
+.brick-chooser-label{color:#FBBA72;font-weight:800}
+.brick-chooser{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 22px}
+.brick-anchor{min-height:48px;padding:12px 24px;border-radius:999px;border:0;background:linear-gradient(160deg,#8F250C,#3d1407);color:#FBBA72;font:inherit;font-weight:800;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(251,186,114,.4);transition:transform .15s ease,background .2s ease}
+.brick-anchor:active{transform:scale(.97)}
+.brick-anchor[aria-pressed="true"]{background:linear-gradient(160deg,#CA5310,#8F250C);box-shadow:0 10px 26px rgba(202,83,16,.45),inset 0 0 0 2px #FBBA72}
+.brick-cta{min-height:56px;padding:16px 36px;border-radius:999px;font-size:1.05rem}
+.brick-quiet{display:block;margin:16px auto 4px;color:#FBBA72;font-weight:700}
+.brick-faq{display:grid;gap:10px;margin:26px 0 8px;text-align:left}
+.brick-faq details{border-radius:28px;background:linear-gradient(160deg,rgba(143,37,12,.92),rgba(61,20,7,.96));box-shadow:inset 0 0 0 1px rgba(251,186,114,.25);padding:6px 22px}
+.brick-faq summary{min-height:48px;display:flex;align-items:center;color:#FBBA72;font-weight:800;cursor:pointer}
+.brick-faq p{color:#f5c48f;line-height:1.55;padding-bottom:14px}
+@media(max-width:760px){.brick-steps{grid-template-columns:1fr}.brick-phone{width:150px;height:264px}.brick-cta{display:flex;width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.brick-phone,.brick-notifs,.brick-anchor{transition:none}.brick-pixel{animation:none}}

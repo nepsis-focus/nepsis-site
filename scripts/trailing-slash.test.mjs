@@ -48,7 +48,7 @@ test("every visitor page has a relative trailing-slash stub", async () => {
     const file = page.split("/").pop();
     // students.html is a redirect page to the exam plan (UniStudents removed
     // 2026-12-21): its stub points at exams, canonical is absolute.
-    const href = page === "students.html" ? "../exams.html" : "../" + file;
+    const href = page === "students.html" ? "../exams" : page === "index.html" ? "../" : "../" + file.replace(/\.html$/, "");
     const rel = stubPath(page);
     let html = "";
     try {
@@ -58,10 +58,13 @@ test("every visitor page has a relative trailing-slash stub", async () => {
       continue;
     }
     if (!html.includes('content="noindex"')) problems.push(rel + " is missing noindex");
-    const canonical = page === "students.html" ? "https://nepsis.dev/exams.html" : href;
+    const canonical = page === "students.html" ? "https://nepsis.dev/exams" : href;
     if (!html.includes('rel="canonical" href="' + canonical + '"')) problems.push(rel + " canonical is not " + canonical);
-    if (!html.includes('http-equiv="refresh" content="0; url=' + href + '"')) problems.push(rel + " is missing the meta refresh");
-    if (!html.includes('location.replace("' + href + '" + location.search + location.hash)')) {
+    // v194 extensionless: script redirect to the extensionless URL
+    // (localhost static server falls back to .html to avoid a stub loop).
+    const target = page === "index.html" ? "../index" : href;
+    if (!html.includes('var t="' + target + '"')) problems.push(rel + " script target is not " + target);
+    if (!html.includes("location.replace(t+location.search+location.hash)")) {
       problems.push(rel + " does not keep the query and hash");
     }
     if (!html.includes('href="' + href + '"')) problems.push(rel + " has no fallback link");

@@ -69,10 +69,10 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
   assert.match(js, /const total = \[6, 8, 12\]\[difficulty\]/);
   assert.match(js, /const side = \[3, 4, 5\]\[difficulty\]/);
   assert.equal((js.match(/quiz\(sets\[difficulty\]\)/g) || []).length, 2);
-  assert.match(js, /"practice\.html", true/);
+  assert.match(js, /"practice", true/);
   assert.match(js, /"Nepsis Bot"[\s\S]{0,40}t\.me\/nepsis_start_bot/);
-  assert.match(js, /"library\.html", false/);
-  assert.match(nav, /href="break\.html"[\s\S]{0,900}Το Διάλειμμα/);
+  assert.match(js, /"library", false/);
+  assert.match(nav, /href="break"[\s\S]{0,900}Το Διάλειμμα/);
   assert.match(sw, /asset\('break\.html'\)/);
 });
 

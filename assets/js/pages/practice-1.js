@@ -1669,7 +1669,7 @@
       intention: String(state.intention || "").slice(0, 200),
       reflection: String(reflection || "").slice(0, 1200)
     };
-    const diaryUrl = new URL("diary.html#focus-session", window.location.href);
+    const diaryUrl = new URL("diary#focus-session", window.location.href);
     const diaryWindow = window.open(diaryUrl.href, "_blank");
     if (!diaryWindow) {
       status.textContent = isEl
@@ -1817,7 +1817,7 @@
       (currentLang === "en" ? en : el) + '</' + tag + '>';
   }
   function challengeUrl() {
-    const url = new URL("practice.html", window.location.href);
+    const url = new URL("practice", window.location.href);
     url.search = "?challenge=" + CHALLENGE_MIN;
     url.hash = "stage-" + CHALLENGE_MIN;
     return url.href;
@@ -2644,6 +2644,13 @@
   function handleStartLink() {
     let params;
     try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    const growthMin = Number(params.get("growthStart"));
+    if (timers[growthMin]) {
+      // Two-tap start: the duration tap on Home/Practice starts the timer
+      // immediately — no second Start, no questions first.
+      setTimeout(function () { goToStage(growthMin, true); }, 350);
+      return;
+    }
     const min = Number(params.get("start"));
     if (!timers[min]) return;
     setTimeout(function () { goToStage(min, false); }, 350);
@@ -2684,6 +2691,16 @@
       return { ok: true };
     }
   };
+
+  document.querySelectorAll(".growth-quick__choice[data-minutes]").forEach(function (choice) {
+    choice.addEventListener("click", function (event) {
+      const min = Number(choice.dataset.minutes);
+      if (!timers[min]) return;
+      event.preventDefault();
+      if (window.nepsisAnalytics) window.nepsisAnalytics.track("duration_chosen", { section: "practice", duration: min });
+      goToStage(min, true);
+    });
+  });
 
   // ---------- start ----------
   renderCalc(); renderStageLabels();

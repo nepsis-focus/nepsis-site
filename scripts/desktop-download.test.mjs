@@ -20,10 +20,10 @@ test("the Windows page links to the stable setup filename", async () => {
 test("the Windows page has its own share image", async () => {
   const page = await read("desktop.html");
   const image = "https://nepsis.dev/assets/brand/nepsis-timer-og.png?v=1";
-  assert.match(page, /rel="canonical" href="https:\/\/nepsis\.dev\/desktop\.html"/);
+  assert.match(page, /rel="canonical" href="https:\/\/nepsis\.dev\/desktop"/);
   assert.match(page, /property="og:title" content="Nepsis · Χρονόμετρο για Windows"/);
   assert.match(page, /property="og:description" content="Δωρεάν χρονόμετρο για Windows\. Μένει στη γραμμή εργασιών, χωρίς λογαριασμό και χωρίς δεδομένα που φεύγουν από τον υπολογιστή\."/);
-  assert.match(page, /property="og:url" content="https:\/\/nepsis\.dev\/desktop\.html"/);
+  assert.match(page, /property="og:url" content="https:\/\/nepsis\.dev\/desktop"/);
   assert.match(page, new RegExp(`property="og:image" content="${image.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
   assert.match(page, /property="og:image:width" content="1200"/);
   assert.match(page, /property="og:image:height" content="630"/);

@@ -21,7 +21,10 @@ test("premium: small book €3,99 vs Nepsis+ €6,99, EL+EN, Whop CTAs", () => {
 
 test("premium book-vs-plus CSS: no borders/white boxes, mobile Plus first", () => {
   const css = read("assets/css/brandy-night.css");
-  const block = css.slice(css.indexOf("Premium book vs Plus"));
+  const start = css.indexOf("Premium book vs Plus");
+  const rest = css.slice(start);
+  const end = rest.indexOf("\n/*", 10);
+  const block = end > 0 ? rest.slice(0, end) : rest;
   assert.ok(block.length > 200, "css block present");
   assert.doesNotMatch(block, /border:\s*[1-9]/, "no border frames");
   assert.doesNotMatch(block, /#fff\b|#ffffff|background:\s*white/i, "no white boxes");

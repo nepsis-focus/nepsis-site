@@ -41,9 +41,8 @@ async function closeHomePanel(page) {
   await page.locator(".nepsis-home-panel").waitFor({ state: "hidden", timeout: 10000 }).catch(() => {});
 }
 async function openSideMenu(page) {
-  await openHomePanel(page);
-  await page.locator(".np-side.open a[href^='more'], .nepsis-home-panel a[href^='more']").click();
-  await page.waitForURL(/more\.html/);
+  // Menu v2: side menu holds all 16 functions; Περισσότερα page is direct.
+  await page.goto(base + "/more.html", { waitUntil: "domcontentloaded" });
 }
 
 try {
@@ -60,11 +59,14 @@ try {
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
-  await page.goto(base + "/more.html", { waitUntil: "domcontentloaded" });
-  const studentLink = page.locator('.more-card[href$="exams.html"], .more-card[href$="exams"]');
-  await studentLink.first().waitFor({ state: "attached", timeout: 15000 }).catch(() => {});
+  await openHomePanel(page);
+  const mainItems = await page.locator(".np-side.open a").count();
+  assert.ok(mainItems >= 16, "menu v2 should contain all 16 functions, got " + mainItems);
+  await closeHomePanel(page);
+  await openSideMenu(page);
+  const studentLink = page.locator('.more-card[href$="exams"]');
   assert.equal(await studentLink.count(), 1, "Exam plan should have a dedicated navigation destination");
-  assert.match(await studentLink.getAttribute("href"), /exams(\.html)?$/, "Exam navigation should open the Exam plan page");
+  assert.match(await studentLink.getAttribute("href"), /exams$/, "Exam navigation should open the Exam plan page");
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
   await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }).catch(async () => { await page.locator("#flowReadyYes").click(); await page.locator("#customDial").waitFor({ state: "visible", timeout: 15000 }); });
   // One timer design (Αλέξανδρος 2026-12-16): no preset picker/cards for
@@ -102,16 +104,16 @@ try {
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#customStage").isVisible(), false, "builder hides while the chosen timer is shown");
   await openHomePanel(page);
-  assert.ok(await page.locator('.np-side.open a[href*="practice"], .nepsis-home-panel a[href*="practice"]').count() >= 1, "panel keeps the practice path");
+  assert.ok(await page.locator('.np-side.open a[href*="practice"]').count() >= 1, "menu keeps the practice path");
   await closeHomePanel(page);
 
   // «Εγώ» is a primary panel path now (no old drawer menu items).
   await openHomePanel(page);
-  assert.ok(await page.locator('.np-side.open a[href*="practice#progress"], .np-side.open a[href*="practice.html#progress"], .nepsis-home-panel a[href*="practice#progress"], .np-side.open a[href*="practice.html#progress"]').count() >= 1, "panel links to progress");
-  await page.goto(base + "/my-nepsis.html", { waitUntil: "domcontentloaded" });
-  assert.match(page.url(), /my-nepsis\.html$/);
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }),
+    page.locator('.np-side.open a[href$="practice#progress"]').click()]);
+  assert.match(page.url(), /practice(\.html)?#progress$/);
   await openHomePanel(page);
-  assert.ok(await page.locator('.np-side.open a[href*="practice#progress"], .np-side.open a[href*="practice.html#progress"], .nepsis-home-panel a[href*="practice#progress"], .np-side.open a[href*="practice.html#progress"]').count() >= 1, "panel keeps the progress path");
+  assert.equal(await page.locator('.np-side.open a[href$="practice#progress"]').count(), 1, "menu keeps the progress path");
   await closeHomePanel(page);
   await page.goto(base + "/practice.html?custom=1&coachStart=45&customTotal=45&customBlock=45&customBreak=5&customRemaining=45#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });

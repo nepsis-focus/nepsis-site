@@ -277,9 +277,7 @@ async function openGeneralMenu(page, vp) {
   if (homeVisible) {
     await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
     await page.waitForTimeout(500);
-    await tap(page, ".nepsis-home-panel a[href^='more.html']", `[${vp.name}] tap panel more`);
-  } else if (await page.locator(".np-menu-toggle").count()) {
-    await page.goto(new URL("more.html", page.url()).href, { waitUntil: "domcontentloaded" }).catch(() => {});
+    await tap(page, ".nepsis-home-panel a[href$='more']", `[${vp.name}] tap panel more`);
   } else {
     await tap(page, ".nav-home-back", `[${vp.name}] tap back arrow to more`);
   }
@@ -291,17 +289,19 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
-    const closed = await page.evaluate(() => ({
-      toggle: !!document.querySelector(".np-menu-toggle"),
-      open: !!document.querySelector(".np-side.open"),
-      primary: document.querySelectorAll("#phoneDownBtn").length
-    }));
-    check(`REGRESSION simple-home-menu-closed [${vp.name}]`,
-      closed.toggle && !closed.open && closed.primary === 1, JSON.stringify(closed));
-    await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu`);
+    await page.waitForSelector(".nepsis-top-nav", { timeout: 10000 });
+    const closed = await page.evaluate(() => {
+      const nav = document.querySelector(".nepsis-top-nav");
+      return { open: nav.dataset.open, text: nav.innerText.trim(),
+        panel: !!document.querySelector(".nepsis-home-panel") };
+    });
+    check(`REGRESSION home-pill-closed-only [${vp.name}]`,
+      closed.open === "false" && !closed.panel && /Αρχή|Start/.test(closed.text),
+      JSON.stringify(closed));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill`);
     await page.waitForTimeout(500);
     const opened = await page.evaluate(() => {
-      const panel = document.querySelector(".np-side.open");
+      const panel = document.querySelector(".nepsis-home-panel");
       const items = panel ? [...panel.querySelectorAll("a,button")].filter(e=>e.getBoundingClientRect().height>0) : [];
       const r = panel ? panel.getBoundingClientRect() : null;
       return { items: items.map(e => e.textContent.trim()).filter(Boolean),
@@ -310,20 +310,24 @@ for (const vp of VIEWPORTS) {
         vw: innerWidth, vh: innerHeight };
     });
     check(`REGRESSION simple-home-menu-opens [${vp.name}]`,
-      opened.items.length >= 4 && opened.panelRect && opened.panelRect.l >= -1 && opened.panelRect.r <= opened.vw + 1,
+      opened.items.length === 4 && opened.panelRect && opened.panelRect.l >= -1 && opened.panelRect.r <= opened.vw + 1,
       JSON.stringify(opened));
     await page.keyboard.press("Escape");
-    await page.waitForTimeout(400);
-    const escClosed = await page.evaluate(() => !document.querySelector(".np-side.open"));
-    if (!escClosed) { await page.mouse.click(vp.width - 12, vp.height - 12); await page.waitForTimeout(400); }
-    check(`REGRESSION simple-home-menu-closes [${vp.name}]`,
-      await page.evaluate(() => !document.querySelector(".np-side.open")));
-    await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu again`);
+    check(`REGRESSION home-panel-escape-closes [${vp.name}]`,
+      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav")?.dataset.open === "false" &&
+        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill again`);
     await page.waitForTimeout(500);
-    await page.evaluate(() => { const a=[...document.querySelectorAll(".np-side.open a[href*='practice.html']")].find(x=>x.offsetParent); a?.click(); });
-    await page.waitForURL(/practice\.html/, { timeout: 8000 }).catch(() => {});
+    await page.mouse.click(vp.width - 12, vp.height - 12);
+    check(`REGRESSION home-panel-outside-closes [${vp.name}]`,
+      await page.waitForFunction(() => document.querySelector(".nepsis-top-nav")?.dataset.open === "false" &&
+        !document.querySelector(".nepsis-home-panel"), { timeout: 4000 }).then(() => true).catch(() => false));
+    await tap(page, ".nepsis-home-pill", `[${vp.name}] tap home pill third`);
+    await page.waitForTimeout(500);
+    await tap(page, ".nepsis-home-panel a[href$='practice']", `[${vp.name}] tap panel stages`);
+    await page.waitForURL(/practice(\.html)?(\?|#|$)/, { timeout: 8000 }).catch(() => {});
     check(`REGRESSION simple-home-menu-navigates [${vp.name}]`,
-      /practice\.html/.test(page.url()), page.url());
+      /practice(\.html)?(\?|#|$)/.test(page.url()), page.url());
     await page._ctx.close();
   }
   // Nav simplification + Daily Card (2026-12-17): 4 paths, card check persists.
@@ -352,8 +356,10 @@ for (const vp of VIEWPORTS) {
   {
     const page = await newPage(vp);
     await goto(page, "index.html");
+    await page.waitForSelector(".nepsis-top-nav", { timeout: 10000 });
     const micro = await page.evaluate(() => {
-      const em = document.querySelector("h1"), cs = getComputedStyle(em);
+      // Simple home v194: no h1 em; the H1 itself must be clear, no blur.
+      const em = document.querySelector("h1 em") || document.querySelector("h1"), cs = getComputedStyle(em);
       return { emAnim: cs.animationName, emOpacity: parseFloat(cs.opacity), emFilter: cs.filter,
         icon: document.querySelector(".np-menu-toggle svg, .np-menu-toggle") ? "svg" : "" };
     });
@@ -550,10 +556,10 @@ for (const vp of VIEWPORTS) {
     });
     check(`REGRESSION more-collector-cards [${vp.name}]`,
       grouped.count >= 20 && grouped.icons >= grouped.count && grouped.heights.every(h => h >= 44), JSON.stringify(grouped));
-    const wantHrefs = ["focus-zone.html", "t.me/nepsis_start_bot", "reset.html", "break.html",
-      "diary.html", "card.html", "exams.html",
-      "library.html", "how.html", "research.html", "faq.html", "community.html",
-      "premium.html", "desktop.html", "contact.html", "tips/"];
+    const wantHrefs = ["focus-zone", "t.me/nepsis_start_bot", "reset", "break",
+      "diary", "card", "exams",
+      "library", "how", "research", "faq", "community",
+      "premium", "desktop", "contact", "tips/"];
     check(`REGRESSION more-all-links-present [${vp.name}]`,
       wantHrefs.every(h => grouped.hrefs.some(x => x.includes(h))) && grouped.hasMusic && grouped.hasBot,
       JSON.stringify(grouped.hrefs));
@@ -612,8 +618,8 @@ for (const vp of VIEWPORTS) {
     await goto(page, "my-nepsis.html");
     await page.waitForTimeout(500);
     check(`REGRESSION my-nepsis-exam-plan-link [${vp.name}]`,
-      await page.evaluate(() => !!document.querySelector('a[href="exams.html"]') &&
-        !document.querySelector('a[href="students.html"]')));
+      await page.evaluate(() => !!document.querySelector('a[href="exams"]') &&
+        !document.querySelector('a[href="students"]')));
     await page._ctx.close();
   }
   // REGRESSION: Focus sounds must not overlap the Get-in-touch email form.
@@ -856,11 +862,11 @@ for (const vp of VIEWPORTS) {
     await goto(page, "tips/sound-not-sight.html");
     await page.evaluate(() => document.querySelector(".tip-action a").click());
     // CTA navigates; wait for the new page before reading sessionStorage
-    // (250ms raced the navigation and destroyed the evaluate context).
+    // (fixed waits raced the navigation and destroyed the evaluate context).
+    await page.waitForURL(/practice(\.html)?(\?|#|$)/, { timeout: 15000 }).catch(() => {});
     await page.waitForLoadState("domcontentloaded").catch(() => {});
-    await page.waitForTimeout(400);
     check(`[${vp.name}] article-cta-no-attribution-without-consent`,
-      await page.evaluate(() => !sessionStorage.getItem("nepsis-article-source-v1")));
+      await page.waitForFunction(() => !sessionStorage.getItem("nepsis-article-source-v1"), null, { timeout: 5000 }).then(() => true).catch(() => false));
     await page.evaluate(() => {
       sessionStorage.setItem("nepsis-test-granted", "1");
       localStorage.setItem("nepsis-analytics-consent-v1", "granted");
@@ -881,7 +887,8 @@ for (const vp of VIEWPORTS) {
       !("utm_term" in signup.properties) && !JSON.stringify(signup).includes("@"),
       JSON.stringify(signup));
     await page.evaluate(() => document.querySelector(".tip-action a").click());
-    await page.waitForTimeout(900);
+    await page.waitForURL(/practice(\.html)?(\?|#|$)/, { timeout: 15000 }).catch(() => {});
+    await page.waitForFunction(() => window.nepsisAnalytics && window.__nepsisEvents, null, { timeout: 15000 }).catch(() => {});
     const flow = await page.evaluate(() => {
       window.nepsisAnalytics.track("timer_started", { stage: 25, duration: 25 });
       window.nepsisAnalytics.track("timer_started", { stage: 25, duration: 25 });
@@ -1065,11 +1072,68 @@ await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 3, a
 /* ---------- Simple home: no bot filler (v191) ---------- */
 for (const vp of VIEWPORTS) {
   const page = await newPage(vp, "el");
+  // Simple home v194 hides the bot (one action); Practice hides the bubble
+  // (one action), so widget/bubble checks run on About, menu check on Practice.
   await goto(page, "index.html");
-  await page.waitForTimeout(1200);
-  check(`simple-home-no-bot [${vp.name}]`,
-    await page.evaluate(() => !document.querySelector(".v11-bot, .v11-bot__btn, .v11-bot__bubble")));
-  check(`simple-home-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
+  check(`bot-widget-hidden-simple-home [${vp.name}]`,
+    await page.evaluate(() => { const b = document.querySelector(".v11-bot"); return !b || getComputedStyle(b).display === "none"; }));
+  await goto(page, "about.html");
+  const bot = await page.evaluate(() => {
+    const btn = document.querySelector(".v11-bot__btn");
+    if (!btn) return null;
+    const r = btn.getBoundingClientRect();
+    return {
+      href: btn.href, w: Math.round(r.width), h: Math.round(r.height),
+      right: Math.round(innerWidth - r.right), bottom: Math.round(innerHeight - r.bottom),
+      bubbleHidden: document.querySelector(".v11-bot__bubble").hidden
+    };
+  });
+  check(`bot-widget-icon [${vp.name}]`,
+    bot && bot.href === "https://t.me/nepsis_start_bot" && bot.w >= 44 && bot.h >= 44 &&
+    bot.right >= 0 && bot.right <= 24 && bot.bottom >= 80 && bot.bottom <= 110 && bot.bubbleHidden, // v180 Steve: bot sits above the bottom pill (96px), not in the corner under it
+    JSON.stringify(bot));
+  // Bubble appears once after ~3s, then closes itself. Wait for it
+  // (install prompt can hide the widget by design on its own timer).
+  await page.evaluate(() => {
+    try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
+    document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
+  });
+  await page.waitForFunction(
+    () => { const b = document.querySelector(".v11-bot__bubble"); return b && !b.hidden; },
+    { timeout: 9000 }).catch(() => {});
+  const bubbleText = await page.locator(".v11-bot__bubble").textContent().catch(() => "");
+  // v168: bubble shows on desktop only; on mobile it covered content.
+  check(`bot-widget-bubble-once [${vp.name}]`,
+    vp.name === "mobile"
+      ? !(await page.locator(".v11-bot__bubble").isVisible())
+      : (await page.locator(".v11-bot__bubble").isVisible()) && /Θες πλάνο για σήμερα;/.test(bubbleText || ""),
+    bubbleText || "no bubble");
+  await page.waitForTimeout(7000);
+  check(`bot-widget-bubble-autocloses [${vp.name}]`,
+    await page.evaluate(() => document.querySelector(".v11-bot__bubble").hidden));
+  // Remembered: reload does not pop it again.
+  await goto(page, "practice.html");
+  await page.waitForTimeout(3400);
+  check(`bot-widget-bubble-remembered [${vp.name}]`,
+    await page.evaluate(() => document.querySelector(".v11-bot__bubble").hidden));
+  // Menu open hides the widget; closing brings the icon back.
+  // (Dismiss the PWA install prompt first: it also hides the widget,
+  // by design, and appears on its own timer during the long waits.)
+  await page.evaluate(() => {
+    try { localStorage.setItem("nepsis-pwa-install-dismissed-until", String(Date.now() + 86400000)); } catch (e) {}
+    document.querySelectorAll(".np-install-prompt").forEach(n => n.remove());
+  });
+  await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu toggle bot`);
+  await page.waitForTimeout(600);
+  check(`bot-widget-hidden-under-menu [${vp.name}]`,
+    await page.evaluate(() => getComputedStyle(document.querySelector(".v11-bot")).display === "none"));
+  await page.keyboard.press("Escape");
+  check(`bot-widget-back-after-menu [${vp.name}]`,
+    await page.waitForFunction(() => {
+      const b = document.querySelector(".v11-bot__btn");
+      return b && getComputedStyle(document.querySelector(".v11-bot")).display !== "none";
+    }, { timeout: 4000 }).then(() => true).catch(() => false));
+  check(`bot-widget-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
   await page._ctx.close();
 }
 
@@ -1122,7 +1186,7 @@ for (const vp of VIEWPORTS) {
   check(`start-when-cant-hook [${vp.name}]`, /όρεξη/.test(hook || ""), hook || "no hook");
   const cta = await page.locator(".swc-cta").boundingBox();
   check(`start-when-cant-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`start-when-cant-cta-href [${vp.name}]`, (await page.locator(".swc-cta").getAttribute("href")) === "practice.html#stageGrid");
+  check(`start-when-cant-cta-href [${vp.name}]`, (await page.locator(".swc-cta").getAttribute("href")) === "practice#stageGrid");
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`start-when-cant-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`start-when-cant-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1141,7 +1205,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-what-works-hook [${vp.name}]`, /άλλη εφαρμογή/.test(hook || ""), hook || "no hook");
   const cta = await page.locator(".ww-cta").boundingBox();
   check(`package-a-what-works-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-what-works-cta-href [${vp.name}]`, (await page.locator(".ww-cta").getAttribute("href")) === "practice.html#stageGrid");
+  check(`package-a-what-works-cta-href [${vp.name}]`, (await page.locator(".ww-cta").getAttribute("href")) === "practice#stageGrid");
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-what-works-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-what-works-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1159,7 +1223,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-morning-home-hook [${vp.name}]`, /ίδιο εχθρό/.test(hook || ""), hook || "no hook");
   const cta = await page.locator(".mh-cta").boundingBox();
   check(`package-a-morning-home-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-morning-home-cta-href [${vp.name}]`, (await page.locator(".mh-cta").getAttribute("href")) === "practice.html#stageGrid");
+  check(`package-a-morning-home-cta-href [${vp.name}]`, (await page.locator(".mh-cta").getAttribute("href")) === "practice#stageGrid");
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-morning-home-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-morning-home-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1177,7 +1241,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-gentle-progress-hook [${vp.name}]`, /δεν σε τιμωρεί/.test(hook || ""), hook || "no hook");
   const cta = await page.locator(".gp-cta").boundingBox();
   check(`package-a-gentle-progress-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-gentle-progress-cta-href [${vp.name}]`, (await page.locator(".gp-cta").getAttribute("href")) === "practice.html#stageGrid");
+  check(`package-a-gentle-progress-cta-href [${vp.name}]`, (await page.locator(".gp-cta").getAttribute("href")) === "practice#stageGrid");
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-gentle-progress-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-gentle-progress-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1195,7 +1259,7 @@ for (const vp of VIEWPORTS) {
   check(`package-a-holidays-light-hook [${vp.name}]`, /Γράψε, διάλεξε λίγα, ξεκουράσου/.test(hook || ""), hook || "no hook");
   const cta = await page.locator(".hl-cta").boundingBox();
   check(`package-a-holidays-light-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
-  check(`package-a-holidays-light-cta-href [${vp.name}]`, (await page.locator(".hl-cta").getAttribute("href")) === "practice.html#stageGrid");
+  check(`package-a-holidays-light-cta-href [${vp.name}]`, (await page.locator(".hl-cta").getAttribute("href")) === "practice#stageGrid");
   const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`package-a-holidays-light-overflow [${vp.name}]`, ov <= 0, `${ov}px`);
   check(`package-a-holidays-light-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
@@ -1265,12 +1329,12 @@ for (const vp of VIEWPORTS) {
   const hero = await page.evaluate(() => {
     const h = document.querySelector("#heroTitle");
     const cta = document.querySelector(".wh-btn");
-    return { text: h ? h.textContent.replace(/\s+/g, " ").trim() : "",
+    return { text: ((h ? h.textContent : "") + " " + (document.querySelector(".wh-lead")?.textContent || "")).replace(/\s+/g, " ").trim(),
              ctaH: cta ? cta.getBoundingClientRect().height : 0,
              ov: document.documentElement.scrollWidth - innerWidth };
   });
   check(`hero-positioning-title [${vp.name}]`, /Ξεκίνα αυτό που αναβάλλεις/.test(hero.text), hero.text);
-  check(`hero-positioning-sub [${vp.name}]`, /Κινητό κάτω. Ξεκίνα αυτό που αναβάλλεις/.test(hero.text), hero.text);
+  check(`hero-positioning-sub [${vp.name}]`, /Χρονόμετρο συγκέντρωσης.*πρώτο βήμα/.test(hero.text), hero.text);
   check(`hero-positioning-cta-tappable [${vp.name}]`, hero.ctaH >= 44, `${Math.round(hero.ctaH)}px`);
   check(`hero-positioning-overflow [${vp.name}]`, hero.ov <= 0, `${hero.ov}px`);
   check(`hero-positioning-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));

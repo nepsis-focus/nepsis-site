@@ -23,6 +23,7 @@ async function newPage(vp){
     if (u.hostname === "discord.gg") return r.fulfill({status:200, contentType:"text/html", body:"<title>Discord invite</title>"});
     if (u.origin !== base) return r.abort();
     let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    if (!path.extname(p) && fs.existsSync(path.join(repo, p + ".html"))) p += ".html"; // SEO extensionless URLs
     const f = path.join(repo, p);
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
     return r.fulfill({status:404, body:"nf"});
@@ -81,7 +82,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   check(`${vp.name} break Lucide icons, no emoji`, home.emojiIcons===0, String(home.emojiIcons));
   check(`${vp.name} break duration on every card, no unexplained level`, home.duration===10 && home.levelShown===0, `duration=${home.duration} level=${home.levelShown}`);
   if (vp.name==="mobile") check(`mobile break first game reachable in first screen`, home.firstCardTop < 844, `hero=${home.heroH} firstCardTop=${home.firstCardTop}`);
-  check(`${vp.name} break footer Privacy+Terms`, home.footerLinks.includes("privacy.html") && home.footerLinks.includes("terms.html"), home.footerLinks.join(","));
+  check(`${vp.name} break footer Privacy+Terms`, home.footerLinks.some(h=>/(^|\/)privacy$/.test(h)) && home.footerLinks.some(h=>/(^|\/)terms$/.test(h)), home.footerLinks.join(","));
   check(`${vp.name} break no horizontal overflow`, home.overflowX<=0, String(home.overflowX));
   const diffRatio = await page.evaluate(contrastOf, "[data-difficulty].on");
   check(`${vp.name} break selected difficulty readable`, diffRatio>=4.5, diffRatio?.toFixed(2));

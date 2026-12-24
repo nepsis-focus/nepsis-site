@@ -318,7 +318,7 @@
   }
 
   function practiceUrl(course, minutes, custom) {
-    var url = new URL("practice.html", location.href);
+    var url = new URL("practice", location.href);
     url.searchParams.set("course", course.id);
     if (demoOn()) url.searchParams.set("demo", "1");
     if (document.documentElement.lang === "en") url.searchParams.set("lang", "en");
@@ -634,7 +634,7 @@
     banner.appendChild(time);
     banner.appendChild(el("p", "course-focus-meta", text("Αυτή η συνεδρία μετράει μόνο σε αυτό το μάθημα.", "This session counts only toward this course.")));
     var back = el("a", "mini-button course-focus-switch", text("Συνέχισε σε άλλο χρωστούμενο", "Move on to another course"));
-    var backUrl = new URL("my-nepsis.html", location.href);
+    var backUrl = new URL("my-nepsis", location.href);
     if (params.get("demo") === "1") backUrl.searchParams.set("demo", "1");
     if (params.get("lang") === "en") backUrl.searchParams.set("lang", "en");
     backUrl.hash = "courseFocus";

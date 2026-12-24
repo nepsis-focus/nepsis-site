@@ -50,31 +50,31 @@
 
   const SECTIONS = [
     { id: "main", title: { el: "Κύρια", en: "Main" }, hint: { el: "Τα βασικά, πρώτα", en: "The basics, first" }, items: [
-      { key: "stages", el: "Εστίαση", en: "Focus", href: "practice.html#stageGrid", icon: ICON.clock },
-      { key: "progress", el: "Πρόοδος", en: "Progress", href: "practice.html#progress", icon: ICON.bars },
-      { key: "community", el: "Discord", en: "Discord", href: "community.html", icon: ICON.people },
-      { key: "student", el: "Φοιτητές", en: "Students", href: "students.html", icon: ICON.cap },
+      { key: "stages", el: "Εστίαση", en: "Focus", href: "practice#stageGrid", icon: ICON.clock },
+      { key: "progress", el: "Πρόοδος", en: "Progress", href: "practice#progress", icon: ICON.bars },
+      { key: "community", el: "Discord", en: "Discord", href: "community", icon: ICON.people },
+      { key: "student", el: "Φοιτητές", en: "Students", href: "students", icon: ICON.cap },
       { key: "account", el: "Προφίλ", en: "Profile", account: true, icon: ICON.person }
     ] },
     { id: "tools", title: { el: "Εργαλεία", en: "Tools" }, hint: { el: "Ό,τι σε βοηθάει κάθε μέρα", en: "What helps you every day" }, fold: true, items: [
       { key: "bot", el: "Nepsis Bot", en: "Nepsis Bot", href: "https://t.me/nepsis_start_bot", icon: ICON.chat },
-      { key: "diary", el: "Ημερολόγιο", en: "Diary", href: "diary.html", icon: ICON.book },
-      { key: "library", el: "Βιβλιοθήκη γνώσης", en: "Library", href: "library.html", icon: ICON.stack },
-      { key: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner", href: "exams.html", icon: ICON.calendar },
-      { key: "reset", el: "Μικρή παύση", en: "Short pause", href: "reset.html", icon: ICON.pause },
-      { key: "break", el: "Το Διάλειμμα · 10 παιχνίδια", en: "The Break · 10 games", href: "break.html", icon: ICON.spark },
-      { key: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer", href: "desktop.html", icon: ICON.monitor }
+      { key: "diary", el: "Ημερολόγιο", en: "Diary", href: "diary", icon: ICON.book },
+      { key: "library", el: "Βιβλιοθήκη γνώσης", en: "Library", href: "library", icon: ICON.stack },
+      { key: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner", href: "exams", icon: ICON.calendar },
+      { key: "reset", el: "Μικρή παύση", en: "Short pause", href: "reset", icon: ICON.pause },
+      { key: "break", el: "Το Διάλειμμα · 10 παιχνίδια", en: "The Break · 10 games", href: "break", icon: ICON.spark },
+      { key: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer", href: "desktop", icon: ICON.monitor }
     ] },
     { id: "learn", title: { el: "Μάθε", en: "Learn" }, hint: { el: "Τι είναι και πώς δουλεύει", en: "What it is and how it works" }, fold: true, items: [
-      { key: "about", el: "Τι είναι το Nepsis", en: "What is Nepsis", href: "about.html", icon: ICON.info },
-      { key: "how", el: "Πώς δουλεύει", en: "How it works", href: "how.html", icon: ICON.steps },
-      { key: "faq", el: "Συχνές ερωτήσεις", en: "FAQ", href: "faq.html", icon: ICON.question },
-      { key: "premium", el: "Nepsis+", en: "Nepsis+", href: "premium.html", icon: ICON.spark }
+      { key: "about", el: "Τι είναι το Nepsis", en: "What is Nepsis", href: "about", icon: ICON.info },
+      { key: "how", el: "Πώς δουλεύει", en: "How it works", href: "how", icon: ICON.steps },
+      { key: "faq", el: "Συχνές ερωτήσεις", en: "FAQ", href: "faq", icon: ICON.question },
+      { key: "premium", el: "Nepsis+", en: "Nepsis+", href: "premium", icon: ICON.spark }
     ] }
   ];
   const FOOT = [
-    { el: "Απόρρητο", en: "Privacy", href: "privacy.html" },
-    { el: "Όροι χρήσης", en: "Terms", href: "terms.html" }
+    { el: "Απόρρητο", en: "Privacy", href: "privacy" },
+    { el: "Όροι χρήσης", en: "Terms", href: "terms" }
   ];
   const UI = {
     open: { el: "Άνοιγμα μενού", en: "Open menu" },
@@ -86,10 +86,10 @@
   };
   // Extra search entries for things people look for by other names (Greek + English).
   const SEARCH_EXTRA = [
-    { el: "Study Room · Discord", en: "Study Room · Discord", href: "community.html", words: "study room study rooms co-working coworking pomodoro δωματιο μελετης κοινοτητα discord" },
-    { el: "Χρονόμετρο · Στάδια", en: "Timer · Stages", href: "practice.html#stageGrid", words: "timer chronometro χρονόμετρο σταδια εστιαση focus practice" },
-    { el: "Παιχνίδια διαλείμματος", en: "Break games", href: "break.html", words: "games παιχνιδια διαλειμμα break" },
-    { el: "Σύνδεση · Προφίλ", en: "Sign in · Profile", href: "my-nepsis.html", words: "sign in login συνδεση προφιλ λογαριασμος account" }
+    { el: "Study Room · Discord", en: "Study Room · Discord", href: "community", words: "study room study rooms co-working coworking pomodoro δωματιο μελετης κοινοτητα discord" },
+    { el: "Χρονόμετρο · Στάδια", en: "Timer · Stages", href: "practice#stageGrid", words: "timer chronometro χρονόμετρο σταδια εστιαση focus practice" },
+    { el: "Παιχνίδια διαλείμματος", en: "Break games", href: "break", words: "games παιχνιδια διαλειμμα break" },
+    { el: "Σύνδεση · Προφίλ", en: "Sign in · Profile", href: "my-nepsis", words: "sign in login συνδεση προφιλ λογαριασμος account" }
   ];
 
   const running = new Set();
@@ -159,7 +159,7 @@
       document.dispatchEvent(new CustomEvent("nepsis:open-account"));
       return;
     }
-    location.href = new URL("my-nepsis.html", SITE_ROOT).href;
+    location.href = new URL("my-nepsis", SITE_ROOT).href;
   };
 
   const makeLink = (item) => {
@@ -183,7 +183,7 @@
 
   // Header: the menu lines sit just before the wordmark, so they never cover it.
   const brand = el("a", "np-side__brand");
-  brand.href = new URL("index.html", SITE_ROOT).href;
+  brand.href = new URL("./", SITE_ROOT).href;
   brand.append(el("span", "np-side__mark"), document.createTextNode("Nepsis"));
 
   const closeBtn = el("button", "np-side__close");
@@ -300,15 +300,10 @@
   panel.append(top, searchWrap, body, foot);
   document.body.append(scrim, panel);
 
-  const logo = document.querySelector("header .logo, header .wordmark");
-  if (logo && logo.parentNode) {
-    const start = el("span", "np-start");
-    logo.parentNode.insertBefore(start, logo);
-    start.append(toggle, logo);
-  } else {
-    toggle.classList.add("np-menu-toggle--fixed");
-    document.body.append(toggle);
-  }
+  // Toggle lives on body (v194): inside the header its fixed position
+  // broke under transformed ancestors and taps hit the header instead.
+  toggle.classList.add("np-menu-toggle--fixed");
+  document.body.append(toggle);
   document.documentElement.classList.add("np-side-ready");
 
   function syncCurrent() {

@@ -21,6 +21,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
       const u = new URL(r.request().url());
       if (u.origin !== base) return r.abort();
       let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    if (!path.extname(p) && fs.existsSync(path.join(repo, p + ".html"))) p += ".html"; // SEO extensionless URLs
       const f = path.join(repo, p);
       if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
       return r.fulfill({status:404, body:"nf"});

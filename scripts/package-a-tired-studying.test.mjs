@@ -10,7 +10,7 @@ test("package A: tired studying EL+EN, chooser nothing preselected, one primary"
   const s = read("faq.html");
   assert.equal((s.match(/id="tired-studying"/g) || []).length, 1, "one section");
   const start = s.indexOf('id="tired-studying"');
-  const end = s.indexOf('class="faq-list"', start);
+  const end = Math.min(...['class="faq-list"','id="phone-down-ritual"'].map(x=>s.indexOf(x,start)).filter(x=>x>start));
   assert.ok(start > 0 && end > start, "section before faq-list");
   const sec = s.slice(start, end);
   for (const t of ["Μην διαβάσεις σαν ξεκούραστος.", "Don't study like you're rested.",
@@ -26,7 +26,7 @@ test("package A: tired studying EL+EN, chooser nothing preselected, one primary"
   assert.doesNotMatch(sec, /is-selected|aria-pressed="true"|start=|Ξεκίνα \d|Start \d/,
     "no preselected energy/duration");
   assert.equal((sec.match(/class="btn ts-cta"/g) || []).length, 1, "one primary");
-  assert.match(sec, /href="practice\.html#stageGrid"/, "primary opens Practice, no duration");
+  assert.match(sec, /href="practice#stageGrid"/, "primary opens Practice, no duration");
   assert.match(s, /assets\/js\/package-a\.js\?v=(19[3-9]|[2-9]\d\d)/, "chooser script cache-bumped");
   const js = read("assets/js/package-a.js");
   assert.match(js, /aria-pressed/);
@@ -34,7 +34,7 @@ test("package A: tired studying EL+EN, chooser nothing preselected, one primary"
   const exams = read("exams.html");
   assert.equal((exams.match(/ts-exams-card/g) || []).length, 1, "one quiet Exams card");
   assert.match(exams, /Κουρασμένος σήμερα;/);
-  assert.match(exams, /href="faq\.html#tired-studying"/);
+  assert.match(exams, /href="faq#tired-studying"/);
   const card = exams.slice(exams.indexOf("ts-exams-card"), exams.indexOf("planner-grid"));
   assert.doesNotMatch(card, /btn primary|Ξεκίνα \d|Start \d/, "Exams card stays quiet, no duration");
 });

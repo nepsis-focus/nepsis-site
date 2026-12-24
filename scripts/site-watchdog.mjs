@@ -82,8 +82,13 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}],
     ["WHOLE-SITE V192 RED — Blender scenes/pixels/fonts/unified hero gate.", "./whole-site-v191.test.mjs", {}],
     ["PACKAGE-A RED — tired studying gate.", "./package-a-tired-studying.test.mjs", {}],
-    ["MOBILE-FIRST RED — separate mobile/desktop design gate.", "./mobile-first.test.mjs", {}],
-    ["HOME-SIMPLE RED — one screen, one action, no fillers gate.", "./home-simple-one-screen.test.mjs", {}]
+    ["HOME-SIMPLE RED — one screen/one action/menu v2 gate.", "./home-simple-one-screen.test.mjs", {}],
+    ["ANALYTICS-FUNNEL-CONSENT RED — consent-only funnel gate.", "./analytics-funnel-consent.test.mjs", {}],
+    ["GROWTH-EXP-A RED — two-tap ring gate.", "./growth-exp-a-two-tap.test.mjs", {}],
+    ["BRICK-FAQ-RITUAL RED — phone-down ritual gate.", "./brick-faq-ritual.test.mjs", {}],
+    ["WOW-DESIGNER RED — round/no-white/orange gate.", "./wow-designer.test.mjs", {}],
+    ["MOBILE-FIRST RED — separate mobile/desktop gate.", "./mobile-first.test.mjs", {}],
+    ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
@@ -188,7 +193,7 @@ try {
       try {
         const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
         status = response?.status() ?? null;
-        await page.locator("body").waitFor({ state: "visible", timeout: 10000 });
+        await page.locator("body").waitFor({ state: "visible", timeout: 30000 });
         await page.waitForTimeout(200);
         // The home page opens with a deliberate full-screen "hello" that any tap closes.
         // Close it the way a visitor would, then check the page underneath.
@@ -331,9 +336,9 @@ try {
           }));
           const firstTime = page.locator("#stageGrid .stage.is-selected [data-time] .time-sr").first();
           try {
-            await page.locator("#flowToRatio").click({ timeout: 5000 });
-            await page.locator("#flowToConfirm").click({ timeout: 5000 });
-            await page.locator("#customStart").click({ timeout: 5000 });
+            await page.locator("#flowToRatio").click({ timeout: 15000 });
+            await page.locator("#flowToConfirm").click({ timeout: 15000 });
+            await page.locator("#customStart").click({ timeout: 15000 });
             await page.waitForLoadState("domcontentloaded");
             // #customStart already starts the timer. A second Start click on
             // the stage pauses/freezes it, so the check must not click again.

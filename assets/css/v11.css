@@ -1032,7 +1032,7 @@ body.v11>.v11-bot{
 /* Hide under menu, modals, sheets, install prompt and running timer. */
 body.v11-menu-open>.v11-bot,body.zen-active>.v11-bot,body.vi-open>.v11-bot,
 body.v11-send-open>.v11-bot,
-body:has(.acc-modal.open)>.v11-bot,body:has(.drawer.open)>.v11-bot,
+body:has(.acc-modal.open)>.v11-bot,body:has(.drawer.open)>.v11-bot,body:has(.np-side.open)>.v11-bot,
 body:has(.nepsis-lang-sheet.open)>.v11-bot,
 body:has(.nepsis-dialog[open])>.v11-bot,
 body:has(.np-install-prompt.is-visible)>.v11-bot,

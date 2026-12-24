@@ -1,4 +1,4 @@
-/* Mobile-first gate v199: TWO separate designs.
+/* Mobile-first gate v194: TWO separate designs.
    Mobile 390: one column, body>=16, primary>=56 full-width-ish, tap>=48,
    overflow 0. Desktop 1440: separate layout (hero 2 cols / more 3 cols,
    smaller icons). EL+EN, home/practice/more. */
@@ -18,6 +18,7 @@ async function run(vp, lang){
     const u = new URL(r.request().url());
     if (u.origin !== base) return r.abort();
     let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
+    if (!path.extname(p) && fs.existsSync(path.join(repo, p + ".html"))) p += ".html"; // SEO extensionless URLs
     const f = path.join(repo, p);
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
     return r.fulfill({status:404, body:"nf"});
@@ -47,7 +48,7 @@ async function run(vp, lang){
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
     }
     if (route === "index.html" && !vp.isMobile) {
-      check(`${tag} hero two columns (desktop design)`, s.heroCols === 2, JSON.stringify(s));
+      check(`${tag} simple home desktop own design: one centred column, primary auto width`, s.heroCols === 1 && s.primaryW < 600, JSON.stringify(s));
     }
     if (route === "more.html" && vp.isMobile) {
       check(`${tag} more 2 cols large icons (mobile)`, s.cols === 2 && s.iconW >= 64, JSON.stringify(s));

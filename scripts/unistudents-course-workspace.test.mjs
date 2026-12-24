@@ -33,6 +33,6 @@ assert.match(page, /signInGoogleInline/);
 assert.match(page, /signInEmailInline/);
 assert.doesNotMatch(page, /my-nepsis\.html/);
 assert.doesNotMatch(myNepsis, /studentPortalForm|courseFocus|Φοιτητική Πύλη/);
-assert.match(myNepsis, /href="students\.html"/);
-assert.match(menu, /href="students\.html"/);
+assert.match(myNepsis, /href="students"/);
+assert.match(menu, /href="students"/);
 assert.doesNotMatch(menu, /my-nepsis\.html#studentPortal/);

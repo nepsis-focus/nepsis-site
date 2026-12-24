@@ -5,16 +5,16 @@
 (function () {
   "use strict";
   var SCENES = {
-    "practice.html": ["practice", "Χρονόμετρο συγκέντρωσης", "Focus timer"],
-    "exams.html": ["exams", "Βιβλία και πλάνο εξετάσεων", "Books and exam plan"],
-    "library.html": ["library", "Ράφι βιβλίων της βιβλιοθήκης", "Library bookshelf"],
-    "break.html": ["break", "Ήσυχη παύση με φλιτζάνι και φυτό", "Quiet break with cup and plant"],
-    "my-nepsis.html": ["ego", "Τετράδιο και μονοπάτι προόδου", "Notebook and progress path"],
-    "more.html": ["more", "Τέσσερις αψίδες, όλες οι λειτουργίες", "Four arches, every feature"],
-    "premium.html": ["premium", "Μικρό βιβλίο και Nepsis+ κόμπος", "Small book and Nepsis+ knot"],
-    "community.html": ["community", "Στρογγυλό τραπέζι κοινότητας", "Community round table"],
-    "how.html": ["how", "Τρία βήματα: κινητό κάτω, timer, παύση", "Three steps: phone down, timer, break"],
-    "faq.html": ["faq", "Ερωτήσεις και απαντήσεις", "Questions and answers"]
+    "practice": ["practice", "Χρονόμετρο συγκέντρωσης", "Focus timer"],
+    "exams": ["exams", "Βιβλία και πλάνο εξετάσεων", "Books and exam plan"],
+    "library": ["library", "Ράφι βιβλίων της βιβλιοθήκης", "Library bookshelf"],
+    "break": ["break", "Ήσυχη παύση με φλιτζάνι και φυτό", "Quiet break with cup and plant"],
+    "my-nepsis": ["ego", "Τετράδιο και μονοπάτι προόδου", "Notebook and progress path"],
+    "more": ["more", "Τέσσερις αψίδες, όλες οι λειτουργίες", "Four arches, every feature"],
+    "premium": ["premium", "Μικρό βιβλίο και Nepsis+ κόμπος", "Small book and Nepsis+ knot"],
+    "community": ["community", "Στρογγυλό τραπέζι κοινότητας", "Community round table"],
+    "how": ["how", "Τρία βήματα: κινητό κάτω, timer, παύση", "Three steps: phone down, timer, break"],
+    "faq": ["faq", "Ερωτήσεις και απαντήσεις", "Questions and answers"]
   };
   var COLORS = ["#FBBA72", "#CA5310", "#BB4D00", "#FFE8CF"];
   function addPixels(host) {
@@ -38,13 +38,13 @@
     return (document.documentElement.lang || "el").indexOf("en") === 0 ? "en" : "el";
   }
   function init() {
-    var page = location.pathname.split("/").filter(Boolean).pop() || "index.html";
-    if (page === "index.html" || page === "") {
+    var page = (location.pathname.split("/").filter(Boolean).pop() || "index").replace(/\.html$/, "");
+    if (page === "index" || page === "") {
       addPixels(document.querySelector(".wh-hero"));
       return;
     }
     var inTips = location.pathname.indexOf("/tips/") >= 0;
-    var scene = inTips && page === "index.html"
+    var scene = inTips && page === "index"
       ? ["article", "Ανοιχτό βιβλίο άρθρων", "Open article book"]
       : SCENES[page];
     if (!scene) return;
@@ -61,9 +61,9 @@
     img.setAttribute("data-alt-en", scene[2]);
     fig.appendChild(img);
     function findAnchor() {
-      return page === "practice.html"
+      return page === "practice"
         ? document.querySelector("#stages")
-        : page === "break.html"
+        : page === "break"
           ? document.querySelector(".break-hero")
           : document.querySelector(".wp-head, .page-heading");
     }

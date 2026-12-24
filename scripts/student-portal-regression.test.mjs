@@ -100,7 +100,7 @@ test("Course focus is manual, local, and does not store credentials", async () =
   const sw = await read("../sw.js");
   assert.ok(!page.includes('id="courseFocus"'));
   assert.ok(!page.includes('studentPortalForm'));
-  assert.ok(page.includes('href="exams.html"'));
+  assert.ok(page.includes('href="exams"'));
   assert.ok(js.includes('REAL_KEY = "nepsis-course-focus"'));
   assert.ok(js.includes('get("demo") === "1"'));
   assert.ok(js.includes("sample-analysis"));

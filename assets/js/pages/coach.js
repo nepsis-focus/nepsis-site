@@ -132,7 +132,7 @@
     }
     const blocks=core.buildBlocks(plan.focusMinutes,plan.blockMinutes,plan.breakMinutes);
     $("coachPlanBlocks").textContent=blocks.map(item=>tr(item.focusMinutes+"′ εστίαση",""+item.focusMinutes+" min focus")+(item.breakAfterMinutes?" → "+tr(item.breakAfterMinutes+"′ διάλειμμα",item.breakAfterMinutes+" min break"):"")).join(" · ");
-    const start=new URL("practice.html",window.location.href);
+    const start=new URL("practice",window.location.href);
     start.searchParams.set("custom","1");start.searchParams.set("coachStart",String(blocks[0].focusMinutes));
     start.searchParams.set("customTotal",String(plan.focusMinutes));start.searchParams.set("customBlock",String(plan.blockMinutes));
     start.searchParams.set("customBreak",String(plan.breakMinutes));start.searchParams.set("customRemaining",String(plan.focusMinutes));
@@ -140,7 +140,7 @@
     $("coachPlanStart").href=start.href;
     const suggestion=$("coachLibrarySuggestion");suggestion.hidden=true;suggestion.innerHTML="";
     if(core.isValidLibraryId(data.libraryId)){
-      const item=document.createElement("a");item.href="library.html?item="+encodeURIComponent(data.libraryId);item.textContent=tr("Σχετικό άρθρο στη Βιβλιοθήκη: ","Related Library item: ")+String(data.libraryReason||data.libraryId);
+      const item=document.createElement("a");item.href="library?item="+encodeURIComponent(data.libraryId);item.textContent=tr("Σχετικό άρθρο στη Βιβλιοθήκη: ","Related Library item: ")+String(data.libraryReason||data.libraryId);
       suggestion.appendChild(item);suggestion.hidden=false;
     }
   }
@@ -199,7 +199,7 @@
     $("coachInput").addEventListener("input",updateCount);
     $("coachForm").addEventListener("submit",sendAnswer);
     $("coachAdjustForm").addEventListener("submit",adjustPlan);
-    $("coachRestart").addEventListener("click",()=>window.location.href="coach.html");
+    $("coachRestart").addEventListener("click",()=>window.location.href="coach");
     try{const saved=localStorage.getItem("nepsis-lang");if(saved)lang=saved;}catch(e){}
     setLanguage(lang);
     authReady=initAuth();
