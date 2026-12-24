@@ -51,7 +51,8 @@ async function run(vp, lang){
         backH: (()=>{const b=document.querySelector(".nav-home-back");return b?b.getBoundingClientRect().height:null})(),
         home: (()=>{const h=document.querySelector(".np-home-toggle");if(!h)return null;const r=h.getBoundingClientRect();return {w:r.width,h:r.height,top:r.top,href:h.getAttribute("href"),label:h.getAttribute("aria-label")}})(),
         push: document.querySelectorAll(".study-push-trigger").length,
-        headerClip: (()=>{let worst=0;document.querySelectorAll("header button,header a").forEach(e=>{const r=e.getBoundingClientRect();if(r.width)worst=Math.max(worst,r.right-innerWidth)});return worst})() };
+        headerClip: (()=>{let worst=0;document.querySelectorAll("header button,header a").forEach(e=>{const r=e.getBoundingClientRect();if(r.width)worst=Math.max(worst,r.right-innerWidth)});return worst})(),
+        homeBackOverlap: (()=>{const h=document.querySelector(".np-home-toggle"),b=document.querySelector(".nav-home-back");if(!h||!b)return 0;const a=h.getBoundingClientRect(),c=b.getBoundingClientRect();return Math.max(0,Math.min(a.right,c.right)-Math.max(a.left,c.left))})() };
     });
     check(`${tag} mobile-first css loaded`, s.mf);
     check(`${tag} body font >=16`, s.bodyFont >= 16, String(s.bodyFont));
@@ -59,6 +60,7 @@ async function run(vp, lang){
     check(`${tag} home house always on top`, !!s.home && s.home.h >= 44 && s.home.top <= 24, JSON.stringify(s.home));
     check(`${tag} no push button`, s.push === 0, String(s.push));
     check(`${tag} header nothing clipped right`, s.headerClip <= 1, String(s.headerClip));
+    check(`${tag} house/back no overlap`, s.homeBackOverlap <= 0, String(s.homeBackOverlap));
     if (route === "index.html" && vp.isMobile) {
       check(`${tag} hero one column (mobile design)`, s.heroCols === 1, JSON.stringify(s));
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));

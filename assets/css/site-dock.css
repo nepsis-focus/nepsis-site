@@ -79,6 +79,38 @@ html.np-side-ready .fr-menu-button {
   z-index: 1003;
 }
 
+/* Home house: always on top beside the menu lines, one tap to Αρχική.
+   Mobile own size 48px thumb target; desktop own 44px (mobile-first.css). */
+.np-home-toggle {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 68px;
+  z-index: 1003;
+  display: grid;
+  place-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, #571F0A, #3A1404);
+  border: 1px solid rgba(251, 186, 114, .45);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .65);
+  color: #FBBA72;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease-out;
+}
+.np-home-toggle svg { width: 24px; height: 24px; }
+.np-home-toggle:active { transform: scale(.94); }
+.np-home-toggle:focus-visible { outline: 2px solid #FBBA72; outline-offset: 2px; }
+@media (min-width: 900px) {
+  .np-home-toggle { left: 64px; width: 44px; height: 44px; }
+  .np-home-toggle svg { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-home-toggle { transition: none; }
+}
+
 /* Panel */
 .np-side {
   position: fixed;

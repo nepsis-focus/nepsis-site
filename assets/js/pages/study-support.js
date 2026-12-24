@@ -59,27 +59,10 @@
       dialog.querySelector("input[type=text]").focus();
     });
   }
-  function showPush() {
-    const goal=(()=>{try{return localStorage.getItem(GOAL_KEY)||""}catch(_){return ""}})();
-    const en=lang()==="en";
-    const d=document.createElement("dialog");
-    d.className="study-prep study-push";
-    d.innerHTML='<form method="dialog"><button class="study-prep__close" aria-label="Close">×</button></form><p class="study-prep__eyebrow">NEPSIS · '+(en?"A GENTLE RESET":"ΜΙΑ ΗΡΕΜΗ ΕΠΑΝΑΦΟΡΑ")+'</p><h2></h2><p class="study-prep__hint"></p><button class="study-begin"></button>';
-    d.querySelector("h2").textContent=en?"You can return to your small step.":"Μπορείς να επιστρέψεις στο μικρό σου βήμα.";
-    d.querySelector(".study-prep__hint").textContent=goal?(en?"Your intention: ":"Η πρόθεσή σου: ")+goal:(en?"Take one breath, then choose the next tiny action. Pausing is okay too.":"Πάρε μια ανάσα και διάλεξε την επόμενη μικρή κίνηση. Είναι εντάξει και να κάνεις παύση.");
-    d.querySelector(".study-begin").textContent=en?"Got it":"Εντάξει";
-    d.querySelector(".study-begin").onclick=()=>d.close();
-    d.querySelector(".study-prep__close").onclick=()=>d.close();
-    document.body.append(d);d.showModal();d.addEventListener("close",()=>d.remove(),{once:true});
-  }
+  // Push button removed (Αλέξανδρος 2026-12-24): it floated over every
+  // page while the timer ran and looked wrong. Never recreate it.
   function syncPush() {
-    let button=document.querySelector(".study-push-trigger");
-    const active=document.body.classList.contains("zen-active");
-    if (active && !button) {
-      button=document.createElement("button");button.type="button";button.className="study-push-trigger";
-      button.addEventListener("click",showPush);document.body.append(button);
-    }
-    if (button) { button.textContent=lang()==="en"?"I need a gentle push":"Χρειάζομαι ένα push";button.hidden=!active; }
+    document.querySelectorAll(".study-push-trigger").forEach(b => b.remove());
   }
   new MutationObserver(syncPush).observe(document.body,{attributes:true,attributeFilter:["class"]});
   new MutationObserver(syncPush).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});

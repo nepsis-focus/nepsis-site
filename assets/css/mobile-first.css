@@ -190,3 +190,12 @@ html body>.np-home-toggle{position:fixed!important;top:calc(9px + env(safe-area-
   html body header :is(.top-in,.wrap.top,.site-header__inner,.coach-header-inner){
     padding-left:120px!important}
 }
+/* Old Αρχή pill duplicated the house and overlapped it: house replaces it. */
+html body .nepsis-home-pill{display:none!important}
+@media (max-width:899px){
+  /* Menu + house + back in a row, logo mark hidden on phone (duplicate),
+     account/language stay right, nothing overlaps or clips. */
+  html body header .nav-left{margin-left:56px}
+  html body header .nav-left .logo{display:none!important}
+  html body header .nav-home-back{width:48px!important;height:48px!important;flex:0 0 48px}
+}
