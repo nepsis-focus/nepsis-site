@@ -1,7 +1,7 @@
-/* Nepsis v197: separate desktop/mobile layouts and a simple one-start-path practice flow */
+/* Nepsis v198: accessible analytics settings and canonical exam redirects */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v197';
+const CACHE_VERSION = 'nepsis-v198';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
