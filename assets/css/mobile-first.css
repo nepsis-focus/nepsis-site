@@ -118,3 +118,7 @@ html body.home-page .nepsis-analytics-link{display:inline-block!important;paddin
   html body.practice-page h1{font-size:28px!important}
   html body.practice-page main p{font-size:15px;line-height:1.45}
 }
+@media (max-width:899px){
+  html body.practice-page footer{gap:4px;padding-bottom:12px}
+  html body.practice-page main{padding-top:8px}
+}
