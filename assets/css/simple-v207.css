@@ -110,6 +110,6 @@ html body .more-music :is(strong,small){justify-self:start!important;text-align:
  html body header .top-in{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
  html body header .logo{flex-shrink:1!important;min-width:0!important}
  html body header .head-right{flex-shrink:1!important;margin-left:auto!important}
- html body header .nepsis-lang-btn{font-size:11px!important;padding-inline:6px!important}
+ html body header .nepsis-lang-btn{font-size:12px!important;padding-inline:6px!important}
  html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){font-size:12px!important;padding-inline:8px!important}
 }
