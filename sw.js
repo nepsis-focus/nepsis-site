@@ -1,7 +1,7 @@
-/* Nepsis v202: calendar month one phone screen, home house always, no push */
+/* Nepsis v204: Coach/FAQ hero clear+centred, SVG icons no tofu, menu logo whole */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v202';
+const CACHE_VERSION = 'nepsis-v204';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

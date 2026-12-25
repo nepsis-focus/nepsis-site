@@ -188,7 +188,7 @@
     btn.setAttribute("aria-label", "Language");
     btn.setAttribute("aria-haspopup", "menu");
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = "<span>" + LABELS[lang] + '</span><span aria-hidden="true">\u2304</span>';
+    btn.innerHTML = "<span>" + LABELS[lang] + '</span><span class="nepsis-lang-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
     host.innerHTML = "";
     host.appendChild(btn);
 
@@ -203,7 +203,7 @@
     sheet.innerHTML = '<div class="nepsis-lang-list">' + LANGS.map(function (code) {
         return '<button type="button" class="nepsis-lang-option' + (code === lang ? " is-current" : "") +
           '" data-lang-option="' + code + '" lang="' + code + '"><span>' + LABELS[code] + "</span>" +
-          (code === lang ? '<span aria-hidden="true">\u2713</span>' : "") + "</button>";
+          (code === lang ? '<span class="nepsis-lang-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>' : "") + "</button>";
       }).join("") + "</div>";
     document.body.append(bg, sheet);
     function positionSheet() {

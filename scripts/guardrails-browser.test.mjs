@@ -1553,6 +1553,65 @@ for (const vp of VIEWPORTS) {
   await page._ctx.close();
 }
 
+
+/* Package 1-2-3 v204 (Αλέξανδρος 2026-12-25): Coach/FAQ hero clear from
+   first moment with no big gap and centred copy; no tofu glyph icons
+   (language chevron, practice, exams); open menu logo whole with house
+   and menu lines hidden and X clear of the logo. Desktop + mobile. */
+for (const vp of VIEWPORTS) {
+  const page = await newPage(vp, "el");
+  for (const path of ["coach.html", "faq.html"]) {
+    await goto(page, path);
+    const hero = await page.evaluate(() => {
+      const head = document.querySelector(".wp-head");
+      const copy = head?.querySelector(".wp-head__copy");
+      if (!head || !copy) return { missing: true };
+      const cs = getComputedStyle(copy), r = head.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+      return { opacity: parseFloat(cs.opacity), filter: cs.filter,
+        top: Math.round(r.top), height: Math.round(r.height),
+        centred: Math.abs((cr.left + cr.right) / 2 - (r.left + r.right) / 2) <= 24,
+        align: getComputedStyle(copy).textAlign };
+    });
+    check(`REGRESSION hero-clear-centred ${path} [${vp.name}]`,
+      !hero.missing && hero.opacity > 0.95 && hero.filter === "none" &&
+      hero.top <= 220 && hero.centred && hero.align === "center",
+      JSON.stringify(hero));
+  }
+  for (const path of ["practice.html", "exams.html", "index.html"]) {
+    await goto(page, path);
+    await page.waitForTimeout(400);
+    const icons = await page.evaluate(() => {
+      const lang = document.querySelector(".nepsis-lang-btn");
+      return {
+        langSvg: !!lang?.querySelector("svg"),
+        tofu: /[\u2304\u25b7\u2715]/.test(document.body.innerText || ""),
+      };
+    });
+    check(`REGRESSION no-tofu-icons ${path} [${vp.name}]`,
+      icons.langSvg && !icons.tofu, JSON.stringify(icons));
+  }
+  await goto(page, "index.html");
+  await page.waitForSelector(".np-home-toggle", { timeout: 10000 });
+  await tap(page, ".np-menu-toggle", `[${vp.name}] tap menu lines v204`);
+  await page.waitForTimeout(500);
+  const menu = await page.evaluate(() => {
+    const r = (s) => { const e = document.querySelector(s); if (!e) return null;
+      const b = e.getBoundingClientRect(), cs = getComputedStyle(e);
+      return { l: b.left, t: b.top, r: b.right, b: b.bottom, vis: cs.visibility, op: parseFloat(cs.opacity) }; };
+    const brand = r(".np-side__brand"), close = r(".np-side__close");
+    const overlap = brand && close && brand.l < close.r && close.l < brand.r && brand.t < close.b && close.t < brand.b;
+    return { brand, close, overlap, home: r(".np-home-toggle"), toggle: r(".np-menu-toggle"),
+      closeSvg: !!document.querySelector(".np-side__close svg") };
+  });
+  check(`REGRESSION menu-logo-whole [${vp.name}]`,
+    !!menu.brand && !!menu.close && !menu.overlap && menu.closeSvg &&
+    menu.home && (menu.home.vis === "hidden" || menu.home.op === 0) &&
+    menu.toggle && (menu.toggle.vis === "hidden" || menu.toggle.op === 0),
+    JSON.stringify(menu));
+  await page.keyboard.press("Escape");
+  await page._ctx.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error(`GUARDRAILS FAILED (${failures.length}):`);

@@ -156,7 +156,8 @@
   if (!reduce && window.gsap) {
     if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
     if (document.querySelector(".page-heading") && !hashOnLoad) {
-      gsap.from(".page-heading > *", { y:34, opacity:0, filter:"blur(4px)", duration:.9, stagger:.13, ease:"power3.out", clearProps:"transform,opacity,filter" });
+      /* v204: page head (Coach/FAQ) is clear from the first moment —
+         no blur/fade entrance on the hero copy (Αλέξανδρος 2026-12-25). */
       gsap.utils.toArray(".info-card, .step-card, .research-panel, .faq-list details, .cta").forEach(function (el) {
         gsap.from(el, { y:46, opacity:0, rotateX:-3, transformOrigin:"50% 0%", duration:.82, ease:"power3.out", clearProps:"transform,opacity", scrollTrigger:{trigger:el,start:"top 86%",once:true} });
       });
