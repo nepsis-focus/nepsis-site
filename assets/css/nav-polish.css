@@ -6,7 +6,7 @@
 .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .nav-home-back {
   display: inline-flex; align-items: center; gap: 4px;
-  height: 40px; padding: 0 14px 0 8px;
+  min-height: 44px; padding: 0 14px 0 8px;
   border: 1.5px solid var(--border, var(--ds-border)); border-radius: var(--ds-radius-pill);
   background: var(--card, var(--ds-canvas)); color: var(--fg, var(--ds-ink-warm));
   font-size: .9rem; font-weight: 800; line-height: 1; text-decoration: none;
@@ -18,11 +18,8 @@
 .nav-home-back:active { transform: scale(.96); }
 .nav-home-back:focus-visible { outline: 2px solid var(--orange, var(--ds-bronze)); outline-offset: 2px; }
 @media (max-width: 560px) {
-  .nav-home-back { width: 40px; padding: 0; justify-content: center; }
+  .nav-home-back { width: 48px; height: 48px; padding: 0; justify-content: center; }
   .nav-home-back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-@media (max-width: 560px) {
-  .nav-home-back.nav-has-back { display: none; }
 }
 /* Headers with their own controls (diary, library, pause, thank-you page) stay on one line. */
 header a.back { white-space: nowrap; }
@@ -50,7 +47,7 @@ header .controls .lang, header .top-actions .lang { display: flex; flex-wrap: no
 }
 @media (max-width: 380px) {
   .nav-left { gap: 6px; }
-  .nav-home-back { width: 36px; height: 36px; }
+  .nav-home-back { width: 48px; height: 48px; }
 }
 
 /* The menu panel */
@@ -380,11 +377,18 @@ body.practice-page #drawer #drawerAccBtn {
     gap: 4px;
     min-width: 0;
   }
-  /* Sign in, back chips, and home-arrow live in the menu / logo on phones. */
+  /* Sign-in and old back chips live in the menu on phones. The back arrow
+     stays always visible (Αλέξανδρος 2026-12-25 «βελάκι επιστροφής πάντα»),
+     round and thumb-size, next to the logo. */
   html body :is(.acc-btn, .account-btn, #accBtn, #accountBtn),
-  html body header a.back,
-  html body .nav-home-back {
+  html body header a.back {
     display: none !important;
+  }
+  html body .nav-home-back {
+    display: inline-flex !important;
+    width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+    padding: 0; justify-content: center; border-radius: 999px;
+    flex: 0 0 auto;
   }
   html body :is(.lang, .coach-lang) {
     height: 40px;

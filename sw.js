@@ -1,7 +1,7 @@
-/* Nepsis v206: home simple sunset, plain words, boxes centred desktop */
+/* Nepsis v207: simple whole site, no bottom menu */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v206';
+const CACHE_VERSION = 'nepsis-v207';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -22,7 +22,7 @@ const CORE_ASSETS = [
   asset('exams.html'),
   asset('assets/js/package-a.js'),
   asset('assets/js/brick-ritual.js'),
-  asset('assets/css/mobile-first.css'),
+  asset('assets/css/mobile-first.css','assets/css/simple-v207.css','assets/js/simple-v207.js'),
   asset('assets/css/pages/faq-contact-daily.css'),
   asset('students.html'),
   asset('card.html'),

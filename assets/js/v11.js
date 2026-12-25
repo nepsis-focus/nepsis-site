@@ -1,4 +1,4 @@
-/* Nepsis V11 redesign shell: black bottom pill + menu sheet with every page,
+/* Nepsis V11 redesign shell: top menu only, no bottom menu with every page,
    logo/language/profile on top, Get in touch, glass article folder,
    Analytics-9 chart from real local progress, profile tag only after login,
    music/coach discreetly inside the menu (no floating speaker/launcher).
@@ -103,120 +103,7 @@
   function icon(name, cls) {
     return '<svg class="' + (cls || "v11-ic") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
   }
-  /* ---- bottom pill + menu sheet (all pages) ---- */
-  /* Αλέξανδρος 2026-12-16, Σενάριο Β ελαφρύ μάζεμα: καμία σελίδα δεν
-     σβήνεται, καμία λειτουργία δεν χάνεται. Το μενού μαζεύεται σε 4
-     καθαρές ενότητες αντί για 20 items ίδιου βάρους. Αρχική μένει στο
-     κουτάκι πάνω αριστερά, Τι είναι στο footer. */
-  var pill = document.createElement("nav");
-  pill.className = "v11-pill";
-  pill.setAttribute("aria-label", t("Κύρια πλοήγηση", "Main navigation"));
-  // One sliding highlight behind the pill items. It moves to the tapped
-  // item on pointerdown, so the pressed/active state is visible while the
-  // finger is still down and while the next page is on its way — not only
-  // after that page loads (Αλέξανδρος, 2026-12-14).
-  var pillIndicator = document.createElement("span");
-  pillIndicator.className = "v11-pill__indicator";
-  pillIndicator.setAttribute("aria-hidden", "true");
-  pill.appendChild(pillIndicator);
-  var pillItems = [];
-  [["./", t("Αρχή", "Start"), "index", "house"],
-   ["practice", t("Εξάσκηση", "Practice"), "practice", "timer"],
-   ["my-nepsis", t("Εγώ", "Me"), "my-nepsis", "chart-column"],
-   ["more", t("Περισσότερα", "More"), "more", "menu"]].forEach(function (item) {
-    var a = document.createElement("a");
-    a.href = url(item[0]);
-    a.innerHTML = icon(item[3], "v11-pill-ic") + "<span>" + item[1] + "</span>";
-    if (page === item[2]) a.setAttribute("aria-current", "page");
-    pill.appendChild(a);
-    pillItems.push(a);
-  });
-
-  var currentPillItem = pill.querySelector('[aria-current="page"]');
-  var activePillItem = currentPillItem;
-  var pillNavigating = false;
-  var pillReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function movePillIndicator(item, instant) {
-    activePillItem = item || null;
-    pillItems.forEach(function (x) {
-      x.classList.toggle("is-active-visual", x === activePillItem);
-    });
-    if (!item) { pillIndicator.classList.remove("is-visible"); return; }
-    if (instant) pillIndicator.classList.add("no-transition");
-    pillIndicator.style.width = item.offsetWidth + "px";
-    pillIndicator.style.height = item.offsetHeight + "px";
-    pillIndicator.style.transform =
-      "translate(" + item.offsetLeft + "px," + item.offsetTop + "px)";
-    pillIndicator.classList.add("is-visible");
-    if (instant) {
-      void pillIndicator.offsetWidth; // commit the jump before transitions return
-      pillIndicator.classList.remove("no-transition");
-    }
-  }
-  function pressPillItem(item) {
-    pillItems.forEach(function (x) { x.classList.toggle("is-pressed", x === item); });
-    pillIndicator.classList.add("is-pressed");
-    movePillIndicator(item, false);
-  }
-  function releasePillPress() {
-    pillItems.forEach(function (x) { x.classList.remove("is-pressed"); });
-    pillIndicator.classList.remove("is-pressed");
-  }
-  function restorePillIndicator() {
-    if (pillNavigating) return;
-    releasePillPress();
-    movePillIndicator(currentPillItem, false);
-  }
-  pillItems.forEach(function (item) {
-    item.addEventListener("pointerdown", function (e) {
-      if (e.button !== undefined && e.button > 0) return;
-      pressPillItem(item);
-    });
-    item.addEventListener("pointerup", releasePillPress);
-    item.addEventListener("pointercancel", restorePillIndicator);
-    item.addEventListener("pointerleave", function (e) {
-      // Finger/mouse slid off before the tap completed: slide back.
-      if (e.buttons) restorePillIndicator();
-    });
-    item.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") pressPillItem(item);
-    });
-    item.addEventListener("keyup", releasePillPress);
-    item.addEventListener("blur", releasePillPress);
-  });
-  // Links: let the highlight visibly travel to the tapped item first,
-  // then navigate. Modified clicks (new tab etc.) keep native behaviour.
-  pillItems.slice(0, 4).forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
-      if (a === currentPillItem) return; // already here: no artificial wait
-      if (pillNavigating) { e.preventDefault(); return; }
-      e.preventDefault();
-      pillNavigating = true;
-      // Navigation is scheduled FIRST and cannot be cancelled by the
-      // press animation: if anything in the animation throws (half-loaded
-      // or stale JS), the tap still goes where the user tapped. The flag
-      // also self-resets so a stuck navigation never kills later taps.
-      var go = function () { location.href = a.href; };
-      if (pillReducedMotion.matches) go();
-      else setTimeout(go, 320);
-      setTimeout(function () { pillNavigating = false; }, 1500);
-      try { pressPillItem(a); } catch (_) {}
-    });
-  });
-  window.addEventListener("resize", function () {
-    movePillIndicator(activePillItem, true);
-  });
-  window.addEventListener("orientationchange", function () {
-    setTimeout(function () { movePillIndicator(activePillItem, true); }, 60);
-  });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { movePillIndicator(activePillItem, true); });
-  }
-
-  document.body.append(pill);
-  movePillIndicator(currentPillItem, true);
-
+  /* v207: NO bottom menu anywhere (Αλέξανδρος 25/12/2026). Top only: menu + home house. */
   /* ---- Nepsis Bot widget (Αλέξανδρος, 2026-12-16) ----
      Small triple-knot icon bottom-right on every page, discreet.
      After ~3s a small bubble «Θες πλάνο για σήμερα;» shows ONCE and
@@ -333,7 +220,7 @@
     footer.appendChild(touch);
     var build = document.createElement("span");
     build.className = "v11-build";
-    build.textContent = "Nepsis v206";
+    build.textContent = "Nepsis v207";
     footer.appendChild(build);
     footer.addEventListener("mousemove", function (e) {
       touch.querySelectorAll(".eye").forEach(function (eye) {
