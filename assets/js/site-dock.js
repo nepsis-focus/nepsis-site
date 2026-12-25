@@ -145,6 +145,8 @@
     const wasOpen = menuOpen;
     menuOpen = open;
     panel.classList.toggle("open", open);
+    document.body.classList.toggle("np-menu-open", open);
+    document.body.classList.toggle("v11-menu-open", open);
     scrim.classList.toggle("open", open);
     panel.setAttribute("aria-hidden", String(!open));
     panel.toggleAttribute("inert", !open);
@@ -195,7 +197,7 @@
 
   const closeBtn = el("button", "np-side__close");
   closeBtn.type = "button";
-  closeBtn.textContent = "×";
+  closeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   closeBtn.addEventListener("click", () => setOpen(false));
   bind(closeBtn, UI.close, "aria-label");
 
