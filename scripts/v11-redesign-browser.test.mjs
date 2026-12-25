@@ -28,13 +28,13 @@ try {
     });
 
     await page.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector(".v11-pill");
+    await page.waitForSelector(".np-menu-toggle");
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Comfortaa")), true);
-    assert.equal(await page.locator(".v11-pill a").count(), 4);
-    assert.match(await page.locator(".v11-pill").innerText(), /Περισσότερα|More/);
+    assert.equal(await page.locator(".v11-pill").count(), 0); // v207 no bottom menu
+    assert.equal(await page.locator(".np-home-toggle").count(), 1);
     assert.equal(await page.locator("header #menuBtn").isVisible().catch(() => false), false);
     assert.equal(await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth)), 0);
-    await page.locator(".v11-pill a[href*='more']").click();
+    await page.goto(base + "/more.html", { waitUntil: "domcontentloaded" });
     await page.waitForURL(/more\.html/);
     const menuHrefs = await page.locator(".more-card[href]").evaluateAll(els => els.map(e => e.getAttribute("href")));
     for (const needed of ["library.html", "premium.html", "contact.html", "students.html", "focus-zone.html"]) {
@@ -95,10 +95,9 @@ try {
       const stage = document.querySelector(".stage.is-selected");
       stage.classList.add("is-running");
       const pos = getComputedStyle(stage).position;
-      const pill = getComputedStyle(document.querySelector(".v11-pill")).display;
       document.body.classList.remove("zen-active");
       stage.classList.remove("is-running");
-      return pos === "static" && pill !== "none";
+      return pos === "static" && !document.querySelector(".v11-pill");
     }), true, "zen overlay still present");
     assert.equal(await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth)), 0);
     // Health-check regressions: stage card never a narrow vertical strip,

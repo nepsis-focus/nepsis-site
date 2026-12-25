@@ -3,15 +3,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 
-test("premium: small book €3,99 vs Nepsis+ €6,99, EL+EN, Whop CTAs", () => {
+test("premium: Nepsis Books €5/month vs Nepsis+ €6,99, EL+EN, Whop CTAs", () => {
   const s = read("premium.html");
   assert.equal((s.match(/class="book-vs-plus"/g) || []).length, 1, "one book-vs-plus section");
-  for (const t of ["Ένα βιβλίο, ή όλα μέσα;", "One book, or everything included?",
-    "€3,99", "€3.99", "€6,99/μήνα", "€6.99/month", "€49,99/χρόνο", "€49.99/year",
-    "Με €3 παραπάνω τον πρώτο μήνα", "For €3 more in the first month",
+  for (const t of ["Βιβλία, ή όλα μέσα;", "Books, or everything included?",
+    "€5", "/ μήνα", "/ month", "3 νέα βιβλιαράκια κάθε εβδομάδα", "12 βιβλιαράκια τον μήνα", "€6,99/μήνα", "€6.99/month", "€49,99/χρόνο", "€49.99/year",
+    "Με €2 παραπάνω τον μήνα", "For €2 more a month",
     "Το δωρεάν Nepsis μένει ανοιχτό", "Free Nepsis stays open"])
     assert.ok(s.includes(t), "missing: " + t);
-  assert.match(s, /href="https:\/\/whop\.com\/nepsis-focus\/the-last-train-at-11-47-small-book\/"/);
+  assert.match(s, /href="https:\/\/whop\.com\/nepsis-focus\/nepsis-books\/"/);
+  assert.doesNotMatch(s, /€3,99|€3\.99|μία φορά|one-time/, "no one-time small book price left");
   // One dominant primary in the section; the book CTA stays quiet.
   assert.equal((s.match(/bvp-cta-primary/g) || []).length, 1, "exactly one primary CTA");
   assert.equal((s.match(/bvp-cta-quiet/g) || []).length, 1, "exactly one quiet book CTA");

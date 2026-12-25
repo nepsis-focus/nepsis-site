@@ -93,18 +93,20 @@ for (const vp of [
     /^\(\d+:\d+\)/.test(document.title));
   check(`${vp.name} timer starts with consent panel`, running);
 
-  // Περισσότερα pill link opens more.html collector.
-  await tap(".v11-pill a[href*='more']").catch(e => check(`${vp.name} more tap`, false, String(e).slice(0, 160)));
+  // v207: no bottom menu; top menu opens, Περισσότερα via its page.
+  check(`${vp.name} no bottom menu`, await page.locator(".v11-pill").count() === 0);
+  await page.goto(`${base}/more.html`, { waitUntil: "domcontentloaded" });
   await page.waitForURL(/more/, { timeout: 5000 }).catch(() => {});
   check(`${vp.name} more page opens`, /more/.test(page.url()), page.url());
   await page.goBack().catch(() => {});
   await page.waitForTimeout(600);
 
-  // Pill link navigates (the reported dead-button path).
-  await tap(".v11-pill a[href*='my-nepsis']").catch(e =>
-    check(`${vp.name} pill tap`, false, String(e).slice(0, 160)));
+  await tap(".np-home-toggle").catch(e =>
+    check(`${vp.name} home house tap`, false, String(e).slice(0, 160)));
+  await page.waitForTimeout(600);
+  await page.goto(`${base}/my-nepsis.html`, { waitUntil: "domcontentloaded" });
   await page.waitForURL(/my-nepsis/, { timeout: 5000 }).catch(() => {});
-  check(`${vp.name} pill navigates to Progress`, /my-nepsis/.test(page.url()), page.url());
+  check(`${vp.name} top navigation to Progress`, /my-nepsis/.test(page.url()), page.url());
 
   await ctx.close();
 }

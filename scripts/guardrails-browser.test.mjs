@@ -342,7 +342,7 @@ for (const vp of VIEWPORTS) {
       return { dates: Object.keys(d.dates || {}), done: document.querySelector(".daily-card")?.classList.contains("is-done") };
     });
     check(`nav4-daily-card [${vp.name}]`,
-      before.card && before.pill.length === 4 && after.done && after.dates.length === 1,
+      before.card && before.pill.length === 0 && after.done && after.dates.length === 1,
       JSON.stringify({ before, after }));
     await page._ctx.close();
   }

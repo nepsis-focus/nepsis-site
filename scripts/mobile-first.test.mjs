@@ -67,6 +67,7 @@ async function run(vp, lang){
     check(`${tag} no push button`, s.push === 0, String(s.push));
     check(`${tag} header nothing clipped right`, s.headerClip <= 1, String(s.headerClip));
     check(`${tag} house/back no overlap`, s.homeBackOverlap <= 0, String(s.homeBackOverlap));
+    if (route !== "index.html") check(`${tag} back arrow always visible >=44`, s.backH >= 44, String(s.backH));
     if (route === "index.html" && vp.isMobile) {
       check(`${tag} hero one column (mobile design)`, s.heroCols === 1, JSON.stringify(s));
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
