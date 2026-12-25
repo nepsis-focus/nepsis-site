@@ -1,7 +1,7 @@
-/* Nepsis v207: simple whole site, no bottom menu */
+/* Nepsis v208: UI review 5, zoom open */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v207';
+const CACHE_VERSION = 'nepsis-v208';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

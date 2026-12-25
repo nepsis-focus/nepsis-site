@@ -113,3 +113,10 @@ html body .more-music :is(strong,small){justify-self:start!important;text-align:
  html body header .nepsis-lang-btn{font-size:12px!important;padding-inline:6px!important}
  html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){font-size:12px!important;padding-inline:8px!important}
 }
+
+/* v208 UI review 5: hero what-line + CTA contrast pop (same palette) */
+.hero-what{margin:0 auto 10px!important;text-align:center!important;font-weight:800!important;color:#FBBA72!important;font-size:clamp(15px,2vw,19px)!important;letter-spacing:.01em}
+html body[class][class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary){
+ background-color:#FBBA72!important;background-image:none!important;color:#3A1406!important;-webkit-text-fill-color:#3A1406!important;
+ box-shadow:0 10px 34px rgba(251,186,114,.45),0 2px 0 rgba(58,20,6,.35)!important}
+html body[class][class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary) :is(span,b,strong){color:#3A1406!important;-webkit-text-fill-color:#3A1406!important}

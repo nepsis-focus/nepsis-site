@@ -174,8 +174,8 @@ await parallelLimit(VIEWPORTS.flatMap(vp => PAGES.map(path => [vp, path])), 3, a
     check(`REGRESSION no-sideways-clipping [${vp.name}] ${path}`, d.clipped.length === 0, d.clipped.join("; "));
     check(`[${vp.name}] ${path} fields-16px-no-ios-zoom`, d.smallFields.length === 0, d.smallFields.join("; "));
     check(`REGRESSION top-nav-never-covers-content [${vp.name}] ${path}`, (d.navCovered || []).length === 0, (d.navCovered || []).join("; "));
-    check(`REGRESSION no-mobile-zoom [${vp.name}] ${path}`,
-      /maximum-scale=1/.test(d.viewportMeta) && /user-scalable=no/.test(d.viewportMeta) && d.bodyTouchAction === "manipulation",
+    check(`REGRESSION zoom-open [${vp.name}] ${path}`,
+      !/maximum-scale=1(?!\d)/.test(d.viewportMeta) && !/user-scalable=no/.test(d.viewportMeta),
       `viewport "${d.viewportMeta}", touch-action ${d.bodyTouchAction}`);
     if (d.pillInfo) {
       // Αλέξανδρος 2026-12-15 («Ναι, έτσι κάντο»): no vertical bar, no
