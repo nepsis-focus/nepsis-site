@@ -66,7 +66,7 @@ async function run(vp, lang){
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
     }
     if (route === "index.html" && !vp.isMobile) {
-      check(`${tag} simple home desktop own design: one centred column and visual`, s.heroCols === 1 && s.visualVisible, JSON.stringify(s));
+      check(`${tag} simple home desktop own design: two centred columns and visual v205`, s.heroCols === 2 && s.visualVisible, JSON.stringify(s));
       check(`${tag} desktop title uses its own readable scale`, s.h1Font >= 48 && s.h1Font <= 80, `${s.h1Font}px`);
       check(`${tag} desktop primary remains a single compact action`, s.primaryW < 600, JSON.stringify(s));
     }
