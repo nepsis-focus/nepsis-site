@@ -32,8 +32,15 @@ async function run(vp, lang){
     footer: document.querySelector("footer").innerText,
     height: document.documentElement.scrollHeight,
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    h1: document.getElementById("heroTitle").innerText
+    h1: document.getElementById("heroTitle").innerText,
+    lead: document.querySelector(".wh-lead").innerText,
+    heroBg: getComputedStyle(document.querySelector(".wh-hero")).backgroundImage,
+    values: (()=>{const v=document.querySelector(".home-values"); if(!v) return null; const r=v.getBoundingClientRect(); return {display:getComputedStyle(v).display, cx:Math.round(r.left+r.width/2), vw:innerWidth};})()
   }));
+  check(`${tag} simple words v205`, /Πόση ώρα θες;|How long do you want\?/.test(st.h1) && /Πάτα ώρα|Tap a time/.test(st.lead), st.h1+" / "+st.lead);
+  check(`${tag} sunset bg v205`, /radial-gradient/.test(st.heroBg), st.heroBg.slice(0,80));
+  if (vp.isMobile) check(`${tag} no boxes mobile v205`, !!st.values && st.values.display==="none", JSON.stringify(st.values));
+  else check(`${tag} boxes centred desktop v205`, !!st.values && st.values.display!=="none" && Math.abs(st.values.cx-st.values.vw/2)<=24, JSON.stringify(st.values));
   check(`${tag} no fillers (blender scene = unified bg only, v192 kept)`, st.fillers === 0, JSON.stringify(st));
   check(`${tag} ring + one primary + chooser hidden`, st.ring && st.primary === 1 && st.chooserHidden);
   check(`${tag} footer no price/social`, !/6,99|6\.99|Instagram|TikTok/.test(st.footer), st.footer);
