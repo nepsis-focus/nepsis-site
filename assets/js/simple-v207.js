@@ -34,7 +34,7 @@ if(page==="my-nepsis"){
    ["Open what you keep putting off. Just the first page.","Put your phone away. Open only the first thing.","Write the next small step. Just that."];
  let i=+(localStorage.getItem("nepsis-today-step")||0)%steps.length;
  const hero=document.createElement("section");hero.className="simple207-hero";
- hero.innerHTML=`<h1>${T("Σήμερα, ένα βήμα.","Today, one step.")}</h1><p>${T("Μόνο αυτό. Μετά βλέπεις.","Just this. Then you see.")}</p>
+ hero.innerHTML=`<h1>${T("Σήμερα κάνε αυτό","Today, do this")}</h1><p>${T("Μόνο αυτό. Μετά βλέπεις.","Just this. Then you see.")}</p>
  <div class="simple207-step" id="s207step"></div>
  <button class="simple207-btn btn-primary" id="s207start">${T("Ξεκίνα το βήμα","Start the step")}</button>
  <div class="simple207-times" id="s207times"><strong style="width:100%">${T("Πόση ώρα θες;","How long do you want?")}</strong>
@@ -83,7 +83,25 @@ else if(page==="more"){
   const k=a.getAttribute("href")+"|"+a.textContent.trim();
   if(seen.has(k))a.style.display="none";else seen.add(k);});
 }
+/* A link to a section inside a closed fold opens that fold, so
+   faq#phone-down-ritual etc. land on visible content. */
+function openHash(){
+ if(!location.hash)return;
+ let t=null;try{t=document.querySelector(location.hash)}catch(e){}
+ if(!t)return;
+ let d=t.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details")}
+ t.scrollIntoView({block:"start"});
 }
-if(document.readyState==="complete")setTimeout(init,650);
-else window.addEventListener("load",()=>setTimeout(init,650));
+openHash();window.addEventListener("hashchange",openHash);
+}
+/* Simple first screen as soon as DOM is ready; second pass after load
+   only if another script re-rendered main and dropped folds/hero. */
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+else init();
+window.addEventListener("load",()=>setTimeout(()=>{
+ const lost=document.querySelector("main")&&!document.querySelector(".simple207-fold,.simple207-hero")&&
+  ["my-nepsis","practice","premium","library","faq","coach","community","how","reset","focus-zone","card","about","research","desktop","break"]
+  .includes((location.pathname.split("/").pop()||"").replace(".html",""));
+ if(lost){delete document.body.dataset.simple207;init();}
+},650));
 })();

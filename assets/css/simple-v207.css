@@ -24,7 +24,8 @@ details.simple207-fold>summary::after{content:"  +";font-size:1.2em}
 details.simple207-fold[open]>summary::after{content:"  −"}
 /* centred boxes, round, one column on phone */
 @media(max-width:760px){
- main .grid,main .tools-grid,main [class*="grid"]{grid-template-columns:1fr!important}
+ main .grid,main .tools-grid,main [class*="grid"]:not(.more-grid):not(.cal-grid):not(.calendar){grid-template-columns:1fr!important}
+ main .more-grid{grid-template-columns:1fr 1fr!important}
  main section,main article{max-width:100%!important}
  .calendar{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important;width:100%!important}
  .calendar>*{min-width:0!important;aspect-ratio:1;display:grid;place-items:center}
@@ -36,11 +37,11 @@ details.simple207-fold[open]>summary::after{content:"  −"}
    visible ~40px, tap area stays >=44px, gap >=8px, same order everywhere:
    menu lines, house, back arrow | language, profile. */
 html body .np-menu-toggle,html body .np-home-toggle{
- width:40px!important;height:40px!important;flex-basis:40px!important;
- min-width:40px!important;min-height:40px!important;border-radius:999px!important}
+ width:48px!important;height:48px!important;flex-basis:48px!important;
+ min-width:48px!important;min-height:48px!important;border-radius:999px!important}
 html body .np-menu-toggle{left:10px!important;top:calc(12px + env(safe-area-inset-top,0px))!important}
-html body>.np-home-toggle{left:58px!important;top:calc(12px + env(safe-area-inset-top,0px))!important}
-@media(max-width:899px){html body header .nav-home-back{width:40px!important;height:40px!important;flex:0 0 40px!important;min-height:40px!important}}
+html body>.np-home-toggle{left:66px!important;top:calc(12px + env(safe-area-inset-top,0px))!important}
+@media(max-width:899px){html body header .nav-home-back{width:48px!important;height:48px!important;flex:0 0 48px!important;min-height:48px!important}}
 @media(min-width:900px){html body header .nav-home-back{width:auto!important;min-height:44px!important;padding:0 14px 0 8px!important}}
 @media(max-width:899px){
  /* right side fits whole: language label never clipped */
@@ -69,3 +70,17 @@ html body .np-menu-toggle::before,html body .np-home-toggle::before,html body he
  content:"";position:absolute;inset:-4px;border-radius:999px}
 
 html body .more-music :is(strong,small){justify-self:start!important;text-align:left!important}
+@media(max-width:899px){html body main .cal-grid,html body main .calendar{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important}}
+@media(max-width:899px){
+ html body header .wrap,html body header .top-in{min-width:0!important}
+ html body header :is(.controls,.top-actions,.head-right,.headright){min-width:0!important;flex-shrink:1!important}
+ html body header .nepsis-lang-btn{padding-inline:8px!important}
+ html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){padding-inline:10px!important}
+}
+@media(max-width:899px){
+ html body header .top-in{padding-inline:8px!important;gap:6px!important}
+ html body header .head-right{gap:4px!important;min-width:0!important}
+ html body header .lang button{padding-inline:7px!important}
+ html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){font-size:13px!important;padding-inline:9px!important}
+ html body header .nepsis-lang-btn{font-size:12px!important;padding-inline:7px!important}
+}
