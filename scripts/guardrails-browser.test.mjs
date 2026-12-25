@@ -1264,9 +1264,14 @@ for (const vp of VIEWPORTS) {
   check(`package-a-recall-exams-visible [${vp.name}]`, await page.locator("#recall-guide").isVisible());
   check(`package-a-recall-exams-cards [${vp.name}]`, (await page.locator("#recall-guide .rc-card").count()) === 2);
   check(`package-a-recall-exams-steps [${vp.name}]`, (await page.locator("#recall-guide .rc-steps li").count()) === 4);
-  await page.locator("#recall-guide .rc-cta").scrollIntoViewIfNeeded().catch(() => {});
-  await page.waitForTimeout(400);
-  const cta = await page.locator("#recall-guide .rc-cta").boundingBox().catch(() => null);
+  await page.evaluate(() => document.querySelector("#recall-guide .rc-cta")?.scrollIntoView());
+  await page.waitForTimeout(600);
+  const cta = await page.evaluate(() => {
+    const e = document.querySelector("#recall-guide .rc-cta");
+    if (!e) return null;
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    return cs.display === "none" || cs.visibility === "hidden" ? null : { height: r.height, width: r.width };
+  });
   check(`package-a-recall-exams-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
   await goto(page, "faq.html#recall-not-reread");
   check(`package-a-recall-faq-visible [${vp.name}]`, await page.locator("#recall-not-reread").isVisible());
