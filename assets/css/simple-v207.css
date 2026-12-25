@@ -70,3 +70,4 @@ html body .np-menu-toggle::before,html body .np-home-toggle::before,html body he
  content:"";position:absolute;inset:-4px;border-radius:999px}
 
 html body .more-music :is(strong,small){justify-self:start!important;text-align:left!important}
+@media(max-width:899px){html body main .cal-grid,html body main .calendar{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important}}
