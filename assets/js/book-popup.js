@@ -7,7 +7,7 @@
   var BOOK = {
     title: "The Last Train at 11:47",
     pages: "15–20",
-    bookUrl: "https://whop.com/nepsis-focus/the-last-train-at-11-47-small-book/",
+    bookUrl: "https://whop.com/nepsis-focus/nepsis-books/",
     plusUrl: "https://whop.com/nepsis-focus"
   };
   var WEEK_KEY = "nepsis-book-popup-shown-at";
@@ -23,9 +23,9 @@
       desc: "Μικρή ιστορία με σασπένς, μεγάλες αναλυτικές σελίδες που αξίζουν — διαβάζεται γρήγορα, σε ηρεμεί. Κάθε εβδομάδα ένα νέο, διαφορετικό βιβλίο.",
       meta: ["15–20 σελίδες", "Νέο κάθε εβδομάδα", "Δική του συζήτηση"],
       coverTop: "Nepsis · Αυτή την εβδομάδα", coverPages: "15–20 σελίδες",
-      book: "Μόνο το βιβλίο · €3,99", bookSub: "Εφάπαξ, χωρίς συνδρομή. Δικό του στο Whop.",
+      book: "Μόνο τα βιβλία · €5/μήνα", bookSub: "3 νέα βιβλιαράκια κάθε εβδομάδα, 12 τον μήνα. Μόνο βιβλία, στο Whop.",
       plus: "Nepsis+ · €6,99/μήνα",
-      plusSub: "Όλα μέσα: νέο βιβλιαράκι κάθε εβδομάδα, μεγάλο βιβλίο, 15 workbooks, Discord, Assistant.",
+      plusSub: "Όλα μέσα: μεγάλο βιβλίο 60 σελίδων, 15 workbooks, Discord, Assistant.",
       dismiss: "Όχι τώρα, ευχαριστώ", close: "Κλείσιμο"
     } : {
       quiet: "This week's book", eyebrow: "Done. You did it.",
@@ -33,9 +33,9 @@
       desc: "A short story with suspense, full analytical pages that earn their place — a quick, calming read. A new, different book every week.",
       meta: ["15–20 pages", "New every week", "Its own discussion"],
       coverTop: "Nepsis · This week", coverPages: "15–20 pages",
-      book: "Just the book · €3.99", bookSub: "One-off, no subscription. Its own place on Whop.",
+      book: "Books only · €5/month", bookSub: "3 new booklets every week, 12 a month. Books only, on Whop.",
       plus: "Nepsis+ · €6.99/month",
-      plusSub: "Everything inside: a new booklet every week, the large book, 15 workbooks, Discord, Assistant.",
+      plusSub: "Everything inside: the 60-page large book, 15 workbooks, Discord, Assistant.",
       dismiss: "Not now, thanks", close: "Close"
     };
   }
