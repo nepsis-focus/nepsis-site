@@ -262,3 +262,99 @@ html body.wp--coach main .wp-head__art,html body.wp--info main .wp-head__art{
 @media (max-width:899px){
   html body.wp--plus main .wp-head{padding-block:18px!important;margin-bottom:14px!important}
 }
+/* ---------- 6) Sunset style approved 2026-12-25 (Composio/Inspo preview) ----------
+   Αλέξανδρος approved the preview style: warm sunset unified background,
+   time ring as the focal moment, caramel primary, boxes centred in the
+   middle, nothing without meaning. Desktop main first, then mobile own
+   design (one column, big thumb CTA, no boxes). Same functions, no
+   duration preselected, menu/house untouched. */
+html body.home-page.home-simple[class][class] .wh-hero{
+  flex-direction:column;width:100%;margin:0!important;
+  background:
+    radial-gradient(1100px 620px at 78% 18%,rgba(202,83,16,.55),transparent 62%),
+    radial-gradient(900px 560px at 12% 88%,rgba(187,77,0,.42),transparent 60%),
+    linear-gradient(115deg,#2B0D03 0%,#571F0A 38%,#8F250C 72%,#3A1404 100%)!important}
+html body.home-simple .wh-hero .blender-hero{opacity:.34}
+html body.home-simple .home-ring{
+  background:radial-gradient(circle at 50% 42%,rgba(251,186,114,.20),rgba(143,37,12,.12) 62%,transparent 72%);
+  box-shadow:inset 0 0 0 14px #FBBA72,0 30px 70px rgba(43,13,3,.55)}
+html body.home-simple .home-ring span{color:#FBBA72}
+html body.home-simple[class][class][class] main .wh-btn{
+  background:linear-gradient(180deg,#FBBA72,#F0A868)!important;color:#3A1404!important;
+  box-shadow:0 18px 42px rgba(43,13,3,.5)}
+html body.home-simple .home-values{display:none}
+@media (min-width:900px){
+  html body.home-simple .wh-hero__grid{
+    display:grid!important;grid-template-columns:1.05fr .95fr;align-items:center;
+    column-gap:56px;max-width:1240px;margin:0 auto;padding:56px 40px 28px;text-align:center}
+  html body.home-simple .wh-hero__copy{display:contents}
+  html body.home-simple .home-ring{
+    grid-column:2;grid-row:1/7;justify-self:center;width:400px;height:400px}
+  html body.home-simple .home-ring span{font-size:7rem}
+  html body.home-simple .wh-hero h1{grid-column:1;font-size:64px}
+  html body.home-simple .wh-lead{grid-column:1;justify-self:center;font-size:19px}
+  html body.home-simple .wh-cta{grid-column:1}
+  html body.home-simple .time-chooser{grid-column:1;justify-self:center}
+  html body.home-simple .wh-note{grid-column:1}
+  html body.home-simple .home-values{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    width:100%;max-width:1240px;margin:0 auto;padding:10px 40px 54px;box-sizing:border-box}
+  html body.home-simple .home-values div{
+    border-radius:28px;padding:22px 18px;text-align:center;
+    background:rgba(58,20,4,.72);box-shadow:inset 0 1px 0 rgba(251,186,114,.25)}
+  html body.home-simple .home-values b{display:block;font-size:20px;color:#FBBA72;margin-bottom:4px}
+  html body.home-simple .home-values span{font-size:15px;color:#FFD09A}
+}
+@media (max-width:899px){
+  html body.home-simple .wh-hero__grid{padding:28px 20px 40px}
+  html body.home-simple .home-ring{width:190px;height:190px;box-shadow:inset 0 0 0 10px #FBBA72,0 24px 54px rgba(43,13,3,.55)}
+  html body.home-simple .home-ring span{font-size:3.6rem}
+  html body.home-simple .wh-btn{width:100%}
+}
+html body.home-simple main{max-width:none;padding-inline:0}
+@media (min-width:900px){html body.home-simple .wh-note{justify-self:center}}
+
+/* ---------- 7) Whole site simple v205, ONE change (2026-12-25) ----------
+   Αλέξανδρος: «Σε ένα pr όλο το site», αλλαγές αισθητές, απλές, να
+   καταλαβαίνει ο κόσμος. Desktop main first, then mobile own design.
+   Every page: same warm sunset light, plain title centred, one short
+   line, one big round primary, boxes centred, nothing without meaning.
+   Same functions, prices untouched, no duration preselected. */
+html body[class]{
+  background:
+    radial-gradient(1100px 620px at 82% -6%,rgba(202,83,16,.50),transparent 62%),
+    radial-gradient(900px 560px at 6% 34%,rgba(187,77,0,.34),transparent 60%),
+    linear-gradient(160deg,#2B0D03 0%,#571F0A 42%,#8F250C 78%,#3A1404 100%)!important;
+  background-color:#2B0D03!important}
+html body main .wp-head,html body main .card-hero{
+  text-align:center!important;margin-inline:auto!important}
+html body main .wp-head__copy{margin-inline:auto!important;text-align:center!important}
+html body main .wp-head h1,html body main .card-hero h1{
+  margin-inline:auto!important;color:#FBBA72!important}
+html body main .wp-head .wp-sub,html body main .card-lead{
+  margin-inline:auto!important;max-width:38ch;color:#FFD09A!important}
+html body main .wp-eyebrow,html body main .card-eyebrow{
+  display:inline-flex!important;justify-content:center;margin-inline:auto}
+html body main .wp-head__cta{justify-content:center!important}
+html body main :is(.btn-primary,.wh-btn){
+  background:linear-gradient(180deg,#FBBA72,#F0A868)!important;
+  color:#3A1404!important;border-radius:999px!important;
+  box-shadow:0 18px 42px rgba(43,13,3,.5)}
+html body main [class*="grid"]:not(.cal-grid){justify-content:center}
+html body main .more-card{text-align:center;align-items:center}
+@media (min-width:900px){
+  /* Desktop main: big centred title, room to breathe */
+  html body main .wp-head{padding:52px 48px 40px!important}
+  html body main .wp-head h1{font-size:60px!important;line-height:1.06}
+  html body main .wp-head .wp-sub{font-size:19px!important}
+  html body main :is(.btn-primary){min-height:56px;padding-inline:34px;font-size:17px}
+}
+@media (max-width:899px){
+  /* Mobile own: one column, title centred, primary full width thumb */
+  html body main .wp-head{padding:28px 20px 24px!important}
+  html body main .wp-head h1{font-size:36px!important;line-height:1.12}
+  html body main .wp-head .wp-sub{font-size:17px!important}
+  html body main .wp-head__cta{flex-direction:column;align-items:stretch}
+  html body main .wp-head__cta :is(a,button){width:100%;min-height:56px;justify-content:center}
+}
+html body main .more-card>*{justify-self:center;text-align:center}

@@ -46,6 +46,9 @@ async function run(vp, lang){
         visualVisible: !!visualStyle && visualStyle.display !== "none" && visualBox.width > 0 && visualBox.height > 0,
         visualPosition: visualStyle?.position ?? null, h1Font,
         mf: !!document.querySelector('link[href*="mobile-first.css"]'),
+        sunset: /radial-gradient/.test(getComputedStyle(document.body).backgroundImage),
+        h1Text: (document.querySelector("h1")?.innerText||"").replace(/\s+/g," ").trim(),
+        h1Align: document.querySelector("h1") ? getComputedStyle(document.querySelector("h1")).textAlign : null,
         calCols: (()=>{const c=document.querySelector(".cal-grid,.calendar");return c?getComputedStyle(c).gridTemplateColumns.split(" ").length:null})(),
         calH: (()=>{const c=document.querySelector(".cal-grid,.calendar");return c?c.getBoundingClientRect().height:null})(),
         backH: (()=>{const b=document.querySelector(".nav-home-back");return b?b.getBoundingClientRect().height:null})(),
@@ -55,6 +58,9 @@ async function run(vp, lang){
         homeBackOverlap: (()=>{const h=document.querySelector(".np-home-toggle"),b=document.querySelector(".nav-home-back");if(!h||!b)return 0;const a=h.getBoundingClientRect(),c=b.getBoundingClientRect();return Math.max(0,Math.min(a.right,c.right)-Math.max(a.left,c.left))})() };
     });
     check(`${tag} mobile-first css loaded`, s.mf);
+    check(`${tag} whole-site sunset light v205`, s.sunset);
+    const plain={"index.html":"Πόση ώρα θες;","practice.html":"Ξεκίνα τώρα","more.html":"Τι ψάχνεις;","my-nepsis.html":"Σήμερα κάνε αυτό","premium.html":"Θες όλα μέσα;","library.html":"Διάβασε κάτι μικρό","exams.html":"Σήμερα διαβάζεις αυτό","faq.html":"Τι θες να μάθεις;","coach.html":"Τι σε δυσκολεύει;","community.html":"Διάβασε μαζί","how.html":"Πώς δουλεύει;","about.html":"Τι είναι το Nepsis;","break.html":"Κάνε παύση","focus-zone.html":"Κινητό ανάποδα","contact.html":"Γράψε μας","card.html":"Δείξε την πρόοδό σου","reset.html":"Μικρή παύση"};
+    if (lang==="el" && plain[route]) check(`${tag} plain title centred v205`, s.h1Text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()===plain[route].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(), s.h1Text);
     check(`${tag} body font >=16`, s.bodyFont >= 16, String(s.bodyFont));
     check(`${tag} overflow 0`, s.overflow <= 0, String(s.overflow));
     check(`${tag} home house always on top`, !!s.home && s.home.h >= 44 && s.home.top <= 24, JSON.stringify(s.home));
@@ -66,7 +72,7 @@ async function run(vp, lang){
       check(`${tag} primary >=56 thumb zone`, s.primaryH >= 56 && s.primaryW >= 300, JSON.stringify(s));
     }
     if (route === "index.html" && !vp.isMobile) {
-      check(`${tag} simple home desktop own design: one centred column and visual`, s.heroCols === 1 && s.visualVisible, JSON.stringify(s));
+      check(`${tag} simple home desktop own design: two centred columns and visual v205`, s.heroCols === 2 && s.visualVisible, JSON.stringify(s));
       check(`${tag} desktop title uses its own readable scale`, s.h1Font >= 48 && s.h1Font <= 80, `${s.h1Font}px`);
       check(`${tag} desktop primary remains a single compact action`, s.primaryW < 600, JSON.stringify(s));
     }
