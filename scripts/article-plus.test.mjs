@@ -16,5 +16,5 @@ test("premium Whop CTAs tracked, prices 6.99/49.99",()=>{
   for(const k of ["premium-monthly","premium-annual","premium-workbooks"])
     assert.match(s,new RegExp('href="https://whop\\.com/nepsis-focus"[^>]*data-whop-upsell="'+k+'"'),k);
   assert.match(s,/€6,99/); assert.match(s,/€49,99/); assert.match(s,/LAUNCH100/);
-  assert.doesNotMatch(s,/€29,99|€3,99\s*\/\s*μήνα|€3\.99\s*\/\s*month/); // €3,99 now = small book one-time
+  assert.doesNotMatch(s,/€29,99|€3,99|€3\.99/); // books are €5/month now, no €3,99 one-time left
 });

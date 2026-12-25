@@ -47,10 +47,10 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   const sheet = page.locator("#bookPopupSheet");
   check(`${vp.name} sheet opens after finish closed`, await page.locator("html.book-popup-open").count() === 1 && await sheet.isVisible());
   const txt = await sheet.innerText();
-  check(`${vp.name} prices 3,99 / 6,99`, txt.includes("€3,99") && txt.includes("€6,99"), txt.slice(0,120));
+  check(`${vp.name} prices 5 / 6,99`, txt.includes("€5/μήνα") && txt.includes("€6,99"), txt.slice(0,120));
   check(`${vp.name} weekly 15-20 pages`, txt.includes("15–20") && txt.includes("κάθε εβδομάδα"));
   const hrefs = await sheet.evaluate(el => [...el.querySelectorAll("a")].map(a => a.href));
-  check(`${vp.name} whop links`, hrefs.some(h=>h.includes("the-last-train-at-11-47-small-book")) && hrefs.some(h=>h==="https://whop.com/nepsis-focus"), hrefs.join(","));
+  check(`${vp.name} whop links`, hrefs.some(h=>h.includes("nepsis-books")) && hrefs.some(h=>h==="https://whop.com/nepsis-focus"), hrefs.join(","));
   const box = await sheet.locator("[data-book-popup-plus]").boundingBox();
   check(`${vp.name} plus tap >=44`, !!box && box.height >= 44, JSON.stringify(box));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -79,7 +79,7 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   await page.goto(`${base}/premium.html`, {waitUntil:"load"}); await page.waitForTimeout(1300);
   await page.locator("[data-book-popup-quiet]").click(); await page.waitForTimeout(700);
   const txt = await page.locator("#bookPopupSheet").innerText();
-  check("en prices/copy", txt.includes("€3.99") && txt.includes("€6.99") && txt.includes("every week"), txt.slice(0,120));
+  check("en prices/copy", txt.includes("€5/month") && txt.includes("€6.99") && txt.includes("every week"), txt.slice(0,120));
   await page._ctx.close();
 }
 await browser.close();

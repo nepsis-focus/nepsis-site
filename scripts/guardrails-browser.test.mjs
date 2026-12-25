@@ -342,7 +342,7 @@ for (const vp of VIEWPORTS) {
       return { dates: Object.keys(d.dates || {}), done: document.querySelector(".daily-card")?.classList.contains("is-done") };
     });
     check(`nav4-daily-card [${vp.name}]`,
-      before.card && before.pill.length === 4 && after.done && after.dates.length === 1,
+      before.card && before.pill.length === 0 && after.done && after.dates.length === 1,
       JSON.stringify({ before, after }));
     await page._ctx.close();
   }
@@ -418,7 +418,7 @@ for (const vp of VIEWPORTS) {
       };
     });
     check(`REGRESSION stages-running-no-bottom-pill [${vp.name}]`,
-      t.zen && t.pillDisplay === "none" && t.homeVisible, JSON.stringify(t));
+      t.zen && (t.pillDisplay === "none" || t.pillDisplay === "absent") && t.homeVisible, JSON.stringify(t)); // v207: no bottom menu at all
     check(`REGRESSION stages-timer-digits-inside-box [${vp.name}]`,
       t.digits.length === 4 && t.digits.every(d =>
         d.overflow === "hidden" && Math.abs(d.h - d.font) <= 2 &&
@@ -609,7 +609,7 @@ for (const vp of VIEWPORTS) {
       await page.evaluate(() => document.querySelector("#planTabPanel")?.textContent.includes("Έλεγχος 3 λεπτών")));
     await tabs.nth(3).click(); await page.waitForTimeout(300);
     check(`REGRESSION exam-plan-mock-tab [${vp.name}]`,
-      await page.evaluate(() => document.querySelector("#planTabPanel")?.textContent.includes("Mock")));
+      await page.evaluate(() => /Mock|Δοκιμαστική/.test(document.querySelector("#planTabPanel")?.textContent || "")));
     check(`REGRESSION exam-plan-no-overflow [${vp.name}]`,
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await goto(page, "my-nepsis.html");
@@ -1264,8 +1264,15 @@ for (const vp of VIEWPORTS) {
   check(`package-a-recall-exams-visible [${vp.name}]`, await page.locator("#recall-guide").isVisible());
   check(`package-a-recall-exams-cards [${vp.name}]`, (await page.locator("#recall-guide .rc-card").count()) === 2);
   check(`package-a-recall-exams-steps [${vp.name}]`, (await page.locator("#recall-guide .rc-steps li").count()) === 4);
-  const cta = await page.locator("#recall-guide .rc-cta").boundingBox();
-  check(`package-a-recall-exams-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  await page.evaluate(() => document.querySelector("#recall-guide .rc-cta")?.scrollIntoView());
+  await page.waitForTimeout(1800);
+  const cta = await page.evaluate(() => {
+    const e = document.querySelector("#recall-guide .rc-cta");
+    if (!e) return { height: 0, debug: "missing" };
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    return { height: r.height, width: r.width, debug: `${cs.display}/${cs.visibility}/${cs.opacity} ${Math.round(r.width)}x${Math.round(r.height)}` };
+  });
+  check(`package-a-recall-exams-cta-tappable [${vp.name}]`, cta.height >= 44, cta.debug);
   await goto(page, "faq.html#recall-not-reread");
   check(`package-a-recall-faq-visible [${vp.name}]`, await page.locator("#recall-not-reread").isVisible());
   check(`package-a-recall-faq-cards [${vp.name}]`, (await page.locator("#recall-not-reread .rc-card").count()) === 2);
@@ -1366,7 +1373,7 @@ for (const vp of VIEWPORTS) {
       eyebrowBorder: border(".daily-card__eyebrow"),
       textBorder: border(".daily-card__text"),
       accW: ar ? ar.width : 0,
-      overlap: !!(ar && lr && ar.right > lr.left + 1),
+      overlap: !!(ar && lr && Math.min(ar.right, lr.right) > Math.max(ar.left, lr.left) + 1),
       accText: acc ? acc.textContent.trim() : ""
     };
   });

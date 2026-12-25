@@ -21,7 +21,7 @@ test("Telegram bots replace AI Coach everywhere visible", () => {
   assert.ok(!html.includes("AI Coach"));
   assert.ok(!html.includes('id="coachInput"'));
   assert.ok(html.includes('src="assets/js/islands.js?v=31"'));
-  assert.ok(home.includes('src="assets/js/site-dock.js?v=206"'));
+  assert.ok(home.includes('src="assets/js/site-dock.js?v=207"'));
   // Coach remains in the page menu; the compact bottom dock intentionally has four destinations.
   assert.ok(practice.includes("https://t.me/nepsis_start_bot")); assert.ok(!practice.includes("AI Coach"));
   assert.match(dock, /key:\s*"stages"[\s\S]{0,180}href:\s*"practice#stageGrid"/);

@@ -91,7 +91,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["BRICK-FAQ-RITUAL RED — phone-down ritual gate.", "./brick-faq-ritual.test.mjs", {}],
     ["WOW-DESIGNER RED — round/no-white/orange gate.", "./wow-designer.test.mjs", {}],
     ["MOBILE-FIRST RED — separate mobile/desktop gate.", "./mobile-first.test.mjs", {}],
-    ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}]
+    ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}],
+    ["NO-BOTTOM-MENU RED — no bottom menu anywhere gate (v207).", "./no-bottom-menu.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
