@@ -95,3 +95,21 @@ html body .more-music :is(strong,small){justify-self:start!important;text-align:
  html body main .bvp-panel{padding:18px!important}
  details.simple207-fold{margin-block:10px!important}
 }
+@media(max-width:899px){
+ html body[class] header .top-in{padding-inline:4px!important;gap:4px!important}
+ html body[class] header .head-right{gap:6px!important;margin-left:auto!important}
+ html body[class] header .nepsis-lang-btn{padding:0 6px!important;font-size:12px!important;gap:4px!important}
+ html body[class] header :is(.acc-btn,.account-btn,#accBtn,#accountBtn,.v11-profile){padding:0 7px!important;font-size:12px!important}
+}
+@media(max-width:899px){
+ html body[class][class] header .nepsis-lang-btn{width:84px!important;max-width:84px!important;padding:0 6px!important;font-size:12px!important}
+ html body[class][class] header :is(#accBtn,#accountBtn){padding:0 7px!important;font-size:12px!important}
+ html body[class][class] header .head-right{flex:none!important;margin-left:auto!important}
+}
+@media(max-width:899px){
+ html body header .top-in{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ html body header .logo{flex-shrink:1!important;min-width:0!important}
+ html body header .head-right{flex-shrink:1!important;margin-left:auto!important}
+ html body header .nepsis-lang-btn{font-size:11px!important;padding-inline:6px!important}
+ html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){font-size:12px!important;padding-inline:8px!important}
+}
