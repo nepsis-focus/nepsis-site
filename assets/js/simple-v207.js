@@ -98,10 +98,17 @@ openHash();window.addEventListener("hashchange",openHash);
    only if another script re-rendered main and dropped folds/hero. */
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
-window.addEventListener("load",()=>setTimeout(()=>{
- const lost=document.querySelector("main")&&!document.querySelector(".simple207-fold,.simple207-hero")&&
-  ["my-nepsis","practice","premium","library","faq","coach","community","how","reset","focus-zone","card","about","research","desktop","break"]
-  .includes((location.pathname.split("/").pop()||"").replace(".html",""));
- if(lost){delete document.body.dataset.simple207;init();}
-},650));
+/* Islands may re-render main after init and drop the folds/hero:
+   watch for that and re-apply immediately, not only after load. */
+const FOLD_PAGES=["my-nepsis","practice","premium","library","faq","coach","community","how","reset","focus-zone","card","about","research","desktop","break"];
+function lost(){return document.querySelector("main")&&!document.querySelector(".simple207-fold,.simple207-hero")&&
+ FOLD_PAGES.includes((location.pathname.split("/").pop()||"").replace(".html",""));}
+let reapplying=false;
+function reapply(){if(reapplying||!lost())return;reapplying=true;
+ delete document.body.dataset.simple207;init();reapplying=false;}
+const mo=new MutationObserver(()=>{if(lost())setTimeout(reapply,30);});
+mo.observe(document.body,{childList:true});
+const mainEl=document.querySelector("main");
+if(mainEl)mo.observe(mainEl,{childList:true,subtree:true});
+window.addEventListener("load",()=>setTimeout(reapply,650));
 })();
