@@ -260,7 +260,7 @@ html body.wp--coach main .wp-head__art,html body.wp--info main .wp-head__art{
 }
 /* Premium mobile height trim (20px over cap) */
 @media (max-width:899px){
-  html body.wp--plus main .wp-head{padding-block:18px!important;margin-bottom:14px!important}
+  html body.wp--plus main .wp-head{padding-block:12px!important;margin-bottom:8px!important}
 }
 /* ---------- 6) Sunset style approved 2026-12-25 (Composio/Inspo preview) ----------
    Αλέξανδρος approved the preview style: warm sunset unified background,
