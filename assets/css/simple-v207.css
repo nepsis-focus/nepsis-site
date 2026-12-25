@@ -24,7 +24,7 @@ details.simple207-fold>summary::after{content:"  +";font-size:1.2em}
 details.simple207-fold[open]>summary::after{content:"  −"}
 /* centred boxes, round, one column on phone */
 @media(max-width:760px){
- main .grid,main .tools-grid,main [class*="grid"]:not(.more-grid){grid-template-columns:1fr!important}
+ main .grid,main .tools-grid,main [class*="grid"]:not(.more-grid):not(.cal-grid):not(.calendar){grid-template-columns:1fr!important}
  main .more-grid{grid-template-columns:1fr 1fr!important}
  main section,main article{max-width:100%!important}
  .calendar{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important;width:100%!important}
@@ -70,4 +70,10 @@ html body .np-menu-toggle::before,html body .np-home-toggle::before,html body he
  content:"";position:absolute;inset:-4px;border-radius:999px}
 
 html body .more-music :is(strong,small){justify-self:start!important;text-align:left!important}
-@media(max-width:899px){html body main .cal-grid.cal-grid,html body main .calendar.calendar{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important}}
+@media(max-width:899px){html body main .cal-grid,html body main .calendar{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important}}
+@media(max-width:899px){
+ html body header .wrap,html body header .top-in{min-width:0!important}
+ html body header :is(.controls,.top-actions,.head-right,.headright){min-width:0!important;flex-shrink:1!important}
+ html body header .nepsis-lang-btn{padding-inline:8px!important}
+ html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){padding-inline:10px!important}
+}

@@ -83,6 +83,16 @@ else if(page==="more"){
   const k=a.getAttribute("href")+"|"+a.textContent.trim();
   if(seen.has(k))a.style.display="none";else seen.add(k);});
 }
+/* A link to a section inside a closed fold opens that fold, so
+   faq#phone-down-ritual etc. land on visible content. */
+function openHash(){
+ if(!location.hash)return;
+ let t=null;try{t=document.querySelector(location.hash)}catch(e){}
+ if(!t)return;
+ let d=t.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details")}
+ t.scrollIntoView({block:"start"});
+}
+openHash();window.addEventListener("hashchange",openHash);
 }
 if(document.readyState==="complete")setTimeout(init,650);
 else window.addEventListener("load",()=>setTimeout(init,650));
