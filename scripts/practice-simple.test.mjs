@@ -52,7 +52,7 @@ async function run(vp, lang){
   check(`${tag} one quiet end row`, st.endLinks.join() === "faq,#newsletter", st.endLinks.join());
   check(`${tag} overflow 0`, st.overflow <= 0, String(st.overflow));
   if (vp.isMobile) check(`${tag} near one screen`, st.height <= 1500, String(st.height));
-  check(`${tag} footer v205`, /v205/.test(st.footer), st.footer.slice(-60));
+  check(`${tag} footer v205`, /v206/.test(st.footer), st.footer.slice(-60));
   // Secondary functions still there behind their quiet taps.
   await page.locator("#practicePlanSummary").click(); await page.waitForTimeout(400);
   check(`${tag} plan wizard opens`, await page.locator("#flowReadyYes").isVisible());

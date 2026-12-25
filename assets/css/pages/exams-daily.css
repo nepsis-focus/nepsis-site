@@ -1,0 +1,130 @@
+/* Daily pair 7 (2026-12-25): Exams only. Desktop first, mobile its own.
+   One first action centred high; hours after the first subject; own topic
+   window; Greek date; Lucide; final button. Same Brandy-night design. */
+
+/* Hero: title, one line, one big round button — centred */
+body.wp--exams .planner-hero{
+  grid-template-columns:1fr;justify-items:center;text-align:center;
+  padding:clamp(48px,7vw,84px) 24px clamp(36px,5vw,56px);
+}
+body.wp--exams .wp-head__copy{display:flex;flex-direction:column;align-items:center;max-width:760px}
+body.wp--exams .planner-hero h1{max-width:16ch}
+body.wp--exams .planner-hero .wp-sub{margin-left:auto;margin-right:auto}
+body.wp--exams .exams-hero-cta{
+  margin-top:26px;min-height:60px;padding:16px 42px;border-radius:999px;
+  background:#FBBA72;color:#8F250C;font-size:1.15rem;font-weight:900;
+  box-shadow:0 18px 44px -18px rgba(251,186,114,.75);
+  transition:transform .14s ease-out,box-shadow .14s ease-out;
+}
+body.wp--exams .exams-hero-cta:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  body.wp--exams .exams-hero-cta:hover{transform:translateY(-2px);box-shadow:0 24px 52px -18px rgba(251,186,114,.85)}
+}
+body.wp--exams .hero-note{
+  margin-top:30px;padding:14px 26px;border-radius:999px;border:1px solid rgba(251,186,114,.4);
+  background:rgba(0,0,0,.28);box-shadow:none;
+  flex-direction:row;align-items:baseline;gap:10px;justify-content:center;flex-wrap:wrap;
+}
+body.wp--exams .hero-note strong{font-size:1.9rem;color:#FBBA72}
+
+/* Plan controls appear only after the first subject */
+body.wp--exams .exam-plan[data-has-subjects="false"] .exam-plan-hours,
+body.wp--exams .exam-plan[data-has-subjects="false"] .exam-plan-priorities,
+body.wp--exams .exam-plan[data-has-subjects="false"] .exam-plan-today,
+body.wp--exams .exam-plan[data-has-subjects="false"] .exam-plan-tabs,
+body.wp--exams .exam-plan[data-has-subjects="false"] .exam-plan-panel{display:none}
+body.wp--exams .plan-first-note{margin:16px 0 4px;font-weight:800;color:#FBBA72}
+body.wp--exams .exam-plan[data-has-subjects="true"] .plan-first-note{display:none}
+body.wp--exams[data-exams-empty="true"] #openSubject{display:none}
+body.wp--exams .exam-plan-panel .btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+/* Own windows (subject + topic): dark, round, clean fields */
+body.wp--exams .modal-card{
+  background:linear-gradient(165deg,#5d1a08,#3d1005);color:#FFF3E2;
+  border:1px solid rgba(251,186,114,.35);border-radius:28px;
+  max-height:calc(100svh - 40px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+}
+body.wp--exams .modal-card label{color:#FBBA72}
+body.wp--exams .modal-card input,body.wp--exams .modal-card textarea{
+  padding:14px 18px;border-radius:18px;border:1px solid rgba(251,186,114,.45);
+  background:rgba(0,0,0,.32);color:#FFF7EA;font-size:16px;line-height:1.45;
+}
+body.wp--exams .modal-card input::placeholder,body.wp--exams .modal-card textarea::placeholder{color:rgba(255,231,205,.72)}
+body.wp--exams .modal-card input:focus,body.wp--exams .modal-card textarea:focus{
+  outline:2px solid #FBBA72;outline-offset:2px;border-color:#FBBA72}
+body.wp--exams .modal-close{
+  width:44px;height:44px;display:grid;place-items:center;border-radius:999px;
+  color:#FBBA72;background:rgba(0,0,0,.3)}
+body.wp--exams .modal-close svg{width:20px;height:20px}
+body.wp--exams .modal-card .btn.primary{
+  margin-top:12px;min-height:56px;border-radius:999px;background:#FBBA72;color:#8F250C;font-weight:900}
+body.wp--exams .field-error{margin:2px 0 0;color:#FFD9A8;font-weight:800}
+
+/* Lucide in small actions + empty states */
+body.wp--exams .mini-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px}
+body.wp--exams .mini-btn svg{width:18px;height:18px;flex:none}
+body.wp--exams .empty-mark svg{width:44px;height:44px}
+body.wp--exams #revisionList .empty-mark{color:#FBBA72}
+
+/* Final next step, centred */
+body.wp--exams .exams-final{
+  text-align:center;padding:clamp(40px,6vw,72px) 20px clamp(56px,7vw,88px);
+  display:flex;flex-direction:column;align-items:center;gap:10px}
+body.wp--exams .exams-final h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05}
+body.wp--exams .exams-final p{opacity:.92}
+body.wp--exams .exams-final-cta{
+  margin-top:16px;min-height:60px;padding:16px 44px;border-radius:999px;
+  display:inline-flex;align-items:center;background:#FBBA72;color:#8F250C;
+  font-size:1.15rem;font-weight:900;box-shadow:0 18px 44px -18px rgba(251,186,114,.75);
+  transition:transform .14s ease-out}
+body.wp--exams .exams-final-cta:active{transform:scale(.97)}
+
+/* Mobile: its own layout — one column, big taps, no zoom */
+@media(max-width:640px){
+  body.wp--exams .planner-hero{padding:36px 18px 30px}
+  body.wp--exams .exams-hero-cta{width:min(340px,100%);justify-content:center}
+  body.wp--exams .hero-note{border-radius:24px;padding:12px 18px}
+  body.wp--exams .exam-plan{padding:22px 18px}
+  body.wp--exams .exam-plan-hours{gap:10px}
+  body.wp--exams #planHours{width:100%}
+  body.wp--exams #planHours .plan-chip{flex:1;min-height:52px}
+  body.wp--exams .exam-plan-tabs button{min-height:52px}
+  body.wp--exams .modal{padding:14px}
+  body.wp--exams .modal-card{padding:26px 22px;border-radius:24px}
+  body.wp--exams .exams-final-cta{width:min(340px,100%);justify-content:center}
+  body.wp--exams .revision-section{padding-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.wp--exams .exams-hero-cta,body.wp--exams .exams-final-cta{transition:none}
+}
+
+/* Beat the shared dark-button rule: the one action is caramel */
+html body.wp--exams[class][class][class] main button.exams-hero-cta,
+html body.wp--exams[class][class][class] main a.exams-final-cta,
+html body.wp--exams[class][class][class] .modal-card button[type="submit"]{
+  background:#FBBA72!important;color:#8F250C!important}
+body.wp--exams .hero-note{border-radius:26px;width:fit-content;max-width:min(520px,100%);text-align:center}
+body.wp--exams .hero-note>span:last-child{text-align:left}
+html body.wp--exams[class][class][class][class][class][class][class][class] main button.exams-hero-cta,
+html body.wp--exams[class][class][class][class][class][class][class][class] main a.exams-final-cta,
+html body.wp--exams[class][class][class][class][class][class][class][class] .modal-card button[type="submit"]{
+  background:#FBBA72!important;color:#8F250C!important}
+body.wp--exams .modal-card textarea{border-radius:22px!important}
+body.wp--exams .modal-card input{border-radius:18px!important}
+html body.wp--exams[class][class][class][class][class][class][class][class] main button.exams-hero-cta,
+html body.wp--exams[class][class][class][class][class][class][class][class] main a.exams-final-cta,
+html body.wp--exams[class][class][class][class][class][class][class][class] .modal-card button[type="submit"]{
+  -webkit-text-fill-color:#8F250C!important}
+
+/* Topic rows: dark like the rest, never cream with invisible letters */
+body.wp--exams .topic-row{background:rgba(0,0,0,.3)!important;color:#FFF3E2!important;border:1px solid rgba(251,186,114,.25)}
+body.wp--exams .topic-row span{color:#FFF3E2!important}
+body.wp--exams .topic-row a{color:#FBBA72!important;min-width:44px;min-height:44px;display:grid;place-items:center}
+body.wp--exams .topic-row input{accent-color:#FBBA72;width:22px;height:22px;flex:none}
+body.wp--exams .progress-track{background:rgba(0,0,0,.35)!important}
+body.wp--exams .progress-track span{background:#FBBA72!important}
+/* Selected hours/priority/tab must look selected */
+html body.wp--exams[class][class][class][class][class][class][class][class] main .plan-chip.is-on{
+  background:#FBBA72!important;color:#8F250C!important;-webkit-text-fill-color:#8F250C!important;border-color:#FBBA72!important}
+html body.wp--exams[class][class][class][class][class][class][class][class] main .exam-plan-tabs button.is-on{
+  background:#CA5310!important;color:#FFF7EA!important;-webkit-text-fill-color:#FFF7EA!important;border-color:#FBBA72!important}
