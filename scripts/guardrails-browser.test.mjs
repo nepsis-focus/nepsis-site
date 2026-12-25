@@ -1324,8 +1324,8 @@ for (const vp of VIEWPORTS) {
              ctaH: cta ? cta.getBoundingClientRect().height : 0,
              ov: document.documentElement.scrollWidth - innerWidth };
   });
-  check(`hero-positioning-title [${vp.name}]`, /Ξεκίνα αυτό που αναβάλλεις/.test(hero.text), hero.text);
-  check(`hero-positioning-sub [${vp.name}]`, /Χρονόμετρο συγκέντρωσης.*πρώτο βήμα/.test(hero.text), hero.text);
+  check(`hero-positioning-title [${vp.name}]`, /Πόση ώρα θες;/.test(hero.text), hero.text);
+  check(`hero-positioning-sub [${vp.name}]`, /Πάτα ώρα\. Ξεκινά αμέσως\./.test(hero.text), hero.text);
   check(`hero-positioning-cta-tappable [${vp.name}]`, hero.ctaH >= 44, `${Math.round(hero.ctaH)}px`);
   check(`hero-positioning-overflow [${vp.name}]`, hero.ov <= 0, `${hero.ov}px`);
   check(`hero-positioning-no-js-errors [${vp.name}]`, page._errors.length === 0, page._errors.join("; "));
