@@ -34,7 +34,7 @@ if(page==="my-nepsis"){
    ["Open what you keep putting off. Just the first page.","Put your phone away. Open only the first thing.","Write the next small step. Just that."];
  let i=+(localStorage.getItem("nepsis-today-step")||0)%steps.length;
  const hero=document.createElement("section");hero.className="simple207-hero";
- hero.innerHTML=`<h1>${T("Σήμερα, ένα βήμα.","Today, one step.")}</h1><p>${T("Μόνο αυτό. Μετά βλέπεις.","Just this. Then you see.")}</p>
+ hero.innerHTML=`<h1>${T("Σήμερα κάνε αυτό","Today, do this")}</h1><p>${T("Μόνο αυτό. Μετά βλέπεις.","Just this. Then you see.")}</p>
  <div class="simple207-step" id="s207step"></div>
  <button class="simple207-btn btn-primary" id="s207start">${T("Ξεκίνα το βήμα","Start the step")}</button>
  <div class="simple207-times" id="s207times"><strong style="width:100%">${T("Πόση ώρα θες;","How long do you want?")}</strong>
