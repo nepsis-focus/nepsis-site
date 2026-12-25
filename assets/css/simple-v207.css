@@ -77,3 +77,10 @@ html body .more-music :is(strong,small){justify-self:start!important;text-align:
  html body header .nepsis-lang-btn{padding-inline:8px!important}
  html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){padding-inline:10px!important}
 }
+@media(max-width:899px){
+ html body header .top-in{padding-inline:8px!important;gap:6px!important}
+ html body header .head-right{gap:4px!important;min-width:0!important}
+ html body header .lang button{padding-inline:7px!important}
+ html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){font-size:13px!important;padding-inline:9px!important}
+ html body header .nepsis-lang-btn{font-size:12px!important;padding-inline:7px!important}
+}
