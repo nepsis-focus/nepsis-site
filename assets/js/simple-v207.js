@@ -94,6 +94,14 @@ function openHash(){
 }
 openHash();window.addEventListener("hashchange",openHash);
 }
-if(document.readyState==="complete")setTimeout(init,650);
-else window.addEventListener("load",()=>setTimeout(init,650));
+/* Simple first screen as soon as DOM is ready; second pass after load
+   only if another script re-rendered main and dropped folds/hero. */
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+else init();
+window.addEventListener("load",()=>setTimeout(()=>{
+ const lost=document.querySelector("main")&&!document.querySelector(".simple207-fold,.simple207-hero")&&
+  ["my-nepsis","practice","premium","library","faq","coach","community","how","reset","focus-zone","card","about","research","desktop","break"]
+  .includes((location.pathname.split("/").pop()||"").replace(".html",""));
+ if(lost){delete document.body.dataset.simple207;init();}
+},650));
 })();
