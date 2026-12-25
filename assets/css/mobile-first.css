@@ -358,3 +358,9 @@ html body main .more-card{text-align:center;align-items:center}
   html body main .wp-head__cta :is(a,button){width:100%;min-height:56px;justify-content:center}
 }
 html body main .more-card>*{justify-self:center;text-align:center}
+
+/* v208 UI review 5: hero what-line + CTA contrast pop */
+html body.home-simple[class][class][class][class] main .hero-what{margin:0 auto 10px!important;text-align:center!important;font-weight:800!important;color:#FBBA72!important;font-size:clamp(15px,2vw,19px)!important}
+html body.home-simple[class][class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary){background:#FBBA72!important;background-image:none!important;color:#3A1406!important;-webkit-text-fill-color:#3A1406!important;box-shadow:0 10px 34px rgba(251,186,114,.5),0 2px 0 rgba(58,20,6,.35)!important}
+html body[class][class][class][class] main :is(.btn-primary,.btn.primary){background:#FBBA72!important;background-image:none!important;color:#3A1406!important;-webkit-text-fill-color:#3A1406!important;box-shadow:0 10px 34px rgba(251,186,114,.45)!important}
+html body.home-simple main #phoneDownBtn{background:#FBBA72!important;background-image:none!important;color:#3A1406!important;-webkit-text-fill-color:#3A1406!important;box-shadow:0 10px 34px rgba(251,186,114,.5),0 2px 0 rgba(58,20,6,.35)!important}

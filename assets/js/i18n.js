@@ -185,7 +185,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "nepsis-lang-select nepsis-lang-btn";
-    btn.setAttribute("aria-label", "Language");
+    btn.setAttribute("aria-label", LABELS[lang] + (lang === "el" ? ", αλλαγή γλώσσας" : ", change language"));
     btn.setAttribute("aria-haspopup", "menu");
     btn.setAttribute("aria-expanded", "false");
     btn.innerHTML = "<span>" + LABELS[lang] + '</span><span class="nepsis-lang-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
@@ -198,7 +198,7 @@
     var sheet = document.createElement("div");
     sheet.className = "nepsis-lang-sheet";
     sheet.setAttribute("role", "menu");
-    sheet.setAttribute("aria-label", "Language");
+    sheet.setAttribute("aria-label", LABELS[lang] + (lang === "el" ? ", αλλαγή γλώσσας" : ", change language"));
     sheet.hidden = true;
     sheet.innerHTML = '<div class="nepsis-lang-list">' + LANGS.map(function (code) {
         return '<button type="button" class="nepsis-lang-option' + (code === lang ? " is-current" : "") +

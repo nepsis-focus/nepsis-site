@@ -177,6 +177,10 @@
     clearIdentity() { return true; },
     track(name,properties={}) {
       if(!EVENTS.has(name)) return false;
+      if(name==="session_completed") {
+        try { localStorage.setItem("nepsis-first-session-done","1"); } catch (_) {}
+        window.dispatchEvent(new CustomEvent("nepsis:first-session-completed"));
+      }
       // Consent gate: denied/undecided means no event at all, not even local.
       if(readConsent()!=="granted") return false;
       const safe={...utmProperties(),...safeProperties(properties)};
@@ -395,7 +399,13 @@
   else if(consent==="granted"){settings.hidden=true;renderLanguage();syncAltTriggers(true);startAnalytics();}
   else if(consent==="denied"){settings.hidden=true;renderLanguage();syncAltTriggers(true);}
   else if ((function(){try{return sessionStorage.getItem("nepsis-consent-dismissed")==="1"}catch(_){return false}})()) { syncAltTriggers(true); }
-  else { syncAltTriggers(false); showPanel(); }
+  else if ((function(){try{return localStorage.getItem("nepsis-first-session-done")==="1"}catch(_){return false}})()) { syncAltTriggers(false); showPanel(); }
+  else { syncAltTriggers(true); }
+  window.addEventListener("nepsis:first-session-completed",()=>{
+    if(readConsent()) return;
+    try { if(sessionStorage.getItem("nepsis-consent-dismissed")==="1") return; } catch (_) {}
+    if(canLoadPostHog()) showPanel();
+  });
   // Drawer/footer may mount after this script — refresh a few times.
   [50, 250, 1000].forEach(function(ms){ window.setTimeout(refreshTriggers, ms); });
 })();
