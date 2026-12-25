@@ -10,6 +10,15 @@ new MutationObserver(()=>document.querySelectorAll(".v11-pill,.study-push-trigge
 const page=(location.pathname.split("/").pop()||"index").replace(".html","")||"index";
 const el=document.documentElement.lang!=="en";
 const T=(a,b)=>el?a:b;
+/* UI order review 25/12: top row same order every page —
+   left menu + house + back, right language then profile/sign-in. */
+document.querySelectorAll("header").forEach(h=>{
+ const langEl=h.querySelector(".lang,.language-switch,.home-nav__lang");
+ const acc=h.querySelector(".acc-btn,.account-btn,#accBtn,#accountBtn");
+ if(langEl&&acc&&langEl.parentElement===acc.parentElement&&
+    (acc.compareDocumentPosition(langEl)&Node.DOCUMENT_POSITION_FOLLOWING))
+   acc.parentElement.insertBefore(langEl,acc);
+});
 function fold(label,nodes){
  if(!nodes.length)return null;
  const d=document.createElement("details");d.className="simple207-fold";
@@ -27,7 +36,7 @@ if(page==="my-nepsis"){
  const hero=document.createElement("section");hero.className="simple207-hero";
  hero.innerHTML=`<h1>${T("Σήμερα, ένα βήμα.","Today, one step.")}</h1><p>${T("Μόνο αυτό. Μετά βλέπεις.","Just this. Then you see.")}</p>
  <div class="simple207-step" id="s207step"></div>
- <button class="simple207-btn" id="s207start">${T("Ξεκίνα το βήμα","Start the step")}</button>
+ <button class="simple207-btn btn-primary" id="s207start">${T("Ξεκίνα το βήμα","Start the step")}</button>
  <div class="simple207-times" id="s207times"><strong style="width:100%">${T("Πόση ώρα θες;","How long do you want?")}</strong>
  ${[5,10,25,45,60].map(m=>`<a href="practice#stage-${m}">${m}′</a>`).join("")}</div>
  <div class="simple207-quiet"><button id="s207change">${T("Άλλαξε βήμα","Change step")}</button>
@@ -54,7 +63,15 @@ if(page==="my-nepsis"){
  groups.forEach(([label,nodes])=>{const d=fold(label,nodes);if(d)main.appendChild(d)});
 }
 else if(page==="practice"){const s=sections();fold(T("Υπόλοιπα","More"),s.slice(2));}
-else if(page==="premium"){const s=sections();fold(T("Όλα τα υπόλοιπα","Everything else"),s.slice(2));}
+else if(page==="premium"){const s=sections();
+ /* Order: title, plans, Books vs Plus visible; everything after folds.
+    Injected stat sections must not push Books into the fold. */
+ const book=s.find(x=>x.classList.contains("book-vs-plus"));
+ const stats=s.find(x=>x.classList.contains("rb-section"));
+ if(book&&stats&&stats.compareDocumentPosition(book)&Node.DOCUMENT_POSITION_FOLLOWING)
+   stats.before(book);
+ const keep=book?s.indexOf(book):1;
+ fold(T("Όλα τα υπόλοιπα","Everything else"),s.filter((x,i)=>i>keep&&x!==book||x===stats));}
 else if(page==="library"){const s=sections();fold(T("Υπόλοιπα","More"),s.slice(2));}
 else if(page==="faq"){document.querySelectorAll("details[open]").forEach(d=>d.removeAttribute("open"));
  const s=sections();fold(T("Περισσότερα","More"),s.slice(1,-1));}
