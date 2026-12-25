@@ -90,3 +90,14 @@ html body .more-music :is(strong,small){justify-self:start!important;text-align:
  html body header .head-right{display:flex!important;align-items:center!important;gap:8px!important}
  html body header .nepsis-lang-btn,html body header :is(.acc-btn,.account-btn,#accBtn,#accountBtn){flex:0 0 auto!important;position:relative!important}
 }
+@media(max-width:899px){
+ html body main .book-vs-plus{padding-block:18px!important;margin-block:14px!important}
+ html body main .bvp-panel{padding:18px!important}
+ details.simple207-fold{margin-block:10px!important}
+}
+@media(max-width:899px){
+ html body[class] header .top-in{padding-inline:4px!important;gap:4px!important}
+ html body[class] header .head-right{gap:6px!important;margin-left:auto!important}
+ html body[class] header .nepsis-lang-btn{padding:0 6px!important;font-size:11px!important;gap:4px!important}
+ html body[class] header :is(.acc-btn,.account-btn,#accBtn,#accountBtn,.v11-profile){padding:0 7px!important;font-size:12px!important}
+}
