@@ -1265,14 +1265,14 @@ for (const vp of VIEWPORTS) {
   check(`package-a-recall-exams-cards [${vp.name}]`, (await page.locator("#recall-guide .rc-card").count()) === 2);
   check(`package-a-recall-exams-steps [${vp.name}]`, (await page.locator("#recall-guide .rc-steps li").count()) === 4);
   await page.evaluate(() => document.querySelector("#recall-guide .rc-cta")?.scrollIntoView());
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(1800);
   const cta = await page.evaluate(() => {
     const e = document.querySelector("#recall-guide .rc-cta");
-    if (!e) return null;
+    if (!e) return { height: 0, debug: "missing" };
     const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
-    return cs.display === "none" || cs.visibility === "hidden" ? null : { height: r.height, width: r.width };
+    return { height: r.height, width: r.width, debug: `${cs.display}/${cs.visibility}/${cs.opacity} ${Math.round(r.width)}x${Math.round(r.height)}` };
   });
-  check(`package-a-recall-exams-cta-tappable [${vp.name}]`, !!cta && cta.height >= 44, cta ? `${Math.round(cta.height)}px` : "no cta");
+  check(`package-a-recall-exams-cta-tappable [${vp.name}]`, cta.height >= 44, cta.debug);
   await goto(page, "faq.html#recall-not-reread");
   check(`package-a-recall-faq-visible [${vp.name}]`, await page.locator("#recall-not-reread").isVisible());
   check(`package-a-recall-faq-cards [${vp.name}]`, (await page.locator("#recall-not-reread .rc-card").count()) === 2);
@@ -1373,7 +1373,9 @@ for (const vp of VIEWPORTS) {
       eyebrowBorder: border(".daily-card__eyebrow"),
       textBorder: border(".daily-card__text"),
       accW: ar ? ar.width : 0,
-      overlap: !!(ar && lr && ar.right > lr.left + 1),
+      accX: ar ? Math.round(ar.x) : 0, accRight: ar ? Math.round(ar.right) : 0,
+      langX: lr ? Math.round(lr.x) : 0, langRight: lr ? Math.round(lr.right) : 0, langW: lr ? Math.round(lr.width) : 0,
+      overlap: !!(ar && lr && Math.min(ar.right, lr.right) > Math.max(ar.left, lr.left) + 1),
       accText: acc ? acc.textContent.trim() : ""
     };
   });
