@@ -253,3 +253,12 @@ html body.wp--coach main .wp-head__copy,html body.wp--info main .wp-head__copy{
   width:min(820px,100%);margin-inline:auto!important}
 html body.wp--coach main .wp-head__art,html body.wp--info main .wp-head__art{
   margin-inline:auto!important}
+@media (min-width:900px){
+  html body.wp--coach main .wp-head,html body.wp--info main .wp-head{position:relative}
+  html body.wp--coach main .wp-head__art,html body.wp--info main .wp-head__art{
+    position:absolute;right:48px;top:50%;transform:translateY(-50%)!important;margin:0!important}
+}
+/* Premium mobile height trim (20px over cap) */
+@media (max-width:899px){
+  html body.wp--plus main .wp-head{padding-block:18px!important;margin-bottom:14px!important}
+}
