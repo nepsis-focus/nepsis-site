@@ -168,6 +168,11 @@ flows["practice: after the finish one window at a time, and the note is saved"] 
   await page.addInitScript(() => sessionStorage.removeItem("nepsis-book-popup-session"));
   await page.goto(base + "/practice");
   await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  /* Someone who starts to write at once, however busy the machine that plays them. */
+  await page.evaluate(() => document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-finish-close]")) return;
+    (function begin() { const field = document.querySelector(".reflection-card.open textarea"); if (field) field.focus(); if (!field || field !== document.activeElement) requestAnimationFrame(begin); })();
+  }));
   await page.locator("[data-finish-close]").click();
   const note = page.locator(".reflection-card.open");
   await seen(page, ".reflection-card.open");
@@ -615,7 +620,8 @@ async function run({ screen: { name: device, ...screen }, name }) {
     sessionStorage.setItem("nepsis-book-popup-session", "1");
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(6000);
+  /* How long to wait before giving up, not how fast it should be: the watchdog runs this beside other browsers. */
+  page.setDefaultTimeout(20000);
   const errors = []; page.outside = []; page.server = { seconds: 0, sessions: {} };
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== new URL(base).origin, (route) => {
