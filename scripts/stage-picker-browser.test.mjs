@@ -6,43 +6,13 @@ process.on("unhandledRejection", e => { console.log(`::error title=scripts/stage
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
-// Home pill (2026-12-15): only a small «Αρχή» pill top-left; tapping it
-// opens the panel with exactly 4 paths (2026-12-17): Αρχή / Εξάσκηση /
-// Εγώ / Περισσότερα. Περισσότερα opens more.html, the collector page.
-async function openHomePanel(page) {
-  // Simple home v191: hamburger .np-menu-toggle opens .np-side; older
-  // pages keep the Αρχή pill panel. Open whichever this page shows.
-  if (await page.locator(".np-side.open").isVisible().catch(() => false)) return;
-  if (await page.locator(".np-menu-toggle").isVisible().catch(() => false)) {
-    await page.locator(".np-menu-toggle").click();
-    await page.locator(".np-side.open").waitFor({ state: "visible", timeout: 10000 });
-    return;
-  }
-  if (!(await page.locator(".nepsis-home-pill").isVisible().catch(() => false))) {
-    const back = page.locator(".nav-home-back");
-    if (await back.isVisible().catch(() => false)) {
-      await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => {}), back.click()]);
-    }
-    if (!(await page.locator(".np-menu-toggle").isVisible().catch(() => false)) &&
-        !(await page.locator(".nepsis-home-pill").isVisible().catch(() => false))) {
-      await page.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-    }
-    return openHomePanel(page);
-  }
-  await page.locator(".nepsis-home-pill").click();
-  await page.locator(".nepsis-home-panel").waitFor({ state: "visible", timeout: 10000 });
+async function openMenu(page) {
+  await page.locator("#menuBtn").click();
+  await page.locator("#siteMenu.open").waitFor({ state: "visible", timeout: 10000 });
 }
-async function closeHomePanel(page) {
+async function closeMenu(page) {
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(400);
-  if (await page.locator(".np-side.open").isVisible().catch(() => false)) {
-    await page.mouse.click(350, 780); await page.waitForTimeout(400);
-  }
-  await page.locator(".nepsis-home-panel").waitFor({ state: "hidden", timeout: 10000 }).catch(() => {});
-}
-async function openSideMenu(page) {
-  // Menu v2: side menu holds all 16 functions; Περισσότερα page is direct.
-  await page.goto(base + "/more.html", { waitUntil: "domcontentloaded" });
+  await page.locator("#siteMenu.open").waitFor({ state: "detached", timeout: 10000 });
 }
 
 try {
@@ -60,12 +30,12 @@ try {
   const consentReject = page.getByRole("button", { name: /reject|απόρριψη/i });
   if (await consentReject.isVisible().catch(() => false)) await consentReject.click();
 
-  await openHomePanel(page);
-  const mainItems = await page.locator(".np-side.open a").count();
-  assert.ok(mainItems >= 16, "menu v2 should contain all 16 functions, got " + mainItems);
-  await closeHomePanel(page);
-  await openSideMenu(page);
-  const studentLink = page.locator('.more-card[href$="exams"]');
+  await openMenu(page);
+  const mainItems = await page.locator("#siteMenu.open a").count();
+  assert.ok(mainItems >= 16, "the menu should contain every function, got " + mainItems);
+  await closeMenu(page);
+  await page.goto(base + "/more.html", { waitUntil: "domcontentloaded" });
+  const studentLink = page.locator('main a[href="exams"]');
   assert.equal(await studentLink.count(), 1, "Exam plan should have a dedicated navigation destination");
   assert.match(await studentLink.getAttribute("href"), /exams$/, "Exam navigation should open the Exam plan page");
   await page.goto(base + "/practice.html", { waitUntil: "domcontentloaded" });
@@ -82,7 +52,7 @@ try {
   await page.waitForFunction(() => document.getElementById("accModal")?.classList.contains("open"));
   assert.equal(await page.locator("#accScrim").evaluate(el => el.classList.contains("open")), true,
     "profile navigation should open the page's full sign-in modal and backdrop");
-  await page.locator("#accModal .wc-red").click();
+  await page.locator("#accClose").click();
   await page.waitForFunction(() => !document.getElementById("accModal")?.classList.contains("open"));
 
   // The user says their free time; a plan of stages/breaks is proposed.
@@ -105,18 +75,17 @@ try {
   await page.goto(base + "/practice.html?custom=1&coachStart=45&customTotal=45&customBlock=45&customBreak=5&customRemaining=45#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("#customStage").isVisible(), false, "builder hides while the chosen timer is shown");
-  await openHomePanel(page);
-  assert.ok(await page.locator('.np-side.open a[href*="practice"]').count() >= 1, "menu keeps the practice path");
-  await closeHomePanel(page);
+  await openMenu(page);
+  assert.ok(await page.locator('#siteMenu.open a[href*="practice"]').count() >= 1, "menu keeps the practice path");
+  await closeMenu(page);
 
-  // «Εγώ» is a primary panel path now (no old drawer menu items).
-  await openHomePanel(page);
+  await openMenu(page);
   await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }),
-    page.locator('.np-side.open a[href$="practice#progress"]').click()]);
-  assert.match(page.url(), /practice(\.html)?#progress$/);
-  await openHomePanel(page);
-  assert.equal(await page.locator('.np-side.open a[href$="practice#progress"]').count(), 1, "menu keeps the progress path");
-  await closeHomePanel(page);
+    page.locator('#siteMenu.open a[href="my-nepsis"]').click()]);
+  assert.match(page.url(), /my-nepsis(\.html)?$/);
+  await openMenu(page);
+  assert.equal(await page.locator('#siteMenu.open a[href="my-nepsis"]').count(), 1, "menu keeps the progress path");
+  await closeMenu(page);
   await page.goto(base + "/practice.html?custom=1&coachStart=45&customTotal=45&customBlock=45&customBreak=5&customRemaining=45#stage-45", { waitUntil: "domcontentloaded" });
   await page.locator("#stage-45").waitFor({ state: "visible", timeout: 15000 });
 
@@ -149,7 +118,7 @@ try {
   assert.ok(running.scrollWidth <= running.viewport + 2, `running timer must not overflow horizontally: ${JSON.stringify(running)}`);
 
   assert.deepEqual(errors.filter(e => !/ViewTransition/.test(e)), [], "practice page should not throw browser JavaScript errors");
-  console.log("One-dial stages and home pill navigation browser checks passed.");
+  console.log("One-dial stages and menu browser checks passed.");
 } finally {
   await browser.close();
 }

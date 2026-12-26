@@ -11,7 +11,7 @@
   const end = document.getElementById("breakEnd");
   if (!home || !menu || !stage) return;
 
-  const EN = document.documentElement.lang === "en";
+  const EN = document.documentElement.lang !== "el";
   const L = (el, en) => (EN ? en : el);
   const DIFF_NAMES = EN ? ["Easy", "Medium", "Hard"] : ["Εύκολο", "Μεσαίο", "Δύσκολο"];
   let difficulty = 0;
@@ -76,9 +76,6 @@
   try { levels = JSON.parse(localStorage.getItem("nepsis-break-levels") || "{}") || {}; } catch (_) { levels = {}; }
   const levelOf = (game) => Math.max(1, Number(levels[game[4]]) || 1);
 
-  // The React islands shell re-renders <main> from serialized markup and
-  // re-runs this script; clear any serialized cards first so re-running
-  // rebuilds exactly ten live, tappable cards instead of duplicating them.
   menu.replaceChildren();
   games.forEach((game, index) => {
     const card = document.createElement("button");
@@ -102,7 +99,16 @@
     menu.append(card);
   });
 
+  /* The phone's own "back" leaves the game, not the page. */
+  function closeGame() {
+    sessionToken += 1;
+    stage.hidden = true;
+    home.hidden = false;
+  }
+  window.addEventListener("popstate", closeGame);
+
   function openGame(game) {
+    if (stage.hidden) history.pushState({ breakGame: true }, "");
     sessionToken += 1;
     currentGame = game;
     home.hidden = true;
@@ -115,9 +121,8 @@
   }
 
   document.getElementById("breakBack").addEventListener("click", () => {
-    sessionToken += 1;
-    stage.hidden = true;
-    home.hidden = false;
+    if (history.state && history.state.breakGame) history.back();
+    else closeGame();
   });
 
   function finish(text) {

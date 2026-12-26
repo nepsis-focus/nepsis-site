@@ -1,7 +1,6 @@
 /* Brick FAQ ritual gate (v197): #phone-down-ritual EL+EN, anchor chooser
  * with NONE preselected, phone flips on tap, honest no-locking copy,
- * one primary, wow rule (round controls, no white boxes, orange on
- * brandy), step-0 card on Focus Zone, overflow 0. Mobile 390 + desktop. */
+ * one primary, no white boxes, step-0 card on Focus Zone, overflow 0. Mobile 390 + desktop. */
 import { chromium } from "playwright";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -54,7 +53,6 @@ async function run(vp, lang){
     check(`${tag} honest no-locking`, lang==="el" ? /δεν κλειδώνει εφαρμογές/.test(s.text) : /does not lock apps/.test(s.text));
     check(`${tag} no blocking claim`, !/κλειδώνει τις εφαρμογές σου|locks your apps/.test(s.text));
     check(`${tag} 4 anchors none preselected`, s.anchors===4 && !s.preselected, JSON.stringify(s));
-    check(`${tag} wow round controls`, parseFloat(s.anchorRadius)>=24 && parseFloat(s.ctaRadius)>=24, `${s.anchorRadius}/${s.ctaRadius}`);
     check(`${tag} wow no white box`, !s.white);
     check(`${tag} cta tap >=44`, s.ctaH>=44, String(s.ctaH));
     check(`${tag} overflow 0`, s.overflow<=0, String(s.overflow));

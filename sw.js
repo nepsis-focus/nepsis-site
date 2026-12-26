@@ -1,7 +1,7 @@
-/* Nepsis v209: UI review 5, zoom open */
+/* Nepsis v210: one design for every page */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v209';
+const CACHE_VERSION = 'nepsis-v210';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -9,125 +9,33 @@ const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 const ROOT = new URL('./', self.location);
 const asset = (path) => new URL(path, ROOT).href;
 
-// Core static assets to cache (adjust paths as needed)
-const CORE_ASSETS = [
-  asset('./'),
-  asset('index.html'),
-  asset('practice.html'),
-  asset('contact.html'),
-  asset('focus-rooms.html'),
-  asset('community.html'),
-  asset('community-rules.html'),
-  asset('research.html'),
-  asset('exams.html'),
-  asset('assets/js/package-a.js'),
-  asset('assets/js/brick-ritual.js'),
-  asset('assets/css/mobile-first.css','assets/css/simple-v207.css','assets/js/simple-v207.js'),
-  asset('assets/css/pages/faq-contact-daily.css'),
-  asset('students.html'),
-  asset('card.html'),
-  asset('premium-success.html'),
-  asset('404.html'),
-  asset('tips/index.html'),
-  asset('about/index.html'),
-  asset('coach/index.html'),
-  asset('community/index.html'),
-  asset('desktop/index.html'),
-  asset('diary/index.html'),
-  asset('exams/index.html'),
-  asset('faq/index.html'),
-  asset('focus-rooms/index.html'),
-  asset('how/index.html'),
-  asset('library/index.html'),
-  asset('my-nepsis/index.html'),
-  asset('practice/index.html'),
-  asset('premium/index.html'),
-  asset('privacy/index.html'),
-  asset('research/index.html'),
-  asset('reset/index.html'),
-  asset('break/index.html'),
-  asset('terms/index.html'),
-  asset('coach.html'),
-  asset('diary.html'),
-  asset('my-nepsis.html'),
-  asset('about.html'),
-  asset('how.html'),
-  asset('faq.html'),
-  asset('library.html'),
-  asset('premium.html'),
-  asset('desktop.html'),
-  asset('privacy.html'),
-  asset('terms.html'),
-  asset('reset.html'),
-  asset('break.html'),
-  asset('more.html'),
-  asset('assets/js/daily-card.js'),
-  asset('assets/css/pages/break.css'),
-  asset('assets/js/pages/break.js'),
-  asset('manifest.json'),
-  asset('icons/icon-192.png'),
-  asset('assets/js/offline-sync-queue.js'),
-  asset('assets/js/site-dock.js'),
-  asset('assets/js/v11.js'),
-  asset('assets/css/v11.css'),
-  asset('assets/css/design-skills-preview.css'),
-  asset('assets/js/pwa-install.js'),
-  asset('assets/js/aria-lang.js'),
-  asset('assets/js/site-preferences.js'),
-  asset('assets/js/i18n.js'),
-  asset('assets/css/i18n.css'),
-  asset('assets/i18n/el-en.json'),
-  asset('assets/i18n/es.json'),
-  asset('assets/i18n/it.json'),
-  asset('assets/i18n/fr.json'),
-  asset('assets/i18n/de.json'),
-  asset('assets/i18n/pt.json'),
-  // Ambient soundscapes and the homepage completion chime are generated with Web Audio;
-  // cache their code so these local sounds remain available without a network connection.
-  asset('assets/js/ambient-sounds.js'),
-  asset('assets/js/islands.js'),
-  asset('assets/css/islands.css'),
-  asset('assets/css/polish.css'),
-  asset('assets/css/professional.css'),
-  asset('assets/css/calm-sage.css'),
-  asset('assets/js/site-config.js'),
-  asset('assets/js/coach-config.js'),
-  asset('assets/js/google-oauth.js'),
-  asset('assets/js/coach-core.js'),
-  asset('assets/js/pages/custom-stage.js'),
-  asset('assets/js/pages/custom-reset.js'),
-  asset('assets/js/pages/coach-timer-bridge.js'),
-  asset('assets/css/tokens.css'),
-  asset('assets/css/theme.css'),
-  asset('assets/css/newsletter-form.css'),
-  asset('assets/js/newsletter-form.js'),
-  asset('assets/css/components.css'),
-  asset('assets/css/site-dock.css'),
-  asset('assets/css/pages/index.css'),
-  asset('assets/css/pages/home-warm.css'),
-  asset('assets/css/pwa-install.css'),
-  asset('assets/css/pages/practice.css'),
-  asset('assets/css/pages/library.css'),
-  asset('assets/css/warm-pages.css'),
-  asset('assets/js/warm-pages.js'),
-  asset('assets/js/pages/library-1.js'),
-  asset('assets/js/pages/diary-1.js'),
-  asset('assets/js/pages/practice-1.js'),
-  asset('assets/js/voice-intention.js'),
-  asset('assets/css/voice-intention.css'),
-  asset('assets/js/pages/study-support.js'),
-  asset('assets/css/pages/study-support.css'),
-  asset('assets/js/pages/my-nepsis-1.js'),
-  asset('assets/js/course-focus.js'),
-  asset('assets/css/student-portal.css'),
-  asset('icons/icon-512.png'),
-  asset('icons/icon-512-maskable.png'),
-  asset('assets/brand/nepsis-mark.svg'),
-  asset('assets/brand/nepsis-og.png'),
-  asset('desktop/ui/fonts/nunito.woff2'),
-  asset('desktop/ui/fonts/literata-greek-italic.woff2'),
-  asset('desktop/ui/fonts/literata-latin-italic.woff2')
+const FONTS = [
+  'manrope-greek', 'manrope-latin', 'sofia-condensed-greek', 'sofia-condensed-latin'
 ];
+const JS = [
+  'analytics', 'book-popup', 'coach-config', 'coach-core', 'course-focus', 'daily-card', 'dialogs',
+  'google-oauth', 'i18n', 'microinteractions', 'newsletter-form', 'offline-sync-queue', 'pages/break',
+  'pages/coach-timer-bridge', 'pages/custom-reset', 'pages/custom-stage', 'pages/dial', 'pages/diary-1',
+  'pages/exam-plan', 'pages/exams-1', 'pages/focus-zone', 'pages/focus-zone-core', 'pages/home',
+  'pages/library-1', 'pages/my-nepsis-1', 'pages/practice-1', 'pages/reflection', 'pages/reset-1',
+  'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'things', 'voice-intention'
+];
+const THINGS = [
+  'abacus', 'blocks', 'books', 'bowl', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'lens', 'mugs',
+  'notebook', 'pad', 'paper', 'phone', 'plank', 'plaster', 'premium'
+];
+// What the installed app needs to open without a connection: the pages people use offline and what
+// they are made of. Everything else is kept the first time it is opened.
+const CORE_ASSETS = [
+  './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'my-nepsis', 'diary', 'tips/', 'more', '404',
+  'manifest.json', 'icons/icon-192.png', 'assets/brand/nepsis-mark.svg',
+  'assets/css/nepsis.css',
+  ...['home', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
+  ...FONTS.map((name) => `assets/fonts/${name}.woff2`),
+  ...JS.map((name) => `assets/js/${name}.js`),
+  ...THINGS.map((name) => `assets/things/${name}.webp`),
+  ...['el-en', 'es', 'it', 'fr', 'de', 'pt'].map((name) => `assets/i18n/${name}.json`)
+].map(asset);
 
 // Install: cache core assets, then skip waiting so new SW activates quickly
 self.addEventListener('install', (event) => {
@@ -170,24 +78,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Google Fonts are cross-origin, so cache them explicitly when first fetched
-  // online; subsequent offline visits can reuse the CSS and font responses.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(
-      caches.open(CACHE_NAME).then(async (cache) => {
-        try {
-          const response = await fetch(request);
-          if (response && response.ok) await cache.put(request, response.clone());
-          return response;
-        } catch (_) {
-          const cached = await cache.match(request);
-          return cached || new Response('', { status: 503, statusText: 'Font unavailable offline' });
-        }
-      })
-    );
-    return;
-  }
-
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
@@ -198,7 +88,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match(asset('./'))))
+        .catch(() => caches.match(request, { ignoreSearch: true }).then((cached) => cached || caches.match(asset('./'))))
     );
     return;
   }
@@ -214,7 +104,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => caches.match(request, { ignoreSearch: true }))
     );
     return;
   }

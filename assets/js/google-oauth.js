@@ -21,7 +21,7 @@
   var openerRecheckBound = false;
   var initialCallback = readAuthCallback(global.location && global.location.href);
 
-  function langKey(lang) { return lang === "en" ? "en" : "el"; }
+  function langKey(lang) { return lang === "el" ? "el" : "en"; }
   function idleLabel(lang) { return IDLE_LABEL[langKey(lang)]; }
   function loadingLabel(lang) { return LOADING_LABEL[langKey(lang)]; }
 
@@ -91,20 +91,6 @@
     });
   }
 
-  function injectAuthStyles() {
-    if (document.getElementById("nepsis-auth-feedback-styles")) return;
-    var style = document.createElement("style");
-    style.id = "nepsis-auth-feedback-styles";
-    style.textContent = [
-      ".nepsis-auth-state{display:inline-flex;align-items:center;gap:6px;max-width:210px;padding:7px 10px;border:1px solid rgba(143,37,12,.28);border-radius:999px;background:rgba(251,186,114,.22);color:#8F250C;font:800 .76rem/1.2 Nunito,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".nepsis-auth-state[hidden]{display:none!important}",
-      ".nepsis-auth-state-mark{display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#CA5310;color:#fff;font-size:.68rem}",
-      "@media(max-width:520px){.nepsis-auth-state{max-width:112px;padding:6px 7px;font-size:.68rem;gap:4px}.nepsis-auth-state-mark{width:15px;height:15px;flex-basis:15px}}",
-      "@media(prefers-reduced-motion:reduce){#nepsis-auth-notice{transition:none!important}}"
-    ].join("");
-    document.head.appendChild(style);
-  }
-
   function authButton() {
     return document.getElementById("accountBtn") || document.getElementById("accBtn");
   }
@@ -121,10 +107,9 @@
     var button = authButton();
     if (!button || !session || !session.user) return;
     activeSession = session;
-    injectAuthStyles();
     var english = langKey(lang || document.documentElement.lang) === "en";
     var email = session.user.email || (english ? "Your account" : "Ο λογαριασμός σου");
-    var label = english ? "My account" : "Ο λογαριασμός μου";
+    var label = english ? "Profile" : "Προφίλ";
     var host = button.closest(".headright, .head-right") || button.parentElement;
     if (!host) return;
 
@@ -176,25 +161,21 @@
 
   function showAuthNotice(text) {
     if (!text || !document.body) return;
-    injectAuthStyles();
     var toast = document.getElementById("nepsis-auth-notice");
     if (!toast) {
       toast = document.createElement("div");
       toast.id = "nepsis-auth-notice";
       toast.setAttribute("role", "status");
       toast.setAttribute("aria-live", "polite");
-      toast.style.cssText = "position:fixed;z-index:99999;left:50%;bottom:22px;transform:translate(-50%,12px);max-width:calc(100vw - 32px);padding:13px 18px;border:1px solid rgba(185,85,42,.28);border-radius:16px;background:var(--card,#fffaf4);color:var(--fg,#3a2418);box-shadow:0 18px 42px -24px rgba(58,36,24,.5);font:700 .94rem/1.45 Nunito,system-ui,sans-serif;opacity:0;transition:opacity .25s ease,transform .25s ease";
       document.body.appendChild(toast);
     }
     toast.textContent = text;
     global.requestAnimationFrame(function () {
-      toast.style.opacity = "1";
-      toast.style.transform = "translate(-50%,0)";
+      toast.classList.add("is-visible");
     });
     global.clearTimeout(toast.__nepsisTimer);
     toast.__nepsisTimer = global.setTimeout(function () {
-      toast.style.opacity = "0";
-      toast.style.transform = "translate(-50%,12px)";
+      toast.classList.remove("is-visible");
     }, 5200);
   }
 
@@ -220,7 +201,15 @@
     resetBusyButtons();
   }
 
+  function accountDialogOpen() {
+    return ["accountModal", "accModal"].some(function (id) {
+      var modal = document.getElementById(id);
+      return !!(modal && modal.classList && modal.classList.contains("open"));
+    });
+  }
+
   function closeAccountDialogs() {
+    var wasOpen = accountDialogOpen();
     ["accountModal", "accModal"].forEach(function (id) {
       var modal = document.getElementById(id);
       if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); }
@@ -229,7 +218,7 @@
     if (scrim) { scrim.classList.remove("open"); scrim.setAttribute("aria-hidden", "true"); }
     if (document.body) document.body.classList.remove("auth-modal-open");
     var opener = document.getElementById("accBtn") || document.getElementById("accountBtn");
-    if (opener && typeof opener.focus === "function") opener.focus();
+    if (wasOpen && opener && typeof opener.focus === "function") opener.focus();
   }
 
   function readAuthCallback(href) {
@@ -412,7 +401,12 @@
       if (session && session.user && (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED")) {
         updateSignedInIndicator(session, document.documentElement.lang);
         if (event === "SIGNED_IN") {
-          announceOnce(session, document.documentElement.lang);
+          /* Supabase also sends SIGNED_IN for a session it finds stored, on
+             every page and on every return to the tab. Only a sign-in the
+             person just made is announced. */
+          if (pendingOnArrival || (callback && callback.present) || readOAuthPending() || accountDialogOpen()) {
+            announceOnce(session, document.documentElement.lang);
+          }
           clearOAuthPending();
           resetBusyButtons();
           if ((callback && callback.present) || pendingOnArrival) {

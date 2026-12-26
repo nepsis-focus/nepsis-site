@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
   const customMode = params.get("custom") === "1";
-  const el = (elText, enText) => document.documentElement.lang === "en" ? enText : elText;
+  const el = (elText, enText) => document.documentElement.lang !== "el" ? enText : elText;
   function initBuilder() {
     if (customMode && $("customStage")) $("customStage").hidden = true;
     const minutes = $("customMinutes"), patternButtons = Array.from(document.querySelectorAll("[data-custom-pattern]"));
@@ -19,7 +19,7 @@
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
     function fmt(mins) {
       const h = Math.floor(mins / 60), m = mins % 60;
-      if (!h) return el(mins + " λεπτά", mins + " minutes");
+      if (!h) return el(mins + (mins === 1 ? " λεπτό" : " λεπτά"), mins + (mins === 1 ? " minute" : " minutes"));
       if (!m) return el(h + (h === 1 ? " ώρα" : " ώρες"), h + (h === 1 ? " hour" : " hours"));
       return el(h + "ω " + m + "′", h + "h " + m + "m");
     }
@@ -60,15 +60,20 @@
         "\u2713 " + fmt(plan.freeMinutes) + " are yours. We split them for you.");
       const summary = $("flowPlanSummary");
       if (summary) summary.textContent = el(
-        "Θα διαβάσεις " + fmt(plan.focusMinutes) + " · θα ξεκουραστείς " + fmt(plan.breakMinutes) +
+        "Θα διαβάσεις " + fmt(plan.focusMinutes) + (plan.breakMinutes ? " · θα ξεκουραστείς " + fmt(plan.breakMinutes) : "") +
         " · Σύνολο " + fmt(plan.elapsedMinutes) +
-        (plan.leftoverMinutes ? " · Μένουν " + fmt(plan.leftoverMinutes) + " δικά σου" : ""),
-        "You’ll study " + fmt(plan.focusMinutes) + " · rest " + fmt(plan.breakMinutes) +
+        (plan.leftoverMinutes ? " · Περισσεύουν " + fmt(plan.leftoverMinutes) : ""),
+        "You’ll study " + fmt(plan.focusMinutes) + (plan.breakMinutes ? " · rest " + fmt(plan.breakMinutes) : "") +
         " · Total " + fmt(plan.elapsedMinutes) +
         (plan.leftoverMinutes ? " · " + fmt(plan.leftoverMinutes) + " stays yours" : ""));
-      preview.textContent = plan.blocks.map((item) =>
+      const last = plan.blocks[plan.blocks.length - 1].focusMinutes, times = plan.blocks.length - (last === block ? 0 : 1);
+      if (times > 4) {
+        // Many small blocks: said once, not thirty times.
+        preview.textContent = el(times + " φορές " + block + "′ διάβασμα, με " + rest + "′ διάλειμμα ανάμεσα" + (last === block ? "" : ", και " + last + "′ στο τέλος"),
+          times + " times " + block + " min study, with " + rest + " min breaks between" + (last === block ? "" : ", and " + last + " min at the end"));
+      } else preview.textContent = plan.blocks.map((item) =>
         el(item.focusMinutes + "′ διάβασμα", item.focusMinutes + " min study") +
-        (item.breakAfterMinutes ? " → " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")
+        (item.breakAfterMinutes ? " " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")
       ).join(" · ");
     }
     function setFree(free) {
@@ -77,7 +82,7 @@
       minutes.dispatchEvent(new Event("input", { bubbles: true }));
       render();
     }
-    // The dial (islands) writes the hidden field: in the flow it sets the
+    // The dial (dial.js) writes the hidden field: in the flow it sets the
     // free time on screen 2. Move it into its slot when it appears.
     minutes.addEventListener("input", render);
     const dialSlot = $("flowDialSlot");
@@ -186,10 +191,11 @@
       if ([remainingFocus,totalFocus,blockFocus,breakMinutes].every(Number.isInteger)) showBreak(remainingFocus,totalFocus,blockFocus,breakMinutes,breakUntil);
       return;
     }
-    const current = Number(params.get("coachStart"));
     const total = Number(params.get("customTotal"));
     const remaining = Number(params.get("customRemaining"));
     const block = Number(params.get("customBlock"));
+    // After a reload the start command is gone from the address: the block is still the plan's block.
+    const current = Number(params.get("coachStart")) || Math.min(block, remaining);
     const rest = Number(params.get("customBreak"));
     if (![current, total, remaining, block, rest].every(Number.isInteger) || current < 5 || total < 5 || total > 720 || remaining < 0 || remaining > total || !core.isValidPattern(block, rest)) return;
     let handled = false;
@@ -209,23 +215,29 @@
       panel.className = "custom-session-overlay";
       panel.setAttribute("role", "dialog");
       panel.setAttribute("aria-modal", "true");
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !panel.hidden) panel.querySelector("[data-session-close]").click();
+      });
       panel.setAttribute("aria-live", "polite");
       document.body.appendChild(panel);
     }
     panel.innerHTML = "";
     const card = document.createElement("div"); card.className = "custom-session-card";
-    const kicker = document.createElement("span"); kicker.className = "eyebrow"; kicker.textContent = "NEPSIS · " + el("ΤΟ ΔΙΚΟ ΜΟΥ", "MY SESSION");
+    const kicker = document.createElement("span"); kicker.className = "eyebrow"; kicker.textContent = el("Το δικό μου πλάνο", "My plan");
     const heading = document.createElement("h2"); heading.textContent = title;
     const text = document.createElement("p"); text.textContent = copy;
     card.append(kicker, heading, text);
     if (countdownSeconds !== null) {
       const count = document.createElement("strong"); count.className = "custom-break-count"; count.textContent = formatTime(countdownSeconds); card.appendChild(count);
+      // From the clock, not from the ticks: a phone with its screen off, or another tab, slows the ticks down.
+      const endsAt = Date.now() + countdownSeconds * 1000;
       const tick = window.setInterval(() => {
-        countdownSeconds -= 1; count.textContent = formatTime(Math.max(0, countdownSeconds));
+        countdownSeconds = Math.ceil((endsAt - Date.now()) / 1000); count.textContent = formatTime(Math.max(0, countdownSeconds));
         if (countdownSeconds <= 0) {
           // Break over: chime/vibrate and WAIT. The next block starts only
           // from the user's tap (Alexandros 2026-12-22: it restarted alone).
           window.clearInterval(tick);
+          panel.hidden = false;
           try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
           try {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -271,8 +283,20 @@
     if (countdownSeconds !== null) {
       const link = document.createElement("a"); link.className = "btn btn-ghost"; link.href = actionHref; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = actionText; card.appendChild(link);
     }
+    // Under this window wait the next step, the diary and the note of the session: there is always a way to them.
+    // A running break goes on, and the window comes back when it ends.
+    const close = document.createElement("button"); close.type = "button"; close.className = "btn btn-quiet"; close.dataset.sessionClose = "";
+    close.textContent = el("Κλείσε", "Close");
+    close.addEventListener("click", () => {
+      panel.hidden = true;
+      if (extra) { try { history.replaceState({}, "", "practice"); } catch (e) {} }
+      const after = document.querySelector(".stage.is-selected [data-after], .stage.is-done [data-after]");
+      if (after && after.firstChild) after.scrollIntoView({ block: "start" });
+    });
+    card.appendChild(close);
     panel.appendChild(card);
     panel.hidden = false;
+    (card.querySelector(".btn-primary") || close).focus({ preventScroll: true });
   }
   function formatTime(seconds) { seconds = Math.max(0, Math.floor(seconds)); const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), ss = seconds % 60; return h > 0 ? h + ":" + String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0") : String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0"); }
   function showBreak(remaining, total, block, rest, savedUntil) {

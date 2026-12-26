@@ -11,7 +11,7 @@
   function buildCard() {
     card = document.createElement("aside");
     card.className = "reflection-card";
-    card.innerHTML = '<button class="reflection-close" type="button" aria-label="Close">✕</button><span class="eyebrow">NEPSIS REFLECTION</span><h2 data-el="Πώς ήταν η συγκέντρωσή σου;" data-en="How did your focus feel?">Πώς ήταν η συγκέντρωσή σου;</h2><p data-el="Μία πρόταση αρκεί. Το κείμενο μένει μόνο στη συσκευή σου." data-en="One sentence is enough. This text stays only on your device.">Μία πρόταση αρκεί. Το κείμενο μένει μόνο στη συσκευή σου.</p><p class="reflection-five-note" hidden></p><textarea aria-label="Reflection" placeholder="Τι παρατήρησες;"></textarea><div class="reflection-actions"><button class="btn btn-ghost" type="button" data-dismiss>Όχι τώρα</button><button class="btn btn-primary" type="button" data-save>Αποθήκευση τοπικά</button></div>';
+    card.innerHTML = '<button class="reflection-close" type="button" aria-label="Κλείσιμο" data-aria-el="Κλείσιμο" data-aria-en="Close">✕</button><h2 data-el="Πώς ήταν η συγκέντρωσή σου;" data-en="How did your focus feel?">Πώς ήταν η συγκέντρωσή σου;</h2><p data-el="Μία πρόταση αρκεί. Το κείμενο μένει μόνο στη συσκευή σου." data-en="One sentence is enough. This text stays only on your device.">Μία πρόταση αρκεί. Το κείμενο μένει μόνο στη συσκευή σου.</p><p class="reflection-five-note" hidden></p><textarea aria-label="Τι παρατήρησες;" data-aria-el="Τι παρατήρησες;" data-aria-en="What did you notice?" placeholder="Τι παρατήρησες;" data-placeholder-el="Τι παρατήρησες;" data-placeholder-en="What did you notice?"></textarea><div class="reflection-actions"><button class="btn btn-ghost" type="button" data-dismiss>Όχι τώρα</button><button class="btn btn-primary" type="button" data-save>Αποθήκευση τοπικά</button></div>';
     document.body.appendChild(card);
     textarea = card.querySelector("textarea");
     card.querySelector(".reflection-close").onclick = close;
@@ -35,7 +35,7 @@
       card.dataset.courseId = "";
       return;
     }
-    var en = document.documentElement.lang === "en";
+    var en = document.documentElement.lang !== "el";
     if (!block) {
       block = document.createElement("div");
       block.className = "reflection-course";
@@ -74,35 +74,23 @@
     }
   }
 
-  function fitCard() {
-    if (!card || !card.classList.contains("open")) return;
-    var viewport = window.visualViewport;
-    if (!viewport) {
-      card.style.bottom = "";
-      card.style.maxHeight = "";
-      return;
-    }
-    var gap = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
-    card.style.bottom = Math.max(12, gap + 8) + "px";
-    card.style.maxHeight = Math.max(180, viewport.height - 24) + "px";
-  }
-
   function open(minutes) {
     if (!card) buildCard();
     currentMinutes = Number(minutes) || 0;
     var fiveNote = card.querySelector(".reflection-five-note");
     fiveNote.hidden = currentMinutes !== 5;
     if (currentMinutes === 5) {
-      fiveNote.textContent = document.documentElement.lang === "en"
+      fiveNote.textContent = document.documentElement.lang !== "el"
         ? "You can continue or stop here. Both count."
         : "Μπορείς να συνεχίσεις ή να σταματήσεις εδώ. Και τα δύο μετράνε.";
     }
     syncCourseField(courseId());
+    textarea.value = "";
+    // In the page, right after the finished timer: it covers nothing and asks for no keyboard.
+    var done = document.querySelector(".stage.is-complete [data-after]");
+    if (!done) return;
+    done.before(card);
     card.classList.add("open");
-    fitCard();
-    var courseInput = card.querySelector("#reflectionCourseNote");
-    if (courseInput) courseInput.focus();
-    else textarea.focus();
   }
 
   function close() {
@@ -110,16 +98,10 @@
     if (!card) return;
     card.classList.remove("open");
     card.dataset.courseId = "";
-    card.style.bottom = "";
-    card.style.maxHeight = "";
-  }
-
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", fitCard);
-    window.visualViewport.addEventListener("scroll", fitCard);
   }
 
   window.addEventListener("nepsis:session-completed", function (event) {
-    open(event.detail && event.detail.minutes || 0);
+    // The timer script marks the stage as finished right after this event.
+    setTimeout(open, 0, event.detail && event.detail.minutes || 0);
   });
 })();

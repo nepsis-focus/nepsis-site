@@ -1,119 +1,84 @@
-/* Tap regression (2026-12-15): buttons must work with the production
- * consent panel present, on mobile AND desktop. Guardrails set consent
- * to "denied", so the panel was never tap-tested; Αλέξανδρος reported
- * dead buttons on live (production hosts) while preview worked.
- * Also: pill links must navigate even if the press animation throws,
- * and a stuck pillNavigating flag must never swallow later taps. */
+/* The analytics question, exactly as nepsis.dev shows it: the pages of this repository are served under the
+   live address, so the panel appears by the real rules. It was once never tested, and people met dead buttons. */
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { extname, join } from "node:path";
 import { chromium } from "playwright";
-import { readFileSync } from "node:fs";
 
-const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
-const failures = [];
-function check(name, ok, detail = "") {
-  if (!ok) failures.push(`${name}${detail ? " — " + detail : ""}`);
-  return ok;
-}
+const repo = new URL("..", import.meta.url).pathname, base = "https://nepsis.dev";
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".png": "image/png" };
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+const screens = [{ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { viewport: { width: 1440, height: 900 } }];
 
-// Static locks: forced SW/cache refresh + fail-safe pill navigation.
-const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-check("sw cache bumped to v105", /nepsis-v\d+/.test(sw));
-const v11 = readFileSync(new URL("../assets/js/v11.js", import.meta.url), "utf8");
-check("pill navigation scheduled before animation", /setTimeout\(go/.test(v11) && v11.indexOf("setTimeout(go") < v11.indexOf("pressPillItem(a);", v11.indexOf("setTimeout(go") - 400));
-
-const browser = await chromium.launch({
-  headless: true,
-  executablePath: process.env.CHROME_PATH || undefined,
-  args: ["--no-sandbox"]
-});
-
-for (const vp of [
-  { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
-  { name: "desktop", width: 1440, height: 900, isMobile: false, hasTouch: false }
-]) {
-  const ctx = await browser.newContext({
-    viewport: { width: vp.width, height: vp.height },
-    isMobile: vp.isMobile, hasTouch: vp.hasTouch
-  });
-  // Production conditions: consent panel shows (no stored consent),
-  // host treated as production so analytics.js builds the panel.
-  await ctx.addInitScript(() => {
-    try {
-      localStorage.setItem("nepsis-lang", "el");
-      localStorage.removeItem("nepsis-analytics-consent-v1");
-    } catch (e) {}
-    window.NepsisSite = Object.assign(window.NepsisSite || {}, {
-      isProductionHost: () => true
+await Promise.all(screens.map(async (screen) => {
+  const open = async (stored = {}) => {
+    const context = await browser.newContext({ ...screen, serviceWorkers: "block" });
+    const outside = [];
+    await context.addInitScript((s) => { if (window === top && !sessionStorage.getItem("ready")) { sessionStorage.setItem("ready", "1"); localStorage.setItem("nepsis-lang", "el"); for (const k in s) localStorage.setItem(k, s[k]); } }, stored);
+    await context.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (/functions\/v1\/focus-timer/.test(url.pathname)) return route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }, json: { ok: true, active: true, remaining_seconds: 1500 } });
+      if (url.origin !== base) { outside.push(url.href); return route.abort(); }
+      let path = decodeURIComponent(url.pathname); if (path.endsWith("/")) path += "index.html";
+      let file = join(repo, path); if (!extname(file)) file += ".html";
+      return existsSync(file) && statSync(file).isFile() ? route.fulfill({ status: 200, contentType: types[extname(file)] || "application/octet-stream", body: readFileSync(file) }) : route.fulfill({ status: 404, body: "" });
     });
-  });
-  const page = await ctx.newPage();
-  await page.route("**/*", route => {
-    const u = route.request().url();
-    if (u.startsWith(base) || u.startsWith("data:") || u.startsWith("blob:")) {
-      if (u.includes("/sw.js")) return route.abort();
-      return route.continue();
-    }
-    return route.abort();
-  });
-  const tap = async (selector) => {
-    const el = page.locator(selector).first();
-    await el.scrollIntoViewIfNeeded().catch(() => {});
-    if (vp.hasTouch) await el.tap({ timeout: 5000 });
-    else await el.click({ timeout: 5000 });
+    const page = await context.newPage(); page.setDefaultTimeout(8000);
+    page.outside = outside; page.errors = []; page.on("pageerror", (e) => page.errors.push(e.message));
+    return page;
   };
+  const panel = ".nepsis-consent-panel", link = "footer [data-nepsis-analytics-settings]";
+  const choice = (page) => page.evaluate(() => localStorage.getItem("nepsis-analytics-consent-v1"));
+  const posthog = (page) => page.outside.some((u) => /posthog/.test(u));
 
-  await page.goto(`${base}/practice.html?custom=1&coachStart=5&customTotal=5&customBlock=25&customBreak=5&customRemaining=5#stage-5`, { waitUntil: "domcontentloaded" });
+  // A first visit is never interrupted, and nothing is sent.
+  let page = await open();
+  await page.goto(base + "/practice"); await page.waitForTimeout(1300);
+  assert.ok(await page.locator(panel).isHidden(), "no question on a first visit");
+  assert.ok(await page.locator(link).isVisible(), "the choice can be opened from the footer");
+  assert.ok(!posthog(page), "nothing goes to PostHog before a yes");
+
+  // After the first finished session the question is there; the timer still works under it.
+  await page.evaluate(() => localStorage.setItem("nepsis-first-session-done", "1"));
+  await page.reload(); await page.locator(panel).waitFor();
+  const look = await page.evaluate(() => {
+    const p = document.querySelector(".nepsis-consent-panel"), r = p.getBoundingClientRect();
+    return { opaque: !/rgba\(.*, 0(\.\d+)?\)|transparent/.test(getComputedStyle(p).backgroundColor), inside: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, labels: [...p.querySelectorAll("button,a")].map((e) => [e.textContent, Math.round(e.getBoundingClientRect().height)]) };
+  });
+  assert.ok(look.opaque && look.inside, JSON.stringify(look));
+  assert.ok(look.labels.length === 4 && look.labels.every(([t, h]) => t && h >= 44), "every choice is named and easy to press " + JSON.stringify(look.labels));
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click();
+  await page.locator("#stage-25.is-running").waitFor();
+  await page.locator("#stage-25 [data-start]").click();
+  await page.locator("#stage-25.is-running").waitFor({ state: "detached" });
+
+  // X and Escape only close it.
+  await page.reload(); await page.locator(panel).waitFor();
+  await page.keyboard.press("Escape");
+  assert.ok(await page.locator(panel).isHidden()); assert.equal(await choice(page), null, "closing is not an answer");
   await page.waitForTimeout(1200);
-  // site-config.js overwrites the init-script host stub, so show the
-  // panel exactly as production does (showPanel sets hidden=false).
-  await page.evaluate(() => {
-    const p = document.querySelector(".nepsis-consent-panel");
-    if (p) p.hidden = false;
-  });
-  const panel = await page.evaluate(() => {
-    const p = document.querySelector(".nepsis-consent-panel");
-    return p ? { visible: !p.hidden && getComputedStyle(p).visibility !== "hidden",
-                 pe: getComputedStyle(p).pointerEvents } : null;
-  });
-  check(`${vp.name} consent panel present`, Boolean(panel && panel.visible), JSON.stringify(panel));
-  check(`${vp.name} consent panel pass-through`, panel && panel.pe === "none", panel && panel.pe);
+  await page.locator(link).click(); await page.locator(panel).waitFor();
+  await page.locator(".nepsis-consent-close").click();
+  assert.equal(await choice(page), null);
 
-  // Stage card tap must register with the panel on screen.
-  await tap("#stageGrid .card.stage.is-selected [data-start]").catch(e =>
-    check(`${vp.name} stage start tap`, false, String(e).slice(0, 160)));
-  await page.waitForTimeout(600);
-  // Start opens the study-prep dialog; Begin must also tap through.
-  if (await page.locator("dialog.study-prep[open] .study-begin").count()) {
-    await tap("dialog.study-prep[open] .study-begin").catch(e =>
-      check(`${vp.name} study begin tap`, false, String(e).slice(0, 160)));
-    await page.waitForTimeout(2000);
-  }
-  const running = await page.evaluate(() =>
-    document.querySelector("#stageGrid .card.stage.running, #stageGrid .card.stage.is-running") !== null ||
-    /παύση|pause|checking|έλεγχος/i.test(document.querySelector("#stageGrid .card.stage [data-start]")?.textContent || "") ||
-    /^\(\d+:\d+\)/.test(document.title));
-  check(`${vp.name} timer starts with consent panel`, running);
+  // No is kept and nothing is ever loaded.
+  await page.locator(link).click();
+  await page.locator(`${panel} button`, { hasText: "Απόρριψη" }).click();
+  assert.equal(await choice(page), "denied");
+  await page.reload(); await page.waitForTimeout(1200);
+  assert.ok(await page.locator(panel).isHidden()); assert.ok(!posthog(page), "no means no");
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 
-  // v207: no bottom menu; top menu opens, Περισσότερα via its page.
-  check(`${vp.name} no bottom menu`, await page.locator(".v11-pill").count() === 0);
-  await page.goto(`${base}/more.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForURL(/more/, { timeout: 5000 }).catch(() => {});
-  check(`${vp.name} more page opens`, /more/.test(page.url()), page.url());
-  await page.goBack().catch(() => {});
-  await page.waitForTimeout(600);
-
-  await tap(".np-home-toggle").catch(e =>
-    check(`${vp.name} home house tap`, false, String(e).slice(0, 160)));
-  await page.waitForTimeout(600);
-  await page.goto(`${base}/my-nepsis.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForURL(/my-nepsis/, { timeout: 5000 }).catch(() => {});
-  check(`${vp.name} top navigation to Progress`, /my-nepsis/.test(page.url()), page.url());
-
-  await ctx.close();
-}
-
+  // Yes is kept and only then PostHog is asked for.
+  page = await open({ "nepsis-first-session-done": "1" });
+  await page.goto(base + "/practice"); await page.locator(panel).waitFor();
+  await page.locator(`${panel} .primary`).click();
+  assert.equal(await choice(page), "granted");
+  await page.waitForTimeout(800);
+  assert.ok(posthog(page), "after a yes PostHog loads");
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+}));
 await browser.close();
-if (failures.length) {
-  console.error("TAP-CONSENT FAILURES:\n- " + failures.join("\n- "));
-  process.exit(1);
-}
-console.log("tap-consent: all green (mobile+desktop, consent panel present)");
+console.log("CONSENT GREEN: first visit, question, close, no, yes; phone and computer.");

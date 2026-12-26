@@ -8,7 +8,7 @@
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
   function text(el, en) {
-    return document.documentElement.lang === "en" ? en : el;
+    return document.documentElement.lang !== "el" ? en : el;
   }
 
   function readStore(key) {
@@ -287,14 +287,14 @@
   }
 
   function displayName(course) {
-    if (document.documentElement.lang === "en" && course.nameEn) return course.nameEn;
+    if (document.documentElement.lang !== "el" && course.nameEn) return course.nameEn;
     return course.name;
   }
 
   function hourNumber(value) {
     var n = Math.round(Number(value) * 10) / 10;
     var shown = String(n);
-    if (document.documentElement.lang !== "en") shown = shown.replace(".", ",");
+    if (document.documentElement.lang === "el") shown = shown.replace(".", ",");
     return shown;
   }
 
@@ -307,7 +307,7 @@
   function formatMinutes(minutes) {
     var hours = Math.floor(minutes / 60);
     var rest = minutes % 60;
-    if (document.documentElement.lang === "en") {
+    if (document.documentElement.lang !== "el") {
       if (hours && rest) return hours + " h " + rest + " min";
       if (hours) return hours + " h";
       return rest + " min";
@@ -321,7 +321,7 @@
     var url = new URL("practice", location.href);
     url.searchParams.set("course", course.id);
     if (demoOn()) url.searchParams.set("demo", "1");
-    if (document.documentElement.lang === "en") url.searchParams.set("lang", "en");
+    if (document.documentElement.lang !== "el") url.searchParams.set("lang", "en");
     if (custom) {
       url.searchParams.set("custom", "1");
       url.searchParams.set("coachStart", String(minutes));

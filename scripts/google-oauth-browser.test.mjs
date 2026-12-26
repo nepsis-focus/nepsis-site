@@ -38,34 +38,10 @@ async function saveScreenshot(target, path, options = {}) {
   }
 }
 
-/** Narrow headers hide #accBtn; Sign in lives in the menu as #drawerAccBtn. */
+/** Sign in is in the header of every page, on every screen. */
 async function openAccountEntry(page) {
-  const welcomeSplash = page.locator("#welcomeSplash");
-  if (await welcomeSplash.isVisible().catch(() => false)) {
-    await welcomeSplash.click();
-    await welcomeSplash.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
-  }
-  const headerSignIn = page.locator(".v11-profile, [data-header-signin], #accBtn, #accountBtn");
-  for (let i = 0; i < await headerSignIn.count(); i++) {
-    if (await headerSignIn.nth(i).isVisible().catch(() => false)) {
-      await headerSignIn.nth(i).click();
-      return;
-    }
-  }
-  const sideToggle = page.locator(".np-menu-toggle").first();
-  if (await sideToggle.isVisible().catch(() => false)) {
-    await sideToggle.click();
-    await page.waitForFunction(() => document.getElementById("wcDock")?.classList.contains("open"));
-    await page.locator('#wcDock [data-key="account"]').click();
-    await page.locator("#accModal.open").waitFor({ state: "visible", timeout: 5000 });
-    return;
-  }
-  const menu = page.locator("#menuBtn");
-  await menu.waitFor({ state: "visible", timeout: 20000 });
-  await menu.click();
-  const drawerSignIn = page.locator("#drawerAccBtn, [data-drawer-signin]");
-  await drawerSignIn.first().waitFor({ state: "visible", timeout: 20000 });
-  await drawerSignIn.first().click();
+  await page.locator("#accBtn").click();
+  await page.locator("#accModal.open").waitFor({ state: "visible", timeout: 5000 });
 }
 
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });

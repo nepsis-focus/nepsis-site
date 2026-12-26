@@ -1,0 +1,90 @@
+/* My space: today first, then progress, goals, profile. */
+.today__step{max-width:26ch;min-height:2.6em;margin-top:14px;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:600;line-height:1.3;color:var(--accent);text-wrap:balance}
+.today__times{display:flex;gap:2px;margin:18px 0 0 -8px}
+.today.has-thing .today__times{margin-right:calc(min(38vw,400px)*-1);position:relative;z-index:1}
+.time-pill{display:grid;place-items:center;width:clamp(58px,17vw,84px);aspect-ratio:1;background:url(../../things/dial-stud.webp) 50%/118%;color:var(--night);font-family:var(--display);font-size:clamp(1.4rem,5vw,1.8rem);font-weight:800;text-decoration:none;transition:transform .14s var(--ease),filter .14s}
+.time-pill:hover{filter:brightness(1.07);transform:translateY(-3px)}
+.time-pill:active{transform:translateY(3px) scale(.96)}
+.today__quiet{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.jump{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;font-weight:600;text-decoration:none}
+.jump a:hover{color:var(--accent)}
+.me-day{display:grid;gap:24px;margin-top:28px}
+.me-section{position:relative;isolation:isolate;margin-top:clamp(40px,6vw,64px);padding-block:clamp(40px,6vw,64px);scroll-margin-top:72px}
+.me-section::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:url(../../things/plaster.webp) 0 0/420px var(--wall);background-blend-mode:soft-light}
+.me-section+.me-section{margin-top:0}
+#progress{--wall:var(--clay)}#goals{--wall:var(--cocoa)}#profile{--wall:var(--night)}
+
+.me-grid{display:grid;gap:24px;margin-top:32px}
+.me-stack{display:grid;gap:24px;align-content:start}
+.me-block{min-width:0}
+.me-block:empty{display:none}
+.tool-intro{margin-top:6px;color:var(--muted)}
+.me-block label,.field-label{display:block;margin:16px 0 8px;font-weight:600}
+.me-block form>.btn,.me-block>.btn{margin-top:16px}
+.me-block .mini-button{margin-top:12px}
+@media(max-width:480px){.me-block .mini-button{padding-inline:14px}}
+.me-block textarea.input{min-height:96px}
+.tool-message:not(:empty),.sync-status:not(:empty){margin-top:12px;color:var(--accent)}
+.mission-hint,.routine-note,.privacy,.diary-private-note{margin-top:12px;font-size:.95rem;color:var(--muted)}
+.me-first{margin-top:16px;color:var(--accent);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px;margin-top:24px}
+.stats div{display:grid}
+.stats strong,.week-metric strong{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,11vw,5rem);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats span,.week-metric span{color:var(--muted);font-size:clamp(.85rem,3.4vw,1rem)}
+.week-metrics{display:flex;gap:36px;margin-top:20px}
+.week-metric{display:grid}
+.week-metric strong{font-size:2.6rem}
+.week-goal-head,.challenge-head{display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-weight:600}
+:is(.week-goal-track,.challenge-track){height:8px;margin-top:10px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+:is(.week-goal-track,.challenge-track) span{display:block;width:0;height:100%;border-radius:4px;background:var(--accent)}
+.challenge-value{color:var(--accent);white-space:nowrap}
+.challenge-desc,.challenge-status{display:block;margin-top:4px;color:var(--muted);font-size:.95rem}
+.week-bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;height:116px;margin-top:22px;text-align:center}
+.week-bar i{display:block;width:min(28px,60%);margin:0 auto 6px;border-radius:5px 5px 2px 2px;background:var(--accent)}
+.week-bar span{color:var(--muted);font-size:.95rem}
+.week-compare{margin-top:12px;color:var(--muted);font-size:.95rem}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px}
+.day.active{background:var(--clay);color:var(--text)}
+.day.strong{background:var(--accent);color:var(--on-accent);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;color:var(--muted);font-size:.95rem}
+.legend>span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--clay)}
+.legend .legend-today{background:none;border:2px solid var(--accent)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;margin-top:20px;text-align:center}
+.months li{display:grid;justify-items:center;gap:6px}
+.months i{width:min(34px,64%);border-radius:6px 6px 2px 2px;background:var(--clay)}
+.months .now i{background:var(--accent)}
+.months span{color:var(--muted);font-size:.95rem}
+.months .now span{color:var(--text);font-weight:600}
+.badge-grid{display:grid;gap:16px;margin-top:18px}
+.award{display:flex;align-items:center;gap:16px}
+.award-icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+.award-icon svg{width:22px;height:22px}
+.award.locked .award-icon{background:none;border:1px dashed var(--line-strong);color:var(--muted)}
+.award small{display:block;color:var(--muted);font-size:.95rem}
+.goal-list,.history-list{margin-top:12px}
+:is(.goal-row,.routine-row,.history-row,.diary-row){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.diary-row{display:block}
+.diary-row-head{display:flex;justify-content:space-between;gap:12px}
+:is(.goal-copy,.routine-copy){flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.done .goal-title{color:var(--muted);text-decoration:line-through}
+:is(.goal-meta,.routine-period,.history-meta,.diary-date,.diary-preview,.empty){color:var(--muted);font-size:.95rem}
+:is(.goal-actions,.routine-actions,.diary-row-actions,.diary-actions){display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
+.me :is(.goal-actions,.routine-actions,.diary-row-actions) .mini-button{margin-top:0}
+.diary-actions{margin-top:16px}
+.diary-actions .btn{margin:0}
+.profile-top{display:flex;align-items:center;gap:16px;margin-top:18px}
+.avatar{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:1.5rem;font-weight:700}
+.level-pill{color:var(--accent)}
+.me-links{margin-top:44px}
+#oldDiary{margin-top:28px}
+/* Same content and order everywhere; wide screens only place blocks side by side. */
+@media(min-width:900px){
+ .me-day:has(#dailyCard:not(:empty)),.me-grid{grid-template-columns:1fr 1fr}
+ .me-links{grid-template-columns:1fr 1fr}
+}
+.profile-tag{display:block;color:var(--muted)}
+.profile-tag[hidden]{display:none}
+#history{margin-top:36px}
+

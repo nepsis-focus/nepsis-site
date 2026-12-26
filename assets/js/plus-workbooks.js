@@ -6,10 +6,10 @@
   var card = document.getElementById("plusStatus");
   if (!card) return;
   var KEY = "nepsis-workbook-progress-v1";
-  var lang = function () { return document.documentElement.lang === "en" ? "en" : "el"; };
+  var lang = function () { return document.documentElement.lang === "el" ? "el" : "en"; };
   var T = {
-    free: { el: ["Nepsis+ δεν είναι ενεργό", "Τα 15 τετράδια ανοίγουν με το Nepsis+. Η βασική εξάσκηση μένει δωρεάν.", "Δες το Nepsis+ στο Whop →"],
-            en: ["Nepsis+ is not active", "The 15 workbooks open with Nepsis+. Core practice stays free.", "See Nepsis+ on Whop →"] },
+    free: { el: ["Nepsis+ δεν είναι ενεργό", "Τα 15 τετράδια ανοίγουν με το Nepsis+. Η βασική εξάσκηση μένει δωρεάν.", "Δες το Nepsis+ στο Whop"],
+            en: ["Nepsis+ is not active", "The 15 workbooks open with Nepsis+. Core practice stays free.", "See Nepsis+ on Whop"] },
     active: { el: ["Nepsis+ ενεργό", "Τα τετράδιά σου είναι ανοιχτά εδώ. Σημείωσε πρόοδο σε καθένα.", "Άνοιξε τα τετράδια"],
               en: ["Nepsis+ active", "Your workbooks are open here. Mark progress on each one.", "Open the workbooks"] },
     other: { el: ["Αγόρασες με άλλο email;", "Σύνδεσε το Whop σου για να ανοίξουν τα τετράδια εδώ. Η σύνδεση έρχεται σύντομα.", "Σύνδεσε το Whop σου"],

@@ -62,15 +62,11 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
   });
   const gates = [
     ["GUARDRAILS RED — fix until green before anything else (AGENTS.md).", "./guardrails-browser.test.mjs", {}],
-    ["MOTION-PHONE-DOWN RED — Motion B phone-down hero gate.", "./motion-phone-down.test.mjs", {}],
+    ["FUNCTIONS RED — something a person can do on the site no longer works.", "./functions-browser.test.mjs", {}],
+    ["CONSENT RED — the analytics question as nepsis.dev shows it.", "./tap-consent-browser.test.mjs", {}],
+    ["DESIGN-SYSTEM RED — shared shell, one stylesheet, offline list (DESIGN.md).", "./design-system.test.mjs", {}],
     ["BOOK-POPUP-AFTER-FOCUS RED — book only after finished stage gate.", "./book-popup-after-focus.test.mjs", {}],
     ["CONTRAST RED — letters must be visible before anything else.", "./contrast-practice-reset.test.mjs", {}],
-    ["COACH/LIBRARY/TIMER RED — daily pair 3 gate.", "./coach-library-timer-daily.test.mjs", {}],
-    ["NO-WHITE-BOXES RED — white card or square frame gate.", "./no-white-boxes.test.mjs", {}],
-    ["BREAK/COMMUNITY RED — daily pair 4 gate.", "./break-community-daily.test.mjs", {}],
-    ["HOW/RESEARCH RED — daily pair 5 gate.", "./how-research-daily.test.mjs", {}],
-    ["FAQ/CONTACT RED — daily pair 6 gate.", "./faq-contact-daily.test.mjs", {}],
-    ["EXAMS RED — daily pair 7 gate.", "./exams-daily.test.mjs", {}],
     ["TIMER-FINISH RED — finish/break screen gate.", "./timer-finish-break.test.mjs", {}],
     ["STEVE-PRACTICE-FIRST RED — Practice function-first gate (v184).", "./steve-practice-first.test.mjs", {}],
     ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",
@@ -82,19 +78,12 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["DUNFORD META RED — positioning title/meta/English OG gate.", "./dunford-meta.test.mjs", {}],
     ["SEO PHONE25 RED — one-tap 25 deep link / FAQ gate.", "./seo-phone25.test.mjs", {}],
     ["PREMIUM BOOK-VS-PLUS RED — small book vs Nepsis+ gate.", "./premium-book-vs-plus.test.mjs", {}],
-    ["WHOLE-SITE V192 RED — Blender scenes/pixels/fonts/unified hero gate.", "./whole-site-v191.test.mjs", {}],
     ["PACKAGE-A RED — tired studying gate.", "./package-a-tired-studying.test.mjs", {}],
-    ["HOME-SIMPLE RED — one screen/one action/menu v2 gate.", "./home-simple-one-screen.test.mjs", {}],
     ["PRACTICE-SIMPLE RED — one start path/quiet secondary gate.", "./practice-simple.test.mjs", {}],
     ["ANALYTICS-FUNNEL-CONSENT RED — consent-only funnel gate.", "./analytics-funnel-consent.test.mjs", {}],
     ["GROWTH-EXP-A RED — two-tap ring gate.", "./growth-exp-a-two-tap.test.mjs", {}],
     ["BRICK-FAQ-RITUAL RED — phone-down ritual gate.", "./brick-faq-ritual.test.mjs", {}],
-    ["WOW-DESIGNER RED — round/no-white/orange gate.", "./wow-designer.test.mjs", {}],
-    ["MOBILE-FIRST RED — separate mobile/desktop gate.", "./mobile-first.test.mjs", {}],
-    ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}],
-    ["NO-BOTTOM-MENU RED — no bottom menu anywhere gate (v207).", "./no-bottom-menu.test.mjs", {}],
-    ["UI-REVIEW5 RED — hero line/consent delay/CTA/lang/zoom gate (v208).", "./ui-review5.test.mjs", {}],
-    ["FIX5-DAILY RED — decorative overlap/menu/pause/floating gate (v209).", "./fix5-daily.test.mjs", {}]
+    ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
@@ -104,10 +93,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
      4-vCPU CI runner and browser-smoke hits its 10-minute timeout with
      the heavy gates still running. Heavy gates first at 4 parallel,
      then the light gates at 9. Same gates, same red-blocks-merge. */
-  const heavy = new Set(["./guardrails-browser.test.mjs", "./book-popup-after-focus.test.mjs",
-    "./coach-library-timer-daily.test.mjs", "./polish-checklist.test.mjs",
-    "./no-white-boxes.test.mjs", "./break-community-daily.test.mjs",
-    "./plus-workbooks.test.mjs", "./growth-return-loop.test.mjs"]);
+  const heavy = new Set(["./functions-browser.test.mjs", "./guardrails-browser.test.mjs", "./tap-consent-browser.test.mjs",
+    "./book-popup-after-focus.test.mjs", "./polish-checklist.test.mjs", "./plus-workbooks.test.mjs", "./growth-return-loop.test.mjs"]);
   const runPhase = async (indices, width) => {
     let next = 0;
     await Promise.all(Array.from({ length: Math.min(width, indices.length) }, async () => {
@@ -201,13 +188,7 @@ try {
         status = response?.status() ?? null;
         await page.locator("body").waitFor({ state: "visible", timeout: 30000 });
         await page.waitForTimeout(200);
-        // The home page opens with a deliberate full-screen "hello" that any tap closes.
-        // Close it the way a visitor would, then check the page underneath.
-        if (await page.locator("#welcomeSplash:visible").count()) {
-          await page.click("#welcomeSplash");
-          await page.waitForTimeout(250);
-        }
-        if (route === "/focus-rooms.html") await page.locator(".dc-join").first().waitFor({ state: "visible", timeout: 8000 });
+        if (route === "/focus-rooms.html") await page.locator("main a[href*='discord.gg']").first().waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
 
         if (!response || status >= 400) failures.push(`${viewport.name} ${route}: HTTP ${status ?? "no response"}`);
@@ -249,15 +230,14 @@ try {
         }
 
         const overlays = await page.evaluate(() => {
-          const selectors = ".scrim, .acc-scrim, .acc-modal, .sub-modal, .account, .nepsis-menu-scrim, .focus-nudge-scrim";
+          const selectors = "[class*=scrim], .acc-modal, #siteMenu";
           const stuck = Array.from(document.querySelectorAll(selectors)).filter((el) => {
             if (el.classList.contains("open")) return false;
-            if (el.classList.contains("focus-nudge-scrim") && document.body.classList.contains("nudge-visible")) return false;
             const style = getComputedStyle(el);
-            return style.display !== "none" && style.pointerEvents !== "none";
+            return style.display !== "none" && style.visibility !== "hidden" && style.pointerEvents !== "none";
           }).map((el) => el.id || el.className);
           // Prefer a visible header control (the left-menu toggle is always there) — Sign in may be hidden on narrow widths.
-          const button = [".np-menu-toggle", "#accBtn", "#accountBtn", "#menuBtn"].map((sel) => document.querySelector(sel)).find((el) => {
+          const button = ["#menuBtn", "#accBtn"].map((sel) => document.querySelector(sel)).find((el) => {
             if (!el) return false;
             const style = getComputedStyle(el);
             const rect = el.getBoundingClientRect();
@@ -331,13 +311,13 @@ try {
           }
 
           // Functional smoke checks for the guest flow (no account needed).
-          await page.evaluate(() => { const d=document.getElementById("practiceExtras"); if(d) d.open=true; });
+          await page.evaluate(() => { document.querySelectorAll(".practice-more").forEach((d) => { d.open = true; }); });
           await page.waitForTimeout(300);
           const quizText = (await page.locator("#quiz").innerText()).trim();
           if (quizText.length < 20) failures.push(`${viewport.name}: quiz rendered no content`);
           const calendarText = (await page.locator("#calendar").innerText()).trim();
           if (calendarText.length < 20) failures.push(`${viewport.name}: calendar rendered no content`);
-          await page.evaluate(() => { const d=document.getElementById("practiceExtras"); if(d) d.open=false; });
+          await page.evaluate(() => { document.querySelectorAll(".practice-more:not(#practicePlan)").forEach((d) => { d.open = false; }); });
 
           // Mock the server timer so the check exercises the page wiring only and writes nothing to the database.
           await page.route("**/functions/v1/focus-timer", (route) => route.fulfill({

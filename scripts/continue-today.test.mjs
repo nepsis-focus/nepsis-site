@@ -5,26 +5,19 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [indexHtml, indexJs, practiceJs, css, sw] = await Promise.all([
-  read("index.html"),
-  read("assets/js/pages/index-1.js"),
-  read("assets/js/pages/practice-1.js"),
-  read("assets/css/calm-sage.css"),
-  read("sw.js")
+const [indexHtml, homeJs, practiceJs] = await Promise.all([
+  read("index.html"), read("assets/js/pages/home.js"), read("assets/js/pages/practice-1.js")
 ]);
 
-test("homepage stays simple: no session/continue card (lives in stages)", () => {
-  assert.doesNotMatch(indexHtml, /id="continueToday"/);
-  assert.doesNotMatch(indexHtml, /id="nepsisHomeIsland"/);
+test("home keeps one quiet line for the next step, hidden until there is one", () => {
+  assert.match(indexHtml, /id="homeCue"[^>]*hidden/);
 });
 
-test("homepage reads only the active identity's continue record", () => {
-  assert.match(indexJs, /nepsis-continue:user:\$\{activeUserId\}/);
-  assert.match(indexJs, /"nepsis-continue:guest"/);
-  assert.doesNotMatch(indexJs, /localStorage\.length[\s\S]{0,200}nepsis-continue/);
-  // User-written next step / intention are rendered as text, never markup.
-  assert.match(indexJs, /nextNode\.textContent/);
-  assert.match(indexJs, /lastNode\.textContent/);
+test("home reads only the active identity's record and shows it as text", () => {
+  assert.match(homeJs, /nepsis-continue:user:\$\{activeUserId\}/);
+  assert.match(homeJs, /"nepsis-continue:guest"/);
+  assert.match(homeJs, /cueText\.textContent/);
+  assert.doesNotMatch(homeJs, /innerHTML/);
 });
 
 test("practice saves the finished session and asks for the next step", () => {
@@ -34,10 +27,4 @@ test("practice saves the finished session and asks for the next step", () => {
   assert.match(practiceJs, /Ποιο είναι το επόμενο βήμα;/);
   assert.match(practiceJs, /data-next-step-input[^>]*maxlength="160"/);
   assert.match(practiceJs, /saveContinueRecord\(state, next\)/);
-});
-
-test("card and prompt are styled and the cache version moved", () => {
-  assert.match(css, /\.wh-continue__card/);
-  assert.match(css, /\.next-step-prompt/);
-  assert.match(sw, /nepsis-v\d+/);
 });

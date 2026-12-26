@@ -9,7 +9,7 @@
   var core = window.NepsisFocusZoneCore;
   if (!core) return;
   var $ = function (id) { return document.getElementById(id); };
-  var lang = document.documentElement.lang === "en" ? "en" : "el";
+  var lang = document.documentElement.lang === "el" ? "el" : "en";
   function t(el, en) { return lang === "en" ? en : el; }
 
   var els = {
@@ -76,8 +76,8 @@
   });
 
   /* ---------- zone drag / size / keys ---------- */
-  var zonePos = { x: 50, y: 54 };
-  function placeZone() { els.zone.style.left = zonePos.x + "%"; els.zone.style.top = zonePos.y + "%"; }
+  var zonePos = { x: 50, y: 42 };
+  function placeZone() { els.zone.style.left = zonePos.x + "%"; els.zone.style.top = zonePos.y + "%"; els.zone.setAttribute("aria-valuenow", Math.round(zonePos.x)); }
   var drag = null;
   els.zone.addEventListener("pointerdown", function (e) {
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: zonePos.x, oy: zonePos.y };
@@ -362,6 +362,7 @@
     els.zenTime.textContent = fmt(core.remainingMs(session));
     els.zenCredits.textContent = session.creditsEarned;
     els.ring.style.strokeDashoffset = String(653.45 * (1 - core.progress(session)));
+    window.NepsisKnob?.show($("fzClock"), core.remainingMs(session) / 60000);
     els.chances.innerHTML = "";
     for (var i = 0; i < core.MAX_CHANCES; i++) {
       var c = document.createElement("span");

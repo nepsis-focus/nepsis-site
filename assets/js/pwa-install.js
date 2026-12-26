@@ -18,7 +18,7 @@
   if (!document.querySelector('meta[name="theme-color"]')) {
     const theme = document.createElement("meta");
     theme.name = "theme-color";
-    theme.content = "#FFFDF8";
+    theme.content = "#2B0D03";
     document.head.appendChild(theme);
   }
   if (!document.querySelector('link[rel="apple-touch-icon"]')) {
@@ -57,7 +57,9 @@
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!hadController || reloadingForUpdate) return;
       reloadingForUpdate = true;
-      window.location.reload();
+      // Never reload under someone who is typing or timing: wait until they look away.
+      if (!navigator.userActivation?.hasBeenActive) return window.location.reload();
+      document.addEventListener("visibilitychange", () => window.location.reload(), { once: true });
     });
 
     const registerServiceWorker = () => {
@@ -112,11 +114,6 @@
   };
   if (dismissed()) return;
 
-  const style = document.createElement("link");
-  style.rel = "stylesheet";
-  style.href = asset("assets/css/pwa-install.css");
-  document.head.appendChild(style);
-
   let deferredPrompt = window.__nepsisDeferredInstallPrompt || null;
   let banner = null;
   let steps = null;
@@ -126,7 +123,7 @@
 
   const copy = {
     el: {
-      eyebrow: "NEPSIS · ΕΦΑΡΜΟΓΗ",
+      eyebrow: "Εφαρμογή Nepsis",
       message: "Πρόσθεσε το Nepsis στην αρχική οθόνη για να το ανοίγεις σαν εφαρμογή, χωρίς καρτέλες.",
       install: "Εγκατάσταση",
       guide: "Πώς γίνεται",
@@ -136,7 +133,7 @@
       close: "Κλείσιμο"
     },
     en: {
-      eyebrow: "NEPSIS · APP",
+      eyebrow: "Nepsis app",
       message: "Add Nepsis to your Home Screen and open it like an app, without browser tabs.",
       install: "Install",
       guide: "How to add",
@@ -176,12 +173,21 @@
     }
   }
 
+  // A first visit belongs to the page. The offer is for people who came back or finished a stage.
+  const SEEN_KEY = "nepsis-first-seen";
+  let returning = false;
+  try {
+    const first = Number(localStorage.getItem(SEEN_KEY));
+    if (!first) localStorage.setItem(SEEN_KEY, String(Date.now()));
+    returning = (first && Date.now() - first > 30 * 60 * 1000) || Boolean(localStorage.getItem("nepsis-progress:guest"));
+  } catch (_) {}
+
   function createBanner() {
-    if (banner || isStandalone() || dismissed()) return;
+    if (banner || !returning || isStandalone() || dismissed() || document.body.classList.contains("zen-active")) return;
     banner = document.createElement("aside");
     banner.className = "np-install-prompt";
     banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", document.documentElement.lang === "en" ? "Install Nepsis" : "Εγκατάσταση Nepsis");
+    banner.setAttribute("aria-label", document.documentElement.lang !== "el" ? "Install Nepsis" : "Εγκατάσταση Nepsis");
     banner.innerHTML = '<span class="np-install-prompt__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span><div class="np-install-prompt__copy"><span class="np-install-prompt__eyebrow"></span><p class="np-install-prompt__text"></p><p class="np-install-prompt__steps" hidden></p></div><div class="np-install-prompt__actions"><button class="np-install-prompt__install" type="button"></button><button class="np-install-prompt__close" type="button">×</button></div>';
     document.body.appendChild(banner);
     steps = banner.querySelector(".np-install-prompt__steps");

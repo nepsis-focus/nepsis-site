@@ -2,22 +2,8 @@
 <html lang="el">
 <head>
 <script data-nepsis-canonical-redirect>(function(){var h=location.hostname,p=location.pathname,t=null;if(h==="www.nepsis.dev"||h==="nepsis-site.pages.dev"||h==="nepsis-site.nepsis-corp.workers.dev"){t=p}else if(h==="nepsis-focus.github.io"&&(p==="/nepsis-site"||p.indexOf("/nepsis-site/")===0)){t=p.slice(12)||"/"}if(t!==null){location.replace("https://nepsis.dev"+t+location.search+location.hash)}})();</script>
-<script>/* nepsisLangBoot */
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-/* Light-only boot — Nepsis is always light/white. */
-(function () {
-  try {
-    localStorage.setItem("nepsis-theme", "light");
-  } catch (e) {}
-  document.documentElement.setAttribute("data-theme", "light");
-  document.documentElement.style.colorScheme = "light";
-})();
-</script>
 <meta name="description" content="Πώς το Nepsis χειρίζεται τα δεδομένα σου: ό,τι μένει στη συσκευή, ό,τι συγχρονίζεται στον λογαριασμό και τα προαιρετικά στατιστικά.">
 <title data-el="Nepsis · Πολιτική απορρήτου" data-en="Nepsis · Privacy policy">Nepsis · Πολιτική απορρήτου</title>
 <link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
@@ -37,70 +23,52 @@
 <meta name="twitter:title" content="Nepsis · Πολιτική απορρήτου">
 <meta name="twitter:description" content="Πώς το Nepsis χειρίζεται τα δεδομένα σου: ό,τι μένει στη συσκευή, ό,τι συγχρονίζεται στον λογαριασμό και τα προαιρετικά στατιστικά.">
 <meta name="twitter:image" content="https://nepsis.dev/assets/brand/nepsis-og.png?v=3">
-<link rel="stylesheet" href="assets/css/pages/privacy.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=1">
-<link rel="stylesheet" href="assets/css/theme.css">
-
-
-<!-- PWA -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2B0D03">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Nepsis">
 <link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
-
-<!-- SEO / Open Graph -->
 <meta name="robots" content="index, follow">
 <meta property="og:locale:alternate" content="en_US">
-
-<!-- Service Worker registration -->
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    var base = location.pathname.replace(/[^/]*$/, "");
-    navigator.serviceWorker.register(base + "sw.js", { scope: base, updateViaCache: "none" })
-      .then(function (reg) { console.log("Nepsis SW registered:", reg.scope); })
-      .catch(function (err) { console.warn("SW registration failed:", err); });
-  });
-}
-</script>
-
-<link rel="stylesheet" href="assets/css/site-dock.css">
-<link rel="stylesheet" href="assets/css/window-chrome.css">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/warm-pages.css">
-<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
-<link rel="stylesheet" href="assets/css/polish.css">
-<link rel="stylesheet" href="assets/css/calm-sage.css">
-<link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=208"></script>
-<link rel="stylesheet" href="assets/css/v11.css?v=28"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
-<link rel="stylesheet" href="assets/css/islands.css?v=21"><link rel="stylesheet" href="assets/css/simple-v207.css?v=209"></head>
-<link rel="stylesheet" href="assets/css/islands.css?v=21"><link rel="stylesheet" href="assets/css/brandy-night.css?v=197"><link rel="stylesheet" href="assets/css/whole-site-v191.css?v=197"><link rel="stylesheet" href="assets/css/mobile-first.css?v=209"></head>
-<body class="privacy-page wp wp--info">
-<main class="wrap">
-  <header>
-    <a class="logo" href="./" aria-label="Nepsis"><span class="dot" aria-hidden="true"></span></a>
-    <div class="controls">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="el" class="active">ΕΛ</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
-    </div>
-  </header>
-<script src="assets/js/nav-polish.js?v=197"></script>
-
-  <section class="wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</span><h1><span data-el="Πολιτική" data-en="Privacy">Πολιτική</span> <em data-el="απορρήτου." data-en="policy.">απορρήτου.</em></h1><p class="wp-sub" data-el="Τελευταία ενημέρωση: Δεκέμβριος 2026" data-en="Last updated: December 2026">Τελευταία ενημέρωση: Δεκέμβριος 2026</p></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="92" r="70" fill="#fff" opacity=".8"/><circle class="wp-float" cx="100" cy="92" r="34" fill="#CA5310"/><path d="M100 10v14M100 160v14M18 92h14M168 92h14M42 34l10 10M148 140l10 10M42 150l10-10M148 44l10-10" stroke="#F4B27A" stroke-width="6" stroke-linecap="round"/></svg></section>
-
+<!-- nepsis:head -->
+<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l})();</script>
+<meta name="theme-color" content="#2B0D03">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sofia-condensed-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/nepsis.css?v=210">
+<script src="assets/js/i18n.js?v=210" defer></script>
+<!-- /nepsis:head -->
+</head>
+<body class="page-privacy">
+<!-- nepsis:header -->
+<a class="skip" href="#main" data-el="Πήγαινε στο περιεχόμενο" data-en="Skip to content">Πήγαινε στο περιεχόμενο</a>
+<header class="site-head"><div class="wrap site-head__in">
+<a class="brand" href="./" aria-label="Nepsis, αρχική" data-aria-el="Nepsis, αρχική" data-aria-en="Nepsis, home"><svg class="brand__mark" viewBox="10 16 236 224" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="30"><circle cx="128" cy="92" r="61"/><circle cx="86" cy="164" r="61"/><circle cx="170" cy="164" r="61"/></g></svg><span>Nepsis</span></a>
+<nav class="site-nav" aria-label="Κύρια πλοήγηση" data-aria-el="Κύρια πλοήγηση" data-aria-en="Main navigation"><a href="practice" data-el="Εστίαση" data-en="Focus">Εστίαση</a><a href="library" data-el="Μάθηση" data-en="Learn">Μάθηση</a><a href="my-nepsis" data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</a><a href="community" data-el="Κοινότητα" data-en="Community">Κοινότητα</a><a href="premium">Nepsis+</a></nav>
+<div class="site-head__end"><div class="lang"></div><a class="account" href="my-nepsis" data-account-link data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><button type="button" class="menu-toggle np-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="Άνοιγμα μενού" data-aria-el="Άνοιγμα μενού" data-aria-en="Open menu"><span></span><span></span></button></div>
+</div></header>
+<div class="menu-scrim" id="menuScrim"></div>
+<nav class="menu np-side" id="siteMenu" aria-label="Μενού" data-aria-el="Μενού" data-aria-en="Menu" aria-hidden="true" inert>
+<div class="menu__top"><strong data-el="Μενού" data-en="Menu">Μενού</strong><button type="button" class="icon-btn" data-menu-close aria-label="Κλείσιμο μενού" data-aria-el="Κλείσιμο μενού" data-aria-en="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="menu__search" role="search"><input type="search" id="menuSearch" autocomplete="off" placeholder="Ψάξε, π.χ. παύση" data-placeholder-el="Ψάξε, π.χ. παύση" data-placeholder-en="Search, e.g. break" aria-label="Αναζήτηση στο μενού" data-aria-el="Αναζήτηση στο μενού" data-aria-en="Search the menu"><p class="menu__empty" id="menuEmpty" role="status" hidden data-el="Δεν βρέθηκε κάτι." data-en="Nothing found.">Δεν βρέθηκε κάτι.</p></div>
+<section class="menu__group"><h2 data-el="Εστίαση" data-en="Focus">Εστίαση</h2><a href="practice" data-key="stages"><span data-el="Χρονόμετρο" data-en="Timer">Χρονόμετρο</span></a><a href="focus-zone" data-key="zone"><span data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</span></a><a href="reset" data-key="reset"><span data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</span></a><a href="break" data-key="break"><span data-el="Παιχνίδια διαλείμματος" data-en="Break games">Παιχνίδια διαλείμματος</span></a><a href="desktop" data-key="desktop"><span data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</span></a></section>
+<section class="menu__group"><h2 data-el="Μάθηση" data-en="Learn">Μάθηση</h2><a href="library" data-key="library"><span data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span></a><a href="tips/" data-key="tips"><span data-el="Σημειώσεις" data-en="Notes">Σημειώσεις</span></a><a href="practice#quiz" data-key="quiz"><span data-el="Κουίζ" data-en="Quiz">Κουίζ</span></a><a href="exams" data-key="exams"><span data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</span></a></section>
+<section class="menu__group"><h2 data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</h2><a href="my-nepsis" data-key="today"><span data-el="Σήμερα και πρόοδος" data-en="Today and progress">Σήμερα και πρόοδος</span></a><a href="diary" data-key="diary"><span data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</span></a><a href="card" data-key="card"><span data-el="Κάρτα προόδου" data-en="Progress card">Κάρτα προόδου</span></a></section>
+<section class="menu__group"><h2 data-el="Μαζί" data-en="Together">Μαζί</h2><a href="community" data-key="community"><span data-el="Κοινότητα στο Discord" data-en="Discord community">Κοινότητα στο Discord</span></a><a href="coach" data-key="coach"><span data-el="Nepsis Bot στο Telegram" data-en="Nepsis Bot on Telegram">Nepsis Bot στο Telegram</span></a></section>
+<section class="menu__group"><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section>
+<button type="button" class="menu__sounds" data-open-sounds><span data-el="Ήχοι συγκέντρωσης" data-en="Focus sounds">Ήχοι συγκέντρωσης</span></button>
+</nav>
+<nav class="wrap back-row" data-wall="about" aria-label="Επιστροφή" data-aria-el="Επιστροφή" data-aria-en="Go back"><a class="back" href="./" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-el="Πίσω" data-en="Back">Πίσω</span></a></nav>
+<!-- /nepsis:header -->
+<main id="main" class="wrap">
+  <section class="wp-head has-thing"><div class="wp-head__copy"><h1><span data-el="Πολιτική" data-en="Privacy">Πολιτική</span> <em data-el="απορρήτου." data-en="policy.">απορρήτου.</em></h1><p class="wp-sub" data-el="Τελευταία ενημέρωση: Δεκέμβριος 2026" data-en="Last updated: December 2026">Τελευταία ενημέρωση: Δεκέμβριος 2026</p></div><span class="thing" data-thing="notebook"><img src="assets/things/notebook.webp" width="440" height="440" alt=""></span></section>
+<div class="prose">
   <h2 data-el="1. Ποιοι είμαστε" data-en="1. Who we are">1. Ποιοι είμαστε</h2>
   <p data-el="Το Nepsis είναι δωρεάν σελίδα που βοηθά νέους 18 έως 25 ετών να αυξήσουν σταδιακά τη συγκέντρωσή τους. Για ερωτήσεις σχετικά με τα δεδομένα σου, γράψε μας στο nepsis.corp@gmail.com." data-en="Nepsis is a free site that helps people aged 18 to 25 gradually increase their focus. For questions about your data, write to us at nepsis.corp@gmail.com.">Το Nepsis είναι δωρεάν σελίδα που βοηθά νέους 18 έως 25 ετών να αυξήσουν σταδιακά τη συγκέντρωσή τους. Για ερωτήσεις σχετικά με τα δεδομένα σου, γράψε μας στο nepsis.corp@gmail.com.</p>
-
-    <!-- TODO: fill in the operator details (name, tax ID, address) before publishing. Legal review recommended. -->
+    <!-- The operator's name, tax ID and address are left out at his wish. Legal review of what must be shown is open. -->
   <h3 data-el="Υπεύθυνος επεξεργασίας" data-en="Data controller">Υπεύθυνος επεξεργασίας</h3>
-  <p data-el="Επωνυμία / ονοματεπώνυμο: [ΕΠΩΝΥΜΙΑ]. ΑΦΜ: [ΑΦΜ]. Διεύθυνση: [ΔΙΕΥΘΥΝΣΗ]. Επικοινωνία: nepsis.corp@gmail.com." data-en="Name / legal entity: [NAME]. Tax ID (AFM): [TAX ID]. Address: [ADDRESS]. Contact: nepsis.corp@gmail.com.">Επωνυμία / ονοματεπώνυμο: [ΕΠΩΝΥΜΙΑ]. ΑΦΜ: [ΑΦΜ]. Διεύθυνση: [ΔΙΕΥΘΥΝΣΗ]. Επικοινωνία: nepsis.corp@gmail.com.</p>
-
+  <p data-el="Υπεύθυνο για τα δεδομένα σου είναι το Nepsis. Για ό,τι αφορά τα δεδομένα σου, γράψε στο nepsis.corp@gmail.com." data-en="Nepsis is responsible for your data. For anything about your data, write to nepsis.corp@gmail.com.">Υπεύθυνο για τα δεδομένα σου είναι το Nepsis. Για ό,τι αφορά τα δεδομένα σου, γράψε στο nepsis.corp@gmail.com.</p>
   <h2 data-el="2. Τι δεδομένα συλλέγουμε" data-en="2. What data we collect">2. Τι δεδομένα συλλέγουμε</h2>
   <ul>
     <li data-el="Email, μόνο αν εγγραφείς στο newsletter. Η εγγραφή γίνεται μέσω της υπηρεσίας Brevo και επιβεβαιώνεται με ένα κλικ." data-en="Email address, only if you subscribe to the newsletter. Sign-up is handled by Brevo and confirmed with one click.">Email, μόνο αν εγγραφείς στο newsletter. Η εγγραφή γίνεται μέσω της υπηρεσίας Brevo και επιβεβαιώνεται με ένα κλικ.</li>
@@ -110,25 +78,21 @@ if ("serviceWorker" in navigator) {
     <li data-el="Οι τοπικές σημειώσεις του «Το Nepsis μου» μένουν στη συσκευή σου όσο είσαι επισκέπτης. Όταν συνδεθείς, οι καταχωρίσεις που συγχρονίζονται κρυπτογραφούνται στον browser σου με AES-GCM 256-bit πριν φύγουν από τη συσκευή. Το κλειδί παράγεται από τη δική σου φράση κρυπτογράφησης μέσω PBKDF2· η φράση δεν αποθηκεύεται ούτε αποστέλλεται στο Nepsis. Αν τη χάσεις, δεν μπορούμε να ανακτήσουμε τις καταχωρίσεις. Τις τοπικές σημειώσεις τις μεταφέρουμε στον λογαριασμό σου μόνο αν πατήσεις εσύ το κουμπί μεταφοράς. Το ξεχωριστό «Κρυπτογραφημένο ημερολόγιο» (diary.html) μένει μόνο στη συσκευή σου. Κανένα από τα δύο ημερολόγια δεν αποστέλλεται σε λειτουργίες AI." data-en="Your local notes in My Nepsis stay on your device while you are a guest. When you sign in, entries that sync are encrypted in your browser with AES-GCM 256-bit before they leave your device. The key is derived from your own encryption passphrase using PBKDF2; the passphrase is not stored or sent to Nepsis. If you lose it, we cannot recover the entries. Local notes are moved to your account only when you press the transfer button. The separate Encrypted Diary (diary.html) stays only on your device. Neither diary is sent to AI features.">Οι τοπικές σημειώσεις του «Το Nepsis μου» μένουν στη συσκευή σου όσο είσαι επισκέπτης. Όταν συνδεθείς, οι καταχωρίσεις που συγχρονίζονται κρυπτογραφούνται στον browser σου με AES-GCM 256-bit πριν φύγουν από τη συσκευή. Το κλειδί παράγεται από τη δική σου φράση κρυπτογράφησης μέσω PBKDF2· η φράση δεν αποθηκεύεται ούτε αποστέλλεται στο Nepsis. Αν τη χάσεις, δεν μπορούμε να ανακτήσουμε τις καταχωρίσεις. Τις τοπικές σημειώσεις τις μεταφέρουμε στον λογαριασμό σου μόνο αν πατήσεις εσύ το κουμπί μεταφοράς. Το ξεχωριστό «Κρυπτογραφημένο ημερολόγιο» (diary.html) μένει μόνο στη συσκευή σου. Κανένα από τα δύο ημερολόγια δεν αποστέλλεται σε λειτουργίες AI.</li>
       <li data-el="Nepsis Bot στο Telegram: ό,τι γράφεις στο bot περνά από το Telegram και ισχύει η πολιτική απορρήτου του Telegram. Μη στέλνεις ευαίσθητα στοιχεία." data-en="Nepsis Bot on Telegram: what you write to the bot passes through Telegram and Telegram's privacy policy applies. Do not send sensitive information.">Nepsis Bot στο Telegram: ό,τι γράφεις στο bot περνά από το Telegram και ισχύει η πολιτική απορρήτου του Telegram. Μη στέλνεις ευαίσθητα στοιχεία.</li>
 </ul>
-
   <section class="storage-clarity" aria-labelledby="storageClarityTitle">
     <h2 id="storageClarityTitle" data-el="Πού αποθηκεύονται τα δεδομένα μου" data-en="Where is my data stored">Πού αποθηκεύονται τα δεδομένα μου</h2>
     <p data-el="Χωρίς σύνδεση, τα στοιχεία που χρειάζονται για τη λειτουργία του Nepsis αποθηκεύονται στον browser της συσκευής σου. Αυτό περιλαμβάνει τη γλώσσα, τη ρύθμιση ήχου, προσωρινά στοιχεία χρονομέτρου, την πρόοδο, τις σημειώσεις του «Το Nepsis μου» ως επισκέπτη." data-en="Without signing in, the data needed by Nepsis is stored in your device browser. This includes language, sound settings, temporary timer data, progress, My Nepsis notes as a guest.">Χωρίς σύνδεση, τα στοιχεία που χρειάζονται για τη λειτουργία του Nepsis αποθηκεύονται στον browser της συσκευής σου. Αυτό περιλαμβάνει τη γλώσσα, τη ρύθμιση ήχου, προσωρινά στοιχεία χρονομέτρου, την πρόοδο, τις σημειώσεις του «Το Nepsis μου» ως επισκέπτη.</p>
     <p data-el="Αν συνδεθείς, το email και το αναγνωριστικό λογαριασμού διαχειρίζονται από το Supabase. Η πρόοδός σου συγχρονίζεται στον πίνακα προόδου· το προφίλ και οι στόχοι σου στον user_spaces. Το «Το Nepsis μου» μπορεί επίσης να συγχρονίσει καταχωρίσεις ημερολογίου στον private_diary_entries, ως κρυπτογραφημένο περιεχόμενο, όταν επιλέξεις τη μεταφορά και δώσεις τη φράση πρόσβασης. Η ουρά συγχρονισμού αποθηκεύεται προσωρινά στη συσκευή μέχρι να ολοκληρωθεί." data-en="If you sign in, your email and account identifier are handled by Supabase. Your progress syncs to the progress table; your profile and goals to user_spaces. My Nepsis can also sync diary entries to private_diary_entries as encrypted content when you choose to import them and provide the passphrase. The sync queue is temporarily stored on your device until completed.">Αν συνδεθείς, το email και το αναγνωριστικό λογαριασμού διαχειρίζονται από το Supabase. Η πρόοδός σου συγχρονίζεται στον πίνακα προόδου· το προφίλ και οι στόχοι σου στον user_spaces. Το «Το Nepsis μου» μπορεί επίσης να συγχρονίσει καταχωρίσεις ημερολογίου στον private_diary_entries, ως κρυπτογραφημένο περιεχόμενο, όταν επιλέξεις τη μεταφορά και δώσεις τη φράση πρόσβασης. Η ουρά συγχρονισμού αποθηκεύεται προσωρινά στη συσκευή μέχρι να ολοκληρωθεί.</p>
     <p data-el="Το ξεχωριστό «Κρυπτογραφημένο ημερολόγιο» (diary.html) παραμένει μόνο στη συσκευή: οι καταχωρίσεις και τα πρόχειρά του αποθηκεύονται κρυπτογραφημένα στον browser. Η φράση πρόσβασης δεν αποθηκεύεται ούτε αποστέλλεται. Το περιεχόμενο αυτού του ξεχωριστού ημερολογίου δεν αποστέλλεται στο Supabase. Τα συμβάντα PostHog αποστέλλονται μόνο μετά από συγκατάθεσή σου για στατιστικά και δεν περιλαμβάνουν email, κείμενο αναζήτησης ή περιεχόμενο ημερολογίου." data-en="The separate Encrypted Diary (diary.html) stays on your device: its entries and drafts are stored encrypted in the browser. Your passphrase is not stored or sent. The contents of this separate diary are not sent to Supabase. PostHog events are sent only after you consent to analytics and do not include email, search text or diary content.">Το ξεχωριστό «Κρυπτογραφημένο ημερολόγιο» (diary.html) παραμένει μόνο στη συσκευή: οι καταχωρίσεις και τα πρόχειρά του αποθηκεύονται κρυπτογραφημένα στον browser. Η φράση πρόσβασης δεν αποθηκεύεται ούτε αποστέλλεται. Το περιεχόμενο αυτού του ξεχωριστού ημερολογίου δεν αποστέλλεται στο Supabase. Τα συμβάντα PostHog αποστέλλονται μόνο μετά από συγκατάθεσή σου για στατιστικά και δεν περιλαμβάνουν email, κείμενο αναζήτησης ή περιεχόμενο ημερολογίου.</p>
     <p data-el="Το περιεχόμενο των δύο ημερολογίων δεν αποστέλλεται σε εξωτερικές υπηρεσίες." data-en="The contents of either diary are not sent to external services.">Το περιεχόμενο των δύο ημερολογίων δεν αποστέλλεται σε εξωτερικές υπηρεσίες.</p>
-
     <p data-el="Στα Focus Rooms, τα στοιχεία συμμετοχής και οι κοινές ρυθμίσεις αποθηκεύονται στο Supabase. Το δωμάτιο καθαρίζει ανενεργές συμμετοχές μετά από δύο ώρες σε δωμάτιο που περιμένει, έχει προγραμματισμένη έναρξη ή ολοκλήρωσε τη συνεδρία. Το κοινό χρονόμετρο περιέχει μόνο διάρκεια και ώρα έναρξης. Δεν δημοσιοποιούνται αναγνωριστικά λογαριασμών ή προσωπικά στοιχεία συμμετεχόντων." data-en="For Focus Rooms, membership and shared settings are stored in Supabase. Stale memberships are cleared after two hours in a room that is waiting, scheduled or has completed its session. The shared timer stores only its duration and start time. Account identifiers and participants’ personal details are not made public.">Στα Focus Rooms, τα στοιχεία συμμετοχής και οι κοινές ρυθμίσεις αποθηκεύονται στο Supabase. Το δωμάτιο καθαρίζει ανενεργές συμμετοχές μετά από δύο ώρες σε δωμάτιο που περιμένει ή ολοκλήρωσε τη συνεδρία. Το κοινό χρονόμετρο περιέχει μόνο διάρκεια και ώρα έναρξης. Δεν δημοσιοποιούνται αναγνωριστικά λογαριασμών ή προσωπικά στοιχεία συμμετεχόντων.</p>
   </section>
-
   <h2 data-el="3. Τρίτες υπηρεσίες" data-en="3. Third-party services">3. Τρίτες υπηρεσίες</h2>
   <p data-el="Η σελίδα χρησιμοποιεί τις εξής υπηρεσίες, που μπορεί να επεξεργάζονται δεδομένα με τον δικό τους τρόπο:" data-en="The site uses the following services, which may process data under their own policies:">Η σελίδα χρησιμοποιεί τις εξής υπηρεσίες, που μπορεί να επεξεργάζονται δεδομένα με τον δικό τους τρόπο:</p>
   <ul>
     <li data-el="Brevo, για το newsletter. Η πολιτική τους είναι διαθέσιμη στον ιστότοπό τους." data-en="Brevo, for the newsletter. Their policy is available on their website.">Brevo, για το newsletter. Η πολιτική τους είναι διαθέσιμη στον ιστότοπό τους.</li>
         <li data-el="Supabase, για τη διαχείριση λογαριασμών και τον ιδιωτικό συγχρονισμό." data-en="Supabase, for account management and private syncing.">Supabase, για τη διαχείριση λογαριασμών και τον ιδιωτικό συγχρονισμό.</li>
     <li data-el="Google, για την ταυτοποίηση όταν επιλέγεις σύνδεση με Google. Η Google επεξεργάζεται τα απαραίτητα στοιχεία σύνδεσης σύμφωνα με τη δική της πολιτική απορρήτου." data-en="Google, for authentication when you choose Google sign-in. Google processes the sign-in information needed for this service under its own privacy policy.">Google, για την ταυτοποίηση όταν επιλέγεις σύνδεση με Google. Η Google επεξεργάζεται τα απαραίτητα στοιχεία σύνδεσης σύμφωνα με τη δική της πολιτική απορρήτου.</li>
-    <li data-el="GitHub Pages, που φιλοξενεί τη σελίδα." data-en="GitHub Pages, which hosts the site.">GitHub Pages, που φιλοξενεί τη σελίδα.</li>
-    
+    <li data-el="Cloudflare, που φιλοξενεί τη σελίδα." data-en="Cloudflare, which hosts the site.">Cloudflare, που φιλοξενεί τη σελίδα.</li>
     <li data-el="PostHog (ευρωπαϊκό endpoint), για προαιρετικά στατιστικά χρήσης. Φορτώνεται και στέλνει συμβάντα μόνο αφού επιλέξεις «Αποδοχή»· χωρίς ταυτοποίηση λογαριασμού ή email, χωρίς autocapture και χωρίς καταγραφή συνεδριών." data-en="PostHog (EU endpoint), for optional usage analytics. It loads and sends events only after you choose “Allow”, with no account or email identification, no autocapture and no session recording.">PostHog (ευρωπαϊκό endpoint), για προαιρετικά στατιστικά χρήσης. Φορτώνεται και στέλνει συμβάντα μόνο αφού επιλέξεις «Αποδοχή»· χωρίς ταυτοποίηση λογαριασμού ή email, χωρίς autocapture και χωρίς καταγραφή συνεδριών.</li>
     <li data-el="Sentry (ευρωπαϊκό endpoint), για καθαρισμένες αναφορές σφαλμάτων. Στέλνονται μόνο αφού επιλέξεις «Αποδοχή»· χωρίς email, περιεχόμενο ημερολογίου/αναζήτησης, ταυτοποίηση λογαριασμού, breadcrumbs ή καταγραφή συνεδριών." data-en="Sentry (EU endpoint), for scrubbed error reports. Sent only after you choose “Allow”, with no email, diary/search content, account identification, breadcrumbs or session recording.">Sentry (ευρωπαϊκό endpoint), για καθαρισμένες αναφορές σφαλμάτων. Στέλνονται μόνο αφού επιλέξεις «Αποδοχή»· χωρίς email, περιεχόμενο ημερολογίου/αναζήτησης, ταυτοποίηση λογαριασμού, breadcrumbs ή καταγραφή συνεδριών.</li>
     <li data-el="Spotify, όταν εμφανίζεις μια playlist. Το Spotify μπορεί να λάβει δεδομένα από τον browser σου μόλις φορτώσει το ενσωματωμένο player. Αν δεν θέλεις, μην ανοίγεις τις playlists." data-en="Spotify, when you show a playlist. Spotify may receive data from your browser once its embedded player loads. If you prefer not to, do not open the playlists.">Spotify, όταν εμφανίζεις μια playlist. Το Spotify μπορεί να λάβει δεδομένα από τον browser σου μόλις φορτώσει το ενσωματωμένο player. Αν δεν θέλεις, μην ανοίγεις τις playlists.</li>
@@ -137,52 +101,35 @@ if ("serviceWorker" in navigator) {
       <li data-el="Telegram, για το Nepsis Bot, μόνο όταν επιλέγεις να το χρησιμοποιήσεις." data-en="Telegram, for the Nepsis Bot, only when you choose to use it.">Telegram, για το Nepsis Bot, μόνο όταν επιλέγεις να το χρησιμοποιήσεις.</li>
     <li data-el="Cloudflare (Workers), για φιλοξενία/καθρέφτη του site." data-en="Cloudflare (Workers), for site hosting/mirroring.">Cloudflare (Workers), για φιλοξενία/καθρέφτη του site.</li>
 </ul>
-
   <h2 id="analytics-consent" data-el="4. Προαιρετικά στατιστικά και συγκατάθεση" data-en="4. Optional analytics and consent">4. Προαιρετικά στατιστικά και συγκατάθεση</h2>
     <p data-el="Τα στατιστικά είναι απενεργοποιημένα μέχρι να επιλέξεις «Αποδοχή». Αν επιλέξεις «Απόρριψη», δεν αποστέλλονται στατιστικά δεδομένα. Η επιλογή σου αποθηκεύεται στον browser της συσκευής σου και μπορείς να την αλλάξεις οποτεδήποτε από το κουμπί «Ρυθμίσεις στατιστικών». Η καταγραφή και η αναπαραγωγή συνεδριών είναι απενεργοποιημένες." data-en="Analytics remain disabled until you choose “Allow”. If you choose “Reject”, no analytics data is sent. Your choice is stored in your device browser and can be changed at any time using “Analytics settings”. Session recording/replay is disabled.">Τα στατιστικά είναι απενεργοποιημένα μέχρι να επιλέξεις «Αποδοχή». Αν επιλέξεις «Απόρριψη», δεν αποστέλλονται στατιστικά δεδομένα. Η επιλογή σου αποθηκεύεται στον browser της συσκευής σου και μπορείς να την αλλάξεις οποτεδήποτε από το κουμπί «Ρυθμίσεις στατιστικών». Η καταγραφή και η αναπαραγωγή συνεδριών είναι απενεργοποιημένες.</p>
     <p data-el="Με συγκατάθεση, στέλνονται στο PostHog συμβάντα χρήσης και στο Sentry καθαρισμένες αναφορές σφαλμάτων χωρίς σύνδεση με τον λογαριασμό ή το email σου. Δεν στέλνουμε email, περιεχόμενο ημερολογίου, απαντήσεις ελεύθερου κειμένου ή το user ID του λογαριασμού σου· δεν γίνεται autocapture ούτε καταγραφή συνεδριών. Ο πάροχος μπορεί να επεξεργάζεται τεχνικά μεταδεδομένα της σύνδεσης. Ο χρόνος διατήρησης εξαρτάται από τις ρυθμίσεις του παρόχου." data-en="With consent, usage events are sent to PostHog and scrubbed error reports to Sentry without being linked to your account or email. We do not send email, diary content, free-text answers or your account user ID; there is no autocapture or session recording. The provider may process technical connection metadata. Retention depends on the provider’s settings.">Με συγκατάθεση, στέλνονται στο PostHog συμβάντα χρήσης και στο Sentry καθαρισμένες αναφορές σφαλμάτων χωρίς σύνδεση με τον λογαριασμό ή το email σου. Δεν στέλνουμε email, περιεχόμενο ημερολογίου, απαντήσεις ελεύθερου κειμένου ή το user ID του λογαριασμού σου· δεν γίνεται autocapture ούτε καταγραφή συνεδριών. Ο πάροχος μπορεί να επεξεργάζεται τεχνικά μεταδεδομένα της σύνδεσης. Ο χρόνος διατήρησης εξαρτάται από τις ρυθμίσεις του παρόχου.</p>
-
   <h2 data-el="5. Για πόσο κρατάμε τα δεδομένα" data-en="5. How long we keep data">5. Για πόσο κρατάμε τα δεδομένα</h2>
   <p data-el="Τα στοιχεία λογαριασμού, προόδου, προσωπικού χώρου και οι παλαιότερες σημειώσεις λογαριασμού διατηρούνται όσο χρησιμοποιείς τον λογαριασμό σου ή μέχρι να ζητήσεις τη διαγραφή τους. Οι τοπικές σημειώσεις και οι κρυπτογραφημένες καταχωρίσεις του ιδιωτικού ημερολογίου παραμένουν στον browser μέχρι να τις διαγράψεις ή να καθαρίσεις τα δεδομένα του browser. Οι συμμετοχές στα Focus Rooms διαγράφονται αυτόματα μετά από δύο ώρες αδράνειας σε δωμάτιο που περιμένει, έχει προγραμματισμένη έναρξη ή έχει ολοκληρώσει τη συνεδρία, ή όταν διαγραφεί ο λογαριασμός σου. Τα εξαγόμενα backup παραμένουν εκεί όπου τα αποθηκεύεις. Το email του newsletter κρατιέται μέχρι να διαγραφείς." data-en="Account, progress, personal-space and older account-note data are kept while you use your account or until you request deletion. Local notes and encrypted private-diary entries remain in your browser until you delete them or clear browser data. Focus Room memberships are cleared after two hours of inactivity in a waiting, scheduled or completed room, or when your account is deleted. Exported backups remain wherever you save them. Your newsletter email is kept until you unsubscribe.">Τα στοιχεία λογαριασμού, προόδου, προσωπικού χώρου και ημερολογίου διατηρούνται όσο χρησιμοποιείς τον λογαριασμό σου ή μέχρι να ζητήσεις τη διαγραφή τους. Οι τοπικές καταχωρίσεις παραμένουν στη συσκευή μέχρι να τις διαγράψεις ή να καθαρίσεις τα δεδομένα του browser. Το email του newsletter κρατιέται μέχρι να διαγραφείς.</p>
-
   <h2 data-el="6. Τα δικαιώματά σου" data-en="6. Your rights">6. Τα δικαιώματά σου</h2>
   <p data-el="Μπορείς να ζητήσεις πρόσβαση, διόρθωση ή διαγραφή των δεδομένων σου γράφοντας στο nepsis.corp@gmail.com. Μπορείς επίσης να διαγράψεις τις τοπικές καταχωρίσεις από τη συσκευή σου. Μπορείς να διαγραφείς από το newsletter όποτε θέλεις." data-en="You can request access, correction or deletion of your data by emailing nepsis.corp@gmail.com. You can also delete local entries from your device. You can unsubscribe from the newsletter at any time.">Μπορείς να ζητήσεις πρόσβαση, διόρθωση ή διαγραφή των δεδομένων σου γράφοντας στο nepsis.corp@gmail.com. Μπορείς επίσης να διαγράψεις τις τοπικές καταχωρίσεις από τη συσκευή σου. Μπορείς να διαγραφείς από το newsletter όποτε θέλεις.</p>
-
   <div class="note">
     <p data-el="Μπορείς να εξερευνήσεις το Nepsis χωρίς λογαριασμό. Η σύνδεση είναι προαιρετική και χρειάζεται μόνο για συγχρονισμό και ιδιωτικές λειτουργίες." data-en="You can explore Nepsis without an account. Sign-in is optional and is used for syncing and private features.">Μπορείς να εξερευνήσεις το Nepsis χωρίς λογαριασμό. Η σύνδεση είναι προαιρετική και χρειάζεται μόνο για συγχρονισμό και ιδιωτικές λειτουργίες.</p>
   </div>
-
-  <footer>
-    <a href="./" data-el="Επιστροφή στην αρχική" data-en="Back to home">Επιστροφή στην αρχική</a>
-    ·
-    <a href="terms" data-el="Όροι χρήσης" data-en="Terms of service">Όροι χρήσης</a>
-  <span><a href="mailto:nepsis.corp@gmail.com" data-el="Κάτι δεν λειτουργεί;" data-en="Something wrong?">Κάτι δεν λειτουργεί;</a></span>
-<span><a href="research" data-el="Η έρευνα" data-en="Research">Η έρευνα</a> · <a href="community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></span>
-<nav class="footer-social" aria-label="Κοινωνικά δίκτυα Nepsis" data-aria-el="Κοινωνικά δίκτυα Nepsis" data-aria-en="Nepsis on social media"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nepsis.io" data-aria-el="Instagram @nepsis.io" data-aria-en="Instagram @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nepsis.io" data-aria-el="TikTok @nepsis.io" data-aria-en="TikTok @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 4c.4 2.6 2 4.4 5 4.8"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nepsisio" data-aria-el="YouTube @nepsisio" data-aria-en="YouTube @nepsisio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.8v4.4L14.5 12z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer" aria-label="Discord Nepsis" data-aria-el="Discord Nepsis" data-aria-en="Nepsis on Discord"><span>Discord</span></a></nav></footer>
-  </main>
-
-<script src="assets/js/pages/privacy-1.js"></script>
-
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js" integrity="sha384-0FwbSMlcCBgRZIAIN+i1xVrAbgrwSmKYej7zCCFlPpv50NGur87UfaeG1l13efmX" crossorigin="anonymous"></script>
-
-<script src="assets/js/site-interactions.js?v=207"></script>
-
-
-<script src="assets/js/site-motion.js"></script>
-
-
-<script src="assets/js/dialogs.js"></script>
-<script src="assets/js/site-config.js"></script>
-<script src="assets/js/site-navigation.js?v=197"></script>
-<script src="assets/js/site-preferences.js"></script>
-<script src="assets/js/ambient-sounds.js"></script>
-<script src="assets/js/site-dock.js?v=209" defer></script>
-<script src="assets/js/window-chrome.js" defer></script>
-<script src="assets/js/warm-pages.js?v=166" defer></script>
-<script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/islands.js?v=31" defer></script>
-<script src="assets/js/v11.js?v=209" defer></script><script src="assets/js/simple-v207.js?v=209" defer></script></body>
+  </div>
+</main>
+<!-- nepsis:footer -->
+<footer class="site-foot"><div class="wrap">
+<div class="site-foot__groups"><section><h2 data-el="Εστίαση" data-en="Focus">Εστίαση</h2><a href="practice" data-key="stages"><span data-el="Χρονόμετρο" data-en="Timer">Χρονόμετρο</span></a><a href="focus-zone" data-key="zone"><span data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</span></a><a href="reset" data-key="reset"><span data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</span></a><a href="break" data-key="break"><span data-el="Παιχνίδια διαλείμματος" data-en="Break games">Παιχνίδια διαλείμματος</span></a><a href="desktop" data-key="desktop"><span data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</span></a></section>
+<section><h2 data-el="Μάθηση" data-en="Learn">Μάθηση</h2><a href="library" data-key="library"><span data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span></a><a href="tips/" data-key="tips"><span data-el="Σημειώσεις" data-en="Notes">Σημειώσεις</span></a><a href="practice#quiz" data-key="quiz"><span data-el="Κουίζ" data-en="Quiz">Κουίζ</span></a><a href="exams" data-key="exams"><span data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</span></a></section>
+<section><h2 data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</h2><a href="my-nepsis" data-key="today"><span data-el="Σήμερα και πρόοδος" data-en="Today and progress">Σήμερα και πρόοδος</span></a><a href="diary" data-key="diary"><span data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</span></a><a href="card" data-key="card"><span data-el="Κάρτα προόδου" data-en="Progress card">Κάρτα προόδου</span></a></section>
+<section><h2 data-el="Μαζί" data-en="Together">Μαζί</h2><a href="community" data-key="community"><span data-el="Κοινότητα στο Discord" data-en="Discord community">Κοινότητα στο Discord</span></a><a href="coach" data-key="coach"><span data-el="Nepsis Bot στο Telegram" data-en="Nepsis Bot on Telegram">Nepsis Bot στο Telegram</span></a></section>
+<section><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section></div>
+<div class="site-foot__base"><p class="site-foot__social"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener">Discord</a></p>
+<p class="foot"><a href="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a><a href="terms" data-el="Όροι χρήσης" data-en="Terms">Όροι χρήσης</a><a href="community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></p>
+<p class="site-foot__build">© 2026 Nepsis · <span class="v11-build">Nepsis v210</span></p></div>
+</div></footer>
+<!-- /nepsis:footer -->
+<!-- nepsis:scripts -->
+<script src="assets/js/site-config.js?v=210" defer></script>
+<script src="assets/js/shell.js?v=210" defer></script>
+<script src="assets/js/things.js?v=210" defer></script>
+<script src="assets/js/analytics.js?v=210" defer></script>
+<!-- /nepsis:scripts -->
+</body>
 </html>

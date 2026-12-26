@@ -1,77 +1,10 @@
-/* Nepsis microinteractions (2026-12-17, saved-collection 1/5).
-   One motion language from tokens.css: spring press (polish.css),
-   sliding tab indicator, count-up progress numbers, dialogs opening
-   from the tapped card/button, animated undo toast.
-   Everything is interruptible: CSS transitions retarget from their
-   current value, count-up cancels its rAF when a new value arrives,
-   and prefers-reduced-motion turns all of it off. */
+/* Small answers to what a person does: progress numbers count up, windows
+   open from the button that was pressed, undo appears and leaves by itself.
+   Each can be interrupted, and reduced motion turns them off. */
 (function () {
   "use strict";
   var reduce = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- Sliding tab indicator ----------
-     One pill travels to the active item, changing position AND width
-     together. The active item keeps its text colour; its background
-     becomes transparent so only the travelling pill shows. */
-  var GROUPS = [
-    { box: ".filters", item: ".filter", active: ".filter.active" },
-    { box: ".free-time-chips", item: ".pill", active: ".pill.active" },
-    { box: ".custom-stage-patterns", item: ".pill", active: ".pill.active" }
-  ];
-
-  function enhanceGroup(cfg) {
-    var box = document.querySelector(cfg.box);
-    /* Expando, not dataset: islands.js re-renders <main> from serialized
-       markup, and a serialized flag would block enhancing the live copy. */
-    if (!box || box.__npSliding) return;
-    var items = box.querySelectorAll(cfg.item);
-    if (items.length < 2) return;
-    box.__npSliding = true;
-    box.querySelectorAll(".np-tab-indicator").forEach(function (n) { n.remove(); });
-    box.classList.add("np-sliding");
-    var pill = document.createElement("span");
-    pill.className = "np-tab-indicator";
-    pill.setAttribute("aria-hidden", "true");
-    box.insertBefore(pill, box.firstChild);
-
-    var placed = false;
-    function move(instant) {
-      var active = box.querySelector(cfg.active);
-      if (!active) { pill.classList.remove("is-visible"); return; }
-      if (instant || reduce) pill.classList.add("no-transition");
-      pill.style.width = active.offsetWidth + "px";
-      pill.style.height = active.offsetHeight + "px";
-      pill.style.transform =
-        "translate(" + active.offsetLeft + "px," + active.offsetTop + "px)";
-      if (!pill.classList.contains("is-visible")) pill.classList.add("is-visible");
-      if (instant || reduce) {
-        void pill.offsetWidth; /* commit the jump before transitions return */
-        pill.classList.remove("no-transition");
-      }
-      placed = true;
-    }
-    move(true);
-    /* Active class flips after click handlers run; observe instead of
-       guessing order. Rapid taps retarget the same transition, so the
-       pill never jumps or queues. */
-    new MutationObserver(function (records) {
-      /* Ignore our own pill mutations or this loops forever. */
-      if (records.every(function (r) { return r.target === pill; })) return;
-      move(false);
-    }).observe(box, {
-      attributes: true, attributeFilter: ["class", "aria-pressed"], subtree: true
-    });
-    window.addEventListener("resize", function () { move(true); });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { move(true); });
-    }
-    /* The React island re-renders <main> on some pages; if this box is
-       replaced, the fresh copy gets enhanced by the observer below. */
-    if (!placed) move(true);
-  }
-
-  function enhanceAll() { GROUPS.forEach(enhanceGroup); bindCounts(); }
 
   /* ---------- Count-up progress / result numbers ----------
      Never the running timer: only stat/result figures. A new value
@@ -108,14 +41,7 @@
       if (Number.isFinite(target)) animateTo(target);
     }).observe(el, { childList: true, characterData: true, subtree: true });
   }); }
-  /* Library/my-nepsis main is re-rendered by islands.js after load;
-     re-enhance the live copy (expando guards prevent double-binding). */
-  enhanceAll();
-  var tries = 0;
-  var retry = setInterval(function () {
-    enhanceAll();
-    if (++tries > 12) clearInterval(retry);
-  }, 400);
+  bindCounts();
 
   /* ---------- Cards/dialogs open from where they were tapped ---------- */
   var lastOrigin = null;
@@ -181,5 +107,5 @@
     toastTimer = setTimeout(dismissToast, 6000);
   }
 
-  window.NepsisMicro = { undo: undo, enhanceTabs: enhanceAll };
+  window.NepsisMicro = { undo: undo };
 })();

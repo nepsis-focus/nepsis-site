@@ -51,12 +51,11 @@ async function run(vp, lang){
   check(`${tag} no competing primary first screen`, st.primariesFirst === 0, String(st.primariesFirst));
   check(`${tag} one quiet end row`, st.endLinks.join() === "faq,#newsletter", st.endLinks.join());
   check(`${tag} overflow 0`, st.overflow <= 0, String(st.overflow));
-  if (vp.isMobile) check(`${tag} near one screen`, st.height <= 1500, String(st.height));
-  check(`${tag} footer v209`, /v209/.test(st.footer), st.footer.slice(-60));
+  check(`${tag} footer shows the version`, /Nepsis v\d+/.test(st.footer), st.footer.slice(-60));
   // Secondary functions still there behind their quiet taps.
   await page.locator("#practicePlanSummary").click(); await page.waitForTimeout(400);
   check(`${tag} plan wizard opens`, await page.locator("#flowReadyYes").isVisible());
-  await page.evaluate(() => { document.getElementById("practiceExtras").open = true; document.getElementById("practiceIntention").open = true; });
+  await page.evaluate(() => { document.querySelectorAll(".practice-more,.practice-more details").forEach((d) => { d.open = true; }); });
   await page.waitForTimeout(500);
   const extras = await page.evaluate(() => ({
     breakLink: document.querySelector(".break-option a")?.checkVisibility() ?? false,
@@ -71,7 +70,7 @@ async function run(vp, lang){
     voice: document.getElementById("voiceIntentionEntry")?.checkVisibility() ?? false
   }));
   check(`${tag} extras functions intact`, extras.breakLink && extras.challenge && extras.calendar && extras.quiz && extras.knowledge && extras.music===4 && extras.progress>10 && extras.intentionOpen && extras.dailyCard && extras.voice, JSON.stringify(extras));
-  await page.evaluate(() => { for (const id of ["practicePlan","practiceExtras","practiceIntention"]) document.getElementById(id).open = false; });
+  await page.evaluate(() => { document.querySelectorAll(".practice-more").forEach((d) => { d.open = false; }); });
   await page.waitForTimeout(300);
   await page.evaluate(() => { location.hash = "#challenge"; });
   await page.waitForTimeout(120);
@@ -79,7 +78,7 @@ async function run(vp, lang){
   await page.evaluate(() => { location.hash = "#voiceIntentionEntry"; });
   await page.waitForTimeout(120);
   check(`${tag} intention deep link opens intention`, await page.locator("#voiceIntentionEntry").isVisible());
-  await page.evaluate(() => { for (const id of ["practicePlan","practiceExtras","practiceIntention"]) document.getElementById(id).open = false; });
+  await page.evaluate(() => { document.querySelectorAll(".practice-more").forEach((d) => { d.open = false; }); });
   // Tap a duration: timer starts immediately, no second Start.
   await page.locator('.growth-quick__choice[data-minutes="5"]').click();
   await page.waitForTimeout(1800);

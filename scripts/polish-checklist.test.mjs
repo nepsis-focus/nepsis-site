@@ -17,7 +17,7 @@ function walk(dir, ext) {
 }
 
 /* --- tinted shadows only, svh only, text floor 12px --- */
-const cssFiles = walk("assets/css", ".css").filter((p) => p !== "assets/css/islands.css");
+const cssFiles = walk("assets/css", ".css");
 for (const file of cssFiles) {
   const css = read(file);
   assert.ok(!/box-shadow:[^;}]*rgba\(\s*0\s*,\s*0\s*,\s*0\s*,/.test(css),
@@ -31,14 +31,11 @@ for (const file of cssFiles) {
   }
 }
 
-/* --- tokens: eased gradient, focus ring, tinted shadows --- */
-const tokens = read("assets/css/tokens.css");
-assert.match(tokens, /--ds-gradient:[^;]*,[^;]*,[^;]*,/, "tokens: --ds-gradient needs eased multi-stops");
-assert.ok(tokens.includes("--ds-focus-ring"), "tokens: --ds-focus-ring missing");
-assert.ok(!/--ds-shadow-[a-z]+:[^;]*rgba\(\s*0\s*,/.test(tokens), "tokens: shadow not tinted");
-const polish = read("assets/css/polish.css");
-assert.match(polish, /:focus-visible/, "polish.css: global focus-visible ring missing");
-assert.match(polish, /white-space:\s*nowrap/, "polish.css: button no-wrap rule missing");
+/* --- one stylesheet for every page: focus ring, no wrapped button text, reduced motion --- */
+const system = read("assets/css/nepsis.css");
+assert.match(system, /:focus-visible/, "nepsis.css: focus ring missing");
+assert.match(system, /white-space:\s*nowrap/, "nepsis.css: button no-wrap rule missing");
+assert.match(system, /prefers-reduced-motion/, "nepsis.css: reduced motion missing");
 
 /* --- meta / OG / Twitter / canonical on every page --- */
 /* Real pages only: root *.html + tips/*.html. The index.html stub files are

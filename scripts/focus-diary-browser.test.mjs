@@ -50,12 +50,17 @@ try {
     if (!cacheName) return false;
     const cache = await caches.open(cacheName);
     return Boolean(
-      await cache.match(new URL("assets/css/theme.css", location.href)) &&
-      await cache.match(new URL("desktop/ui/fonts/nunito.woff2", location.href)) &&
-      await cache.match(new URL("assets/js/ambient-sounds.js", location.href))
+      await cache.match(new URL("assets/css/nepsis.css", location.href)) &&
+      await cache.match(new URL("assets/fonts/manrope-greek.woff2", location.href)) &&
+      await cache.match(new URL("assets/js/pages/diary-1.js", location.href))
     );
   }, { timeout: 20000 });
+  // The suggestion to install is for people who came back, never for a first visit.
   const installPrompt = page.locator(".np-install-prompt");
+  await page.waitForTimeout(1500);
+  assert.equal(await installPrompt.isVisible().catch(() => false), false, "a first visit is not interrupted");
+  await page.evaluate(() => localStorage.setItem("nepsis-first-seen", String(Date.now() - 3600000)));
+  await page.reload({ waitUntil: "domcontentloaded" });
   await installPrompt.waitFor({ state: "visible", timeout: 10000 });
   assert.match(await installPrompt.locator(".np-install-prompt__text").textContent(), /Πρόσθεσε το Nepsis/);
   await installPrompt.locator(".np-install-prompt__install").click();
@@ -140,6 +145,7 @@ try {
   assert.equal(await input.isVisible(), false, "pre-session input should hide while the timer is running");
 
   const prompt = page.locator(".focus-diary-prompt");
+  await page.locator("#customSessionOverlay [data-session-close]").click(); // the break goes on; the diary waits under it
   await prompt.waitFor({ state: "visible", timeout: 15000 });
   assert.ok(actions.includes("start") && actions.includes("complete"), "mock timer should start and complete");
   await prompt.locator("textarea[data-diary-reflection]").fill(reflection);

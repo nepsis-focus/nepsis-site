@@ -70,7 +70,8 @@ const scanContrast = () => {
   const out = [];
   for (const e of document.querySelectorAll("body *")) {
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
-    if (!own || e.disabled) continue;
+    // The back link lies on the wall of the title, a sibling; guardrails-browser measures it there.
+    if (!own || e.disabled || e.closest(".back")) continue;
     const s = getComputedStyle(e), r = e.getBoundingClientRect();
     if (s.display === "none" || s.visibility === "hidden" || r.width === 0 || r.height === 0) continue;
     let op = 1;

@@ -21,7 +21,8 @@ for (const vp of [{name:"mobile",width:390,height:844},{name:"desktop",width:144
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({status:200, contentType:mime[path.extname(f)]||"application/octet-stream", body:fs.readFileSync(f)});
     return r.fulfill({status:404, body:"nf"});
   });
-  await page.goto(`${base}/premium.html#workbooks`, {waitUntil:"load"}); await page.waitForTimeout(1200);
+  await page.goto(`${base}/premium.html#workbooks`, {waitUntil:"load"}); await page.waitForTimeout(600);
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
   const r = await page.evaluate(() => ({
     card: !!document.getElementById("plusStatus"),
     tabs: document.querySelectorAll("[data-plus-state]").length,
@@ -55,4 +56,3 @@ await browser.close();
 if (failures.length) { console.log("PLUS-WORKBOOKS RED:", failures.join(", ")); process.exit(1); }
 console.log("PLUS-WORKBOOKS GREEN");
 
-// CI rerun 2026-12-22: browser-smoke failure check

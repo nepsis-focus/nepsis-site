@@ -188,7 +188,7 @@
     btn.setAttribute("aria-label", LABELS[lang] + (lang === "el" ? ", αλλαγή γλώσσας" : ", change language"));
     btn.setAttribute("aria-haspopup", "menu");
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = "<span>" + LABELS[lang] + '</span><span class="nepsis-lang-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+    btn.innerHTML = "<span>" + (lang === "el" ? "ΕΛ" : lang.toUpperCase()) + '</span><span class="nepsis-lang-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
     host.innerHTML = "";
     host.appendChild(btn);
 
@@ -254,7 +254,9 @@
 
   function init() {
     buildSelector();
-    if (lang === "el") { applyAll(); readyResolve(lang); return; }
+    // Authored el/en copy is applied at once; other languages refine it when their dictionary lands.
+    applyAll();
+    if (lang === "el") { readyResolve(lang); return; }
     var base = basePath();
     Promise.all([
       lang === "en" ? Promise.resolve({}) : fetch(base + "assets/i18n/" + lang + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),

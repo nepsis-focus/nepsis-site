@@ -1,63 +1,92 @@
-# Nepsis design tokens («Ζεστό Φως», light only)
+# Nepsis design system: a shelf of real tools
 
-Source of truth: `assets/css/theme.css`. This file documents the tokens
-that are already live. It changes no visual output.
+One stylesheet, `assets/css/nepsis.css`, holds every token, control and shared layer. A page adds at most
+one or two small files from `assets/css/pages/` for what only it has.
 
-## Color
+## The idea
 
-Warm paper and ink. The site is light only; there is no dark theme.
+Nepsis is about putting the phone down and using your hands and your head. So the site looks like a shelf
+of real tools: a clay timer, an hourglass, a notebook, wooden blocks. Every section stands on a wall made of
+a material (paper, plaster, felt) in a brand colour. Whatever you press is a slab with an edge that goes
+down under the finger.
+
+The boldness is spent on the objects and the timer. Everything around them stays quiet.
+
+## Colour (brand palette, unchanged)
 
 | Token | Value | Role |
 |---|---|---|
-| `--np-canvas` | `#FFFDF8` | Page background |
-| `--np-surface` | `#FFFFFF` | Cards, panels, header |
-| `--np-surface-muted` | `#F7F0E6` | Quiet fills (drawers, chips) |
-| `--np-text` | `#25211E` | Body and heading text |
-| `--np-muted` | `#6E655C` | Secondary text |
-| `--np-border` | `#EDE4D8` | Borders and dividers |
-| `--np-accent` | `#B8501A` | Primary buttons, focus, active states |
-| `--np-on-accent` | `#FFFFFF` | Text on primary buttons (AA contrast) |
-| `--np-accent-soft` | `rgba(184,80,26,.10)` | Tinted backgrounds |
-| `--np-accent-border` | `rgba(184,80,26,.40)` | Accent borders, button shadow |
-| `--np-focus` | `#B8501A` | Keyboard focus outline |
-| `--nx-whop` | `#D97706` | Whop / Nepsis+ purchase buttons only, with dark text |
+| `--night` | `#2B0D03` | page |
+| `--cocoa` | `#3D1407` | surfaces, quiet slabs |
+| `--umber` | `#4A1A08` | raised surfaces |
+| `--apricot` | `#FBBA72` | main button, focus ring, running timer |
+| `--ember` | `#BB4D00` | wall of the learning and Nepsis+ pages |
+| `--brandy` | `#8F250C` | wall of the personal and about pages |
+| `--cream` | `#FFF3E2` | text |
+| `--sand` | `#F0C49A` | secondary text |
 
-Section accents (`--nx-*`): `--nx-stages #FFE6CF`, `--nx-coach #ECE5F8`,
-`--nx-library #E1EEDA`, `--nx-diary #F4EADB`, `--nx-community #FBE1DC`,
-`--nx-exams #FFF0B8`, `--nx-pause #D9F0E6`. Each one tints one area.
+Walls are chosen with `data-wall` on `<body>`: `focus` apricot, `learn` and `plus` ember, `me` and `about`
+brandy, `together` clay. The wall says where you are before you read a word.
 
-Rules: the Whop orange is reserved for purchase buttons. The copper
-`#B8501A` is the brand fill for everything else. Do not add navy or dark
-backgrounds.
+Text contrast is at least 4.5:1 (3:1 for large text); `scripts/guardrails-browser.test.mjs` measures it.
 
-## Typography
+## Type
 
-- Family: `Nunito, ui-rounded, system-ui, sans-serif`.
-- Antialiasing on; `text-rendering: optimizeLegibility`.
-- The type scale (sizes, line heights) is not yet tokenized. Pages set
-  it individually. Phone header controls use 16px.
+- **Sofia Sans Condensed 800** for headings and the timer: a workshop sign, large and tight.
+- **Manrope** for everything else.
 
-## Spacing and shape
+Both are served from `assets/fonts/`, with separate Greek and Latin files. Never smaller than 12px. Fields are at
+least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accents.
 
-Not yet tokenized. Values are set per component. Radius and shadow
-tokens: one shadow exists, `--np-shadow: 0 18px 40px -28px rgba(126,45,10,.28)`,
-used on cards and panels. `--np-modal-shadow` is used on dialogs.
+## Layout
 
-## Components
+- `--page` 1160px, `--gutter` 20 to 40px, `--measure` 66 characters.
+- The same content, in the same order, on a phone and on a computer. Width only changes how many things stand
+  next to each other. The one exception is Focus Zone: a computer pairs with the phone, a phone uses its own
+  motion sensor.
+- Heights in `svh`, never `vh`.
 
-- **Primary button** (`.btn-primary`, `.primary`, `.tool-button`,
-  `.coach-btn`): copper fill, white text, hover `brightness(.94)`.
-- **Cards and panels** (`.card`, `.panel`, `.stat`, `.entry`): white
-  surface, `--np-border`, `--np-shadow`.
-- **Header**: solid white, translucent with blur where supported.
-- **Focus**: 2px copper outline on all interactive elements.
-- **Touch targets**: at most 480px wide, header controls are at least 44px.
-- **Button polish** (`assets/css/polish.css`, loaded last on every page):
-  one pill radius, hover lift, press scale, disabled and focus states for
-  every button family, plus the header sign-in pill, segmented language
-  toggle, coach send button and input focus ring. Page CSS keeps layout;
-  polish only unifies control look and reaction.
+## Controls
+
+| Class | Use |
+|---|---|
+| `.btn` | the one main action of a view |
+| `.btn-quiet` (also `.btn-ghost`, `.secondary`) | everything else |
+| `.tap` | a link that stands alone, so it still has 44px |
+| `.links` | list of destinations with one line each |
+| `details.practice-more`, `details.fold` | things that wait behind a name that says what is inside |
+
+Every control is at least 44×44px, has a visible focus ring, and its label never breaks in two lines.
+
+## Objects
+
+`assets/things/name.webp` is one still picture. `name-turn.webp` has 15 views of the same object, and
+`assets/js/things.js` shows the one that matches the scroll or the mouse. They are our own renders
+(`scripts/things/`, Blender from Python). There is no 3D library on the page. With reduced motion or data saver only the
+still picture is shown.
+
+```html
+<span class="thing" data-thing="timer"><img src="assets/things/timer.webp" width="440" height="440" alt=""></span>
+```
 
 ## Motion
 
-`prefers-reduced-motion` disables animations and transitions.
+Motion answers a person: a slab goes down, an object turns, the knob follows the finger. Nothing moves on its own
+while someone is reading or while a timer runs. `prefers-reduced-motion` stops it all.
+
+## Shell
+
+Head, header, menu, footer and scripts come from `scripts/build-shell.mjs`. Change them there, then:
+
+```
+node scripts/build-shell.mjs          # writes them into every page
+node scripts/build-shell.mjs --check  # fails if a page is out of step
+```
+
+Raise `VERSION` in that file and in `sw.js` whenever CSS or JS changes, so no phone keeps an old copy.
+
+## Language
+
+Greek is the default. Every text has `data-el` and `data-en`; labels have `data-aria-el` and `data-aria-en`.
+`<html lang>` is the one place that says which language is shown, and `assets/js/i18n.js` is the only file that changes
+it. Spanish, Italian, French, German and Portuguese come from `assets/i18n/`; a missing text appears in English.

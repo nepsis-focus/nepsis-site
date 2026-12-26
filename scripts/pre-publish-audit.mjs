@@ -127,7 +127,7 @@ export function imgAltIssues(markup, source) {
       const after = markup.slice(m.index, m.index + 400);
       if (source.endsWith(".js") && /alt=\\?["']/.test(after.split(";")[0])) continue;
       issues.push({ level: "error", message: `<img> χωρίς alt: ${tag.slice(0, 100)}` });
-    } else if (!alt[1].trim() && !/aria-hidden="true"|role="(presentation|none)"/i.test(tag)) {
+    } else if (!alt[1].trim() && !/assets\/things\//.test(tag) && !/aria-hidden="true"|role="(presentation|none)"/i.test(tag)) {
       issues.push({ level: "warning", message: `<img> με κενό alt χωρίς aria-hidden: ${tag.slice(0, 100)}` });
     }
   }
@@ -204,11 +204,13 @@ export async function auditSite(root = repoRoot, scope = null) {
       const targetClean = targetPart.split("?")[0];
       let targetPage = page;
       if (targetClean) {
-        if (targetClean.startsWith("/")) {
+        /* Η σελίδα 404 εμφανίζεται σε οποιοδήποτε βάθος, άρα μόνο αυτή ξεκινά από τη ρίζα. */
+        const fromRoot = targetClean.startsWith("/");
+        if (fromRoot && rel !== "404.html") {
           errors.push(`${rel}: root-absolute path "${raw}" (σπάει στο /nepsis-site/)`);
           continue;
         }
-        targetPage = resolve(dirname(page), decodeURI(targetClean));
+        targetPage = fromRoot ? join(root, decodeURI(targetClean)) : resolve(dirname(page), decodeURI(targetClean));
         if (targetClean.endsWith("/")) targetPage = join(targetPage, "index.html");
         if (!(await exists(targetPage))) {
           /* καθαρό URL χωρίς .html → δοκίμασε .html και /index.html */

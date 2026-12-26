@@ -1,5 +1,5 @@
 /* Brick ritual (v197): anchor chooser (none preselected) + phone flips
- * face-down on tap. Delegated clicks survive islands re-render.
+ * face-down on tap. One delegated click handles every card.
  * No app-locking claim, no guilt/streak. */
 (function () {
   var chosen = null;
@@ -8,7 +8,7 @@
     if (!status) return;
     status.setAttribute("data-el", el);
     status.setAttribute("data-en", en);
-    status.textContent = document.documentElement.lang === "en" ? en : el;
+    status.textContent = document.documentElement.lang === "el" ? el : en;
   }
   document.addEventListener("click", function (e) {
     var guide = document.getElementById("phone-down-ritual");

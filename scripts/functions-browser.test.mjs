@@ -1,0 +1,652 @@
+// Every function of the site, pressed the way a person presses it, on a phone and on a computer.
+// Each flow starts from a fresh visitor. The timer server is imitated; nothing leaves this machine.
+//   node scripts/functions-browser.test.mjs [part of a flow name]
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
+const only = process.argv[2] || "";
+const flows = {};
+const text = (page, selector) => page.locator(selector).first().innerText();
+const seen = (page, selector) => page.locator(selector).first().waitFor({ state: "visible" });
+// The clock rolls its digits, so the time is what its first five characters say.
+const clock = (page, selector) => page.locator(selector).first().evaluate((e) => e.textContent.slice(0, 5));
+const stored = (page, key) => page.evaluate((k) => localStorage.getItem(k), key);
+
+/* ---- timer ---- */
+flows["home: a time starts the timer"] = async (page) => {
+  await page.goto(base + "/");
+  await page.locator('.time-choice[data-minutes="10"]').click();
+  await page.waitForURL(/practice/);
+  await seen(page, "#stage-10.is-running");
+  assert.match(await clock(page, "#stage-10 [data-time]"), /^(10:00|09:5\d)$/);
+};
+flows["home: the dial turns with the keyboard and sets the start button"] = async (page) => {
+  await page.goto(base + "/");
+  const knob = page.locator(".dial__knob").first();
+  await knob.focus();
+  await page.keyboard.press("ArrowRight");
+  const minutes = await knob.getAttribute("aria-valuenow");
+  assert.notEqual(minutes, "25");
+  assert.match(await text(page, "#heroStart"), new RegExp(`Ξεκίνα ${minutes} λεπτά`));
+};
+flows["home: the dial turns by dragging"] = async (page) => {
+  await page.goto(base + "/");
+  await page.waitForTimeout(400);
+  const box = await page.locator(".dial").first().boundingBox();
+  const at = (deg, r = 0.17) => [box.x + box.width * (0.5 + r * Math.sin(deg * Math.PI / 180)), box.y + box.height * (0.5 - r * Math.cos(deg * Math.PI / 180))];
+  await page.mouse.move(...at(150)); await page.mouse.down();
+  for (let deg = 150; deg <= 270; deg += 15) await page.mouse.move(...at(deg));
+  await page.mouse.up();
+  assert.notEqual(await page.locator(".dial__knob").first().getAttribute("aria-valuenow"), "25");
+};
+flows["practice: start, pause, continue, reset"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await seen(page, "#stage-5.is-running");
+  const button = page.locator("#stage-5 [data-start]");
+  await page.waitForFunction(() => /^04:5/.test(document.querySelector("#stage-5 [data-time]").textContent));
+  await button.click();
+  await page.waitForFunction(() => !document.querySelector("#stage-5").classList.contains("is-running") || /Συνέχ/.test(document.querySelector("#stage-5 [data-start]").textContent));
+  const paused = await clock(page, "#stage-5 [data-time]");
+  await page.waitForTimeout(1500);
+  assert.equal(await clock(page, "#stage-5 [data-time]"), paused, "the time stands still while paused");
+  await button.click();
+  await page.waitForFunction((t) => document.querySelector("#stage-5 [data-time]").textContent.slice(0, 5) !== t, paused);
+  if (!(await page.locator("#stage-5 [data-reset]").isVisible())) await button.click();
+  await page.locator("#stage-5 [data-reset]").click();
+  await page.waitForFunction(() => document.querySelector("#stage-5 [data-time]").textContent.startsWith("05:00"));
+};
+flows["practice: a finished stage gives a break, is saved and shows in the calendar"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await seen(page, "[data-finish-break]");
+  const progress = JSON.parse(await stored(page, "nepsis-progress:guest"));
+  assert.equal(Object.values(progress.days)[0][0], 5, "five minutes saved on this device");
+  await page.locator("[data-finish-break]").click();
+  assert.ok(await page.locator(".stage-done-check").evaluate((tick) => tick.getBoundingClientRect().width < 40), "the tick is a small sign, not a cover");
+  await seen(page, "[data-break-count]");
+  await page.locator("[data-finish-close]").click();
+  await page.goto(base + "/my-nepsis");
+  await page.waitForFunction(() => /5/.test(document.querySelector("main").innerText));
+  await page.locator("#history summary").click();
+  assert.match(await text(page, "#historyList"), /5/);
+};
+flows["practice: reload while running keeps the time"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click();
+  await seen(page, "#stage-25.is-running");
+  await page.waitForFunction(() => /session_id":"0/.test(localStorage.getItem("nepsis-timer-session-25") || ""));
+  await page.goto(base + "/practice");
+  await seen(page, "#stage-25.is-running");
+};
+flows["practice: own plan with breaks"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator("#practicePlanSummary").click();
+  await page.locator("#flowReadyYes").click();
+  await page.locator('[data-free-minutes="120"]').click();
+  await page.locator("#flowToRatio").click();
+  await page.locator('[data-custom-pattern="30"]').click();
+  await page.locator("#flowToConfirm").click();
+  assert.match(await text(page, "#flowPlanSummary"), /διαβάσεις/);
+  await page.locator("#customIntention").fill("Κεφάλαιο 2");
+  await page.locator("#customStart").click();
+  await seen(page, ".stage-custom.is-running, .stage.is-running");
+  assert.match(await page.locator("main").innerText(), /Κεφάλαιο 2/);
+};
+/* Alexandros, 2026-12-26: with 25 minutes already running, the hour he chose came out as 25 again. */
+const ownPlan = async (page, pattern) => {
+  await page.locator("#practicePlanSummary").click();
+  await page.locator("#flowReadyYes").click();
+  await page.locator("#flowToRatio").click();
+  await page.locator(`[data-custom-pattern="${pattern}"]`).click();
+  await page.locator("#flowToConfirm").click();
+  await page.locator("#customStart").click();
+  await seen(page, `#stage-${pattern}.stage-custom.is-running`);
+  await page.waitForFunction((n) => /session_id":"0/.test(localStorage.getItem("nepsis-timer-session-custom:" + n) || ""), pattern);
+};
+const running = (page) => page.evaluate(() => [...document.querySelectorAll(".stage.is-running")].map((one) => one.id + " " + one.querySelector("[data-time]").getAttribute("aria-label").slice(0, 2)).join());
+flows["practice: own hour while 25 minutes run is an hour, also after a reload"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click();
+  await seen(page, "#stage-25.is-running");
+  await ownPlan(page, 60);
+  assert.match(await running(page), /^stage-60 (1:|59)$/);
+  await page.reload(); await seen(page, "#stage-60.is-running");
+  assert.match(await running(page), /^stage-60 (1:|59)$/, "the same hour after a reload");
+  await page.goto(base + "/"); await page.goto(base + "/practice"); await seen(page, "#stage-60.is-running");
+  assert.match(await running(page), /^stage-60 (1:|59)$/, "the same hour after leaving and coming back");
+  assert.equal(await stored(page, "nepsis-timer-session-25"), null, "the old timer does not go on behind it");
+  await page.locator("#stage-60 [data-reset]").click();
+  await seen(page, '.growth-quick__choice[data-minutes="25"]');
+  assert.equal(await running(page), "", "a reset plan brings the times back");
+};
+flows["practice: a new plan never gets the time an old plan left"] = async (page) => {
+  await page.goto(base + "/practice"); await ownPlan(page, 60);
+  Object.values(page.server.sessions)[0].since -= 20 * 60000;
+  await page.goto(base + "/practice?custom=1&coachStart=60&customTotal=60&customBlock=60&customBreak=20&customRemaining=60#stage-60");
+  await seen(page, "#stage-60.is-running");
+  assert.match(await running(page), /^stage-60 (1:|59)$/);
+};
+flows["practice: a plan reloaded in the middle still gives its break"] = async (page) => {
+  await page.goto(base + "/practice"); await ownPlan(page, 30);
+  Object.values(page.server.sessions)[0].since -= 30 * 60000 - 2500;
+  await page.reload();
+  await seen(page, "#customSessionOverlay .custom-break-count");
+};
+flows["practice: another time from the home page replaces the running one"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="45"]').click(); await seen(page, "#stage-45.is-running");
+  await page.goto(base + "/"); await page.locator('.time-choice[data-minutes="10"]').click();
+  await seen(page, "#stage-10.is-running"); await page.waitForTimeout(600);
+  assert.match(await running(page), /^stage-10 (10|09)$/);
+  await page.waitForTimeout(900);
+  assert.ok(await page.locator("#stage-10 [data-time]").evaluate((time) => time.getBoundingClientRect().top > 60 && time.getBoundingClientRect().bottom < innerHeight), "the new timer is on the screen");
+};
+flows["practice: 25 minutes that ended while away are counted once"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click(); await seen(page, "#stage-25.is-running");
+  Object.values(page.server.sessions)[0].since -= 26 * 60000;
+  await page.goto(base + "/practice?growthStart=25#stage-25");
+  await seen(page, "[data-finish-break]"); await page.waitForTimeout(600);
+  assert.equal(await running(page), "", "nothing new starts behind the finish window");
+  assert.equal(Object.values(JSON.parse(await stored(page, "nepsis-progress:guest")).days)[0].length, 1);
+};
+flows["practice: a paused time says continue after a reload and can be reset"] = async (page) => {
+  await page.goto(base + "/practice"); await ownPlan(page, 30);
+  await page.waitForTimeout(1200);
+  await page.locator("#stage-30 [data-start]").click();
+  await page.waitForFunction(() => /Συνέχ/.test(document.querySelector("#stage-30 [data-start]").textContent));
+  await page.reload();
+  await page.waitForFunction(() => /Συνέχ/.test(document.querySelector("#stage-30 [data-start]").textContent));
+  await page.locator("#stage-30 [data-reset]").click();
+  await seen(page, '.growth-quick__choice[data-minutes="25"]');
+};
+flows["practice: after the finish one window at a time, and the note is saved"] = async (page) => {
+  page.server.seconds = 2;
+  await page.addInitScript(() => sessionStorage.removeItem("nepsis-book-popup-session"));
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await page.locator("[data-finish-close]").click();
+  const note = page.locator(".reflection-card.open");
+  await seen(page, ".reflection-card.open");
+  assert.equal(await note.evaluate((card) => getComputedStyle(card).position), "relative", "the note lies in the page and covers nothing");
+  await note.locator("textarea").fill("Καλά");
+  await page.waitForTimeout(2200);
+  assert.equal(await page.locator("html.book-popup-open").count(), 0, "no offer over someone who writes");
+  await note.locator("[data-save]").click();
+  assert.match(await stored(page, "nepsis-last-reflection"), /Καλά/);
+  await seen(page, "#bookPopupSheet"); await page.waitForTimeout(500);
+  await page.locator("#bookPopupSheet .book-popup-dismiss").click();
+  await page.waitForFunction(() => !document.documentElement.classList.contains("book-popup-open"));
+};
+flows["break: the phone's back leaves the game, then the page"] = async (page) => {
+  await page.goto(base + "/more"); await page.goto(base + "/break");
+  await page.locator(".break-menu button").first().click(); await seen(page, "#breakStage");
+  await page.goBack(); await seen(page, ".break-menu"); assert.match(page.url(), /break/);
+  await page.locator(".break-menu button").nth(1).click(); await page.locator("#breakBack").click(); await seen(page, ".break-menu");
+  await page.goBack(); await page.waitForURL(/more/);
+};
+flows["practice: own plan goes back a step"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator("#practicePlanSummary").click();
+  await page.locator("#flowReadyNotYet").click();
+  assert.ok((await text(page, "#flowReadyNote")).length > 5);
+  await page.locator("#flowReadyYes").click();
+  await page.locator('[data-flow-step="2"] [data-flow-back]').click();
+  await seen(page, "#flowReadyYes");
+};
+flows["practice: a thought is parked and deleted"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="10"]').click();
+  await seen(page, "#stage-10.is-running");
+  await page.locator("#stage-10 [data-park-input]").fill("να πάρω γάλα");
+  await page.locator("#stage-10 [data-park-save]").click();
+  await page.waitForFunction(() => document.querySelector("#stage-10 [data-park-ok]").textContent.trim());
+  await page.locator("#stage-10 [data-park-review] summary").click();
+  assert.match(await text(page, "#stage-10 [data-park-list]"), /γάλα/);
+  page.once("dialog", (d) => d.accept());
+  await page.locator("#stage-10 [data-park-clear]").click();
+  await page.waitForFunction(() => !/γάλα/.test(document.querySelector("#stage-10").innerText));
+};
+flows["practice: intention goes to the timer"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator("#practiceIntention > summary").click();
+  await page.locator("#voiceIntentionEntry").click();
+  await seen(page, "#voiceIntentionModal.open, #voiceIntentionModal[open], .vi-modal.open");
+  await page.locator("#voiceIntentionText").fill("Να τελειώσω την άσκηση 4");
+  await page.locator("#voiceIntentionStart").click();
+  await seen(page, ".stage.is-running");
+  assert.match(await page.locator("#stageGrid").innerText(), /άσκηση 4/);
+};
+flows["practice: the quiz proposes a stage"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator("#practiceKnowledge > summary").click();
+  const answers = page.locator("#quiz button");
+  for (let i = 0; i < 6; i++) {
+    const open = await page.evaluate(() => { const q = [...document.querySelectorAll("#quiz .q, #quiz [data-q], #quiz .quiz-q")]; return q.length; });
+    const next = answers.nth(open ? i * 3 : 0);
+    if (!(await next.count())) break;
+    await next.click();
+  }
+  assert.match(await text(page, "#quiz"), /λεπτ/);
+};
+flows["practice: music and rain choices"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator("#practiceSound > summary").click();
+  await page.locator('#musicPicks [data-idx="1"]').click();
+  assert.equal(await page.locator('#musicPicks [data-idx="1"]').getAttribute("aria-pressed"), "true");
+  await page.locator("#musicFrame iframe").waitFor({ state: "attached" });
+  await page.locator('#musicPicks [data-idx="none"]').click();
+  await page.waitForFunction(() => !document.querySelector("#musicFrame iframe"));
+  await page.locator('#ambientPicks [data-ambient="0"]').click();
+  await page.locator("#ambientFrame iframe").waitFor({ state: "attached" });
+};
+flows["practice: calendar changes month"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator("#practiceExtras > summary").click();
+  const before = await text(page, "#calendar");
+  await page.locator('#calendar button[aria-label*="ροηγούμεν"]').click();
+  assert.notEqual(await text(page, "#calendar"), before);
+};
+flows["focus zone: start, pause, continue, end"] = async (page) => {
+  await page.goto(base + "/focus-zone");
+  await page.locator('[data-min="10"]').click();
+  await page.locator('[data-mode="visible"]').click();
+  await page.locator("#fzIntention").fill("Σημειώσεις");
+  await page.locator("#fzStart").click();
+  await page.waitForTimeout(600);
+  for (const id of ["#fzSheetAlt", "#fzSheetBtn"]) if (!(await page.locator("#fzZen").isVisible()) && await page.locator(id).isVisible()) await page.locator(id).click();
+  await seen(page, "#fzZen");
+  await page.waitForFunction(() => /9:5\d/.test(document.querySelector("#fzZen").innerText));
+  await page.locator("#fzPauseBtn").click();
+  await page.waitForTimeout(300);
+  const still = await text(page, "#fzClock");
+  await page.waitForTimeout(1300);
+  assert.equal(await text(page, "#fzClock"), still);
+  await page.locator("#fzPauseBtn").click();
+  await page.waitForFunction((t) => document.querySelector("#fzClock").innerText !== t, still);
+  const end = await page.locator("#fzEndBtn").boundingBox();
+  await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2);
+  await page.mouse.down(); await page.waitForTimeout(3300); await page.mouse.up();
+  await page.waitForTimeout(500);
+  if (await page.locator("#fzSheetBtn").isVisible()) await page.locator("#fzSheetBtn").click();
+  await page.locator("#fzZen").waitFor({ state: "hidden" });
+};
+flows["reset: breathing runs, pauses and starts over"] = async (page) => {
+  await page.goto(base + "/reset");
+  const before = await page.locator("main").innerText();
+  await page.locator("#start").click();
+  await page.waitForTimeout(2300);
+  assert.notEqual(await page.locator("main").innerText(), before);
+  assert.match(await text(page, "#start"), /Παύση/);
+  await page.locator("#start").click();
+  assert.match(await text(page, "#start"), /Συνέχ/);
+  await page.locator("#reset").click();
+  assert.match(await text(page, "#start"), /Ξεκ|Έναρξη/);
+};
+flows["break: all ten games open, answer a tap and close"] = async (page) => {
+  await page.goto(base + "/break");
+  await page.locator('[data-difficulty="1"]').click();
+  const games = page.locator(".break-menu button");
+  const count = await games.count();
+  assert.equal(count, 10);
+  for (let i = 0; i < count; i++) {
+    await games.nth(i).click();
+    await seen(page, "#breakBack");
+    await page.waitForTimeout(250);
+    const buttons = page.locator(".break-stage button:not(:disabled):not(#breakBack)");
+    if (await buttons.count()) await buttons.first().click();
+    await page.waitForTimeout(100);
+    await page.locator("#breakBack").click();
+    await games.first().waitFor({ state: "visible" });
+  }
+};
+
+/* ---- studying ---- */
+flows["exams: subject, plan, done, topic, delete"] = async (page) => {
+  await page.goto(base + "/exams");
+  await page.locator("#heroAddSubject").click();
+  await page.locator("#subjectName").fill("Βιολογία");
+  await page.locator("#subjectDate").fill("99/99/2027");
+  await page.locator("#subjectForm button[type=submit]").click();
+  await seen(page, "#subjectDateError");
+  await page.locator("#subjectDate").fill("15/02/2027");
+  await page.locator("#subjectTopics").fill("Κύτταρο, Μεμβράνη");
+  await page.locator("#subjectForm button[type=submit]").click();
+  await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#subjectList").innerText));
+  assert.match(await stored(page, "nepsis-planner-v1"), /2027-02-15/);
+  await page.locator("#planHours button").nth(1).click();
+  const priority = page.locator("#examPlan button", { hasText: "Βιολογία" });
+  if (await priority.count()) await priority.first().click();
+  assert.match(await text(page, "#planToday"), /Βιολογία/);
+  await page.locator('[data-plan-tab="check"]').click();
+  await page.locator('[data-plan-done="check"]').click();
+  assert.match(await text(page, '[data-plan-done="check"]'), /Έγινε σήμερα/);
+  for (const tab of ["check", "review", "mock", "today"]) {
+    await page.locator(`[data-plan-tab="${tab}"]`).click();
+    assert.ok(await page.locator(`[data-plan-tab="${tab}"]`).evaluate((b) => b.classList.contains("is-on")));
+  }
+  await page.locator("#addRevision").click();
+  await page.locator("#topicName").fill("Μίτωση");
+  await page.locator("#topicForm button[type=submit]").click();
+  await page.waitForFunction(() => /Μίτωση/.test(document.querySelector("#revisionList").innerText));
+  await page.reload();
+  await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#subjectList").innerText));
+};
+flows["library: search, filter, save"] = async (page) => {
+  await page.goto(base + "/library");
+  const cards = page.locator(".save-article");
+  const visible = () => page.evaluate(() => [...document.querySelectorAll(".save-article")].filter((b) => b.checkVisibility()).length);
+  const all = await visible();
+  await page.locator("#search").fill("ύπνο");
+  await page.waitForTimeout(150);
+  const some = await visible();
+  assert.ok(some > 0 && some < all, `search narrows ${all} to ${some}`);
+  await page.locator("#search").fill("");
+  await page.locator('[data-filter="calm"]').click();
+  assert.ok(await visible() < all);
+  await page.locator('[data-filter="all"]').click();
+  await cards.first().click();
+  await page.reload();
+  await page.locator('[data-filter="saved"]').click();
+  assert.equal(await visible(), 1);
+};
+flows["contact: topic, checks, opens a ready email"] = async (page) => {
+  await page.goto(base + "/contact");
+  await page.locator('.contact-reason[data-topic="Nepsis+"]').click();
+  assert.equal(await page.locator("#contactTopic").inputValue(), "Nepsis+");
+  await page.locator("#contactForm button[type=submit]").click();
+  await page.locator("#contactName").fill("Δοκιμή");
+  await page.locator("#contactEmail").fill("test@example.com");
+  await page.locator("#contactMsg").fill("Ένα δοκιμαστικό μήνυμα για το Nepsis.");
+  await page.evaluate(() => { window.__mail = []; document.addEventListener("click", (e) => { const a = e.target.closest?.('a[href^="mailto:"]'); if (a) { e.preventDefault(); window.__mail.push(a.href); } }, true); });
+  await page.locator("#contactForm button[type=submit]").click();
+  await page.waitForTimeout(500);
+  assert.ok(await page.evaluate(() => document.querySelector('a[href^="mailto:"][href*="body="]') || window.__mail.length || /email|e-mail|μήνυμα/i.test(document.querySelector("[role=dialog]:not([hidden]), .contact-status, [aria-live]")?.innerText || "")));
+};
+
+/* ---- progress and account ---- */
+flows["my nepsis: mission, goal, routine, profile stay after reload"] = async (page) => {
+  await page.goto(base + "/my-nepsis");
+  await page.locator("#missionInput").fill("Δύο ασκήσεις");
+  await page.locator("#missionForm button[type=submit]").click();
+  await page.locator("#missionDone:not([disabled])").click();
+  await page.locator("#goalInput").fill("Να διαβάσω φυσική");
+  await page.locator("#goalForm button[type=submit]").click();
+  await page.locator("#routineInput").fill("Νερό");
+  await page.locator("#routineForm button[type=submit]").click();
+  await page.locator("#profileName").fill("Άλεξ");
+  await page.locator("#saveProfile").click();
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("#missionInput").value === "Δύο ασκήσεις");
+  const main = await page.locator("main").innerText();
+  assert.match(main, /φυσική/); assert.match(main, /Νερό/);
+  assert.equal(await page.locator("#profileName").inputValue(), "Άλεξ");
+};
+flows["my nepsis: today's step changes and is marked done"] = async (page) => {
+  await page.goto(base + "/my-nepsis");
+  const before = await text(page, "main");
+  await page.locator("#todayChange").click();
+  await page.waitForTimeout(200);
+  assert.notEqual(await text(page, "main"), before);
+  await page.locator("#todayDone").click();
+  await page.waitForTimeout(200);
+};
+flows["account: the window opens, asks for an email, closes"] = async (page) => {
+  await page.goto(base + "/my-nepsis");
+  await page.locator("#accountBtn").click();
+  await seen(page, "#googleSignIn");
+  await page.locator("#emailSignInButton").click();
+  assert.equal(await page.locator("#accountEmail").evaluate((e) => e.checkValidity()), false);
+  await page.keyboard.press("Escape");
+  await page.locator("#googleSignIn").waitFor({ state: "hidden" });
+  await page.goto(base + "/practice");
+  await page.locator("#accBtn").click();
+  await seen(page, "#accGoogle");
+  await page.locator("#accClose").click();
+  await page.locator("#accGoogle").waitFor({ state: "hidden" });
+};
+flows["diary: create, lock, wrong word, unlock, edit, search, delete, export, import"] = async (page) => {
+  const secret = "μια μεγάλη φράση 2026";
+  await page.goto(base + "/diary");
+  await page.locator("#newPass").fill(secret);
+  await page.locator("#confirmPass").fill(secret);
+  await page.locator("#setupForm button[type=submit]").click();
+  await seen(page, "#diaryApp");
+  const write = async (title, body) => {
+    await page.locator("#entryTitle").fill(title); await page.locator("#entryBody").fill(body);
+    await page.locator("#entryForm button[type=submit]").click();
+    await page.locator("#entriesList .entry", { hasText: title }).waitFor();
+  };
+  await write("Πρώτη μέρα", "Κράτησα δέκα λεπτά."); await write("Δεύτερη μέρα", "Σήμερα είκοσι.");
+  await page.locator("#searchEntries").fill("είκοσι");
+  await page.waitForFunction(() => document.querySelectorAll("#entriesList .entry").length === 1);
+  await page.locator("#searchEntries").fill("");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#exportBackup").click()]);
+  const backup = await file.path();
+  const raw = await page.evaluate(() => JSON.stringify(localStorage));
+  assert.ok(!raw.includes("δέκα λεπτά"), "nothing readable is left on the device");
+  await page.locator("#lockDiary").click();
+  await seen(page, "#unlockForm");
+  await page.locator("#unlockPass").fill("λάθος φράση εδώ");
+  await page.locator("#unlockForm button[type=submit]").click();
+  await page.waitForTimeout(1200);
+  assert.ok(await page.locator("#unlockForm").isVisible(), "a wrong phrase does not open it");
+  await page.locator("#unlockPass").fill(secret);
+  await page.locator("#unlockForm button[type=submit]").click();
+  await page.locator("#entriesList .entry").first().waitFor();
+  page.once("dialog", (d) => d.accept());
+  const remove = page.locator("#entriesList .entry").first().locator("button", { hasText: /Διαγραφή/ });
+  await remove.click();
+  await page.waitForTimeout(400);
+  if (await page.locator("#entriesList .entry").count() !== 1) { const ok = page.locator("[role=dialog] button, dialog button").filter({ hasText: /Διαγραφή|Ναι/ }); if (await ok.count()) await ok.first().click(); }
+  await page.waitForFunction(() => document.querySelectorAll("#entriesList .entry").length === 1);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.locator("#importBackupSetup").setInputFiles(backup);
+  const ask = page.locator("dialog[open], [role=dialog]").filter({ has: page.locator("input[type=password]") });
+  await ask.locator("input").first().fill(secret);
+  await ask.locator("button[type=submit], button.primary, button").last().click();
+  await page.waitForFunction(() => document.querySelectorAll("#entriesList .entry").length === 2);
+};
+flows["card: name, choices, copy"] = async (page) => {
+  await page.goto(base + "/card");
+  await page.locator("#cardName").fill("Άλεξ");
+  assert.match(await text(page, "#wcName"), /Άλεξ/);
+  await page.locator("#showMinutes").evaluate((e) => (e.closest("label") || e).click());
+  await page.locator("#copyBtn").click();
+  await page.waitForTimeout(300);
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /\/card\?n=/);
+};
+
+/* ---- help, workbooks, sounds, shell ---- */
+flows["faq: tired chooser, phone ritual, answers open"] = async (page) => {
+  await page.goto(base + "/faq");
+  await page.locator("#tired-studying > summary").click();
+  await page.locator(".ts-choice").first().click();
+  assert.equal(await page.locator('.ts-choice[aria-pressed="true"]').count(), 1);
+  await page.locator("#phone-down-ritual > summary").click();
+  await page.locator(".brick-anchor").first().click();
+  await page.locator("#brickFlipBtn").click();
+  await page.waitForFunction(() => document.querySelector("#brickStatus").textContent.trim());
+  const answer = page.locator(".faq-list details").first();
+  await answer.locator("summary").click();
+  assert.ok(await answer.evaluate((d) => d.open));
+};
+flows["premium: links to Whop, status tabs"] = async (page) => {
+  await page.goto(base + "/premium");
+  assert.ok(await page.locator('a[href^="https://whop.com/nepsis-focus"]').count() >= 2);
+  await page.locator("details:has(#plusStatus) > summary").click();
+  await page.locator('[data-plus-state="other"]').click();
+  assert.match(await text(page, "[data-plus-title]"), /άλλο email/);
+};
+flows["sounds: play rain, change volume, stop"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator("#practiceSound > summary").click();
+  await page.locator(".sounds-btn").click();
+  const panel = page.locator("#nepsisAmbientPanel");
+  await panel.waitFor({ state: "visible" });
+  const sound = panel.locator(".nepsis-ambient-pick").first();
+  await sound.click();
+  assert.equal(await sound.getAttribute("aria-pressed"), "true");
+  await page.locator("#nepsisAmbientVolume").fill("60");
+  await page.locator("#nepsisAmbientStop").click();
+  assert.equal(await sound.getAttribute("aria-pressed"), "false");
+  await page.keyboard.press("Escape");
+  await panel.waitFor({ state: "hidden" });
+};
+flows["menu: opens, finds a page, goes there"] = async (page) => {
+  await page.goto(base + "/about");
+  await page.locator("#menuBtn").click();
+  await seen(page, "#menuSearch");
+  await page.locator("#menuSearch").fill("παιχνίδια");
+  assert.equal(await page.locator(".menu__group a:visible").count(), 1);
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/break/);
+  await page.locator("#menuBtn").click();
+  await page.keyboard.press("Escape");
+  await page.locator("#menuSearch").waitFor({ state: "hidden" });
+};
+flows["language: changes, stays, keeps the page"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator(".nepsis-lang-btn").click();
+  await page.locator('[data-lang-option="en"]').click();
+  await page.waitForFunction(() => document.documentElement.lang === "en" && document.querySelector("h1").textContent === "Start now");
+  await page.goto(base + "/reset");
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  await page.locator("#start").click();
+  assert.match(await text(page, "#start"), /Pause/);
+};
+flows["newsletter: refuses a wrong address, says when it worked"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('a[href="#newsletter"]').first().click();
+  const form = page.locator(".np-newsletter-form").first();
+  await form.locator("input[type=email]").fill("χωρίς παπάκι");
+  await form.locator("button").click();
+  assert.equal(await form.locator("input[type=email]").evaluate((e) => e.checkValidity()), false);
+  await form.locator("input[type=email]").fill("test@example.com");
+  await form.locator("button").click();
+  await page.waitForFunction(() => document.querySelector(".np-newsletter-form [aria-live], .np-newsletter-form [role=status], .np-newsletter-status, .np-newsletter-form + *")?.textContent.trim());
+};
+flows["back: returns to where the visitor was"] = async (page) => {
+  await page.goto(base + "/more"); await page.goto(base + "/how");
+  await page.locator("[data-back]").click();
+  await page.waitForURL(/more|\/$/);
+};
+
+flows["practice: the next step waits on the home page"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await seen(page, "[data-finish-break]");
+  await page.locator("[data-finish-close]").click();
+  await page.locator("[data-next-step-input]").first().fill("Άσκηση 4");
+  await page.locator("[data-next-step-save]").first().click();
+  await page.goto(base + "/");
+  await page.waitForFunction(() => /Άσκηση 4/.test(document.querySelector("#homeCue").innerText));
+  await page.locator("#homeCue a").click();
+  await seen(page, "#stage-10.is-running, #stage-10.is-selected");
+};
+flows["practice: own plan runs block, break, block, end, tomorrow"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice?custom=1&coachStart=30&customTotal=60&customBlock=30&customBreak=1&customRemaining=60#stage-30");
+  await seen(page, "#customSessionOverlay");
+  await page.locator("#customSessionOverlay [data-session-close]").click();
+  await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 61000; });
+  await seen(page, "#customSessionOverlay a.btn-primary");
+  await page.locator("#customSessionOverlay a.btn-primary").click();
+  await seen(page, "#tomorrowPlanBtn");
+  await page.locator("#tomorrowPlanBtn").click();
+  await page.locator("#customSessionOverlay [data-session-close]").click();
+  await page.goto(base + "/");
+  await page.waitForFunction(() => /10 λεπτά/.test(document.querySelector("#homeCue").innerText));
+};
+flows["focus zone: a phone joins with the code and guards the timer"] = async (page) => {
+  if (page.viewportSize().width < 920) return;
+  /* The live channel, played here: what one side sends, every side gets. */
+  const sides = new Set();
+  await page.context().routeWebSocket(/realtime/, (socket) => {
+    sides.add(socket);
+    socket.onMessage((raw) => {
+      const message = JSON.parse(raw);
+      if (message.event === "phx_join") socket.send(JSON.stringify({ event: "phx_reply", payload: { status: "ok" } }));
+      if (message.event === "broadcast") for (const side of sides) if (side !== socket) side.send(raw);
+    });
+  });
+  await page.goto(base + "/focus-zone");
+  const code = (await text(page, "#fzPairCode")).replace(/\s/g, "");
+  const phone = await page.context().newPage();
+  await phone.goto(base + "/focus-zone?role=phone");
+  await phone.locator("#fzCompanionCode").fill(code);
+  await phone.locator("#fzCompanionBtn").click();
+  await page.bringToFront();
+  await page.waitForFunction(() => /συνδέθηκε|κάτω/.test(document.querySelector("#fzPairStatus").innerText));
+  await page.locator('[data-min="10"]').click();
+  await page.locator("#fzStart").click();
+  await seen(page, "#fzZen");
+  await phone.waitForFunction(() => /Ξεκίνησε στο PC/.test(document.querySelector("#fzCompanionStatus").innerText));
+};
+flows["old addresses still arrive"] = async (page) => {
+  for (const [from, to] of [["/students", /\/exams/], ["/focus-rooms", /community|discord|focus-rooms/]]) {
+    await page.goto(base + from);
+    await page.waitForFunction((t) => new RegExp(t).test(location.href), to.source);
+  }
+};
+flows["practice: a link with a time opens that stage"] = async (page) => {
+  await page.goto(base + "/practice?start=25");
+  await seen(page, "#stage-25.is-running, #stage-25.is-selected");
+};
+/* ---- run ---- */
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+const screens = [
+  { name: "phone", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  { name: "computer", viewport: { width: 1440, height: 900 } }
+];
+const jobs = screens.flatMap((screen) => Object.keys(flows).filter((name) => name.includes(only)).map((name) => ({ screen, name })));
+const failed = [];
+async function run({ screen: { name: device, ...screen }, name }) {
+  const context = await browser.newContext({ ...screen, permissions: ["clipboard-read", "clipboard-write"], acceptDownloads: true });
+  await context.addInitScript(() => {
+    if (window !== top) return;
+    if (!localStorage.getItem("nepsis-lang")) localStorage.setItem("nepsis-lang", "el");
+    localStorage.setItem("nepsis-analytics-consent-v1", "denied");
+    sessionStorage.setItem("nepsis-book-popup-session", "1");
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(6000);
+  const errors = []; page.outside = []; page.server = { seconds: 0, sessions: {} };
+  page.on("pageerror", (error) => errors.push(error.message));
+  await context.route((url) => url.origin !== new URL(base).origin, (route) => {
+    const request = route.request(), headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
+    page.outside.push(request.url());
+    if (!/functions\/v1\/focus-timer/.test(request.url())) return /functions\/v1\//.test(request.url()) ? route.fulfill({ status: 200, headers, json: { ok: true } }) : route.abort();
+    if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
+    /* Like the real server: every timer has its own clock, known by its token and its length. */
+    const { action, stage_minutes: minutes, token, session_id: id } = request.postDataJSON(), { sessions, seconds } = page.server, now = Date.now();
+    const known = Object.values(sessions).find((one) => one.token === token);
+    if (known ? known.minutes !== minutes || (id && id !== known.id) : id || action !== "start") return route.fulfill({ status: 200, headers, json: { ok: false, error: "invalid_session" } });
+    const s = known || (sessions[token] = { token, minutes, id: `00000000-0000-4000-8000-${String(Object.keys(sessions).length + 1).padStart(12, "0")}`, left: (seconds || minutes * 60) * 1000, since: 0 });
+    const left = s.since ? Math.max(0, s.left - (now - s.since)) : s.left;
+    if (s.since && left === 0) s.done = true;
+    if (action === "start" && !s.done && !s.since) s.since = now;
+    if (action === "pause") { s.left = left; s.since = 0; }
+    return route.fulfill({ status: 200, headers, json: { ok: true, session_id: s.id, active: !s.done && !!s.since, completed: !!s.done, remaining_seconds: Math.ceil(left / 1000) } });
+  });
+  try {
+    await flows[name](page);
+    assert.deepEqual(errors, [], "no script errors");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "nothing runs off the side");
+    console.log(`ok   ${device}: ${name}`);
+  } catch (error) {
+    failed.push(name);
+    console.log(`FAIL ${device}: ${name}\n     ${String(error.message).split("\n").slice(0, 3).join(" ").slice(0, 330)}${errors.length ? " | " + errors[0] : ""}`);
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${device}-${name.replace(/\W+/g, "-").slice(0, 40)}.png` }).catch(() => {});
+  }
+  await context.close();
+}
+await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await run(jobs.shift()); }));
+await browser.close();
+if (failed.length) { console.error(`FUNCTIONS RED: ${failed.length}`); process.exit(1); }
+console.log("FUNCTIONS GREEN");
