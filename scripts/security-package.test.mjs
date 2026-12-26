@@ -39,7 +39,13 @@ assert.ok(headers.includes("Permissions-Policy:"), "permissions policy missing")
 assert.ok(headers.includes("Content-Security-Policy-Report-Only:"), "CSP report-only missing");
 assert.ok(headers.includes("object-src 'none'"), "CSP object-src missing");
 assert.ok(headers.includes("frame-ancestors 'none'"), "CSP frame-ancestors missing");
-assert.ok(headers.includes("upgrade-insecure-requests"), "CSP upgrade-insecure-requests missing");
+// Browsers ignore this directive in a report-only policy and log an error on
+// every page, which kept the live watchdog red from 2026-12-18. It belongs in
+// the enforced policy (docs/security/csp-enforce-plan.md).
+const reportOnly = headers.match(/Content-Security-Policy-Report-Only:.*/)[0];
+assert.ok(!reportOnly.includes("upgrade-insecure-requests"), "upgrade-insecure-requests does nothing in a report-only CSP and turns the live watchdog red");
+const enforced = headers.match(/Content-Security-Policy:.*/);
+assert.ok(!enforced || enforced[0].includes("upgrade-insecure-requests"), "enforced CSP must carry upgrade-insecure-requests");
 assert.ok(!headers.includes("unsafe-eval"), "CSP must never allow unsafe-eval");
 
 // Every external script is version-pinned with SRI (CDN supply chain).
