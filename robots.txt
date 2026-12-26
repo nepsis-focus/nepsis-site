@@ -4,13 +4,26 @@
 
 User-agent: *
 Allow: /
+Disallow: /diary
 Disallow: /diary.html
+Disallow: /my-nepsis
 Disallow: /my-nepsis.html
+Disallow: /nepsis-site/diary
 Disallow: /nepsis-site/diary.html
+Disallow: /nepsis-site/my-nepsis
 Disallow: /nepsis-site/my-nepsis.html
 
-# Optional: explicitly allow Googlebot
+# Googlebot has its own group, so the personal-page rules must repeat here:
+# a crawler follows only its most specific group, not the * group above.
 User-agent: Googlebot
 Allow: /
+Disallow: /diary
+Disallow: /diary.html
+Disallow: /my-nepsis
+Disallow: /my-nepsis.html
+Disallow: /nepsis-site/diary
+Disallow: /nepsis-site/diary.html
+Disallow: /nepsis-site/my-nepsis
+Disallow: /nepsis-site/my-nepsis.html
 
 Sitemap: https://nepsis.dev/sitemap.xml
