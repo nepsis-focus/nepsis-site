@@ -35,8 +35,8 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      # Primary public URL (canonical / SEO / share): GitHub Pages.
-      # Cloudflare Workers is a live mirror; we only smoke-check it below.
+      # The public address is https://nepsis.dev; site-watchdog.mjs turns the
+      # older hosts into it. The old workers.dev address must lead there too.
       - name: Test the live website
         id: health
         continue-on-error: true
@@ -44,14 +44,18 @@ jobs:
           SITE_URL: https://nepsis-focus.github.io/nepsis-site/
         run: node scripts/site-watchdog.mjs
 
-      - name: Smoke-check Cloudflare mirror
+      - name: Check that the old Cloudflare address leads to nepsis.dev
         id: mirror
         continue-on-error: true
         run: |
-          code=$(curl -sS -o /tmp/nepsis-mirror.html -w "%{http_code}" --max-time 30 "https://nepsis-site.nepsis-corp.workers.dev/")
+          read -r code landed < <(curl -sSL -o /tmp/nepsis-mirror.html -w "%{http_code} %{url_effective}\n" --max-time 30 "https://nepsis-site.nepsis-corp.workers.dev/")
           echo "mirror_http=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" != "200" ]; then
             echo "Cloudflare mirror returned HTTP $code" >&2
+            exit 1
+          fi
+          if [[ "$landed" != https://nepsis.dev/* ]]; then
+            echo "The old address ended at $landed, not at nepsis.dev" >&2
             exit 1
           fi
           if ! grep -qi "nepsis" /tmp/nepsis-mirror.html; then
