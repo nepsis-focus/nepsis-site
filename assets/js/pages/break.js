@@ -99,7 +99,16 @@
     menu.append(card);
   });
 
+  /* The phone's own "back" leaves the game, not the page. */
+  function closeGame() {
+    sessionToken += 1;
+    stage.hidden = true;
+    home.hidden = false;
+  }
+  window.addEventListener("popstate", closeGame);
+
   function openGame(game) {
+    if (stage.hidden) history.pushState({ breakGame: true }, "");
     sessionToken += 1;
     currentGame = game;
     home.hidden = true;
@@ -112,9 +121,8 @@
   }
 
   document.getElementById("breakBack").addEventListener("click", () => {
-    sessionToken += 1;
-    stage.hidden = true;
-    home.hidden = false;
+    if (history.state && history.state.breakGame) history.back();
+    else closeGame();
   });
 
   function finish(text) {

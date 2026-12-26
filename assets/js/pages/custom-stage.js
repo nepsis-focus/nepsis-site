@@ -19,7 +19,7 @@
     document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", render));
     function fmt(mins) {
       const h = Math.floor(mins / 60), m = mins % 60;
-      if (!h) return el(mins + " λεπτά", mins + " minutes");
+      if (!h) return el(mins + (mins === 1 ? " λεπτό" : " λεπτά"), mins + (mins === 1 ? " minute" : " minutes"));
       if (!m) return el(h + (h === 1 ? " ώρα" : " ώρες"), h + (h === 1 ? " hour" : " hours"));
       return el(h + "ω " + m + "′", h + "h " + m + "m");
     }
@@ -60,13 +60,18 @@
         "\u2713 " + fmt(plan.freeMinutes) + " are yours. We split them for you.");
       const summary = $("flowPlanSummary");
       if (summary) summary.textContent = el(
-        "Θα διαβάσεις " + fmt(plan.focusMinutes) + " · θα ξεκουραστείς " + fmt(plan.breakMinutes) +
+        "Θα διαβάσεις " + fmt(plan.focusMinutes) + (plan.breakMinutes ? " · θα ξεκουραστείς " + fmt(plan.breakMinutes) : "") +
         " · Σύνολο " + fmt(plan.elapsedMinutes) +
-        (plan.leftoverMinutes ? " · Μένουν " + fmt(plan.leftoverMinutes) + " δικά σου" : ""),
-        "You’ll study " + fmt(plan.focusMinutes) + " · rest " + fmt(plan.breakMinutes) +
+        (plan.leftoverMinutes ? " · Περισσεύουν " + fmt(plan.leftoverMinutes) : ""),
+        "You’ll study " + fmt(plan.focusMinutes) + (plan.breakMinutes ? " · rest " + fmt(plan.breakMinutes) : "") +
         " · Total " + fmt(plan.elapsedMinutes) +
         (plan.leftoverMinutes ? " · " + fmt(plan.leftoverMinutes) + " stays yours" : ""));
-      preview.textContent = plan.blocks.map((item) =>
+      const last = plan.blocks[plan.blocks.length - 1].focusMinutes, times = plan.blocks.length - (last === block ? 0 : 1);
+      if (times > 4) {
+        // Many small blocks: said once, not thirty times.
+        preview.textContent = el(times + " φορές " + block + "′ διάβασμα, με " + rest + "′ διάλειμμα ανάμεσα" + (last === block ? "" : ", και " + last + "′ στο τέλος"),
+          times + " times " + block + " min study, with " + rest + " min breaks between" + (last === block ? "" : ", and " + last + " min at the end"));
+      } else preview.textContent = plan.blocks.map((item) =>
         el(item.focusMinutes + "′ διάβασμα", item.focusMinutes + " min study") +
         (item.breakAfterMinutes ? " " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")
       ).join(" · ");
@@ -186,10 +191,11 @@
       if ([remainingFocus,totalFocus,blockFocus,breakMinutes].every(Number.isInteger)) showBreak(remainingFocus,totalFocus,blockFocus,breakMinutes,breakUntil);
       return;
     }
-    const current = Number(params.get("coachStart"));
     const total = Number(params.get("customTotal"));
     const remaining = Number(params.get("customRemaining"));
     const block = Number(params.get("customBlock"));
+    // After a reload the start command is gone from the address: the block is still the plan's block.
+    const current = Number(params.get("coachStart")) || Math.min(block, remaining);
     const rest = Number(params.get("customBreak"));
     if (![current, total, remaining, block, rest].every(Number.isInteger) || current < 5 || total < 5 || total > 720 || remaining < 0 || remaining > total || !core.isValidPattern(block, rest)) return;
     let handled = false;

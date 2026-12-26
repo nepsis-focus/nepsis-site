@@ -116,7 +116,8 @@ main{--wall:var(--cocoa);--grain:var(--plaster)}
 /* The head of a page: its name on the wall and its object on the shelf. */
 .wp-head,.page-heading,.page-title{--plank:26px;display:flow-root;min-height:clamp(250px,34vw,400px);margin-top:calc(clamp(16px,3vw,32px)*-1);padding-block:72px calc(var(--plank) + 34px)}
 .has-thing{padding-right:min(38vw,400px)}
-.has-thing h1{margin-right:calc(min(38vw,400px)*-1 + min(12vw,150px))}
+/* On a phone the title may run wide, above the object. With more room it keeps clear of it. */
+@media(max-width:600px){.has-thing h1{margin-right:calc(min(38vw,400px)*-1 + min(12vw,150px))}}
 :is(.wp-head,.page-heading,.page-title)::after,.shelf::after{content:"";position:absolute;z-index:-1;inset:auto calc(50% - 50vw) 0;height:var(--plank,26px);background:url(../things/plank.webp) 50% 0/max(100%,1300px) 100%;box-shadow:0 18px 22px -10px rgba(20,5,0,.6)}
 :is(.wp-head,.page-heading,.page-title)+*{margin-top:clamp(40px,6vw,72px)}
 

@@ -95,6 +95,99 @@ flows["practice: own plan with breaks"] = async (page) => {
   await seen(page, ".stage-custom.is-running, .stage.is-running");
   assert.match(await page.locator("main").innerText(), /Κεφάλαιο 2/);
 };
+/* Alexandros, 2026-12-26: with 25 minutes already running, the hour he chose came out as 25 again. */
+const ownPlan = async (page, pattern) => {
+  await page.locator("#practicePlanSummary").click();
+  await page.locator("#flowReadyYes").click();
+  await page.locator("#flowToRatio").click();
+  await page.locator(`[data-custom-pattern="${pattern}"]`).click();
+  await page.locator("#flowToConfirm").click();
+  await page.locator("#customStart").click();
+  await seen(page, `#stage-${pattern}.stage-custom.is-running`);
+  await page.waitForFunction((n) => /session_id":"0/.test(localStorage.getItem("nepsis-timer-session-custom:" + n) || ""), pattern);
+};
+const running = (page) => page.evaluate(() => [...document.querySelectorAll(".stage.is-running")].map((one) => one.id + " " + one.querySelector("[data-time]").getAttribute("aria-label").slice(0, 2)).join());
+flows["practice: own hour while 25 minutes run is an hour, also after a reload"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click();
+  await seen(page, "#stage-25.is-running");
+  await ownPlan(page, 60);
+  assert.match(await running(page), /^stage-60 (1:|59)$/);
+  await page.reload(); await seen(page, "#stage-60.is-running");
+  assert.match(await running(page), /^stage-60 (1:|59)$/, "the same hour after a reload");
+  await page.goto(base + "/"); await page.goto(base + "/practice"); await seen(page, "#stage-60.is-running");
+  assert.match(await running(page), /^stage-60 (1:|59)$/, "the same hour after leaving and coming back");
+  assert.equal(await stored(page, "nepsis-timer-session-25"), null, "the old timer does not go on behind it");
+  await page.locator("#stage-60 [data-reset]").click();
+  await seen(page, '.growth-quick__choice[data-minutes="25"]');
+  assert.equal(await running(page), "", "a reset plan brings the times back");
+};
+flows["practice: a new plan never gets the time an old plan left"] = async (page) => {
+  await page.goto(base + "/practice"); await ownPlan(page, 60);
+  Object.values(page.server.sessions)[0].since -= 20 * 60000;
+  await page.goto(base + "/practice?custom=1&coachStart=60&customTotal=60&customBlock=60&customBreak=20&customRemaining=60#stage-60");
+  await seen(page, "#stage-60.is-running");
+  assert.match(await running(page), /^stage-60 (1:|59)$/);
+};
+flows["practice: a plan reloaded in the middle still gives its break"] = async (page) => {
+  await page.goto(base + "/practice"); await ownPlan(page, 30);
+  Object.values(page.server.sessions)[0].since -= 30 * 60000 - 2500;
+  await page.reload();
+  await seen(page, "#customSessionOverlay .custom-break-count");
+};
+flows["practice: another time from the home page replaces the running one"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="45"]').click(); await seen(page, "#stage-45.is-running");
+  await page.goto(base + "/"); await page.locator('.time-choice[data-minutes="10"]').click();
+  await seen(page, "#stage-10.is-running"); await page.waitForTimeout(600);
+  assert.match(await running(page), /^stage-10 (10|09)$/);
+  await page.waitForTimeout(900);
+  assert.ok(await page.locator("#stage-10 [data-time]").evaluate((time) => time.getBoundingClientRect().top > 60 && time.getBoundingClientRect().bottom < innerHeight), "the new timer is on the screen");
+};
+flows["practice: 25 minutes that ended while away are counted once"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click(); await seen(page, "#stage-25.is-running");
+  Object.values(page.server.sessions)[0].since -= 26 * 60000;
+  await page.goto(base + "/practice?growthStart=25#stage-25");
+  await seen(page, "[data-finish-break]"); await page.waitForTimeout(600);
+  assert.equal(await running(page), "", "nothing new starts behind the finish window");
+  assert.equal(Object.values(JSON.parse(await stored(page, "nepsis-progress:guest")).days)[0].length, 1);
+};
+flows["practice: a paused time says continue after a reload and can be reset"] = async (page) => {
+  await page.goto(base + "/practice"); await ownPlan(page, 30);
+  await page.waitForTimeout(1200);
+  await page.locator("#stage-30 [data-start]").click();
+  await page.waitForFunction(() => /Συνέχ/.test(document.querySelector("#stage-30 [data-start]").textContent));
+  await page.reload();
+  await page.waitForFunction(() => /Συνέχ/.test(document.querySelector("#stage-30 [data-start]").textContent));
+  await page.locator("#stage-30 [data-reset]").click();
+  await seen(page, '.growth-quick__choice[data-minutes="25"]');
+};
+flows["practice: after the finish one window at a time, and the note is saved"] = async (page) => {
+  page.server.seconds = 2;
+  await page.addInitScript(() => sessionStorage.removeItem("nepsis-book-popup-session"));
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await page.locator("[data-finish-close]").click();
+  const note = page.locator(".reflection-card.open");
+  await seen(page, ".reflection-card.open");
+  assert.equal(await note.evaluate((card) => getComputedStyle(card).position), "relative", "the note lies in the page and covers nothing");
+  await note.locator("textarea").fill("Καλά");
+  await page.waitForTimeout(2200);
+  assert.equal(await page.locator("html.book-popup-open").count(), 0, "no offer over someone who writes");
+  await note.locator("[data-save]").click();
+  assert.match(await stored(page, "nepsis-last-reflection"), /Καλά/);
+  await seen(page, "#bookPopupSheet"); await page.waitForTimeout(500);
+  await page.locator("#bookPopupSheet .book-popup-dismiss").click();
+  await page.waitForFunction(() => !document.documentElement.classList.contains("book-popup-open"));
+};
+flows["break: the phone's back leaves the game, then the page"] = async (page) => {
+  await page.goto(base + "/more"); await page.goto(base + "/break");
+  await page.locator(".break-menu button").first().click(); await seen(page, "#breakStage");
+  await page.goBack(); await seen(page, ".break-menu"); assert.match(page.url(), /break/);
+  await page.locator(".break-menu button").nth(1).click(); await page.locator("#breakBack").click(); await seen(page, ".break-menu");
+  await page.goBack(); await page.waitForURL(/more/);
+};
 flows["practice: own plan goes back a step"] = async (page) => {
   await page.goto(base + "/practice");
   await page.locator("#practicePlanSummary").click();
@@ -463,7 +556,6 @@ flows["practice: own plan runs block, break, block, end, tomorrow"] = async (pag
   await page.locator("#customSessionOverlay [data-session-close]").click();
   await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 61000; });
   await seen(page, "#customSessionOverlay a.btn-primary");
-  page.server.left = 0; page.server.since = 0;
   await page.locator("#customSessionOverlay a.btn-primary").click();
   await seen(page, "#tomorrowPlanBtn");
   await page.locator("#tomorrowPlanBtn").click();
@@ -524,19 +616,23 @@ async function run({ screen: { name: device, ...screen }, name }) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(6000);
-  const errors = []; page.outside = []; page.server = { seconds: 0 };
+  const errors = []; page.outside = []; page.server = { seconds: 0, sessions: {} };
   page.on("pageerror", (error) => errors.push(error.message));
   await context.route((url) => url.origin !== new URL(base).origin, (route) => {
     const request = route.request(), headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
     page.outside.push(request.url());
     if (!/functions\/v1\/focus-timer/.test(request.url())) return /functions\/v1\//.test(request.url()) ? route.fulfill({ status: 200, headers, json: { ok: true } }) : route.abort();
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
-    const { action, stage_minutes: minutes } = request.postDataJSON(), s = page.server, now = Date.now();
-    if (action === "start") { if (!s.left) s.left = (s.seconds || minutes * 60) * 1000; s.since = now; }
-    const left = s.since ? Math.max(0, s.left - (now - s.since)) : s.left || 0;
+    /* Like the real server: every timer has its own clock, known by its token and its length. */
+    const { action, stage_minutes: minutes, token, session_id: id } = request.postDataJSON(), { sessions, seconds } = page.server, now = Date.now();
+    const known = Object.values(sessions).find((one) => one.token === token);
+    if (known ? known.minutes !== minutes || (id && id !== known.id) : id || action !== "start") return route.fulfill({ status: 200, headers, json: { ok: false, error: "invalid_session" } });
+    const s = known || (sessions[token] = { token, minutes, id: `00000000-0000-4000-8000-${String(Object.keys(sessions).length + 1).padStart(12, "0")}`, left: (seconds || minutes * 60) * 1000, since: 0 });
+    const left = s.since ? Math.max(0, s.left - (now - s.since)) : s.left;
+    if (s.since && left === 0) s.done = true;
+    if (action === "start" && !s.done && !s.since) s.since = now;
     if (action === "pause") { s.left = left; s.since = 0; }
-    if (action === "reset") { s.left = 0; s.since = 0; }
-    return route.fulfill({ status: 200, headers, json: { ok: true, session_id: "00000000-0000-4000-8000-000000000001", active: !!s.since, completed: action === "complete" && left < 1000, remaining_seconds: Math.ceil(left / 1000) } });
+    return route.fulfill({ status: 200, headers, json: { ok: true, session_id: s.id, active: !s.done && !!s.since, completed: !!s.done, remaining_seconds: Math.ceil(left / 1000) } });
   });
   try {
     await flows[name](page);

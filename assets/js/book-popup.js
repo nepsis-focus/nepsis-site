@@ -104,12 +104,19 @@
      itself has been seen and closed — reward first, offer after. */
   window.addEventListener("nepsis:session-completed", function () {
     if (!dueThisWeek()) return;
-    var tries = 0;
+    var tries = 0, quiet = 0;
     var wait = setInterval(function () {
       tries += 1;
       var overlay = document.getElementById("timerFinishOverlay");
       var finishVisible = overlay && !overlay.hidden && overlay.innerHTML.trim() !== "";
-      if (!finishVisible && tries > 2) {
+      var plan = document.getElementById("customSessionOverlay");
+      if (plan && !plan.hidden) finishVisible = true;
+      // Never over someone who is writing how it went.
+      var note = document.querySelector(".reflection-card.open textarea");
+      if (note && (note.value || note === document.activeElement)) finishVisible = true;
+      // A moment of quiet after the last window closes, so whoever wants to write has begun.
+      quiet = finishVisible ? 0 : quiet + 1;
+      if (quiet > 2) {
         clearInterval(wait);
         if (dueThisWeek()) { markShown(); open(); }
       } else if (tries > 1200) { clearInterval(wait); }

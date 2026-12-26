@@ -19,3 +19,5 @@
 .sub-benefits li{display:grid;grid-template-columns:6.4rem 1fr;gap:8px}
 .sub-benefits b{color:var(--accent)}
 .sub-note{margin-top:12px;font-size:.95rem;color:var(--muted)}
+/* On a phone a title of three lines ends above the object, not on it. */
+@media(max-width:600px){.wp-head.has-thing{padding-bottom:calc(var(--plank) + 27vw)}}

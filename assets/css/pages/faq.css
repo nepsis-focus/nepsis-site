@@ -32,3 +32,4 @@ main .wrap>.faq-list:first-of-type{margin-top:32px}
 .brick-chooser-label{font-weight:600}
 .brick-chooser{display:flex;flex-wrap:wrap;gap:10px}
 @media(prefers-reduced-motion:reduce){.brick-phone{transition:none}}
+@media(max-width:600px){.wp-head.has-thing{padding-bottom:calc(var(--plank) + 72px)}}

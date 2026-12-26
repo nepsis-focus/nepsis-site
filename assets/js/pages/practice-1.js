@@ -33,9 +33,22 @@
     { min: 60, el: "Ροή",      en: "Flow",     d: "Μία ολόκληρη ώρα χωρίς περισπασμούς.", de: "A full hour without distractions." }
   ];
   function isValidFocusMinutes(value) { return Number.isInteger(value) && value >= 5 && value <= 180; }
+  // Someone who set up a plan and comes back to the page finds the plan, not the usual times.
+  const OWN_PLAN_KEY = "nepsis-own-plan";
+  (function returnToOwnPlan() {
+    if (/[?&](custom|start|growthStart|coachStart)=/.test(window.location.search)) return;
+    try {
+      const plan = JSON.parse(localStorage.getItem(OWN_PLAN_KEY) || "null");
+      const recent = plan && Date.now() - plan.at < 12 * 60 * 60 * 1000;
+      if (recent && localStorage.getItem("nepsis-timer-session-custom:" + plan.minutes)) history.replaceState(null, "", "?" + plan.query + window.location.hash);
+    } catch (e) {}
+  })();
   const timerParams = new URLSearchParams(window.location.search);
   const customSessionMode = timerParams.get("custom") === "1";
-  const requestedCustomMinutes = Number(timerParams.get("coachStart"));
+  // The start command leaves the address once used. After a reload the block's length comes from the plan itself.
+  const betweenBlocks = timerParams.has("customBreakUntil") || timerParams.has("customCompleted");
+  const requestedCustomMinutes = Number(timerParams.get("coachStart") ||
+    (customSessionMode && !betweenBlocks ? Math.min(Number(timerParams.get("customBlock")), Number(timerParams.get("customRemaining"))) : 0));
   const customMinutes = new Set();
   try {
     if (isValidFocusMinutes(requestedCustomMinutes) && (customSessionMode || STANDARD_STAGE_MINUTES.indexOf(requestedCustomMinutes) < 0)) customMinutes.add(requestedCustomMinutes);
@@ -142,7 +155,8 @@
     });
     card.querySelector("[data-reset]").addEventListener("click", function () {
       if (state.busy) return;
-      resetStage(state);
+      // Like every other timer, a plan that is reset brings the choice of times back.
+      resetStage(state).then(function () { if (state.customSession) window.location.href = "practice"; });
     });
 
     var parkInput = card.querySelector("[data-park-input]");
@@ -396,7 +410,8 @@
       if (state.sessionToken) {
         localStorage.setItem(timerStorageKey(state), JSON.stringify({
           session_id: state.sessionId,
-          token: state.sessionToken
+          token: state.sessionToken,
+          intention: state.intention || undefined
         }));
       }
     } catch (e) { /* the live timer still works if storage is unavailable */ }
@@ -616,24 +631,42 @@
         try { await timerRequest("pause", state); } catch (e) {}
       }
     } finally {
-      stopTimerLocally(state);
-      clearTimerCredentials(state);
-      state.left = state.total;
-      state.busy = false;
-      state.verifying = false;
-      state.startedAt = null;
-      state.finishedAt = null;
-      state.intention = "";
-      const intentionInput = state.el.querySelector("[data-intention-input]");
-      if (intentionInput) intentionInput.value = "";
-      const afterPanel = state.el.querySelector("[data-after]");
-      if (afterPanel) afterPanel.innerHTML = "";
-      state.el.classList.remove("is-complete", "is-running");
-      draw(state);
-      var msg = state.el.querySelector("[data-msg]");
-      if (msg) msg.textContent = "";
-      renderStageLabels();
+      clearStage(state);
     }
+  }
+
+  // One timer at a time: what was running before stops here and is never counted behind the new one.
+  function dropOtherTimers(state) {
+    Object.keys(timers).forEach(function (key) {
+      const other = timers[key];
+      if (other !== state && (other.sessionToken || other.startedAt)) clearStage(other);
+    });
+    try {
+      Object.keys(localStorage).forEach(function (key) {
+        if (key.indexOf(TIMER_STORAGE_PREFIX) === 0 && key !== timerStorageKey(state)) localStorage.removeItem(key);
+      });
+      if (!state.customSession) localStorage.removeItem(OWN_PLAN_KEY);
+    } catch (e) {}
+  }
+
+  function clearStage(state) {
+    stopTimerLocally(state);
+    clearTimerCredentials(state);
+    state.left = state.total;
+    state.busy = false;
+    state.verifying = false;
+    state.startedAt = null;
+    state.finishedAt = null;
+    state.intention = "";
+    const intentionInput = state.el.querySelector("[data-intention-input]");
+    if (intentionInput) intentionInput.value = "";
+    const afterPanel = state.el.querySelector("[data-after]");
+    if (afterPanel) afterPanel.innerHTML = "";
+    state.el.classList.remove("is-complete", "is-running");
+    draw(state);
+    var msg = state.el.querySelector("[data-msg]");
+    if (msg) msg.textContent = "";
+    renderStageLabels();
   }
 
   // Unlock audio on the Start tap (user gesture) so the finish chime can
@@ -888,6 +921,12 @@
     state.el.querySelector("[data-msg]").textContent = currentLang === "el"
       ? "Ένα λεπτό, συνδέεται το χρονόμετρο…"
       : "One moment, connecting the timer…";
+    dropOtherTimers(state);
+    if (state.customSession && !state.startedAt && timerParams.has("coachStart") && !state.freshBlock) {
+      // A block that starts from its link is new: what an abandoned plan of the same length left behind is not its time.
+      state.freshBlock = true;
+      clearTimerCredentials(state);
+    }
     renderStageLabels();
     try {
       let result = await timerRequest("start", state);
@@ -918,9 +957,15 @@
         window.nepsisAnalytics.track(isResume ? "timer_resumed" : "timer_started", { stage: state.min, duration: state.min });
       }
       state.running = true;
+      if (state.customSession) {
+        const plan = new URLSearchParams(window.location.search);
+        plan.delete("coachStart");
+        try { localStorage.setItem(OWN_PLAN_KEY, JSON.stringify({ minutes: state.min, query: plan.toString(), at: Date.now() })); } catch (e) {}
+      }
       if (!state.startedAt) {
         state.startedAt = new Date().toISOString();
         state.intention = (state.el.querySelector("[data-intention-input]").value || "").trim().slice(0, 200);
+        saveTimerCredentials(state);
       }
       document.body.classList.add("zen-active");
       joinFocusPresence();
@@ -1430,7 +1475,7 @@
       var intentionLive = card.querySelector("[data-intention-live]");
       if (intentionLabel) intentionLabel.textContent = currentLang === "el" ? "Ποιο είναι το ένα πράγμα που θα κάνεις τώρα;" : "What is the one thing you will do now?";
       if (intentionInput) intentionInput.placeholder = currentLang === "el" ? "Προαιρετικά · μία σύντομη πρόθεση" : "Optional · one short intention";
-      if (intentionField) intentionField.hidden = !!st.startedAt;
+      if (intentionField) intentionField.hidden = !!(st.startedAt || st.finishedAt);
       if (intentionLive) {
         intentionLive.textContent = st.intention || "";
         intentionLive.hidden = !st.startedAt || !st.intention;
@@ -1460,6 +1505,7 @@
     syncPipLauncher();
   }
 
+  let timersRestored = Promise.resolve();
   async function restoreTimers() {
     await Promise.all(STAGES.map(async function (stage) {
       const state = timers[stage.min];
@@ -1469,6 +1515,8 @@
       // "completes" the new plan. The handoff Start creates/resumes the
       // server session; a plain reload (no coachStart) still restores.
       if (state.customSession && timerParams.has("coachStart")) return;
+      // Someone who just chose another time does not see the old one first, only whether it had finished.
+      const replaced = !!timers[Number(timerParams.get("growthStart"))] && stage.min !== Number(timerParams.get("growthStart"));
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(timerStorageKey(state)) || "null"); } catch (e) {}
       if (!saved || typeof saved.token !== "string" || !/^[0-9a-f]{64}$/.test(saved.token) ||
@@ -1476,18 +1524,22 @@
 
       state.sessionToken = saved.token;
       state.sessionId = saved.session_id;
-      state.busy = true;
+      state.intention = String(saved.intention || "").slice(0, 200);
+      state.busy = !replaced;
       renderStageLabels();
       try {
         const result = await timerRequest("status", state);
+        if (state.sessionToken !== saved.token) return; // another timer was started meanwhile
         if (result.completed) {
           finishTimer(state);
           return;
         }
+        if (replaced) return;
         state.left = Math.max(0, Number(result.remaining_seconds) || 0);
         state.running = result.active === true && state.left > 0;
+        // Paused counts as started too: it says "continue" and can be reset.
+        if (state.running || state.left < state.total) state.startedAt = new Date(Date.now() - Math.max(0, state.total - state.left) * 1000).toISOString();
         if (state.running) {
-          if (!state.startedAt) state.startedAt = new Date(Date.now() - Math.max(0, state.total - state.left) * 1000).toISOString();
           document.body.classList.add("zen-active");
           joinFocusPresence();
           state.endAt = Date.now() + state.left * 1000;
@@ -2424,13 +2476,15 @@
   function goToStage(min, startNow) {
     const st = timers[min];
     if (!st) return;
+    const begins = startNow && !st.running && !st.busy;
     st.el.classList.add("is-selected");
+    // Start first: the timer that ran before leaves the page, and only then is the place to look at known.
+    if (begins) start(st);
     var ring = st.el.querySelector(".time") || st.el.querySelector(".ring") || st.el;
     ring.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
     st.el.classList.add("is-invited");
     setTimeout(function () { st.el.classList.remove("is-invited"); }, 6000);
-    if (startNow && !st.running && !st.busy) start(st);
-    else st.el.querySelector("[data-start]").focus({ preventScroll: true });
+    if (!begins) st.el.querySelector("[data-start]").focus({ preventScroll: true });
   }
   $("nudgeStart").addEventListener("click", function () { hideNudge(); goToStage(CHALLENGE_MIN, false); });
   $("nudgeClose").addEventListener("click", hideNudge);
@@ -2482,7 +2536,11 @@
     if (timers[growthMin]) {
       // Two-tap start: the duration tap on Home/Practice starts the timer
       // immediately — no second Start, no questions first.
-      setTimeout(function () { goToStage(growthMin, true); }, 350);
+      // First what was running before: if it ended meanwhile, its finish is shown and nothing starts behind it.
+      Promise.all([timersRestored, new Promise(function (done) { setTimeout(done, 350); })]).then(function () {
+        const ended = Object.keys(timers).some(function (key) { return timers[key].finishedAt; });
+        goToStage(ended ? NaN : growthMin, true);
+      });
       return;
     }
     const min = Number(params.get("start"));
