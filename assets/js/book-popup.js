@@ -162,7 +162,7 @@
     if (!/\/(premium|library)(\.html)?$/.test(location.pathname)) return;
     if (document.querySelector("[data-book-popup-quiet]")) return;
     build();
-    var main = document.body;
+    var main = document.querySelector("main") || document.body;
     var wrap = document.createElement("div");
     wrap.className = "book-popup-quiet-wrap";
     var btn = document.createElement("button");
@@ -171,7 +171,9 @@
     btn.textContent = copy().quiet;
     btn.addEventListener("click", open);
     wrap.appendChild(btn);
-    main.appendChild(wrap);
+    var foot = document.querySelector("footer");
+    if (main === document.body && foot) document.body.insertBefore(wrap, foot);
+    else main.appendChild(wrap);
   }
   quietChoice();
   /* Islands hydrate after load and can replace page content: re-add the

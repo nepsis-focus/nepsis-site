@@ -1487,15 +1487,17 @@
         intentionLive.hidden = !st.startedAt || !st.intention;
       }
       card.querySelector("[data-start]").disabled = st.busy;
-      card.querySelector("[data-start]").textContent = st.busy
+      var pauseIc = '<span class="timer-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></span>';
+      var playIc = '<span class="timer-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+      card.querySelector("[data-start]").innerHTML = st.busy
         ? (currentLang === "el" ? "Συνδέεται…" : "Connecting…")
         : st.running
-          ? (currentLang === "el" ? "❚❚ Παύση" : "❚❚ Pause")
+          ? pauseIc + (currentLang === "el" ? "Παύση" : "Pause")
           : st.finishedAt
             ? (currentLang === "el" ? "Νέα συνεδρία" : "New session")
             : st.startedAt
-              ? (currentLang === "el" ? "▷ Συνέχεια" : "▷ Resume")
-              : (currentLang === "el" ? "▷ Έναρξη" : "▷ Start");
+              ? playIc + (currentLang === "el" ? "Συνέχεια" : "Resume")
+              : playIc + (currentLang === "el" ? "Έναρξη" : "Start");
       var resetBtn = card.querySelector("[data-reset]");
       if (resetBtn) {
         resetBtn.hidden = !(st.running || (st.startedAt && !st.finishedAt));

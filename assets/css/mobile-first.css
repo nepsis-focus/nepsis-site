@@ -364,3 +364,43 @@ html body.home-simple[class][class][class][class] main .hero-what{margin:0 auto 
 html body.home-simple[class][class][class][class] main :is(.wh-btn,.btn-primary,.btn.primary){background:#FBBA72!important;background-image:none!important;color:#3A1406!important;-webkit-text-fill-color:#3A1406!important;box-shadow:0 10px 34px rgba(251,186,114,.5),0 2px 0 rgba(58,20,6,.35)!important}
 html body[class][class][class][class] main :is(.btn-primary,.btn.primary){background:#FBBA72!important;background-image:none!important;color:#3A1406!important;-webkit-text-fill-color:#3A1406!important;box-shadow:0 10px 34px rgba(251,186,114,.45)!important}
 html body.home-simple main #phoneDownBtn{background:#FBBA72!important;background-image:none!important;color:#3A1406!important;-webkit-text-fill-color:#3A1406!important;box-shadow:0 10px 34px rgba(251,186,114,.5),0 2px 0 rgba(58,20,6,.35)!important}
+
+/* v209 fix5 (26/12 daily check): decorative art behind text, menu brand
+   clear, floating bot never covers footer content, coach gap closed.
+   Desktop main first, mobile own one column, same design. */
+html body.wp--coach main .wp-head,html body.wp--info main .wp-head{position:relative;overflow:hidden}
+html body.wp--coach main .wp-head__copy,html body.wp--info main .wp-head__copy{
+  position:relative;z-index:2}
+html body.wp--coach main .wp-head__art,html body.wp--info main .wp-head__art{
+  z-index:0;pointer-events:none;opacity:.45}
+@media (min-width:900px){
+  html body.wp--coach main .wp-head__art,html body.wp--info main .wp-head__art{
+    position:absolute;right:20px;top:16px;transform:none!important;
+    width:132px;height:auto;margin:0!important}
+  html body.wp--coach main .wp-head__copy,html body.wp--info main .wp-head__copy{
+    width:min(760px,100%)}
+}
+@media (max-width:899px){
+  html body.wp--coach main .wp-head__art,html body.wp--info main .wp-head__art{
+    position:absolute;right:8px;top:8px;width:84px;height:auto;margin:0!important;opacity:.35}
+}
+html body.wp--info main .faq-index{position:relative;z-index:2}
+html body.wp--info main .faq-index a{background:rgba(61,20,7,.92)!important;position:relative;z-index:2}
+html body.wp--coach main .wp-head__cta small{position:relative;z-index:2;
+  background:rgba(61,20,7,.55);border-radius:999px;padding:6px 12px}
+/* Coach: no big empty gap before the end */
+html body.wp--coach main{padding-bottom:10px!important}
+html body.wp--coach main .cta{margin-top:18px!important;margin-bottom:6px!important}
+html body.wp--coach details.simple207-fold{margin-bottom:12px!important}
+html body.wp--coach footer{margin-top:14px!important}
+/* Open menu: orange mark clear of the Nepsis word */
+html body .np-side__brand{gap:14px!important;padding-left:6px}
+html body .np-side__mark{flex:0 0 12px;margin-right:2px}
+/* Floating bot/contact: footer content always scrolls clear above them */
+html body footer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+html body .book-popup-quiet-wrap{margin:10px auto 18px;position:relative;z-index:1}
+/* Pause/play icon inside timer button (SVG, never tofu) */
+html body [data-start] .timer-ic{display:inline-flex;vertical-align:-3px;margin-right:8px}
+html body [data-start] .timer-ic svg{width:16px;height:16px;display:block}
+html body.wp--info main .faq-index a{color:#FBBA72!important}
+html body.wp--info main .faq-index a:first-child{background:#FBBA72!important;color:#3A1406!important}

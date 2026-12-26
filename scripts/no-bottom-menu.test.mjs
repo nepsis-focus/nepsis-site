@@ -9,11 +9,11 @@ test("v207: no bottom menu anywhere, top navigation only",()=>{
  assert.match(css,/\.study-push-trigger/);
  for(const f of readdirSync(".").filter(x=>x.endsWith(".html")&&x!=="google10c8a8f5b89c30d9.html")){
   const s=readFileSync(f,"utf8");
-  assert.match(s,/simple-v207\.css\?v=208/,f+" css");
-  assert.match(s,/simple-v207\.js\?v=208/,f+" js");
+  assert.match(s,/simple-v207\.css\?v=209/,f+" css");
+  assert.match(s,/simple-v207\.js\?v=209/,f+" js");
   assert.doesNotMatch(s,/class="[^"]*(bottom-nav|tab-bar)/,f);
  }
  const premium=readFileSync("premium.html","utf8");
  for(const price of ["€6,99","€49,99","LAUNCH100","€24,99"])assert.ok(premium.includes(price),price);
- assert.match(readFileSync("sw.js","utf8"),/nepsis-v208/);
+ assert.match(readFileSync("sw.js","utf8"),/nepsis-v209/);
 });
