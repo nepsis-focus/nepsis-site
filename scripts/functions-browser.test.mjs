@@ -65,6 +65,7 @@ flows["practice: a finished stage gives a break, is saved and shows in the calen
   const progress = JSON.parse(await stored(page, "nepsis-progress:guest"));
   assert.equal(Object.values(progress.days)[0][0], 5, "five minutes saved on this device");
   await page.locator("[data-finish-break]").click();
+  assert.ok(await page.locator(".stage-done-check").evaluate((tick) => tick.getBoundingClientRect().width < 40), "the tick is a small sign, not a cover");
   await seen(page, "[data-break-count]");
   await page.locator("[data-finish-close]").click();
   await page.goto(base + "/my-nepsis");
@@ -442,6 +443,69 @@ flows["back: returns to where the visitor was"] = async (page) => {
   await page.waitForURL(/more|\/$/);
 };
 
+flows["practice: the next step waits on the home page"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await seen(page, "[data-finish-break]");
+  await page.locator("[data-finish-close]").click();
+  await page.locator("[data-next-step-input]").first().fill("Άσκηση 4");
+  await page.locator("[data-next-step-save]").first().click();
+  await page.goto(base + "/");
+  await page.waitForFunction(() => /Άσκηση 4/.test(document.querySelector("#homeCue").innerText));
+  await page.locator("#homeCue a").click();
+  await seen(page, "#stage-10.is-running, #stage-10.is-selected");
+};
+flows["practice: own plan runs block, break, block, end, tomorrow"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice?custom=1&coachStart=30&customTotal=60&customBlock=30&customBreak=1&customRemaining=60#stage-30");
+  await seen(page, "#customSessionOverlay");
+  await page.locator("#customSessionOverlay [data-session-close]").click();
+  await page.evaluate(() => { const now = Date.now; Date.now = () => now() + 61000; });
+  await seen(page, "#customSessionOverlay a.btn-primary");
+  page.server.left = 0; page.server.since = 0;
+  await page.locator("#customSessionOverlay a.btn-primary").click();
+  await seen(page, "#tomorrowPlanBtn");
+  await page.locator("#tomorrowPlanBtn").click();
+  await page.locator("#customSessionOverlay [data-session-close]").click();
+  await page.goto(base + "/");
+  await page.waitForFunction(() => /10 λεπτά/.test(document.querySelector("#homeCue").innerText));
+};
+flows["focus zone: a phone joins with the code and guards the timer"] = async (page) => {
+  if (page.viewportSize().width < 920) return;
+  /* The live channel, played here: what one side sends, every side gets. */
+  const sides = new Set();
+  await page.context().routeWebSocket(/realtime/, (socket) => {
+    sides.add(socket);
+    socket.onMessage((raw) => {
+      const message = JSON.parse(raw);
+      if (message.event === "phx_join") socket.send(JSON.stringify({ event: "phx_reply", payload: { status: "ok" } }));
+      if (message.event === "broadcast") for (const side of sides) if (side !== socket) side.send(raw);
+    });
+  });
+  await page.goto(base + "/focus-zone");
+  const code = (await text(page, "#fzPairCode")).replace(/\s/g, "");
+  const phone = await page.context().newPage();
+  await phone.goto(base + "/focus-zone?role=phone");
+  await phone.locator("#fzCompanionCode").fill(code);
+  await phone.locator("#fzCompanionBtn").click();
+  await page.bringToFront();
+  await page.waitForFunction(() => /συνδέθηκε|κάτω/.test(document.querySelector("#fzPairStatus").innerText));
+  await page.locator('[data-min="10"]').click();
+  await page.locator("#fzStart").click();
+  await seen(page, "#fzZen");
+  await phone.waitForFunction(() => /Ξεκίνησε στο PC/.test(document.querySelector("#fzCompanionStatus").innerText));
+};
+flows["old addresses still arrive"] = async (page) => {
+  for (const [from, to] of [["/students", /\/exams/], ["/focus-rooms", /community|discord|focus-rooms/]]) {
+    await page.goto(base + from);
+    await page.waitForFunction((t) => new RegExp(t).test(location.href), to.source);
+  }
+};
+flows["practice: a link with a time opens that stage"] = async (page) => {
+  await page.goto(base + "/practice?start=25");
+  await seen(page, "#stage-25.is-running, #stage-25.is-selected");
+};
 /* ---- run ---- */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const screens = [

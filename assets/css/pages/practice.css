@@ -42,7 +42,7 @@ main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
 .timer-ic svg{width:20px;height:20px}
 .pip-timer-btn,.notify-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--r-full);background:none;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--line-strong)}
 .pip-dot{display:none}
-.notify-row{display:grid;justify-items:center}
+.notify-row{display:grid;justify-items:center;gap:12px}
 #stages:not(:has(.stage.is-selected)) .notify-row{display:none}
 .notify-blocked{max-width:34rem;color:var(--muted);font-size:.95rem}
 .thought-park{display:none;width:100%;max-width:440px;margin-top:10px;padding-top:20px;border-top:1px solid var(--line);text-align:left}
@@ -92,7 +92,9 @@ main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
 .timer-return p{font-weight:600}
 .timer-return-actions,.return-banner-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
 .return-banner{width:min(560px,100%);padding:20px;border-radius:var(--r-l);background:var(--surface)}
-.stage-done-toast,.welcome-back{position:fixed;z-index:58;left:50%;bottom:max(22px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--surface-2);box-shadow:var(--shadow);font-weight:600;opacity:0;transform:translate(-50%,12px);transition:opacity .25s,transform .25s;pointer-events:none}
+.stage-done-toast,.welcome-back{position:fixed;z-index:58;left:50%;top:calc(80px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--surface-2);box-shadow:var(--shadow);font-weight:600;opacity:0;transform:translate(-50%,-12px);transition:opacity .25s,transform .25s;pointer-events:none}
+:is(.stage-done-toast,.welcome-back)[hidden]{display:none}
+.stage-done-check{flex:none;width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 :is(.stage-done-toast,.welcome-back).show{opacity:1;transform:translate(-50%,0)}
 .focus-nudge{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,100vw - 32px);padding:30px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--shadow)}
 .focus-nudge p{margin-top:8px;color:var(--muted)}

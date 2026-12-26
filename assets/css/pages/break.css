@@ -43,3 +43,15 @@
 /* Inside a game there is one way back: to the list of games. The page's own
    back link would sit on top of it. */
 body:has(#breakStage:not([hidden])) .back-row{display:none}
+/* What has been tapped, what clashes, what the hint filled in. */
+.break-bcell.has-arch{background:var(--apricot)!important;color:var(--night);font-size:1.9rem;font-weight:800}
+.break-bcell.is-sun{color:var(--apricot);background:rgba(251,186,114,.2)}
+.break-bcell.is-moon{color:var(--cream);background:rgba(255,243,226,.12)}
+.break-bcell.on-path{background:rgba(251,186,114,.34);border-color:var(--apricot)}
+.break-bcell.path-head{background:var(--apricot);color:var(--night)}
+.break-bcell.conflict{background:var(--brandy)!important;color:var(--cream);outline:3px solid var(--cream);outline-offset:-3px}
+.break-bcell:is(.hinted,.hint-pulse){outline:3px solid var(--apricot);outline-offset:-3px}
+.break-solved{display:grid;gap:8px;margin-bottom:12px}
+.break-solved-row{margin:0;font-weight:700}
+button.break-pill{border:0}
+.break-end-title{font-family:var(--display);font-weight:800;line-height:1.1}

@@ -1355,7 +1355,7 @@
   notifyRow.className = "notify-row";
   var notifyBtn = document.createElement("button");
   notifyBtn.type = "button";
-  notifyBtn.className = "btn btn-ghost notify-btn";
+  notifyBtn.className = "notify-btn";
   var notifyBlocked = document.createElement("p");
   notifyBlocked.className = "notify-blocked";
   notifyBlocked.hidden = true;

@@ -95,3 +95,6 @@
 /* The pairing panel sets the height, so the QR code and its text are never cut. */
 .fz-stage:has(.fz-pc:not([hidden]) .fz-pair:not([hidden])) .fz-pc{position:relative;inset:auto;overflow:visible}
 .fz-stage:has(.fz-pc:not([hidden]) .fz-pair:not([hidden])) :is(.fz-zone,.fz-stage-top,.fz-stage-actions){display:none}
+/* The phone lies face down: the screen goes almost dark. */
+.fz-zen.facedown{background:#140802}
+.fz-zen.facedown .fz-ring-wrap{opacity:.2}

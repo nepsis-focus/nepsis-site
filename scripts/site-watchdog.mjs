@@ -188,7 +188,7 @@ try {
         status = response?.status() ?? null;
         await page.locator("body").waitFor({ state: "visible", timeout: 30000 });
         await page.waitForTimeout(200);
-        if (route === "/focus-rooms.html") await page.locator(".dc-join").first().waitFor({ state: "visible", timeout: 8000 });
+        if (route === "/focus-rooms.html") await page.locator("main a[href*='discord.gg']").first().waitFor({ state: "visible", timeout: 8000 });
         title = await page.title();
 
         if (!response || status >= 400) failures.push(`${viewport.name} ${route}: HTTP ${status ?? "no response"}`);
@@ -234,7 +234,7 @@ try {
           const stuck = Array.from(document.querySelectorAll(selectors)).filter((el) => {
             if (el.classList.contains("open")) return false;
             const style = getComputedStyle(el);
-            return style.display !== "none" && style.pointerEvents !== "none";
+            return style.display !== "none" && style.visibility !== "hidden" && style.pointerEvents !== "none";
           }).map((el) => el.id || el.className);
           // Prefer a visible header control (the left-menu toggle is always there) — Sign in may be hidden on narrow widths.
           const button = ["#menuBtn", "#accBtn"].map((sel) => document.querySelector(sel)).find((el) => {

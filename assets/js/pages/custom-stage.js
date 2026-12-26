@@ -223,8 +223,10 @@
     card.append(kicker, heading, text);
     if (countdownSeconds !== null) {
       const count = document.createElement("strong"); count.className = "custom-break-count"; count.textContent = formatTime(countdownSeconds); card.appendChild(count);
+      // From the clock, not from the ticks: a phone with its screen off, or another tab, slows the ticks down.
+      const endsAt = Date.now() + countdownSeconds * 1000;
       const tick = window.setInterval(() => {
-        countdownSeconds -= 1; count.textContent = formatTime(Math.max(0, countdownSeconds));
+        countdownSeconds = Math.ceil((endsAt - Date.now()) / 1000); count.textContent = formatTime(Math.max(0, countdownSeconds));
         if (countdownSeconds <= 0) {
           // Break over: chime/vibrate and WAIT. The next block starts only
           // from the user's tap (Alexandros 2026-12-22: it restarted alone).
