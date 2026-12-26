@@ -26,6 +26,9 @@
   });
   addEventListener("load", () => loadScript("assets/js/pwa-install.js").catch(() => {}));
 
+  /* ---- the light on the walls follows the hour, also in a tab that stayed open ---- */
+  addEventListener("visibilitychange", () => { if (!document.hidden) window.nepsisLight?.(); });
+
   /* ---- menu ---- */
   const menu = $("siteMenu"), toggle = $("menuBtn"), scrim = $("menuScrim"), search = $("menuSearch");
   const isOpen = () => menu.classList.contains("open");

@@ -46,6 +46,15 @@ least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accen
   motion sensor.
 - Heights in `svh`, never `vh`.
 
+## What changes with the visitor
+
+- **Light.** `data-light` on `<html>` (morning, day, evening, night) comes from the device's clock before paint.
+  Dark walls are lit by shading what is far from the light; paper walls use `--light-paper`. Text contrast is the
+  limit: check it on real pixels in all four lights before changing a stop.
+- **My shelf.** `assets/js/journey.js` holds nine goals and their objects. What was earned stays (`nepsis-shelf:*`).
+- **While the time runs** `html.is-focusing` leaves only the timer. `#focusRest` or pause brings the page back.
+- **Picture of the week** and **three first steps** are native dialogs. Neither sends anything.
+
 ## Controls
 
 | Class | Use |

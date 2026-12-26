@@ -111,6 +111,7 @@ flows["practice: own hour while 25 minutes run is an hour, also after a reload"]
   await page.goto(base + "/practice");
   await page.locator('.growth-quick__choice[data-minutes="25"]').click();
   await seen(page, "#stage-25.is-running");
+  await page.locator("#focusRest").click();
   await ownPlan(page, 60);
   assert.match(await running(page), /^stage-60 (1:|59)$/);
   await page.reload(); await seen(page, "#stage-60.is-running");
@@ -118,6 +119,7 @@ flows["practice: own hour while 25 minutes run is an hour, also after a reload"]
   await page.goto(base + "/"); await page.goto(base + "/practice"); await seen(page, "#stage-60.is-running");
   assert.match(await running(page), /^stage-60 (1:|59)$/, "the same hour after leaving and coming back");
   assert.equal(await stored(page, "nepsis-timer-session-25"), null, "the old timer does not go on behind it");
+  await page.locator("#focusRest").click();
   await page.locator("#stage-60 [data-reset]").click();
   await seen(page, '.growth-quick__choice[data-minutes="25"]');
   assert.equal(await running(page), "", "a reset plan brings the times back");
@@ -206,6 +208,7 @@ flows["practice: a thought is parked and deleted"] = async (page) => {
   await page.goto(base + "/practice");
   await page.locator('.growth-quick__choice[data-minutes="10"]').click();
   await seen(page, "#stage-10.is-running");
+  await page.locator("#focusRest").click();
   await page.locator("#stage-10 [data-park-input]").fill("να πάρω γάλα");
   await page.locator("#stage-10 [data-park-save]").click();
   await page.waitForFunction(() => document.querySelector("#stage-10 [data-park-ok]").textContent.trim());
@@ -373,8 +376,33 @@ flows["contact: topic, checks, opens a ready email"] = async (page) => {
 };
 
 /* ---- progress and account ---- */
+flows["library: a card opens and closes"] = async (page) => {
+  await page.goto(base + "/library");
+  const book = page.locator(".card__book").first();
+  assert.equal(await book.locator(".card__page").isVisible(), false);
+  await book.locator("summary").click();
+  await book.locator(".card__page a").first().waitFor({ state: "visible" });
+  // Open, it is a light page with dark ink.
+  await page.waitForFunction(() => document.querySelector(".card").classList.contains("is-open"));
+  const [ink, sheet] = await book.locator("h2").evaluate((h) => [h, h.closest(".card")].map((e, i) => getComputedStyle(e)[i ? "backgroundColor" : "color"].match(/\d+/g).map(Number)));
+  assert.ok(ink[1] < 60 && sheet[0] > 220, `${ink} on ${sheet}`);
+  await book.locator("summary").click();
+  await book.locator(".card__page").waitFor({ state: "hidden" });
+};
+flows["premium: month or year, one button at a time"] = async (page) => {
+  await page.goto(base + "/premium");
+  const month = page.locator(".bvp-cta-primary"), year = page.locator(".bvp-year");
+  assert.equal(await month.isVisible(), true); assert.equal(await year.isVisible(), false);
+  await page.locator("label:has(#planYear)").click();
+  await year.waitFor({ state: "visible" });
+  assert.equal(await month.isVisible(), false);
+  assert.match(await year.innerText(), /Whop/); assert.match(await year.getAttribute("href"), /^https:\/\/whop\.com\//);
+};
 flows["my nepsis: mission, goal, routine, profile stay after reload"] = async (page) => {
   await page.goto(base + "/my-nepsis");
+  // A first visit shows one thing for today; the drawers are closed until they hold something.
+  for (const id of ["mission", "progress", "goals", "profile"]) assert.equal(await page.locator(`#${id}`).evaluate((d) => d.open), false, id);
+  for (const id of ["mission", "goals", "profile"]) await page.locator(`#${id} > summary`).click();
   await page.locator("#missionInput").fill("Δύο ασκήσεις");
   await page.locator("#missionForm button[type=submit]").click();
   await page.locator("#missionDone:not([disabled])").click();
@@ -388,6 +416,7 @@ flows["my nepsis: mission, goal, routine, profile stay after reload"] = async (p
   await page.waitForFunction(() => document.querySelector("#missionInput").value === "Δύο ασκήσεις");
   const main = await page.locator("main").innerText();
   assert.match(main, /φυσική/); assert.match(main, /Νερό/);
+  assert.equal(await page.locator("#goals").evaluate((d) => d.open), true);
   assert.equal(await page.locator("#profileName").inputValue(), "Άλεξ");
 };
 flows["my nepsis: today's step changes and is marked done"] = async (page) => {
@@ -602,6 +631,119 @@ flows["old addresses still arrive"] = async (page) => {
 flows["practice: a link with a time opens that stage"] = async (page) => {
   await page.goto(base + "/practice?start=25");
   await seen(page, "#stage-25.is-running, #stage-25.is-selected");
+};
+/* ---- the shelf, the light, the quiet timer, the picture of the week, the first visit ---- */
+const dayKey = (ago) => { const d = new Date(); d.setDate(d.getDate() - ago); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
+const withDays = (page, days, extra = {}) => page.addInitScript(([d, more]) => {
+  if (!localStorage.getItem("nepsis-progress:guest")) localStorage.setItem("nepsis-progress:guest", JSON.stringify({ days: d }));
+  for (const key of Object.keys(more)) if (!localStorage.getItem(key)) localStorage.setItem(key, more[key]);
+}, [days, extra]);
+flows["my space: the shelf is empty first and fills with the goals"] = async (page) => {
+  await page.goto(base + "/my-nepsis");
+  await page.waitForFunction(() => document.querySelectorAll("#shelfRows .spot").length === 3);
+  assert.equal(await page.locator("#shelfRows .spot:not(.is-empty)").count(), 0);
+  assert.match(await text(page, "#shelfNote"), /άδειο/);
+  await page.evaluate(([a, b, c]) => localStorage.setItem("nepsis-progress:guest", JSON.stringify({ days: { [a]: [25, 10], [b]: [25], [c]: [10, 45] } })), [dayKey(0), dayKey(1), dayKey(2)]);
+  await page.reload();
+  await page.waitForFunction(() => document.querySelectorAll("#shelfRows .spot:not(.is-empty)").length === 4);
+  assert.deepEqual(await page.locator("#shelfRows .spot:not(.is-empty) .thing").evaluateAll((all) => all.map((one) => one.dataset.thing).sort()), ["abacus", "hourglass", "mugs", "timer"]);
+  assert.equal(await page.locator("#shelfRows .spot").count(), 6, "the row that is being filled shows what comes next");
+  assert.match(await page.locator("#shelfRows").innerText(), /3 \/ 10/);
+  /* what was earned stays */
+  await page.evaluate(() => localStorage.setItem("nepsis-progress:guest", JSON.stringify({ days: {} })));
+  await page.reload();
+  await page.waitForFunction(() => document.querySelectorAll("#shelfRows .spot:not(.is-empty)").length === 4);
+};
+flows["my space: a goal of your own puts an object on the shelf"] = async (page) => {
+  await page.goto(base + "/my-nepsis");
+  await page.locator("#goals > summary").click();
+  await page.locator("#goalInput").fill("Κεφάλαιο 3");
+  await page.locator("#goalForm button[type=submit]").click();
+  await page.locator("#goalList .goal-row button", { hasText: "Ολοκλήρωση" }).click();
+  await seen(page, '#shelfRows .spot:not(.is-empty) [data-thing="notebook"]');
+};
+flows["my space: the week becomes a picture that is saved"] = async (page) => {
+  await withDays(page, { [dayKey(0)]: [25, 10] });
+  await page.goto(base + "/my-nepsis");
+  await page.locator("#weekPictureOpen").click();
+  await page.waitForFunction(() => !document.querySelector("#weekSave").disabled);
+  assert.match(await page.locator("#weekCanvas").getAttribute("aria-label"), /35 λεπτά, 1 μέρα/);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#weekSave").click()]);
+  assert.equal(download.suggestedFilename(), "nepsis-week.png");
+  assert.ok(!page.outside.some((url) => /png|week/.test(url)), "the picture is not sent anywhere");
+  await page.locator("#weekPictureClose").click();
+  await page.locator("#weekPicture").waitFor({ state: "hidden" });
+};
+flows["my space: an empty week offers no picture"] = async (page) => {
+  await page.goto(base + "/my-nepsis");
+  await page.waitForFunction(() => document.querySelectorAll("#shelfRows .spot").length === 3);
+  assert.ok(await page.locator("#weekPictureOpen").evaluate((e) => e.hidden) && !(await page.locator("#weekPictureHint").evaluate((e) => e.hidden)));
+};
+flows["practice: only the timer shows while the time runs"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click();
+  await seen(page, "#stage-25.is-running");
+  const around = () => page.evaluate(() => [".site-head", ".extras", ".practice-end__row", ".site-foot", "#stage-25 [data-reset]", "#stage-25 .thought-park"].filter((s) => document.querySelector(s).checkVisibility({ visibilityProperty: true })));
+  assert.deepEqual(await around(), []);
+  await seen(page, "#stage-25 [data-start]"); await seen(page, "#stage-25 [data-time]");
+  await page.locator("#focusRest").click();
+  assert.equal((await around()).length, 6, "one tap brings the whole page back");
+  await page.locator("#focusRest").click();
+  assert.deepEqual(await around(), []);
+  await page.locator("#stage-25 [data-start]").click();
+  await page.locator("#stage-25.is-running").waitFor({ state: "detached" });
+  assert.ok((await around()).includes(".site-head") && (await around()).includes(".site-foot"), "pause brings it back too");
+  assert.ok(await page.locator("#focusRest").isHidden());
+};
+flows["practice: a new object on the shelf is named at the end of a session"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await seen(page, ".timer-finish-new");
+  assert.match(await text(page, ".timer-finish-new"), /Πρώτη συνεδρία/);
+  assert.match(await page.locator(".timer-finish-card").evaluate((e) => getComputedStyle(e, "::before").backgroundImage), /timer\.webp/);
+  await page.locator(".timer-finish-new a").click();
+  await page.waitForURL(/my-nepsis/);
+  await seen(page, '#shelfRows .spot.is-new [data-thing="timer"]');
+};
+flows["home: a first visit gets three steps to the first session"] = async (page) => {
+  await page.goto(base + "/");
+  await page.locator("#firstOpen").click();
+  await page.locator("#firstWhat").fill("η πρώτη σελίδα");
+  await page.locator('[data-step="1"] button[type=submit]').click();
+  await page.locator('.first-steps__times label:has([value="10"])').click();
+  await page.locator('[data-step="2"] button[type=submit]').click();
+  assert.match(await text(page, "#firstStart"), /Ξεκίνα 10 λεπτά/);
+  await page.locator('[data-step="3"] [data-first-back]').click();
+  await seen(page, '[data-step="2"]');
+  await page.locator('[data-step="2"] button[type=submit]').click();
+  await page.locator("#firstStart").click();
+  await seen(page, "#stage-10.is-running");
+  assert.match(await page.locator("#stage-10").innerText(), /η πρώτη σελίδα/);
+};
+flows["home: who has finished a session is not asked again"] = async (page) => {
+  await withDays(page, { [dayKey(3)]: [25] });
+  await page.goto(base + "/");
+  await page.waitForTimeout(600);
+  assert.ok(await page.locator("#firstVisit").isHidden());
+};
+flows["the light on the walls follows the hour"] = async (page) => {
+  const seenLights = new Set();
+  for (const [hour, light] of [[8, "morning"], [13, "day"], [18, "evening"], [23, "night"], [3, "night"]]) {
+    const at = new Date(); at.setHours(hour, 5, 0, 0);
+    await page.clock.setFixedTime(at);
+    await page.goto(base + "/");
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.light), light);
+    seenLights.add(await page.evaluate(() => getComputedStyle(document.querySelector(".shelves"), "::before").backgroundImage.split("url(")[0]));
+  }
+  assert.equal(seenLights.size, 4);
+};
+flows["home: the Nepsis+ object stands on its shelf, never on the footer"] = async (page) => {
+  await page.goto(base + "/");
+  await page.evaluate(() => document.querySelector(".site-foot").scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(700);
+  const over = await page.evaluate(() => document.querySelector(".plus-band .thing").getBoundingClientRect().bottom - document.querySelector(".site-foot").getBoundingClientRect().top);
+  assert.ok(over <= 0, `the object covers ${Math.round(over)}px of the footer`);
 };
 /* ---- run ---- */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });

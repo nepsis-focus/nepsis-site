@@ -16,11 +16,12 @@
 .reset-next{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;font-weight:600}
 .note{max-width:34rem;margin:12px auto 0;font-size:.95rem}
 .below{display:grid;gap:36px 64px;text-align:left}
-.tip h2{font-size:1.25rem}
+.tip h2{font-size:1.7rem}
 .tip p{margin-top:8px;color:var(--muted)}
-.step{display:flex;gap:14px;padding:8px 0}
-.step b{width:1.2em;color:var(--accent)}
+.step{display:flex;gap:14px;padding:4px 0}
+.step{align-items:center}
+.step b{width:1.1em;color:var(--accent);font-family:var(--display);font-size:2.4rem;font-weight:800;line-height:1}
 .custom-break-count{font-size:3rem;font-variant-numeric:tabular-nums}
 @media(min-width:760px){.below{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.orb,.orb>div,.orb.exhale>div{transform:none!important;transition:none}}
-main .below{margin-top:48px}
+main>.below{margin-top:56px}

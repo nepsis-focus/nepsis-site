@@ -5,6 +5,8 @@
  const WHOP_EL='Θέλεις το πλήρες εγχειρίδιο και τα εκτυπώσιμα τετράδια εργασίας; Δες τα μαθήματα στο Whop';
  const WHOP_EN='Want the full handbook and printable workbooks? See the course on Whop';
  const cards=[...document.querySelectorAll('article.card[data-save-id]')],search=document.getElementById('search'),empty=document.getElementById('empty');
+ // An open card turns into the paper page.
+ cards.forEach(card=>{const book=card.querySelector('details');book?.addEventListener('toggle',()=>card.classList.toggle('is-open',book.open));});
  function updateSaveButton(card,button){const isSaved=saved.has(card.dataset.saveId);button.textContent=isSaved?(lang==='el'?'Αποθηκεύτηκε ★':'Saved ★'):(lang==='el'?'Αποθήκευση ☆':'Save ☆');button.setAttribute('aria-pressed',String(isSaved));button.setAttribute('aria-label',isSaved?(lang==='el'?'Αφαίρεση από τα αποθηκευμένα':'Remove from saved'):(lang==='el'?'Αποθήκευση άρθρου':'Save article'));}
  function attachWhopUpsell(){
   if(document.querySelector('.whop-upsell')||!cards.length)return;
@@ -26,15 +28,13 @@
  document.querySelectorAll('.save-article,.whop-upsell').forEach(el=>el.remove());
  cards.forEach(card=>{const button=document.createElement('button');button.type='button';button.className='save-article';button.addEventListener('click',()=>{const id=card.dataset.saveId;if(saved.has(id))saved.delete(id);else{saved.add(id);if(window.nepsisAnalytics)window.nepsisAnalytics.track('library_saved',{item_id:id});}try{localStorage.setItem('nepsis-saved-knowledge',JSON.stringify([...saved]));}catch(e){}updateSaveButton(card,button);filter();});card.querySelector('.meta').append(button);updateSaveButton(card,button);});
  attachWhopUpsell();
- // Card titles open the article (read-more page if present, else source).
- cards.forEach(card=>{const h=card.querySelector('h2');if(!h||h.__nepsisTitleBound)return;h.__nepsisTitleBound=true;const open=()=>{const a=card.querySelector('a.read-more')||card.querySelector('.source a');if(a)window.open(a.href,'_blank','noopener');};h.addEventListener('click',open);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
- function filter(){const q=search.value.trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const okCat=active==='all'||(active==='saved'?saved.has(card.dataset.saveId):card.dataset.category===active);const searchable=card.dataset.search+' '+[...card.querySelectorAll('h2,p,.try,.source')].map(el=>el.textContent).join(' ');const okText=!q||searchable.toLocaleLowerCase().includes(q);card.hidden=!(okCat&&okText);if(!card.hidden)visible++;});empty.hidden=visible!==0;if(visible===0){empty.textContent=active==='saved'&&!q?(lang==='el'?'Δεν έχεις αποθηκεύσει κάτι ακόμα. Πάτα «Αποθήκευση» σε μια κάρτα και θα τη βρεις εδώ.':'You have not saved anything yet. Tap Save on a card and you will find it here.'):(lang==='el'?'Δεν βρέθηκε κάτι με αυτούς τους όρους. Δοκίμασε διαφορετική λέξη.':'No results found. Try a different search term.');}}
+ function filter(){const q=search.value.trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const okCat=active==='all'||(active==='saved'?saved.has(card.dataset.saveId):card.dataset.category===active);const searchable=card.dataset.search+' '+[...card.querySelectorAll('h2,p,.try,.source')].map(el=>el.textContent).join(' ');const okText=!q||searchable.toLocaleLowerCase().includes(q);card.hidden=!(okCat&&okText);/* A word found only inside a card opens it, so the match can be seen. */const inside=!!q&&okText&&!card.querySelector('summary').textContent.toLocaleLowerCase().includes(q);if(inside!==(card.dataset.found==='1')){card.dataset.found=inside?'1':'';card.querySelector('details').open=inside;}if(!card.hidden)visible++;});empty.hidden=visible!==0;if(visible===0){empty.textContent=active==='saved'&&!q?(lang==='el'?'Δεν έχεις αποθηκεύσει κάτι ακόμα. Πάτα «Αποθήκευση» σε μια κάρτα και θα τη βρεις εδώ.':'You have not saved anything yet. Tap Save on a card and you will find it here.'):(lang==='el'?'Δεν βρέθηκε κάτι με αυτούς τους όρους. Δοκίμασε διαφορετική λέξη.':'No results found. Try a different search term.');}}
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));filter();}));
  search.addEventListener('input',()=>{filter();});search.addEventListener('change',()=>{if(window.nepsisAnalytics&&search.value.trim())window.nepsisAnalytics.track('library_searched',{section:'knowledge_library'});});
  const suggestedId=new URLSearchParams(location.search).get('item');
  if(suggestedId&&/^article-(?:[1-9]|1[0-3])$/.test(suggestedId)){
   const suggested=cards.find(card=>card.dataset.saveId===suggestedId);
-  if(suggested){suggested.classList.add('coach-library-highlight');setTimeout(()=>suggested.scrollIntoView({behavior:'smooth',block:'center'}),120);}
+  if(suggested){suggested.classList.add('coach-library-highlight');suggested.querySelector('details').open=true;setTimeout(()=>suggested.scrollIntoView({behavior:'smooth',block:'center'}),120);}
  }
  filter();
 })();

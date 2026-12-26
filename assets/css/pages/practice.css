@@ -8,9 +8,12 @@
 #stages:has(.stage.is-selected)>:is(.intro,.hero__act,.growth-quick){display:none}
 /* While it runs the lights go down. */
 #stages::before{transition:background-color .9s var(--ease)}
-#stages:has(.stage.is-running){--wall:var(--night);--grain:var(--plaster);--text:var(--cream);--muted:var(--sand);--accent:var(--apricot);--on-accent:var(--night);--line:rgba(253,186,116,.22);--line-strong:rgba(253,186,116,.5);--surface-2:rgba(253,186,116,.12);--btn:var(--apricot);--btn-edge:#C27A35;--on-btn:var(--night)}
-.extras{max-width:760px;margin-inline:auto}
-main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
+#stages:has(.stage.is-running){--wall:var(--night);--light:var(--light-dark);--grain:var(--plaster);--text:var(--cream);--muted:var(--sand);--accent:var(--apricot);--on-accent:var(--night);--line:rgba(253,186,116,.22);--line-strong:rgba(253,186,116,.5);--surface-2:rgba(253,186,116,.12);--btn:var(--apricot);--btn-edge:#C27A35;--on-btn:var(--night)}
+/* the cupboard under the timer: every drawer has a clay knob */
+.extras>.practice-more{max-width:760px;margin-inline:auto}
+main>.hero+.extras{margin-top:0}
+.extras>.practice-more>summary::after{width:44px;height:44px;margin:0 -6px 0 0;border:0;border-radius:50%;transform:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B0D03' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") 50%/21px no-repeat,url(../../things/dial-stud.webp) 50%/126%}
+.extras>.practice-more[open]>summary::after{transform:rotate(180deg)}
 .fold__body{display:grid;gap:28px;padding:4px 0 28px}
 .fold__body :is(h2,h3){font-size:1.2rem}
 .fold__body :is(h2,h3)+p{margin-top:6px;color:var(--muted)}
@@ -86,6 +89,12 @@ main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
 .timer-finish-card,.custom-session-card{display:grid;gap:18px;justify-items:center;width:min(480px,100%)}
 :is(.timer-finish-card,.custom-session-card) h2{font-size:clamp(1.9rem,6vw,2.6rem)}
 :is(.timer-finish-card,.custom-session-card)>p{color:var(--muted);font-size:1.1rem}
+/* The end of a session: the clay timer is set down on its shelf. During the break the mugs stand there. */
+:is(.timer-finish-card,.custom-session-card)::before{content:"";order:-2;width:min(190px,24svh);aspect-ratio:1;margin-bottom:-30px;background:var(--thing,url(../../things/timer.webp)) 50%/contain no-repeat;animation:set-down .62s cubic-bezier(.3,.7,.3,1) both}
+:is(.timer-finish-card,.custom-session-card)::after{content:"";order:-1;width:min(300px,86%);height:20px;border-radius:3px;background:url(../../things/plank.webp) 50% 0/900px 100%;box-shadow:0 14px 18px -8px rgba(20,5,0,.7)}
+:is(.timer-finish-card:has(.timer-finish-count),.custom-session-card:has(.custom-break-count))::before{background-image:url(../../things/mugs.webp)}
+:is(.timer-finish-card,.custom-session-card)::before{z-index:1}
+@keyframes set-down{0%{opacity:0;transform:translateY(-70px) rotate(-7deg)}55%{opacity:1;transform:translateY(0) rotate(3deg)}78%{transform:translateY(-3px) rotate(-1.2deg)}100%{transform:none}}
 .timer-finish-count,.custom-break-count{font-size:clamp(4rem,20vw,6rem);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .timer-finish-actions{display:grid;gap:10px;width:100%;max-width:340px}
 .timer-return{width:100%;max-width:340px;margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
@@ -197,3 +206,21 @@ main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
 .study-skip{min-height:50px;padding:0 22px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:700}
 .timer-return-actions button{min-height:48px;padding:0 20px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
 .vi-speak svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.timer-finish-new b,.timer-finish-new span{display:block}
+.timer-finish-new b{color:var(--accent)}
+.timer-finish-new a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+/* ---- while the time runs only the timer is there. #focusRest or pause brings the page back. ---- */
+#stages #focusRest{display:flex;width:fit-content;margin:22px auto 0}
+#stages #focusRest[hidden]{display:none}
+.is-focusing .site-head{visibility:hidden}
+.is-focusing main{margin-bottom:0;padding-bottom:0}
+.is-focusing :is(.extras,.practice-end__row,.site-foot,.notify-row,.stage-reset,.pip-timer-btn,.thought-park,.thought-park-review,.thought-park-return){display:none!important}
+.is-focusing #stages:has(.stage.is-selected){--up:90px;display:grid;grid-template:auto auto/minmax(0,1fr);justify-items:center;min-height:calc(100svh - 70px);padding-top:0;align-content:center;animation:quiet .5s ease-out}
+.is-focusing .stage .ring{width:min(100%,56svh,560px)}
+.is-focusing .stage.is-selected{max-width:560px}
+@keyframes quiet{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.is-focusing #stages{animation:none}}
+/* low screens: the timer takes the place of the hidden header, so pause is always in reach */
+@media(max-height:720px){.is-focusing #stages:has(.stage.is-selected){margin-top:-76px;min-height:calc(100svh - 8px);padding-bottom:44px}.is-focusing .stage .ring{width:min(100%,46svh)}.is-focusing .stage h3{display:none}.is-focusing .stage.is-selected{gap:10px}.is-focusing #stages #focusRest{margin-top:8px}}

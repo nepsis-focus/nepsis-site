@@ -2,7 +2,8 @@
 .privacy{margin-top:32px;max-width:var(--measure)}
 .privacy strong{display:block;margin-bottom:4px}
 .privacy span{color:var(--muted)}
-.lock-panel{max-width:520px;margin-top:32px}
+/* the locked notebook: the same red leather as the one on the shelf */
+.lock-panel{--slab:var(--brandy);--slab-edge:#4B1003;max-width:520px;margin-top:32px}
 .lock-panel .btn,.lock-panel .primary{width:100%}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-right:104px}

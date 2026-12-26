@@ -75,6 +75,35 @@
   new MutationObserver(showTag).observe(document.getElementById("signedIn"), { attributes: true, attributeFilter: ["hidden"] });
   new MutationObserver(showTag).observe(document.getElementById("profileDisplay"), { childList: true });
 
+  /* A drawer opens by itself once there is something in it. What the visitor opens or closes stays that way. */
+  function drawers() {
+    var KEY = "nepsis-space-drawers", chosen = {};
+    try { chosen = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    var $ = function (id) { return document.getElementById(id); };
+    var filled = {
+      mission: function () { return !$("missionDone").disabled; },
+      progress: function () { return $("firstHint").hidden; },
+      goals: function () { return !!document.querySelector("#goalList .goal-row, #routineList .routine-row"); }
+    };
+    function look() {
+      Object.keys(filled).forEach(function (id) { if (!(id in chosen) && filled[id]()) $(id).open = true; });
+    }
+    ["mission", "progress", "goals", "profile"].forEach(function (id) {
+      if (chosen[id]) $(id).open = true;
+      $(id).querySelector("summary").addEventListener("click", function () {
+        chosen[id] = !$(id).open;
+        try { localStorage.setItem(KEY, JSON.stringify(chosen)); } catch (e) {}
+      });
+    });
+    var watch = new MutationObserver(look);
+    watch.observe($("missionDone"), { attributes: true, attributeFilter: ["disabled"] });
+    watch.observe($("firstHint"), { attributes: true, attributeFilter: ["hidden"] });
+    watch.observe($("goalList"), { childList: true });
+    watch.observe($("routineList"), { childList: true });
+    look();
+  }
+
+  drawers();
   function start() { show(); drawMonths(); showTag(); }
   if (window.NepsisI18n && window.NepsisI18n.ready && window.NepsisI18n.ready.then) window.NepsisI18n.ready.then(start);
   else start();

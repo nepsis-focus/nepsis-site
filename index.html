@@ -24,14 +24,14 @@
 <link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png?v=2"><link rel="canonical" href="https://nepsis.dev/">
 <link rel="manifest" href="manifest.json">
 <!-- nepsis:head -->
-<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l})();</script>
+<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l;(window.nepsisLight=function(){var h=new Date().getHours();document.documentElement.setAttribute("data-light",h<6||h>=21?"night":h<11?"morning":h<17?"day":"evening")})()})();</script>
 <meta name="theme-color" content="#2B0D03">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sofia-condensed-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/nepsis.css?v=211">
-<link rel="stylesheet" href="assets/css/pages/home.css?v=211">
-<script src="assets/js/i18n.js?v=211" defer></script>
+<link rel="stylesheet" href="assets/css/nepsis.css?v=213">
+<link rel="stylesheet" href="assets/css/pages/home.css?v=213">
+<script src="assets/js/i18n.js?v=213" defer></script>
 <!-- /nepsis:head -->
 </head>
 <body class="home-page">
@@ -59,7 +59,8 @@
 <div class="hero__copy"><h1 id="heroTitle" data-el="Ξεκίνα αυτό που αναβάλλεις." data-en="Start what you keep putting off.">Ξεκίνα αυτό που αναβάλλεις.</h1>
 <p class="lead hero-what" data-el="Το Nepsis είναι ένα ήσυχο χρονόμετρο συγκέντρωσης. Βάλε το κινητό κάτω, πάτα πόση ώρα θες και κάνε το πρώτο βήμα." data-en="Nepsis is a quiet focus timer. Put your phone down, tap how long you want and take the first step.">Το Nepsis είναι ένα ήσυχο χρονόμετρο συγκέντρωσης. Βάλε το κινητό κάτω, πάτα πόση ώρα θες και κάνε το πρώτο βήμα.</p></div>
 <div class="hero__act"><div class="hero__go"><a class="btn" id="heroStart" href="practice?growthStart=25#stage-25" data-minutes="25">Ξεκίνα 25 λεπτά</a><p class="hero__note" data-el="Δωρεάν, χωρίς εγγραφή." data-en="Free, no sign-up.">Δωρεάν, χωρίς εγγραφή.</p></div>
-<p class="hero__cue" id="homeCue" hidden><span></span> <a href="practice?growthStart=10#stage-10" data-minutes="10"></a></p></div>
+<p class="hero__cue" id="homeCue" hidden><span></span> <a href="practice?growthStart=10#stage-10" data-minutes="10"></a></p>
+<p class="hero__first" id="firstVisit" hidden><button type="button" class="btn-quiet" id="firstOpen" data-el="Πρώτη φορά; Τρία βήματα" data-en="First time? Three steps">Πρώτη φορά; Τρία βήματα</button></p></div>
 <div class="dial" id="timeChooser" role="group" aria-label="Διάλεξε χρόνο και ξεκίνα" data-aria-el="Διάλεξε χρόνο και ξεκίνα" data-aria-en="Choose a time and start">
 <span class="dial__knob" id="heroKnob" role="slider" tabindex="0" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25" aria-label="Γύρνα για να διαλέξεις λεπτά" data-aria-el="Γύρνα για να διαλέξεις λεπτά" data-aria-en="Turn to choose minutes"></span><span class="dial__mark"></span>
 <p class="dial__center" aria-hidden="true"><strong id="timeRingCenter">25</strong><span data-el="λεπτά" data-en="minutes">λεπτά</span></p>
@@ -85,6 +86,11 @@
 </section>
 <section class="plus-band wall on-ember has-thing" aria-labelledby="plusTitle"><h2 id="plusTitle">Nepsis+</h2><p class="lead" data-el="Βιβλία, workbooks, κοινότητα και co-working κάθε εβδομάδα. Η βασική εξάσκηση μένει δωρεάν." data-en="Books, workbooks, community and weekly co-working. Core practice stays free.">Βιβλία, workbooks, κοινότητα και co-working κάθε εβδομάδα. Η βασική εξάσκηση μένει δωρεάν.</p><p class="actions"><a class="btn" href="premium" data-el="Δες το Nepsis+" data-en="See Nepsis+">Δες το Nepsis+</a></p><span class="thing" data-thing="premium"><img src="assets/things/premium.webp" width="440" height="440" alt="" loading="lazy"></span></section>
 </main>
+<dialog class="nepsis-dialog first-steps" id="firstSteps" aria-labelledby="firstCount"><button type="button" class="dialog-close" id="firstClose" aria-label="Κλείσιμο" data-aria-el="Κλείσιμο" data-aria-en="Close"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<p class="first-steps__count" id="firstCount" aria-live="polite"></p>
+<form data-step="1"><h2><label for="firstWhat" data-el="Τι αναβάλλεις;" data-en="What are you putting off?">Τι αναβάλλεις;</label></h2><p class="lead" data-el="Γράψε μόνο το πρώτο μικρό κομμάτι." data-en="Write only the first small piece.">Γράψε μόνο το πρώτο μικρό κομμάτι.</p><input type="text" id="firstWhat" maxlength="120" autocomplete="off" enterkeyhint="next" placeholder="π.χ. η πρώτη σελίδα" data-placeholder-el="π.χ. η πρώτη σελίδα" data-placeholder-en="e.g. the first page"><div class="first-steps__act"><button type="submit" class="btn" data-el="Επόμενο" data-en="Next">Επόμενο</button></div></form>
+<form data-step="2" hidden><h2 data-el="Πόσα λεπτά;" data-en="How many minutes?">Πόσα λεπτά;</h2><p class="lead" data-el="Αν δεν έχεις όρεξη, τα 5 φτάνουν." data-en="If you don’t feel like it, 5 are enough.">Αν δεν έχεις όρεξη, τα 5 φτάνουν.</p><div class="first-steps__times" role="radiogroup" aria-label="Πόσα λεπτά;" data-aria-el="Πόσα λεπτά;" data-aria-en="How many minutes?"><label><input type="radio" name="firstMinutes" value="5" checked><span>5</span></label><label><input type="radio" name="firstMinutes" value="10"><span>10</span></label><label><input type="radio" name="firstMinutes" value="25"><span>25</span></label></div><div class="first-steps__act"><button type="submit" class="btn" data-el="Επόμενο" data-en="Next">Επόμενο</button><button type="button" class="btn-quiet" data-first-back data-el="Πίσω" data-en="Back">Πίσω</button></div></form>
+<div data-step="3" hidden><span class="thing is-plain" data-thing="phone"><img src="assets/things/phone.webp" width="440" height="440" alt="" loading="lazy"></span><h2 data-el="Άσε το κινητό κάτω" data-en="Put your phone down">Άσε το κινητό κάτω</h2><p class="lead" data-el="Ξεκίνα τον χρόνο και άφησέ το στο γραφείο με την οθόνη κάτω." data-en="Start the time and leave it on the desk with the screen down.">Ξεκίνα τον χρόνο και άφησέ το στο γραφείο με την οθόνη κάτω.</p><div class="first-steps__act"><a class="btn" id="firstStart" href="practice?growthStart=5#stage-5">Ξεκίνα 5 λεπτά</a><button type="button" class="btn-quiet" data-first-back data-el="Πίσω" data-en="Back">Πίσω</button></div></div></dialog>
 <div class="acc-scrim" id="accScrim" aria-hidden="true"></div>
 <div class="acc-modal" id="accModal" role="dialog" aria-modal="true" aria-labelledby="accTitle" aria-hidden="true">
 <div class="acc-card">
@@ -104,17 +110,18 @@
 <section><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section></div>
 <div class="site-foot__base"><p class="site-foot__social"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener">Discord</a></p>
 <p class="foot"><a href="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a><a href="terms" data-el="Όροι χρήσης" data-en="Terms">Όροι χρήσης</a><a href="community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></p>
-<p class="site-foot__build">© 2026 Nepsis · <span class="v11-build">Nepsis v211</span></p></div>
+<p class="site-foot__build">© 2026 Nepsis · <span class="v11-build">Nepsis v213</span></p></div>
 </div></footer>
 <!-- /nepsis:footer -->
 <!-- nepsis:scripts -->
-<script src="assets/js/site-config.js?v=211" defer></script>
-<script src="assets/js/shell.js?v=211" defer></script>
-<script src="assets/js/things.js?v=211" defer></script>
+<script src="assets/js/site-config.js?v=213" defer></script>
+<script src="assets/js/shell.js?v=213" defer></script>
+<script src="assets/js/things.js?v=213" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" defer></script>
-<script src="assets/js/google-oauth.js?v=211" defer></script>
-<script src="assets/js/pages/home.js?v=211" defer></script>
-<script src="assets/js/analytics.js?v=211" defer></script>
+<script src="assets/js/google-oauth.js?v=213" defer></script>
+<script src="assets/js/journey.js?v=213" defer></script>
+<script src="assets/js/pages/home.js?v=213" defer></script>
+<script src="assets/js/analytics.js?v=213" defer></script>
 <!-- /nepsis:scripts -->
 </body>
 </html>

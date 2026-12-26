@@ -10,6 +10,25 @@
 .steps li::before{content:counter(s);grid-row:1/3;font-family:var(--display);font-size:6.4rem;font-weight:800;color:var(--accent);line-height:.78}
 .steps h3{font-size:1.4rem}
 .steps p{grid-column:2;margin-top:6px;color:var(--muted)}
-.plus-band{--wall:var(--ember);padding-block:56px 0;overflow:visible}
-.plus-band.has-thing{padding-bottom:64px}
+.plus-band{--wall:var(--ember);padding-top:56px;overflow:visible}
+.plus-band.has-thing{--plank:26px;padding-bottom:calc(var(--plank) + 40px)}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+/* The first visit: one question at a time, on the way to the first session. */
+.first-steps{min-height:min(470px,calc(100svh - 32px));text-align:center}
+.first-steps [data-step]{display:grid;justify-items:center;gap:10px;padding-top:26px}
+.first-steps [data-step][hidden]{display:none}
+.first-steps__count{padding-inline:44px;color:var(--muted);font-weight:600}
+.first-steps h2{font-size:clamp(2rem,8vw,2.6rem);line-height:1.1}
+.first-steps h2 label{font:inherit}
+.first-steps .lead{max-width:22em;margin:0}
+.first-steps input[type=text]{width:100%;margin-top:18px;text-align:center}
+.first-steps__act{display:grid;justify-items:center;gap:18px;margin-top:24px}
+.first-steps__act .btn{min-width:200px}
+.first-steps .thing{width:min(180px,26svh);margin:-18px 0 -8px}
+.first-steps__times{display:flex;gap:6px;margin-top:14px}
+.first-steps__times label{position:relative;display:grid;place-items:center;width:clamp(76px,24vw,96px);aspect-ratio:1;background:url(../../things/dial-stud.webp) 50%/118%;color:var(--night);font-family:var(--display);font-size:2rem;font-weight:800;opacity:.62;transition:opacity .15s,transform .15s var(--ease)}
+.first-steps__times label:has(:checked){opacity:1;transform:translateY(-4px)}
+.first-steps__times label:has(:checked)::after{content:"";position:absolute;bottom:-12px;width:34px;height:5px;border-radius:3px;background:var(--accent)}
+.first-steps__times label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:-4px;border-radius:50%}
+.first-steps__times input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.plus-band.has-thing>.thing{width:min(30vw,230px)}

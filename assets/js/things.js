@@ -57,18 +57,18 @@
     for (const end of ["pointerup", "pointercancel"]) host.addEventListener(end, () => { thing.from = null; thing.drag = 0; ask(); });
   }
 
-  const things = [...document.querySelectorAll(".thing")];
-  if (!still && things.length) {
-    const start = () => {
-      const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        near.unobserve(entry.target);
-        wake(entry.target);
-      }), { rootMargin: "200px" });
-      things.forEach((t) => near.observe(t));
-      addEventListener("scroll", ask, { passive: true });
-      addEventListener("resize", ask);
-    };
+  if (!still) {
+    const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      near.unobserve(entry.target);
+      wake(entry.target);
+    }), { rootMargin: "200px" });
+    const waiting = [...document.querySelectorAll(".thing:not(.is-plain)")];
+    const start = () => { waiting.splice(0).forEach((t) => near.observe(t)); };
+    /* for objects that a page puts there later */
+    window.NepsisThing = (host) => { waiting.push(host); if (document.readyState === "complete") start(); };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
     if (document.readyState === "complete") start(); else addEventListener("load", start);
   }
 
@@ -86,11 +86,13 @@
     }
     function turnTo(minutes) {
       if (still) return paint(minutes);
+      pulling = false;
       const from = shown, began = performance.now();
       const mine = (turnTo.id = Symbol("turn"));
       const step = (now) => {
         if (turnTo.id !== mine) return;
-        const k = Math.max(0, Math.min(1, (now - began) / 320)), eased = 1 - (1 - k) ** 3;
+        /* it swings a little past the stop and comes back, like something heavy */
+        const k = Math.max(0, Math.min(1, (now - began) / 520)), eased = 1 - (1 - k) ** 3 * Math.cos(k * 4.4);
         paint(from + (minutes - from) * eased);
         if (k < 1) requestAnimationFrame(step);
       };
@@ -107,7 +109,20 @@
       const box = knob.getBoundingClientRect();
       return Math.atan2(event.clientX - box.left - box.width / 2, -(event.clientY - box.top - box.height / 2)) * 180 / Math.PI;
     };
-    let last = null, raw = value;
+    let last = null, raw = value, pulling = false;
+    /* Under the finger the knob follows with a short delay: that is what makes it feel heavy. */
+    function pull() {
+      if (still) return paint(raw);
+      if (pulling) return;
+      pulling = true;
+      requestAnimationFrame(function step() {
+        if (!pulling) return;
+        const gap = raw - shown;
+        if (last === null) { pulling = false; return; }
+        paint(Math.abs(gap) < 0.02 ? raw : shown + gap * 0.34);
+        requestAnimationFrame(step);
+      });
+    }
     knob.addEventListener("pointerdown", (event) => { last = angle(event); raw = shown; turnTo.id = null; knob.setPointerCapture(event.pointerId); });
     knob.addEventListener("pointermove", (event) => {
       if (last === null) return;
@@ -117,7 +132,7 @@
       if (delta < -180) delta += 360;
       last = now;
       raw = Math.max(stops[0], Math.min(stops[stops.length - 1], raw + delta / 6));
-      paint(raw);
+      pull();
       set(nearest(raw), true);
     });
     for (const end of ["pointerup", "pointercancel"]) knob.addEventListener(end, () => { if (last !== null) { last = null; turnTo(value); } });

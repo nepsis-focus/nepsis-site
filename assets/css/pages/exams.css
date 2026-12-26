@@ -1,7 +1,7 @@
 /* Exam plan: subjects, today's hours, what to review. */
 .planner-hero .btn{margin-top:24px}
 .section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
-.exam-plan,.recall-guide,.planner-grid,.revision-section,.exams-final,.ts-exams-card{margin-top:clamp(44px,8vw,80px);}
+.exam-plan,.planner-grid,.revision-section,.exams-final,.ts-exams-card{margin-top:clamp(44px,8vw,80px);}
 .exam-plan-sub,.mh-note,.plan-empty,.plan-note{margin-top:8px;color:var(--muted)}
 .plan-first-note{margin-top:14px;color:var(--accent);font-weight:600}
 .exam-plan[data-has-subjects=true] .plan-first-note{display:none}
@@ -24,6 +24,8 @@
 .rc-card p,.rc-card ol{margin-top:8px;color:var(--muted)}
 .rc-steps{padding-left:1.2em;list-style:decimal}
 .rc-steps li+li{margin-top:6px}
+.rc-cards.sheets>:first-child{--slab:#F7D9BA;--slab-edge:#B98D60}
+.recall-guide .mh-note{margin-top:22px}
 .rc-cta{margin-top:20px}
 .ts-exams-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
 .ts-exams-card p{margin-top:6px;color:var(--muted)}
@@ -72,3 +74,4 @@
 .modal-close svg{width:22px;height:22px}
 .field-error{margin-top:8px;color:var(--bad);font-weight:600}
 @media(min-width:860px){.rc-cards,.revision-layout{grid-template-columns:1fr 1fr}.planner-grid{grid-template-columns:3fr 2fr}}
+@media(max-width:360px){.mini-metrics{flex-wrap:wrap}}

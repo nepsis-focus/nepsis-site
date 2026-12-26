@@ -34,6 +34,13 @@ window.nepsisSupabaseClient = homepageSupabase;
   function readJson(key) {
     try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (error) { return null; }
   }
+  /* Nothing was ever finished on this device. */
+  function firstVisit() {
+    try {
+      if (localStorage.getItem("nepsis-first-session-done")) return false;
+      return !Object.keys(localStorage).some((key) => key.startsWith("nepsis-progress:") && window.NepsisJourney.count(readJson(key)?.days).sessions);
+    } catch (error) { return false; }
+  }
   function renderCue() {
     const now = new Date();
     const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
@@ -42,6 +49,7 @@ window.nepsisSupabaseClient = homepageSupabase;
     const plan = readJson("nepsis-tomorrow-plan");
     const due = Boolean(plan && plan.date && plan.date <= today);
     cue.hidden = !step && !(plan && plan.date);
+    $("firstVisit").hidden = !cue.hidden || !firstVisit();
     if (cue.hidden) return;
     /* What people typed is shown as text, never as markup. */
     if (step) cueText.textContent = say("Το επόμενο βήμα σου: ", translate("Your next step:") + " ") + step;
@@ -60,6 +68,27 @@ window.nepsisSupabaseClient = homepageSupabase;
   window.addEventListener("focus", renderCue);
   window.NepsisI18n?.ready.then(renderCue);
   renderCue();
+
+  /* ---- the first visit: three small steps to the first session. Only for whoever asks for them. ---- */
+  const guide = $("firstSteps"), steps = [...guide.querySelectorAll("[data-step]")], what = $("firstWhat");
+  let at = 0;
+  function showStep(index) {
+    at = index;
+    steps.forEach((one, i) => { one.hidden = i !== at; });
+    $("firstCount").textContent = say(`Βήμα ${at + 1} από 3`, translate("Step {n} of 3").replace("{n}", at + 1));
+    const minutes = guide.querySelector("[name=firstMinutes]:checked").value, go = $("firstStart");
+    go.href = `practice?growthStart=${minutes}#stage-${minutes}`;
+    go.textContent = say(`Ξεκίνα ${minutes} λεπτά`, translate("Start {n} minutes").replace("{n}", minutes));
+    (at === 0 ? what : at === 1 ? guide.querySelector("[name=firstMinutes]:checked") : go).focus({ preventScroll: true });
+  }
+  $("firstOpen").addEventListener("click", () => { guide.showModal(); showStep(0); });
+  $("firstClose").addEventListener("click", () => guide.close());
+  guide.addEventListener("click", (event) => { if (event.target === guide) guide.close(); });
+  guide.querySelectorAll("form").forEach((form) => form.addEventListener("submit", (event) => { event.preventDefault(); showStep(at + 1); }));
+  guide.querySelectorAll("[data-first-back]").forEach((back) => back.addEventListener("click", () => showStep(at - 1)));
+  $("firstStart").addEventListener("click", () => {
+    try { sessionStorage.setItem("nepsis-first-step", what.value.trim().slice(0, 120)); } catch (error) { /* the timer starts without it */ }
+  });
 
   /* ---- sign-in panel ---- */
   const accountModal = $("accModal"), accountScrim = $("accScrim"), accountGoogle = $("accGoogle"), entry = $("accBtn");
