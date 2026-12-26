@@ -6,6 +6,11 @@
   since v116 (PR #294), plus enforced `nosniff`, `Referrer-Policy` and
   `Permissions-Policy`. This change adds `upgrade-insecure-requests` to the
   policy so it is enforce-ready, and SRI hashes on every CDN script.
+- **2026-12-26:** `upgrade-insecure-requests` was taken out of the
+  report-only policy. Browsers ignore it there and log a console error on
+  every page, which kept the live watchdog red from 2026-12-18. **Put it
+  back when the policy is enforced**; `scripts/security-package.test.mjs`
+  checks both cases.
 - **No violation data exists**: the policy has no `report-uri`/`report-to`,
   so browsers have been discarding report-only violations since v116.
   Enforcing today would be blind — that is why this change does **not**

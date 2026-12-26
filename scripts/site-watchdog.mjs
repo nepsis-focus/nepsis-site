@@ -83,6 +83,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["ANALYTICS-FUNNEL-CONSENT RED — consent-only funnel gate.", "./analytics-funnel-consent.test.mjs", {}],
     ["GROWTH-EXP-A RED — two-tap ring gate.", "./growth-exp-a-two-tap.test.mjs", {}],
     ["BRICK-FAQ-RITUAL RED — phone-down ritual gate.", "./brick-faq-ritual.test.mjs", {}],
+    ["SECURITY RED — security headers, pinned scripts, no secrets.", "./security-package.test.mjs", {}],
     ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
