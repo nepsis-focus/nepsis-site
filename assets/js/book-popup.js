@@ -13,8 +13,7 @@
   var WEEK_KEY = "nepsis-book-popup-shown-at";
   var SESSION_KEY = "nepsis-book-popup-session";
   function lang() {
-    try { return localStorage.getItem("nepsis-lang") === "en" ? "en" : "el"; }
-    catch (e) { return "el"; }
+    return document.documentElement.lang === "el" ? "el" : "en";
   }
   function copy() {
     return lang() === "el" ? {

@@ -7,7 +7,7 @@
   const KEY = 'nepsis-planner-v1';
   const $ = s => document.querySelector(s);
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const lang = () => { try { return localStorage.getItem('nepsis-lang') === 'en' ? 'en' : 'el'; } catch (e) { return 'el'; } };
+  const lang = () => (document.documentElement.lang === 'el' ? 'el' : 'en');
   const t = (el, en) => lang() === 'en' ? en : el;
   let tab = 'today';
 
@@ -150,7 +150,6 @@
   });
   const list = $('#subjectList');
   if (list && window.MutationObserver) new MutationObserver(() => render()).observe(list, {childList: true});
-  document.addEventListener('nepsis-lang', render);
   document.addEventListener('nepsis-exams-changed', render);
   render();
 })();

@@ -17,7 +17,7 @@
   };
 
   const currentLang = () =>
-    String(document.documentElement.lang || "el").toLowerCase().startsWith("en") ? "en" : "el";
+    document.documentElement.lang === "el" ? "el" : "en";
 
   document.querySelectorAll("[data-newsletter-form]").forEach((form) => {
     const input = form.querySelector('input[name="EMAIL"]');

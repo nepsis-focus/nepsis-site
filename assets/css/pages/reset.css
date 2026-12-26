@@ -2,7 +2,7 @@
 .wp-room{margin-top:32px;text-align:center}
 .note{text-align:center}
 .orb-wrap{display:grid;place-items:center;height:min(360px,84vw);margin-top:20px}
-.orb{display:grid;place-items:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;background:var(--plaster) var(--clay);background-blend-mode:soft-light;box-shadow:inset 0 6px 14px rgba(255,226,190,.16),inset 0 -14px 26px rgba(20,5,0,.45),0 22px 34px -18px rgba(20,5,0,.9);transition:transform 4s ease-in-out,background-color 4s ease-in-out}
+.orb{display:grid;place-items:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;background:url(../../things/plaster.webp) 0 0/420px var(--clay);background-blend-mode:soft-light;box-shadow:inset 0 6px 14px rgba(255,226,190,.16),inset 0 -14px 26px rgba(20,5,0,.45),0 22px 34px -18px rgba(20,5,0,.9);transition:transform 4s ease-in-out,background-color 4s ease-in-out}
 .orb.exhale{transform:scale(.72);transition-duration:6s}
 .orb.inhale{transform:scale(1);background-color:var(--ember)}
 .orb>div{transition:transform 4s ease-in-out}

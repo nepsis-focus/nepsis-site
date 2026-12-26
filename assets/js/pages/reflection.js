@@ -35,7 +35,7 @@
       card.dataset.courseId = "";
       return;
     }
-    var en = document.documentElement.lang === "en";
+    var en = document.documentElement.lang !== "el";
     if (!block) {
       block = document.createElement("div");
       block.className = "reflection-course";
@@ -93,7 +93,7 @@
     var fiveNote = card.querySelector(".reflection-five-note");
     fiveNote.hidden = currentMinutes !== 5;
     if (currentMinutes === 5) {
-      fiveNote.textContent = document.documentElement.lang === "en"
+      fiveNote.textContent = document.documentElement.lang !== "el"
         ? "You can continue or stop here. Both count."
         : "Μπορείς να συνεχίσεις ή να σταματήσεις εδώ. Και τα δύο μετράνε.";
     }

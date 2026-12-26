@@ -1,7 +1,7 @@
 /* My space: today's one step, and sessions per month from the saved progress. */
 (function () {
   "use strict";
-  var el = document.documentElement.lang !== "en" && (localStorage.getItem("nepsis-lang") || "el") === "el";
+  var el = document.documentElement.lang === "el";
   function t(greek, english) {
     if (el) return greek;
     return window.NepsisI18n && window.NepsisI18n.t ? window.NepsisI18n.t(english) : english;

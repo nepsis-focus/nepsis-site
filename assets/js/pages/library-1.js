@@ -1,5 +1,5 @@
 (() => {
- let lang='el',active='all',saved=new Set();
+ const lang=document.documentElement.lang==='el'?'el':'en';let active='all',saved=new Set();
  try{const stored=JSON.parse(localStorage.getItem('nepsis-saved-knowledge')||'[]');if(Array.isArray(stored))saved=new Set(stored.filter(x=>typeof x==='string'));}catch(e){}
  const WHOP_URL='https://whop.com/nepsis-focus';
  const WHOP_EL='Θέλεις το πλήρες εγχειρίδιο και τα εκτυπώσιμα τετράδια εργασίας; Δες τα μαθήματα στο Whop';
@@ -31,9 +31,6 @@
  function filter(){const q=search.value.trim().toLocaleLowerCase();let visible=0;cards.forEach(card=>{const okCat=active==='all'||(active==='saved'?saved.has(card.dataset.saveId):card.dataset.category===active);const searchable=card.dataset.search+' '+[...card.querySelectorAll('h2,p,.try,.source')].map(el=>el.textContent).join(' ');const okText=!q||searchable.toLocaleLowerCase().includes(q);card.hidden=!(okCat&&okText);if(!card.hidden)visible++;});empty.hidden=visible!==0;if(visible===0){empty.textContent=active==='saved'&&!q?(lang==='el'?'Δεν έχεις αποθηκεύσει κάτι ακόμα. Πάτα «Αποθήκευση» σε μια κάρτα και θα τη βρεις εδώ.':'You have not saved anything yet. Tap Save on a card and you will find it here.'):(lang==='el'?'Δεν βρέθηκε κάτι με αυτούς τους όρους. Δοκίμασε διαφορετική λέξη.':'No results found. Try a different search term.');}}
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));filter();}));
  search.addEventListener('input',()=>{filter();});search.addEventListener('change',()=>{if(window.nepsisAnalytics&&search.value.trim())window.nepsisAnalytics.track('library_searched',{section:'knowledge_library'});});
- function setLang(next){lang=next;document.documentElement.lang=next;document.querySelectorAll('[data-el][data-en]').forEach(el=>{el.innerHTML=el.dataset[next];});search.placeholder=search.dataset['placeholder'+(next==='el'?'El':'En')];document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===next));cards.forEach(card=>{const button=card.querySelector('.save-article');if(button)updateSaveButton(card,button);});filter();}
- document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
- try{if(localStorage.getItem('nepsis-lang')==='en')setLang('en');}catch(e){}
  const suggestedId=new URLSearchParams(location.search).get('item');
  if(suggestedId&&/^article-(?:[1-9]|1[0-3])$/.test(suggestedId)){
   const suggested=cards.find(card=>card.dataset.saveId===suggestedId);

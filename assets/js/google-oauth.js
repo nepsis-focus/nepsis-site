@@ -21,7 +21,7 @@
   var openerRecheckBound = false;
   var initialCallback = readAuthCallback(global.location && global.location.href);
 
-  function langKey(lang) { return lang === "en" ? "en" : "el"; }
+  function langKey(lang) { return lang === "el" ? "el" : "en"; }
   function idleLabel(lang) { return IDLE_LABEL[langKey(lang)]; }
   function loadingLabel(lang) { return LOADING_LABEL[langKey(lang)]; }
 

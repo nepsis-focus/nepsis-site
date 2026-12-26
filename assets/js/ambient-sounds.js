@@ -26,9 +26,6 @@
   const noiseBuffers = Object.create(null);
 
   function lang() {
-    try {
-      if (localStorage.getItem("nepsis-lang") === "en") return "en";
-    } catch (_) {}
     return document.documentElement.lang === "el" ? "el" : "en";
   }
 

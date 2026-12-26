@@ -6,7 +6,7 @@
   var card = document.getElementById("plusStatus");
   if (!card) return;
   var KEY = "nepsis-workbook-progress-v1";
-  var lang = function () { return document.documentElement.lang === "en" ? "en" : "el"; };
+  var lang = function () { return document.documentElement.lang === "el" ? "el" : "en"; };
   var T = {
     free: { el: ["Nepsis+ δεν είναι ενεργό", "Τα 15 τετράδια ανοίγουν με το Nepsis+. Η βασική εξάσκηση μένει δωρεάν.", "Δες το Nepsis+ στο Whop"],
             en: ["Nepsis+ is not active", "The 15 workbooks open with Nepsis+. Core practice stays free.", "See Nepsis+ on Whop"] },

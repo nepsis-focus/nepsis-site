@@ -103,7 +103,7 @@ main{--wall:var(--cocoa);--grain:var(--plaster)}
 [data-wall=learn]~main,[data-wall=plus]~main{--wall:var(--ember)}
 [data-wall=me]~main,[data-wall=about]~main,[data-wall=none]~main,[data-wall=""]~main{--wall:var(--brandy)}
 [data-wall=together]~main{--wall:var(--clay)}
-.wall,.wp-head,.page-heading,.page-title{position:relative;isolation:isolate}
+.wall,.wp-head,.page-heading,.page-title{position:relative;isolation:isolate;background-color:var(--wall)}
 :is(.wall,.wp-head,.page-heading,.page-title)::before{content:"";position:absolute;z-index:-2;inset:calc(var(--up,0px)*-1) calc(50% - 50vw) 0;background:var(--grain) var(--wall);background-blend-mode:soft-light}
 /* on paper the ink is dark and the buttons are fired clay */
 .on-paper,[data-wall=focus]~main :is(.wp-head,.page-heading,.page-title){--text:var(--night);--muted:#5A2208;--accent:var(--brandy);--on-accent:var(--cream);--line:rgba(43,13,3,.22);--line-strong:rgba(43,13,3,.55);--btn:var(--brandy);--btn-edge:#5A1405;--on-btn:var(--cream);--surface-2:rgba(43,13,3,.1);color:var(--text)}

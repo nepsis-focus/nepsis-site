@@ -8,7 +8,7 @@
     if (!status) return;
     status.setAttribute("data-el", el);
     status.setAttribute("data-en", en);
-    status.textContent = document.documentElement.lang === "en" ? en : el;
+    status.textContent = document.documentElement.lang === "el" ? el : en;
   }
   document.addEventListener("click", function (e) {
     var guide = document.getElementById("phone-down-ritual");

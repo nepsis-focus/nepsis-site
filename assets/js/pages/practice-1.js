@@ -2,26 +2,12 @@
   const $ = (id) => document.getElementById(id);
 
   // ---------- language ----------
-  function setLang(l) {
-    // UI strings are authored el/en; other languages render English source
-    // strings and assets/js/i18n.js translates them via dictionary.
-    currentLang = (window.NepsisI18n && window.NepsisI18n.lang) || l;
-    var uiLang = currentLang === "el" ? "el" : "en";
-    document.documentElement.lang = currentLang;
-    l = uiLang;
-    document.querySelectorAll("[data-el]").forEach(function (el) {
-      const v = el.dataset[l] || el.dataset.el;
-      if (el.tagName === "H1" || el.classList.contains("hero-h1")) el.innerHTML = v; else el.textContent = v;
-    });
-    document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("active", b.dataset.lang === l); });
-    renderCalc(); renderStageLabels(); renderParkLabels(); renderParkReview(); renderProgress(); buildQuiz(); if (currentMusicIdx !== null) playMusic(currentMusicIdx); if (currentAmbientIdx !== null) playAmbientPlaylist(currentAmbientIdx); renderAcc(""); updateTabTitle();
-    if (window.NepsisVoiceIntention && window.NepsisVoiceIntention.onLanguageChange) window.NepsisVoiceIntention.onLanguageChange(l);
+  // assets/js/i18n.js owns the authored copy; this renders what the script itself writes, in Greek or English.
+  function renderAll() {
+    currentLang = document.documentElement.lang;
+    renderCalc(); renderStageLabels(); renderParkLabels(); renderParkReview(); renderProgress(); buildQuiz(); renderAcc(""); updateTabTitle();
+    window.NepsisVoiceIntention?.onLanguageChange?.(currentLang === "el" ? "el" : "en");
   }
-  document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.dataset.lang); });
-  });
-  // hero heading contains markup, so set it as HTML
-  document.querySelectorAll("h1[data-el]").forEach(function (h) { h.innerHTML = h.dataset.el; });
 
   // ---------- calculator (illustrative) ----------
   function renderCalc() {
@@ -1025,7 +1011,7 @@
   function pageTitle() {
     const el = document.querySelector("title");
     if (!el) return "Nepsis";
-    return (currentLang === "en" ? el.dataset.en : el.dataset.el) || el.textContent || "Nepsis";
+    return (currentLang !== "el" ? el.dataset.en : el.dataset.el) || el.textContent || "Nepsis";
   }
   function syncStageVisual(state) {
     state.el.classList.toggle("is-running", !!state.running);
@@ -1385,7 +1371,7 @@
     return notifyBlockedFlag;
   }
   function renderNotifyBtn() {
-    // renderStageLabels can run (via setLang) before this block has executed.
+    // renderStageLabels can run before this block has executed.
     if (!notifyBtn || !("Notification" in window)) return;
     const on = notifyEnabled();
     const blocked = notificationsBlocked();
@@ -1394,7 +1380,7 @@
       ? (currentLang === "el" ? "🔔 Κλείσε τις ειδοποιήσεις" : "🔔 Turn off notifications")
       : (currentLang === "el" ? "Ειδοποίησέ με όταν τελειώνει ένα στάδιο" : "Notify me when a stage ends");
     if (notifyBlocked) {
-      const copy = notifyBlocked.getAttribute(currentLang === "en" ? "data-en" : "data-el");
+      const copy = notifyBlocked.getAttribute(currentLang !== "el" ? "data-en" : "data-el");
       notifyBlocked.textContent = copy;
       notifyBlocked.hidden = !blocked;
     }
@@ -1779,7 +1765,7 @@
   const CHALLENGE_MIN = 5;
   function bi(tag, cls, el, en, extra) {
     return '<' + tag + (cls ? ' class="' + cls + '"' : '') + (extra || '') + ' data-el="' + el + '" data-en="' + en + '">' +
-      (currentLang === "en" ? en : el) + '</' + tag + '>';
+      (currentLang !== "el" ? en : el) + '</' + tag + '>';
   }
   function challengeUrl() {
     const url = new URL("practice", window.location.href);
@@ -1830,7 +1816,7 @@
     let src = "";
     try { src = drawFinishCard(min).toDataURL("image/png"); } catch (e) {}
     return '<div class="finish-share">' +
-      (src ? '<img class="finish-card" src="' + src + '" alt="' + (currentLang === "en" ? "Nepsis card: " + min + " minutes of focus" : "Κάρτα Nepsis: " + min + " λεπτά συγκέντρωσης") + '" width="540" height="540">' : '') +
+      (src ? '<img class="finish-card" src="' + src + '" alt="' + (currentLang !== "el" ? "Nepsis card: " + min + " minutes of focus" : "Κάρτα Nepsis: " + min + " λεπτά συγκέντρωσης") + '" width="540" height="540">' : '') +
       bi("p", "finish-line", "Ωραία. Αν θέλεις, μοιράσου την κάρτα ή κάλεσε έναν φίλο για πέντε λεπτά.", "Nice. If you like, share the card or invite a friend to five minutes.") +
       '<div class="finish-actions">' +
         bi("button", "btn btn-primary", "Μοιράσου τη νίκη σου (Story)", "Share your win (Story)", ' type="button" data-share-story') +
@@ -1846,7 +1832,7 @@
     st.innerHTML = "";
     const span = document.createElement("span");
     span.dataset.el = el; span.dataset.en = en;
-    span.textContent = currentLang === "en" ? en : el;
+    span.textContent = currentLang !== "el" ? en : el;
     st.appendChild(span);
     if (link) {
       const a = document.createElement("a");
@@ -2349,7 +2335,7 @@
     currentAmbientIdx = null;
     $("musicFrame").innerHTML = "";
     $("ambientFrame").innerHTML = '<p class="ambient-hint" data-el="Επίλεξε μία από τις λίστες για να φορτώσει εδώ." data-en="Choose a playlist and it will appear here.">' +
-      (currentLang === "en" ? "Choose a playlist and it will appear here." : "Επίλεξε μία από τις λίστες για να φορτώσει εδώ.") + '</p>';
+      (currentLang !== "el" ? "Choose a playlist and it will appear here." : "Επίλεξε μία από τις λίστες για να φορτώσει εδώ.") + '</p>';
     document.querySelectorAll("#ambientPicks button").forEach(function (b) { b.classList.remove("active"); });
     markMusicPick("none");
   }
@@ -2551,5 +2537,5 @@
 
   // ---------- start ----------
   renderCalc(); renderStageLabels();
-  try { setLang(localStorage.getItem("nepsis-lang") || "el"); } catch (e) { setLang("el"); }
+  renderAll();
   if (document.body.classList.contains("practice-page")) { restoreTimers(); handleChallengeLink(); handleStartLink(); armIdle(); }

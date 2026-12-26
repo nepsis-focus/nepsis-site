@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(window.location.search);
   const customMode = params.get("custom") === "1";
-  const el = (elText, enText) => document.documentElement.lang === "en" ? enText : elText;
+  const el = (elText, enText) => document.documentElement.lang !== "el" ? enText : elText;
   function initBuilder() {
     if (customMode && $("customStage")) $("customStage").hidden = true;
     const minutes = $("customMinutes"), patternButtons = Array.from(document.querySelectorAll("[data-custom-pattern]"));

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#FFF8EE"/>
-  <g fill="none" stroke="#FA6400" stroke-width="40">
-    <circle cx="600" cy="202" r="81"/>
-    <circle cx="544" cy="298" r="81"/>
-    <circle cx="656" cy="298" r="81"/>
-  </g>
-  <text x="600" y="525" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="84" font-weight="900" letter-spacing="-2" fill="#25211E">Nepsis</text>
-</svg>

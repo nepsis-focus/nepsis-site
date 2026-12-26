@@ -11,7 +11,7 @@
   const end = document.getElementById("breakEnd");
   if (!home || !menu || !stage) return;
 
-  const EN = document.documentElement.lang === "en";
+  const EN = document.documentElement.lang !== "el";
   const L = (el, en) => (EN ? en : el);
   const DIFF_NAMES = EN ? ["Easy", "Medium", "Hard"] : ["Εύκολο", "Μεσαίο", "Δύσκολο"];
   let difficulty = 0;

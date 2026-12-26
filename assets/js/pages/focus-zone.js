@@ -9,7 +9,7 @@
   var core = window.NepsisFocusZoneCore;
   if (!core) return;
   var $ = function (id) { return document.getElementById(id); };
-  var lang = document.documentElement.lang === "en" ? "en" : "el";
+  var lang = document.documentElement.lang === "el" ? "el" : "en";
   function t(el, en) { return lang === "en" ? en : el; }
 
   var els = {

@@ -1,5 +1,5 @@
 (()=>{
-const STORE="nepsis-diary-encrypted-v1",DRAFT_STORE="nepsis-diary-draft-encrypted-v1";let lang="el",key=null,entries=[],editing=null,lockTimer=null,draftTimer=null,draftRevision=0,draftSaveChain=Promise.resolve();const LOCK_AFTER=5*60*1000;
+const STORE="nepsis-diary-encrypted-v1",DRAFT_STORE="nepsis-diary-draft-encrypted-v1";const lang=document.documentElement.lang==="el"?"el":"en";let key=null,entries=[],editing=null,lockTimer=null,draftTimer=null,draftRevision=0,draftSaveChain=Promise.resolve();const LOCK_AFTER=5*60*1000;
 const $=id=>document.getElementById(id),today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const enc=new TextEncoder(),dec=new TextDecoder();
 function b64(buf){let s="";new Uint8Array(buf).forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
@@ -75,8 +75,6 @@ $("lockDiary").addEventListener("click",()=>lockDiary(lang==="el"?"Το ημερ
 ["pointerdown","keydown","input","touchstart"].forEach(type=>document.addEventListener(type,()=>{if(key)armAutoLock()},{passive:true}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&key)lockDiary(lang==="el"?"Το ημερολόγιο κλειδώθηκε επειδή έφυγες από τη σελίδα.":"Diary locked because you left the page.")});
 window.addEventListener("pagehide",()=>{if(key)lockDiary(lang==="el"?"Το ημερολόγιο κλειδώθηκε.":"Diary locked.")});
-function setLang(next){lang=next;document.documentElement.lang=next;document.querySelectorAll("[data-el][data-en]").forEach(el=>el.innerHTML=el.getAttribute(next==="el"?"data-el":"data-en"));document.querySelectorAll("[data-placeholder-el][data-placeholder-en]").forEach(el=>el.placeholder=el.getAttribute(next==="el"?"data-placeholder-el":"data-placeholder-en"));document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===next));if(key)render();if(editing)$("editorHeading").textContent=lang==="el"?"Επεξεργασία καταχώρισης":"Edit entry"}
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 
 /* Daily function design 2026-12-16: show/hide passphrase + "I already have
    a diary" import on the setup panel, same style as the rest of the site. */

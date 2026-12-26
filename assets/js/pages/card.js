@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var lang = (localStorage.getItem("nepsis-lang") || "el") === "en" ? "en" : "el";
+  var lang = document.documentElement.lang === "el" ? "el" : "en";
   function t(el, en) { return lang === "en" ? en : el; }
   var params = new URLSearchParams(location.search);
   var isPublic = params.has("n");

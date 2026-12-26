@@ -202,7 +202,6 @@
     en:{title:"Optional analytics",body:"Allow sends usage events to PostHog and scrubbed error reports to Sentry. No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy",close:"Close without choosing"}
   };
   function language() {
-    try { if(localStorage.getItem("nepsis-lang")==="en") return "en"; } catch (_) {}
     return document.documentElement.lang==="el"?"el":"en";
   }
 
