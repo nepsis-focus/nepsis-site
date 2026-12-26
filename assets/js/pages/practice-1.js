@@ -1496,6 +1496,8 @@
         } else {
           stopTimerLocally(state);
         }
+        syncStageVisual(state);
+        updateTabTitle();
         draw(state);
       } catch (err) {
         state.el.querySelector("[data-msg]").textContent = timerErrorText();
@@ -2293,7 +2295,7 @@
       { ok: allFive,      icon: "🎯", el: "Και τα πέντε",     en: "All five" }
     ];
     return list.map(function (m) {
-      return '<div class="medal-wrap"><div class="medal' + (m.ok ? '' : ' locked') + '">' + (m.ok ? m.icon : '🔒') + '</div>' +
+      return '<div class="medal-wrap"><div class="medal' + (m.ok ? '' : ' locked') + '" aria-hidden="true">' + (m.ok ? m.icon : '') + '</div>' +
         '<div class="medal-label">' + (isEl ? m.el : m.en) + '</div>' +
         '<div class="sub">' + (m.ok ? (isEl ? "Ξεκλειδώθηκε" : "Unlocked") : (isEl ? "Κλειδωμένο" : "Locked")) + '</div></div>';
     }).join("");

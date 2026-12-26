@@ -5,9 +5,8 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const core = require("../assets/js/coach-core.js");
 
-const [practiceHtml, coachJs, customJs, practiceJs] = await Promise.all([
+const [practiceHtml, customJs, practiceJs] = await Promise.all([
   readFile(new URL("../practice.html", import.meta.url), "utf8"),
-  readFile(new URL("../assets/js/pages/coach.js", import.meta.url), "utf8"),
   readFile(new URL("../assets/js/pages/custom-stage.js", import.meta.url), "utf8"),
   readFile(new URL("../assets/js/pages/practice-1.js", import.meta.url), "utf8")
 ]);
@@ -42,7 +41,6 @@ test("the Practice UI exposes the custom stage with the requested defaults", () 
   assert.match(practiceHtml,/id="flowBlockMinutes"/);
   assert.match(practiceHtml,/id="customPlanPreview"/);
   assert.match(practiceHtml,/id="customStart"/);
-  assert.match(customJs,/querySelectorAll\("\.lang button"\)/);
 });
 
 test("custom timer blocks are sent to the verified timer as stage=custom", () => {
@@ -52,13 +50,6 @@ test("custom timer blocks are sent to the verified timer as stage=custom", () =>
   assert.match(practiceJs,/stage: state\.customSession \? "custom" : "standard"/);
   assert.match(customJs,/"reset"/);
   assert.match(customJs,/showReflection/);
-});
-
-test("the AI Coach starts the same custom stage flow and offers adjustment", () => {
-  assert.match(coachJs,/coachPlanStart/);
-  assert.match(coachJs,/customTotal/);
-  assert.match(coachJs,/coachAdjustForm/);
-  assert.match(coachJs,/reflect/);
 });
 
 test("free time suggests about two thirds study with breaks", () => {

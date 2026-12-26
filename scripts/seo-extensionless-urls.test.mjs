@@ -48,7 +48,7 @@ check("no .html canonical/og", badOg.length===0, badOg.slice(0,8).join(" | "));
 const index = read("index.html");
 check("home growthStart anchor+query preserved", index.includes('href="practice?growthStart=25#stage-25"'));
 check("faq brick anchor extensionless", read("focus-zone.html").includes('href="faq#phone-down-ritual"'));
-for (const js of ["assets/js/site-dock.js","assets/js/v11.js","assets/js/site-navigation.js"]) {
+for (const js of ["assets/js/shell.js","assets/js/pages/home.js","assets/js/pages/my-nepsis-1.js","assets/js/pages/break.js"]) {
   const src = read(js);
   const links = [...src.matchAll(/["']([a-z][a-z0-9\-/]*\.html(?:[?#][^"']*)?)["']/g)].map(m=>m[1]);
   check(`${js} no .html link strings`, links.length===0, links.join(","));

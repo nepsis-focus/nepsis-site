@@ -35,11 +35,10 @@ async function run(vp, lang, consent){
   await page.evaluate(()=>{
     window.__funnel=[];
     window.addEventListener("nepsis:analytics",e=>window.__funnel.push({name:e.detail.name,properties:e.detail.properties}));
-    document.addEventListener("click",e=>{ if(e.target.closest("[data-book-popup-book],[data-book-popup-plus]")) e.preventDefault(); });
+    document.addEventListener("click",e=>{ if(e.target.closest("[data-book-popup-book],[data-book-popup-plus],#heroStart")) e.preventDefault(); });
   });
   const tag = `${vp.name} ${lang} ${consent}`;
-  await page.locator("#phoneDownBtn").click(); await page.waitForTimeout(250);
-  await page.locator("#phoneDownBtn").click(); await page.waitForTimeout(150);
+  await page.locator("#heroStart").click(); await page.waitForTimeout(150);
   await page.evaluate(()=>{
     window.nepsisBookPopup={config:{title:"The Last Train at 11:47"}};
     const scrim=document.createElement("div"); scrim.setAttribute("data-book-popup-scrim","");
@@ -57,7 +56,7 @@ async function run(vp, lang, consent){
   if (consent === "denied") {
     check(`${tag} zero funnel events without consent`, names.length===0, JSON.stringify(events));
   } else {
-    check(`${tag} hero phone_down once`, names.filter(n=>n==="hero_cta_clicked").length===1, JSON.stringify(events));
+    check(`${tag} hero start once`, names.filter(n=>n==="hero_cta_clicked").length===1, JSON.stringify(events));
     check(`${tag} hero props`, JSON.stringify(events.filter(e=>e.name==="hero_cta_clicked").map(e=>e.properties))===JSON.stringify([{section:"home",item_id:"phone_down"}]), JSON.stringify(events));
     check(`${tag} book viewed/clicked/dismissed once`, ["book_popup_viewed","book_popup_clicked","book_popup_dismissed"].every(n=>names.filter(x=>x===n).length===1), JSON.stringify(events));
     const book = events.filter(e=>e.name.startsWith("book_popup_"));

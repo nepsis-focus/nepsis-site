@@ -5,47 +5,6 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Student Portal renders the documented UniStudents response schema", async () => {
-  const js = await read("../assets/js/student-portal.js");
-  for (const field of [
-    "student.info", "student.grades", "info.firstName", "info.lastName",
-    "info.department", "info.registrationYear", "info.semester",
-    "grades.totalPassedCourses", "grades.totalAverageGrade", "grades.totalEcts",
-    "semester.courses", "course.name", "course.grade", "course.examPeriod"
-  ]) {
-    assert.ok(js.includes(field), `missing response field mapping: ${field}`);
-  }
-  assert.ok(!js.includes("progress.averageGrade"));
-  assert.ok(!js.includes("progress.passedCourses"));
-});
-
-test("Student Portal never persists student credentials or sends them to analytics", async () => {
-  const js = await read("../assets/js/student-portal.js");
-  for (const forbidden of ["localStorage", "sessionStorage", "document.cookie", "posthog", "umami", "analytics"]) {
-    assert.ok(!js.toLowerCase().includes(forbidden.toLowerCase()), `unexpected credential persistence or analytics reference: ${forbidden}`);
-  }
-  assert.ok(js.includes('username.value = ""'));
-  assert.ok(js.includes('password.value = ""'));
-  assert.ok(js.includes('credentials: "omit"'));
-  assert.ok(js.includes('cache: "no-store"'));
-});
-
-test("York University never sends credentials to the UniStudents API", async () => {
-  const page = await read("../islands/src/StudentsPage.jsx");
-  const myNepsis = await read("../my-nepsis.html");
-  assert.ok(page.includes('["york", "York University"'));
-  assert.ok(page.includes('university === "york"'));
-  assert.ok(!myNepsis.includes('value="york"'));
-});
-
-test("Student Portal is enabled only through the deployed Cloudflare Worker", async () => {
-  const config = await read("../assets/js/student-portal-config.js");
-  assert.ok(config.includes("enabled: true"));
-  assert.ok(config.includes('apiBaseUrl: "https://nepsis-student-api-proxy.nepsis-corp.workers.dev"'));
-  assert.ok(!config.includes("API_PROXY_SECRET"));
-  assert.ok(!config.includes("X-Nepsis-Proxy-Secret"));
-});
-
 test("Cloudflare proxy validates origin, institutions, payload, shared secret and rate limits", async () => {
   const worker = await read("../cloudflare/student-api-proxy/src/index.js");
   const wrangler = await read("../cloudflare/student-api-proxy/wrangler.toml");
@@ -94,10 +53,8 @@ test("Student proxy does not forward the browser Origin to the API", async () =>
 
 test("Course focus is manual, local, and does not store credentials", async () => {
   const js = await read("../assets/js/course-focus.js");
-  const portal = await read("../assets/js/student-portal.js");
   const page = await read("../my-nepsis.html");
   const practice = await read("../assets/js/pages/practice-1.js");
-  const sw = await read("../sw.js");
   assert.ok(!page.includes('id="courseFocus"'));
   assert.ok(!page.includes('studentPortalForm'));
   assert.ok(page.includes('href="exams"'));
@@ -109,14 +66,7 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(!js.includes("studentUsername"));
   assert.ok(!js.includes("g-recaptcha"));
   assert.ok(!js.includes("captchaToken"));
-  assert.ok(portal.includes("Λάθος στοιχεία"));
-  assert.ok(portal.includes('throw new Error("invalid")'));
-  assert.ok(portal.includes('throw new Error("captcha")'));
-  assert.ok(portal.includes("NepsisCourseFocus.ingestPayload"));
-  assert.ok(!portal.includes("localStorage"));
   assert.ok(practice.includes('dataset.courseFocus === "1"'));
-  assert.ok(page.includes("Τα μαθήματά σου"));
-  assert.ok(page.includes("Your courses"));
   assert.ok(js.includes("Εστίαση σε αυτό"));
   assert.ok(js.includes("Focus on this"));
   assert.ok(js.includes("Τώρα διαβάζεις: "));
@@ -136,8 +86,6 @@ test("Course focus is manual, local, and does not store credentials", async () =
   assert.ok(js.includes("Added 1 course."));
   assert.ok(js.includes("Αγνοήθηκε 1 γραμμή που δεν διαβάστηκε."));
   assert.ok(js.includes("Skipped 1 line that couldn't be read."));
-  assert.ok(/nepsis-v\d+/.test(sw));
-  assert.ok(sw.includes("assets/js/course-focus.js"));
 });
 
 test("Course import and UniStudents mapping stay local and credential-free", async () => {

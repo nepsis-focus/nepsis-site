@@ -8,7 +8,7 @@
 .orb>div{transition:transform 4s ease-in-out}
 .orb.exhale>div{transform:scale(1.389);transition-duration:6s}
 .phase{font-family:var(--display);font-size:2.2rem;font-weight:800;line-height:1.05;max-width:10em}
-.count{color:var(--muted);font-variant-numeric:tabular-nums}
+.count{font-variant-numeric:tabular-nums}
 .room .timer{display:none}
 .room .progress{width:min(300px,70vw);height:4px;margin:16px auto 0;border-radius:2px;background:var(--surface-2)}
 .room .progress span{display:block;height:100%;width:0;border-radius:2px;background:var(--accent)}

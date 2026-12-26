@@ -17,7 +17,7 @@ main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
 .break-option,.daily-challenge,.plain{display:grid;justify-items:start;gap:14px}
 .break-option+*,.daily-challenge+*{padding-top:28px;border-top:1px solid var(--line)}
 .practice-end__row{display:flex;gap:28px;justify-content:center;margin-top:32px}
-.practice-end__row a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+.practice-end__row a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--muted)}
 .stage-note,.sub,.ambient-hint,.src{color:var(--muted);font-size:.95rem}
 .challenge-invite{display:grid;gap:14px;justify-items:center;max-width:34rem;padding:22px;border-radius:var(--r-l);background:var(--surface)}
 .invite-copy span{display:block;margin-top:4px;color:var(--muted)}

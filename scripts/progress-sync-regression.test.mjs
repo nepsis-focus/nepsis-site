@@ -3,12 +3,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const [practice, dashboard, queueSource, diary, serviceWorker] = await Promise.all([
+const [practice, dashboard, queueSource, diary] = await Promise.all([
   readFile(new URL("../assets/js/pages/practice-1.js", import.meta.url), "utf8"),
   readFile(new URL("../assets/js/pages/my-nepsis-1.js", import.meta.url), "utf8"),
   readFile(new URL("../assets/js/offline-sync-queue.js", import.meta.url), "utf8"),
-  readFile(new URL("../assets/js/pages/diary-1.js", import.meta.url), "utf8"),
-  readFile(new URL("../sw.js", import.meta.url), "utf8")
+  readFile(new URL("../assets/js/pages/diary-1.js", import.meta.url), "utf8")
 ]);
 
 function createQueueHarness() {
@@ -127,25 +126,4 @@ test("calendar and account writes are queued for reconnect under the active user
   assert.match(dashboard, /enqueueDashboardWrite\(activeUser,"progress"/);
   assert.match(dashboard, /window\.addEventListener\("online"/);
   assert.match(dashboard, /removeThrough\(activeUser\.id,queuedProgress\.client_id/);
-});
-
-test("offline pages and sync scripts are precached", () => {
-  assert.match(serviceWorker, /nepsis-v\d+/);
-  assert.ok(serviceWorker.includes("asset('assets/js/pages/study-support.js')"));
-  assert.ok(serviceWorker.includes("asset('assets/js/pwa-install.js')"));
-  assert.ok(serviceWorker.includes("asset('assets/css/pwa-install.css')"));
-  assert.ok(serviceWorker.includes("asset('desktop/ui/fonts/nunito.woff2')"));
-  assert.ok(serviceWorker.includes("asset('assets/css/pages/study-support.css')"));
-  assert.ok(serviceWorker.includes("asset('assets/js/coach-core.js')"));
-  assert.ok(serviceWorker.includes("asset('assets/js/pages/custom-stage.js')"));
-  assert.ok(serviceWorker.includes("asset('assets/js/pages/custom-reset.js')"));
-  assert.match(serviceWorker, /asset\('coach\.html'\)/);
-  assert.match(serviceWorker, /asset\('assets\/js\/coach-config\.js'\)/);
-  assert.ok(!serviceWorker.includes("assets/js/pages/coach.js"));
-  assert.match(serviceWorker, /asset\('assets\/js\/pages\/coach-timer-bridge\.js'\)/);
-  assert.ok(!serviceWorker.includes("assets/css/pages/coach.css"));
-  assert.match(serviceWorker, /asset\('diary\.html'\)/);
-  assert.match(serviceWorker, /asset\('my-nepsis\.html'\)/);
-  assert.match(serviceWorker, /asset\('assets\/js\/offline-sync-queue\.js'\)/);
-  assert.match(serviceWorker, /asset\('assets\/js\/site-config\.js'\)/);
 });

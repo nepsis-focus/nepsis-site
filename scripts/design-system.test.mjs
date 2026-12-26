@@ -1,57 +1,59 @@
+/* One design for the whole site (DESIGN.md): the same shell on every page, one stylesheet, our own fonts and
+   objects, and an offline list that names only files that exist. */
+import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import vm from "node:vm";
 
-/* Design system direction 1 (2026-12-14): one tokens file, Nunito only,
-   Lucide only, one card radius, 3 shadows, one motion language. */
-const root = new URL("..", import.meta.url).pathname;
-const read = (p) => readFileSync(join(root, p), "utf8");
+const root = new URL("../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const here = (path) => existsSync(new URL(path, root));
+const list = (dir) => readdirSync(new URL(dir, root)).filter((f) => f.endsWith(".html") && !f.startsWith("google"));
+const REDIRECTS = ["students.html", "focus-rooms.html"];
+const pages = [...list(".").filter((f) => !REDIRECTS.includes(f)), ...list("tips").map((f) => `tips/${f}`)];
+const css = read("assets/css/nepsis.css");
 
-const tokens = read("assets/css/tokens.css");
-for (const hex of ["#FBBA72", "#CA5310", "#BB4D00", "#8F250C"]) {
-  assert.ok(tokens.includes(hex), `tokens.css missing palette ${hex}`);
-}
-for (const name of ["--ds-font-sans", "--ds-radius-card: 24px", "--ds-radius-pill",
-  "--ds-shadow-sm", "--ds-shadow-md", "--ds-shadow-lg",
-  "--ds-duration-fast: 180ms", "--ds-duration-base: 280ms",
-  "--ds-duration-slow: 450ms", "--ds-ease", "--primary", "--ring"]) {
-  assert.ok(tokens.includes(name), `tokens.css missing ${name}`);
-}
-assert.match(tokens, /--ds-font-sans: Nunito/);
+test("header, menu, footer and scripts are the shared ones on every page", () => {
+  execFileSync(process.execPath, [new URL("scripts/build-shell.mjs", root).pathname, "--check"], { stdio: "pipe" });
+});
 
-function walk(dir, ext) {
-  return readdirSync(join(root, dir)).flatMap((name) => {
-    const p = join(dir, name);
-    return statSync(join(root, p)).isDirectory() ? walk(p, ext)
-      : p.endsWith(ext) ? [p] : [];
-  });
-}
-
-const cssFiles = [...walk("assets/css", ".css"), ...walk("islands/src", ".css")]
-  .filter((p) => p !== "assets/css/islands.css" && p !== "assets/css/tokens.css");
-for (const file of cssFiles) {
-  const css = read(file);
-  assert.ok(!/Literata|Manrope|Comfortaa/.test(css), `${file} uses a non-Nunito font`);
-  assert.ok(!/\.var\(--ds/.test(css), `${file} has broken .var(--ds…)`);
-  assert.ok(!/var\(--[a-z-]*var\(--ds/.test(css), `${file} has nested var(--ds…)`);
-  for (const m of css.matchAll(/font-family\s*:\s*([^;}]+)/g)) {
-    assert.ok(/var\(--ds-font|inherit/.test(m[1]),
-      `${file} font-family not from tokens: ${m[1].trim()}`);
+test("every page loads the one stylesheet and at most one more of its own", () => {
+  for (const page of pages) {
+    const sheets = [...read(page).matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map((m) => m[1]);
+    assert.ok(/assets\/css\/nepsis\.css$/.test(sheets[0]), `${page}: ${sheets}`);
+    assert.ok(sheets.length <= 3, `${page}: ${sheets}`);
   }
-}
+});
 
-const pkg = JSON.parse(read("package.json"));
-assert.ok(pkg.dependencies["lucide-react"], "lucide-react missing");
-assert.ok(pkg.dependencies["@radix-ui/react-slot"], "Radix Slot missing");
-assert.ok(!JSON.stringify(pkg).includes("hugeicons"), "HugeIcons still in package.json");
+test("the brand colours are kept", () => {
+  for (const colour of ["#2B0D03", "#8F250C", "#BB4D00", "#FBBA72"]) assert.ok(css.toUpperCase().includes(colour), colour);
+});
 
-for (const file of walk("islands/src", ".jsx")) {
-  assert.ok(!read(file).includes("hugeicons"), `${file} still uses HugeIcons`);
-}
-for (const page of ["index.html", "practice.html", "exams.html", "card.html", "premium.html"]) {
-  const html = read(page);
-  assert.ok(html.includes("assets/css/tokens.css"), `${page} does not load tokens.css`);
-  assert.ok(!/family=(Literata|Manrope)/.test(html), `${page} loads a second font`);
-}
-assert.match(read("sw.js"), /nepsis-v\d+/);
-console.log("design-system.test.mjs: OK");
+test("fonts come from the site itself, in Greek and Latin", () => {
+  for (const name of ["manrope", "sofia-condensed"]) for (const script of ["greek", "latin"]) assert.ok(here(`assets/fonts/${name}-${script}.woff2`));
+  for (const page of pages) assert.doesNotMatch(read(page), /fonts\.(googleapis|gstatic)/, page);
+});
+
+test("every picture, object and font named in the CSS exists", () => {
+  for (const file of ["nepsis.css", ...readdirSync(new URL("assets/css/pages/", root)).map((f) => `pages/${f}`)]) {
+    for (const [, url] of read(`assets/css/${file}`).matchAll(/url\(["']?((?!data:|#|["'])[^"')]+)/g))
+      assert.ok(existsSync(new URL(url.split(/[?#]/)[0], new URL(`assets/css/${file}`, root))), `${file}: ${url}`);
+  }
+});
+
+test("the offline list names only files that exist and has what its pages load", () => {
+  const self = { location: new URL("https://nepsis.dev/sw.js"), addEventListener() {} };
+  const files = vm.runInNewContext(`${read("sw.js")};CORE_ASSETS`, { self, URL }).map((u) => new URL(u).pathname.slice(1));
+  for (const file of files) assert.ok(["", file, `${file}.html`, `${file}index.html`].some((f) => f && here(f)) || file === "", file);
+  assert.match(read("sw.js"), /nepsis-v\d+/);
+  for (const page of ["practice", "focus-zone", "reset", "break", "library", "exams", "my-nepsis", "diary"]) {
+    assert.ok(files.includes(page), page);
+    for (const [, src] of read(`${page}.html`).matchAll(/<(?:script src|link rel="stylesheet" href)="(assets\/[^"?]+)/g)) assert.ok(files.includes(src), `${page} needs ${src} offline`);
+  }
+});
+
+test("every string has its English next to its Greek", () => {
+  for (const page of pages) for (const [tag] of read(page).matchAll(/<[a-z][a-z0-9]*(?:\s+[\w:-]+(?:="[^"]*"|='[^']*')?)*\s*\/?>/g))
+    if (/\sdata-el=/.test(tag)) assert.match(tag, /\sdata-en=/, `${page}: ${tag.slice(0, 120)}`);
+});

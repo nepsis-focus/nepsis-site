@@ -13,7 +13,7 @@ test("phone-in-another-room: one-screen start above research, same URL/title",()
   // attribution (consent-only) carries the slug to timer_started.
   assert.match(s,/tip-action seo-phone-cta"><a class="btn" href="\.\.\/practice\?start=25#stage-25"/);
   assert.match(s,/Ξεκίνα 25′ χωρίς κινητό/); assert.match(s,/Start 25′ without your phone/);
-  assert.match(s,/tip-action seo-phone-alt"><a href="\.\.\/practice\?start=5#stage-5"/);
+  assert.match(s,/tip-action seo-phone-alt"><a (?:class="tap" )?href="\.\.\/practice\?start=5#stage-5"/);
   assert.match(s,/Δεν μπορώ 25′ — ξεκίνα 5′/);
   for(const step of ["Διάλεξε ένα πράγμα.","Κινητό σε άλλο δωμάτιο.","Πάτα έναρξη."]) assert.match(s,new RegExp(step.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")));
   // Lower protocol CTA deep-links too, no bare practice link left as timer CTA.

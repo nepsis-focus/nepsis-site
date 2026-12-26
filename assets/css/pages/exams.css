@@ -13,8 +13,8 @@
 .exam-plan-today{margin-top:22px}
 .plan-block{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
 .plan-block span{color:var(--muted)}
-.exam-plan-tabs{display:flex;gap:4px;margin:28px calc(var(--gutter)*-1) 0;padding:0 var(--gutter);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
-.exam-plan-tabs button{flex:none;padding:0 14px;border:0;border-radius:0;color:var(--muted);border-bottom:3px solid transparent}
+.exam-plan-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:4px;margin-top:28px}
+.exam-plan-tabs button{padding:0 8px;border:0;border-radius:0;color:var(--muted);border-bottom:3px solid transparent}
 .exam-plan-tabs .is-on{color:var(--text);border-bottom-color:var(--accent)}
 .exam-plan-panel{padding-top:20px}
 .exam-plan-panel p{max-width:var(--measure)}
@@ -46,7 +46,7 @@
 .empty-card h3{color:var(--text);margin-bottom:6px}
 .empty-mark{display:none}
 #emptySubjects{display:grid}
-.planner-side{display:grid;gap:20px;align-content:start}
+.planner-side{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start}
 .today-stat{display:inline-grid;margin:14px 32px 14px 0}
 .today-stat strong,.mini-metrics strong{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .today-stat span,.mini-metrics span{color:var(--muted);font-size:.95rem}

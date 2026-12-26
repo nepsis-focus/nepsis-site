@@ -65,9 +65,7 @@ for (const file of htmlFiles) {
 assert.ok(externalScripts > 0, "expected external CDN scripts to check");
 
 // Display name must never reach innerHTML (stored self-XSS sink fixed v116).
-const v11 = read("assets/js/v11.js");
-assert.ok(!v11.includes('tag.innerHTML = "<strong>" + name'), "profile tag innerHTML sink is back");
-assert.ok(v11.includes("strong.textContent = name"), "profile tag must use textContent");
+assert.match(read("assets/js/pages/today.js"), /tag\.textContent = "#nepsis-"/, "profile tag must use textContent");
 
 // SECURITY.md is real, not the GitHub template.
 const security = read("SECURITY.md");

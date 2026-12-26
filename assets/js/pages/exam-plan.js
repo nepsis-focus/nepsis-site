@@ -45,6 +45,9 @@
     return state;
   }
 
+  /* The day where the person is, not in Greenwich. */
+  const localDay = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
   function daysUntil(iso) {
     const a = new Date(); a.setHours(0, 0, 0, 0);
     const b = new Date(iso + 'T00:00:00');
@@ -108,7 +111,7 @@
     const first = bs[0];
     const panel = $('#planTabPanel');
     const done = state.planDone || {};
-    const todayKey = new Date().toISOString().slice(0, 10);
+    const todayKey = localDay();
     if (tab === 'today') {
       panel.innerHTML = first
         ? `<p>${t('Μία καθαρή συνεδρία κάθε φορά. Ξεκίνα από', 'One clear session at a time. Start with')} <strong>${esc(first.name)}</strong> (${first.mins}′).</p><a class="btn primary" href="practice?task=${encodeURIComponent(first.topic || first.name)}#stageGrid">${t('Ξεκίνα το σημερινό μπλοκ', 'Start today’s block')}</a>`
@@ -127,7 +130,7 @@
 
   }
 
-  /* Delegation: React islands re-render <main>, dropping direct listeners. */
+  /* The plan is drawn again after every choice, so one listener serves all its buttons. */
   document.addEventListener('click', e => {
     const tabBtn = e.target.closest('[data-plan-tab]');
     if (tabBtn) { tab = tabBtn.dataset.planTab; render(); return; }
@@ -144,7 +147,7 @@
     const doneBtn = e.target.closest('[data-plan-done]');
     if (doneBtn && !doneBtn.disabled) {
       const st = load(); st.planDone = st.planDone || {};
-      st.planDone[doneBtn.dataset.planDone] = new Date().toISOString().slice(0, 10);
+      st.planDone[doneBtn.dataset.planDone] = localDay();
       save(st); render();
     }
   });

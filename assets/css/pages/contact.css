@@ -1,5 +1,5 @@
 .contact{display:grid;gap:32px 72px;margin-top:clamp(32px,5vw,56px)}
-.contact-info a{font-family:var(--display);font-size:clamp(1.7rem,7vw,2.2rem);font-weight:800;color:var(--accent)}
+.contact-info a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-size:clamp(1.7rem,7vw,2.2rem);font-weight:800;color:var(--accent)}
 .contact-info .lead+.lead{margin-top:14px}
 .contact-reasons{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .contact-reason{display:block;padding:14px 18px;text-align:left}

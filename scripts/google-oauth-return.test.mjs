@@ -6,10 +6,9 @@ import vm from "node:vm";
 const root = new URL("../", import.meta.url);
 const source = await readFile(new URL("../assets/js/google-oauth.js", import.meta.url), "utf8");
 const pages = {
-  index: await readFile(new URL("../assets/js/pages/index-1.js", import.meta.url), "utf8"),
+  index: await readFile(new URL("../assets/js/pages/home.js", import.meta.url), "utf8"),
   practice: await readFile(new URL("../assets/js/pages/practice-1.js", import.meta.url), "utf8"),
   dashboard: await readFile(new URL("../assets/js/pages/my-nepsis-1.js", import.meta.url), "utf8"),
-  coach: await readFile(new URL("../assets/js/pages/coach.js", import.meta.url), "utf8"),
   coachHtml: await readFile(new URL("../coach.html", import.meta.url), "utf8"),
   diary: await readFile(new URL("../assets/js/pages/diary-1.js", import.meta.url), "utf8")
 };
@@ -216,7 +215,7 @@ test("every Supabase client uses the same persisted auth options", () => {
     flowType: "implicit",
     storageKey: "sb-emhukqvetlhjgadgskbl-auth-token"
   });
-  for (const [name, file] of Object.entries({ index: pages.index, practice: pages.practice, dashboard: pages.dashboard, coach: pages.coach })) {
+  for (const [name, file] of Object.entries({ index: pages.index, practice: pages.practice, dashboard: pages.dashboard })) {
     const calls = file.split("createClient(").length - 1;
     const options = file.split("clientOptions()").length - 1;
     assert.equal(options, calls, name + " creates its Supabase client with shared auth options");
@@ -326,7 +325,7 @@ test("a returned session shows the signed-in state, toast, and cleaned URL", asy
   page.auth.watchPopupCompletion(mockClient({ session }));
   await flush();
   assert.equal(control.dataset.nepsisSignedIn, "true");
-  assert.match(control.textContent, /Ο λογαριασμός μου/);
+  assert.match(control.textContent, /Προφίλ/);
   assert.match(page.ids["nepsis-auth-state"].querySelector(".nepsis-auth-state-label").textContent, /Συνδεδεμένος/);
   assert.match(page.ids["nepsis-auth-notice"].textContent, /Συνδέθηκες επιτυχώς/);
   assert.match(page.ids["nepsis-auth-notice"].textContent, /owner@example.com/);

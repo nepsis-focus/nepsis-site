@@ -45,7 +45,7 @@ test("production PostHog is enabled only on approved production hosts", async ()
 test("no consent prompt or settings link is shown while PostHog cannot load", async () => {
   const text = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
   assert.match(text, /if\(!canLoadPostHog\(\)\)\{ settings\.hidden=true; syncAltTriggers\(false\); \}/);
-  assert.match(text, /if\(canLoadPostHog\(\)&&\(value==="granted"\|\|value==="denied"\)\) syncAltTriggers\(true\);/);
+  assert.match(text, /syncAltTriggers\(canLoadPostHog\(\)&&panel\.hidden\);/);
 });
 
 test("PostHog session recording and autocapture stay disabled", async () => {

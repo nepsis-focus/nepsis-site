@@ -111,7 +111,7 @@ main{--wall:var(--cocoa);--grain:var(--plaster)}
 .back-row{position:relative;z-index:1;height:0}
 .back-row .back{position:absolute;top:8px}
 [data-wall=focus].back-row{--text:var(--night);--muted:#5A2208;color:var(--night)}
-[data-wall=learn].back-row{--muted:var(--cream)}
+[data-wall=learn].back-row,[data-wall=plus].back-row{--muted:var(--cream)}
 
 /* The head of a page: its name on the wall and its object on the shelf. */
 .wp-head,.page-heading,.page-title{--plank:26px;display:flow-root;min-height:clamp(250px,34vw,400px);margin-top:calc(clamp(16px,3vw,32px)*-1);padding-block:72px calc(var(--plank) + 34px)}
@@ -267,6 +267,8 @@ summary::-webkit-details-marker{display:none}
 .site-foot__groups a{display:flex;align-items:center;min-height:44px;padding-block:6px;color:var(--muted);text-decoration:none;line-height:1.3}
 .site-foot a:hover{color:var(--text)}
 .site-foot__base{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted)}
+/* A link that stands alone in its paragraph is a target, not a word in a sentence. */
+.tap{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 .site-foot__social,.foot{display:flex;flex-wrap:wrap;gap:0 20px}
 .site-foot__base a,.nepsis-analytics-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--muted);text-decoration:none}
 .nepsis-analytics-link:hover{color:var(--text)}
@@ -447,7 +449,7 @@ body.book-popup-open .book-popup-sheet{transform:translate(-50%,0);opacity:1;vis
 .daybar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:24px 12px;margin-top:12px;text-align:center}
 .medal{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 8px;border-radius:50%;background:var(--clay);font-size:1.6rem}
-.medal.locked{background:none;border:1px dashed var(--line-strong);font-size:0}
+.medal.locked{background:none;border:1px dashed var(--line-strong)}
 .medal-label{font-weight:600;line-height:1.3;font-size:.95rem}
 .medal-wrap .sub{font-size:.875rem;color:var(--muted)}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin:10px 0}

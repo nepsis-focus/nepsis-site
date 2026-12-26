@@ -330,9 +330,8 @@
   });
 
   function refreshTriggers() {
-    const value=readConsent();
-    if(canLoadPostHog()&&(value==="granted"||value==="denied")) syncAltTriggers(true);
-    else syncAltTriggers(false);
+    // The way back to the choice is always in the footer, except while the question itself is open.
+    syncAltTriggers(canLoadPostHog()&&panel.hidden);
   }
   ensureAltTriggers();
   const consent=readConsent();

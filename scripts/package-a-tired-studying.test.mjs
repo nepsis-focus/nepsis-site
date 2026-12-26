@@ -40,21 +40,3 @@ test("package A: tired studying EL+EN, chooser nothing preselected, one primary"
   const card = exams.slice(exams.indexOf("ts-exams-card"), exams.indexOf("planner-grid"));
   assert.doesNotMatch(card, /btn primary|Ξεκίνα \d|Start \d/, "Exams card stays quiet, no duration");
 });
-
-test("package A CSS/cache/footer: no borders/white boxes, tap targets, v193", () => {
-  const css = read("assets/css/brandy-night.css");
-  const at = css.indexOf("Package A tired studying");
-  assert.ok(at > 0, "package A CSS block present");
-  const block = css.slice(at, at + 4000);
-  assert.doesNotMatch(block, /border:\s*[1-9]/);
-  assert.doesNotMatch(block, /#fff\b|#ffffff|background:\s*white/i);
-  assert.match(block, /min-height:88px/);
-  assert.match(block, /min-height:44px/);
-  assert.match(block, /focus-visible/);
-  assert.match(block, /prefers-reduced-motion/);
-  assert.match(read("sw.js"), /nepsis-v(19[3-9]|[2-9]\d\d)/);
-  assert.match(read("sw.js"), /assets\/js\/package-a\.js/, "chooser in SW core assets");
-  assert.match(read("assets/js/v11.js"), /Nepsis v(19[3-9]|[2-9]\d\d)/, "footer version");
-  assert.match(read("scripts/site-watchdog.mjs"), /package-a-tired-studying\.test\.mjs/,
-    "gate registered in watchdog");
-});

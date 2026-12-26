@@ -1,9 +1,5 @@
-/* Growth Experiment A v2 gate (v195 provisional): Home one primary
- * «Διάλεξε χρόνο και ξεκίνα» -> chooser 5/10/25/60, NONE preselected ->
- * duration tap starts timer immediately (no second Start, no 3 questions).
- * Plan stays quiet secondary. Practice quick durations on top.
- * Events consent-only, once per action, no PII. Mobile 390 + desktop
- * 1440, EL+EN, granted + denied. */
+/* Home to timer in one tap: every time on the dial starts that timer at once, with no second start button and no
+   question in between. Events only after consent, once each, with no personal data. Phone and computer, EL and EN. */
 import { chromium } from "playwright";
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -34,20 +30,12 @@ async function run(vp, lang, consent){
   });
   const tag = `${vp.name} ${lang} ${consent}`;
   await page.goto(`${base}/index.html`, {waitUntil:"load"}); await page.waitForTimeout(900);
-  if (await page.locator("#welcomeSplash:visible").count()) { await page.click("#welcomeSplash"); await page.waitForTimeout(250); }
-  const primary = await page.locator("#phoneDownLabel").innerText();
-  check(`${tag} primary choose-time`, lang==="el" ? primary.includes("Βάλε το κινητό κάτω") : primary.includes("Put your phone down"), primary);
-  check(`${tag} no second competing CTA`, await page.locator(".phone-down-direct").count()===0);
-  check(`${tag} chooser hidden, none preselected`, await page.locator("#timeChooser").isHidden() &&
-    await page.locator('.time-choice[aria-pressed="true"],.time-choice.active,.time-choice.is-selected').count()===0);
-  await page.locator("#phoneDownBtn").click(); await page.waitForTimeout(500);
+  const primary = await page.locator("#heroStart").innerText();
+  check(`${tag} one clear start`, lang==="el" ? /^Ξεκίνα 25 λεπτά/.test(primary) : /^Start 25 minutes/.test(primary), primary);
   const choices = await page.evaluate(()=>[...document.querySelectorAll(".time-choice")].map(a=>[a.dataset.minutes,a.getAttribute("href")]));
   check(`${tag} choices 5/10/25/45/60 growthStart extensionless`, JSON.stringify(choices)===JSON.stringify([["5","practice?growthStart=5#stage-5"],["10","practice?growthStart=10#stage-10"],["25","practice?growthStart=25#stage-25"],["45","practice?growthStart=45#stage-45"],["60","practice?growthStart=60#stage-60"]]), JSON.stringify(choices));
   for (const m of ["5","10","25","45","60"]) { const b=await page.locator(`.time-choice[data-minutes="${m}"]`).boundingBox(); check(`${tag} choice ${m} tap>=44`, !!b&&b.height>=44&&b.width>=44); }
   check(`${tag} overflow 0`, await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0);
-  // reset -> chooser_closed, then reopen and tap 10' = timer starts, no 2nd step
-  await page.locator("#phoneDownReset").click(); await page.waitForTimeout(300);
-  await page.locator("#phoneDownBtn").click(); await page.waitForTimeout(400);
   await Promise.all([page.waitForURL(/practice(\.html)?\?growthStart=10/), page.locator('.time-choice[data-minutes="10"]').click()]);
   await page.waitForTimeout(2200);
   const st = await page.evaluate(()=>({

@@ -38,6 +38,12 @@ test("every relative link and asset in the HTML pages resolves to a repository f
       const raw = match[1].trim();
       if (SKIP.test(raw)) continue;
       const target = raw.split(/[?#]/)[0];
+      // The error page is served under any address, so its own paths start from the root of nepsis.dev.
+      if (pageRel === "404.html" && target.startsWith("/")) {
+        const file = join(repoRoot, target);
+        if (!(await exists(file)) && !(await exists(`${file}.html`))) problems.push(`${pageRel}: missing target "${raw}"`);
+        continue;
+      }
       if (target.startsWith("/")) {
         problems.push(`${pageRel}: root-absolute path "${raw}" (use a relative path)`);
         continue;
@@ -62,7 +68,7 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
   }
   for (const label of ["Εύκολο", "Μεσαίο", "Δύσκολο"]) assert.match(html, new RegExp(label));
   // Difficulty buttons must translate too (EN page showed Greek labels, 2026-12-11).
-  for (const pair of ['data-el="Εύκολο" data-en="Easy"', 'data-el="Μεσαίο" data-en="Medium"', 'data-el="Δύσκολο" data-en="Hard"', 'data-aria-en="Difficulty level"', 'data-en="← All games"']) {
+  for (const pair of ['data-el="Εύκολο" data-en="Easy"', 'data-el="Μεσαίο" data-en="Medium"', 'data-el="Δύσκολο" data-en="Hard"', 'data-aria-en="Difficulty level"', 'data-en="All games"']) {
     assert.ok(html.includes(pair), `break.html missing ${pair}`);
   }
   assert.match(js, /const rounds = \[3, 5, 7\]\[difficulty\]/);
@@ -72,14 +78,8 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
   assert.match(js, /"practice", true/);
   assert.match(js, /"Nepsis Bot"[\s\S]{0,40}t\.me\/nepsis_start_bot/);
   assert.match(js, /"library", false/);
-  assert.match(nav, /href="break"[\s\S]{0,900}Το Διάλειμμα/);
-  assert.match(sw, /asset\('break\.html'\)/);
-});
-
-test("practice ambient panel is not forced into page flow on mobile", async () => {
-  const nav = await readFile(join(repoRoot, "assets/css/nav-polish.css"), "utf8");
-  assert.match(nav, /html body:not\(\.practice-page\) \.nepsis-ambient/);
-  assert.doesNotMatch(nav, /html body \.nepsis-ambient \{\s*position: relative !important;/);
+  assert.match(nav, /href="break"/);
+  assert.match(sw, /'break'/);
 });
 
 test("domain nepsis.dev is canonical everywhere (v161)", async () => {

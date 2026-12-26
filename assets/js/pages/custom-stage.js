@@ -209,6 +209,9 @@
       panel.className = "custom-session-overlay";
       panel.setAttribute("role", "dialog");
       panel.setAttribute("aria-modal", "true");
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !panel.hidden) panel.querySelector("[data-session-close]").click();
+      });
       panel.setAttribute("aria-live", "polite");
       document.body.appendChild(panel);
     }
@@ -226,6 +229,7 @@
           // Break over: chime/vibrate and WAIT. The next block starts only
           // from the user's tap (Alexandros 2026-12-22: it restarted alone).
           window.clearInterval(tick);
+          panel.hidden = false;
           try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
           try {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -271,8 +275,20 @@
     if (countdownSeconds !== null) {
       const link = document.createElement("a"); link.className = "btn btn-ghost"; link.href = actionHref; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = actionText; card.appendChild(link);
     }
+    // Under this window wait the next step, the diary and the note of the session: there is always a way to them.
+    // A running break goes on, and the window comes back when it ends.
+    const close = document.createElement("button"); close.type = "button"; close.className = "btn btn-quiet"; close.dataset.sessionClose = "";
+    close.textContent = el("Κλείσε", "Close");
+    close.addEventListener("click", () => {
+      panel.hidden = true;
+      if (extra) { try { history.replaceState({}, "", "practice"); } catch (e) {} }
+      const after = document.querySelector(".stage.is-selected [data-after], .stage.is-done [data-after]");
+      if (after && after.firstChild) after.scrollIntoView({ block: "start" });
+    });
+    card.appendChild(close);
     panel.appendChild(card);
     panel.hidden = false;
+    (card.querySelector(".btn-primary") || close).focus({ preventScroll: true });
   }
   function formatTime(seconds) { seconds = Math.max(0, Math.floor(seconds)); const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), ss = seconds % 60; return h > 0 ? h + ":" + String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0") : String(m).padStart(2,"0") + ":" + String(ss).padStart(2,"0"); }
   function showBreak(remaining, total, block, rest, savedUntil) {

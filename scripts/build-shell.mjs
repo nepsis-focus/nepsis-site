@@ -139,12 +139,12 @@ function header(page, prefix) {
     : `<a class="account" href="${prefix}my-nepsis" data-account-link data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a>`;
   const wall = page.group ? ` data-wall="${page.group}"` : "";
   const back = page.back === false ? (wall ? `\n<span${wall} hidden></span>` : "") : (() => {
-    const [href, el, en] = page.back || [prefix + "./", "Πίσω", "Back"];
+    const [href, el, en] = page.back || [prefix || "./", "Πίσω", "Back"];
     return `\n<div class="wrap back-row"${wall}><a class="back" href="${href}"${page.back ? "" : " data-back"}>${icon('<path d="m15 5-7 7 7 7"/>')}<span${two(el, en)}>${el}</span></a></div>`;
   })();
   return `<a class="skip" href="#${page.mainId}" data-el="Πήγαινε στο περιεχόμενο" data-en="Skip to content">Πήγαινε στο περιεχόμενο</a>
 <header class="site-head"><div class="wrap site-head__in">
-<a class="brand" href="${prefix}./" aria-label="Nepsis, αρχική" data-aria-el="Nepsis, αρχική" data-aria-en="Nepsis, home">${MARK}<span>Nepsis</span></a>
+<a class="brand" href="${prefix || "./"}" aria-label="Nepsis, αρχική" data-aria-el="Nepsis, αρχική" data-aria-en="Nepsis, home">${MARK}<span>Nepsis</span></a>
 <nav class="site-nav" aria-label="Κύρια πλοήγηση" data-aria-el="Κύρια πλοήγηση" data-aria-en="Main navigation">${TOP.map((t) =>
     `<a href="${prefix}${t.href}"${t.group === page.group ? ' aria-current="true"' : ""}${two(t.el, t.en)}>${t.el}</a>`).join("")}</nav>
 <div class="site-head__end"><div class="lang"></div>${account}<button type="button" class="menu-toggle np-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="Άνοιγμα μενού" data-aria-el="Άνοιγμα μενού" data-aria-en="Open menu"><span></span><span></span></button></div>

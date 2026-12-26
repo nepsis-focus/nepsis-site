@@ -57,7 +57,9 @@
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!hadController || reloadingForUpdate) return;
       reloadingForUpdate = true;
-      window.location.reload();
+      // Never reload under someone who is typing or timing: wait until they look away.
+      if (!navigator.userActivation?.hasBeenActive) return window.location.reload();
+      document.addEventListener("visibilitychange", () => window.location.reload(), { once: true });
     });
 
     const registerServiceWorker = () => {
@@ -171,8 +173,17 @@
     }
   }
 
+  // A first visit belongs to the page. The offer is for people who came back or finished a stage.
+  const SEEN_KEY = "nepsis-first-seen";
+  let returning = false;
+  try {
+    const first = Number(localStorage.getItem(SEEN_KEY));
+    if (!first) localStorage.setItem(SEEN_KEY, String(Date.now()));
+    returning = (first && Date.now() - first > 30 * 60 * 1000) || Boolean(localStorage.getItem("nepsis-progress:guest"));
+  } catch (_) {}
+
   function createBanner() {
-    if (banner || isStandalone() || dismissed()) return;
+    if (banner || !returning || isStandalone() || dismissed() || document.body.classList.contains("zen-active")) return;
     banner = document.createElement("aside");
     banner.className = "np-install-prompt";
     banner.setAttribute("role", "region");
