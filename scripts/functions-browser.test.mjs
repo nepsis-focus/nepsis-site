@@ -738,6 +738,13 @@ flows["the light on the walls follows the hour"] = async (page) => {
   }
   assert.equal(seenLights.size, 4);
 };
+flows["home: the Nepsis+ object stands on its shelf, never on the footer"] = async (page) => {
+  await page.goto(base + "/");
+  await page.evaluate(() => document.querySelector(".site-foot").scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(700);
+  const over = await page.evaluate(() => document.querySelector(".plus-band .thing").getBoundingClientRect().bottom - document.querySelector(".site-foot").getBoundingClientRect().top);
+  assert.ok(over <= 0, `the object covers ${Math.round(over)}px of the footer`);
+};
 /* ---- run ---- */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const screens = [
