@@ -93,7 +93,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["MOBILE-FIRST RED — separate mobile/desktop gate.", "./mobile-first.test.mjs", {}],
     ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}],
     ["NO-BOTTOM-MENU RED — no bottom menu anywhere gate (v207).", "./no-bottom-menu.test.mjs", {}],
-    ["UI-REVIEW5 RED — hero line/consent delay/CTA/lang/zoom gate (v208).", "./ui-review5.test.mjs", {}]
+    ["UI-REVIEW5 RED — hero line/consent delay/CTA/lang/zoom gate (v208).", "./ui-review5.test.mjs", {}],
+    ["FIX5-DAILY RED — decorative overlap/menu/pause/floating gate (v209).", "./fix5-daily.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
