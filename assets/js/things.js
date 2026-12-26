@@ -57,18 +57,18 @@
     for (const end of ["pointerup", "pointercancel"]) host.addEventListener(end, () => { thing.from = null; thing.drag = 0; ask(); });
   }
 
-  const things = [...document.querySelectorAll(".thing")];
-  if (!still && things.length) {
-    const start = () => {
-      const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        near.unobserve(entry.target);
-        wake(entry.target);
-      }), { rootMargin: "200px" });
-      things.forEach((t) => near.observe(t));
-      addEventListener("scroll", ask, { passive: true });
-      addEventListener("resize", ask);
-    };
+  if (!still) {
+    const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      near.unobserve(entry.target);
+      wake(entry.target);
+    }), { rootMargin: "200px" });
+    const waiting = [...document.querySelectorAll(".thing:not(.is-plain)")];
+    const start = () => { waiting.splice(0).forEach((t) => near.observe(t)); };
+    /* for objects that a page puts there later */
+    window.NepsisThing = (host) => { waiting.push(host); if (document.readyState === "complete") start(); };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
     if (document.readyState === "complete") start(); else addEventListener("load", start);
   }
 

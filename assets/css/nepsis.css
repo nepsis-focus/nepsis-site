@@ -104,7 +104,15 @@ main{--wall:var(--cocoa);--grain:var(--plaster)}
 [data-wall=me]~main,[data-wall=about]~main,[data-wall=none]~main,[data-wall=""]~main{--wall:var(--brandy)}
 [data-wall=together]~main{--wall:var(--clay)}
 .wall,.wp-head,.page-heading,.page-title{position:relative;isolation:isolate;background-color:var(--wall)}
-:is(.wall,.wp-head,.page-heading,.page-title)::before{content:"";position:absolute;z-index:-2;inset:calc(var(--up,0px)*-1) calc(50% - 50vw) 0;background:var(--grain) var(--wall);background-blend-mode:soft-light}
+:is(.wall,.wp-head,.page-heading,.page-title)::before{content:"";position:absolute;z-index:-2;inset:calc(var(--up,0px)*-1) calc(50% - 50vw) 0;background:var(--light,linear-gradient(transparent,transparent)),var(--grain) var(--wall);background-blend-mode:normal,soft-light}
+/* The light on the walls follows the hour (data-light on <html>, set before paint). Dark walls are lit by shading
+   what is far from the light, so cream text never loses contrast. Paper gets a softer shade: its ink is dark. */
+[data-light=morning]{--light-dark:radial-gradient(130% 120% at 0 0,rgba(255,214,150,.1) 0,transparent 36%,rgba(20,5,0,.5) 100%);--light-paper:radial-gradient(120% 120% at 0 0,rgba(255,243,226,.72) 0,transparent 56%,rgba(143,37,12,.16) 100%)}
+[data-light=day]{--light-dark:radial-gradient(120% 110% at 50% -12%,rgba(255,243,226,.08) 0,transparent 46%,rgba(20,5,0,.16) 100%);--light-paper:radial-gradient(110% 90% at 50% -10%,rgba(255,243,226,.42) 0,transparent 66%)}
+[data-light=evening]{--light-dark:linear-gradient(285deg,rgba(202,83,16,.3) 0,transparent 42%,rgba(20,5,0,.62) 100%);--light-paper:linear-gradient(285deg,rgba(255,214,150,.45) 0,rgba(202,83,16,.12) 44%,rgba(143,37,12,.3) 100%)}
+[data-light=night]{--light-dark:radial-gradient(76% 64% at 50% 46%,transparent 0,rgba(20,5,0,.12) 34%,rgba(20,5,0,.74) 100%);--light-paper:radial-gradient(86% 72% at 62% 62%,rgba(255,226,170,.3) 0,rgba(90,34,8,.07) 42%,rgba(90,34,8,.27) 100%)}
+.wall,.wp-head,.page-heading,.page-title{--light:var(--light-dark)}
+.hero,.w-apricot,[data-wall=focus]~main :is(.wall,.wp-head,.page-heading,.page-title):not(.w-clay,.w-brandy,.w-ember){--light:var(--light-paper)}
 /* on paper the ink is dark and the buttons are fired clay */
 .on-paper,[data-wall=focus]~main :is(.wp-head,.page-heading,.page-title){--text:var(--night);--muted:#5A2208;--accent:var(--brandy);--on-accent:var(--cream);--line:rgba(43,13,3,.22);--line-strong:rgba(43,13,3,.55);--btn:var(--brandy);--btn-edge:#5A1405;--on-btn:var(--cream);--surface-2:rgba(43,13,3,.1);color:var(--text)}
 [data-wall=learn]~main :is(.wp-head,.page-heading,.page-title),[data-wall=plus]~main :is(.wp-head,.page-heading,.page-title),.on-ember{--muted:var(--cream);--accent:var(--cream)}
@@ -157,6 +165,8 @@ a.sheet:hover,.sheets>a:hover{--slab:#FFD09A}
 .hero__go .btn{min-height:64px;padding-inline:32px;font-size:1.25rem}
 .hero__note{font-weight:600}
 .hero__cue{margin-top:22px;padding:14px 18px;border-radius:var(--r-m);background:rgba(43,13,3,.09)}
+.hero__first{margin-top:20px}
+.hero__first[hidden]{display:none}
 .hero__cue a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 main>.hero+section{margin-top:0}
 @media(min-width:900px){.hero{grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;padding-top:64px}.hero .dial{grid-row:1/3;grid-column:2;width:min(100%,540px)}.hero__act{padding-bottom:96px}}
@@ -164,8 +174,9 @@ main>.hero+section{margin-top:0}
 /* ---- the shelf: three things on a plank, their names under it ---- */
 .shelf{--t:min(34vw,250px);--plank:22px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .shelf::after{inset:calc(var(--t)*.72 - 9px) calc(min(var(--page)/2,50vw - var(--gutter)) - 50vw) auto auto;width:100vw}
-.shelf a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:calc(var(--plank) + 4px);font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
+.shelf :is(a,.spot){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:calc(var(--plank) + 4px);font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
 .shelf .thing{justify-self:center;width:var(--t);margin-top:calc(var(--t)*-.28);transition:transform .3s var(--ease)}
+@media(max-width:360px){.shelf a{font-size:.9rem}}
 .shelf a:hover .thing{transform:translateY(-10px)}
 .shelf a:active .thing{transform:translateY(0) scale(.96)}
 .shelf a:hover>span:last-child{text-decoration:underline;text-underline-offset:.25em}
@@ -314,6 +325,10 @@ summary::-webkit-details-marker{display:none}
 [aria-busy=true]>svg{display:none}
 @keyframes spin{to{transform:rotate(1turn)}}
 dialog::backdrop{background:rgba(20,5,0,.78)}
+.nepsis-dialog{margin:auto}
+.dialog-close{position:absolute;z-index:1;top:14px;right:14px;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:var(--text)}
+.dialog-close:hover{background:var(--surface-2)}
+.dialog-close svg{width:22px;height:22px}
 .nepsis-dialog input{margin-top:16px}
 .nepsis-dialog-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}
 .nepsis-dialog-actions button{min-height:48px;padding:0 22px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:700}

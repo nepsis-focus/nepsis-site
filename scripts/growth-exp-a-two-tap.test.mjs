@@ -38,6 +38,8 @@ async function run(vp, lang, consent){
   check(`${tag} overflow 0`, await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0);
   await Promise.all([page.waitForURL(/practice(\.html)?\?growthStart=10/), page.locator('.time-choice[data-minutes="10"]').click()]);
   await page.waitForTimeout(2200);
+  /* only the timer shows while it runs; one tap brings the page back */
+  await page.locator("#focusRest").click();
   const st = await page.evaluate(()=>({
     url: location.pathname+location.search,
     time: document.querySelector("#stage-10 [data-time] .time-sr")?.textContent?.trim(),

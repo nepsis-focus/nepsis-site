@@ -110,3 +110,25 @@
 #missionDone{margin-top:12px}
 .mission-hint{margin-top:14px}
 #goalForm{margin-bottom:12px}
+
+/* ---- my shelf: every goal reached puts an object on it. The next ones are only a shadow. ---- */
+.my-shelf{--wall:var(--brandy);padding-block:clamp(40px,6vw,68px) clamp(36px,5vw,56px)}
+.wp-head+.my-shelf{margin-top:0}
+.my-shelf .lead{max-width:30em;margin-top:8px;color:var(--sand)}
+.my-shelf .shelf{--t:min(30vw,210px);margin-top:56px}
+.my-shelf .shelf+.shelf{margin-top:64px}
+.spot .thing{cursor:grab}
+.spot__name{padding-inline:4px;font-size:clamp(.94rem,3.7vw,1.06rem)}
+.spot__name small{display:block;margin-top:2px;font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--sand)}
+.spot.is-empty .thing{cursor:default}
+.spot.is-empty img{filter:brightness(0);opacity:.36}
+.spot.is-new .thing{animation:put-down .62s var(--wait,0s) cubic-bezier(.3,.7,.3,1) both}
+@keyframes put-down{0%{opacity:0;transform:translateY(-70px) rotate(-7deg)}55%{opacity:1;transform:translateY(0) rotate(3deg)}78%{transform:translateY(-3px) rotate(-1.2deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.spot.is-new .thing{animation:none}}
+
+/* ---- the picture of the week ---- */
+.week-picture-open{margin-top:24px}
+.week-picture-open[hidden],#weekPictureHint[hidden],#weekShare[hidden]{display:none}
+.week-picture h2{padding-right:44px;font-size:1.6rem}
+.week-picture canvas{display:block;width:auto;max-width:100%;height:auto;max-height:56svh;margin:18px auto 0;border-radius:var(--r-m);background:var(--brandy)}
+.week-picture__act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}

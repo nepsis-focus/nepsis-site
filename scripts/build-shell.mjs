@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "212";
+export const VERSION = "213";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -67,13 +67,13 @@ const SUPABASE_SRI = "sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonK
 const TIP = { group: "learn", key: "tips", css: ["article"], back: ["./", "Όλες οι σημειώσεις", "All notes"] };
 const TIP_NEWS = { ...TIP, js: ["newsletter-form"] };
 export const PAGES = {
-  "index.html": { css: ["home"], js: [SUPABASE, "google-oauth", "pages/home"], account: true, back: false },
+  "index.html": { css: ["home"], js: [SUPABASE, "google-oauth", "journey", "pages/home"], account: true, back: false },
   "practice.html": { group: "focus", key: "stages", css: ["practice"], account: true, back: false, js: [SUPABASE,
-    "google-oauth", "offline-sync-queue", "coach-config", "course-focus", "dialogs", "daily-card", "pages/dial", "pages/practice-1",
+    "google-oauth", "offline-sync-queue", "coach-config", "course-focus", "dialogs", "daily-card", "journey", "pages/dial", "pages/practice-1",
     "voice-intention", "coach-core", "pages/custom-stage", "pages/reflection", "pages/study-support",
     "pages/coach-timer-bridge", "microinteractions", "newsletter-form", "book-popup"] },
   "my-nepsis.html": { group: "me", key: "today", css: ["me"], account: "accountBtn", back: false, js: [SUPABASE,
-    "google-oauth", "offline-sync-queue", "dialogs", "daily-card", "pages/my-nepsis-1", "pages/today", "microinteractions"] },
+    "google-oauth", "offline-sync-queue", "dialogs", "daily-card", "journey", "pages/my-nepsis-1", "pages/today", "pages/me-shelf", "microinteractions"] },
   "diary.html": { group: "me", key: "diary", css: ["diary"], js: ["dialogs", "pages/diary-1"] },
   "card.html": { group: "me", key: "card", css: ["card"], js: ["qrcode", "pages/card"] },
   "library.html": { group: "learn", key: "library", css: ["library"], js: ["pages/library-1", "microinteractions", "book-popup"] },
@@ -122,8 +122,8 @@ function link(item, page, prefix, cls = "") {
 function head(page, prefix) {
   const css = ["nepsis", ...(page.css || []).map((c) => "pages/" + c)];
   return [
-    /* Runs before paint: the saved or browser language is known before anything is drawn. */
-    `<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l})();</script>`,
+    /* Runs before paint: the saved or browser language, and the light of the hour, are known before anything is drawn. */
+    `<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l;(window.nepsisLight=function(){var h=new Date().getHours();document.documentElement.setAttribute("data-light",h<6||h>=21?"night":h<11?"morning":h<17?"day":"evening")})()})();</script>`,
     '<meta name="theme-color" content="#2B0D03">',
     '<meta name="color-scheme" content="dark">',
     `<link rel="preload" href="${prefix}assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>`,

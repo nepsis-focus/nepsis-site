@@ -842,6 +842,7 @@
         : (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά. Τώρα διάλειμμα — είναι μέρος του πλάνου." : "You finished " + state.min + " minutes. Break now — it is part of the plan.");
       overlay.innerHTML =
         '<div class="timer-finish-card"><h2>' + title + '</h2><p>' + copy + '</p>' +
+        (mode === "done" && state.newThing ? '<p class="timer-finish-new"><b>' + (isEl ? "Καινούργιο στο ράφι σου" : "New on your shelf") + '</b> <span>' + (isEl ? state.newThing.el : state.newThing.en) + '</span> <a href="my-nepsis#shelf">' + (isEl ? "Δες το ράφι" : "See the shelf") + '</a></p>' : "") +
         (mode === "break" ? '<strong class="timer-finish-count" data-break-count>' + fmt(secondsLeft) + '</strong>' : "") +
         '<div class="timer-finish-actions">' +
         (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' : "") +
@@ -852,6 +853,7 @@
           '<button type="button" data-return-optin>' + (isEl ? "Ναι, θύμισέ μου" : "Yes, remind me") + '</button>' +
           '<button type="button" class="is-quiet" data-return-no>' + (isEl ? "Όχι, ευχαριστώ" : "No, thanks") + '</button></div></div>' : "") +
         '</div>';
+      if (mode === "done" && state.newThing) overlay.querySelector(".timer-finish-card").style.setProperty("--thing", 'url("' + new URL("assets/things/" + state.newThing.id + ".webp", document.baseURI).href + '")');
       overlay.hidden = false;
       const breakBtn = overlay.querySelector("[data-finish-break]");
       if (breakBtn) breakBtn.addEventListener("click", () => {
@@ -897,7 +899,10 @@
     if (window.nepsisAnalytics) window.nepsisAnalytics.track("session_completed", { stage: state.min, duration: state.min });
     clearTimerCredentials(state);
     draw(state);
+    const onShelf = window.NepsisJourney.earned(window.NepsisJourney.count(loadProgress().days));
     markStage(state.min);
+    const nowOnShelf = window.NepsisJourney.earned(window.NepsisJourney.count(loadProgress().days)).filter(function (id) { return !onShelf.includes(id); });
+    state.newThing = window.NepsisJourney.THINGS.find(function (thing) { return thing.id === nowOnShelf[0]; });
     saveContinueRecord(state, "");
     window.dispatchEvent(new CustomEvent("nepsis:session-completed", { detail: { minutes: state.min, stage: state.customSession ? "custom" : "standard" } }));
     playStageChime();
@@ -1058,9 +1063,24 @@
     if (!el) return "Nepsis";
     return (currentLang !== "el" ? el.dataset.en : el.dataset.el) || el.textContent || "Nepsis";
   }
+  // While the time runs only the timer shows. One button brings the rest of the page back, and pause does too.
+  let restShown = false;
+  const restButton = document.getElementById("focusRest");
+  function syncFocusScreen() {
+    const running = Object.keys(timers).some(function (k) { return timers[k] && timers[k].running; });
+    const alone = running && !restShown;
+    if (alone && !document.documentElement.classList.contains("is-focusing")) window.scrollTo(0, 0);
+    document.documentElement.classList.toggle("is-focusing", alone);
+    restButton.hidden = !running;
+    restButton.dataset.el = restShown ? "Μόνο το χρονόμετρο" : "Δείξε όλη τη σελίδα";
+    restButton.dataset.en = restShown ? "Only the timer" : "Show the whole page";
+    restButton.textContent = currentLang === "el" ? restButton.dataset.el : window.NepsisI18n.t(restButton.dataset.en);
+  }
+  restButton.addEventListener("click", function () { restShown = !restShown; syncFocusScreen(); });
   function syncStageVisual(state) {
     state.el.classList.toggle("is-running", !!state.running);
     if (state.running) state.el.classList.remove("is-complete");
+    syncFocusScreen();
     if (state.running && pipState === state) pipHoldFinished = false;
     syncPipLauncher();
   }
@@ -2539,6 +2559,12 @@
       // First what was running before: if it ended meanwhile, its finish is shown and nothing starts behind it.
       Promise.all([timersRestored, new Promise(function (done) { setTimeout(done, 350); })]).then(function () {
         const ended = Object.keys(timers).some(function (key) { return timers[key].finishedAt; });
+        // What a first visitor wrote in the three steps on Home becomes the intention of this session.
+        try {
+          const firstStep = sessionStorage.getItem("nepsis-first-step");
+          sessionStorage.removeItem("nepsis-first-step");
+          if (firstStep && !ended) timers[growthMin].el.querySelector("[data-intention-input]").value = firstStep;
+        } catch (e) {}
         goToStage(ended ? NaN : growthMin, true);
       });
       return;
