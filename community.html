@@ -2,22 +2,8 @@
 <html lang="el">
 <head>
 <script data-nepsis-canonical-redirect>(function(){var h=location.hostname,p=location.pathname,t=null;if(h==="www.nepsis.dev"||h==="nepsis-site.pages.dev"||h==="nepsis-site.nepsis-corp.workers.dev"){t=p}else if(h==="nepsis-focus.github.io"&&(p==="/nepsis-site"||p.indexOf("/nepsis-site/")===0)){t=p.slice(12)||"/"}if(t!==null){location.replace("https://nepsis.dev"+t+location.search+location.hash)}})();</script>
-<script>/* nepsisLangBoot */
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-/* Light-only boot — Nepsis is always light/white. */
-(function () {
-  try {
-    localStorage.setItem("nepsis-theme", "light");
-  } catch (e) {}
-  document.documentElement.setAttribute("data-theme", "light");
-  document.documentElement.style.colorScheme = "light";
-})();
-</script>
 <title data-el="Nepsis · Κοινότητα στο Discord" data-en="Nepsis · Community on Discord">Nepsis · Κοινότητα στο Discord</title>
 <meta name="description" content="Η κοινότητα του Nepsis στο Discord: study rooms, στόχοι ημέρας, wins, playlist και βοήθεια για εξετάσεις.">
 <link rel="canonical" href="https://nepsis.dev/community">
@@ -33,90 +19,61 @@
 <meta name="twitter:image" content="https://nepsis.dev/assets/brand/nepsis-og.png?v=3">
 <link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2B0D03">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Nepsis">
 <link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages/my-nepsis.css">
-<link rel="stylesheet" href="assets/css/pages/community.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=1">
-<link rel="stylesheet" href="assets/css/theme.css">
-
-<link rel="stylesheet" href="assets/css/window-chrome.css">
-<link rel="stylesheet" href="assets/css/site-dock.css">
-<link rel="stylesheet" href="assets/css/warm-pages.css">
-<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
-<link rel="stylesheet" href="assets/css/polish.css">
-<link rel="stylesheet" href="assets/css/calm-sage.css">
-<style>
-.dc-wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
-.dc-hero{margin-top:28px}
-.dc-join{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:16px 30px;border-radius:999px;background:var(--np-accent,#b84e14);color:#fff;font-weight:800;font-size:1.08rem;text-decoration:none;box-shadow:var(--np-shadow-sm,3px 3px 0 rgba(58,42,32,.16));transition:transform .15s ease,background .15s ease}
-.dc-join:hover{background:var(--np-accent-hover,#a84a0d);transform:translateY(-1px)}
-.dc-join:focus-visible{outline:3px solid var(--np-focus,#a84a0d);outline-offset:3px}
-.dc-note{margin-top:14px;color:var(--np-muted,#A84A12);font-weight:600}
-.dc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
-.dc-card{background:var(--np-surface,#fdfaf0);border:1px solid var(--np-border,#FBBA72);border-radius:22px;padding:24px;box-shadow:var(--np-shadow-sm,3px 3px 0 rgba(58,42,32,.16))}
-.dc-card h2{margin:0 0 8px;font-size:1.18rem;color:var(--np-text,#4A1E0A)}
-.dc-card p{margin:0;color:var(--np-muted,#A84A12);line-height:1.55;font-weight:600}
-.dc-tag{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;background:var(--np-community,#f3c79c);color:var(--np-text,#4A1E0A);font-size:.82rem;font-weight:800}
-.dc-steps{margin-top:34px;background:var(--np-surface-muted,#FDF0DC);border:1px solid var(--np-border,#FBBA72);border-radius:22px;padding:26px}
-.dc-steps h2{margin:0 0 14px;color:var(--np-text,#4A1E0A)}
-.dc-steps ol{margin:0;padding-left:22px;color:var(--np-soft,#8F250C);line-height:1.7;font-weight:600}
-@media (max-width:560px){.dc-join{width:100%;justify-content:center}.dc-wrap{padding:0 14px 56px}}
-</style>
-<link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=208"></script>
-<link rel="stylesheet" href="assets/css/v11.css?v=28"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
-<link rel="stylesheet" href="assets/css/islands.css?v=21"><link rel="stylesheet" href="assets/css/simple-v207.css?v=209"></head>
-<link rel="stylesheet" href="assets/css/islands.css?v=21"><link rel="stylesheet" href="assets/css/brandy-night.css?v=197"><link rel="stylesheet" href="assets/css/whole-site-v191.css?v=197"><link rel="stylesheet" href="assets/css/mobile-first.css?v=209"><link rel="stylesheet" href="assets/css/pages/break-community-daily.css?v=192"></head>
-<body class="community-page wp wp--community">
-<header><div class="wrap top"><a class="logo" href="./" aria-label="Nepsis"><span class="dot"></span></a><div class="headright"><a class="account-btn" id="communityAccountBtn" href="my-nepsis" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
-<script src="assets/js/nav-polish.js?v=197"></script>
-<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
-  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
-  <a href="./#top" data-el="Αρχική" data-en="Home">Αρχική</a>
-  <a href="practice#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
-  <a href="practice#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
-  <a href="practice#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
-  <a href="practice#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
-  <a href="reset" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
-  <a href="my-nepsis" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
-  <a href="diary" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
-  <a href="library" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
-  <a href="about" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
-  <a href="how" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
-  <a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer">Discord</a>
-  <a href="faq" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
-  <a href="privacy" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
-</nav><div class="scrim" id="scrim"></div>
-<main class="dc-wrap">
-  <header class="cm-head cm-hero wp-head dc-hero">
-    <div class="cm-hero__copy wp-head__copy">
-      <span class="wp-eyebrow" data-el="Κοινότητα · Discord" data-en="Community · Discord">Κοινότητα · Discord</span>
+<!-- nepsis:head -->
+<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l})();</script>
+<meta name="theme-color" content="#2B0D03">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/nepsis.css?v=210">
+<script src="assets/js/i18n.js?v=210" defer></script>
+<!-- /nepsis:head -->
+</head>
+<body class="page-community">
+<!-- nepsis:header -->
+<a class="skip" href="#main" data-el="Πήγαινε στο περιεχόμενο" data-en="Skip to content">Πήγαινε στο περιεχόμενο</a>
+<header class="site-head"><div class="wrap site-head__in">
+<a class="brand" href="./" aria-label="Nepsis, αρχική" data-aria-el="Nepsis, αρχική" data-aria-en="Nepsis, home"><svg class="brand__mark" viewBox="10 16 236 224" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="30"><circle cx="128" cy="92" r="61"/><circle cx="86" cy="164" r="61"/><circle cx="170" cy="164" r="61"/></g></svg><span>Nepsis</span></a>
+<nav class="site-nav" aria-label="Κύρια πλοήγηση" data-aria-el="Κύρια πλοήγηση" data-aria-en="Main navigation"><a href="practice" data-el="Εστίαση" data-en="Focus">Εστίαση</a><a href="library" data-el="Μάθηση" data-en="Learn">Μάθηση</a><a href="my-nepsis" data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</a><a href="community" aria-current="true" data-el="Κοινότητα" data-en="Community">Κοινότητα</a><a href="premium">Nepsis+</a></nav>
+<div class="site-head__end"><div class="lang"></div><a class="account" href="my-nepsis" data-account-link data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a><button type="button" class="menu-toggle np-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="Άνοιγμα μενού" data-aria-el="Άνοιγμα μενού" data-aria-en="Open menu"><span></span><span></span></button></div>
+</div></header>
+<div class="menu-scrim" id="menuScrim"></div>
+<nav class="menu np-side" id="siteMenu" aria-label="Μενού" data-aria-el="Μενού" data-aria-en="Menu" aria-hidden="true" inert>
+<div class="menu__top"><strong data-el="Μενού" data-en="Menu">Μενού</strong><button type="button" class="icon-btn" data-menu-close aria-label="Κλείσιμο μενού" data-aria-el="Κλείσιμο μενού" data-aria-en="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="menu__search" role="search"><input type="search" id="menuSearch" autocomplete="off" placeholder="Ψάξε, π.χ. παύση" data-placeholder-el="Ψάξε, π.χ. παύση" data-placeholder-en="Search, e.g. break" aria-label="Αναζήτηση στο μενού" data-aria-el="Αναζήτηση στο μενού" data-aria-en="Search the menu"><p class="menu__empty" id="menuEmpty" role="status" hidden data-el="Δεν βρέθηκε κάτι." data-en="Nothing found.">Δεν βρέθηκε κάτι.</p></div>
+<section class="menu__group"><h2 data-el="Εστίαση" data-en="Focus">Εστίαση</h2><a href="practice" data-key="stages"><span data-el="Χρονόμετρο" data-en="Timer">Χρονόμετρο</span></a><a href="focus-zone" data-key="zone"><span data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</span></a><a href="reset" data-key="reset"><span data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</span></a><a href="break" data-key="break"><span data-el="Παιχνίδια διαλείμματος" data-en="Break games">Παιχνίδια διαλείμματος</span></a><a href="desktop" data-key="desktop"><span data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</span></a></section>
+<section class="menu__group"><h2 data-el="Μάθηση" data-en="Learn">Μάθηση</h2><a href="library" data-key="library"><span data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span></a><a href="tips/" data-key="tips"><span data-el="Σημειώσεις" data-en="Notes">Σημειώσεις</span></a><a href="practice#quiz" data-key="quiz"><span data-el="Κουίζ" data-en="Quiz">Κουίζ</span></a><a href="exams" data-key="exams"><span data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</span></a></section>
+<section class="menu__group"><h2 data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</h2><a href="my-nepsis" data-key="today"><span data-el="Σήμερα και πρόοδος" data-en="Today and progress">Σήμερα και πρόοδος</span></a><a href="diary" data-key="diary"><span data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</span></a><a href="card" data-key="card"><span data-el="Κάρτα προόδου" data-en="Progress card">Κάρτα προόδου</span></a></section>
+<section class="menu__group"><h2 data-el="Μαζί" data-en="Together">Μαζί</h2><a href="community" data-key="community" aria-current="page"><span data-el="Κοινότητα στο Discord" data-en="Discord community">Κοινότητα στο Discord</span></a><a href="coach" data-key="coach"><span data-el="Nepsis Bot στο Telegram" data-en="Nepsis Bot on Telegram">Nepsis Bot στο Telegram</span></a></section>
+<section class="menu__group"><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section>
+<button type="button" class="menu__sounds" data-open-sounds><span data-el="Ήχοι συγκέντρωσης" data-en="Focus sounds">Ήχοι συγκέντρωσης</span></button>
+</nav>
+<div class="wrap back-row"><a class="back" href="./" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-el="Πίσω" data-en="Back">Πίσω</span></a></div>
+<!-- /nepsis:header -->
+<main id="main" class="wrap">
+  <section class="page-heading wp-head">
+    <div class="wp-head__copy">
       <h1><span data-el="Διάβασε" data-en="Study">Διάβασε</span> <em data-el="μαζί" data-en="together">μαζί</em></h1>
-      <p class="cm-lead wp-sub" data-el="Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά." data-en="The Nepsis community now lives on Discord: study rooms, daily goals, wins, playlists, a weekly programme and exam help — all in one place, in Greek and English.">Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά.</p>
-      <a class="dc-join" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span data-el="Μπες στο Discord του Nepsis" data-en="Join the Nepsis Discord">Μπες στο Discord του Nepsis</span><span aria-hidden="true">→</span></a>
-      <p class="dc-note" data-el="Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord." data-en="Free. You only need a Discord account.">Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord.</p>
+      <p class="wp-sub" data-el="Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά." data-en="The Nepsis community now lives on Discord: study rooms, daily goals, wins, playlists, a weekly programme and exam help — all in one place, in Greek and English.">Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά.</p>
+      <a class="btn" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span data-el="Μπες στο Discord του Nepsis" data-en="Join the Nepsis Discord">Μπες στο Discord του Nepsis</span></a>
+      <p class="muted small" data-el="Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord." data-en="Free. You only need a Discord account.">Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord.</p>
     </div>
-    <svg class="cm-hero__art wp-head__art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="58" cy="58" r="34" fill="#FBBA72" opacity=".9"/><circle cx="102" cy="58" r="34" fill="#CA5310" opacity=".75"/><circle class="wp-float" cx="80" cy="80" r="30" fill="#BB4D00"/><circle cx="71" cy="74" r="3" fill="#FFF3E2"/><circle cx="89" cy="74" r="3" fill="#FFF3E2"/><path d="M73 85q7 5 14 0" stroke="#FFF3E2" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-  </header>
-
-  <section class="dc-grid" aria-label="Τι θα βρεις στο Discord" data-aria-el="Τι θα βρεις στο Discord" data-aria-en="What you will find on Discord">
-      <a class="dc-card" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span class="dc-tag">Study Rooms</span><h2 data-el="Δωμάτια μελέτης" data-en="Study rooms">Δωμάτια μελέτης</h2><p data-el="Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study." data-en="Quiet rooms to study alongside others: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint and Night Study.">Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study.</p><span class="dc-card__go"><span data-el="Δες το στο Discord" data-en="See it on Discord">Δες το στο Discord</span><span aria-hidden="true">→</span></span></a>
-      <a class="dc-card" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span class="dc-tag">#στόχοι-ημέρας</span><h2 data-el="Στόχοι ημέρας" data-en="Daily goals">Στόχοι ημέρας</h2><p data-el="Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ." data-en="Pick a ready-made goal for today or write your own, then check in in the evening.">Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ.</p><span class="dc-card__go"><span data-el="Δες το στο Discord" data-en="See it on Discord">Δες το στο Discord</span><span aria-hidden="true">→</span></span></a>
-      <a class="dc-card" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span class="dc-tag">#wins</span><h2 data-el="Wins" data-en="Wins">Wins</h2><p data-el="Μικρές και μεγάλες νίκες από τα χρονόμετρα και τη μελέτη σου. Κάθε βήμα μετράει." data-en="Small and big wins from your timers and study sessions. Every step counts.">Μικρές και μεγάλες νίκες από τα χρονόμετρα και τη μελέτη σου. Κάθε βήμα μετράει.</p><span class="dc-card__go"><span data-el="Δες το στο Discord" data-en="See it on Discord">Δες το στο Discord</span><span aria-hidden="true">→</span></span></a>
-      <a class="dc-card" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span class="dc-tag">#playlist</span><h2 data-el="Playlist" data-en="Playlist">Playlist</h2><p data-el="Μουσική για συγκέντρωση: πιάνο, lo-fi, ambient και brown noise για κάθε διάθεση." data-en="Music for focus: piano, lo-fi, ambient and brown noise for every mood.">Μουσική για συγκέντρωση: πιάνο, lo-fi, ambient και brown noise για κάθε διάθεση.</p><span class="dc-card__go"><span data-el="Δες το στο Discord" data-en="See it on Discord">Δες το στο Discord</span><span aria-hidden="true">→</span></span></a>
-      <a class="dc-card" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span class="dc-tag">#βοήθεια-εξετάσεις</span><h2 data-el="Βοήθεια εξετάσεων" data-en="Exam help">Βοήθεια εξετάσεων</h2><p data-el="Σχέδιο ανάποδα από την εξέταση, active recall, εξάσκηση με χρονόμετρο και checklist ημέρας εξέτασης." data-en="Plan backwards from the exam, active recall, timed practice and an exam-day checklist.">Σχέδιο ανάποδα από την εξέταση, active recall, εξάσκηση με χρονόμετρο και checklist ημέρας εξέτασης.</p><span class="dc-card__go"><span data-el="Δες το στο Discord" data-en="See it on Discord">Δες το στο Discord</span><span aria-hidden="true">→</span></span></a>
-      <a class="dc-card" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span class="dc-tag">#πρόγραμμα</span><h2 data-el="Πρόγραμμα" data-en="Programme">Πρόγραμμα</h2><p data-el="Καθημερινό challenge στις 12:00, co-working και εβδομαδιαίος ρυθμός για να μένεις σε τροχιά." data-en="A daily challenge at 12:00, co-working and a weekly rhythm to stay on track.">Καθημερινό challenge στις 12:00, co-working και εβδομαδιαίος ρυθμός για να μένεις σε τροχιά.</p><span class="dc-card__go"><span data-el="Δες το στο Discord" data-en="See it on Discord">Δες το στο Discord</span><span aria-hidden="true">→</span></span></a>
+    
   </section>
-
-  <section class="dc-steps">
+  <section class="content-grid" aria-label="Τι θα βρεις στο Discord" data-aria-el="Τι θα βρεις στο Discord" data-aria-en="What you will find on Discord">
+      <article class="info-card"><span class="eyebrow">Study Rooms</span><h2 data-el="Δωμάτια μελέτης" data-en="Study rooms">Δωμάτια μελέτης</h2><p data-el="Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study." data-en="Quiet rooms to study alongside others: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint and Night Study.">Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study.</p></article>
+      <article class="info-card"><span class="eyebrow">#στόχοι-ημέρας</span><h2 data-el="Στόχοι ημέρας" data-en="Daily goals">Στόχοι ημέρας</h2><p data-el="Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ." data-en="Pick a ready-made goal for today or write your own, then check in in the evening.">Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ.</p></article>
+      <article class="info-card"><span class="eyebrow">#wins</span><h2 data-el="Wins" data-en="Wins">Wins</h2><p data-el="Μικρές και μεγάλες νίκες από τα χρονόμετρα και τη μελέτη σου. Κάθε βήμα μετράει." data-en="Small and big wins from your timers and study sessions. Every step counts.">Μικρές και μεγάλες νίκες από τα χρονόμετρα και τη μελέτη σου. Κάθε βήμα μετράει.</p></article>
+      <article class="info-card"><span class="eyebrow">#playlist</span><h2 data-el="Playlist" data-en="Playlist">Playlist</h2><p data-el="Μουσική για συγκέντρωση: πιάνο, lo-fi, ambient και brown noise για κάθε διάθεση." data-en="Music for focus: piano, lo-fi, ambient and brown noise for every mood.">Μουσική για συγκέντρωση: πιάνο, lo-fi, ambient και brown noise για κάθε διάθεση.</p></article>
+      <article class="info-card"><span class="eyebrow">#βοήθεια-εξετάσεις</span><h2 data-el="Βοήθεια εξετάσεων" data-en="Exam help">Βοήθεια εξετάσεων</h2><p data-el="Σχέδιο ανάποδα από την εξέταση, active recall, εξάσκηση με χρονόμετρο και checklist ημέρας εξέτασης." data-en="Plan backwards from the exam, active recall, timed practice and an exam-day checklist.">Σχέδιο ανάποδα από την εξέταση, active recall, εξάσκηση με χρονόμετρο και checklist ημέρας εξέτασης.</p></article>
+      <article class="info-card"><span class="eyebrow">#πρόγραμμα</span><h2 data-el="Πρόγραμμα" data-en="Programme">Πρόγραμμα</h2><p data-el="Καθημερινό challenge στις 12:00, co-working και εβδομαδιαίος ρυθμός για να μένεις σε τροχιά." data-en="A daily challenge at 12:00, co-working and a weekly rhythm to stay on track.">Καθημερινό challenge στις 12:00, co-working και εβδομαδιαίος ρυθμός για να μένεις σε τροχιά.</p></article>
+  </section>
+  <section class="steps-list">
     <h2 data-el="Πώς ξεκινάς" data-en="How to start">Πώς ξεκινάς</h2>
     <ol>
       <li data-el="Πάτα «Μπες στο Discord του Nepsis» και δέξου την πρόσκληση." data-en="Tap “Join the Nepsis Discord” and accept the invite.">Πάτα «Μπες στο Discord του Nepsis» και δέξου την πρόσκληση.</li>
@@ -124,24 +81,28 @@
       <li data-el="Βάλε τον στόχο σου στο #στόχοι-ημέρας και μπες σε ένα study room." data-en="Post your goal in #στόχοι-ημέρας (daily goals) and join a study room.">Βάλε τον στόχο σου στο #στόχοι-ημέρας και μπες σε ένα study room.</li>
     </ol>
   </section>
-
-  <section class="dc-final">
+  <section class="cta"><div>
     <h2 data-el="Έλα να διαβάσουμε μαζί." data-en="Come study with us.">Έλα να διαβάσουμε μαζί.</h2>
-    <p data-el="Δωρεάν, χωρίς κάμερα, στα ελληνικά και στα αγγλικά. Co-working κάθε Πέμπτη 19:00." data-en="Free, no camera, in Greek and English. Co-working every Thursday 19:00.">Δωρεάν, χωρίς κάμερα, στα ελληνικά και στα αγγλικά. Co-working κάθε Πέμπτη 19:00.</p>
-    <a class="dc-join" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span data-el="Μπες στο Discord του Nepsis" data-en="Join the Nepsis Discord">Μπες στο Discord του Nepsis</span><span aria-hidden="true">→</span></a>
+    <p data-el="Δωρεάν, χωρίς κάμερα, στα ελληνικά και στα αγγλικά. Co-working κάθε Πέμπτη 19:00." data-en="Free, no camera, in Greek and English. Co-working every Thursday 19:00.">Δωρεάν, χωρίς κάμερα, στα ελληνικά και στα αγγλικά. Co-working κάθε Πέμπτη 19:00.</p></div>
+    <a class="btn" href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer"><span data-el="Μπες στο Discord του Nepsis" data-en="Join the Nepsis Discord">Μπες στο Discord του Nepsis</span></a>
   </section>
 </main>
-<footer><div class="wrap">Nepsis · <a href="privacy" style="color:inherit" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span></div><span><a href="mailto:nepsis.corp@gmail.com" data-el="Κάτι δεν λειτουργεί;" data-en="Something wrong?">Κάτι δεν λειτουργεί;</a></span>
-<span><a href="research" data-el="Η έρευνα" data-en="Research">Η έρευνα</a> · <a href="community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></span>
-<nav class="footer-social" aria-label="Κοινωνικά δίκτυα Nepsis" data-aria-el="Κοινωνικά δίκτυα Nepsis" data-aria-en="Nepsis on social media"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nepsis.io" data-aria-el="Instagram @nepsis.io" data-aria-en="Instagram @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nepsis.io" data-aria-el="TikTok @nepsis.io" data-aria-en="TikTok @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 4c.4 2.6 2 4.4 5 4.8"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nepsisio" data-aria-el="YouTube @nepsisio" data-aria-en="YouTube @nepsisio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.8v4.4L14.5 12z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer" aria-label="Discord Nepsis" data-aria-el="Discord Nepsis" data-aria-en="Nepsis on Discord"><span>Discord</span></a></nav></footer>
-
-<script src="assets/js/site-config.js"></script>
-<script src="assets/js/site-navigation.js?v=197"></script>
-<script src="assets/js/site-preferences.js"></script>
-<script src="assets/js/window-chrome.js" defer></script>
-<script src="assets/js/site-dock.js?v=209" defer></script>
-<script src="assets/js/warm-pages.js?v=166" defer></script>
-<script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/islands.js?v=31" defer></script>
-<script src="assets/js/v11.js?v=209" defer></script><script src="assets/js/whole-site-v191.js?v=197" defer></script><script src="assets/js/simple-v207.js?v=209" defer></script></body>
+<!-- nepsis:footer -->
+<footer class="site-foot"><div class="wrap">
+<div class="site-foot__groups"><section><h2 data-el="Εστίαση" data-en="Focus">Εστίαση</h2><a href="practice" data-key="stages"><span data-el="Χρονόμετρο" data-en="Timer">Χρονόμετρο</span></a><a href="focus-zone" data-key="zone"><span data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</span></a><a href="reset" data-key="reset"><span data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</span></a><a href="break" data-key="break"><span data-el="Παιχνίδια διαλείμματος" data-en="Break games">Παιχνίδια διαλείμματος</span></a><a href="desktop" data-key="desktop"><span data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</span></a></section>
+<section><h2 data-el="Μάθηση" data-en="Learn">Μάθηση</h2><a href="library" data-key="library"><span data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span></a><a href="tips/" data-key="tips"><span data-el="Σημειώσεις" data-en="Notes">Σημειώσεις</span></a><a href="practice#quiz" data-key="quiz"><span data-el="Κουίζ" data-en="Quiz">Κουίζ</span></a><a href="exams" data-key="exams"><span data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</span></a></section>
+<section><h2 data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</h2><a href="my-nepsis" data-key="today"><span data-el="Σήμερα και πρόοδος" data-en="Today and progress">Σήμερα και πρόοδος</span></a><a href="diary" data-key="diary"><span data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</span></a><a href="card" data-key="card"><span data-el="Κάρτα προόδου" data-en="Progress card">Κάρτα προόδου</span></a></section>
+<section><h2 data-el="Μαζί" data-en="Together">Μαζί</h2><a href="community" data-key="community" aria-current="page"><span data-el="Κοινότητα στο Discord" data-en="Discord community">Κοινότητα στο Discord</span></a><a href="coach" data-key="coach"><span data-el="Nepsis Bot στο Telegram" data-en="Nepsis Bot on Telegram">Nepsis Bot στο Telegram</span></a></section>
+<section><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section></div>
+<div class="site-foot__base"><p class="site-foot__social"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener">Discord</a></p>
+<p class="foot"><a href="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a><a href="terms" data-el="Όροι χρήσης" data-en="Terms">Όροι χρήσης</a><a href="community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></p>
+<p class="site-foot__build">© 2026 Nepsis · <span class="v11-build">Nepsis v210</span></p></div>
+</div></footer>
+<!-- /nepsis:footer -->
+<!-- nepsis:scripts -->
+<script src="assets/js/site-config.js?v=210" defer></script>
+<script src="assets/js/shell.js?v=210" defer></script>
+<script src="assets/js/analytics.js?v=210" defer></script>
+<!-- /nepsis:scripts -->
+</body>
 </html>

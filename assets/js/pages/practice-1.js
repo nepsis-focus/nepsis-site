@@ -23,18 +23,6 @@
   // hero heading contains markup, so set it as HTML
   document.querySelectorAll("h1[data-el]").forEach(function (h) { h.innerHTML = h.dataset.el; });
 
-  // ---------- menu ----------
-  function setMenu(open) {
-    $("drawer").classList.toggle("open", open);
-    $("scrim").classList.toggle("open", open);
-    $("menuBtn").classList.toggle("open", open);
-    $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  $("menuBtn").addEventListener("click", function () { setMenu(!$("drawer").classList.contains("open")); });
-  $("closeBtn").addEventListener("click", function () { setMenu(false); });
-  $("scrim").addEventListener("click", function () { setMenu(false); });
-  $("drawer").querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-
   // ---------- calculator (illustrative) ----------
   function renderCalc() {
     // The calculator is optional on some page layouts; without its inputs there is nothing to render.
@@ -97,7 +85,7 @@
     card.id = "stage-" + s.min;
     card.innerHTML =
       '<span class="stage-folder-tab" aria-hidden="true"><i></i></span>' +
-      '<div class="top"><span>' + (currentLang === "el" ? "ΣΤΑΔΙΟ " : "STAGE ") + (i + 1) + '</span><span class="dot2"></span></div>' +
+      '<div class="top"><span>' + (currentLang === "el" ? "Στάδιο " : "Stage ") + (i + 1) + '</span><span class="dot2"></span></div>' +
       '<h3 data-stage-name></h3>' +
       '<div class="desc" data-stage-desc></div>' +
       '<div class="ring"><svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="66" fill="none" stroke-width="10"/>' +
@@ -1107,7 +1095,6 @@
   var pipFinishTimer = null;
   var pipFinishArmed = false;
   var pipOpening = false;
-  var pipThemeObserver = null;
 
   function pipSupported() {
     try {
@@ -1196,34 +1183,21 @@
 
   function pipTimerCss() {
     return [
-      ":root { color-scheme: light; --bg: #FFF8EE; --fg: #3A2418; --muted: #7A5F50; --orange: #F0702A; --border: #EEDCC8; --card: #FFFDF8; }",
+      ":root { color-scheme: dark; --bg: #2B0D03; --fg: #FFF3E2; --muted: #F0C49A; --orange: #FBBA72; --border: #6B2A0E; --card: #3D1407; }",
       "* { box-sizing: border-box; }",
       "html, body { margin: 0; height: 100%; }",
-      "body { min-height: 100%; font-family: \"Nunito\", system-ui, -apple-system, \"Segoe UI\", sans-serif; background: var(--bg); color: var(--fg); }",
+      "body { min-height: 100%; font-family: Manrope, system-ui, -apple-system, \"Segoe UI\", sans-serif; background: var(--bg); color: var(--fg); }",
       ".pip-timer { min-height: 100%; padding: 16px 16px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }",
       ".pip-top { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }",
-      ".pip-dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; background: radial-gradient(circle at 35% 30%, #FFE58A 0%, #F7B232 35%, #F0702A 70%, #D8392B 100%); box-shadow: 0 0 0 4px rgba(240,112,42,.16); }",
+      ".pip-dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; background: var(--orange); }",
       ".pip-stage { margin: 0; font-size: .95rem; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }",
       ".pip-time { margin: 0; max-width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(2.4rem, 18vw, 3.4rem); font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: 1; }",
       ".pip-done { margin: 0; font-weight: 800; color: var(--orange); }",
       ".pip-done[hidden] { display: none; }",
-      ".pip-action { margin-top: 4px; max-width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #fff; font: inherit; font-weight: 800; font-size: .92rem; padding: 8px 18px; cursor: pointer; }",
+      ".pip-action { margin-top: 4px; max-width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #2B0D03; font: inherit; font-weight: 800; font-size: .92rem; padding: 8px 18px; cursor: pointer; }",
       ".pip-action:disabled { opacity: .6; cursor: progress; }",
       ".pip-action:focus-visible { outline: 3px solid rgba(240,112,42,.45); outline-offset: 2px; }"
     ].join("\n");
-  }
-
-  function applyPipTheme() {
-    var win = livePipWindow();
-    if (!win) return;
-    win.document.documentElement.setAttribute("data-theme", "light");
-    win.document.documentElement.style.colorScheme = "light";
-  }
-
-  function watchPipTheme() {
-    if (pipThemeObserver) return;
-    pipThemeObserver = new MutationObserver(applyPipTheme);
-    pipThemeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
   function copyPipStyles(doc) {
@@ -1232,16 +1206,6 @@
       style.setAttribute("data-pip-timer", "");
       style.textContent = pipTimerCss();
       doc.head.appendChild(style);
-    }
-    if (!doc.head.querySelector("link[data-pip-font]")) {
-      document.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
-        if (!link.href || link.href.indexOf("fonts.googleapis.com") === -1) return;
-        var copy = doc.createElement("link");
-        copy.rel = "stylesheet";
-        copy.href = link.href;
-        copy.setAttribute("data-pip-font", "");
-        doc.head.appendChild(copy);
-      });
     }
   }
 
@@ -1335,7 +1299,6 @@
       '<button type="button" class="pip-action"></button>';
     doc.body.appendChild(root);
     root.querySelector(".pip-action").addEventListener("click", onPipAction);
-    applyPipTheme();
   }
 
   function releasePipWindow() {
@@ -1354,7 +1317,6 @@
     if (state.running) pipHoldFinished = false;
     buildPipDocument(win);
     renderPip();
-    watchPipTheme();
     syncPipLauncher();
     win.addEventListener("pagehide", function () {
       if (pipWindow === win) releasePipWindow();
@@ -1479,7 +1441,7 @@
       var intentionInput = card.querySelector("[data-intention-input]");
       var intentionLabel = card.querySelector("[data-intention-label]");
       var intentionLive = card.querySelector("[data-intention-live]");
-      if (intentionLabel) intentionLabel.textContent = currentLang === "el" ? "Ποιο είναι το ΕΝΑ πράγμα που θα κάνεις τώρα;" : "What is the ONE thing you will do now?";
+      if (intentionLabel) intentionLabel.textContent = currentLang === "el" ? "Ποιο είναι το ένα πράγμα που θα κάνεις τώρα;" : "What is the one thing you will do now?";
       if (intentionInput) intentionInput.placeholder = currentLang === "el" ? "Προαιρετικά · μία σύντομη πρόθεση" : "Optional · one short intention";
       if (intentionField) intentionField.hidden = !!st.startedAt;
       if (intentionLive) {
@@ -1505,8 +1467,8 @@
       }
       card.classList.toggle("is-selected", !!(s.custom || st.running || st.startedAt || st.finishedAt || st.busy));
       card.querySelector(".top span").textContent = s.custom
-        ? (currentLang === "el" ? "ΔΙΚΟΣ ΣΟΥ ΧΡΟΝΟΣ" : "YOUR TIMER")
-        : (currentLang === "el" ? "ΣΤΑΔΙΟ " : "STAGE ") + (i + 1);
+        ? (currentLang === "el" ? "Δικός σου χρόνος" : "Your timer")
+        : (currentLang === "el" ? "Στάδιο " : "Stage ") + (i + 1);
     });
     syncPipLauncher();
   }
@@ -1759,7 +1721,7 @@
       '</section>' +
       finishShareHtml(state.min) + factBlock +
       '<section class="focus-diary-prompt" data-focus-diary-prompt>' +
-        '<div class="focus-diary-copy"><span class="focus-diary-kicker">' + (isEl ? "Η ΣΥΝΕΔΡΙΑ ΣΟΥ" : "YOUR SESSION") + '</span><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
+        '<div class="focus-diary-copy"><span class="focus-diary-kicker">' + (isEl ? "Η συνεδρία σου" : "Your session") + '</span><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
         '<p>' + (isEl ? "Κράτησε τον στόχο και μια σύντομη σκέψη από αυτή τη συνεδρία στο ιδιωτικό σου ημερολόγιο." : "Keep your intention and a short reflection from this session in your private diary.") + '</p></div>' +
         '<label for="focus-diary-reflection-' + state.min + '">' + (isEl ? "Πώς πήγε;" : "How did it go?") + '</label>' +
         '<textarea id="focus-diary-reflection-' + state.min + '" data-diary-reflection maxlength="1200" rows="3" placeholder="' + (isEl ? "Μια σύντομη ανασκόπηση (προαιρετικά)…" : "A quick reflection (optional)…") + '"></textarea>' +
@@ -1824,124 +1786,44 @@
     url.hash = "stage-" + CHALLENGE_MIN;
     return url.href;
   }
-  function drawStoryCard(min) {
+  // One drawing for all three share images: the Nepsis dial, a big number and at most two lines.
+  function drawCard(height, number, label, lines) {
     const c = document.createElement("canvas");
-    c.width = 1080; c.height = 1920;
-    const ctx = c.getContext("2d");
-    const isEl = currentLang === "el";
-    const p = loadProgress();
-    const streak = currentStreak(p);
-
-    // Dark minimal background
-    ctx.fillStyle = "#0C0C0F";
-    ctx.fillRect(0, 0, 1080, 1920);
-
-    // Subtle warm glow
-    const glow = ctx.createRadialGradient(540, 760, 60, 540, 760, 780);
-    glow.addColorStop(0, "rgba(240,112,42,0.22)");
-    glow.addColorStop(1, "rgba(240,112,42,0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, 1080, 1920);
-
-    // Top brand
-    ctx.fillStyle = "#FFFFFF";
-    ctx.textAlign = "center";
-    ctx.font = "700 38px Nunito, system-ui, sans-serif";
-    ctx.fillText("NEPSIS", 540, 280);
-
-    // Big minutes
-    ctx.font = "900 180px Nunito, system-ui, sans-serif";
-    ctx.fillText(String(min), 540, 720);
-
-    ctx.font = "700 48px Nunito, system-ui, sans-serif";
-    ctx.fillStyle = "#EDEDEF";
-    const minutesLine = isEl ? "λεπτά πραγματικής συγκέντρωσης" : "minutes of real focus";
-    ctx.fillText(minutesLine, 540, 820);
-
-    // Streak (only if > 0)
-    let nextY = 980;
-    if (streak > 0) {
-      ctx.font = "800 52px Nunito, system-ui, sans-serif";
-      ctx.fillStyle = "#F0702A";
-      const streakText = isEl
-        ? (streak === 1 ? "1 μέρα σερί" : streak + " μέρες σερί")
-        : (streak === 1 ? "1 day streak" : streak + " day streak");
-      ctx.fillText(streakText, 540, nextY);
-      nextY += 100;
+    c.width = 1080; c.height = height;
+    const x = c.getContext("2d"), cy = height / 2 - 60, r = 330;
+    const font = function (weight, size) { return weight + " " + size + "px Manrope, system-ui, sans-serif"; };
+    x.fillStyle = "#2B0D03"; x.fillRect(0, 0, 1080, height);
+    x.strokeStyle = "#FBBA72"; x.lineWidth = 6;
+    for (let i = 0; i < 60; i++) {
+      const a = i / 60 * Math.PI * 2 - Math.PI / 2;
+      x.globalAlpha = i < Math.min(60, number) ? 1 : 0.3;
+      x.beginPath();
+      x.moveTo(540 + Math.cos(a) * r, cy + Math.sin(a) * r);
+      x.lineTo(540 + Math.cos(a) * (r + 34), cy + Math.sin(a) * (r + 34));
+      x.stroke();
     }
-
-    // Encouragement phrase
-    const phrasesEl = [
-      "Μπράβο. Κράτησες την προσοχή σου.",
-      "Κάθε λεπτό μετράει.",
-      "Η συγκέντρωση χτίζεται έτσι."
-    ];
-    const phrasesEn = [
-      "Well done. You held your attention.",
-      "Every minute counts.",
-      "Focus is built like this."
-    ];
-    const phrase = (isEl ? phrasesEl : phrasesEn)[Math.floor(Math.random() * 3)];
-    ctx.font = "600 42px Nunito, system-ui, sans-serif";
-    ctx.fillStyle = "#FFFFFF";
-    // Simple wrap for longer phrases
-    const maxWidth = 860;
-    const words = phrase.split(" ");
-    let line = "";
-    const lines = [];
-    for (let i = 0; i < words.length; i++) {
-      const test = line + words[i] + " ";
-      if (ctx.measureText(test).width > maxWidth && line) {
-        lines.push(line.trim());
-        line = words[i] + " ";
-      } else {
-        line = test;
-      }
-    }
-    lines.push(line.trim());
-    lines.forEach(function (ln, idx) {
-      ctx.fillText(ln, 540, nextY + idx * 56);
+    x.globalAlpha = 1; x.textAlign = "center";
+    x.fillStyle = "#FFF3E2"; x.font = font(700, 250); x.fillText(String(number), 540, cy + 62);
+    x.font = font(600, 44); x.fillText(label, 540, cy + 140);
+    lines.filter(Boolean).forEach(function (line, i) {
+      x.fillStyle = i ? "#F0C49A" : "#FBBA72"; x.font = font(600, i ? 38 : 46);
+      x.fillText(line, 540, cy + r + 110 + i * 60, 960);
     });
-
-    // Bottom URL
-    ctx.font = "500 30px Nunito, system-ui, sans-serif";
-    ctx.fillStyle = "#8A8A8E";
-    ctx.fillText("nepsis.dev", 540, 1780);
-
+    x.fillStyle = "#FFF3E2"; x.font = font(700, 36); x.fillText("nepsis.dev", 540, height - (height > 1200 ? 140 : 40));
     return c;
   }
-
-  function drawFinishCard(min) {
-    const c = document.createElement("canvas");
-    c.width = 1080; c.height = 1080;
-    const x = c.getContext("2d");
+  function streakLine(streak) {
+    if (!streak) return "";
+    return currentLang === "el" ? (streak === 1 ? "1 μέρα σερί" : streak + " μέρες σερί") : streak + " day streak";
+  }
+  function drawStoryCard(min) {
     const isEl = currentLang === "el";
-    const streak = currentStreak(loadProgress());
-    x.fillStyle = "#FFF8EE"; x.fillRect(0, 0, 1080, 1080);
-    const glow = x.createRadialGradient(540, 430, 30, 540, 430, 520);
-    glow.addColorStop(0, "rgba(240,138,36,0.16)"); glow.addColorStop(1, "rgba(240,138,36,0)");
-    x.fillStyle = glow; x.fillRect(0, 0, 1080, 1080);
-    x.beginPath(); x.arc(540, 400, 150, 0, Math.PI * 2);
-    x.strokeStyle = "rgba(240,138,36,0.22)"; x.lineWidth = 6; x.stroke();
-    x.beginPath(); x.arc(540, 400, 64, 0, Math.PI * 2); x.fillStyle = "#F08A24"; x.fill();
-    x.textAlign = "center"; x.fillStyle = "#3A2418";
-    x.font = "900 64px Nunito, sans-serif";
-    x.fillText("Nepsis", 540, 170);
-    x.font = "800 66px Nunito, sans-serif";
-    x.fillText(isEl ? min + " λεπτά συγκέντρωσης" : min + " minutes of focus", 540, 640);
-    if (streak > 0) {
-      x.font = "800 48px Nunito, sans-serif"; x.fillStyle = "#F0702A";
-      x.fillText(isEl ? (streak === 1 ? "1 μέρα σερί" : streak + " μέρες σερί") : (streak === 1 ? "1 day streak" : streak + " day streak"), 540, 720);
-    }
-    x.font = "600 42px Nunito, sans-serif"; x.fillStyle = "#7A5F50";
-    x.fillText(isEl ? "Ένα μικρό βήμα, με ηρεμία." : "One small step, calmly.", 540, streak > 0 ? 800 : 740);
-    const pillG = x.createLinearGradient(240, 880, 840, 1000);
-    pillG.addColorStop(0, "#F7D15A"); pillG.addColorStop(0.55, "#F0702A"); pillG.addColorStop(1, "#D8392B");
-    x.fillStyle = pillG; roundRect(x, 240, 880, 600, 110, 55); x.fill();
-    x.fillStyle = "#FFFFFF"; x.font = "800 44px Nunito, sans-serif";
-    x.fillText("nepsis.dev", 540, 928);
-    x.fillText("/nepsis-site", 540, 978);
-    return c;
+    return drawCard(1920, min, isEl ? "λεπτά συγκέντρωσης" : "minutes of focus",
+      [streakLine(currentStreak(loadProgress())), isEl ? "Κάθε λεπτό μετράει." : "Every minute counts."]);
+  }
+  function drawFinishCard(min) {
+    const isEl = currentLang === "el";
+    return drawCard(1080, min, isEl ? "λεπτά συγκέντρωσης" : "minutes of focus", [streakLine(currentStreak(loadProgress()))]);
   }
   function finishShareHtml(min) {
     let src = "";
@@ -2050,12 +1932,12 @@
       cells += '<div class="day lvl' + lvl + (k === today ? ' today' : '') + '" title="' + k + '">' + d + '</div>';
     }
     el.innerHTML =
-      '<div style="font-weight:800;font-size:1.15rem;margin-bottom:12px">' + (isEl ? "Το ημερολόγιο συγκέντρωσής μου" : "My focus calendar") + '</div>' +
+      '<h3>' + (isEl ? "Το ημερολόγιο συγκέντρωσής μου" : "My focus calendar") + '</h3>' +
       '<div class="cal-head"><button type="button" class="nav" data-prev aria-label="' + (isEl ? "Προηγούμενος μήνας" : "Previous month") + '">‹</button><strong>' + title + '</strong><button type="button" class="nav" data-next aria-label="' + (isEl ? "Επόμενος μήνας" : "Next month") + '">›</button></div>' +
       '<div class="cal-grid">' + cells + '</div>' +
       '<div class="sub" style="margin-top:10px">' + (isEl
-        ? "Κάθε μέρα που ολοκλήρωσες στάδιο έχει χρώμα. Πιο σκούρο σημαίνει μεγαλύτερο στάδιο."
-        : "Each day you completed a stage is coloured. Darker means a longer stage.") + '</div>';
+        ? "Κάθε μέρα που ολοκλήρωσες στάδιο έχει χρώμα. Πιο φωτεινό σημαίνει μεγαλύτερο στάδιο."
+        : "Each day you completed a stage is coloured. Brighter means a longer stage.") + '</div>';
     el.querySelector("[data-prev]").addEventListener("click", function () { calMonth = new Date(y, m - 1, 1); renderCalendar(); });
     el.querySelector("[data-next]").addEventListener("click", function () { calMonth = new Date(y, m + 1, 1); renderCalendar(); });
   }
@@ -2075,8 +1957,7 @@
     const el = $("quiz");
     if (!el) return;
     const L = currentLang === "el" ? 0 : 1;
-    let html = '<span class="eyebrow">' + (L === 0 ? "Κουίζ" : "Quiz") + '</span>' +
-      '<h2>' + (L === 0 ? "Ποιο στάδιο να ξεκινήσεις;" : "Which stage should you start with?") + '</h2>';
+    let html = '<h2>' + (L === 0 ? "Ποιο στάδιο να ξεκινήσεις;" : "Which stage should you start with?") + '</h2>';
     QUIZ.forEach(function (item, qi) {
       html += '<div class="qbox"><div class="qtext">' + (qi + 1) + '. ' + item.q[L] + '</div><div class="chips">' +
         item.o.map(function (o, oi) {
@@ -2086,9 +1967,9 @@
     if (quizAns.length === QUIZ.length && quizAns.every(function (v) { return v !== undefined; })) {
       const score = quizAns.reduce(function (a, oi, qi) { return a + QUIZ[qi].o[oi][2]; }, 0);
       const min = score <= 1 ? 5 : score === 2 ? 10 : score === 3 ? 25 : score === 4 ? 45 : 60;
-      html += '<div class="fact" style="margin-top:16px"><strong>' +
+      html += '<div class="fact"><strong>' +
         (L === 0 ? "Σου προτείνω το στάδιο των " + min + " λεπτών." : "I suggest the " + min + "-minute stage.") + '</strong> ' +
-        '<button type="button" class="btn btn-primary" data-goto="' + min + '" style="margin-left:8px;padding:10px 16px">' +
+        '<button type="button" class="btn btn-primary" data-goto="' + min + '">' +
         (L === 0 ? "Πήγαινε στο στάδιο" : "Go to stage") + '</button></div>';
     }
     el.innerHTML = html;
@@ -2110,9 +1991,7 @@
     });
     const go = el.querySelector("[data-goto]");
     if (go) go.addEventListener("click", function () {
-      const idx = [5, 10, 25, 45, 60].indexOf(Number(go.dataset.goto));
-      const card = document.querySelectorAll("#stageGrid .stage")[idx];
-      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      goToStage(Number(go.dataset.goto), false);
     });
   }
 
@@ -2129,7 +2008,6 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     setSub(false);
-    setMenu(false);
     setAcc(false);
   });
   // exams.html links here so the existing Brevo form opens. The hash does not start a timer.
@@ -2252,12 +2130,12 @@
   }
   function renderAcc(msg) {
     const isEl = currentLang === "el";
-    $("accBtn").textContent = sbUser ? (isEl ? "Λογαριασμός" : "Account") : (isEl ? "Σύνδεση" : "Sign in");
+    $("accBtn").textContent = sbUser ? (isEl ? "Προφίλ" : "Profile") : (isEl ? "Σύνδεση" : "Sign in");
     $("accEyebrow").textContent = isEl ? "Λογαριασμός" : "Account";
     $("accTitle").textContent = sbUser ? (isEl ? "Είσαι συνδεδεμένος" : "You are signed in") : (isEl ? "Σύνδεση" : "Sign in");
     $("accText").textContent = sbUser
       ? (isEl ? "Η πρόοδός σου αποθηκεύεται στον λογαριασμό σου και φαίνεται σε όλες τις συσκευές." : "Your progress is saved to your account and shows on all your devices.")
-      : (isEl ? "Συνδέσου με Google ή με σύνδεσμο που θα σταλεί στο email σου. Η πρόοδός σου θα συγχρονίζεται στις συσκευές σου." : "Sign in with Google or a link sent to your email. Your progress will sync across your devices.");
+      : (isEl ? "Συνδέσου με Google και η πρόοδός σου συγχρονίζεται στις συσκευές σου." : "Sign in with Google. Your progress will sync across your devices.");
     $("accLogged").hidden = !sbUser;
     $("accForm").hidden = !!sbUser;
     $("accWho").textContent = sbUser ? sbUser.email : "";
@@ -2357,48 +2235,13 @@
   }
 
   // ---------- share card: a square image with only the streak (no name, no email) ----------
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
   function drawShareCard(p) {
-    const c = document.createElement("canvas");
-    c.width = 1080; c.height = 1080;
-    const x = c.getContext("2d");
-    const isEl = currentLang === "el";
-    x.fillStyle = "#FFF8EE"; x.fillRect(0, 0, 1080, 1080);
-    const glow = x.createRadialGradient(540, 380, 40, 540, 380, 620);
-    glow.addColorStop(0, "rgba(247,209,90,0.7)"); glow.addColorStop(1, "rgba(247,209,90,0)");
-    x.fillStyle = glow; x.fillRect(0, 0, 1080, 1080);
-    const dotG = x.createLinearGradient(436, 176, 504, 244);
-    dotG.addColorStop(0, "#F7D15A"); dotG.addColorStop(0.55, "#F0702A"); dotG.addColorStop(1, "#D8392B");
-    x.beginPath(); x.arc(470, 210, 34, 0, Math.PI * 2); x.fillStyle = dotG; x.fill();
-    x.fillStyle = "#3A2418"; x.font = "900 84px Nunito, sans-serif"; x.textAlign = "left";
-    x.fillText("Nepsis", 524, 226);
-    const streak = currentStreak(p);
-    x.textAlign = "center"; x.fillStyle = "#3A2418";
-    x.font = "900 260px Nunito, sans-serif";
-    x.fillText(String(streak), 540, 560);
-    x.font = "800 60px Nunito, sans-serif";
-    x.fillText(isEl ? (streak === 1 ? "μέρα σερί" : "μέρες σερί") : (streak === 1 ? "day in a row" : "days in a row"), 540, 650);
-    const today = p.days[fmtKey(new Date())] || [];
-    const line = today.length > 0
+    const isEl = currentLang === "el", streak = currentStreak(p);
+    const label = isEl ? (streak === 1 ? "μέρα σερί" : "μέρες σερί") : (streak === 1 ? "day in a row" : "days in a row");
+    const today = (p.days[fmtKey(new Date())] || []).length > 0;
+    return drawCard(1080, streak, label, [today
       ? (isEl ? "Σήμερα ολοκλήρωσα ένα στάδιο" : "Today I completed a stage")
-      : (isEl ? "Κάθε μέρα μετράει" : "Every day counts");
-    x.font = "600 44px Nunito, sans-serif"; x.fillStyle = "#7A5F50";
-    x.fillText(line, 540, 730);
-    const pillG = x.createLinearGradient(240, 845, 840, 965);
-    pillG.addColorStop(0, "#F7D15A"); pillG.addColorStop(0.55, "#F0702A"); pillG.addColorStop(1, "#D8392B");
-    x.fillStyle = pillG; roundRect(x, 240, 845, 600, 120, 60); x.fill();
-    x.fillStyle = "#FFFFFF"; x.font = "800 54px Nunito, sans-serif";
-    x.fillText("nepsis.dev", 540, 895);
-    x.fillText("/nepsis-site", 540, 955);
-    return c;
+      : (isEl ? "Κάθε μέρα μετράει" : "Every day counts")]);
   }
   function shareStreak() {
     const p = loadProgress();

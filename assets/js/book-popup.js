@@ -39,40 +39,9 @@
       dismiss: "Not now, thanks", close: "Close"
     };
   }
-  var css = ""
-    + ".book-popup-scrim{position:fixed;inset:0;background:rgba(35,8,2,.62);opacity:0;pointer-events:none;transition:opacity .25s ease-out;z-index:2147483000}"
-    + ".book-popup-sheet{position:fixed;z-index:2147483001;left:50%;bottom:18px;width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 36px);overflow:auto;transform:translate(-50%,130%);transition:transform .38s cubic-bezier(.22,1,.36,1);background:linear-gradient(155deg,#7A2009,#4A1205);color:#FFF3E4;border-radius:32px;padding:26px;box-shadow:0 34px 90px rgba(35,8,2,.65);font-family:Manrope,system-ui,sans-serif}"
-    + "body.book-popup-open .book-popup-scrim{opacity:1;pointer-events:auto}"
-    + "body.book-popup-open .book-popup-sheet{transform:translate(-50%,0)}"
-    + ".book-popup-grab{width:52px;height:5px;border-radius:99px;background:rgba(251,186,114,.5);margin:0 auto 18px}"
-    + ".book-popup-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(251,186,114,.14);color:#FFF3E4;font-size:1.15rem;font-weight:900;cursor:pointer}"
-    + ".book-popup-book{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}"
-    + ".book-popup-cover{aspect-ratio:3/4;border-radius:18px;background:linear-gradient(180deg,rgba(43,13,3,.78),rgba(43,13,3,.18) 45%,rgba(43,13,3,.72)),url('assets/blender/scene-popup.svg') center/cover;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:14px 18px 36px rgba(35,8,2,.5);transform:rotate(-3deg)}"
-    + ".book-popup-cover small{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:#FFE3C2;text-shadow:0 1px 10px rgba(43,13,3,.9)}"
-    + ".book-popup-cover h4{font-family:Comfortaa,Manrope,sans-serif;font-size:1.28rem;line-height:1.12;margin:0;color:#FFF3E4;text-shadow:0 2px 14px rgba(43,13,3,.8)}"
-    + ".book-popup-cover span{font-weight:900;color:#FFE3C2;font-size:.85rem;text-shadow:0 1px 10px rgba(43,13,3,.9)}"
-    + ".book-popup-eyebrow{color:#FBBA72;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}"
-    + ".book-popup-sheet h2{font-size:1.75rem;line-height:1.12;margin:8px 0}"
-    + ".book-popup-desc{color:#FFE3C2;line-height:1.5;font-weight:700;margin:0}"
-    + ".book-popup-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}"
-    + ".book-popup-meta span{background:rgba(251,186,114,.14);color:#FBBA72;padding:7px 11px;border-radius:999px;font-size:.85rem;font-weight:900}"
-    + ".book-popup-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}"
-    + ".book-popup-choice{display:block;text-align:left;border-radius:22px;padding:16px;background:rgba(251,186,114,.10);color:#FFF3E4;text-decoration:none;min-height:44px;transition:transform .12s ease-out}"
-    + ".book-popup-choice:active{transform:scale(.97)}"
-    + ".book-popup-choice b{display:block}.book-popup-choice span{color:#F7C895;font-weight:800;font-size:.9rem;line-height:1.4;display:block;margin-top:4px}"
-    + ".book-popup-choice.is-plus{background:linear-gradient(135deg,#FBBA72,#CA5310);color:#3A0E04}"
-    + ".book-popup-choice.is-plus span{color:#5C1808}"
-    + ".book-popup-dismiss{display:block;margin:14px auto 0;background:none;border:0;color:#F7C895;font-weight:900;padding:12px 18px;min-height:44px;cursor:pointer;font:inherit}"
-    + ".book-popup-quiet{display:inline-block;margin:18px auto;background:rgba(251,186,114,.12);color:#FBBA72;border:0;padding:12px 18px;border-radius:999px;font-weight:900;font:inherit;cursor:pointer;min-height:44px}"
-    + ".book-popup-quiet-wrap{text-align:center}"
-    + "@media(max-width:760px){.book-popup-book{grid-template-columns:112px 1fr;gap:16px}.book-popup-sheet{bottom:10px;padding:22px 18px}.book-popup-choices{grid-template-columns:1fr}.book-popup-cover h4{font-size:1rem}}"
-    + "@media(prefers-reduced-motion:reduce){.book-popup-scrim,.book-popup-sheet,.book-popup-choice{transition:none}}";
   var built = false;
   function build() {
     if (built) return; built = true;
-    var style = document.createElement("style");
-    style.id = "book-popup-style"; style.textContent = css;
-    document.head.appendChild(style);
     var c = copy();
     var scrim = document.createElement("div");
     scrim.className = "book-popup-scrim"; scrim.setAttribute("data-book-popup-scrim", "");
@@ -92,10 +61,6 @@
       + '<a class="book-popup-choice is-plus" data-book-popup-plus href="' + BOOK.plusUrl + '" target="_blank" rel="noopener"><b>' + c.plus + '</b><span>' + c.plusSub + "</span></a>"
       + "</div>"
       + '<button type="button" class="book-popup-dismiss" data-book-popup-close>' + c.dismiss + "</button>";
-    /* Site CSS/v11 rewrites body class and forces position:relative on
-       late elements: pin the sheet/scrim inline so they truly overlay. */
-    scrim.style.cssText = "position:fixed!important;inset:0!important;z-index:2147483000!important";
-    sheet.style.cssText = "position:fixed!important;left:50%!important;bottom:18px!important;z-index:2147483001!important";
     document.body.appendChild(scrim);
     document.body.appendChild(sheet);
     scrim.addEventListener("click", close);
@@ -110,12 +75,9 @@
     build();
     var sheet = document.getElementById("bookPopupSheet");
     sheet.hidden = false;
-    var scrim = document.querySelector("[data-book-popup-scrim]");
     requestAnimationFrame(function () {
       document.documentElement.classList.add("book-popup-open");
       document.body.classList.add("book-popup-open");
-      sheet.style.transform = "translate(-50%,0)";
-      if (scrim) { scrim.style.opacity = "1"; scrim.style.pointerEvents = "auto"; }
     });
     var x = sheet.querySelector(".book-popup-close");
     if (x) x.focus({ preventScroll: true });
@@ -124,9 +86,6 @@
     document.documentElement.classList.remove("book-popup-open");
     document.body.classList.remove("book-popup-open");
     var sheet = document.getElementById("bookPopupSheet");
-    var scrim = document.querySelector("[data-book-popup-scrim]");
-    if (sheet) sheet.style.transform = "translate(-50%,130%)";
-    if (scrim) { scrim.style.opacity = "0"; scrim.style.pointerEvents = "none"; }
     if (sheet) setTimeout(function () { sheet.hidden = true; }, 400);
   }
   function dueThisWeek() {

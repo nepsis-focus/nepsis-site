@@ -1,0 +1,21 @@
+/* One article: a readable column and nothing beside it. */
+.article-body,.content-section:has(.tip-copy){max-width:var(--measure)}
+.tip-copy{font-size:1.125rem;line-height:1.7}
+.tip-copy+.tip-copy{margin-top:1.1em}
+.content-section h2{margin:2em 0 .6em;font-size:1.5rem}
+.article-body ol,.article-body ul:not(.sub-benefits){padding-left:1.4em;margin:1em 0;line-height:1.65}
+.article-body ol{list-style:decimal}
+.article-body ul:not(.sub-benefits){list-style:disc}
+.article-body li+li{margin-top:.7em}
+.article-body .sub-benefits li+li{margin-top:0}
+.article-sources{font-size:1rem;color:var(--muted);overflow-wrap:anywhere}
+.tip-source,.tip-related,.tip-plus{margin-top:20px;color:var(--muted)}
+.tip-action{margin-top:28px}
+.tip-related a,.tip-plus a{display:inline-flex;align-items:center;min-height:44px;color:var(--text)}
+.article-newsletter{margin-top:56px;padding-top:32px;border-top:1px solid var(--line-strong)}
+.article-newsletter h2{margin-top:0}
+.sub-lead{color:var(--muted)}
+.sub-benefits{display:grid;gap:8px;margin:18px 0}
+.sub-benefits li{display:grid;grid-template-columns:6.4rem 1fr;gap:8px}
+.sub-benefits b{color:var(--accent)}
+.sub-note{margin-top:12px;font-size:.95rem;color:var(--muted)}

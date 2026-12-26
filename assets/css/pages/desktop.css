@@ -1,188 +1,21 @@
-/* Windows timer page. The previews copy the tray menu in desktop/ui:
-   idle (preview order 25, 5, 15, 45) and a running 25-minute session at 18:42. */
-.timer-shots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 640px;
-  margin: 0 auto 8px;
-}
-.timer-shots figure {
-  margin: 0;
-  min-width: 0;
-  padding: 16px 14px 12px;
-  background: #F7EFE4;
-  border: 1px solid var(--wp-line, var(--ds-border));
-  border-radius: var(--ds-radius-card);
-  box-shadow: var(--wp-shadow, 0 22px 44px -34px rgba(126, 45, 10, .42));
-}
-.timer-shots figcaption {
-  margin-top: 12px;
-  color: var(--wp-muted, var(--ds-muted));
-  font-size: .92rem;
-  font-weight: 700;
-  text-align: center;
-}
-.tray {
-  width: 100%;
-  max-width: 280px;
-  margin: 0 auto;
-  overflow: hidden;
-  color: var(--ds-ink);
-  background: var(--ds-canvas);
-  border: 1px solid #e7d7c3;
-  border-radius: var(--ds-radius-card);
-  box-shadow: var(--ds-shadow-lg);
-  font-family: var(--ds-font-sans);
-  font-size: 14px;
-  line-height: 1.35;
-}
-.tray-head {
-  display: flex;
-  align-items: center;
-  min-height: 42px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #e7d7c3;
-  background: var(--ds-canvas);
-}
-.tray-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--ds-ink);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-.tray-dot {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--ds-bronze);
-  box-shadow: var(--ds-shadow-sm);
-}
-.tray-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  padding: 8px 10px 10px;
-}
-.tray-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  padding: 10px;
-  border: 1px solid #e7d7c3;
-  border-radius: var(--ds-radius-card);
-  background: #fff;
-  box-shadow: var(--ds-shadow-lg);
-}
-.tray-note {
-  margin: 0;
-  overflow-wrap: anywhere;
-  color: var(--ds-muted);
-  font-family: var(--ds-font-sans);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.35;
-}
-.tray-label { margin: 0; font-size: 13px; font-weight: 800; }
-.tray-hint, .tray-today {
-  margin: 0;
-  overflow-wrap: anywhere;
-  color: var(--ds-muted);
-  font-size: 13px;
-  font-weight: 700;
-}
-.tray-durs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  width: 100%;
-}
-.tray-custom, .tray-row {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  min-width: 0;
-  width: 100%;
-}
-.tray-field {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 34px;
-  border: 1px solid #e7d7c3;
-  border-radius: var(--ds-radius-pill);
-  background: #fff;
-}
-.tray-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  max-width: 100%;
-  padding: 7px 8px;
-  overflow: hidden;
-  color: var(--ds-ink);
-  background: #fff;
-  border: 1px solid #e7d7c3;
-  border-radius: var(--ds-radius-pill);
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.tray-durs .tray-pill { width: 100%; padding-inline: 2px; }
-.tray-pill.is-on { background: var(--ds-caramel-100); border-color: transparent; }
-.tray-pill--go {
-  flex: 0 0 auto;
-  background: var(--np-accent, var(--ds-bronze));
-  border-color: transparent;
-  color: var(--np-on-accent, var(--ds-ink));
-  box-shadow: var(--ds-shadow-md);
-}
-.tray-row .tray-pill { flex: 1 1 0; }
-.tray-pill--wide { width: 100%; }
-.tray-foot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.tray-ring { position: relative; width: 128px; height: 128px; max-width: 100%; margin: 2px auto; }
-.tray-ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
-.tray-ring-track, .tray-ring-value { fill: none; stroke-width: 8; }
-.tray-ring-track { stroke: var(--ds-caramel-100); }
-.tray-ring-value {
-  stroke: var(--np-accent, var(--ds-bronze));
-  stroke-linecap: round;
-  /* 18:42 left of a 25:00 session → about a quarter of the ring is done. */
-  stroke-dasharray: 326.726;
-  stroke-dashoffset: 244.391;
-}
-.tray-clock {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  color: var(--ds-ink);
-  font-size: 32px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.timer-note p { margin-top: 8px; }
-.timer-note .btn { margin-top: 16px; max-width: 100%; white-space: normal; text-align: center; }
-.timer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 720px) {
-  .timer-shots { grid-template-columns: minmax(0, 1fr); max-width: 320px; }
-  .timer-grid { grid-template-columns: minmax(0, 1fr); }
-}
-/* The Greek eyebrow is long once it is set in small caps. Keep it on one line on a phone. */
-@media (max-width: 420px) {
-  body.desktop-page .wp-head .wp-eyebrow { letter-spacing: .04em !important; }
-}
+/* Windows timer: what it does, two pictures of it, one download. */
+.timer-shots{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.timer-shots figcaption{margin-top:12px;color:var(--muted)}
+.tray{max-width:360px;padding:18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.tray-brand{font-weight:700}
+.tray-dot{display:none}
+.tray-card{display:grid;gap:12px;margin-top:12px}
+.tray-note,.tray-label,.tray-hint,.tray-today{color:var(--muted);font-size:.95rem}
+.tray-durs,.tray-row,.tray-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tray-pill{padding:6px 8px;text-align:center;line-height:1.25;display:grid;place-items:center;min-height:42px;border:1px solid var(--line-strong);border-radius:12px;font-weight:600}
+.tray-pill.is-on,.tray-pill--go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tray-custom{display:grid;grid-template-columns:1fr auto;gap:8px}
+.tray-custom .tray-pill{padding:0 18px}
+.tray-field{border:1px solid var(--line-strong);border-radius:12px;background:var(--bg)}
+.tray-ring{position:relative;display:grid;place-items:center;width:180px;margin:6px auto}
+.tray-ring svg{width:100%}
+.tray-ring svg circle{fill:none;stroke:var(--surface-2)}
+.tray-ring svg circle+circle{stroke:var(--accent)}
+.tray-clock{position:absolute;font-size:2.4rem;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tray-foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.timer-note .btn{margin-top:20px}

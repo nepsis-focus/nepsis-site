@@ -214,7 +214,7 @@
     }
     panel.innerHTML = "";
     const card = document.createElement("div"); card.className = "custom-session-card";
-    const kicker = document.createElement("span"); kicker.className = "eyebrow"; kicker.textContent = "NEPSIS · " + el("ΤΟ ΔΙΚΟ ΜΟΥ", "MY SESSION");
+    const kicker = document.createElement("span"); kicker.className = "eyebrow"; kicker.textContent = el("Το δικό μου πλάνο", "My plan");
     const heading = document.createElement("h2"); heading.textContent = title;
     const text = document.createElement("p"); text.textContent = copy;
     card.append(kicker, heading, text);

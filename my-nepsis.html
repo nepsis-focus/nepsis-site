@@ -2,22 +2,8 @@
 <html lang="el">
 <head>
 <script data-nepsis-canonical-redirect>(function(){var h=location.hostname,p=location.pathname,t=null;if(h==="www.nepsis.dev"||h==="nepsis-site.pages.dev"||h==="nepsis-site.nepsis-corp.workers.dev"){t=p}else if(h==="nepsis-focus.github.io"&&(p==="/nepsis-site"||p.indexOf("/nepsis-site/")===0)){t=p.slice(12)||"/"}if(t!==null){location.replace("https://nepsis.dev"+t+location.search+location.hash)}})();</script>
-<script>/* nepsisLangBoot */
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),b=(navigator.languages&&navigator.languages[0])||navigator.language||"el",l=["el","en","es","it","fr","de","pt"].indexOf(q)>=0?q:s;if(["el","en","es","it","fr","de","pt"].indexOf(l)<0){var m=String(b).toLowerCase().match(/^(el|en|es|it|fr|de|pt)\b/);l=m?m[1]:"en"};localStorage.setItem("nepsis-lang",l);document.documentElement.lang=l;}catch(e){}try{localStorage.setItem("nepsis-theme","light");}catch(e){}document.documentElement.setAttribute("data-theme","light");document.documentElement.style.colorScheme="light";})();
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-/* Light-only boot — Nepsis is always light/white. */
-(function () {
-  try {
-    localStorage.setItem("nepsis-theme", "light");
-  } catch (e) {}
-  document.documentElement.setAttribute("data-theme", "light");
-  document.documentElement.style.colorScheme = "light";
-})();
-</script>
 <title data-el="Nepsis · Το Nepsis μου" data-en="Nepsis · My Nepsis">Nepsis · Το Nepsis μου</title>
 <meta name="description" content="Ο προσωπικός σου χώρος στο Nepsis: πρόοδος, συνέπεια και επόμενα βήματα.">
 <link rel="canonical" href="https://nepsis.dev/my-nepsis">
@@ -33,112 +19,99 @@
 <meta name="twitter:image" content="https://nepsis.dev/assets/brand/nepsis-og.png?v=3">
 <link rel="icon" href="assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2B0D03">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Nepsis">
 <link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/pages/my-nepsis.css?v=192">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=1">
-<link rel="stylesheet" href="assets/css/theme.css">
-
-<link rel="stylesheet" href="assets/css/window-chrome.css">
-<link rel="stylesheet" href="assets/css/site-dock.css">
-<link rel="stylesheet" href="assets/css/warm-pages.css">
-<link rel="stylesheet" href="assets/css/nav-polish.css" id="nepsisNavPolish">
-<link rel="stylesheet" href="assets/css/polish.css">
-<link rel="stylesheet" href="assets/css/calm-sage.css">
-<link rel="stylesheet" href="assets/css/i18n.css?v=4"><script src="assets/js/i18n.js?v=208"></script>
-<link rel="stylesheet" href="assets/css/v11.css?v=28"><link rel="stylesheet" href="assets/css/design-skills-preview.css">
-<link rel="stylesheet" href="assets/css/islands.css?v=21"><link rel="stylesheet" href="assets/css/pages/progress-diary-premium.css?v=133"><link rel="stylesheet" href="assets/css/simple-v207.css?v=209"></head>
-<link rel="stylesheet" href="assets/css/islands.css?v=21"><link rel="stylesheet" href="assets/css/pages/progress-diary-premium.css?v=133"><link rel="stylesheet" href="assets/css/brandy-night.css?v=197"><link rel="stylesheet" href="assets/css/whole-site-v191.css?v=197"><link rel="stylesheet" href="assets/css/mobile-first.css?v=209"></head>
-<body class="my-nepsis-dashboard wp wp--mine">
-<header><div class="wrap top"><a class="logo" href="./" aria-label="Nepsis"><span class="dot"></span></a><div class="headright"><button class="account-btn" id="accountBtn" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</button><div class="lang"><button class="active" data-lang="el">ΕΛ</button><button data-lang="en">EN</button></div><button class="menu-btn" id="menuBtn" aria-label="Μενού">☰</button></div></div></header>
-<script src="assets/js/nav-polish.js?v=197"></script>
-<nav class="drawer" id="drawer" aria-label="Κύριο μενού">
-  <button type="button" class="close" id="closeBtn" aria-label="Κλείσιμο">✕</button>
-  <a href="./#top" data-el="Αρχική" data-en="Home">Αρχική</a>
-  <a href="practice#challenge" data-el="Η πρόκληση της ημέρας" data-en="Today’s challenge">Η πρόκληση της ημέρας</a>
-  <a href="practice#stageGrid" data-el="Στάδια συγκέντρωσης" data-en="Focus stages">Στάδια συγκέντρωσης</a>
-  <a href="practice#quiz" data-el="Κουίζ" data-en="Quiz">Κουίζ</a>
-  <a href="practice#progress" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</a>
-  <a href="reset" data-el="Μικρή παύση" data-en="Take a pause">Μικρή παύση</a>
-  <a href="my-nepsis" data-el="Το Nepsis μου" data-en="My Nepsis">Το Nepsis μου</a>
-  <a href="diary" data-el="Προσωπικό ημερολόγιο" data-en="Private diary">Προσωπικό ημερολόγιο</a>
-  <a href="library" data-el="Βιβλιοθήκη γνώσης" data-en="Knowledge library">Βιβλιοθήκη γνώσης</a>
-  <a href="about" data-el="Τι είναι το Nepsis" data-en="About Nepsis">Τι είναι το Nepsis</a>
-  <a href="how" data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</a>
-  <a href="faq" data-el="Συχνές ερωτήσεις" data-en="Frequently asked questions">Συχνές ερωτήσεις</a>
-  <a href="privacy" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a>
-</nav><div class="scrim" id="scrim"></div>
-<main class="wrap">
-<div id="dailyCard"></div><script src="assets/js/daily-card.js"></script>
-<section class="intro wp-head"><div class="wp-head__copy"><span class="wp-eyebrow" data-el="Ο προσωπικός σου χώρος" data-en="Your personal space">Ο προσωπικός σου χώρος</span><h1><span data-el="Σήμερα" data-en="Today">Σήμερα</span> <em data-el="κάνε αυτό" data-en="do this">κάνε αυτό</em></h1><p class="wp-sub" data-el="Ένα πράγμα. Μετά το επόμενο." data-en="One thing. Then the next.">Ένα πράγμα. Μετά το επόμενο.</p></div><svg class="wp-head__art" viewBox="0 0 200 180" aria-hidden="true"><path d="M18 150c40-6 54-40 86-44s48 22 80 6" fill="none" stroke="#F4B27A" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/><circle cx="18" cy="150" r="10" fill="#CA5310"/><g class="wp-float"><path d="M150 112V66" stroke="#FBBA72" stroke-width="6" stroke-linecap="round"/><path d="M150 84c-26-2-34-22-32-36 18 0 32 12 32 36zM150 76c4-22 18-32 36-30 0 18-14 30-36 30z" fill="#FBBA72"/></g></svg></section>
-<section class="welcome"><div><span class="eyebrow" id="welcomeEyebrow">Καλώς ήρθες</span><h2 id="welcomeTitle">Δες πού έφτασες. Το επόμενο βήμα είναι μικρό.</h2><p id="welcomeText">Δοκίμασε το Nepsis χωρίς λογαριασμό. Αν συνδεθείς, η πρόοδός σου μπορεί να συγχρονίζεται στον λογαριασμό σου.</p></div><button class="btn primary" id="welcomeAction">Σύνδεση για συγχρονισμό</button></section>
-<p id="progressSyncStatus" class="sync-status" role="status" aria-live="polite"></p>
- <section class="stats dashboard-stats" aria-label="Σύνοψη προόδου">
- <article class="stat stat-days"><div class="stat-head"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.5a2.5 2.5 0 0 1 5 0V16a2.5 2.5 0 0 1-5 0Z"/><path d="M15 20v-2.5a2.5 2.5 0 0 1 5 0V20a2.5 2.5 0 0 1-5 0Z"/><path d="M6.5 6.5h.01M17.5 10.5h.01"/></svg></span><span class="stat-tag" data-el="ΣΤΑΘΕΡΑ ΒΗΜΑΤΑ" data-en="STEADY STEPS">ΣΤΑΘΕΡΑ ΒΗΜΑΤΑ</span></div><span class="label" data-el="Ημέρες με εξάσκηση" data-en="Active days">Ημέρες με εξάσκηση</span><strong id="daysStat">0</strong><small data-el="Κάθε μέρα μετράει" data-en="Every day counts">Κάθε μέρα μετράει</small></article>
- <article class="stat stat-sessions"><div class="stat-head"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="stat-tag" data-el="ΜΙΚΡΕΣ ΝΙΚΕΣ" data-en="SMALL WINS">ΜΙΚΡΕΣ ΝΙΚΕΣ</span></div><span class="label" data-el="Συνεδρίες" data-en="Sessions">Συνεδρίες</span><strong id="sessionsStat">0</strong><small data-el="Ολοκληρωμένα στάδια" data-en="Completed stages">Ολοκληρωμένα στάδια</small></article>
- <article class="stat stat-minutes"><div class="stat-head"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><span class="stat-tag" data-el="ΧΡΟΝΟΣ ΓΙΑ ΣΕΝΑ" data-en="TIME FOR YOU">ΧΡΟΝΟΣ ΓΙΑ ΣΕΝΑ</span></div><span class="label" data-el="Λεπτά συγκέντρωσης" data-en="Focus minutes">Λεπτά συγκέντρωσης</span><strong id="minutesStat">0</strong><small data-el="Ο χρόνος που αφιέρωσες" data-en="Time you invested">Ο χρόνος που αφιέρωσες</small></article>
- <article class="stat stat-streak"><div class="stat-head"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1.5-4C16 8 15 9 14 9c.5-2-.5-4.5-2-6Z"/><path d="M6.5 13.5A6 6 0 1 0 18 19"/></svg></span><span class="stat-tag" data-el="Ο ΔΙΚΟΣ ΣΟΥ ΡΥΘΜΟΣ" data-en="YOUR OWN RHYTHM">Ο ΔΙΚΟΣ ΣΟΥ ΡΥΘΜΟΣ</span></div><span class="label" data-el="Σερί ημερών" data-en="Current streak">Σερί ημερών</span><strong id="streakStat">0</strong><small data-el="Χωρίς πίεση για τελειότητα" data-en="No need to be perfect">Χωρίς πίεση για τελειότητα</small></article>
+<!-- nepsis:head -->
+<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l})();</script>
+<meta name="theme-color" content="#2B0D03">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/nepsis.css?v=210">
+<link rel="stylesheet" href="assets/css/pages/me.css?v=210">
+<script src="assets/js/i18n.js?v=210" defer></script>
+<!-- /nepsis:head -->
+</head>
+<body class="page-my-nepsis">
+<!-- nepsis:header -->
+<a class="skip" href="#main" data-el="Πήγαινε στο περιεχόμενο" data-en="Skip to content">Πήγαινε στο περιεχόμενο</a>
+<header class="site-head"><div class="wrap site-head__in">
+<a class="brand" href="./" aria-label="Nepsis, αρχική" data-aria-el="Nepsis, αρχική" data-aria-en="Nepsis, home"><svg class="brand__mark" viewBox="10 16 236 224" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="30"><circle cx="128" cy="92" r="61"/><circle cx="86" cy="164" r="61"/><circle cx="170" cy="164" r="61"/></g></svg><span>Nepsis</span></a>
+<nav class="site-nav" aria-label="Κύρια πλοήγηση" data-aria-el="Κύρια πλοήγηση" data-aria-en="Main navigation"><a href="practice" data-el="Εστίαση" data-en="Focus">Εστίαση</a><a href="library" data-el="Μάθηση" data-en="Learn">Μάθηση</a><a href="my-nepsis" aria-current="true" data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</a><a href="community" data-el="Κοινότητα" data-en="Community">Κοινότητα</a><a href="premium">Nepsis+</a></nav>
+<div class="site-head__end"><div class="lang"></div><button type="button" class="account" id="accountBtn" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</button><button type="button" class="menu-toggle np-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="Άνοιγμα μενού" data-aria-el="Άνοιγμα μενού" data-aria-en="Open menu"><span></span><span></span></button></div>
+</div></header>
+<div class="menu-scrim" id="menuScrim"></div>
+<nav class="menu np-side" id="siteMenu" aria-label="Μενού" data-aria-el="Μενού" data-aria-en="Menu" aria-hidden="true" inert>
+<div class="menu__top"><strong data-el="Μενού" data-en="Menu">Μενού</strong><button type="button" class="icon-btn" data-menu-close aria-label="Κλείσιμο μενού" data-aria-el="Κλείσιμο μενού" data-aria-en="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="menu__search" role="search"><input type="search" id="menuSearch" autocomplete="off" placeholder="Ψάξε, π.χ. παύση" data-placeholder-el="Ψάξε, π.χ. παύση" data-placeholder-en="Search, e.g. break" aria-label="Αναζήτηση στο μενού" data-aria-el="Αναζήτηση στο μενού" data-aria-en="Search the menu"><p class="menu__empty" id="menuEmpty" role="status" hidden data-el="Δεν βρέθηκε κάτι." data-en="Nothing found.">Δεν βρέθηκε κάτι.</p></div>
+<section class="menu__group"><h2 data-el="Εστίαση" data-en="Focus">Εστίαση</h2><a href="practice" data-key="stages"><span data-el="Χρονόμετρο" data-en="Timer">Χρονόμετρο</span></a><a href="focus-zone" data-key="zone"><span data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</span></a><a href="reset" data-key="reset"><span data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</span></a><a href="break" data-key="break"><span data-el="Παιχνίδια διαλείμματος" data-en="Break games">Παιχνίδια διαλείμματος</span></a><a href="desktop" data-key="desktop"><span data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</span></a></section>
+<section class="menu__group"><h2 data-el="Μάθηση" data-en="Learn">Μάθηση</h2><a href="library" data-key="library"><span data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span></a><a href="tips/" data-key="tips"><span data-el="Σημειώσεις" data-en="Notes">Σημειώσεις</span></a><a href="practice#quiz" data-key="quiz"><span data-el="Κουίζ" data-en="Quiz">Κουίζ</span></a><a href="exams" data-key="exams"><span data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</span></a></section>
+<section class="menu__group"><h2 data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</h2><a href="my-nepsis" data-key="today" aria-current="page"><span data-el="Σήμερα και πρόοδος" data-en="Today and progress">Σήμερα και πρόοδος</span></a><a href="diary" data-key="diary"><span data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</span></a><a href="card" data-key="card"><span data-el="Κάρτα προόδου" data-en="Progress card">Κάρτα προόδου</span></a></section>
+<section class="menu__group"><h2 data-el="Μαζί" data-en="Together">Μαζί</h2><a href="community" data-key="community"><span data-el="Κοινότητα στο Discord" data-en="Discord community">Κοινότητα στο Discord</span></a><a href="coach" data-key="coach"><span data-el="Nepsis Bot στο Telegram" data-en="Nepsis Bot on Telegram">Nepsis Bot στο Telegram</span></a></section>
+<section class="menu__group"><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section>
+<button type="button" class="menu__sounds" data-open-sounds><span data-el="Ήχοι συγκέντρωσης" data-en="Focus sounds">Ήχοι συγκέντρωσης</span></button>
+</nav>
+<!-- /nepsis:header -->
+<main id="main" class="wrap me">
+<section id="today" class="today">
+ <h1 data-el="Σήμερα κάνε αυτό" data-en="Today, do this">Σήμερα κάνε αυτό</h1>
+ <p class="today__step" id="todayStep" aria-live="polite"></p>
+ <div class="today__times" role="group" aria-label="Πόση ώρα θες;" data-aria-el="Πόση ώρα θες;" data-aria-en="How much time do you want?"><a class="time-pill" href="practice?growthStart=5#stage-5">5′</a><a class="time-pill" href="practice?growthStart=10#stage-10">10′</a><a class="time-pill" href="practice?growthStart=25#stage-25">25′</a><a class="time-pill" href="practice?growthStart=45#stage-45">45′</a><a class="time-pill" href="practice?growthStart=60#stage-60">60′</a></div>
+ <div class="today__quiet"><button type="button" class="btn-quiet" id="todayChange" data-el="Άλλαξε βήμα" data-en="Change step">Άλλαξε βήμα</button><button type="button" class="btn-quiet" id="todayDone" data-el="Έγινε" data-en="Done">Έγινε</button></div>
 </section>
- <p class="wp-first" role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FFE6CF"/><circle cx="24" cy="24" r="9" fill="#CA5310"/></svg><span data-el="Η πρώτη σου συνεδρία θα φανεί εδώ. Ξεκίνα από ένα στάδιο 5 λεπτών, όποτε θέλεις." data-en="Your first session will show up here. Start with a 5-minute stage, whenever you like.">Η πρώτη σου συνεδρία θα φανεί εδώ. Ξεκίνα από ένα στάδιο 5 λεπτών, όποτε θέλεις.</span></p>
-<div class="grid"><section class="panel"><h2 class="section-title" data-el="Το ημερολόγιο της προσπάθειας" data-en="Your activity calendar">Το ημερολόγιο της προσπάθειας</h2><div class="calendar-head"><strong id="monthLabel"></strong><span class="muted" data-el="Οι τελευταίες 35 ημέρες" data-en="Last 35 days">Οι τελευταίες 35 ημέρες</span></div><div class="calendar" id="calendar"></div><div class="legend"><span><i></i> <span data-el="Ολοκληρώθηκε στάδιο" data-en="Stage completed">Ολοκληρώθηκε στάδιο</span></span><span><i class="legend-today"></i> <span data-el="Σήμερα" data-en="Today">Σήμερα</span></span></div></section><section class="panel next"><span class="eyebrow" data-el="Το επόμενο βήμα" data-en="Your next step">Το επόμενο βήμα</span><h2 class="section-title" data-el="Συνέχισε με τον δικό σου ρυθμό." data-en="Continue at your own pace.">Συνέχισε με τον δικό σου ρυθμό.</h2><p data-el="Δεν χρειάζεται να τα κάνεις όλα σήμερα. Μια μικρή συνεδρία αρκεί για να συνεχίσεις την πορεία σου." data-en="You do not have to do everything today. One small session is enough to keep moving.">Δεν χρειάζεται να τα κάνεις όλα σήμερα. Μια μικρή συνεδρία αρκεί για να συνεχίσεις την πορεία σου.</p><a class="btn secondary" href="practice#stageGrid" data-el="Πήγαινε στην εξάσκηση →" data-en="Go to practice →">Πήγαινε στην εξάσκηση →</a></section></div>
-
-<section class="panel" id="diarySection" aria-label="Ημερολόγιο"><span class="eyebrow" data-el="Εγώ" data-en="Me">Εγώ</span><h2 class="section-title" data-el="Το ημερολόγιό μου" data-en="My diary">Το ημερολόγιό μου</h2><p data-el="Οι μέρες σου, μέσα στον χώρο σου. Άνοιξέ το όποτε θέλεις να γράψεις ή να δεις πίσω." data-en="Your days, inside your space. Open it whenever you want to write or look back.">Οι μέρες σου, μέσα στον χώρο σου. Άνοιξέ το όποτε θέλεις να γράψεις ή να δεις πίσω.</p><a class="btn secondary" href="diary" data-el="Άνοιξε ημερολόγιο →" data-en="Open diary →">Άνοιξε ημερολόγιο →</a></section>
-<section class="tools-grid" aria-label="Προσωπικά εργαλεία">
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Ο δικός σου χώρος" data-en="Your own space">Ο δικός σου χώρος</div>
-  <h2 data-el="Το προφίλ μου" data-en="My profile">Το προφίλ μου</h2>
-  <p class="tool-intro" data-el="Διάλεξε πώς θέλεις να εμφανίζεσαι στον προσωπικό σου χώρο. Τα στοιχεία αυτά είναι ιδιωτικά." data-en="Choose how you appear in your personal space. These details are private.">Διάλεξε πώς θέλεις να εμφανίζεσαι στον προσωπικό σου χώρο. Τα στοιχεία αυτά είναι ιδιωτικά.</p>
-  <div class="profile-top"><div class="avatar" id="profileAvatar">N</div><div><strong id="profileDisplay">Μέλος Nepsis</strong><br><span class="level-pill" id="profileLevel">Επίπεδο 1</span></div></div>
-  <label class="field-label" for="profileName" data-el="Όνομα χρήστη" data-en="Display name">Όνομα χρήστη</label>
-  <input class="tool-input" id="profileName" maxlength="32" data-placeholder-el="Πώς να σε φωνάζουμε;" data-placeholder-en="What should we call you?" placeholder="Πώς να σε φωνάζουμε;">
-  <label class="field-label" for="profileBio" data-el="Μικρή περιγραφή" data-en="Short bio">Μικρή περιγραφή</label>
-  <textarea class="tool-textarea" id="profileBio" maxlength="180" data-placeholder-el="Τι θέλεις να πετύχεις;" data-placeholder-en="What would you like to achieve?" placeholder="Τι θέλεις να πετύχεις;"></textarea>
-  <button class="tool-button" id="saveProfile" data-el="Αποθήκευση προφίλ" data-en="Save profile">Αποθήκευση προφίλ</button><p class="tool-message" id="profileMessage" aria-live="polite"></p>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Ένα μικρό βήμα για σήμερα" data-en="One small step for today">Ένα μικρό βήμα για σήμερα</div>
-  <h2 data-el="Η αποστολή της ημέρας" data-en="Today's mission">Η αποστολή της ημέρας</h2>
+<nav class="jump" aria-label="Ο χώρος μου" data-aria-el="Ο χώρος μου" data-aria-en="My space"><a href="#progress" data-el="Πρόοδος" data-en="Progress">Πρόοδος</a><a href="#goals" data-el="Στόχοι" data-en="Goals">Στόχοι</a><a href="#profile" data-el="Προφίλ" data-en="Profile">Προφίλ</a></nav>
+<div class="me-day"><section class="me-block" aria-labelledby="missionTitle">
+  <h2 id="missionTitle" data-el="Η αποστολή της ημέρας" data-en="Today's mission">Η αποστολή της ημέρας</h2>
   <p class="tool-intro" data-el="Διάλεξε μία ρεαλιστική ενέργεια που θέλεις να ολοκληρώσεις σήμερα. Μπορείς να την αλλάξεις όποτε χρειαστεί." data-en="Choose one realistic action you want to complete today. You can change it whenever you need.">Διάλεξε μία ρεαλιστική ενέργεια που θέλεις να ολοκληρώσεις σήμερα. Μπορείς να την αλλάξεις όποτε χρειαστεί.</p>
   <form id="missionForm">
    <label class="field-label" for="missionInput" data-el="Η σημερινή μου αποστολή" data-en="My mission for today">Η σημερινή μου αποστολή</label>
-   <input class="tool-input" id="missionInput" maxlength="140" data-placeholder-el="π.χ. 10 λεπτά χωρίς ειδοποιήσεις" data-placeholder-en="e.g. 10 minutes without notifications" placeholder="π.χ. 10 λεπτά χωρίς ειδοποιήσεις" required>
-   <button class="tool-button" type="submit" data-el="Αποθήκευση αποστολής" data-en="Save mission">Αποθήκευση αποστολής</button>
+   <input class="input" id="missionInput" maxlength="140" data-placeholder-el="π.χ. 10 λεπτά χωρίς ειδοποιήσεις" data-placeholder-en="e.g. 10 minutes without notifications" placeholder="π.χ. 10 λεπτά χωρίς ειδοποιήσεις" required>
+   <button class="btn btn-primary" type="submit" data-el="Αποθήκευση αποστολής" data-en="Save mission">Αποθήκευση αποστολής</button>
   </form>
-  <button class="mini-button" id="missionDone" type="button" disabled aria-describedby="missionHint" data-el="✓ Ολοκλήρωσα τη σημερινή αποστολή" data-en="✓ Complete today's mission">✓ Ολοκλήρωσα τη σημερινή αποστολή</button>
+  <button class="mini-button" id="missionDone" type="button" disabled aria-describedby="missionHint" data-el="Ολοκλήρωσα τη σημερινή αποστολή" data-en="✓ Complete today's mission">Ολοκλήρωσα τη σημερινή αποστολή</button>
   <p class="mission-hint" id="missionHint"></p>
   <p class="tool-message" id="missionMessage" aria-live="polite"></p>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Σταθερά βήματα, με ευελιξία" data-en="Steady steps, with flexibility">Σταθερά βήματα, με ευελιξία</div>
-  <h2 data-el="Η καθημερινή μου ρουτίνα" data-en="My daily routine">Η καθημερινή μου ρουτίνα</h2>
-  <p class="tool-intro" data-el="Πρόσθεσε μικρές συνήθειες και διάλεξε πότε σε βολεύει να τις κάνεις. Τσέκαρέ τες όταν ολοκληρώνονται." data-en="Add small habits and choose when they fit your day. Check them off as you complete them.">Πρόσθεσε μικρές συνήθειες και διάλεξε πότε σε βολεύει να τις κάνεις. Τσέκαρέ τες όταν ολοκληρώνονται.</p>
-  <form id="routineForm">
-   <label class="field-label" for="routineInput" data-el="Μικρή συνήθεια" data-en="Small habit">Μικρή συνήθεια</label>
-   <input class="tool-input" id="routineInput" maxlength="90" data-placeholder-el="π.χ. 5 λεπτά διάβασμα" data-placeholder-en="e.g. Read for 5 minutes" placeholder="π.χ. 5 λεπτά διάβασμα" required>
-   <label class="field-label" for="routinePeriod" data-el="Πότε σε βολεύει;" data-en="When does it fit?">Πότε σε βολεύει;</label>
-   <select class="tool-input" id="routinePeriod">
-    <option value="morning" data-el="Πρωί" data-en="Morning">Πρωί</option>
-    <option value="afternoon" data-el="Απόγευμα" data-en="Afternoon">Απόγευμα</option>
-    <option value="evening" data-el="Βράδυ" data-en="Evening">Βράδυ</option>
-    <option value="anytime" data-el="Οποιαδήποτε στιγμή" data-en="Anytime">Οποιαδήποτε στιγμή</option>
-   </select>
-   <button class="tool-button" type="submit" data-el="Προσθήκη συνήθειας +" data-en="Add a habit +">Προσθήκη συνήθειας +</button>
-  </form>
-  <p class="routine-note" id="routineSummary" aria-live="polite"></p>
-  <div id="routineList" class="goal-list" aria-live="polite"></div>
-  <p class="routine-note" data-el="Είναι μια ευέλικτη λίστα, όχι υποχρέωση. Δεν στέλνει ειδοποιήσεις." data-en="This is a flexible checklist, not an obligation. It does not send notifications.">Είναι μια ευέλικτη λίστα, όχι υποχρέωση. Δεν στέλνει ειδοποιήσεις.</p>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Προκλήσεις στα μέτρα σου" data-en="Challenges at your level">Προκλήσεις στα μέτρα σου</div>
-  <h2 data-el="Μικροί στόχοι, κάθε περίοδο" data-en="Small goals, every period">Μικροί στόχοι, κάθε περίοδο</h2>
+ </section><div id="dailyCard" class="me-block"></div></div>
+
+<section id="progress" class="me-section">
+ <h2 class="me-title" data-el="Η πρόοδός μου" data-en="My progress">Η πρόοδός μου</h2>
+ <div class="stats" role="group" aria-label="Σύνοψη προόδου" data-aria-el="Σύνοψη προόδου" data-aria-en="Progress summary"><div><strong id="streakStat">0</strong><span data-el="Μέρες σερί" data-en="Days in a row">Μέρες σερί</span></div><div><strong id="daysStat">0</strong><span data-el="Ημέρες" data-en="Days">Ημέρες</span></div><div><strong id="sessionsStat">0</strong><span data-el="Συνεδρίες" data-en="Sessions">Συνεδρίες</span></div><div><strong id="minutesStat">0</strong><span data-el="Λεπτά" data-en="Minutes">Λεπτά</span></div></div>
+ <p class="me-first" id="firstHint" data-el="Η πρώτη σου συνεδρία θα φανεί εδώ. Ξεκίνα με 5 λεπτά, όποτε θέλεις." data-en="Your first session will show here. Start with 5 minutes, whenever you like.">Η πρώτη σου συνεδρία θα φανεί εδώ. Ξεκίνα με 5 λεπτά, όποτε θέλεις.</p>
+ <p id="progressSyncStatus" class="sync-status" role="status" aria-live="polite"></p>
+ <div class="me-grid">
+ <section class="me-block week"><h3 data-el="Η εβδομάδα μου" data-en="My week">Η εβδομάδα μου</h3><p class="tool-intro" id="weekRange">Η εικόνα της τρέχουσας εβδομάδας σου.</p>
+   <div class="week-dashboard-grid">
+    <div class="week-dashboard-summary">
+     <div class="week-goal-box"><div class="week-goal-head"><span id="weekGoalLabel" data-el="Στόχος εβδομάδας · 3 ημέρες" data-en="Weekly intention · 3 days">Στόχος εβδομάδας · 3 ημέρες</span><strong id="weekGoalValue">0 / 3</strong></div><div class="week-goal-track" id="weekGoalTrack" role="progressbar" aria-labelledby="weekGoalLabel" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="weekGoalBar"></span></div></div>
+     <div class="week-metrics"><div class="week-metric"><strong id="weekMinutes">0</strong><span data-el="Λεπτά" data-en="Minutes">Λεπτά</span></div><div class="week-metric"><strong id="weekDays">0</strong><span data-el="Ημέρες" data-en="Days">Ημέρες</span></div><div class="week-metric"><strong id="weekSessions">0</strong><span data-el="Συνεδρίες" data-en="Sessions">Συνεδρίες</span></div></div>
+    </div>
+    <div class="week-dashboard-chart"><div class="week-bars" id="weekBars" aria-label="Λεπτά ανά ημέρα"></div><p class="week-compare" id="weekCompare"></p></div>
+   </div></section>
+ <section class="me-block"><h3 data-el="Οι τελευταίες 35 ημέρες" data-en="The last 35 days">Οι τελευταίες 35 ημέρες</h3><p class="tool-intro" id="monthLabel"></p><div class="calendar" id="calendar"></div><div class="legend"><span><i></i> <span data-el="Ολοκληρώθηκε στάδιο" data-en="Stage completed">Ολοκληρώθηκε στάδιο</span></span><span><i class="legend-today"></i> <span data-el="Σήμερα" data-en="Today">Σήμερα</span></span></div></section>
+ <section class="me-block" id="monthsChart"></section>
+ <section class="me-block"><h3 data-el="Ο μήνας μου" data-en="My month">Ο μήνας μου</h3>
+  <p class="tool-intro" id="monthRange">Η πρόοδός σου μέχρι σήμερα.</p>
+  <div class="week-metrics">
+   <div class="week-metric"><strong id="monthMinutes">0</strong><span data-el="Λεπτά" data-en="Minutes">Λεπτά</span></div>
+   <div class="week-metric"><strong id="monthDays">0</strong><span data-el="Ημέρες" data-en="Days">Ημέρες</span></div>
+   <div class="week-metric"><strong id="monthSessions">0</strong><span data-el="Συνεδρίες" data-en="Sessions">Συνεδρίες</span></div>
+  </div>
+  <p class="week-compare" id="monthCompare"></p></section>
+ <section class="me-block"><h3 data-el="Τα παράσημά μου" data-en="My badges">Τα παράσημά μου</h3>
+  <p class="tool-intro" data-el="Μικρές αναγνωρίσεις για την προσπάθεια, τη συνέπεια και την επιστροφή σου — όχι μόνο για τα λεπτά." data-en="Small recognitions for effort, consistency and coming back — not only for minutes.">Μικρές αναγνωρίσεις για την προσπάθεια, τη συνέπεια και την επιστροφή σου — όχι μόνο για τα λεπτά.</p>
+  <div class="badge-grid" id="badgeGrid" aria-live="polite"></div></section>
+ </div>
+ <details class="fold" id="history"><summary data-el="Το ιστορικό μου" data-en="My history">Το ιστορικό μου</summary><div class="fold__body"><p class="tool-intro" data-el="Οι πρόσφατες ημέρες εξάσκησης και ο χρόνος που αφιέρωσες." data-en="Your recent practice days and the time you invested.">Οι πρόσφατες ημέρες εξάσκησης και ο χρόνος που αφιέρωσες.</p>
+  <div class="history-list" id="historyList"></div></div></details>
+</section>
+
+<section id="goals" class="me-section">
+ <h2 class="me-title" data-el="Στόχοι και ρουτίνα" data-en="Goals and routine">Στόχοι και ρουτίνα</h2>
+ <div class="me-grid">
+ <section class="me-block"><h3 data-el="Μικροί στόχοι, κάθε περίοδο" data-en="Small goals, every period">Μικροί στόχοι, κάθε περίοδο</h3>
   <p class="tool-intro" id="challengeLevel">Οι στόχοι προσαρμόζονται στο επίπεδό σου.</p>
   <div class="challenge-item">
    <div class="challenge-head"><strong data-el="Σήμερα" data-en="Today">Σήμερα</strong><span class="challenge-value" id="challengeDailyValue">0 / 5 λεπτά</span></div>
@@ -155,133 +128,110 @@
    <p class="challenge-desc" id="challengeMonthlyDesc">Ολοκλήρωσε στάδια συγκέντρωσης μέσα στον μήνα.</p>
    <div class="challenge-track"><span id="challengeMonthlyBar"></span></div><small class="challenge-status" id="challengeMonthlyStatus"></small>
   </div>
-  <p class="routine-note" data-el="Οι προκλήσεις βασίζονται στις συνεδρίες σου και ενημερώνονται αυτόματα. Δεν χρειάζεται να δηλώσεις ολοκλήρωση." data-en="Challenges use your recorded sessions and update automatically. You do not need to mark them complete.">Οι προκλήσεις βασίζονται στις συνεδρίες σου και ενημερώνονται αυτόματα. Δεν χρειάζεται να δηλώσεις ολοκλήρωση.</p>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="ΙΔΙΩΤΙΚΟΤΗΤΑ ΠΡΩΤΑ" data-en="PRIVACY FIRST">ΙΔΙΩΤΙΚΟΤΗΤΑ ΠΡΩΤΑ</div>
-  <h2 data-el="Το κρυπτογραφημένο ημερολόγιό μου" data-en="My encrypted diary">Το κρυπτογραφημένο ημερολόγιό μου</h2>
-  <p class="tool-intro" data-el="Ο προσωπικός σου χώρος γραφής, ξεχωριστός από τον λογαριασμό και τις λειτουργίες AI. Οι καταχωρίσεις κρυπτογραφούνται στη συσκευή σου και δεν συγχρονίζονται με λογαριασμό." data-en="Your personal writing space, separate from your account and AI features. Entries are encrypted on your device and are not synced to an account.">Ο προσωπικός σου χώρος γραφής, ξεχωριστός από τον λογαριασμό και τις λειτουργίες AI. Οι καταχωρίσεις κρυπτογραφούνται στη συσκευή σου και δεν συγχρονίζονται στο Supabase.</p>
-  <a class="tool-button" href="diary" data-el="Άνοιξε το ημερολόγιο →" data-en="Open diary →" style="display:inline-flex;text-decoration:none;margin-top:10px">Άνοιξε το ημερολόγιο →</a>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="ΠΑΛΑΙΟΤΕΡΕΣ ΚΑΤΑΧΩΡΙΣΕΙΣ" data-en="OLDER ENTRIES">ΠΑΛΑΙΟΤΕΡΕΣ ΚΑΤΑΧΩΡΙΣΕΙΣ</div>
-  <h2 data-el="Παλαιότερες σημειώσεις λογαριασμού" data-en="Older account notes">Παλαιότερες σημειώσεις λογαριασμού</h2>
+  <p class="routine-note" data-el="Οι προκλήσεις βασίζονται στις συνεδρίες σου και ενημερώνονται αυτόματα. Δεν χρειάζεται να δηλώσεις ολοκλήρωση." data-en="Challenges use your recorded sessions and update automatically. You do not need to mark them complete.">Οι προκλήσεις βασίζονται στις συνεδρίες σου και ενημερώνονται αυτόματα. Δεν χρειάζεται να δηλώσεις ολοκλήρωση.</p></section>
+ <div class="me-stack"><section class="me-block"><h3 data-el="Οι προσωπικοί μου στόχοι" data-en="My personal goals">Οι προσωπικοί μου στόχοι</h3>
+  <p class="tool-intro" data-el="Γράψε έναν στόχο που έχει σημασία για σένα. Μπορείς να τον αλλάξεις ή να τον ολοκληρώσεις όποτε θέλεις." data-en="Write a goal that matters to you. Change it or complete it whenever you like.">Γράψε έναν στόχο που έχει σημασία για σένα. Μπορείς να τον αλλάξεις ή να τον ολοκληρώσεις όποτε θέλεις.</p>
+  <form id="goalForm"><label class="field-label" for="goalInput" data-el="Ο στόχος μου" data-en="My goal">Ο στόχος μου</label><input class="input" id="goalInput" maxlength="100" data-placeholder-el="π.χ. Να εξασκούμαι 4 ημέρες την εβδομάδα" data-placeholder-en="e.g. Practise four days a week" placeholder="π.χ. Να εξασκούμαι 4 ημέρες την εβδομάδα" required><button class="btn btn-primary" type="submit" data-el="Προσθήκη στόχου +" data-en="Add a goal +">Προσθήκη στόχου +</button></form>
+  <div class="goal-list" id="goalList" aria-live="polite"></div><p class="tool-message" id="goalMessage" aria-live="polite"></p></section>
+ <section class="me-block"><h3 data-el="Η καθημερινή μου ρουτίνα" data-en="My daily routine">Η καθημερινή μου ρουτίνα</h3>
+  <p class="tool-intro" data-el="Πρόσθεσε μικρές συνήθειες και διάλεξε πότε σε βολεύει να τις κάνεις. Τσέκαρέ τες όταν ολοκληρώνονται." data-en="Add small habits and choose when they fit your day. Check them off as you complete them.">Πρόσθεσε μικρές συνήθειες και διάλεξε πότε σε βολεύει να τις κάνεις. Τσέκαρέ τες όταν ολοκληρώνονται.</p>
+  <form id="routineForm">
+   <label class="field-label" for="routineInput" data-el="Μικρή συνήθεια" data-en="Small habit">Μικρή συνήθεια</label>
+   <input class="input" id="routineInput" maxlength="90" data-placeholder-el="π.χ. 5 λεπτά διάβασμα" data-placeholder-en="e.g. Read for 5 minutes" placeholder="π.χ. 5 λεπτά διάβασμα" required>
+   <label class="field-label" for="routinePeriod" data-el="Πότε σε βολεύει;" data-en="When does it fit?">Πότε σε βολεύει;</label>
+   <select class="input" id="routinePeriod">
+    <option value="morning" data-el="Πρωί" data-en="Morning">Πρωί</option>
+    <option value="afternoon" data-el="Απόγευμα" data-en="Afternoon">Απόγευμα</option>
+    <option value="evening" data-el="Βράδυ" data-en="Evening">Βράδυ</option>
+    <option value="anytime" data-el="Οποιαδήποτε στιγμή" data-en="Anytime">Οποιαδήποτε στιγμή</option>
+   </select>
+   <button class="btn btn-primary" type="submit" data-el="Προσθήκη συνήθειας +" data-en="Add a habit +">Προσθήκη συνήθειας +</button>
+  </form>
+  <p class="routine-note" id="routineSummary" aria-live="polite"></p>
+  <div id="routineList" class="goal-list" aria-live="polite"></div>
+  <p class="routine-note" data-el="Είναι μια ευέλικτη λίστα, όχι υποχρέωση. Δεν στέλνει ειδοποιήσεις." data-en="This is a flexible checklist, not an obligation. It does not send notifications.">Είναι μια ευέλικτη λίστα, όχι υποχρέωση. Δεν στέλνει ειδοποιήσεις.</p></section></div>
+ </div>
+</section>
+
+<section id="profile" class="me-section">
+ <h2 class="me-title" data-el="Προφίλ και λογαριασμός" data-en="Profile and account">Προφίλ και λογαριασμός</h2>
+ <div class="me-grid">
+ <section class="me-block account-line"><span id="welcomeEyebrow" hidden></span><h3 id="welcomeTitle">Δες πού έφτασες.</h3><p class="tool-intro" id="welcomeText"></p><button class="btn btn-primary" id="welcomeAction" type="button">Σύνδεση για συγχρονισμό</button><p class="tool-intro" id="spaceSyncNote"></p></section>
+ <section class="me-block"><h3 data-el="Το προφίλ μου" data-en="My profile">Το προφίλ μου</h3>
+  <p class="tool-intro" data-el="Διάλεξε πώς θέλεις να εμφανίζεσαι στον προσωπικό σου χώρο. Τα στοιχεία αυτά είναι ιδιωτικά." data-en="Choose how you appear in your personal space. These details are private.">Διάλεξε πώς θέλεις να εμφανίζεσαι στον προσωπικό σου χώρο. Τα στοιχεία αυτά είναι ιδιωτικά.</p>
+  <div class="profile-top"><div class="avatar" id="profileAvatar">N</div><div><strong id="profileDisplay">Μέλος Nepsis</strong><br><span class="profile-tag" id="profileTag" hidden></span><span class="level-pill" id="profileLevel">Επίπεδο 1</span></div></div>
+  <label class="field-label" for="profileName" data-el="Όνομα χρήστη" data-en="Display name">Όνομα χρήστη</label>
+  <input class="input" id="profileName" maxlength="32" data-placeholder-el="Πώς να σε φωνάζουμε;" data-placeholder-en="What should we call you?" placeholder="Πώς να σε φωνάζουμε;">
+  <label class="field-label" for="profileBio" data-el="Μικρή περιγραφή" data-en="Short bio">Μικρή περιγραφή</label>
+  <textarea class="input" id="profileBio" maxlength="180" data-placeholder-el="Τι θέλεις να πετύχεις;" data-placeholder-en="What would you like to achieve?" placeholder="Τι θέλεις να πετύχεις;"></textarea>
+  <button class="btn btn-primary" id="saveProfile" data-el="Αποθήκευση προφίλ" data-en="Save profile">Αποθήκευση προφίλ</button><p class="tool-message" id="profileMessage" aria-live="polite"></p></section>
+ </div>
+ <ul class="links me-links">
+  <li><a href="diary"><strong data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</strong><span data-el="Ιδιωτικό, κλειδωμένο στη συσκευή σου." data-en="Private, locked on your device.">Ιδιωτικό, κλειδωμένο στη συσκευή σου.</span></a></li>
+  <li><a href="exams"><strong data-el="Πλάνο εξετάσεων" data-en="Exam plan">Πλάνο εξετάσεων</strong><span data-el="Μαθήματα και πρόγραμμα διαβάσματος." data-en="Subjects and a study schedule.">Μαθήματα και πρόγραμμα διαβάσματος.</span></a></li>
+  <li><a href="card"><strong data-el="Κάρτα προόδου" data-en="Progress card">Κάρτα προόδου</strong><span data-el="Μια εικόνα για να τη μοιραστείς." data-en="An image you can share.">Μια εικόνα για να τη μοιραστείς.</span></a></li>
+  <li><a href="community"><strong data-el="Φίλοι και ομάδες" data-en="Friends and groups">Φίλοι και ομάδες</strong><span data-el="Η κοινότητα στο Discord." data-en="The community on Discord.">Η κοινότητα στο Discord.</span></a></li>
+ </ul>
+ <details class="fold" id="oldDiary"><summary data-el="Παλαιότερες σημειώσεις λογαριασμού" data-en="Older account notes">Παλαιότερες σημειώσεις λογαριασμού</summary><div class="fold__body">
   <p class="tool-intro" data-el="Οι καταχωρίσεις κρυπτογραφούνται στη συσκευή σου πριν αποθηκευτούν. Η φράση κρυπτογράφησης δεν αποθηκεύεται· αν τη χάσεις, δεν ανακτώνται οι καταχωρίσεις." data-en="Entries are encrypted on your device before they are saved to your account. Your encryption passphrase is never stored; if you lose it, the entries cannot be recovered.">Οι καταχωρίσεις κρυπτογραφούνται στη συσκευή σου πριν αποθηκευτούν. Η φράση κρυπτογράφησης δεν αποθηκεύεται· αν τη χάσεις, δεν ανακτώνται οι καταχωρίσεις.</p>
   <form id="diaryForm" class="diary-editor">
    <label class="field-label" for="diaryDate" data-el="Ημερομηνία" data-en="Date">Ημερομηνία</label>
-   <input class="tool-input" id="diaryDate" type="date" required>
+   <input class="input" id="diaryDate" type="date" required>
    <label class="field-label" for="diaryTitle" data-el="Τίτλος" data-en="Title">Τίτλος</label>
-   <input class="tool-input" id="diaryTitle" maxlength="120" data-placeholder-el="Μια σκέψη, μια στιγμή…" data-placeholder-en="A thought, a moment…" placeholder="Μια σκέψη, μια στιγμή…">
+   <input class="input" id="diaryTitle" maxlength="120" data-placeholder-el="Μια σκέψη, μια στιγμή…" data-placeholder-en="A thought, a moment…" placeholder="Μια σκέψη, μια στιγμή…">
    <label class="field-label" for="diaryContent" data-el="Οι σκέψεις μου" data-en="My thoughts">Οι σκέψεις μου</label>
-   <textarea class="tool-textarea" id="diaryContent" maxlength="20000" rows="5" data-placeholder-el="Γράψε ελεύθερα. Δεν χρειάζεται να είναι τέλειο." data-placeholder-en="Write freely. It doesn't need to be perfect." placeholder="Γράψε ελεύθερα. Δεν χρειάζεται να είναι τέλειο."></textarea>
-   <div class="diary-actions"><button class="tool-button" type="submit" data-el="Αποθήκευση καταχώρισης" data-en="Save entry">Αποθήκευση καταχώρισης</button><button class="mini-button" id="diaryNew" type="button" data-el="Νέα καταχώριση" data-en="New entry">Νέα καταχώριση</button></div>
+   <textarea class="input" id="diaryContent" maxlength="20000" rows="5" data-placeholder-el="Γράψε ελεύθερα. Δεν χρειάζεται να είναι τέλειο." data-placeholder-en="Write freely. It doesn't need to be perfect." placeholder="Γράψε ελεύθερα. Δεν χρειάζεται να είναι τέλειο."></textarea>
+   <div class="diary-actions"><button class="btn btn-primary" type="submit" data-el="Αποθήκευση καταχώρισης" data-en="Save entry">Αποθήκευση καταχώρισης</button><button class="mini-button" id="diaryNew" type="button" data-el="Νέα καταχώριση" data-en="New entry">Νέα καταχώριση</button></div>
   </form>
   <button class="mini-button" id="diaryImport" type="button" hidden data-el="Μεταφορά τοπικών καταχωρίσεων στον λογαριασμό" data-en="Import local entries to account">Μεταφορά τοπικών καταχωρίσεων στον λογαριασμό</button>
   <p class="tool-message" id="diaryMessage" aria-live="polite"></p>
   <div id="diaryList" class="history-list" aria-live="polite"></div>
-  <p class="diary-private-note" data-el="Ως επισκέπτης, οι καταχωρίσεις μένουν σε αυτή τη συσκευή. Με σύνδεση, κρυπτογραφούνται στη συσκευή σου με τη φράση πρόσβασης πριν αποθηκευτούν. Η φράση δεν αποθηκεύεται· κράτησέ την ασφαλή." data-en="As a guest, entries stay on this device. When signed in, they are encrypted on your device with your passphrase before being saved. Your passphrase is never stored; keep it safe.">Ως επισκέπτης, οι καταχωρίσεις μένουν σε αυτή τη συσκευή. Με σύνδεση, κρυπτογραφούνται στη συσκευή σου με τη φράση πρόσβασης πριν αποθηκευτούν. Η φράση δεν αποθηκεύεται· κράτησέ την ασφαλή.</p>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Μικρά βήματα, μεγάλος σκοπός" data-en="Small steps, meaningful goals">Μικρά βήματα, μεγάλος σκοπός</div>
-  <h2 data-el="Οι προσωπικοί μου στόχοι" data-en="My personal goals">Οι προσωπικοί μου στόχοι</h2>
-  <p class="tool-intro" data-el="Γράψε έναν στόχο που έχει σημασία για σένα. Μπορείς να τον αλλάξεις ή να τον ολοκληρώσεις όποτε θέλεις." data-en="Write a goal that matters to you. Change it or complete it whenever you like.">Γράψε έναν στόχο που έχει σημασία για σένα. Μπορείς να τον αλλάξεις ή να τον ολοκληρώσεις όποτε θέλεις.</p>
-  <form id="goalForm"><label class="field-label" for="goalInput" data-el="Ο στόχος μου" data-en="My goal">Ο στόχος μου</label><input class="tool-input" id="goalInput" maxlength="100" data-placeholder-el="π.χ. Να εξασκούμαι 4 ημέρες την εβδομάδα" data-placeholder-en="e.g. Practise four days a week" placeholder="π.χ. Να εξασκούμαι 4 ημέρες την εβδομάδα" required><button class="tool-button" type="submit" data-el="Προσθήκη στόχου +" data-en="Add a goal +">Προσθήκη στόχου +</button></form>
-  <div class="goal-list" id="goalList" aria-live="polite"></div><p class="tool-message" id="goalMessage" aria-live="polite"></p>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Η διαδρομή σου" data-en="Your journey">Η διαδρομή σου</div>
-  <h2 data-el="Το ιστορικό μου" data-en="My history">Το ιστορικό μου</h2>
-  <p class="tool-intro" data-el="Οι πρόσφατες ημέρες εξάσκησης και ο χρόνος που αφιέρωσες." data-en="Your recent practice days and the time you invested.">Οι πρόσφατες ημέρες εξάσκησης και ο χρόνος που αφιέρωσες.</p>
-  <div class="history-list" id="historyList"></div>
- </article>
- <article class="tool-panel week-feature">
-   <div class="week-feature-head"><div><div class="section-kicker" data-el="ΜΙΑ ΜΑΤΙΑ ΠΙΣΩ" data-en="A LOOK BACK">ΜΙΑ ΜΑΤΙΑ ΠΙΣΩ</div><h2 data-el="Η εβδομάδα μου" data-en="My week">Η εβδομάδα μου</h2></div><p class="tool-intro" id="weekRange">Η εικόνα της τρέχουσας εβδομάδας σου.</p></div>
-   <div class="week-dashboard-grid">
-    <div class="week-dashboard-summary">
-     <div class="week-goal-box"><div class="week-goal-head"><span id="weekGoalLabel" data-el="Στόχος εβδομάδας · 3 ημέρες" data-en="Weekly intention · 3 days">Στόχος εβδομάδας · 3 ημέρες</span><strong id="weekGoalValue">0 / 3</strong></div><div class="week-goal-track" id="weekGoalTrack" role="progressbar" aria-labelledby="weekGoalLabel" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="weekGoalBar"></span></div></div>
-     <div class="week-metrics"><div class="week-metric"><strong id="weekMinutes">0</strong><span data-el="ΛΕΠΤΑ" data-en="MINUTES">ΛΕΠΤΑ</span></div><div class="week-metric"><strong id="weekDays">0</strong><span data-el="ΗΜΕΡΕΣ" data-en="DAYS">ΗΜΕΡΕΣ</span></div><div class="week-metric"><strong id="weekSessions">0</strong><span data-el="ΣΥΝΕΔΡΙΕΣ" data-en="SESSIONS">ΣΥΝΕΔΡΙΕΣ</span></div></div>
-    </div>
-    <div class="week-dashboard-chart"><div class="week-bars" id="weekBars" aria-label="Λεπτά ανά ημέρα"></div><p class="week-compare" id="weekCompare"></p></div>
-   </div>
-  </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Η μεγάλη εικόνα" data-en="The bigger picture">Η μεγάλη εικόνα</div>
-  <h2 data-el="Ο μήνας μου" data-en="My month">Ο μήνας μου</h2>
-  <p class="tool-intro" id="monthRange">Η πρόοδός σου μέχρι σήμερα.</p>
-  <div class="week-metrics">
-   <div class="week-metric"><strong id="monthMinutes">0</strong><span data-el="ΛΕΠΤΑ" data-en="MINUTES">ΛΕΠΤΑ</span></div>
-   <div class="week-metric"><strong id="monthDays">0</strong><span data-el="ΗΜΕΡΕΣ" data-en="DAYS">ΗΜΕΡΕΣ</span></div>
-   <div class="week-metric"><strong id="monthSessions">0</strong><span data-el="ΣΥΝΕΔΡΙΕΣ" data-en="SESSIONS">ΣΥΝΕΔΡΙΕΣ</span></div>
-  </div>
-  <p class="week-compare" id="monthCompare"></p>
- </article>
- <article class="tool-panel">
-  <div class="section-kicker" data-el="Κάθε προσπάθεια μετράει" data-en="Every effort counts">Κάθε προσπάθεια μετράει</div>
-  <h2 data-el="Τα παράσημά μου" data-en="My badges">Τα παράσημά μου</h2>
-  <p class="tool-intro" data-el="Μικρές αναγνωρίσεις για την προσπάθεια, τη συνέπεια και την επιστροφή σου — όχι μόνο για τα λεπτά." data-en="Small recognitions for effort, consistency and coming back — not only for minutes.">Μικρές αναγνωρίσεις για την προσπάθεια, τη συνέπεια και την επιστροφή σου — όχι μόνο για τα λεπτά.</p>
-  <div class="badge-grid" id="badgeGrid" aria-live="polite"></div>
- </article>
-
- <article class="tool-panel">
-  <div class="section-kicker" data-el="ΦΟΙΤΗΤΕΣ" data-en="STUDENTS">ΦΟΙΤΗΤΕΣ</div>
-  <h2 data-el="Τα μαθήματά σου" data-en="Your courses">Τα μαθήματά σου</h2>
-  <p class="tool-intro" data-el="Σύνδεση πανεπιστημίου και πρόγραμμα διαβάσματος στη δική τους σελίδα." data-en="University connection and study programme on their own page.">Σύνδεση πανεπιστημίου και πρόγραμμα διαβάσματος στη δική τους σελίδα.</p>
-  <p><a class="btn secondary" href="exams" data-el="Άνοιξε Πλάνο εξετάσεων →" data-en="Open Exam plan →">Άνοιξε Πλάνο εξετάσεων →</a></p>
- </article>
+  <p class="diary-private-note" data-el="Ως επισκέπτης, οι καταχωρίσεις μένουν σε αυτή τη συσκευή. Με σύνδεση, κρυπτογραφούνται στη συσκευή σου με τη φράση πρόσβασης πριν αποθηκευτούν. Η φράση δεν αποθηκεύεται· κράτησέ την ασφαλή." data-en="As a guest, entries stay on this device. When signed in, they are encrypted on your device with your passphrase before being saved. Your passphrase is never stored; keep it safe.">Ως επισκέπτης, οι καταχωρίσεις μένουν σε αυτή τη συσκευή. Με σύνδεση, κρυπτογραφούνται στη συσκευή σου με τη φράση πρόσβασης πριν αποθηκευτούν. Η φράση δεν αποθηκεύεται· κράτησέ την ασφαλή.</p></div></details>
 </section>
-<section class="panel" style="margin-top:18px"><h2 class="section-title" data-el="Ένας χώρος που ανήκει σε σένα" data-en="A space that belongs to you">Ένας χώρος που ανήκει σε σένα</h2><p data-el="Οι στόχοι και το προφίλ σου αποθηκεύονται ιδιωτικά. Το ιστορικό και η εβδομαδιαία αναφορά υπολογίζονται από τις συνεδρίες συγκέντρωσης που έχεις καταγράψει." data-en="Your goals and profile are stored privately. Your history and weekly report are calculated from the focus sessions you have recorded.">Οι στόχοι και το προφίλ σου αποθηκεύονται ιδιωτικά. Το ιστορικό και η εβδομαδιαία αναφορά υπολογίζονται από τις συνεδρίες συγκέντρωσης που έχεις καταγράψει.</p><p class="privacy" id="spaceSyncNote" data-el="Ως επισκέπτης, τα στοιχεία σου αποθηκεύονται σε αυτή τη συσκευή. Με σύνδεση, συγχρονίζονται ιδιωτικά στον λογαριασμό σου." data-en="As a guest, your details stay on this device. When signed in, they sync privately to your account.">Ως επισκέπτης, τα στοιχεία σου αποθηκεύονται σε αυτή τη συσκευή. Με σύνδεση, συγχρονίζονται ιδιωτικά στον λογαριασμό σου.</p></section>
-
-<section class="content-section" aria-labelledby="communityTeaserTitle">
-  <article class="info-card">
-    <span class="eyebrow" data-el="ΚΟΙΝΟΤΗΤΑ" data-en="COMMUNITY">ΚΟΙΝΟΤΗΤΑ</span>
-    <h2 id="communityTeaserTitle" data-el="Φίλοι και ομάδες" data-en="Friends and teams">Φίλοι και ομάδες</h2>
-    <p data-el="Πρόσθεσε φίλους με το όνομα χρήστη σου, φτιάξε ομάδες και μίλα μαζί τους. Κάθε ομάδα είναι ξεχωριστή και μπαίνεις μόνο με πρόσκληση." data-en="Add friends with your username, make teams and talk together. Each team is separate, and you join only by invitation.">Πρόσθεσε φίλους με το tag σου, φτιάξε ομάδες και μίλα μαζί τους. Κάθε ομάδα είναι ξεχωριστή και μπαίνεις μόνο με πρόσκληση.</p>
-    <p><a class="btn btn-primary" href="community" data-el="Μπες στο Discord →" data-en="Join the Discord →">Μπες στο Discord →</a></p>
-    <p><a href="community-rules" data-el="Δες τους κανόνες κοινότητας" data-en="Read the community rules">Δες τους κανόνες κοινότητας</a></p>
-  </article>
-</section>
-<section class="panel next final-cta"><span class="eyebrow" data-el="Το επόμενο μικρό βήμα" data-en="Your next small step">Το επόμενο μικρό βήμα</span><h2 class="section-title" data-el="Έτοιμος για μία μικρή συνεδρία;" data-en="Ready for one small session?">Έτοιμος για μία μικρή συνεδρία;</h2><p data-el="Διάλεξε ένα στάδιο και ξεκίνα τώρα. Η πρόοδός σου θα φανεί εδώ μόλις τελειώσεις." data-en="Pick a stage and start now. Your progress will show up here when you finish.">Διάλεξε ένα στάδιο και ξεκίνα τώρα. Η πρόοδός σου θα φανεί εδώ μόλις τελειώσεις.</p><a class="btn secondary" href="practice#stageGrid" data-el="Ξεκίνα εξάσκηση →" data-en="Start practising →">Ξεκίνα εξάσκηση →</a></section>
 </main>
-<footer><div class="wrap">Nepsis · <a href="privacy" style="color:inherit" data-el="Πολιτική απορρήτου" data-en="Privacy policy">Πολιτική απορρήτου</a> · <span data-el="Μικρά βήματα. Μία μέρα τη φορά." data-en="Small steps. One day at a time.">Μικρά βήματα. Μία μέρα τη φορά.</span></div><span><a href="mailto:nepsis.corp@gmail.com" data-el="Κάτι δεν λειτουργεί;" data-en="Something wrong?">Κάτι δεν λειτουργεί;</a></span>
-<span><a href="research" data-el="Η έρευνα" data-en="Research">Η έρευνα</a> · <a href="community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></span>
-<nav class="footer-social" aria-label="Κοινωνικά δίκτυα Nepsis" data-aria-el="Κοινωνικά δίκτυα Nepsis" data-aria-en="Nepsis on social media"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nepsis.io" data-aria-el="Instagram @nepsis.io" data-aria-en="Instagram @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener noreferrer" aria-label="TikTok @nepsis.io" data-aria-el="TikTok @nepsis.io" data-aria-en="TikTok @nepsis.io"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4v10.5a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 4c.4 2.6 2 4.4 5 4.8"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener noreferrer" aria-label="YouTube @nepsisio" data-aria-el="YouTube @nepsisio" data-aria-en="YouTube @nepsisio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.8v4.4L14.5 12z" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener noreferrer" aria-label="Discord Nepsis" data-aria-el="Discord Nepsis" data-aria-en="Nepsis on Discord"><span>Discord</span></a></nav></footer>
-<div class="account auth-account" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-hidden="true" tabindex="-1">
- <div class="account-card auth-card">
-  <div class="auth-modal-art" aria-hidden="true"><span class="auth-orbit"></span><span class="auth-orbit auth-orbit-inner"></span><span class="auth-orbit-dot"></span></div>
+<div class="account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-hidden="true" tabindex="-1">
+ <div class="account-card">
   <button type="button" class="close" id="accountClose" aria-label="Κλείσιμο">✕</button>
-  <span class="auth-modal-kicker" data-el="Ο ΧΩΡΟΣ ΣΟΥ" data-en="YOUR SPACE">Ο ΧΩΡΟΣ ΣΟΥ</span>
   <h2 id="accountTitle">Συνέχισε με ηρεμία</h2>
   <p id="accountCopy">Η πρόοδός σου, διαθέσιμη όπου κι αν συνεχίσεις.</p>
-  <div class="auth-perks"><span data-el="Ιδιωτική πρόοδος" data-en="Private progress">Ιδιωτική πρόοδος</span><span data-el="Χωρίς κωδικό" data-en="No password">Χωρίς κωδικό</span></div>
   <div id="accountForm" class="auth-form">
-   <button class="btn secondary google" id="googleSignIn" type="button" aria-busy="false"><span class="nepsis-oauth-spinner" aria-hidden="true"></span><span id="googleSignInLabel" data-oauth-label>Συνέχεια με Google</span></button>
+   <button class="btn btn-primary google" id="googleSignIn" type="button" aria-busy="false"><span class="nepsis-oauth-spinner" aria-hidden="true"></span><span id="googleSignInLabel" data-oauth-label>Συνέχεια με Google</span></button>
    <div class="account-divider"><span data-el="ή με ασφαλή σύνδεσμο email" data-en="or use a secure email link">ή με ασφαλή σύνδεσμο email</span></div>
    <form id="emailSignInForm" class="account-email-form">
     <label for="accountEmail" data-el="Διεύθυνση email" data-en="Email address">Διεύθυνση email</label>
     <input id="accountEmail" name="email" type="email" autocomplete="email" inputmode="email" required data-placeholder-el="Το email σου" data-placeholder-en="Your email" placeholder="Το email σου">
-    <button class="btn secondary email-submit" id="emailSignInButton" type="submit" aria-busy="false" data-el="Στείλε σύνδεσμο ασφαλείας" data-en="Send a secure link">Στείλε σύνδεσμο ασφαλείας</button>
+    <button class="btn btn-ghost email-submit" id="emailSignInButton" type="submit" aria-busy="false" data-el="Στείλε σύνδεσμο ασφαλείας" data-en="Send a secure link">Στείλε σύνδεσμο ασφαλείας</button>
    </form>
    <p class="auth-footnote" data-el="Δεν χρειάζεται κωδικός. Ο σύνδεσμος λήγει με ασφάλεια." data-en="No password needed. Your sign-in link is time-limited.">Δεν χρειάζεται κωδικός. Ο σύνδεσμος λήγει με ασφάλεια.</p>
   </div>
-  <div id="signedIn" class="auth-signed-state" hidden><span class="auth-signed-mark" aria-hidden="true">✓</span><p id="signedEmail"></p><button class="btn secondary" id="signOut" type="button" data-el="Αποσύνδεση" data-en="Sign out">Αποσύνδεση</button></div>
+  <div id="signedIn" class="auth-signed-state" hidden><span class="auth-signed-mark" aria-hidden="true">✓</span><p id="signedEmail"></p><button class="btn btn-ghost" id="signOut" type="button" data-el="Αποσύνδεση" data-en="Sign out">Αποσύνδεση</button></div>
   <p class="message" id="accountMessage" role="status" aria-live="polite"></p>
  </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="assets/js/google-oauth.js"></script>
-<script src="assets/js/offline-sync-queue.js"></script>
-<script src="assets/js/pages/my-nepsis-1.js"></script>
-
-<script src="assets/js/dialogs.js"></script>
-<script src="assets/js/site-config.js"></script>
-<script src="assets/js/site-navigation.js?v=197"></script>
-<script src="assets/js/site-preferences.js"></script>
-<script src="assets/js/ambient-sounds.js"></script>
-<script src="assets/js/window-chrome.js" defer></script>
-<script src="assets/js/site-dock.js?v=209" defer></script>
-
-<script src="assets/js/warm-pages.js?v=166" defer></script>
-<script src="assets/js/aria-lang.js" defer></script>
-<script src="assets/js/islands.js?v=31" defer></script>
-<script src="assets/js/microinteractions.js?v=143" defer></script><script src="assets/js/v11.js?v=209" defer></script><script src="assets/js/whole-site-v191.js?v=197" defer></script><script src="assets/js/simple-v207.js?v=209" defer></script></body></html>
+<!-- nepsis:footer -->
+<footer class="site-foot"><div class="wrap">
+<div class="site-foot__groups"><section><h2 data-el="Εστίαση" data-en="Focus">Εστίαση</h2><a href="practice" data-key="stages"><span data-el="Χρονόμετρο" data-en="Timer">Χρονόμετρο</span></a><a href="focus-zone" data-key="zone"><span data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</span></a><a href="reset" data-key="reset"><span data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</span></a><a href="break" data-key="break"><span data-el="Παιχνίδια διαλείμματος" data-en="Break games">Παιχνίδια διαλείμματος</span></a><a href="desktop" data-key="desktop"><span data-el="Χρονόμετρο για Windows" data-en="Windows timer">Χρονόμετρο για Windows</span></a></section>
+<section><h2 data-el="Μάθηση" data-en="Learn">Μάθηση</h2><a href="library" data-key="library"><span data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span></a><a href="tips/" data-key="tips"><span data-el="Σημειώσεις" data-en="Notes">Σημειώσεις</span></a><a href="practice#quiz" data-key="quiz"><span data-el="Κουίζ" data-en="Quiz">Κουίζ</span></a><a href="exams" data-key="exams"><span data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</span></a></section>
+<section><h2 data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</h2><a href="my-nepsis" data-key="today" aria-current="page"><span data-el="Σήμερα και πρόοδος" data-en="Today and progress">Σήμερα και πρόοδος</span></a><a href="diary" data-key="diary"><span data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</span></a><a href="card" data-key="card"><span data-el="Κάρτα προόδου" data-en="Progress card">Κάρτα προόδου</span></a></section>
+<section><h2 data-el="Μαζί" data-en="Together">Μαζί</h2><a href="community" data-key="community"><span data-el="Κοινότητα στο Discord" data-en="Discord community">Κοινότητα στο Discord</span></a><a href="coach" data-key="coach"><span data-el="Nepsis Bot στο Telegram" data-en="Nepsis Bot on Telegram">Nepsis Bot στο Telegram</span></a></section>
+<section><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section></div>
+<div class="site-foot__base"><p class="site-foot__social"><a href="https://www.instagram.com/nepsis.io/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nepsis.io" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@nepsisio" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/aqcTJFuMac" target="_blank" rel="noopener">Discord</a></p>
+<p class="foot"><a href="privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a><a href="terms" data-el="Όροι χρήσης" data-en="Terms">Όροι χρήσης</a><a href="community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></p>
+<p class="site-foot__build">© 2026 Nepsis · <span class="v11-build">Nepsis v210</span></p></div>
+</div></footer>
+<!-- /nepsis:footer -->
+<!-- nepsis:scripts -->
+<script src="assets/js/site-config.js?v=210" defer></script>
+<script src="assets/js/shell.js?v=210" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" defer></script>
+<script src="assets/js/google-oauth.js?v=210" defer></script>
+<script src="assets/js/offline-sync-queue.js?v=210" defer></script>
+<script src="assets/js/dialogs.js?v=210" defer></script>
+<script src="assets/js/daily-card.js?v=210" defer></script>
+<script src="assets/js/pages/my-nepsis-1.js?v=210" defer></script>
+<script src="assets/js/pages/today.js?v=210" defer></script>
+<script src="assets/js/microinteractions.js?v=210" defer></script>
+<script src="assets/js/analytics.js?v=210" defer></script>
+<!-- /nepsis:scripts -->
+</body>
+</html>

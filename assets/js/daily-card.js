@@ -41,15 +41,6 @@
       document.dispatchEvent(new CustomEvent("nepsis:daily-card", {detail:{date:today, done:!!data.dates[today]}}));
     });
   }
-  if (!document.getElementById("dailyCardStyle")) {
-    const st = document.createElement("style"); st.id = "dailyCardStyle";
-    st.textContent = ".daily-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;margin:18px auto;max-width:880px;border-radius:24px;background:linear-gradient(135deg,#8F250C,#BB4D00);color:#FFF3E4;box-shadow:0 14px 34px rgba(143,37,12,.28)}" +
-      ".daily-card__eyebrow{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:#FBBA72}" +
-      ".daily-card__text{flex:1 1 220px;margin:0;font-weight:800;font-size:1.05rem;line-height:1.35}" +
-      ".daily-card__btn{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#FBBA72;color:#8F250C;font:inherit;font-weight:900;cursor:pointer}" +
-      ".daily-card.is-done .daily-card__btn{background:#FFF3E4}";
-    document.head.append(st);
-  }
   render();
   new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
 })();

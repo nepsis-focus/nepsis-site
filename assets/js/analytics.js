@@ -206,53 +206,7 @@
     return document.documentElement.lang==="el"?"el":"en";
   }
 
-  const style=document.createElement("style");
-  style.textContent=`
-    .nepsis-consent-panel{position:fixed;z-index:30;pointer-events:none;left:50%;bottom:calc(var(--wc-dock-clearance, 84px) + 8px);transform:translateX(-50%);width:min(560px,calc(100vw - 24px));max-height:min(42vh,280px);overflow:auto;padding:14px 16px;background:var(--card,#fffaf3);color:var(--fg,#3a2418);border:1px solid var(--border,#eadccb);border-radius:16px;box-shadow:0 12px 36px rgba(40,28,20,.16);font:inherit}
-    .nepsis-consent-panel[hidden],.nepsis-consent-settings[hidden]{display:none}
-    .nepsis-consent-close{pointer-events:auto;position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}.nepsis-consent-close:focus-visible{outline:3px solid #9A3F14;outline-offset:3px}.nepsis-consent-panel h2{margin:0 44px 4px 0;font-size:.95rem;line-height:1.3}
-    .nepsis-consent-panel p{margin:0;font-size:.82rem;line-height:1.4}
-    .nepsis-consent-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-    .nepsis-consent-actions button,.nepsis-consent-actions a,.nepsis-consent-settings{pointer-events:auto;min-height:40px;padding:8px 14px;border:1px solid var(--border,#eadccb);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
-    .nepsis-consent-actions .primary{background:var(--np-accent,#F0702A);border-color:var(--np-accent,#F0702A);color:var(--np-on-accent,#2A1408)}
-    .nepsis-consent-actions a{margin-left:auto;color:#B8501A;font-size:.82rem;text-underline-offset:3px}
-    .nepsis-consent-actions button:focus-visible,.nepsis-consent-settings:focus-visible,.nepsis-consent-actions a:focus-visible,.nepsis-analytics-link:focus-visible{outline:3px solid #9A3F14;outline-offset:3px}
-    .nepsis-consent-settings{display:none!important}
-    html:has(dialog[open]) .nepsis-consent-panel,
-    html:has(.modal.open) .nepsis-consent-panel,
-    html:has(.modal:not([hidden]):not([aria-hidden="true"])) .nepsis-consent-panel,
-    html:has(.acc-modal.open) .nepsis-consent-panel,
-    html:has(.sub-modal.open) .nepsis-consent-panel,
-    html:has(#drawer.open) .nepsis-consent-panel,
-    html:has(.drawer.open) .nepsis-consent-panel{visibility:hidden;pointer-events:none}
-    @media(max-width:520px){
-      .nepsis-consent-panel{
-        left:8px;
-        right:8px;
-        bottom:calc(var(--wc-dock-clearance, 84px) + 6px);
-        width:auto;
-        max-width:none;
-        max-height:30vh;
-        transform:none;
-        padding:8px 10px;
-        border-radius:14px;
-      }
-      .nepsis-consent-panel h2{font-size:.8rem}
-      .nepsis-consent-panel p{font-size:.75rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-      .nepsis-consent-actions{margin-top:6px;gap:6px}
-      .nepsis-consent-actions button{min-height:36px;padding:6px 10px;font-size:.78rem}
-      .nepsis-consent-actions a{flex:1 0 100%;margin-left:0;width:100%}
-    }
-    @media(prefers-reduced-motion:no-preference){
-      .nepsis-consent-panel{animation:nepsis-consent-in .25s ease-out both}
-      @keyframes nepsis-consent-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
-    }
-    @media(max-width:520px) and (prefers-reduced-motion:no-preference){
-      .nepsis-consent-panel{animation:nepsis-consent-in-mobile .25s ease-out both}
-      @keyframes nepsis-consent-in-mobile{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-    }
-  `;
-  document.head.appendChild(style);
+  /* The panel is styled in assets/css/nepsis.css. */
 
   const panel=document.createElement("section");
   panel.className="nepsis-consent-panel";panel.hidden=true;panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","false");
@@ -279,19 +233,9 @@
     return button;
   }
   function ensureAltTriggers() {
-    const drawer=document.getElementById("drawer");
-    if(drawer && !drawer.querySelector("[data-nepsis-analytics-settings]")) {
-      const close=drawer.querySelector(".close, .nepsis-drawer-close");
-      const link=makeAnalyticsLink();
-      if(close && close.nextSibling) drawer.insertBefore(link, close.nextSibling);
-      else drawer.append(link);
-    }
-    const footHosts=document.querySelectorAll("footer .foot > span:last-child, footer .foot, footer");
-    const foot=footHosts[0];
+    const foot=document.querySelector("footer .foot") || document.querySelector("footer");
     if(foot && !foot.querySelector("[data-nepsis-analytics-settings]")) {
-      const link=makeAnalyticsLink();
-      if(foot.childNodes.length) foot.append(document.createTextNode(" · "), link);
-      else foot.append(link);
+      foot.append(makeAnalyticsLink());
     }
   }
   function syncAltTriggers(visible) {

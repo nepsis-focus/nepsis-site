@@ -18,7 +18,7 @@
   if (!document.querySelector('meta[name="theme-color"]')) {
     const theme = document.createElement("meta");
     theme.name = "theme-color";
-    theme.content = "#FFFDF8";
+    theme.content = "#2B0D03";
     document.head.appendChild(theme);
   }
   if (!document.querySelector('link[rel="apple-touch-icon"]')) {
@@ -112,11 +112,6 @@
   };
   if (dismissed()) return;
 
-  const style = document.createElement("link");
-  style.rel = "stylesheet";
-  style.href = asset("assets/css/pwa-install.css");
-  document.head.appendChild(style);
-
   let deferredPrompt = window.__nepsisDeferredInstallPrompt || null;
   let banner = null;
   let steps = null;
@@ -126,7 +121,7 @@
 
   const copy = {
     el: {
-      eyebrow: "NEPSIS · ΕΦΑΡΜΟΓΗ",
+      eyebrow: "Εφαρμογή Nepsis",
       message: "Πρόσθεσε το Nepsis στην αρχική οθόνη για να το ανοίγεις σαν εφαρμογή, χωρίς καρτέλες.",
       install: "Εγκατάσταση",
       guide: "Πώς γίνεται",
@@ -136,7 +131,7 @@
       close: "Κλείσιμο"
     },
     en: {
-      eyebrow: "NEPSIS · APP",
+      eyebrow: "Nepsis app",
       message: "Add Nepsis to your Home Screen and open it like an app, without browser tabs.",
       install: "Install",
       guide: "How to add",
