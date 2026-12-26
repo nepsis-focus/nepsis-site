@@ -98,7 +98,7 @@
         : '';
     } else {
       todayBox.innerHTML = `<span class="plan-label">${t('Σημερινό μπλοκ', 'Today’s block')} · ${hours}${t('ω', 'h')}</span>` +
-        bs.map(b => `<div class="plan-block"><strong>${esc(b.name)}</strong><span>${b.mins}′${b.topic ? ' · ' + esc(b.topic) : ''} · ${b.days < 0 ? t('πέρασε', 'passed') : b.days === 0 ? t('σήμερα!', 'today!') : b.days + ' ' + t('μέρες', 'days')}</span><a class="plan-timer" href="practice?task=${encodeURIComponent(b.topic || b.name)}#stageGrid">${t('Ξεκίνα χρονόμετρο', 'Start timer')} →</a></div>`).join('');
+        bs.map(b => `<div class="plan-block"><strong>${esc(b.name)}</strong><span>${b.mins}′${b.topic ? ' · ' + esc(b.topic) : ''} · ${b.days < 0 ? t('πέρασε', 'passed') : b.days === 0 ? t('σήμερα!', 'today!') : b.days + ' ' + t('μέρες', 'days')}</span><a class="plan-timer" href="practice?task=${encodeURIComponent(b.topic || b.name)}#stageGrid">${t('Ξεκίνα χρονόμετρο', 'Start timer')}</a></div>`).join('');
     }
 
     document.querySelectorAll('[data-plan-tab]').forEach(b => {
@@ -111,18 +111,18 @@
     const todayKey = new Date().toISOString().slice(0, 10);
     if (tab === 'today') {
       panel.innerHTML = first
-        ? `<p>${t('Μία καθαρή συνεδρία κάθε φορά. Ξεκίνα από', 'One clear session at a time. Start with')} <strong>${esc(first.name)}</strong> (${first.mins}′).</p><a class="btn primary" href="practice?task=${encodeURIComponent(first.topic || first.name)}#stageGrid">${t('Ξεκίνα το σημερινό μπλοκ', 'Start today’s block')} →</a>`
+        ? `<p>${t('Μία καθαρή συνεδρία κάθε φορά. Ξεκίνα από', 'One clear session at a time. Start with')} <strong>${esc(first.name)}</strong> (${first.mins}′).</p><a class="btn primary" href="practice?task=${encodeURIComponent(first.topic || first.name)}#stageGrid">${t('Ξεκίνα το σημερινό μπλοκ', 'Start today’s block')}</a>`
         : `<p>${t('Διάλεξε ώρες και προτεραιότητα παραπάνω.', 'Pick hours and a priority above.')}</p>`;
     } else if (tab === 'check') {
       panel.innerHTML = `<p>${t('Έλεγχος 3 λεπτών: κλείσε τις σημειώσεις και γράψε από μνήμης τα βασικά. Ό,τι δεν βγαίνει, αυτό διαβάζεις μετά.', '3-minute check: close your notes and write the basics from memory. Whatever does not come out is what you study next.')}</p>` +
-        (first ? `<a class="btn primary" href="practice.html?task=${encodeURIComponent(t('Έλεγχος: ', 'Check: ') + first.name)}#stageGrid">${t('Ξεκίνα έλεγχο 3′', 'Start 3′ check')} →</a> <button type="button" class="btn secondary" data-plan-done="check">${done.check === todayKey ? '✓ ' + t('Έγινε σήμερα', 'Done today') : t('Το έκανα', 'I did it')}</button>` : '');
+        (first ? `<a class="btn primary" href="practice.html?task=${encodeURIComponent(t('Έλεγχος: ', 'Check: ') + first.name)}#stageGrid">${t('Ξεκίνα έλεγχο 3′', 'Start 3′ check')}</a> <button type="button" class="btn secondary" data-plan-done="check">${done.check === todayKey ? '✓ ' + t('Έγινε σήμερα', 'Done today') : t('Το έκανα', 'I did it')}</button>` : '');
     } else if (tab === 'review') {
       const due = (state.revisions || []).filter(r => !r.done).length;
       const hasWork = state.subjects.some(s2 => (s2.topics || []).length) || (state.revisions || []).length > 0;
       panel.innerHTML = `<p>${t('Επανάληψη σε 1, 3 και 7 ημέρες. Τα λάθη γυρίζουν εδώ, χωρίς πίεση.', 'Review in 1, 3 and 7 days. Mistakes come back here, without pressure.')} ${due ? `<strong>${due} ${t('θέματα σε περιμένουν παρακάτω.', 'topics are waiting below.')}</strong>` : ''}</p><button type="button" class="btn secondary" data-plan-done="review"${hasWork ? '' : ' disabled aria-disabled="true"'}>${done.review === todayKey && hasWork ? '✓ ' + t('Έγινε σήμερα', 'Done today') : t('Το έκανα', 'I did it')}</button>${hasWork ? '' : `<p class="plan-empty">${t('Βάλε πρώτα ένα μάθημα με θέμα.', 'Add a subject with a topic first.')}</p>`}`;
     } else {
       panel.innerHTML = `<p>${t('Δοκιμαστική εξέταση με χρονόμετρο, σαν αληθινή. Καλύτερα την τελευταία εβδομάδα.', 'Mock test: a timed practice exam, like the real one. Best in the final week.')}</p>` +
-        (first ? `<a class="btn primary" href="practice.html?task=${encodeURIComponent(t('Δοκιμαστική: ', 'Mock: ') + first.name)}#stageGrid">${t('Ξεκίνα δοκιμαστική', 'Start mock test')} →</a> <button type="button" class="btn secondary" data-plan-done="mock">${done.mock === todayKey ? '✓ ' + t('Έγινε σήμερα', 'Done today') : t('Το έκανα', 'I did it')}</button>` : '');
+        (first ? `<a class="btn primary" href="practice.html?task=${encodeURIComponent(t('Δοκιμαστική: ', 'Mock: ') + first.name)}#stageGrid">${t('Ξεκίνα δοκιμαστική', 'Start mock test')}</a> <button type="button" class="btn secondary" data-plan-done="mock">${done.mock === todayKey ? '✓ ' + t('Έγινε σήμερα', 'Done today') : t('Το έκανα', 'I did it')}</button>` : '');
     }
 
   }

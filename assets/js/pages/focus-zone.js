@@ -362,6 +362,7 @@
     els.zenTime.textContent = fmt(core.remainingMs(session));
     els.zenCredits.textContent = session.creditsEarned;
     els.ring.style.strokeDashoffset = String(653.45 * (1 - core.progress(session)));
+    window.NepsisKnob?.show($("fzClock"), core.remainingMs(session) / 60000);
     els.chances.innerHTML = "";
     for (var i = 0; i < core.MAX_CHANCES; i++) {
       var c = document.createElement("span");

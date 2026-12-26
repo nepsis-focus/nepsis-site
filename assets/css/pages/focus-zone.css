@@ -1,17 +1,17 @@
 /* Phone face down: say what you will do, choose how long, start. */
-.fz-main{display:grid;gap:40px 72px;align-items:start}
+.fz-main{margin-top:clamp(32px,5vw,56px);display:grid;gap:40px 72px;align-items:start}
 .fz-lead{margin-top:16px;font-size:1.15rem;line-height:1.55;color:var(--muted)}
-.fz-ritual{margin-top:32px}
+
 .fz-ritual h2{font-size:1.3rem}
 .fz-ritual>p{margin-top:8px;color:var(--muted)}
 .fz-ritual ol{margin-top:14px}
-.fz-ritual li{display:grid;grid-template-columns:2rem 1fr;padding:12px 0;border-top:1px solid var(--line)}
-.fz-ritual li span,.brick-step0-num{color:var(--accent);font-weight:700}
+.fz-ritual li{display:grid;grid-template-columns:3.4rem 1fr;align-items:center;padding:9px 0}
+.fz-ritual li span,.brick-step0-num{color:var(--accent);font-family:var(--display);font-size:3rem;font-weight:800;line-height:.9}
 .fz-ritual li strong{font-weight:600}
-.brick-step0{display:grid;grid-template-columns:2rem 1fr;padding:14px 0;border-block:1px solid var(--line);text-decoration:none}
+.brick-step0{display:grid;grid-template-columns:3.4rem 1fr;align-items:center;margin-top:14px;text-decoration:none}
 .brick-step0 small{display:block;color:var(--muted);font-size:.95rem}
 .brick-step0:hover strong{color:var(--accent)}
-.fz-card{margin-top:32px;padding:20px;border-radius:var(--r-m);background:var(--surface)}
+.fz-card{margin-top:32px;--slab:var(--brandy);--slab-edge:#4B1003}
 .fz-card-top,.fz-card-meta{display:flex;justify-content:space-between;gap:12px}
 .fz-card-top{font-weight:700}
 .fz-card-chip,.fz-card-meta{color:var(--muted)}
@@ -23,18 +23,17 @@
 .fz-stamp svg{width:60%}
 .fz-label{display:block;margin:26px 0 8px;font-weight:600}
 .fz-durations{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-:is(.fz-durations,.fz-modes,.fz-pc-tabs) button{min-height:52px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:none;font-weight:700}
+:is(.fz-durations,.fz-modes,.fz-pc-tabs) button{padding:10px 8px}
 :is(.fz-durations,.fz-modes,.fz-pc-tabs) button:hover{background:var(--surface-2)}
-:is(.fz-durations,.fz-modes,.fz-pc-tabs) .active{background:var(--accent)!important;border-color:var(--accent);color:var(--on-accent)}
 .fz-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fz-modes button{padding:14px 16px;text-align:left}
+.fz-modes button{display:block;padding:14px 16px;text-align:left}
 .fz-modes :is(span,small){display:block}
 .fz-modes small{margin-top:3px;font-weight:500;font-size:.95rem;opacity:.85}
 .fz-perms{display:grid;gap:12px;margin-top:26px;font-size:.95rem;color:var(--muted)}
 .fz-perms>div{display:grid;grid-template-columns:24px 1fr;gap:12px}
 .fz-perms svg{width:20px;height:20px;margin-top:2px;color:var(--accent)}
 .fz-stage-wrap{display:grid;gap:14px;justify-items:center;text-align:center}
-.fz-stage{position:relative;width:100%;min-height:440px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);touch-action:none}
+.fz-stage{position:relative;width:100%;min-height:440px;overflow:hidden;box-shadow:0 5px 0 var(--slab-edge);border-radius:var(--r-l);background:var(--surface);touch-action:none}
 .fz-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fz-desk{display:none}
 .fz-zone{position:absolute;left:50%;top:48%;width:64%;max-width:300px;aspect-ratio:9/13;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:grab;border-radius:32px}
@@ -58,8 +57,7 @@
 .fz-pair-copy ol{list-style:decimal inside;margin:10px 0;color:var(--muted)}
 .fz-pair-code{font-size:2rem;font-weight:700;letter-spacing:.18em;color:var(--accent)}
 .fz-code-label,.fz-pair-status,.fz-start-note,.fz-companion-status{color:var(--muted);font-size:.95rem}
-.fz-start{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:min(420px,100%);min-height:60px;padding:0 28px;border:0;border-radius:var(--r-full);background:var(--accent);color:var(--on-accent);font-size:1.125rem;font-weight:700}
-.fz-start:hover{background:#FFCB92}
+.fz-start{width:min(420px,100%);min-height:64px;font-size:1.25rem}
 .fz-start svg{width:20px;height:20px}
 .fz-code-link{min-height:46px;padding:0 14px;border:0;background:none;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
 .fz-companion{width:min(520px,100% - 2*var(--gutter));margin:48px auto;display:grid;gap:18px}
@@ -71,12 +69,7 @@
 .fz-zen[hidden],.fz-sheet-wrap[hidden]{display:none}
 .fz-zen-bg{display:none}
 .fz-zen-intention{font-size:1.3rem;font-weight:700;overflow-wrap:anywhere}
-.fz-ring-wrap{position:relative;display:grid;place-items:center;width:min(360px,80vw);aspect-ratio:1}
-.fz-ring-wrap>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.fz-ring-wrap>svg circle{fill:none;stroke:var(--surface-2)}
-.fz-ring-wrap>svg circle+circle{stroke:var(--accent)}
-.fz-zen-center{position:relative;display:grid;gap:8px;justify-items:center}
-.fz-zen-time{font-size:clamp(3.6rem,18vw,5.4rem);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.fz-zen .prog{stroke-width:7.4;stroke-dasharray:653.45}
 .fz-zen-credits{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .fz-zen-credits svg{width:18px;height:18px}
 .fz-chances{display:flex;gap:10px}
@@ -96,9 +89,8 @@
 .fz-sheet-count{font-size:3.4rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 @media(max-width:420px){.fz-modes{grid-template-columns:1fr}}
 @media(min-width:900px){.fz-main{grid-template-columns:1fr 1fr}.fz-stage{min-height:520px}}
-.fz-main svg:not(.fz-qr svg,.brand__mark),.fz-zen svg,.fz-sheet svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fz-main svg:not(.fz-qr svg,.brand__mark),.fz-zen svg:not(.fz-ring),.fz-sheet svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fz-start svg{fill:currentColor!important}
-.fz-zen .fz-ring{stroke-width:unset}
 /* The pairing panel sets the height, so the QR code and its text are never cut. */
 .fz-stage:has(.fz-pc:not([hidden]) .fz-pair:not([hidden])) .fz-pc{position:relative;inset:auto;overflow:visible}
 .fz-stage:has(.fz-pc:not([hidden]) .fz-pair:not([hidden])) :is(.fz-zone,.fz-stage-top,.fz-stage-actions){display:none}

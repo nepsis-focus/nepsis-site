@@ -1,47 +1,42 @@
 /* Nepsis+: one filled panel for the plan we suggest, plain text for everything else. */
 .book-vs-plus{display:grid;gap:32px 56px;margin-top:36px!important}
 .bvp-panel{display:flex;flex-direction:column;align-items:flex-start}
-.bvp-panel h2{font-size:1.7rem}
+.bvp-panel h2{font-size:2.4rem}
 .bvp-prices{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:14px}
-.bvp-prices strong{display:block;font-size:2.4rem;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bvp-prices strong{display:block;font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bvp-list{display:grid;gap:8px;margin:22px 0}
 .bvp-list li{padding-left:26px;position:relative}
 .bvp-list li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:6px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .bvp-list .bvp-no{color:var(--muted)}
 .bvp-list .bvp-no::before{top:.7em;height:0;border-width:0 0 2.5px;transform:none}
 .bvp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
-.bvp-plus{padding:clamp(24px,4vw,40px);border-radius:var(--r-l);background:var(--accent);color:var(--on-accent)}
-.bvp-plus .btn{background:var(--night);color:var(--cream)}
-.bvp-plus .btn:hover:not(:disabled){background:var(--umber)}
+.bvp-plus{--btn:var(--brandy);--btn-edge:#5A1405;--on-btn:var(--cream);padding:clamp(24px,4vw,40px);border-radius:var(--r-l);background:var(--paper) var(--apricot);background-blend-mode:soft-light;color:var(--night);box-shadow:0 7px 0 #B86F2C,0 26px 36px -18px rgba(20,5,0,.85)}
 .bvp-plus .bvp-year{background:none;box-shadow:inset 0 0 0 1.5px var(--night);color:var(--night)}
 .bvp-plus .bvp-year:hover:not(:disabled){background:rgba(43,13,3,.1)}
 .premium-launch-offer{margin-top:18px;font-weight:600}
 .bvp-plus .small{margin-top:8px}
 .bvp-book{padding-block:clamp(8px,3vw,32px)}
 .bvp-note{max-width:var(--measure);color:var(--muted)}
-.np-value>h2{margin:44px 0 20px;font-size:1.5rem}
+.np-value>h2{margin:44px 0 20px}
 .np-value>h2:first-child{margin-top:0}
 .np-week{display:grid;gap:0}
-.np-week li{display:grid;grid-template-columns:7rem 1fr;padding:14px 0;border-top:1px solid var(--line)}
-.np-week b{color:var(--accent)}
-.np-always{margin-top:44px;padding-top:28px;border-top:1px solid var(--line-strong)}
+.np-week li{display:grid;grid-template-columns:8.4rem 1fr;align-items:baseline;padding:8px 0}
+.np-week b{color:var(--accent);font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1.1}
+.np-always{margin-top:44px}
 .np-always p{margin-top:10px;max-width:var(--measure);color:var(--muted)}
 .np-founding strong{color:var(--accent)}
 .wp-workbooks p{max-width:var(--measure);color:var(--muted)}
 .wp-workbooks__note{margin:10px 0 24px}
 .wp-workbooks__cta{margin-top:24px}
-.wp-workbooks__list li{display:grid;grid-template-columns:2.4rem 1fr;gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
-.wp-workbooks__num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.wp-workbooks__list li{display:grid;grid-template-columns:2.4rem 1fr;gap:4px 12px;align-items:baseline;padding:10px 0}
+.wp-workbooks__num{color:var(--accent);font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .wp-workbooks__copy strong,.wp-workbooks__copy span{display:block}
 .wp-workbooks__copy span{color:var(--muted)}
 .wb-progress{grid-column:2;display:flex;align-items:center;gap:14px;min-height:44px}
 .is-locked .wb-progress{display:none}
 .wb-bar{flex:0 1 160px;height:6px;border-radius:3px;background:var(--surface-2)}
 .wb-bar i{display:block;width:0;height:100%;border-radius:3px;background:var(--accent)}
-.wb-btn{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
 .plus-status__tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.plus-status__tabs button{min-height:46px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
-.plus-status__tabs .is-on{background:var(--surface-2);border-color:var(--accent)}
 .plus-status :is(p,.btn,.wp-btn--whop){margin-top:10px}
 .plus-status__note{font-size:.95rem}
 .plus-faq h2{margin-bottom:20px}

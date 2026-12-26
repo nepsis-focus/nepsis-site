@@ -28,7 +28,7 @@
 <meta name="theme-color" content="#2B0D03">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sofia-condensed-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/nepsis.css?v=210">
 <link rel="stylesheet" href="assets/css/pages/home.css?v=210">
 <script src="assets/js/i18n.js?v=210" defer></script>
@@ -55,18 +55,25 @@
 </nav>
 <!-- /nepsis:header -->
 <main id="top">
-<section class="hero" data-motion-b aria-labelledby="heroTitle">
-<div class="hero__copy">
-<h1 id="heroTitle" data-el="Ξεκίνα αυτό που αναβάλλεις." data-en="Start what you keep putting off.">Ξεκίνα αυτό που αναβάλλεις.</h1>
-<p class="lead hero-what" data-el="Το Nepsis είναι ένα ήσυχο χρονόμετρο συγκέντρωσης. Βάλε το κινητό κάτω, πάτα πόση ώρα θες και κάνε το πρώτο βήμα." data-en="Nepsis is a quiet focus timer. Put your phone down, tap how long you want and take the first step.">Το Nepsis είναι ένα ήσυχο χρονόμετρο συγκέντρωσης. Βάλε το κινητό κάτω, πάτα πόση ώρα θες και κάνε το πρώτο βήμα.</p>
-<p class="hero__note" data-el="Δωρεάν, χωρίς εγγραφή." data-en="Free, no sign-up.">Δωρεάν, χωρίς εγγραφή.</p>
-<p class="hero__cue" id="homeCue" hidden><span></span> <a href="practice?growthStart=10#stage-10" data-minutes="10"></a></p>
-</div>
-<div class="dial" id="timeChooser" role="group" aria-label="Διάλεξε χρόνο και ξεκίνα" data-aria-el="Διάλεξε χρόνο και ξεκίνα" data-aria-en="Pick a time and start">
-<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="dial__ticks" cx="100" cy="100" r="66" pathLength="60"/><circle class="dial__arc" id="timeRingArc" cx="100" cy="100" r="66" pathLength="60"/></svg>
-<p class="dial__center" aria-hidden="true"><strong id="timeRingCenter"></strong><span id="timeRingHint" data-el="Πόση ώρα θες;" data-en="How long?">Πόση ώρα θες;</span></p>
+<section class="hero wall on-paper" data-motion-b aria-labelledby="heroTitle">
+<div class="hero__copy"><h1 id="heroTitle" data-el="Ξεκίνα αυτό που αναβάλλεις." data-en="Start what you keep putting off.">Ξεκίνα αυτό που αναβάλλεις.</h1>
+<p class="lead hero-what" data-el="Το Nepsis είναι ένα ήσυχο χρονόμετρο συγκέντρωσης. Βάλε το κινητό κάτω, πάτα πόση ώρα θες και κάνε το πρώτο βήμα." data-en="Nepsis is a quiet focus timer. Put your phone down, tap how long you want and take the first step.">Το Nepsis είναι ένα ήσυχο χρονόμετρο συγκέντρωσης. Βάλε το κινητό κάτω, πάτα πόση ώρα θες και κάνε το πρώτο βήμα.</p></div>
+<div class="hero__act"><div class="hero__go"><a class="btn" id="heroStart" href="practice?growthStart=25#stage-25" data-minutes="25">Ξεκίνα 25 λεπτά</a><p class="hero__note" data-el="Δωρεάν, χωρίς εγγραφή." data-en="Free, no sign-up.">Δωρεάν, χωρίς εγγραφή.</p></div>
+<p class="hero__cue" id="homeCue" hidden><span></span> <a href="practice?growthStart=10#stage-10" data-minutes="10"></a></p></div>
+<div class="dial" id="timeChooser" role="group" aria-label="Διάλεξε χρόνο και ξεκίνα" data-aria-el="Διάλεξε χρόνο και ξεκίνα" data-aria-en="Choose a time and start">
+<span class="dial__knob" id="heroKnob" role="slider" tabindex="0" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25" aria-label="Γύρνα για να διαλέξεις λεπτά" data-aria-el="Γύρνα για να διαλέξεις λεπτά" data-aria-en="Turn to choose minutes"></span><span class="dial__mark"></span>
+<p class="dial__center" aria-hidden="true"><strong id="timeRingCenter">25</strong><span data-el="λεπτά" data-en="minutes">λεπτά</span></p>
 <a class="time-choice" style="--m:5" href="practice?growthStart=5#stage-5" data-minutes="5" aria-label="Ξεκίνα 5 λεπτά" data-aria-el="Ξεκίνα 5 λεπτά" data-aria-en="Start 5 minutes">5</a><a class="time-choice" style="--m:10" href="practice?growthStart=10#stage-10" data-minutes="10" aria-label="Ξεκίνα 10 λεπτά" data-aria-el="Ξεκίνα 10 λεπτά" data-aria-en="Start 10 minutes">10</a><a class="time-choice" style="--m:25" href="practice?growthStart=25#stage-25" data-minutes="25" aria-label="Ξεκίνα 25 λεπτά" data-aria-el="Ξεκίνα 25 λεπτά" data-aria-en="Start 25 minutes">25</a><a class="time-choice" style="--m:45" href="practice?growthStart=45#stage-45" data-minutes="45" aria-label="Ξεκίνα 45 λεπτά" data-aria-el="Ξεκίνα 45 λεπτά" data-aria-en="Start 45 minutes">45</a><a class="time-choice" style="--m:60" href="practice?growthStart=60#stage-60" data-minutes="60" aria-label="Ξεκίνα 60 λεπτά" data-aria-el="Ξεκίνα 60 λεπτά" data-aria-en="Start 60 minutes">60</a>
 </div>
+</section>
+<section class="shelves wall" aria-labelledby="insideTitle">
+<h2 id="insideTitle" data-el="Πάρε ό,τι χρειάζεσαι" data-en="Take what you need">Πάρε ό,τι χρειάζεσαι</h2>
+<div class="shelf-block"><h3><b data-el="Εστίαση" data-en="Focus">Εστίαση</b><span data-el="Για να ξεκινήσεις και να μείνεις." data-en="To start, and to stay.">Για να ξεκινήσεις και να μείνεις.</span></h3>
+<ul class="shelf"><li><a href="focus-zone"><span class="thing" data-thing="phone"><img src="assets/things/phone.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</span></a></li><li><a href="reset"><span class="thing" data-thing="bowl"><img src="assets/things/bowl.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</span></a></li><li><a href="break"><span class="thing" data-thing="blocks"><img src="assets/things/blocks.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Παιχνίδια διαλείμματος" data-en="Break games">Παιχνίδια διαλείμματος</span></a></li></ul></div>
+<div class="shelf-block"><h3><b data-el="Μάθηση" data-en="Learn">Μάθηση</b><span data-el="Για να θυμάσαι όσα διαβάζεις." data-en="To remember what you read.">Για να θυμάσαι όσα διαβάζεις.</span></h3>
+<ul class="shelf"><li><a href="library"><span class="thing" data-thing="books"><img src="assets/things/books.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</span></a></li><li><a href="tips/"><span class="thing" data-thing="pad"><img src="assets/things/pad.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Σημειώσεις" data-en="Notes">Σημειώσεις</span></a></li><li><a href="exams"><span class="thing" data-thing="cubes"><img src="assets/things/cubes.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</span></a></li></ul></div>
+<div class="shelf-block"><h3><b data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</b><span data-el="Για να βλέπεις πού πας." data-en="To see where you are going.">Για να βλέπεις πού πας.</span></h3>
+<ul class="shelf"><li><a href="my-nepsis"><span class="thing" data-thing="abacus"><img src="assets/things/abacus.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Πρόοδος" data-en="Progress">Πρόοδος</span></a></li><li><a href="diary"><span class="thing" data-thing="notebook"><img src="assets/things/notebook.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</span></a></li><li><a href="community"><span class="thing" data-thing="mugs"><img src="assets/things/mugs.webp" width="440" height="440" alt="" loading="lazy"></span><span data-el="Κοινότητα" data-en="Community">Κοινότητα</span></a></li></ul></div>
 </section>
 <section aria-labelledby="stepsTitle">
 <h2 id="stepsTitle" data-el="Τρία πράγματα, με τη σειρά" data-en="Three things, in order">Τρία πράγματα, με τη σειρά</h2>
@@ -76,15 +83,7 @@
 <li><h3 data-el="Κάνε ένα κομμάτι" data-en="Do one piece">Κάνε ένα κομμάτι</h3><p data-el="Μία σελίδα, μία άσκηση, μία παράγραφος. Στο τέλος διαλέγεις αν συνεχίζεις." data-en="One page, one exercise, one paragraph. At the end you choose whether to go on.">Μία σελίδα, μία άσκηση, μία παράγραφος. Στο τέλος διαλέγεις αν συνεχίζεις.</p></li>
 </ol>
 </section>
-<section aria-labelledby="insideTitle">
-<h2 id="insideTitle" data-el="Τι θα βρεις μέσα" data-en="What’s inside">Τι θα βρεις μέσα</h2>
-<div class="inside">
-<div><h3 data-el="Εστίαση" data-en="Focus">Εστίαση</h3><ul class="links"><li><a href="practice"><strong data-el="Χρονόμετρο" data-en="Timer">Χρονόμετρο</strong><span data-el="Έτοιμοι χρόνοι ή δικό σου πλάνο με διαλείμματα" data-en="Ready times or your own plan with breaks">Έτοιμοι χρόνοι ή δικό σου πλάνο με διαλείμματα</span></a></li><li><a href="focus-zone"><strong data-el="Κινητό ανάποδα" data-en="Phone face down">Κινητό ανάποδα</strong><span data-el="Μετράει όσο το κινητό μένει γυρισμένο" data-en="Counts while your phone stays face down">Μετράει όσο το κινητό μένει γυρισμένο</span></a></li><li><a href="reset"><strong data-el="Αναπνοή 2 λεπτών" data-en="Two-minute breathing">Αναπνοή 2 λεπτών</strong><span data-el="Μια παύση όταν νιώθεις πίεση" data-en="A pause when you feel pressure">Μια παύση όταν νιώθεις πίεση</span></a></li></ul></div>
-<div><h3 data-el="Μάθηση" data-en="Learn">Μάθηση</h3><ul class="links"><li><a href="library"><strong data-el="Βιβλιοθήκη" data-en="Library">Βιβλιοθήκη</strong><span data-el="Σύντομες ιδέες για συγκέντρωση, με πηγές" data-en="Short ideas about focus, with sources">Σύντομες ιδέες για συγκέντρωση, με πηγές</span></a></li><li><a href="practice#quiz"><strong data-el="Κουίζ" data-en="Quiz">Κουίζ</strong><span data-el="Βρες από πού να ξεκινήσεις" data-en="Find where to start">Βρες από πού να ξεκινήσεις</span></a></li><li><a href="exams"><strong data-el="Πλάνο εξετάσεων" data-en="Exam planner">Πλάνο εξετάσεων</strong><span data-el="Μαθήματα, ημερομηνίες και επαναλήψεις" data-en="Subjects, dates and revision">Μαθήματα, ημερομηνίες και επαναλήψεις</span></a></li></ul></div>
-<div><h3 data-el="Ο χώρος μου" data-en="My space">Ο χώρος μου</h3><ul class="links"><li><a href="my-nepsis"><strong data-el="Πρόοδος" data-en="Progress">Πρόοδος</strong><span data-el="Λεπτά, ημέρες και μετάλλια" data-en="Minutes, days and medals">Λεπτά, ημέρες και μετάλλια</span></a></li><li><a href="diary"><strong data-el="Ημερολόγιο" data-en="Diary">Ημερολόγιο</strong><span data-el="Κρυπτογραφημένο στη συσκευή σου" data-en="Encrypted on your device">Κρυπτογραφημένο στη συσκευή σου</span></a></li><li><a href="community"><strong data-el="Κοινότητα" data-en="Community">Κοινότητα</strong><span data-el="Διάβασε παρέα στο Discord" data-en="Study alongside others on Discord">Διάβασε παρέα στο Discord</span></a></li></ul></div>
-</div>
-</section>
-<section class="cta"><div><h2>Nepsis+</h2><p data-el="Βιβλία, workbooks, κοινότητα και co-working κάθε εβδομάδα. Η βασική εξάσκηση μένει δωρεάν." data-en="Books, workbooks, community and weekly co-working. The core practice stays free.">Βιβλία, workbooks, κοινότητα και co-working κάθε εβδομάδα. Η βασική εξάσκηση μένει δωρεάν.</p></div><a class="btn-quiet" href="premium" data-el="Δες το Nepsis+" data-en="See Nepsis+">Δες το Nepsis+</a></section>
+<section class="plus-band wall on-ember has-thing" aria-labelledby="plusTitle"><h2 id="plusTitle">Nepsis+</h2><p class="lead" data-el="Βιβλία, workbooks, κοινότητα και co-working κάθε εβδομάδα. Η βασική εξάσκηση μένει δωρεάν." data-en="Books, workbooks, community and weekly co-working. Core practice stays free.">Βιβλία, workbooks, κοινότητα και co-working κάθε εβδομάδα. Η βασική εξάσκηση μένει δωρεάν.</p><p class="actions"><a class="btn" href="premium" data-el="Δες το Nepsis+" data-en="See Nepsis+">Δες το Nepsis+</a></p><span class="thing" data-thing="premium"><img src="assets/things/premium.webp" width="440" height="440" alt="" loading="lazy"></span></section>
 </main>
 <div class="acc-scrim" id="accScrim" aria-hidden="true"></div>
 <div class="acc-modal" id="accModal" role="dialog" aria-modal="true" aria-labelledby="accTitle" aria-hidden="true">
@@ -111,6 +110,7 @@
 <!-- nepsis:scripts -->
 <script src="assets/js/site-config.js?v=210" defer></script>
 <script src="assets/js/shell.js?v=210" defer></script>
+<script src="assets/js/things.js?v=210" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" defer></script>
 <script src="assets/js/google-oauth.js?v=210" defer></script>
 <script src="assets/js/pages/home.js?v=210" defer></script>

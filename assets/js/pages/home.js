@@ -14,29 +14,18 @@ window.nepsisSupabaseClient = homepageSupabase;
   const translate = (en) => (window.NepsisI18n ? window.NepsisI18n.t(en) : en);
   const track = (name, props) => window.nepsisAnalytics?.track(name, props);
 
-  /* ---- the dial: hovering or focusing previews the time, a tap starts it ---- */
-  const arc = $("timeRingArc"), centre = $("timeRingCenter"), hint = $("timeRingHint");
-  const showTime = (minutes) => {
-    arc.style.strokeDashoffset = String(60 - minutes);
-    centre.textContent = minutes ? minutes + "′" : "";
-    hint.textContent = minutes ? say("πάτα και ξεκίνα", translate("tap to start")) : say(hint.dataset.el, translate(hint.dataset.en));
-  };
-  document.querySelectorAll(".time-choice").forEach((choice) => {
+  /* ---- the dial: turn the knob to choose, or press a time to start it at once ---- */
+  const startLink = $("heroStart");
+  const { studs } = window.NepsisTimeDial($("timeChooser"), startLink);
+  [startLink, ...studs].forEach((choice) => choice.addEventListener("click", (event) => {
     const minutes = Number(choice.dataset.minutes);
-    choice.addEventListener("pointerenter", () => showTime(minutes));
-    choice.addEventListener("focus", () => showTime(minutes));
-    choice.addEventListener("pointerleave", () => showTime(0));
-    choice.addEventListener("blur", () => showTime(0));
-    choice.addEventListener("click", (event) => {
-      showTime(minutes);
-      track("hero_cta_clicked", { section: "home", item_id: "phone_down" });
-      track("duration_chosen", { section: "home", duration: minutes });
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      event.preventDefault();
-      setTimeout(() => { location.href = choice.href; }, 260);
-    });
-  });
+    track("hero_cta_clicked", { section: "home", item_id: "phone_down" });
+    track("duration_chosen", { section: "home", duration: minutes });
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || choice === startLink) return;
+    event.preventDefault();
+    setTimeout(() => { location.href = choice.href; }, 380);   // long enough to see the knob arrive
+  }));
 
   /* ---- coming back: the next step kept at the end of a session, or the 10 minutes kept for today ----
      Only the record of whoever is signed in on this device is read, never another account's. */

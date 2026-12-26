@@ -1,15 +1,14 @@
 /* Exam plan: subjects, today's hours, what to review. */
 .planner-hero .btn{margin-top:24px}
 .section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
-.exam-plan,.recall-guide,.planner-grid,.revision-section,.exams-final,.ts-exams-card{margin-top:clamp(44px,8vw,80px);padding-top:clamp(24px,4vw,36px);border-top:1px solid var(--line-strong)}
+.exam-plan,.recall-guide,.planner-grid,.revision-section,.exams-final,.ts-exams-card{margin-top:clamp(44px,8vw,80px);}
 .exam-plan-sub,.mh-note,.plan-empty,.plan-note{margin-top:8px;color:var(--muted)}
 .plan-first-note{margin-top:14px;color:var(--accent);font-weight:600}
 .exam-plan[data-has-subjects=true] .plan-first-note{display:none}
 .exam-plan[data-has-subjects=false] :is(.exam-plan-hours,.exam-plan-priorities,.exam-plan-tabs,.exam-plan-panel,.exam-plan-today){display:none}
 .exam-plan-hours,.exam-plan-priorities{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;font-weight:600}
 #planHours{display:flex;gap:8px}
-.plan-chip,.exam-plan-tabs button{min-height:48px;min-width:56px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
-.plan-chip.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.exam-plan-tabs button{min-height:48px;background:none;font-weight:600}
 .plan-label{display:block;width:100%;font-weight:600}
 .exam-plan-today{margin-top:22px}
 .plan-block{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
@@ -20,7 +19,7 @@
 .exam-plan-panel{padding-top:20px}
 .exam-plan-panel p{max-width:var(--measure)}
 .exam-plan-panel :is(.btn,.tool-button){margin:16px 8px 0 0}
-.rc-cards{display:grid;gap:32px 56px;margin-top:24px}
+.rc-cards{display:grid;gap:20px;margin-top:24px}
 .rc-card svg{display:none}
 .rc-card p,.rc-card ol{margin-top:8px;color:var(--muted)}
 .rc-steps{padding-left:1.2em;list-style:decimal}
@@ -29,9 +28,8 @@
 .ts-exams-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
 .ts-exams-card p{margin-top:6px;color:var(--muted)}
 .ts-exams-link{display:inline-flex;align-items:center;min-height:48px;font-weight:600}
-.planner-grid{display:grid;gap:40px 64px}
-.subject-list{margin-top:20px}
-.subject-card{padding:20px 0;border-top:1px solid var(--line)}
+.planner-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.subject-list{display:grid;gap:20px;margin-top:20px}
 .subject-card-top{display:flex;justify-content:space-between;gap:16px}
 .subject-meta{display:flex;gap:8px;margin-top:4px;color:var(--muted);font-size:.95rem}
 .subject-date{color:var(--accent);font-weight:700;white-space:nowrap}
@@ -44,15 +42,14 @@
 .mini-btn,.text-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
 .mini-btn:hover,.text-btn:hover{background:var(--surface-2)}
 .mini-btn svg{width:18px;height:18px}
-.empty-card{padding:20px 0;color:var(--muted)}
+.empty-card{color:var(--muted)}
 .empty-card h3{color:var(--text);margin-bottom:6px}
 .empty-mark{display:none}
 #emptySubjects{display:grid}
-.planner-side{display:grid;gap:36px;align-content:start}
+.planner-side{display:grid;gap:20px;align-content:start}
 .today-stat{display:inline-grid;margin:14px 32px 14px 0}
-.today-stat strong,.mini-metrics strong{font-size:2rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.today-stat strong,.mini-metrics strong{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .today-stat span,.mini-metrics span{color:var(--muted);font-size:.95rem}
-.today-card h2,.workload-card h3{font-size:1.25rem}
 .today-card .btn{display:flex}
 .mini-metrics{display:flex;gap:28px;margin-top:14px}
 .mini-metrics div{display:grid;align-content:start}

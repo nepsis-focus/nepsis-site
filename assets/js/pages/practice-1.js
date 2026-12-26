@@ -88,9 +88,9 @@
       '<div class="top"><span>' + (currentLang === "el" ? "Στάδιο " : "Stage ") + (i + 1) + '</span><span class="dot2"></span></div>' +
       '<h3 data-stage-name></h3>' +
       '<div class="desc" data-stage-desc></div>' +
-      '<div class="ring"><svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="66" fill="none" stroke-width="10"/>' +
-      '<circle class="prog" cx="75" cy="75" r="66" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg>' +
-      '<div class="time" data-time>' + String(s.min).padStart(2, "0") + ':00</div></div>' +
+      '<div class="ring clock"><svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="66" fill="none" stroke-width="10"/>' +
+      '<circle class="prog" cx="75" cy="75" r="66" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg><span class="dial__knob"></span><span class="dial__mark"></span>' +
+      '<div class="time clock__time" data-time>' + String(s.min).padStart(2, "0") + ':00</div></div>' +
       '<label class="focus-intention-field" data-intention-field><span data-intention-label></span>' +
         '<input type="text" maxlength="200" autocomplete="off" enterkeyhint="done" data-intention-input>' +
       '</label>' +
@@ -396,6 +396,7 @@
     const ring = state.el.querySelector(".prog");
     renderTime(state.el.querySelector("[data-time]"), fmt(state.left));
     ring.setAttribute("stroke-dashoffset", String(C * (1 - state.left / state.total)));
+    window.NepsisKnob?.show(ring.closest(".ring"), state.left / 60);
     state.el.style.setProperty("--timer-progress", String(state.total ? (1 - state.left / state.total) : 0));
     if (pipState === state) renderPip();
   }
@@ -2537,7 +2538,8 @@
     }
   };
 
-  document.querySelectorAll(".growth-quick__choice[data-minutes]").forEach(function (choice) {
+  if (document.getElementById("timeChooser")) window.NepsisTimeDial(document.getElementById("timeChooser"), document.getElementById("practiceStart"));
+  document.querySelectorAll(".growth-quick__choice[data-minutes], .growth-start").forEach(function (choice) {
     choice.addEventListener("click", function (event) {
       const min = Number(choice.dataset.minutes);
       if (!timers[min]) return;

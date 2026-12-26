@@ -127,7 +127,7 @@ function head(page, prefix) {
     '<meta name="theme-color" content="#2B0D03">',
     '<meta name="color-scheme" content="dark">',
     `<link rel="preload" href="${prefix}assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>`,
-    `<link rel="preload" href="${prefix}assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>`,
+    `<link rel="preload" href="${prefix}assets/fonts/sofia-condensed-greek.woff2" as="font" type="font/woff2" crossorigin>`,
     ...css.map((c) => `<link rel="stylesheet" href="${prefix}assets/css/${c}.css?v=${VERSION}">`),
     `<script src="${prefix}assets/js/i18n.js?v=${VERSION}" defer></script>`
   ].join("\n");
@@ -137,9 +137,10 @@ function header(page, prefix) {
   const account = page.account
     ? `<button type="button" class="account" id="${page.account === true ? "accBtn" : page.account}" data-el="Σύνδεση" data-en="Sign in">Σύνδεση</button>`
     : `<a class="account" href="${prefix}my-nepsis" data-account-link data-el="Σύνδεση" data-en="Sign in">Σύνδεση</a>`;
-  const back = page.back === false ? "" : (() => {
+  const wall = page.group ? ` data-wall="${page.group}"` : "";
+  const back = page.back === false ? (wall ? `\n<span${wall} hidden></span>` : "") : (() => {
     const [href, el, en] = page.back || [prefix + "./", "Πίσω", "Back"];
-    return `\n<div class="wrap back-row"><a class="back" href="${href}"${page.back ? "" : " data-back"}>${icon('<path d="m15 5-7 7 7 7"/>')}<span${two(el, en)}>${el}</span></a></div>`;
+    return `\n<div class="wrap back-row"${wall}><a class="back" href="${href}"${page.back ? "" : " data-back"}>${icon('<path d="m15 5-7 7 7 7"/>')}<span${two(el, en)}>${el}</span></a></div>`;
   })();
   return `<a class="skip" href="#${page.mainId}" data-el="Πήγαινε στο περιεχόμενο" data-en="Skip to content">Πήγαινε στο περιεχόμενο</a>
 <header class="site-head"><div class="wrap site-head__in">
@@ -172,6 +173,7 @@ function scripts(page, prefix) {
     : `<script src="${prefix}assets/js/${s}.js?v=${VERSION}" defer></script>`);
   return [`<script src="${prefix}assets/js/site-config.js?v=${VERSION}" defer></script>`,
     `<script src="${prefix}assets/js/shell.js?v=${VERSION}" defer></script>`,
+    `<script src="${prefix}assets/js/things.js?v=${VERSION}" defer></script>`,
     ...own,
     `<script src="${prefix}assets/js/analytics.js?v=${VERSION}" defer></script>`].join("\n");
 }

@@ -1,21 +1,20 @@
 /* Break games: pick a level, pick a game, play. */
-.break-wrap{display:grid;justify-items:center;text-align:center}
-.break-hero p{margin:14px auto 0;max-width:38rem;color:var(--muted);font-size:1.15rem}
+.break-wrap>:not(.break-hero){text-align:center}
+.break-stage{margin-inline:auto}
 .break-wrap:has(#breakStage:not([hidden])) .break-hero{display:none}
 #breakHome{width:100%}
 .break-diff{display:flex;justify-content:center;gap:8px;margin:28px 0}
-.break-diff button,.break-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600;text-decoration:none}
-.break-diff .on,.break-pill--primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.break-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:var(--r-full);background:var(--umber);box-shadow:0 4px 0 var(--slab-edge);font-weight:700;text-decoration:none}
+.break-pill--primary{background:var(--btn);color:var(--on-btn);box-shadow:0 5px 0 var(--btn-edge)}
+.break-pill:active{transform:translateY(4px);box-shadow:none}
 .break-pill svg{width:18px;height:18px}
-.break-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px;text-align:left}
-.break-card{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:2px 16px;width:100%;padding:18px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}
-.break-card>*{grid-column:2}
-.break-card .break-num{grid-column:1;grid-row:1/span 3;display:grid;place-items:center;width:44px;height:44px;color:var(--accent)}
-.break-num svg{width:30px;height:30px}
-.break-card :is(h2,h3,strong){font-size:1.15rem;font-weight:700}
-.break-card p{color:var(--muted)}
-.break-go{grid-column:3!important;grid-row:1/span 3;color:var(--accent);font-weight:700}
-.break-card:hover :is(h2,h3,strong){color:var(--accent)}
+.break-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px 20px;text-align:left}
+.break-card{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:0 16px;width:100%;min-height:88px;padding:14px 18px;border:0;text-align:left;color:inherit}
+.break-card .break-num{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:inset 0 2px 0 rgba(255,243,226,.5),0 3px 0 var(--btn-edge)}
+.break-num svg{width:28px;height:28px}
+.break-card b{display:block;align-self:end;font-family:var(--display);font-size:1.45rem;font-weight:800;line-height:1.1}
+.break-card small{display:block;margin-top:3px;color:var(--muted);font-size:1rem;line-height:1.35}
+.break-card .break-go{display:none}
 .break-stage{width:min(560px,100%)}
 .break-back{display:flex;align-items:center;min-height:48px;padding:0;border:0;background:none;color:var(--muted);font-weight:600}
 .break-back:hover{color:var(--text)}

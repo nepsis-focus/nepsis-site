@@ -29,7 +29,7 @@
 <meta name="theme-color" content="#2B0D03">
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sofia-condensed-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/nepsis.css?v=210">
 <script src="assets/js/i18n.js?v=210" defer></script>
 <!-- /nepsis:head -->
@@ -53,10 +53,10 @@
 <section class="menu__group"><h2 data-el="Σχετικά" data-en="About">Σχετικά</h2><a href="premium" data-key="premium"><span>Nepsis+</span></a><a href="about" data-key="about"><span data-el="Τι είναι το Nepsis" data-en="What Nepsis is">Τι είναι το Nepsis</span></a><a href="how" data-key="how"><span data-el="Πώς δουλεύει" data-en="How it works">Πώς δουλεύει</span></a><a href="research" data-key="research"><span data-el="Η έρευνα" data-en="Research">Η έρευνα</span></a><a href="faq" data-key="faq"><span data-el="Ερωτήσεις" data-en="Questions">Ερωτήσεις</span></a><a href="contact" data-key="contact"><span data-el="Επικοινωνία" data-en="Contact">Επικοινωνία</span></a></section>
 <button type="button" class="menu__sounds" data-open-sounds><span data-el="Ήχοι συγκέντρωσης" data-en="Focus sounds">Ήχοι συγκέντρωσης</span></button>
 </nav>
-<div class="wrap back-row"><a class="back" href="./" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-el="Πίσω" data-en="Back">Πίσω</span></a></div>
+<div class="wrap back-row" data-wall="together"><a class="back" href="./" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-el="Πίσω" data-en="Back">Πίσω</span></a></div>
 <!-- /nepsis:header -->
 <main id="main" class="wrap">
-  <section class="page-heading wp-head">
+  <section class="page-heading wp-head has-thing">
     <div class="wp-head__copy">
       <h1><span data-el="Διάβασε" data-en="Study">Διάβασε</span> <em data-el="μαζί" data-en="together">μαζί</em></h1>
       <p class="wp-sub" data-el="Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά." data-en="The Nepsis community now lives on Discord: study rooms, daily goals, wins, playlists, a weekly programme and exam help — all in one place, in Greek and English.">Η κοινότητα του Nepsis ζει πλέον στο Discord: study rooms, στόχοι ημέρας, wins, playlist, πρόγραμμα και βοήθεια για εξετάσεις — όλα σε ένα μέρος, στα ελληνικά και στα αγγλικά.</p>
@@ -64,7 +64,7 @@
       <p class="muted small" data-el="Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord." data-en="Free. You only need a Discord account.">Δωρεάν. Χρειάζεσαι μόνο έναν λογαριασμό Discord.</p>
     </div>
     
-  </section>
+  <span class="thing" data-thing="mugs"><img src="assets/things/mugs.webp" width="440" height="440" alt=""></span></section>
   <section class="content-grid" aria-label="Τι θα βρεις στο Discord" data-aria-el="Τι θα βρεις στο Discord" data-aria-en="What you will find on Discord">
       <article class="info-card"><span class="eyebrow">Study Rooms</span><h2 data-el="Δωμάτια μελέτης" data-en="Study rooms">Δωμάτια μελέτης</h2><p data-el="Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study." data-en="Quiet rooms to study alongside others: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint and Night Study.">Ήσυχα δωμάτια για να διαβάζεις μαζί με άλλους: Solo Focus, Pomodoro 25/5, Co-working, Deep Work, Exam Sprint και Night Study.</p></article>
       <article class="info-card"><span class="eyebrow">#στόχοι-ημέρας</span><h2 data-el="Στόχοι ημέρας" data-en="Daily goals">Στόχοι ημέρας</h2><p data-el="Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ." data-en="Pick a ready-made goal for today or write your own, then check in in the evening.">Διάλεξε έναν έτοιμο στόχο για σήμερα ή γράψε τον δικό σου, και κάνε check-in το βράδυ.</p></article>
@@ -102,6 +102,7 @@
 <!-- nepsis:scripts -->
 <script src="assets/js/site-config.js?v=210" defer></script>
 <script src="assets/js/shell.js?v=210" defer></script>
+<script src="assets/js/things.js?v=210" defer></script>
 <script src="assets/js/analytics.js?v=210" defer></script>
 <!-- /nepsis:scripts -->
 </body>

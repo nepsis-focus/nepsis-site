@@ -1,5 +1,5 @@
 /* Diary: one quiet column to write in, entries beside it when there is room. */
-.privacy{margin-top:20px;max-width:var(--measure);padding-left:18px;border-left:3px solid var(--accent)}
+.privacy{margin-top:32px;max-width:var(--measure)}
 .privacy strong{display:block;margin-bottom:4px}
 .privacy span{color:var(--muted)}
 .lock-panel{max-width:520px;margin-top:32px}
@@ -10,11 +10,11 @@
 .have-diary{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .have-diary p{color:var(--muted)}
 #diaryApp{margin-top:32px}
-#diaryApp .panel{padding:0;background:none}
-.app-grid{display:grid;gap:48px 64px}
+.app-grid{display:grid;gap:24px}
 #entryBody{min-height:240px}
 .entries{margin-top:12px}
-.entry{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.entries{display:grid;gap:16px}
+.entry{padding:18px 20px;border-radius:var(--r-m);background:var(--umber);box-shadow:0 4px 0 var(--slab-edge);overflow-wrap:anywhere}
 .entry h3{font-size:1.1rem}
 .entry time,.entry .date{color:var(--muted);font-size:.95rem}
 .entry p{margin-top:6px;white-space:pre-wrap}

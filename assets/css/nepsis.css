@@ -1,7 +1,12 @@
 /* Nepsis design system. One file for every page: tokens, type, layout, controls, header, menu,
    footer and the small layers (sounds, consent, dialogs). Page-only rules live in css/pages/.
-   Dark by decision: warm brown canvas, apricot for the one thing to press. No white boxes. */
 
+   The idea: a shelf of real tools. Every section stands on a wall made of a material (paper, plaster,
+   felt) in a brand colour, things stand on wooden planks, and whatever you press is a slab with an
+   edge that goes down under the finger. See DESIGN.md. */
+
+@font-face{font-family:"Sofia Sans Condensed";font-weight:1 1000;font-display:swap;src:url(../fonts/sofia-condensed-greek.woff2) format("woff2");unicode-range:U+370-3FF}
+@font-face{font-family:"Sofia Sans Condensed";font-weight:1 1000;font-display:swap;src:url(../fonts/sofia-condensed-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-greek.woff2) format("woff2");unicode-range:U+370-3FF,U+1F00-1FFF}
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
@@ -16,9 +21,15 @@
   --line:rgba(251,186,114,.18); --line-strong:rgba(251,186,114,.5);
   --bad:#FFB4A0; --good:#CFE3A5;
   --shadow:0 24px 60px -20px rgba(20,5,0,.75);
-  --r-s:12px; --r-m:18px; --r-l:28px; --r-full:999px;
-  --gap:16px; --gutter:clamp(20px,5vw,40px); --page:1120px; --measure:66ch;
-  --section:clamp(48px,8vw,88px); --head:64px;
+  /* materials */
+  --plaster:url(../things/plaster.webp) 0 0/420px; --paper:url(../things/paper.webp) 0 0/420px; --felt:url(../things/felt.webp) 0 0/420px;
+  /* the main button: colour, its lower edge, its text */
+  --btn:var(--apricot); --btn-edge:#C27A35; --on-btn:var(--night);
+  --slab:var(--cocoa); --slab-edge:#1B0601;
+  --display:"Sofia Sans Condensed","Arial Narrow",Manrope,sans-serif;
+  --r-s:10px; --r-m:16px; --r-l:22px; --r-full:14px;
+  --gap:16px; --gutter:clamp(20px,5vw,40px); --page:1160px; --measure:66ch;
+  --section:clamp(48px,8vw,88px); --head:66px;
   --ease:cubic-bezier(.2,.7,.2,1);
   /* names older scripts still read */
   --fg:var(--text); --card:var(--surface); --border:var(--line); --primary:var(--accent); --wc-dock-clearance:16px;
@@ -26,12 +37,13 @@
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 16px);overflow-x:clip}
-body{margin:0;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;background:var(--bg);color:var(--text);
+html{background:var(--night);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 16px);overflow-x:clip}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;background:var(--felt) var(--night);background-blend-mode:soft-light;color:var(--text);
   font:400 1.0625rem/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:1.08;letter-spacing:-.03em}
-h2{font-size:clamp(1.45rem,2.6vw,1.95rem)}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(3.1rem,8vw,5.6rem);line-height:.94}
+h2{font-size:clamp(2.1rem,4.4vw,3.1rem);line-height:1}
 h3{font-size:1.15rem}
 h1 em,h2 em{font-style:normal}
 p{margin:0;text-wrap:pretty}
@@ -59,41 +71,101 @@ button:disabled{cursor:not-allowed;opacity:.55}
 main{flex:1 0 auto;width:min(var(--page),100% - 2*var(--gutter));margin-inline:auto;padding-block:clamp(16px,3vw,32px) var(--section)}
 main .wrap{width:100%}
 main>section+section,main>.wrap>section+section{margin-top:var(--section)}
-.wp-head,.page-heading,.page-title{max-width:44rem;padding-block:clamp(8px,3vw,32px) 0}
 .wp-sub,.lead{margin-top:16px;max-width:var(--measure);font-size:1.15rem;line-height:1.55;color:var(--muted)}
-.eyebrow,.section-kicker,.research-label{display:block;margin-bottom:8px;font-size:.875rem;font-weight:600;color:var(--accent)}
+.eyebrow,.section-kicker,.research-label{display:block;margin-bottom:6px;font-size:.95rem;font-weight:600;color:var(--accent)}
 .muted,.note,.tool-intro,.hint{color:var(--muted)}
 .section-heading{max-width:44rem;margin-bottom:28px}
 .section-heading p{margin-top:10px;color:var(--muted)}
 .daily-hero-actions,.wp-head__cta,.miss-actions,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:28px}
 .daily-hero-actions span,.wp-head__cta small{font-size:.95rem;color:var(--muted)}
 
-/* Text set side by side, separated by a rule instead of boxes. */
-.content-grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.info-card{padding-top:20px;border-top:1px solid var(--line-strong)}
-.info-card h2,.info-card h3{margin-bottom:8px}
+/* ---- slabs: anything that holds something ---- */
+.info-card,.panel,.card,.tool-panel,.fold,.practice-more,.faq-list details,.links,.menu__sounds,.slab,
+.me-day>.me-block,.me-grid .me-block,.subject-card,.empty-card,.rc-card,.today-card,.workload-card,.revision-guide,.break-card,.fz-card,.fz-form{
+  background:var(--plaster) var(--slab);background-blend-mode:soft-light;border-radius:var(--r-m);box-shadow:inset 0 1px 0 rgba(255,226,190,.13),0 4px 0 var(--slab-edge),0 16px 26px -16px rgba(20,5,0,.8)}
+.content-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.info-card{padding:22px 24px 26px}
+.info-card :is(h2,h3){margin-bottom:8px}
 .info-card p{color:var(--muted)}
 .info-card p+p{margin-top:10px}
-.info-number{display:block;margin-bottom:12px;font-size:.95rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.info-number{display:block;margin-bottom:6px;font-family:var(--display);font-size:3rem;line-height:1;font-weight:800;color:var(--accent)}
 a.info-card{display:block;text-decoration:none}
-a.info-card:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+a.info-card,.break-card,.links a{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background-color .16s}
+a.info-card:hover,.break-card:hover{--slab:var(--umber);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,226,190,.16),0 7px 0 var(--slab-edge),0 24px 30px -16px rgba(20,5,0,.8)}
+a.info-card:active,.break-card:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,226,190,.13),0 1px 0 var(--slab-edge)}
+.panel,.card,.tool-panel,.slab,.me-day>.me-block,.me-grid .me-block,.subject-card,.empty-card,.rc-card,.today-card,.workload-card,.revision-guide,.fz-card,.fz-form{padding:clamp(20px,3.4vw,32px)}
+:is(.info-card,.panel,.card,.tool-panel,.slab,.me-block,.subject-card,.empty-card,.rc-card,.today-card,.workload-card,.revision-guide) :is(h2,h3){font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.05}
+.panel .panel,.card .card{padding:0;background:none;box-shadow:none}
 
-.panel,.card,.tool-panel{padding:clamp(20px,3.4vw,32px);border-radius:var(--r-l);background:var(--surface)}
-.panel h2,.card h2,.tool-panel h2{font-size:1.35rem}
-.panel .panel,.card .card{padding:0;background:none}
+/* ---- walls: a full-width band of one material. --wall is the colour, --grain the material ---- */
+main{--wall:var(--cocoa);--grain:var(--plaster)}
+[data-wall=focus]~main{--wall:var(--apricot);--grain:var(--paper)}
+[data-wall=learn]~main,[data-wall=plus]~main{--wall:var(--ember)}
+[data-wall=me]~main,[data-wall=about]~main,[data-wall=none]~main,[data-wall=""]~main{--wall:var(--brandy)}
+[data-wall=together]~main{--wall:var(--clay)}
+.wall,.wp-head,.page-heading,.page-title{position:relative;isolation:isolate}
+:is(.wall,.wp-head,.page-heading,.page-title)::before{content:"";position:absolute;z-index:-2;inset:calc(var(--up,0px)*-1) calc(50% - 50vw) 0;background:var(--grain) var(--wall);background-blend-mode:soft-light}
+/* on paper the ink is dark and the buttons are fired clay */
+.on-paper,[data-wall=focus]~main :is(.wp-head,.page-heading,.page-title){--text:var(--night);--muted:#5A2208;--accent:var(--brandy);--on-accent:var(--cream);--line:rgba(43,13,3,.22);--line-strong:rgba(43,13,3,.55);--btn:var(--brandy);--btn-edge:#5A1405;--on-btn:var(--cream);--surface-2:rgba(43,13,3,.1);color:var(--text)}
+[data-wall=learn]~main :is(.wp-head,.page-heading,.page-title),[data-wall=plus]~main :is(.wp-head,.page-heading,.page-title),.on-ember{--muted:var(--cream);--accent:var(--cream)}
+.back-row{position:relative;z-index:1;height:0}
+.back-row .back{position:absolute;top:8px}
+[data-wall=focus].back-row{--text:var(--night);--muted:#5A2208;color:var(--night)}
+[data-wall=learn].back-row{--muted:var(--cream)}
 
-.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:32px;border-top:1px solid var(--line-strong)}
-.cta p{margin-top:6px;color:var(--muted)}
+/* The head of a page: its name on the wall and its object on the shelf. */
+.wp-head,.page-heading,.page-title{--plank:26px;display:flow-root;min-height:clamp(250px,34vw,400px);margin-top:calc(clamp(16px,3vw,32px)*-1);padding-block:72px calc(var(--plank) + 34px)}
+.has-thing{padding-right:min(38vw,400px)}
+.has-thing h1{margin-right:calc(min(38vw,400px)*-1 + min(12vw,150px))}
+:is(.wp-head,.page-heading,.page-title)::after,.shelf::after{content:"";position:absolute;z-index:-1;inset:auto calc(50% - 50vw) 0;height:var(--plank,26px);background:url(../things/plank.webp) 50% 0/max(100%,1300px) 100%;box-shadow:0 18px 22px -10px rgba(20,5,0,.6)}
+:is(.wp-head,.page-heading,.page-title)+*{margin-top:clamp(40px,6vw,72px)}
+
+/* ---- things: rendered objects that turn as the page moves ---- */
+.thing{position:relative;display:block;aspect-ratio:1;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.thing img{width:100%;height:100%;pointer-events:none}
+.thing i{position:absolute;inset:0;background-size:1500% 100%;background-repeat:no-repeat;opacity:0}
+.thing.is-live i{opacity:1}
+.thing.is-live img{opacity:0}
+.has-thing .btn{white-space:nowrap}
+.has-thing>.thing{position:absolute;right:0;bottom:calc(var(--plank) - 10px - .5vw);width:min(36vw,340px);cursor:grab}
+.has-thing>.thing:active{cursor:grabbing}
+
+/* ---- the opening of home and practice: words, a start button, the clay timer on its shelf ---- */
+.hero{--wall:var(--apricot);--grain:var(--paper);--plank:28px;display:grid;gap:8px 40px;margin-top:calc(clamp(16px,3vw,32px)*-1);padding-top:clamp(28px,4vw,48px)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:auto calc(50% - 50vw) 0;height:var(--plank);background:url(../things/plank.webp) 50% 0/max(100%,1300px) 100%;box-shadow:0 18px 22px -10px rgba(20,5,0,.6)}
+.hero h1{max-width:9em}
+.hero .dial{align-self:end;width:min(100%,360px);margin-bottom:calc(var(--plank) - 12px)}
+.hero__go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}
+.hero__go .btn{min-height:64px;padding-inline:32px;font-size:1.25rem}
+.hero__note{font-weight:600}
+.hero__cue{margin-top:22px;padding:14px 18px;border-radius:var(--r-m);background:rgba(43,13,3,.09)}
+.hero__cue a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+main>.hero+section{margin-top:0}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;padding-top:64px}.hero .dial{grid-row:1/3;grid-column:2;width:min(100%,540px)}.hero__act{padding-bottom:96px}}
+
+/* ---- the shelf: three things on a plank, their names under it ---- */
+.shelf{--t:min(34vw,250px);--plank:22px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.shelf::after{inset:calc(var(--t)*.72 - 9px) calc(min(var(--page)/2,50vw - var(--gutter)) - 50vw) auto auto;width:100vw}
+.shelf a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:calc(var(--plank) + 4px);font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
+.shelf .thing{justify-self:center;width:var(--t);margin-top:calc(var(--t)*-.28);transition:transform .3s var(--ease)}
+.shelf a:hover .thing{transform:translateY(-10px)}
+.shelf a:active .thing{transform:translateY(0) scale(.96)}
+.shelf a:hover>span:last-child{text-decoration:underline;text-underline-offset:.25em}
+
+.cta{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(24px,4vw,44px);border-radius:var(--r-l);
+  --text:var(--night);--muted:#5A2208;--btn:var(--brandy);--btn-edge:#5A1405;--on-btn:var(--cream);--line-strong:rgba(43,13,3,.55);--surface-2:rgba(43,13,3,.1);color:var(--night);
+  background:var(--paper) var(--apricot);background-blend-mode:soft-light;box-shadow:0 6px 0 #B86F2C,0 24px 34px -18px rgba(20,5,0,.8)}
+.cta p{margin-top:8px;color:var(--muted)}
 
 /* ---- controls ---- */
-.btn,.tool-button,.wp-btn--whop,button.primary,.button{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:0;border-radius:var(--r-full);
-  background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.0625rem;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;
-  transition:background-color .18s var(--ease),transform .18s var(--ease)}
-:is(.btn,.tool-button,.wp-btn--whop,button.primary,.button):is(:hover):not(:disabled){background:#FFCB92}
-:is(.btn,.tool-button,.wp-btn--whop,button.primary,.button):active:not(:disabled){transform:scale(.98)}
+.btn,.tool-button,.wp-btn--whop,button.primary,.button,.fz-start,.vi-start,.vi-entry__cta,.study-begin,.is-main,.card-btn--main{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px 13px;border:0;border-radius:var(--r-full);
+  background:var(--btn);color:var(--on-btn);font-weight:700;font-size:1.125rem;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;
+  box-shadow:inset 0 1.5px 0 rgba(255,243,226,.4),0 5px 0 var(--btn-edge),0 14px 18px -8px rgba(20,5,0,.55);transition:transform .12s var(--ease),box-shadow .12s var(--ease),filter .18s}
+:is(.btn,.tool-button,.wp-btn--whop,button.primary,.button,.fz-start,.vi-start,.vi-entry__cta,.study-begin,.is-main,.card-btn--main):is(:hover):not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+:is(.btn,.tool-button,.wp-btn--whop,button.primary,.button,.fz-start,.vi-start,.vi-entry__cta,.study-begin,.is-main,.card-btn--main):active:not(:disabled){transform:translateY(5px);box-shadow:inset 0 1.5px 0 rgba(255,243,226,.25),0 0 0 var(--btn-edge),0 3px 6px -2px rgba(20,5,0,.6)}
 .btn-ghost,.btn.secondary,.mini-button,button.secondary,.is-quiet,.btn-quiet{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border:1px solid var(--line-strong);border-radius:var(--r-full);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border:1.5px solid var(--line-strong);border-radius:var(--r-full);
   background:none;color:var(--text);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background-color .18s var(--ease)}
 :is(.btn-ghost,.btn.secondary,.mini-button,button.secondary,.is-quiet,.btn-quiet):hover:not(:disabled){background:var(--surface-2)}
 .icon-btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:inherit}
@@ -101,13 +173,13 @@ a.info-card:hover h3{text-decoration:underline;text-decoration-thickness:1px}
 .icon-btn svg{width:22px;height:22px}
 @media(max-width:400px){.btn,.tool-button,.wp-btn--whop,button.primary{padding-inline:20px;white-space:normal}}
 
-/* Choices: one row of equal pills. The chosen one is filled. */
-.pill,.chips button,.filter,.music-row button,.ambient-row button,.nepsis-ambient-pick{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border:1px solid var(--line-strong);border-radius:var(--r-full);
-  background:none;color:var(--text);font-weight:600;line-height:1.2;transition:background-color .18s var(--ease),border-color .18s var(--ease)}
-:is(.pill,.chips button,.filter,.music-row button,.ambient-row button,.nepsis-ambient-pick):hover{background:var(--surface-2)}
-:is(.pill,.filter,.music-row button,.ambient-row button).active,.chips button.sel,:is(.pill,.nepsis-ambient-pick,.filter,.chips button)[aria-pressed="true"]{
-  background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* Choices are keys: the chosen one stays pressed in, lit. */
+.pill,.chips button,.filter,.music-row button,.ambient-row button,.nepsis-ambient-pick,.break-diff button,.fz-durations button,.fz-modes button,.fz-pc-tabs button,.plan-chip,.vi-durations button,.contact-reason,.ts-choice,.brick-anchor,.plus-status__tabs button,.wb-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border:0;border-radius:var(--r-s);
+  background:var(--umber);color:var(--cream);font-weight:700;line-height:1.2;box-shadow:inset 0 1px 0 rgba(255,226,190,.16),0 4px 0 var(--slab-edge);transition:transform .12s var(--ease),box-shadow .12s var(--ease),background-color .18s}
+:is(.pill,.chips button,.filter,.music-row button,.ambient-row button,.nepsis-ambient-pick,.break-diff button,.fz-durations button,.fz-modes button,.fz-pc-tabs button,.plan-chip,.vi-durations button,.contact-reason,.ts-choice,.brick-anchor,.plus-status__tabs button,.wb-btn):hover{background:var(--clay)}
+:is(.pill,.chips button,.filter,.music-row button,.ambient-row button,.nepsis-ambient-pick,.break-diff button,.fz-durations button,.fz-modes button,.fz-pc-tabs button,.plan-chip,.vi-durations button,.contact-reason,.ts-choice,.brick-anchor,.plus-status__tabs button,.wb-btn):active,.contact-reason.on,.plus-status__tabs .is-on,:is(.pill,.filter,.music-row button,.ambient-row button,.fz-durations button,.fz-modes button,.fz-pc-tabs button).active,.break-diff .on,.plan-chip.is-on,.chips button.sel,:is(.pill,.nepsis-ambient-pick,.filter,.chips button,.vi-durations button,.plan-chip,.ts-choice,.brick-anchor)[aria-pressed="true"]{
+  background:var(--apricot);color:var(--night);transform:translateY(4px);box-shadow:inset 0 2px 5px rgba(90,20,5,.45),0 0 0 var(--slab-edge)}
 .chips,.music-row,.ambient-row{display:flex;flex-wrap:wrap;gap:10px}
 
 input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]),select,textarea{
@@ -127,8 +199,8 @@ label,.field-label,.field{display:block;font-weight:600}
 /* Sections that open. Always named after what is inside. */
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-.fold,.practice-more,.faq-list details{border-top:1px solid var(--line)}
-:is(.fold,.practice-more,.faq-list details):last-of-type{border-bottom:1px solid var(--line)}
+.fold,.practice-more,.faq-list details{padding-inline:20px}
+:is(.fold,.practice-more,.faq-list details)+:is(.fold,.practice-more,details){margin-top:14px}
 :is(.fold,.practice-more,.faq-list details)>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:16px 0;font-weight:700;font-size:1.1rem;line-height:1.35}
 :is(.fold,.practice-more,.faq-list details)>summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .22s var(--ease)}
 :is(.fold,.practice-more,.faq-list details)[open]>summary::after{transform:translateY(3px) rotate(225deg)}
@@ -182,7 +254,7 @@ summary::-webkit-details-marker{display:none}
 .menu__empty{padding:16px 0;color:var(--muted)}
 .menu__group{padding:18px 0 6px}
 .menu__group+.menu__group{border-top:1px solid var(--line)}
-.menu__group h2,.site-foot h2{margin-bottom:4px;font-size:.95rem;font-weight:600;letter-spacing:0;color:var(--accent)}
+.menu__group h2,.site-foot h2{margin-bottom:4px;font-family:inherit;font-size:.95rem;font-weight:600;letter-spacing:0;color:var(--accent)}
 .menu a{display:flex;align-items:center;min-height:46px;font-size:1.125rem;font-weight:600;text-decoration:none}
 .menu a:hover{color:var(--accent)}
 .menu a[aria-current]::after,.menu a.is-running::after{content:"";width:8px;height:8px;margin-left:10px;border-radius:50%;background:var(--accent)}
@@ -265,26 +337,42 @@ dialog::backdrop{background:rgba(20,5,0,.78)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{.site-head,.site-foot,.menu,.back-row{display:none}}
 
-/* ---- the dial: the five times sit where the minute hand would point ---- */
-.dial{position:relative;width:min(400px,100%);aspect-ratio:1;margin-inline:auto;container-type:inline-size}
-.dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.dial circle{fill:none}
-.dial__ticks{stroke:var(--accent);stroke-opacity:.38;stroke-width:7;stroke-dasharray:.16 .84;stroke-dashoffset:.08}
-.dial__arc{stroke:var(--accent);stroke-width:7;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .32s var(--ease)}
-.dial__center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none;font-weight:700;font-size:clamp(1.15rem,6cqw,1.4rem);line-height:1.2}
-.dial__center strong{font-size:18cqw;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.dial__center strong:not(:empty)+span{font-size:1rem;font-weight:600;color:var(--muted);margin-top:4px}
-.dial__center span{max-width:34cqw}
-.dial a{--a:calc(var(--m)*6deg);position:absolute;left:50%;top:50%;width:18cqw;height:18cqw;min-width:56px;min-height:56px;display:grid;place-items:center;border-radius:50%;
-  transform:translate(-50%,-50%) rotate(var(--a)) translateY(-41cqw) rotate(calc(var(--a)*-1));
-  background:var(--accent);color:var(--on-accent);font-size:clamp(1.35rem,6.6cqw,1.7rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-decoration:none;transition:background-color .18s,color .18s}
-.dial a:is(:hover,:focus-visible){background:#FFD9AE}
-.dial a:focus-visible{border-radius:50%}
-.links{border-top:1px solid var(--line)}
-.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+/* ---- the dial: a clay timer. The knob turns under the finger, the five studs start a time ---- */
+.dial{position:relative;width:min(430px,100%);aspect-ratio:1;margin-inline:auto;container-type:inline-size;background:url(../things/dial.webp) 50%/100% no-repeat;color:var(--night)}
+.dial__knob{position:absolute;left:27%;top:27%;width:46%;height:46%;background:url(../things/dial-knob.webp) 0 0/900% 100%;touch-action:none;cursor:grab;clip-path:ellipse(45% 45% at 50% 47%);border-radius:50%}
+.dial__knob:active{cursor:grabbing}
+.dial__knob:focus-visible{outline:none}
+.dial__knob:focus-visible~.dial__center{outline:3px solid var(--night);outline-offset:-2px}
+/* the mark on the knob: a flat line turned on the tilted face (24 degrees) */
+.dial__mark{position:absolute;left:50%;top:47%;width:0;height:0;pointer-events:none;transform:scaleY(.9135) rotate(calc(var(--v,25)*6deg))}
+.dial__mark::after{content:"";position:absolute;left:-.8cqw;top:-18.2cqw;width:1.6cqw;height:3.6cqw;border-radius:1cqw;background:var(--brandy)}
+.dial__center{position:absolute;left:50%;top:47%;width:25cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none;font-weight:700;line-height:1}
+.dial__center strong{font-family:var(--display);font-weight:800;font-size:16cqw;line-height:.8;letter-spacing:-.03em}
+.dial__center span{margin-top:1.6cqw;font-size:max(12px,3.4cqw);font-weight:700}
+.dial a{--a:calc(var(--m)*6deg);position:absolute;left:calc(50% + sin(var(--a))*31.6%);top:calc(50% - cos(var(--a))*28.9%);width:16cqw;height:16cqw;min-width:48px;min-height:48px;display:grid;place-items:center;border-radius:50%;
+  transform:translate(-50%,-50%);background:url(../things/dial-stud.webp) 50%/22cqw 22cqw no-repeat;background-origin:border-box;color:var(--night);
+  font-family:var(--display);font-size:max(1.4rem,7.4cqw);font-weight:800;letter-spacing:-.02em;text-decoration:none;transition:transform .14s var(--ease),filter .14s}
+.dial a:is(:hover,:focus-visible){filter:brightness(1.08);transform:translate(-50%,-54%)}
+.dial a:active{transform:translate(-50%,-46%) scale(.95);filter:brightness(.94)}
+.dial a:focus-visible{border-radius:50%;outline-color:var(--cream);outline-offset:-3px}
+
+/* The same clay timer, seen closer: the knob winds back as the time passes. */
+.clock{position:relative;width:min(430px,88vw);aspect-ratio:1;container-type:inline-size;background:url(../things/dial.webp) 50%/100% no-repeat;color:var(--night)}
+.clock svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(.9,.822) rotate(-90deg)}
+.clock circle{stroke-width:4.6}
+.clock circle{fill:none}
+.clock .track{stroke:none}
+.clock .prog{stroke:var(--apricot)}
+.clock .dial__knob{left:16.5%;top:16%;width:67%;height:67%;cursor:default;touch-action:auto}
+.clock .dial__mark::after{top:-27cqw}
+.clock__time{position:absolute;left:50%;top:46.5%;transform:translate(-50%,-50%);display:inline-flex;font-family:var(--display);font-size:20cqw;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.links{overflow:hidden}
+.links a{display:block;padding:14px 20px;text-decoration:none}
+.links>*+*{border-top:1px solid var(--line)}
 .links strong{display:block;font-size:1.1rem}
 .links span{color:var(--muted)}
-.links a:hover strong{color:var(--accent)}
+.links a:hover{background:rgba(251,186,114,.14)}
+.links a:active{transform:translateY(2px)}
 
 /* ---- analytics choice: a quiet card that never blocks the page behind it ---- */
 .nepsis-consent-panel{position:fixed;z-index:30;pointer-events:none;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,100vw - 24px);max-height:min(46svh,320px);overflow:auto;padding:18px 20px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
@@ -380,7 +468,7 @@ body.book-popup-open .book-popup-sheet{transform:translate(-50%,0);opacity:1;vis
 /* ---- reading pages: legal text, research, linked groups ---- */
 .small{font-size:.95rem}
 .prose{max-width:var(--measure);margin-top:36px;line-height:1.65}
-.prose h2{margin:1.8em 0 .5em;font-size:1.35rem}
+.prose h2{margin:1.5em 0 .4em;font-size:1.9rem}
 .prose h3{margin:1.2em 0 .3em;font-size:1.1rem}
 .prose p+p{margin-top:.8em}
 .prose ul{list-style:disc;padding-left:1.3em}
@@ -395,8 +483,8 @@ body.book-popup-open .book-popup-sheet{transform:translate(-50%,0);opacity:1;vis
 .link-groups{display:grid;gap:40px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .link-groups h2{margin-bottom:12px;font-size:1.3rem}
 .steps-list ol{margin-top:18px;counter-reset:n}
-.steps-list li{counter-increment:n;display:grid;grid-template-columns:2.2rem 1fr;padding:14px 0;border-top:1px solid var(--line)}
-.steps-list li::before{content:counter(n);color:var(--accent);font-weight:700}
+.steps-list li{counter-increment:n;display:grid;grid-template-columns:3rem 1fr;align-items:center;padding:8px 0}
+.steps-list li::before{content:counter(n);color:var(--accent);font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1}
 @media(min-width:860px){.research-panel{grid-template-columns:2fr 3fr}}
 .wp-head .wp-sub+.btn{margin-top:24px}
 .wp-head .btn+.small,.wp-head__cta+.small{margin-top:14px}

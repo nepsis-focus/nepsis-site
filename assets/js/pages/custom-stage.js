@@ -68,7 +68,7 @@
         (plan.leftoverMinutes ? " · " + fmt(plan.leftoverMinutes) + " stays yours" : ""));
       preview.textContent = plan.blocks.map((item) =>
         el(item.focusMinutes + "′ διάβασμα", item.focusMinutes + " min study") +
-        (item.breakAfterMinutes ? " → " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")
+        (item.breakAfterMinutes ? " " + el(item.breakAfterMinutes + "′ διάλειμμα", item.breakAfterMinutes + " min break") : "")
       ).join(" · ");
     }
     function setFree(free) {

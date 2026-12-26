@@ -131,7 +131,7 @@
       const source=document.createElement("a");source.href=data.researchSource;source.target="_blank";source.rel="noopener noreferrer";source.className="coach-research-source";source.textContent=tr("Πηγή έρευνας (Frontiers in Psychology, 2025)","Research source (Frontiers in Psychology, 2025)");message.appendChild(source);
     }
     const blocks=core.buildBlocks(plan.focusMinutes,plan.blockMinutes,plan.breakMinutes);
-    $("coachPlanBlocks").textContent=blocks.map(item=>tr(item.focusMinutes+"′ εστίαση",""+item.focusMinutes+" min focus")+(item.breakAfterMinutes?" → "+tr(item.breakAfterMinutes+"′ διάλειμμα",item.breakAfterMinutes+" min break"):"")).join(" · ");
+    $("coachPlanBlocks").textContent=blocks.map(item=>tr(item.focusMinutes+"′ εστίαση",""+item.focusMinutes+" min focus")+(item.breakAfterMinutes?" "+tr(item.breakAfterMinutes+"′ διάλειμμα",item.breakAfterMinutes+" min break"):"")).join(" · ");
     const start=new URL("practice",window.location.href);
     start.searchParams.set("custom","1");start.searchParams.set("coachStart",String(blocks[0].focusMinutes));
     start.searchParams.set("customTotal",String(plan.focusMinutes));start.searchParams.set("customBlock",String(plan.blockMinutes));

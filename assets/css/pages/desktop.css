@@ -1,7 +1,7 @@
 /* Windows timer: what it does, two pictures of it, one download. */
 .timer-shots{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .timer-shots figcaption{margin-top:12px;color:var(--muted)}
-.tray{max-width:360px;padding:18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.tray{max-width:360px;padding:18px;border-radius:var(--r-m);background:var(--surface);box-shadow:0 6px 0 var(--slab-edge),0 24px 34px -18px rgba(20,5,0,.8)}
 .tray-brand{font-weight:700}
 .tray-dot{display:none}
 .tray-card{display:grid;gap:12px;margin-top:12px}
