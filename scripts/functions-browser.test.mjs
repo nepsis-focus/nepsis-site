@@ -373,8 +373,33 @@ flows["contact: topic, checks, opens a ready email"] = async (page) => {
 };
 
 /* ---- progress and account ---- */
+flows["library: a card opens and closes"] = async (page) => {
+  await page.goto(base + "/library");
+  const book = page.locator(".card__book").first();
+  assert.equal(await book.locator(".card__page").isVisible(), false);
+  await book.locator("summary").click();
+  await book.locator(".card__page a").first().waitFor({ state: "visible" });
+  // Open, it is a light page with dark ink.
+  await page.waitForFunction(() => document.querySelector(".card").classList.contains("is-open"));
+  const [ink, sheet] = await book.locator("h2").evaluate((h) => [h, h.closest(".card")].map((e, i) => getComputedStyle(e)[i ? "backgroundColor" : "color"].match(/\d+/g).map(Number)));
+  assert.ok(ink[1] < 60 && sheet[0] > 220, `${ink} on ${sheet}`);
+  await book.locator("summary").click();
+  await book.locator(".card__page").waitFor({ state: "hidden" });
+};
+flows["premium: month or year, one button at a time"] = async (page) => {
+  await page.goto(base + "/premium");
+  const month = page.locator(".bvp-cta-primary"), year = page.locator(".bvp-year");
+  assert.equal(await month.isVisible(), true); assert.equal(await year.isVisible(), false);
+  await page.locator("label:has(#planYear)").click();
+  await year.waitFor({ state: "visible" });
+  assert.equal(await month.isVisible(), false);
+  assert.match(await year.innerText(), /Whop/); assert.match(await year.getAttribute("href"), /^https:\/\/whop\.com\//);
+};
 flows["my nepsis: mission, goal, routine, profile stay after reload"] = async (page) => {
   await page.goto(base + "/my-nepsis");
+  // A first visit shows one thing for today; the drawers are closed until they hold something.
+  for (const id of ["mission", "progress", "goals", "profile"]) assert.equal(await page.locator(`#${id}`).evaluate((d) => d.open), false, id);
+  for (const id of ["mission", "goals", "profile"]) await page.locator(`#${id} > summary`).click();
   await page.locator("#missionInput").fill("Δύο ασκήσεις");
   await page.locator("#missionForm button[type=submit]").click();
   await page.locator("#missionDone:not([disabled])").click();
@@ -388,6 +413,7 @@ flows["my nepsis: mission, goal, routine, profile stay after reload"] = async (p
   await page.waitForFunction(() => document.querySelector("#missionInput").value === "Δύο ασκήσεις");
   const main = await page.locator("main").innerText();
   assert.match(main, /φυσική/); assert.match(main, /Νερό/);
+  assert.equal(await page.locator("#goals").evaluate((d) => d.open), true);
   assert.equal(await page.locator("#profileName").inputValue(), "Άλεξ");
 };
 flows["my nepsis: today's step changes and is marked done"] = async (page) => {

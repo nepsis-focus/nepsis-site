@@ -2,7 +2,9 @@
 .fz-main{margin-top:clamp(32px,5vw,56px);display:grid;gap:40px 72px;align-items:start}
 .fz-lead{margin-top:16px;font-size:1.15rem;line-height:1.55;color:var(--muted)}
 
-.fz-ritual h2{font-size:1.3rem}
+.fz-ritual{padding:22px clamp(20px,3vw,28px) 24px;border-radius:var(--r-m);box-shadow:0 5px 0 var(--slab-edge),0 18px 26px -16px rgba(20,5,0,.8)}
+.fz-ritual.sheet{--slab:var(--sand);--slab-edge:#A9774A}
+.fz-ritual h2{font-size:1.7rem}
 .fz-ritual>p{margin-top:8px;color:var(--muted)}
 .fz-ritual ol{margin-top:14px}
 .fz-ritual li{display:grid;grid-template-columns:3.4rem 1fr;align-items:center;padding:9px 0}

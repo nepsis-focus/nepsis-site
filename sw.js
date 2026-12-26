@@ -1,7 +1,7 @@
-/* Nepsis v211: privacy page names Cloudflare statistics */
+/* Nepsis v212: drawers, books that open, one Nepsis+ choice, livelier pages */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v211';
+const CACHE_VERSION = 'nepsis-v212';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -22,7 +22,7 @@ const JS = [
 ];
 const THINGS = [
   'abacus', 'blocks', 'books', 'bowl', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'lens', 'mugs',
-  'notebook', 'pad', 'paper', 'phone', 'plank', 'plaster', 'premium'
+  'notebook', 'pad', 'paper', 'phone', 'plank', 'plaster', 'premium', 'timer'
 ];
 // What the installed app needs to open without a connection: the pages people use offline and what
 // they are made of. Everything else is kept the first time it is opened.

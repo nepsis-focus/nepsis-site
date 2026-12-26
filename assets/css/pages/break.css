@@ -11,6 +11,11 @@
 .break-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px 20px;text-align:left}
 .break-card{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:0 16px;width:100%;min-height:88px;padding:14px 18px;border:0;text-align:left;color:inherit}
 .break-card .break-num{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:inset 0 2px 0 rgba(255,243,226,.5),0 3px 0 var(--btn-edge)}
+/* the discs are the pieces of the wooden toy, one colour after the other */
+.break-card:nth-child(5n+2) .break-num{background:var(--bronze);color:var(--cream);box-shadow:inset 0 2px 0 rgba(255,243,226,.35),0 3px 0 #7A2F06}
+.break-card:nth-child(5n+3) .break-num{background:var(--cream);box-shadow:inset 0 2px 0 #fff,0 3px 0 #C39C6E}
+.break-card:nth-child(5n+4) .break-num{background:var(--brandy);color:var(--cream);box-shadow:inset 0 2px 0 rgba(255,243,226,.3),0 3px 0 #4B1003}
+.break-card:nth-child(5n) .break-num{background:var(--sand);box-shadow:inset 0 2px 0 rgba(255,243,226,.6),0 3px 0 #A9774A}
 .break-num svg{width:28px;height:28px}
 .break-card b{display:block;align-self:end;font-family:var(--display);font-size:1.45rem;font-weight:800;line-height:1.1}
 .break-card small{display:block;margin-top:3px;color:var(--muted);font-size:1rem;line-height:1.35}

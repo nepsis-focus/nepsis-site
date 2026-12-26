@@ -131,6 +131,9 @@ await Promise.all(Array.from({ length: 4 }, async () => {
         await page.setViewportSize({ width: 320, height: 640 });
         await page.waitForTimeout(120);
         check(`[320px] ${path} no-horizontal-overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        const small = await page.evaluate(look);
+        check(`REGRESSION no-sideways-clipping [320px] ${path}`, !small.offSide.length, small.offSide.join("; "));
+        check(`[320px] ${path} button-text-fits`, !small.tight.length, small.tight.join("; "));
       }
       await page.context().close();
     } catch (error) { check(`${at} opens`, false, error.message); }

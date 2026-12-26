@@ -4,6 +4,21 @@
 .bvp-panel h2{font-size:2.4rem}
 .bvp-prices{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:14px}
 .bvp-prices strong{display:block;font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* month or year: two keys, one stays pressed, and the one button below follows it */
+.bvp-choice{width:100%;margin-top:14px}
+.bvp-choice legend{margin-bottom:12px;font-weight:600}
+.bvp-choice label{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:0 16px;padding:12px 18px 13px;border-radius:var(--r-m);background:var(--cocoa);color:var(--cream);line-height:1.25;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,226,190,.18),0 6px 0 var(--slab-edge);transition:transform .14s var(--ease),box-shadow .14s var(--ease),background-color .18s}
+.bvp-choice label+label{margin-top:14px}
+.bvp-choice input{grid-row:1/3;color-scheme:light;accent-color:var(--brandy)}
+.bvp-choice strong{font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bvp-choice span{font-size:.95rem}
+.bvp-choice label:hover{background:var(--umber)}
+.bvp-choice label:has(:checked){background:#FBDDB4;color:var(--night);transform:translateY(5px);box-shadow:inset 0 2px 6px rgba(90,20,5,.45),0 1px 0 var(--slab-edge)}
+.bvp-choice label:has(:focus-visible){outline:3px solid var(--night);outline-offset:3px}
+.bvp-choice input:focus-visible{outline:none}
+.bvp-plus:has(#planYear:checked) .bvp-cta-primary,.bvp-plus:not(:has(#planYear:checked)) .bvp-year{display:none}
+.bvp-plus .bvp-actions{width:100%;margin-top:22px}
+.bvp-plus .bvp-actions .btn{width:100%;min-height:62px;font-size:1.2rem}
 .bvp-list{display:grid;gap:8px;margin:22px 0}
 .bvp-list li{padding-left:26px;position:relative}
 .bvp-list li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:6px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
@@ -11,16 +26,17 @@
 .bvp-list .bvp-no::before{top:.7em;height:0;border-width:0 0 2.5px;transform:none}
 .bvp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
 .bvp-plus{--btn:var(--brandy);--btn-edge:#5A1405;--on-btn:var(--cream);padding:clamp(24px,4vw,40px);border-radius:var(--r-l);background:url(../../things/paper.webp) 0 0/420px var(--apricot);background-blend-mode:soft-light;color:var(--night);box-shadow:0 7px 0 #B86F2C,0 26px 36px -18px rgba(20,5,0,.85)}
-.bvp-plus .bvp-year{background:none;box-shadow:inset 0 0 0 1.5px var(--night);color:var(--night)}
-.bvp-plus .bvp-year:hover:not(:disabled){background:rgba(43,13,3,.1)}
-.premium-launch-offer{margin-top:18px;font-weight:600}
-.bvp-plus .small{margin-top:8px}
+.premium-launch-offer{margin-top:14px;font-weight:600}
+.bvp-plus .small{margin-top:14px}
+.bvp-plus .bvp-list{margin-bottom:0}
 .bvp-book{padding-block:clamp(8px,3vw,32px)}
 .bvp-note{max-width:var(--measure);color:var(--muted)}
 .np-value>h2{margin:44px 0 20px}
 .np-value>h2:first-child{margin-top:0}
-.np-week{display:grid;gap:0}
-.np-week li{display:grid;grid-template-columns:8.4rem 1fr;align-items:baseline;padding:8px 0}
+/* the week as a sheet of a planner */
+.np-week{padding:10px clamp(20px,3.4vw,32px) 14px;border-radius:var(--r-m);box-shadow:0 5px 0 var(--slab-edge),0 18px 26px -16px rgba(20,5,0,.8)}
+.np-week li{display:grid;grid-template-columns:7.6rem 1fr;align-items:baseline;padding:12px 0}
+.np-week li+li{border-top:1.5px solid var(--line)}
 .np-week b{color:var(--accent);font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1.1}
 .np-always{margin-top:44px}
 .np-always p{margin-top:10px;max-width:var(--measure);color:var(--muted)}

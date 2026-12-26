@@ -1,22 +1,37 @@
-/* Library: search, one row of topics, then the articles to read. */
+/* Library: search, one row of topics, then the cards. A card is a small book: its spine says the topic,
+   its cover the title and one sentence, and a tap opens it on a paper page. */
 .search{margin-top:32px;max-width:520px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filters{display:flex;gap:8px;margin:14px calc(var(--gutter)*-1) 0;padding:6px var(--gutter) 12px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.filters::-webkit-scrollbar{display:none}
 .filter{flex:none}
-main>#cards.grid{display:grid;gap:24px;margin-top:28px}
-#cards .card{display:flex;flex-direction:column;padding:22px clamp(20px,3vw,30px) 18px;scroll-margin-top:90px}
+main>#cards.grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:20px 24px;margin-top:16px}
+#cards .card{--spine:var(--apricot);position:relative;padding:12px clamp(18px,3vw,28px) 4px calc(clamp(18px,3vw,28px) + 16px);scroll-margin-top:90px;transition:none}
+#cards .card::before{content:"";position:absolute;inset:0 auto 0 0;width:16px;border-radius:var(--r-m) 0 0 var(--r-m);background:url(../../things/paper.webp) 0 0/420px var(--spine);background-blend-mode:soft-light;box-shadow:inset -3px 0 4px -2px rgba(43,13,3,.55)}
+#cards .card[data-category=learning]{--spine:var(--bronze)}
+#cards .card[data-category=habits]{--spine:var(--brandy)}
+#cards .card[data-category=rest]{--spine:var(--sand)}
+#cards .card[data-category=calm]{--spine:#F9E6CC}
 #cards .card[hidden]{display:none}
-.meta{display:flex;align-items:center;gap:14px;margin-bottom:10px;color:var(--muted);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;color:var(--muted);font-size:.9rem;white-space:nowrap}
 .meta .tag{color:var(--accent);font-weight:600}
 .save-article{margin-left:auto;min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font-weight:600}
 .save-article:hover,.save-article[aria-pressed=true]{color:var(--accent)}
-#cards .card h2{font-size:1.4rem;cursor:pointer;text-wrap:balance}
-#cards .card h2:hover{color:var(--accent)}
-#cards .card>p{margin-top:10px;color:var(--muted)}
-.try{margin-top:16px}
+.card__book>summary{position:relative;padding:2px 0 16px}
+.card__book>summary::after{content:"";position:absolute;right:4px;top:8px;width:11px;height:11px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .22s var(--ease)}
+.card__book[open]>summary::after{transform:translateY(5px) rotate(225deg)}
+#cards .card h2{padding-right:34px;font-size:1.5rem;text-wrap:balance}
+.card__book>summary:hover h2{color:var(--accent)}
+.card__book p{margin-top:8px;color:var(--muted)}
+.card__page{padding-bottom:12px}
+.card__page>p:first-child{margin-top:0}
+/* open: the paper page, with dark ink */
+#cards .card.is-open{--slab:var(--apricot);--slab-edge:#B86F2C;--text:var(--night);--muted:#5A2208;--accent:var(--brandy);--line-strong:rgba(43,13,3,.55);background-image:url(../../things/paper.webp);color:var(--text)}
+.try{margin-top:14px}
 .try strong{display:block;color:var(--accent)}
 .source{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:12px}
 .source a,.read-more{display:inline-flex;align-items:center;min-height:44px}
 .source small{color:var(--muted);font-size:.9rem}
+:is(.source a,.read-more){margin-right:20px;font-weight:600}
 #empty{color:var(--muted)}
 .coach-library-highlight h2{color:var(--accent)}
 .whop-upsell{margin-top:48px}
@@ -25,4 +40,5 @@ main>#cards.grid{display:grid;gap:24px;margin-top:28px}
 .library-coach-cta{margin-top:40px}
 .library-coach-cta h2{font-size:1.4rem}
 /* The latest article spans the row; the rest pair up when there is room. */
-@media(min-width:860px){main>#cards.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){main>#cards.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.save-article{margin-left:0;padding-left:0}}
