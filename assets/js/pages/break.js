@@ -76,9 +76,6 @@
   try { levels = JSON.parse(localStorage.getItem("nepsis-break-levels") || "{}") || {}; } catch (_) { levels = {}; }
   const levelOf = (game) => Math.max(1, Number(levels[game[4]]) || 1);
 
-  // The React islands shell re-renders <main> from serialized markup and
-  // re-runs this script; clear any serialized cards first so re-running
-  // rebuilds exactly ten live, tappable cards instead of duplicating them.
   menu.replaceChildren();
   games.forEach((game, index) => {
     const card = document.createElement("button");

@@ -1,5 +1,5 @@
 /* Brick ritual (v197): anchor chooser (none preselected) + phone flips
- * face-down on tap. Delegated clicks survive islands re-render.
+ * face-down on tap. One delegated click handles every card.
  * No app-locking claim, no guilt/streak. */
 (function () {
   var chosen = null;

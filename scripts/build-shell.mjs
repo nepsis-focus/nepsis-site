@@ -140,7 +140,7 @@ function header(page, prefix) {
   const wall = page.group ? ` data-wall="${page.group}"` : "";
   const back = page.back === false ? (wall ? `\n<span${wall} hidden></span>` : "") : (() => {
     const [href, el, en] = page.back || [prefix || "./", "Πίσω", "Back"];
-    return `\n<div class="wrap back-row"${wall}><a class="back" href="${href}"${page.back ? "" : " data-back"}>${icon('<path d="m15 5-7 7 7 7"/>')}<span${two(el, en)}>${el}</span></a></div>`;
+    return `\n<nav class="wrap back-row"${wall} aria-label="Επιστροφή" data-aria-el="Επιστροφή" data-aria-en="Go back"><a class="back" href="${href}"${page.back ? "" : " data-back"}>${icon('<path d="m15 5-7 7 7 7"/>')}<span${two(el, en)}>${el}</span></a></nav>`;
   })();
   return `<a class="skip" href="#${page.mainId}" data-el="Πήγαινε στο περιεχόμενο" data-en="Skip to content">Πήγαινε στο περιεχόμενο</a>
 <header class="site-head"><div class="wrap site-head__in">

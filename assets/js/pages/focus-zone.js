@@ -76,8 +76,8 @@
   });
 
   /* ---------- zone drag / size / keys ---------- */
-  var zonePos = { x: 50, y: 54 };
-  function placeZone() { els.zone.style.left = zonePos.x + "%"; els.zone.style.top = zonePos.y + "%"; }
+  var zonePos = { x: 50, y: 42 };
+  function placeZone() { els.zone.style.left = zonePos.x + "%"; els.zone.style.top = zonePos.y + "%"; els.zone.setAttribute("aria-valuenow", Math.round(zonePos.x)); }
   var drag = null;
   els.zone.addEventListener("pointerdown", function (e) {
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: zonePos.x, oy: zonePos.y };

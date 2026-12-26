@@ -134,12 +134,5 @@
     else main.appendChild(wrap);
   }
   quietChoice();
-  /* Islands hydrate after load and can replace page content: re-add the
-     quiet choice a few times if it was wiped. */
-  var quietTries = 0;
-  var quietTimer = setInterval(function () {
-    quietTries += 1; quietChoice();
-    if (quietTries >= 6) clearInterval(quietTimer);
-  }, 1000);
   window.nepsisBookPopup = { open: open, close: close, config: BOOK };
 })();

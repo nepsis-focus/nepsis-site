@@ -229,7 +229,6 @@ summary::-webkit-details-marker{display:none}
 @media(min-width:960px){.site-nav{display:flex}}
 @media(max-width:480px){.site-head__end{gap:0}.account,.nepsis-lang-btn{padding:0 9px;font-size:.95rem}}
 @media(max-width:360px){.brand span{display:none}}
-.back-row{padding-top:12px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-right:12px;color:var(--muted);font-weight:600;font-size:1rem;text-decoration:none}
 .back:hover{color:var(--text)}
 .back svg{width:20px;height:20px;margin-left:-6px}
@@ -328,7 +327,6 @@ dialog::backdrop{background:rgba(20,5,0,.78)}
 .np-undo-toast{position:fixed;z-index:70;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 32px);padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface-2);box-shadow:var(--shadow);overflow:hidden}
 .np-undo-btn{min-height:44px;padding:0 16px;border:0;border-radius:var(--r-full);background:var(--accent);color:var(--on-accent);font-weight:700}
 .np-undo-bar{position:absolute;inset:auto 0 0 0;height:3px;background:var(--accent);transform-origin:left}
-.np-tab-indicator{display:none}
 
 /* ---- one quiet entrance, only when motion is welcome ---- */
 @media(prefers-reduced-motion:no-preference){
@@ -496,3 +494,6 @@ main>p:has(>.btn-quiet){margin-top:32px}
 figure{margin:0}
 .page-heading h1+p,.page-title h1+p{margin-top:14px;color:var(--muted)}
 .page-heading+.content-grid{margin-top:36px}
+/* Signed in: a tick after the account button; the words are for screen readers. */
+.nepsis-auth-state{display:inline-grid;margin:0 4px 0 -2px;color:var(--accent);font-weight:700}
+.nepsis-auth-state-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

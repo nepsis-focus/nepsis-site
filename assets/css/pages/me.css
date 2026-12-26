@@ -23,6 +23,7 @@
 .me-block label,.field-label{display:block;margin:16px 0 8px;font-weight:600}
 .me-block form>.btn,.me-block>.btn{margin-top:16px}
 .me-block .mini-button{margin-top:12px}
+@media(max-width:480px){.me-block .mini-button{padding-inline:14px}}
 .me-block textarea.input{min-height:96px}
 .tool-message:not(:empty),.sync-status:not(:empty){margin-top:12px;color:var(--accent)}
 .mission-hint,.routine-note,.privacy,.diary-private-note{margin-top:12px;font-size:.95rem;color:var(--muted)}

@@ -62,6 +62,7 @@ function createElement(ids, tag) {
   };
   node.classList = {
     toggle() {},
+    contains(name) { return node.className.split(/\s+/).includes(name); },
     add(name) { node.className = (node.className + " " + name).trim(); },
     remove(name) { node.className = node.className.split(/\s+/).filter((part) => part !== name).join(" "); node.removed.push(name); }
   };
@@ -331,6 +332,16 @@ test("a returned session shows the signed-in state, toast, and cleaned URL", asy
   assert.match(page.ids["nepsis-auth-notice"].textContent, /owner@example.com/);
   assert.equal(page.history.next, "/");
   assert.equal(modal.className.includes("open"), false);
+});
+
+test("a stored session is shown quietly: no message, no stolen focus", async () => {
+  const page = loadAuth("https://nepsis.dev/practice");
+  const control = button(page, "accBtn");
+  page.auth.watchPopupCompletion(mockClient({ session }));
+  await flush();
+  assert.equal(control.dataset.nepsisSignedIn, "true");
+  assert.equal(page.ids["nepsis-auth-notice"], undefined);
+  assert.notEqual(control.focused, true);
 });
 
 test("a PKCE code is exchanged and a hash session can be restored", async () => {

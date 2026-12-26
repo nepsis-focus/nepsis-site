@@ -12,8 +12,8 @@
 .extras{max-width:760px;margin-inline:auto}
 main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
 .fold__body{display:grid;gap:28px;padding:4px 0 28px}
-.fold__body h3{font-size:1.2rem}
-.fold__body h3+p{margin-top:6px;color:var(--muted)}
+.fold__body :is(h2,h3){font-size:1.2rem}
+.fold__body :is(h2,h3)+p{margin-top:6px;color:var(--muted)}
 .break-option,.daily-challenge,.plain{display:grid;justify-items:start;gap:14px}
 .break-option+*,.daily-challenge+*{padding-top:28px;border-top:1px solid var(--line)}
 .practice-end__row{display:flex;gap:28px;justify-content:center;margin-top:32px}
@@ -108,7 +108,7 @@ main>.hero+.extras{margin-top:clamp(36px,5vw,56px)}
 .flow-dot:is(.is-active,.is-done) i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .flow-line{width:24px;height:1px;background:var(--line-strong)}
 @media(max-width:460px){.flow-dot:not(.is-active) em{display:none}}
-.flow-step h3{font-size:1.5rem}
+.flow-step :is(h2,h3){font-size:1.5rem}
 .flow-sub,.flow-note{color:var(--muted);margin-top:8px}
 .flow-step>.btn{margin:20px 6px 0}
 .free-time-chips,.custom-stage-patterns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}

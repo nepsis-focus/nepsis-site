@@ -201,7 +201,15 @@
     resetBusyButtons();
   }
 
+  function accountDialogOpen() {
+    return ["accountModal", "accModal"].some(function (id) {
+      var modal = document.getElementById(id);
+      return !!(modal && modal.classList && modal.classList.contains("open"));
+    });
+  }
+
   function closeAccountDialogs() {
+    var wasOpen = accountDialogOpen();
     ["accountModal", "accModal"].forEach(function (id) {
       var modal = document.getElementById(id);
       if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); }
@@ -210,7 +218,7 @@
     if (scrim) { scrim.classList.remove("open"); scrim.setAttribute("aria-hidden", "true"); }
     if (document.body) document.body.classList.remove("auth-modal-open");
     var opener = document.getElementById("accBtn") || document.getElementById("accountBtn");
-    if (opener && typeof opener.focus === "function") opener.focus();
+    if (wasOpen && opener && typeof opener.focus === "function") opener.focus();
   }
 
   function readAuthCallback(href) {
@@ -393,7 +401,12 @@
       if (session && session.user && (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED")) {
         updateSignedInIndicator(session, document.documentElement.lang);
         if (event === "SIGNED_IN") {
-          announceOnce(session, document.documentElement.lang);
+          /* Supabase also sends SIGNED_IN for a session it finds stored, on
+             every page and on every return to the tab. Only a sign-in the
+             person just made is announced. */
+          if (pendingOnArrival || (callback && callback.present) || readOAuthPending() || accountDialogOpen()) {
+            announceOnce(session, document.documentElement.lang);
+          }
           clearOAuthPending();
           resetBusyButtons();
           if ((callback && callback.present) || pendingOnArrival) {

@@ -77,7 +77,7 @@
       minutes.dispatchEvent(new Event("input", { bubbles: true }));
       render();
     }
-    // The dial (islands) writes the hidden field: in the flow it sets the
+    // The dial (dial.js) writes the hidden field: in the flow it sets the
     // free time on screen 2. Move it into its slot when it appears.
     minutes.addEventListener("input", render);
     const dialSlot = $("flowDialSlot");

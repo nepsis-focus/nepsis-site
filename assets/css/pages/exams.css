@@ -51,7 +51,7 @@
 .today-stat strong,.mini-metrics strong{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .today-stat span,.mini-metrics span{color:var(--muted);font-size:.95rem}
 .today-card .btn{display:flex}
-.mini-metrics{display:flex;gap:28px;margin-top:14px}
+.mini-metrics{display:flex;gap:clamp(14px,4vw,28px);margin-top:14px}
 .mini-metrics div{display:grid;align-content:start}
 .progress-track{height:8px;margin-top:16px;border-radius:4px;background:var(--surface-2)}
 .progress-track span{display:block;height:100%;width:0;border-radius:4px;background:var(--accent)}
