@@ -21,3 +21,4 @@
 .pan-3d{position:absolute;left:0;bottom:0;width:100%;height:calc(100%*(1 + var(--room)));touch-action:pan-y;cursor:grab}
 .pan-3d:active{cursor:grabbing}
 .pan-count.is-3d>:is(img,i){visibility:hidden}
+.pan-3d{-webkit-mask:linear-gradient(90deg,#000 95%,transparent 99.5%);mask:linear-gradient(90deg,#000 95%,transparent 99.5%)}
