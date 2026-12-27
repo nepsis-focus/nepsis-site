@@ -84,3 +84,5 @@
 @media(min-width:860px){.rc-cards,.revision-layout{grid-template-columns:1fr 1fr}body:not([data-exams-empty=true]) .planner-grid{grid-template-columns:3fr 2fr}}
 .plan-added{grid-column:1/-1;padding:16px 20px;border-radius:var(--r-l);background:var(--apricot);color:var(--night);font-weight:700}
 .planner-grid{scroll-margin-top:84px}
+.planner-hero .wp-head__cta{margin-top:24px}
+.planner-hero .wp-head__cta>*{margin-top:0}

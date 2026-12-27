@@ -1,7 +1,7 @@
-/* Nepsis v217: the dates of the national exams go into the plan, and wooden cubes count the days; study with a friend; keep going when the time ends */
+/* Nepsis v218: things move with weight: the knob keeps turning, what you earn flies to its shelf, the cubes of the national exams roll */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v217';
+const CACHE_VERSION = 'nepsis-v218';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -13,15 +13,15 @@ const FONTS = [
   'manrope-greek', 'manrope-latin', 'sofia-condensed-greek', 'sofia-condensed-latin'
 ];
 const JS = [
-  'analytics', 'book-popup', 'break-time', 'coach-config', 'coach-core', 'course-focus', 'daily-card', 'dialogs', 'games',
-  'google-oauth', 'i18n', 'journey', 'microinteractions', 'newsletter-form', 'offline-sync-queue', 'pages/break',
+  'analytics', 'book-popup', 'break-time', 'coach-config', 'coach-core', 'course-focus', 'daily-card', 'dialogs', 'exam-days', 'games',
+  'google-oauth', 'i18n', 'journey', 'microinteractions', 'motion', 'newsletter-form', 'offline-sync-queue', 'pages/break',
   'pages/coach-timer-bridge', 'pages/custom-reset', 'pages/custom-stage', 'pages/dial', 'pages/diary-1',
   'pages/exam-plan', 'pages/exams-1', 'pages/focus-zone', 'pages/focus-zone-core', 'pages/home',
   'pages/library-1', 'pages/panellinies', 'pages/me-shelf', 'pages/my-nepsis-1', 'pages/practice-1', 'pages/reflection', 'pages/reset-1',
-  'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'things', 'voice-intention'
+  'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'things', 'vendor/InertiaPlugin.min', 'vendor/gsap.min', 'voice-intention'
 ];
 const THINGS = [
-  'abacus', 'blocks', 'books', 'bowl', 'count', 'count-faces', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'hourglass', 'lens', 'mugs',
+  'abacus', 'ball-roll', 'blocks', 'books', 'bowl', 'count', 'count-faces', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'hourglass', 'lens', 'mugs',
   'notebook', 'pad', 'paper', 'phone', 'plane', 'plank', 'plaster', 'premium', 'timer'
 ];
 // What the installed app needs to open without a connection: the pages people use offline and what

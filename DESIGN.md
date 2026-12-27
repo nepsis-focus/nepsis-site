@@ -73,7 +73,9 @@ Every control is at least 44×44px, has a visible focus ring, and its label neve
 
 `assets/things/name.webp` is one still picture. `name-turn.webp` has 15 views of the same object, and
 `assets/js/things.js` shows the one that matches the scroll or the mouse. They are our own renders
-(`scripts/things/`, Blender from Python). There is no 3D library on the page. With reduced motion or data saver only the
+(`scripts/things/`, Blender from Python). The one exception is the page of the national exams: its cubes are real 3D
+(`scripts/cubes3d/`, three.js in our own bundle of about 137 KB), fetched after the page is ready. The picture stays on
+weak phones. With reduced motion or data saver only the
 still picture is shown.
 
 ```html
@@ -84,6 +86,17 @@ still picture is shown.
 
 Motion answers a person: a slab goes down, an object turns, the knob follows the finger. Nothing moves on its own
 while someone is reading or while a timer runs. `prefers-reduced-motion` stops it all.
+
+`assets/js/motion.js` fetches GSAP (`assets/js/vendor/`, version 3.15.1, GreenSock's standard no-charge licence) after the
+page is ready, only where something needs weight: the knob keeps turning when it is flicked, what was earned flies to its
+shelf at the end of a session, a ball rolls once along "one thing leads to the next". Only `transform` and `opacity` move.
+Everything works without it, and it is never fetched with reduced motion or data saver.
+
+## How a page opens
+
+Not every page opens the same way. `.head-stage` puts one large object in the middle (national exams), `.head-row` one
+object for each word (how it works), `.head-flip` the object first (community), `.on-paper.w-apricot` changes the wall
+(what Nepsis is), and the library has its search on the wall. The rest have words on the left and the object on the right.
 
 ## Shell
 

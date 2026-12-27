@@ -3,14 +3,9 @@
 (() => {
   const KEY = "nepsis-planner-v1";
   const $ = (id) => document.getElementById(id);
-  const lang = document.documentElement.lang;
-  const say = (el, en) => lang === "el" ? el : window.NepsisI18n ? window.NepsisI18n.t(en) : en;
-  const locale = lang === "el" ? "el-GR" : lang === "en" ? "en-GB" : lang;
+  const lang = document.documentElement.lang, { say, day, left, next, line, digits, cubes } = window.NepsisExamDays;
   const exams = [...document.querySelectorAll("#allDates [data-date]")].map((e) => ({ kinds: e.dataset.for.split(" "), date: e.dataset.date, el: e.dataset.el, en: e.dataset.en }));
   const name = (exam) => say(exam.el, exam.en);
-  const days = (date) => { const now = new Date(); now.setHours(0, 0, 0, 0); return Math.round((new Date(date + "T00:00:00") - now) / 86400000); };
-  const day = (date) => new Date(date + "T00:00:00").toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
-  const left = (date) => { const n = days(date); return n < 0 ? say("πέρασε", "passed") : n === 0 ? say("σήμερα", "today") : n === 1 ? say("αύριο", "tomorrow") : say("σε {n} ημέρες", "in {n} days").replace("{n}", n); };
   const extra = new Set();
   let pick = "";
 
@@ -41,17 +36,27 @@
     }));
   }
   // The first exam of whoever is reading, in words and on the wooden cubes, like a block calendar.
+  let shown = "", real = null;
   function countdown() {
-    const dates = (pick ? chosen() : exams).map((e) => e.date).sort(), next = dates.find((date) => days(date) >= 0), line = $("panNext"), cubes = $("panCount");
-    line.textContent = !next ? say("Οι εξετάσεις του 2027 τελείωσαν.", "The 2027 exams are over.")
-      : (next === dates[0] ? say("Πρώτη εξέταση", "First exam") : say("Επόμενη εξέταση", "Next exam")) + ": " + day(next) + ", " + left(next) + ".";
-    line.hidden = false;
-    cubes.querySelectorAll("i").forEach((face) => face.remove());
-    if (next) String(days(next)).padStart(3, "0").slice(-3).split("").forEach((digit, place) => {
-      const face = document.createElement("i");
-      face.style.cssText = "--place:" + place + ";--digit:" + digit;
-      cubes.append(face);
-    });
+    const dates = (pick ? chosen() : exams).map((e) => e.date), date = next(dates), before = shown;
+    $("panNext").textContent = line(dates);
+    $("panNext").hidden = false;
+    shown = date ? digits(date) : "";
+    cubes($("panCount"), shown);
+    if (shown && real && shown !== before) real.roll(shown, [0, 1, 2].filter((i) => shown[i] !== before[i]));
+  }
+  /* The same cubes as real objects: they tumble once when they arrive, and can be turned with the finger. A phone that
+     would struggle, or that asked for less motion or less data, keeps the picture. */
+  async function lift() {
+    const motion = window.NepsisMotion, host = $("panCount");
+    if (!shown || !motion || motion.still || (navigator.deviceMemory || 4) < 3 || (navigator.hardwareConcurrency || 4) < 4) return;
+    if (!document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true })) return;
+    try {
+      if (!await motion.load()) return;
+      await motion.get("cubes3d.min");
+      real = await window.NepsisCubes3D(host, shown, new URL("assets/things/cube-faces.webp", document.baseURI).href);
+      motion.whenSeen(host, () => real.roll(shown, [0, 1, 2], true));
+    } catch (error) { host.classList.remove("is-3d"); host.querySelector("canvas")?.remove(); real = null; }
   }
   function words() {
     if (lang !== "el") document.querySelectorAll("#allDates time").forEach((t) => { t.textContent = day(t.dateTime); });
@@ -87,4 +92,5 @@
   words();
   // The other languages arrive a moment later than the page.
   if (lang !== "el" && window.NepsisI18n) window.NepsisI18n.ready.then(words);
+  lift();
 })();

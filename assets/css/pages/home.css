@@ -12,6 +12,16 @@
 .all-tools .shelf-block:last-child{padding-bottom:12px}
 .plus-band{--wall:var(--ember);padding-top:56px;overflow:visible}
 .plus-band.has-thing{--plank:26px;padding-bottom:calc(var(--plank) + 40px)}
+/* The national exams: how many days are left, on the cubes. Shown to whoever reads Greek or English; the others have it in the menu. */
+.exam-band{--plank:26px;padding-top:56px;padding-bottom:calc(var(--plank) + 48px)}
+.exam-band[hidden]{display:none}
+.exam-band__line{margin-top:14px;font-size:1.25rem;font-weight:700;line-height:1.35}
+.exam-band.has-thing>.thing{width:min(42vw,500px);bottom:calc(var(--plank) - 26px - 1vw);cursor:auto}
+html:not(:lang(el),:lang(en)) .exam-band{display:none}
+@media(max-width:600px){.exam-band.has-thing{padding-bottom:calc(var(--plank) + 56vw)}.exam-band.has-thing>.thing{right:50%;translate:50%;width:min(94vw,400px);bottom:calc(var(--plank) - 26px)}.exam-band.has-thing .actions{margin-right:0}}
+/* the ball of "one thing leads to the next": 16 views of one turn */
+.chain__ball{--b:clamp(28px,3.6vw,46px);position:absolute;z-index:1;left:0;top:calc(var(--t)*.72 + 3px - var(--b));width:var(--b);height:var(--b);background:url(../../things/ball-roll.webp) 0 0/1600% 100%;border-radius:50%;box-shadow:0 6px 8px -3px rgba(20,5,0,.6);pointer-events:none}
+.chain__ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgba(255,243,226,.85) 0,rgba(255,243,226,.2) 20%,transparent 40%),radial-gradient(circle at 38% 30%,transparent 46%,rgba(74,26,8,.38) 78%,rgba(43,13,3,.72) 100%)}
 /* The first visit: one question at a time, on the way to the first session. */
 .first-steps{min-height:min(470px,calc(100svh - 32px));text-align:center}
 .first-steps [data-step]{display:grid;justify-items:center;gap:10px;padding-top:26px}

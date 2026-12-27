@@ -62,3 +62,14 @@ test("every quiet button shows that it was pressed", () => {
   const css = read("assets/css/nepsis.css"), rule = css.split("\n").find((line) => line.includes(":active:not(:disabled){translate:0 2px"));
   for (const name of [".btn-quiet", ".card-btn", ".pass-toggle", ".fz-ghost", ".fz-code-link", ".account", ".daily-card__btn", ".vi-entry", ".menu-toggle", ".nepsis-lang-btn", ".together-btn", ".notify-btn", "summary"]) assert.ok(rule.includes(name), name);
 });
+
+test("home counts down to the same exam dates as the page of the national exams", () => {
+  const dates = [...new Set([...read("panellinies.html").matchAll(/data-date="([\d-]+)"/g)].map((m) => m[1]))].sort().join(" ");
+  assert.equal(read("index.html").match(/data-dates="([^"]+)"/)[1], dates);
+});
+
+test("3D and movement never hold a page back: only motion.js may ask for them, after the page is ready", () => {
+  for (const page of pages) assert.doesNotMatch(read(page), /<script[^>]+vendor\//, page);
+  assert.match(read("assets/js/motion.js"), /prefers-reduced-motion: reduce/);
+  assert.match(read("assets/js/motion.js"), /saveData/);
+});

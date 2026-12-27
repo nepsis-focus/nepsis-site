@@ -1,6 +1,7 @@
 /* Library: search, one row of topics, then the cards. A card is a small book: its spine says the topic,
    its cover the title and one sentence, and a tap opens it on a paper page. */
-.search{margin-top:32px;max-width:520px}
+.search{margin-top:24px;max-width:460px}
+@media(max-width:600px){.wp-head.has-thing:has(.search){padding-bottom:calc(var(--plank) + 30vw)}}
 .filters{display:flex;gap:8px;margin:14px calc(var(--gutter)*-1) 0;padding:6px var(--gutter) 12px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .filters::-webkit-scrollbar{display:none}
 .filter{flex:none}

@@ -922,10 +922,38 @@ flows["practice: a new object on the shelf is named at the end of a session"] = 
   await page.locator('.growth-quick__choice[data-minutes="5"]').click();
   await seen(page, ".timer-finish-new");
   assert.match(await text(page, ".timer-finish-new"), /Πρώτη συνεδρία/);
-  assert.match(await page.locator(".timer-finish-card").evaluate((e) => getComputedStyle(e, "::before").backgroundImage), /timer\.webp/);
+  assert.match(await page.locator(".finish-shelf .is-new").getAttribute("src"), /timer\.webp/);
+  /* it flies to the shelf and ends exactly in its place */
+  await page.waitForFunction(() => !document.querySelector(".finish-shelf.is-flying"));
+  assert.ok(await page.locator(".finish-shelf .is-new").evaluate((e) => /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/.test(getComputedStyle(e).transform)));
   await page.locator(".timer-finish-new a").click();
   await page.waitForURL(/my-nepsis/);
   await seen(page, '#shelfRows .spot.is-new [data-thing="timer"]');
+};
+flows["home: the knob keeps turning when it is flicked, and the button already knows where it stops"] = async (page) => {
+  await page.goto(base + "/");
+  await page.waitForFunction(() => window.InertiaPlugin);
+  const box = await page.locator("#heroKnob").boundingBox(), spot = (a) => [box.x + box.width / 2 + box.width * 0.4 * Math.sin(a), box.y + box.height / 2 - box.width * 0.4 * Math.cos(a)];
+  await page.locator("#heroKnob").evaluate((knob, points) => {
+    const send = (type, [clientX, clientY]) => knob.dispatchEvent(new PointerEvent(type, { clientX, clientY, pointerId: 1, bubbles: true }));
+    knob.setPointerCapture = () => {};
+    return new Promise((done) => { let i = 0; send("pointerdown", points[0]); const step = () => { if (++i < points.length) { send("pointermove", points[i]); setTimeout(step, 16); } else { send("pointerup", points[i - 1]); done(); } }; setTimeout(step, 16); });
+  }, [0, 0.12, 0.24, 0.36, 0.48, 0.6].map(spot));
+  const goal = await page.locator("#heroStart").getAttribute("data-minutes");
+  assert.ok(Number(goal) > 25, "a flick to the right goes further than the finger did");
+  await page.waitForFunction((minutes) => Math.abs(document.querySelector("#timeChooser").style.getPropertyValue("--v") - minutes) < 0.01, goal);
+  assert.equal(await text(page, "#timeRingCenter"), goal);
+};
+flows["home: the national exams show the days that are left and lead to their page"] = async (page) => {
+  await page.clock.setFixedTime(new Date("2026-12-27T10:00:00"));
+  await page.goto(base + "/");
+  assert.match(await text(page, "#examLine"), /Παρασκευή.* 28 Μαΐου, σε 152 ημέρες/);
+  assert.equal(await page.locator("#examCubes i").evaluateAll((faces) => faces.map((f) => f.style.getPropertyValue("--digit")).join("")), "152");
+  await page.locator('#examBand a[href="panellinies"]').click();
+  await page.waitForURL(/panellinies/);
+  await page.clock.setFixedTime(new Date("2027-06-25T10:00:00"));
+  await page.goto(base + "/");
+  assert.ok(!(await page.locator("#examBand").isVisible()), "when the exams are over the band goes away");
 };
 flows["home: a first visit gets three steps to the first session"] = async (page) => {
   await page.goto(base + "/");
