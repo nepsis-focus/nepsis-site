@@ -7,7 +7,7 @@ const LANGS = ["es", "it", "fr", "de", "pt"];
 
 // Every English source string of the interface must exist in every language dictionary. The long texts
 // (FAQ, privacy, articles) are not translated yet and are shown in English there: that list may only get shorter.
-const UI = ["index", "practice", "coach", "premium", "terms", "community", "exams", "library", "diary", "my-nepsis", "about", "how", "desktop", "break", "reset", "404", "premium-success", "community-rules", "research", "contact", "card", "more", "focus-zone"];
+const UI = ["index", "practice", "coach", "premium", "terms", "community", "exams", "panellinies", "library", "diary", "my-nepsis", "about", "how", "desktop", "break", "reset", "404", "premium-success", "community-rules", "research", "contact", "card", "more", "focus-zone"];
 const LONG = ["faq", "privacy"];
 const strings = async (pages) => {
   const keys = new Set();

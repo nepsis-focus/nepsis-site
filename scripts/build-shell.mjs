@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "216";
+export const VERSION = "217";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -77,6 +77,7 @@ export const PAGES = {
   "diary.html": { group: "me", key: "diary", css: ["diary"], js: ["dialogs", "pages/diary-1"] },
   "card.html": { group: "me", key: "card", css: ["card"], js: ["qrcode", "pages/card"] },
   "library.html": { group: "learn", key: "library", css: ["library"], js: ["pages/library-1", "microinteractions", "book-popup"] },
+  "panellinies.html": { group: "learn", key: "exams", css: ["exams", "panellinies"], js: ["pages/panellinies"] },
   "exams.html": { group: "learn", key: "exams", css: ["exams"], js: ["dialogs", "pages/exams-1", "pages/exam-plan"] },
   "break.html": { group: "focus", key: "break", css: ["games", "break"], js: ["games", "break-time", "pages/break"] },
   "reset.html": { group: "focus", key: "reset", css: ["reset"], js: ["pages/reset-1", "pages/custom-reset"] },

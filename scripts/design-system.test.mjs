@@ -47,7 +47,7 @@ test("the offline list names only files that exist and has what its pages load",
   const files = vm.runInNewContext(`${read("sw.js")};CORE_ASSETS`, { self, URL }).map((u) => new URL(u).pathname.slice(1));
   for (const file of files) assert.ok(["", file, `${file}.html`, `${file}index.html`].some((f) => f && here(f)) || file === "", file);
   assert.match(read("sw.js"), /nepsis-v\d+/);
-  for (const page of ["practice", "focus-zone", "reset", "break", "library", "exams", "my-nepsis", "diary"]) {
+  for (const page of ["practice", "focus-zone", "reset", "break", "library", "exams", "panellinies", "my-nepsis", "diary"]) {
     assert.ok(files.includes(page), page);
     for (const [, src] of read(`${page}.html`).matchAll(/<(?:script src|link rel="stylesheet" href)="(assets\/[^"?]+)/g)) assert.ok(files.includes(src), `${page} needs ${src} offline`);
   }

@@ -1,7 +1,7 @@
-/* Nepsis v216: every function leads to the next one; games in the break and better games; a simpler home, menu and timer page */
+/* Nepsis v217: the dates of the national exams go into the plan; study with a friend; keep going when the time ends */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v216';
+const CACHE_VERSION = 'nepsis-v217';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -17,7 +17,7 @@ const JS = [
   'google-oauth', 'i18n', 'journey', 'microinteractions', 'newsletter-form', 'offline-sync-queue', 'pages/break',
   'pages/coach-timer-bridge', 'pages/custom-reset', 'pages/custom-stage', 'pages/dial', 'pages/diary-1',
   'pages/exam-plan', 'pages/exams-1', 'pages/focus-zone', 'pages/focus-zone-core', 'pages/home',
-  'pages/library-1', 'pages/me-shelf', 'pages/my-nepsis-1', 'pages/practice-1', 'pages/reflection', 'pages/reset-1',
+  'pages/library-1', 'pages/panellinies', 'pages/me-shelf', 'pages/my-nepsis-1', 'pages/practice-1', 'pages/reflection', 'pages/reset-1',
   'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'things', 'voice-intention'
 ];
 const THINGS = [
@@ -27,10 +27,10 @@ const THINGS = [
 // What the installed app needs to open without a connection: the pages people use offline and what
 // they are made of. Everything else is kept the first time it is opened.
 const CORE_ASSETS = [
-  './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'my-nepsis', 'diary', 'tips/', 'more', '404',
+  './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'panellinies', 'my-nepsis', 'diary', 'tips/', 'more', '404',
   'manifest.json', 'icons/icon-192.png', 'assets/brand/nepsis-mark.svg',
   'assets/css/nepsis.css', 'assets/css/mini-timer.css',
-  ...['home', 'games', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
+  ...['home', 'games', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'panellinies', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
   ...FONTS.map((name) => `assets/fonts/${name}.woff2`),
   ...JS.map((name) => `assets/js/${name}.js`),
   ...THINGS.map((name) => `assets/things/${name}.webp`),

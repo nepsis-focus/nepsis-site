@@ -48,6 +48,10 @@
 .empty-card h3{color:var(--text);margin-bottom:6px}
 .empty-mark{display:none}
 #emptySubjects{display:grid}
+#emptySubjects[hidden]{display:none}
+/* Nothing to count yet: only the first step is there. */
+[data-exams-empty=true] :is(.planner-side,.exam-plan,.revision-section,#openSubject){display:none}
+[data-exams-empty=true] .recall-guide{margin-top:clamp(44px,8vw,80px)!important}
 .planner-side{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start}
 .today-stat{display:inline-grid;margin:14px 32px 14px 0}
 .today-stat strong,.mini-metrics strong{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -73,5 +77,5 @@
 .modal-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:none}
 .modal-close svg{width:22px;height:22px}
 .field-error{margin-top:8px;color:var(--bad);font-weight:600}
-@media(min-width:860px){.rc-cards,.revision-layout{grid-template-columns:1fr 1fr}.planner-grid{grid-template-columns:3fr 2fr}}
+@media(min-width:860px){.rc-cards,.revision-layout{grid-template-columns:1fr 1fr}body:not([data-exams-empty=true]) .planner-grid{grid-template-columns:3fr 2fr}}
 @media(max-width:360px){.mini-metrics{flex-wrap:wrap}}
