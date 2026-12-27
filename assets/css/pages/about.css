@@ -1,0 +1,29 @@
+/* "What Nepsis is" and "How it works": the ideas stand on shelves as objects, not in numbered boxes. */
+.page-about .back-row{--muted:#5A2208;color:var(--night)}
+.page-about .wp-sub{font-size:clamp(1.2rem,2vw,1.4rem);color:var(--text)}
+/* What Nepsis is: three objects, each a little larger than the one before */
+.grow{display:grid;gap:26px;padding:0;list-style:none}
+.grow li{display:grid;grid-template-columns:min(36vw,150px) minmax(0,1fr);position:relative;isolation:isolate;gap:20px;padding-bottom:12px}
+.grow .thing{align-self:end;justify-self:center;width:62%}
+.grow li:nth-child(2) .thing{width:82%}
+.grow li:nth-child(3) .thing{width:104%}
+.grow h3,.way h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,6.4vw,2.4rem);line-height:1.05}
+.grow p,.way p{margin-top:10px;max-width:34em;color:var(--muted)}
+@media(max-width:759px){.grow li::after{content:"";position:absolute;z-index:-1;left:calc(var(--gutter)*-1);bottom:0;width:calc(var(--gutter) + min(36vw,150px) + 6px);height:18px;border-radius:0 4px 4px 0;background:url(../../things/plank.webp) 50% 0/1300px 100%;box-shadow:0 14px 18px -10px rgba(20,5,0,.6)}}
+@media(min-width:760px){
+ .grow{--plank:22px;--row:260px;position:relative;isolation:isolate;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:8px}
+ .grow::after{content:"";position:absolute;z-index:-1;top:calc(var(--row) - 14px);left:calc(50% - 50vw);width:100vw;height:var(--plank);background:url(../../things/plank.webp) 50% 0/max(100%,1300px) 100%;box-shadow:0 18px 22px -10px rgba(20,5,0,.6)}
+ .grow li{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--row) auto;gap:34px;align-items:start;padding:0;position:static}
+ .grow .thing{align-self:end;width:120px}
+ .grow li:nth-child(2) .thing{width:190px}
+ .grow li:nth-child(3) .thing{width:272px}
+}
+/* How it works: each step on its own shelf, once from the left and once from the right */
+.way{display:grid;gap:clamp(44px,7vw,84px);padding:0;list-style:none}
+.way li{display:grid;gap:26px}
+.way__stand{--plank:20px;position:relative;isolation:isolate;display:flex;justify-content:center;padding-bottom:calc(var(--plank) - 8px)}
+.way__stand::after{content:"";position:absolute;z-index:-1;inset:auto 0 0 calc(max(var(--gutter),(100vw - var(--page))/2)*-1);height:var(--plank);border-radius:0 4px 4px 0;background:url(../../things/plank.webp) 50% 0/1300px 100%;box-shadow:0 18px 22px -10px rgba(20,5,0,.6)}
+.way li:nth-child(even) .way__stand::after{inset:auto calc(max(var(--gutter),(100vw - var(--page))/2)*-1) 0 0;border-radius:4px 0 0 4px}
+.way__stand .thing{width:min(56vw,270px);margin-top:-7%}
+.way__times{gap:2px;padding-bottom:calc(var(--plank) - 4px)}
+@media(min-width:760px){.way li{grid-template-columns:1fr 1fr;align-items:center;gap:clamp(40px,6vw,88px)}.way li:nth-child(even) .way__stand{order:1}.way__times .time-pill{width:min(8vw,96px)}}

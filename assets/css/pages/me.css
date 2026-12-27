@@ -4,9 +4,6 @@
 .today__times{display:flex;gap:2px;margin:18px 0 0 -8px}
 .today.has-thing .today__times{position:relative;z-index:1}
 @media(min-width:601px){.today.has-thing .today__times{margin-right:calc(min(38vw,400px)*-1)}}
-.time-pill{display:grid;place-items:center;width:clamp(58px,17vw,84px);aspect-ratio:1;background:url(../../things/dial-stud.webp) 50%/118%;color:var(--night);font-family:var(--display);font-size:clamp(1.4rem,5vw,1.8rem);font-weight:800;text-decoration:none;transition:transform .14s var(--ease),filter .14s}
-.time-pill:hover{filter:brightness(1.07);transform:translateY(-3px)}
-.time-pill:active{transform:translateY(3px) scale(.96)}
 .today__quiet{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 @media(max-width:600px){.today__quiet .btn-quiet{padding-inline:16px}}
 /* the short cuts help once a drawer is open and the page is long */

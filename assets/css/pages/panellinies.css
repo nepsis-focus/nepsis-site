@@ -12,7 +12,12 @@
 .pan-subs>:not(:last-child)::after{content:",\00a0"}
 @media(max-width:699px){#panList .plan-block{display:grid}}
 @media(min-width:700px){.pan-dates li{grid-template-columns:14rem 1fr}}
-/* A block calendar: count.webp is the empty one, count-faces.webp has every number for each of the three cubes. */
-.has-thing>.pan-count{aspect-ratio:8/5;width:min(40vw,470px);bottom:calc(var(--plank) - 26px - 1vw);cursor:auto}
-.pan-count i{left:calc(14.306% + var(--place)*27.64%);top:38.667%;width:14.444%;height:34.667%;inset-inline-end:auto;bottom:auto;opacity:1;background:url(../../things/count-faces.webp) calc(var(--place)*50%) calc(var(--digit)*100%/9)/300% 1000%}
-@media(max-width:759px){.has-thing>.pan-count{width:min(66vw,330px);bottom:calc(var(--plank) - 26px)}.page-panellinies .wp-head{padding-bottom:calc(var(--plank) + min(38vw,190px))!important}}
+/* The cubes stand in the middle of the shelf. They are a picture until the real ones are ready (assets/js/vendor/cubes3d.min.js). */
+.has-thing>.pan-count{width:min(94vw,560px);bottom:calc(var(--plank) - 26px - 1vw);cursor:auto}
+.head-stage.wp-head:has(.pan-count){padding-top:64px;padding-bottom:calc(var(--plank) + min(56vw,336px))}
+.head-stage .pan-next{margin-top:12px}
+/* the coloured blocks fly up behind the words */
+.head-stage .wp-head__copy{position:relative;z-index:1}
+.pan-3d{position:absolute;left:0;bottom:0;width:100%;height:calc(100%*(1 + var(--room)));touch-action:pan-y;cursor:grab}
+.pan-3d:active{cursor:grabbing}
+.pan-count.is-3d>:is(img,i){visibility:hidden}

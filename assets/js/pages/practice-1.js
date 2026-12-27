@@ -833,6 +833,30 @@
     return { stop() { gone = true; clearInterval(timer); if (running) running.stop(); } };
   };
 
+  /* What was just earned next to what was already there. */
+  function finishShelf(state) {
+    const picture = (id, isNew) => '<img src="assets/things/' + id + '.webp" width="440" height="440" alt=""' + (isNew ? ' class="is-new"' : "") + '>';
+    return '<div class="finish-shelf" aria-hidden="true">' + (state.shelf || []).map((id) => picture(id)).join("") + picture(state.newThing.id, true) + '</div>';
+  }
+  /* The new object is shown large, then flies to its place. The others feel it land. Without GSAP it is simply set down. */
+  function landOnShelf(shelf) {
+    const gsap = window.gsap, thing = shelf.querySelector(".is-new"), others = [...shelf.querySelectorAll("img:not(.is-new)")];
+    if (!gsap || !window.NepsisMotion || window.NepsisMotion.still) return;
+    shelf.classList.add("is-flying");
+    const box = shelf.getBoundingClientRect(), own = thing.getBoundingClientRect();
+    const middle = box.left + box.width / 2 - own.left - own.width / 2, grow = Math.min(2.3, box.height / own.height);
+    gsap.timeline({ delay: 0.15, onComplete: () => shelf.classList.remove("is-flying") })
+      .fromTo(thing, { x: middle, y: 0, scale: grow * 0.6, opacity: 0, rotation: -10, transformOrigin: "50% 92%" }, { scale: grow, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.7)" })
+      .fromTo(others, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.95)
+      .to(thing, { x: 0, duration: 0.62, ease: "power1.inOut" }, "+=0.55")
+      .to(thing, { scale: 1, duration: 0.62, ease: "power2.inOut" }, "<")
+      .to(thing, { y: -46, rotation: 9, duration: 0.3, ease: "power2.out" }, "<")
+      .to(thing, { y: 0, rotation: 0, duration: 0.32, ease: "power2.in" }, ">")
+      .to(thing, { scaleY: 0.9, scaleX: 1.06, duration: 0.07, ease: "power1.out" })
+      .to(thing, { scaleY: 1, scaleX: 1, duration: 0.5, ease: "elastic.out(1,.45)" })
+      .to(others, { y: -7, duration: 0.1, stagger: { each: 0.04, from: "end" }, ease: "power2.out" }, "<-0.05")
+      .to(others, { y: 0, duration: 0.42, stagger: { each: 0.04, from: "end" }, ease: "bounce.out" }, "<0.1");
+  }
   function showTimerFinish(state) {
     const isEl = currentLang === "el";
     const breakMin = state.min >= 45 ? 10 : 5;
@@ -856,7 +880,7 @@
         : mode === "ready" ? (isEl ? "Όταν είσαι έτοιμος, ξεκίνα εσύ. Τίποτα δεν ξεκινά μόνο του." : "Start when you are ready. Nothing starts on its own.")
         : (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά. Τώρα διάλειμμα — είναι μέρος του πλάνου." : window.NepsisI18n.t("You finished {n} minutes. Break now — it is part of the plan.").replace("{n}", state.min));
       overlay.innerHTML =
-        '<div class="timer-finish-card"><h2>' + title + '</h2><p>' + copy + '</p>' +
+        '<div class="timer-finish-card">' + (mode === "done" && state.newThing ? finishShelf(state) : "") + '<h2>' + title + '</h2><p>' + copy + '</p>' +
         (mode === "done" && state.newThing ? '<p class="timer-finish-new"><b>' + (isEl ? "Καινούργιο στο ράφι σου" : "New on your shelf") + '</b> <span>' + (isEl ? state.newThing.el : state.newThing.en) + '</span> <a href="my-nepsis#shelf">' + (isEl ? "Δες το ράφι" : "See the shelf") + '</a></p>' : "") +
         (mode === "break" ? '<div data-break-time></div>' : "") +
         '<div class="timer-finish-actions">' +
@@ -869,8 +893,8 @@
           '<button type="button" data-return-optin>' + (isEl ? "Ναι, θύμισέ μου" : "Yes, remind me") + '</button>' +
           '<button type="button" class="is-quiet" data-return-no>' + (isEl ? "Όχι, ευχαριστώ" : "No, thanks") + '</button></div></div>' : "") +
         '</div>';
-      if (mode === "done" && state.newThing) overlay.querySelector(".timer-finish-card").style.setProperty("--thing", 'url("' + new URL("assets/things/" + state.newThing.id + ".webp", document.baseURI).href + '")');
       overlay.hidden = false;
+      if (mode === "done" && state.newThing) landOnShelf(overlay.querySelector(".finish-shelf"));
       const breakBtn = overlay.querySelector("[data-finish-break]");
       if (breakBtn) breakBtn.addEventListener("click", () => {
         unlockStageAudio();
@@ -923,6 +947,7 @@
     const onShelf = window.NepsisJourney.earned(window.NepsisJourney.count(loadProgress().days));
     markStage(state.min);
     const nowOnShelf = window.NepsisJourney.earned(window.NepsisJourney.count(loadProgress().days)).filter(function (id) { return !onShelf.includes(id); });
+    state.shelf = onShelf.slice(-3);
     state.newThing = window.NepsisJourney.THINGS.find(function (thing) { return thing.id === nowOnShelf[0]; });
     saveContinueRecord(state, "");
     window.dispatchEvent(new CustomEvent("nepsis:session-completed", { detail: { minutes: state.min, stage: state.customSession ? "custom" : "standard" } }));

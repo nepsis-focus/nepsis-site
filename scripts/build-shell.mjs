@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "217";
+export const VERSION = "218";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -26,6 +26,7 @@ export const NAV = [
     { key: "library", href: "library", el: "Βιβλιοθήκη", en: "Library" },
     { key: "tips", href: "tips/", el: "Σημειώσεις", en: "Notes" },
     { key: "quiz", href: "practice#quiz", el: "Κουίζ", en: "Quiz" },
+    { key: "panellinies", href: "panellinies", el: "Πανελλήνιες 2027", en: "Greek national exams 2027" },
     { key: "exams", href: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner" }
   ] },
   { id: "me", el: "Ο χώρος μου", en: "My space", items: [
@@ -50,6 +51,7 @@ export const NAV = [
 const TOP = [
   { group: "focus", href: "practice", el: "Εστίαση", en: "Focus" },
   { group: "learn", href: "library", el: "Μάθηση", en: "Learn" },
+  { key: "panellinies", href: "panellinies", el: "Πανελλήνιες", en: "Greek exams" },
   { group: "me", href: "my-nepsis", el: "Ο χώρος μου", en: "My space" },
   { group: "together", href: "community", el: "Κοινότητα", en: "Community" },
   { group: "plus", href: "premium", el: "Nepsis+", en: "Nepsis+" }
@@ -67,9 +69,9 @@ const SUPABASE_SRI = "sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonK
 const TIP = { group: "learn", key: "tips", css: ["article"], back: ["./", "Όλες οι σημειώσεις", "All notes"] };
 const TIP_NEWS = { ...TIP, js: ["newsletter-form"] };
 export const PAGES = {
-  "index.html": { css: ["home"], js: [SUPABASE, "google-oauth", "journey", "pages/home"], account: true, back: false },
+  "index.html": { css: ["home"], js: [SUPABASE, "google-oauth", "journey", "motion", "exam-days", "pages/home"], account: true, back: false },
   "practice.html": { group: "focus", key: "stages", css: ["games", "practice"], account: true, back: false, js: [SUPABASE,
-    "games", "break-time", "google-oauth", "offline-sync-queue", "coach-config", "course-focus", "dialogs", "daily-card", "journey", "pages/dial", "pages/practice-1",
+    "games", "break-time", "google-oauth", "offline-sync-queue", "coach-config", "course-focus", "dialogs", "daily-card", "journey", "motion", "pages/dial", "pages/practice-1",
     "voice-intention", "coach-core", "pages/custom-stage", "pages/reflection", "pages/study-support",
     "pages/coach-timer-bridge", "microinteractions", "newsletter-form", "book-popup"] },
   "my-nepsis.html": { group: "me", key: "today", css: ["me"], account: "accountBtn", back: false, js: [SUPABASE,
@@ -77,7 +79,7 @@ export const PAGES = {
   "diary.html": { group: "me", key: "diary", css: ["diary"], js: ["dialogs", "pages/diary-1"] },
   "card.html": { group: "me", key: "card", css: ["card"], js: ["qrcode", "pages/card"] },
   "library.html": { group: "learn", key: "library", css: ["library"], js: ["pages/library-1", "microinteractions", "book-popup"] },
-  "panellinies.html": { group: "learn", key: "exams", css: ["exams", "panellinies"], js: ["pages/panellinies"] },
+  "panellinies.html": { group: "learn", key: "panellinies", css: ["exams", "panellinies"], js: ["motion", "exam-days", "pages/panellinies"] },
   "exams.html": { group: "learn", key: "exams", css: ["exams"], js: ["dialogs", "pages/exams-1", "pages/exam-plan"] },
   "break.html": { group: "focus", key: "break", css: ["games", "break"], js: ["games", "break-time", "pages/break"] },
   "reset.html": { group: "focus", key: "reset", css: ["reset"], js: ["pages/reset-1", "pages/custom-reset"] },
@@ -88,8 +90,8 @@ export const PAGES = {
   "community-rules.html": { group: "together" },
   "premium.html": { group: "plus", key: "premium", css: ["premium"], js: ["plus-workbooks", "book-popup"] },
   "premium-success.html": { group: "plus" },
-  "about.html": { group: "about", key: "about" },
-  "how.html": { group: "about", key: "how" },
+  "about.html": { group: "about", key: "about", css: ["about"] },
+  "how.html": { group: "about", key: "how", css: ["about"] },
   "research.html": { group: "about", key: "research" },
   "faq.html": { group: "about", key: "faq", css: ["faq"], js: ["package-a", "brick-ritual"] },
   "contact.html": { group: "about", key: "contact", css: ["contact"], js: ["pages/contact"] },
@@ -147,7 +149,7 @@ function header(page, prefix) {
 <header class="site-head"><div class="wrap site-head__in">
 <a class="brand" href="${prefix || "./"}" aria-label="Nepsis, αρχική" data-aria-el="Nepsis, αρχική" data-aria-en="Nepsis, home">${MARK}<span>Nepsis</span></a>
 <nav class="site-nav" aria-label="Κύρια πλοήγηση" data-aria-el="Κύρια πλοήγηση" data-aria-en="Main navigation">${TOP.map((t) =>
-    `<a href="${prefix}${t.href}"${t.group === page.group ? ' aria-current="true"' : ""}${two(t.el, t.en)}>${t.el}</a>`).join("")}</nav>
+    `<a href="${prefix}${t.href}"${(page.key === "panellinies" ? t.key === page.key : t.group && t.group === page.group) ? ' aria-current="true"' : ""}${two(t.el, t.en)}>${t.el}</a>`).join("")}</nav>
 <div class="site-head__end"><div class="lang"></div>${account}<button type="button" class="menu-toggle np-menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="Άνοιγμα μενού" data-aria-el="Άνοιγμα μενού" data-aria-en="Open menu"><span></span><span></span></button></div>
 </div></header>
 <div class="menu-scrim" id="menuScrim"></div>

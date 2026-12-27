@@ -58,6 +58,8 @@ function boot(storageEntries) {
   const client = { auth: { onAuthStateChange(cb) { authCallback = cb; return { data: {} }; } } };
   const window = {
     NepsisTimeDial: () => ({ studs: [] }),
+    NepsisExamDays: { next: () => undefined },
+    NepsisMotion: { load: () => Promise.resolve(null) },
     supabase: { createClient: () => client },
     NepsisGoogleAuth: { clientOptions: () => ({}), watchPopupCompletion() {}, signIn() {} },
     matchMedia: () => ({ matches: false }),
@@ -68,6 +70,7 @@ function boot(storageEntries) {
   const context = {
     window, document, localStorage, console, location: window.location, matchMedia: window.matchMedia,
     navigator: { language: "el" },
+    MutationObserver: class { observe() {} },
     IntersectionObserver: class { observe() {} disconnect() {} },
     requestAnimationFrame: () => 0,
     setTimeout: () => 0,

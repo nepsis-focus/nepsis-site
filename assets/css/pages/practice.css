@@ -97,6 +97,13 @@ main>.hero+.extras{margin-top:0}
 /* The end of a session: the clay timer is set down on its shelf. During the break the mugs stand there. */
 :is(.timer-finish-card,.custom-session-card)::before{content:"";order:-2;width:min(190px,24svh);aspect-ratio:1;margin-bottom:-30px;background:var(--thing,url(../../things/timer.webp)) 50%/contain no-repeat;animation:set-down .62s cubic-bezier(.3,.7,.3,1) both}
 :is(.timer-finish-card,.custom-session-card)::after{content:"";order:-1;width:min(300px,86%);height:20px;border-radius:3px;background:url(../../things/plank.webp) 50% 0/900px 100%;box-shadow:0 14px 18px -8px rgba(20,5,0,.7)}
+/* when something was earned: a shelf with it and the last ones before it */
+.timer-finish-card:has(.finish-shelf)::before{display:none}
+.finish-shelf{order:-2;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:min(360px,100%);height:min(178px,22svh);margin-bottom:-26px;z-index:1}
+.finish-shelf img{width:min(88px,25%);height:auto}
+.finish-shelf .is-new{animation:set-down .62s cubic-bezier(.3,.7,.3,1) both}
+.finish-shelf.is-flying .is-new{position:relative;z-index:1;animation:none}
+.finish-shelf:not(.is-flying) .is-new[style]{animation:none}
 :is(.timer-finish-card:has(.timer-finish-count),.custom-session-card:has(.custom-break-count))::before{background-image:url(../../things/blocks.webp)}
 /* during a game only the game is there */
 :is(.timer-finish-card,.custom-session-card):has(.rest.is-playing)::before,:is(.timer-finish-card,.custom-session-card):has(.rest.is-playing)::after,:is(.timer-finish-card,.custom-session-card):has(.rest.is-playing)>:not(:has(.rest)){display:none}

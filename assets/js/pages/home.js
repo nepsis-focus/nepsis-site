@@ -27,6 +27,50 @@ window.nepsisSupabaseClient = homepageSupabase;
     setTimeout(() => { location.href = choice.href; }, 380);   // long enough to see the knob arrive
   }));
 
+  /* ---- the national exams: how many days are left. When the last one is over the band goes away. ---- */
+  const band = $("examBand"), dates = band.dataset.dates.split(" "), examDays = window.NepsisExamDays;
+  function showExams() {
+    const date = examDays.next(dates);
+    band.hidden = !date;
+    if (!date) return;
+    $("examLine").textContent = examDays.line(dates);
+    examDays.cubes($("examCubes"), examDays.digits(date));
+  }
+  showExams();
+  window.NepsisI18n?.ready.then(showExams);
+  new MutationObserver(showExams).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  /* ---- one thing leads to the next: a clay ball rolls along the shelf and each object feels it pass ---- */
+  const chain = document.querySelector(".chain"), motion = window.NepsisMotion;
+  motion.load().then((gsap) => {
+    if (gsap) motion.whenSeen(chain, () => rollAlong(gsap), 0.7);
+  });
+  function rollAlong(gsap) {
+    const ball = document.createElement("li"), things = [...chain.querySelectorAll(".thing")];
+    ball.className = "chain__ball";
+    ball.setAttribute("aria-hidden", "true");
+    chain.prepend(ball);
+    const box = chain.getBoundingClientRect(), size = ball.offsetWidth;
+    const spots = things.map((thing) => { const own = thing.getBoundingClientRect(); return { thing, at: own.left - box.left + own.width / 2, half: own.width * 0.36 }; });
+    const stop = spots[2].at - spots[2].half - size * 0.9, start = -box.left - size;
+    let next = 0;
+    const face = () => {
+      const x = Number(gsap.getProperty(ball, "x"));
+      ball.style.backgroundPositionX = ((Math.round((x - start) / (Math.PI * size) * 16) % 16 + 16) % 16) / 15 * 100 + "%";
+      while (next < 2 && x + size > spots[next].at - spots[next].half) rock(spots[next++].thing, 5);
+    };
+    function rock(thing, by) {
+      gsap.set(thing, { transition: "none", transformOrigin: "50% 88%" });
+      gsap.timeline({ onComplete: () => gsap.set(thing, { clearProps: "transform,transition,transformOrigin" }) })
+        .to(thing, { rotation: by, y: -4, duration: 0.16, ease: "power2.out" })
+        .to(thing, { rotation: 0, y: 0, duration: 1.1, ease: "elastic.out(1,.32)" });
+    }
+    gsap.timeline()
+      .fromTo(ball, { x: start }, { x: stop, duration: 2.1, ease: "power1.out", onUpdate: face })
+      .add(() => rock(spots[2].thing, 7))
+      .to(ball, { x: stop - size * 0.55, duration: 0.7, ease: "power2.out", onUpdate: face });
+  }
+
   /* ---- coming back: the next step kept at the end of a session, or the 10 minutes kept for today ----
      Only the record of whoever is signed in on this device is read, never another account's. */
   let activeUserId = null;

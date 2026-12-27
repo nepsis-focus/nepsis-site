@@ -71,6 +71,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
 main{flex:1 0 auto;width:min(var(--page),100% - 2*var(--gutter));margin-inline:auto;padding-block:clamp(16px,3vw,32px) var(--section)}
 main .wrap{width:100%}
 main>section+section,main>.wrap>section+section{margin-top:var(--section)}
+/* walls that touch have nothing dark between them */
+.home-page main>.wall+.wall{margin-top:0}
+.home-page main{padding-bottom:0}
 .wp-sub,.lead{margin-top:16px;max-width:var(--measure);font-size:1.15rem;line-height:1.55;color:var(--muted)}
 .eyebrow,.section-kicker,.research-label{display:block;margin-bottom:6px;font-size:.95rem;font-weight:600;color:var(--accent)}
 .muted,.note,.tool-intro,.hint{color:var(--muted)}
@@ -88,6 +91,7 @@ main>section+section,main>.wrap>section+section{margin-top:var(--section)}
 .info-card :is(h2,h3){margin-bottom:8px}
 .info-card p{color:var(--muted)}
 .info-card p+p{margin-top:10px}
+.info-card .channel{font-size:.95rem;font-weight:600;color:var(--accent)}
 .info-number{display:block;margin-bottom:6px;font-family:var(--display);font-size:3rem;line-height:1;font-weight:800;color:var(--accent)}
 a.info-card{display:block;text-decoration:none}
 a.info-card,.break-card,.links a{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background-color .16s}
@@ -127,10 +131,10 @@ main{--wall:var(--cocoa);--grain:var(--plaster)}
 /* On a phone the words take the whole width. The object stands on the shelf under them, beside the button if there is one. */
 @media(max-width:600px){
  .has-thing{padding-right:0}
- .has-thing:is(.wp-head,.page-heading,.page-title,.plus-band):not(:has(.btn,button)){padding-bottom:calc(var(--plank) + 28vw)}
+ .has-thing:is(.wp-head,.page-heading,.page-title,.plus-band):not(:has(.btn,button,.search)){padding-bottom:calc(var(--plank) + 28vw)}
  .has-thing :is(.daily-hero-actions,.wp-head__cta,.miss-actions,.actions,.today__quiet),.has-thing .wp-head__copy>:is(.btn,.wp-head__cta)~*{margin-right:34vw}
 }
-:is(.wp-head,.page-heading,.page-title,.plus-band)::after,.shelf::after{content:"";position:absolute;z-index:-1;inset:auto calc(50% - 50vw) 0;height:var(--plank,26px);background:url(../things/plank.webp) 50% 0/max(100%,1300px) 100%;box-shadow:0 18px 22px -10px rgba(20,5,0,.6)}
+:is(.wp-head,.page-heading,.page-title,.plus-band,.exam-band)::after,.shelf::after{content:"";position:absolute;z-index:-1;inset:auto calc(50% - 50vw) 0;height:var(--plank,26px);background:url(../things/plank.webp) 50% 0/max(100%,1300px) 100%;box-shadow:0 18px 22px -10px rgba(20,5,0,.6)}
 :is(.wp-head,.page-heading,.page-title)+*{margin-top:clamp(40px,6vw,72px)}
 
 /* ---- below the first shelf: more walls, and sheets of paper to write on ---- */
@@ -155,6 +159,26 @@ a.sheet:hover,.sheets>a:hover{--slab:#FFD09A}
 .has-thing .btn{white-space:nowrap}
 .has-thing>.thing{position:absolute;right:0;bottom:calc(var(--plank) - 10px - .5vw);width:min(36vw,340px);cursor:grab}
 .has-thing>.thing:active{cursor:grabbing}
+/* A block calendar: count.webp is the empty one, count-faces.webp has every number for each of the three cubes. */
+.day-cubes{aspect-ratio:8/5}
+.day-cubes i{left:calc(14.306% + var(--place)*27.64%);top:38.667%;width:14.444%;height:34.667%;inset-inline-end:auto;bottom:auto;opacity:1;background:url(../things/count-faces.webp) calc(var(--place)*50%) calc(var(--digit)*100%/9)/300% 1000%}
+/* Other ways for a page to open. The words in the middle with one large object under them, */
+.head-stage,.head-row{padding-right:0;text-align:center}
+:is(.head-stage,.head-row) .wp-head__copy{display:grid;justify-items:center}
+:is(.head-stage,.head-row) .daily-hero-actions{justify-content:center;margin-top:26px}
+.head-stage.has-thing>.thing{right:auto;left:50%;translate:-50%}
+/* the object first and the words after it, */
+@media(min-width:601px){.head-flip.has-thing{padding-right:0;padding-left:min(40vw,440px)}.head-flip.has-thing>.thing{right:auto;left:0}}
+/* or one object for each word, side by side on the shelf. */
+.head-row{padding-bottom:0}
+.head-row__things{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(820px,100%);margin:28px auto 0;padding:0 0 calc(var(--plank) - 10px);list-style:none}
+.head-row__things li{display:grid;justify-items:center;align-content:end}
+.head-row__things b{order:-1;font-family:var(--display);font-size:clamp(1.35rem,5.6vw,2.1rem);font-weight:800;line-height:1.05}
+.head-row__things .thing{width:min(100%,220px)}
+/* a time on a clay stud */
+.time-pill{display:grid;place-items:center;width:clamp(58px,17vw,84px);aspect-ratio:1;background:url(../things/dial-stud.webp) 50%/118%;color:var(--night);font-family:var(--display);font-size:clamp(1.4rem,5vw,1.8rem);font-weight:800;text-decoration:none;transition:transform .14s var(--ease),filter .14s}
+.time-pill:hover{filter:brightness(1.07);transform:translateY(-3px)}
+.time-pill:active{transform:translateY(3px) scale(.96)}
 
 /* ---- the opening of home and practice: words, a start button, the clay timer on its shelf ---- */
 .hero{--wall:var(--apricot);--grain:var(--paper);--plank:28px;display:grid;gap:8px 40px;margin-top:calc(clamp(16px,3vw,32px)*-1);padding-top:clamp(28px,4vw,48px)}
@@ -259,6 +283,7 @@ summary::-webkit-details-marker{display:none}
 .menu-toggle span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--text)}
 .menu-toggle.has-running::after{content:"";position:absolute;top:8px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
 @media(min-width:960px){.site-nav{display:flex}}
+@media(min-width:960px) and (max-width:1199px){.site-nav{gap:0;margin-left:4px}.site-nav a{padding:0 9px;font-size:.95rem}}
 @media(max-width:480px){.site-head__end{gap:0}.account,.nepsis-lang-btn{padding:0 9px;font-size:.95rem}}
 @media(max-width:360px){.brand span{display:none}.btn{padding-inline:18px;font-size:1.05rem}}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-right:12px;color:var(--muted);font-weight:600;font-size:1rem;text-decoration:none}
