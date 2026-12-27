@@ -809,19 +809,19 @@
       overlay.setAttribute("aria-live", "polite");
       document.body.appendChild(overlay);
     }
-    let breakTimer = null;
-    const close = () => { clearInterval(breakTimer); overlay.hidden = true; overlay.innerHTML = ""; };
-    const render = (mode, secondsLeft) => {
+    let breakTime = null;
+    const close = () => { if (breakTime) breakTime.stop(); overlay.hidden = true; overlay.innerHTML = ""; };
+    const render = (mode) => {
       const title = mode === "break" ? (isEl ? "Διάλειμμα." : "Break.")
         : mode === "ready" ? (isEl ? "Διάλειμμα τέλος." : "Break over.")
         : (isEl ? "Μπράβο, πρώτο βήμα έγινε." : "Well done — first step done.");
-      const copy = mode === "break" ? (isEl ? "Σήκω, νερό, μακριά από οθόνη. Εμείς μετράμε." : "Stand up, water, away from the screen. We count.")
+      const copy = mode === "break" ? (isEl ? "Πιες νερό, τεντώσου ή παίξε. Εμείς μετράμε." : "Drink water, stretch or play. We count.")
         : mode === "ready" ? (isEl ? "Όταν είσαι έτοιμος, ξεκίνα εσύ. Τίποτα δεν ξεκινά μόνο του." : "Start when you are ready. Nothing starts on its own.")
-        : (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά. Τώρα διάλειμμα — είναι μέρος του πλάνου." : "You finished " + state.min + " minutes. Break now — it is part of the plan.");
+        : (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά. Τώρα διάλειμμα — είναι μέρος του πλάνου." : window.NepsisI18n.t("You finished {n} minutes. Break now — it is part of the plan.").replace("{n}", state.min));
       overlay.innerHTML =
         '<div class="timer-finish-card"><h2>' + title + '</h2><p>' + copy + '</p>' +
         (mode === "done" && state.newThing ? '<p class="timer-finish-new"><b>' + (isEl ? "Καινούργιο στο ράφι σου" : "New on your shelf") + '</b> <span>' + (isEl ? state.newThing.el : state.newThing.en) + '</span> <a href="my-nepsis#shelf">' + (isEl ? "Δες το ράφι" : "See the shelf") + '</a></p>' : "") +
-        (mode === "break" ? '<strong class="timer-finish-count" data-break-count>' + fmt(secondsLeft) + '</strong>' : "") +
+        (mode === "break" ? '<div data-break-time></div>' : "") +
         '<div class="timer-finish-actions">' +
         (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' : "") +
         (mode === "ready" ? '<button type="button" class="is-main" data-finish-new>' + (isEl ? "Νέα συνεδρία" : "New session") + '</button>' : "") +
@@ -836,19 +836,17 @@
       const breakBtn = overlay.querySelector("[data-finish-break]");
       if (breakBtn) breakBtn.addEventListener("click", () => {
         unlockStageAudio();
-        let left = breakMin * 60;
-        render("break", left);
-        breakTimer = setInterval(() => {
-          left -= 1;
-          const count = overlay.querySelector("[data-break-count]");
-          if (count) count.textContent = fmt(Math.max(0, left));
-          if (left <= 0) {
-            clearInterval(breakTimer);
-            playStageChime();
-            try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
-            render("ready");
-          }
-        }, 1000);
+        render("break");
+      });
+      const restBox = overlay.querySelector("[data-break-time]");
+      if (restBox) breakTime = window.NepsisBreakTime.mount(restBox, {
+        until: Date.now() + breakMin * 60000,
+        countClass: "timer-finish-count",
+        onTime: () => {
+          playStageChime();
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+        },
+        onOver: () => render("ready")
       });
       const newBtn = overlay.querySelector("[data-finish-new]");
       if (newBtn) newBtn.addEventListener("click", () => { close(); resetStage(state); });
@@ -1754,7 +1752,7 @@
         '</div>' +
         '<p class="next-step-status" data-next-step-status role="status" aria-live="polite"></p>' +
       '</section>' +
-      finishShareHtml(state.min) + factBlock +
+      '<details class="fold after-more"><summary>' + (isEl ? "Ημερολόγιο, κάρτα και σημείωση" : "Diary, card and note") + '</summary>' +
       '<section class="focus-diary-prompt" data-focus-diary-prompt>' +
         '<div class="focus-diary-copy"><span class="focus-diary-kicker">' + (isEl ? "Η συνεδρία σου" : "Your session") + '</span><strong>' + (isEl ? "Αποθήκευση στο ημερολόγιο" : "Save to diary") + '</strong>' +
         '<p>' + (isEl ? "Κράτησε τον στόχο και μια σύντομη σκέψη από αυτή τη συνεδρία στο ιδιωτικό σου ημερολόγιο." : "Keep your intention and a short reflection from this session in your private diary.") + '</p></div>' +
@@ -1766,7 +1764,7 @@
       '<div style="font-weight:800;margin-top:14px">' + (isEl ? "Τι σε απέσπασε;" : "What distracted you?") + '</div>' +
       '<div class="chips">' + DISTRACTIONS.map(function (d) {
         return '<button type="button" data-word="' + d[0] + '">' + (isEl ? d[1] : d[2]) + '</button>';
-      }).join("") + '</div><div class="saved" data-saved></div>';
+      }).join("") + '</div><div class="saved" data-saved></div>' + finishShareHtml(state.min) + factBlock + '</details>';
     const nextPrompt = box.querySelector("[data-next-step-prompt]");
     if (nextPrompt) {
       const nextInput = nextPrompt.querySelector("[data-next-step-input]");

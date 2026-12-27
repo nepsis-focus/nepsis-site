@@ -207,6 +207,7 @@
       else showReflection(total);
     });
   }
+  let breakTime = null;
   function overlay(title, copy, actionHref, actionText, countdownSeconds, extra) {
     let panel = $("customSessionOverlay");
     if (!panel) {
@@ -221,6 +222,7 @@
       panel.setAttribute("aria-live", "polite");
       document.body.appendChild(panel);
     }
+    if (breakTime) breakTime.stop();
     panel.innerHTML = "";
     const card = document.createElement("div"); card.className = "custom-session-card";
     const kicker = document.createElement("span"); kicker.className = "eyebrow"; kicker.textContent = el("Το δικό μου πλάνο", "My plan");
@@ -228,15 +230,15 @@
     const text = document.createElement("p"); text.textContent = copy;
     card.append(kicker, heading, text);
     if (countdownSeconds !== null) {
-      const count = document.createElement("strong"); count.className = "custom-break-count"; count.textContent = formatTime(countdownSeconds); card.appendChild(count);
-      // From the clock, not from the ticks: a phone with its screen off, or another tab, slows the ticks down.
-      const endsAt = Date.now() + countdownSeconds * 1000;
-      const tick = window.setInterval(() => {
-        countdownSeconds = Math.ceil((endsAt - Date.now()) / 1000); count.textContent = formatTime(Math.max(0, countdownSeconds));
-        if (countdownSeconds <= 0) {
+      const link = document.createElement("a"); link.className = "btn btn-ghost"; link.href = actionHref; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = actionText;
+      const box = document.createElement("div");
+      card.append(box, link);
+      breakTime = window.NepsisBreakTime.mount(box, {
+        until: Date.now() + countdownSeconds * 1000,
+        countClass: "custom-break-count",
+        onTime() {
           // Break over: chime/vibrate and WAIT. The next block starts only
           // from the user's tap (Alexandros 2026-12-22: it restarted alone).
-          window.clearInterval(tick);
           panel.hidden = false;
           try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
           try {
@@ -249,13 +251,20 @@
               g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
               o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.75); }
           } catch (e) {}
+        },
+        onOver() {
+          box.remove();
           heading.textContent = el("Διάλειμμα τέλος.", "Break over.");
           text.textContent = el("Όταν είσαι έτοιμος, ξεκίνα εσύ το επόμενο μπλοκ. Τίποτα δεν ξεκινά μόνο του.",
                                  "Start the next block when you are ready. Nothing starts on its own.");
-          const link = panel.querySelector("a.btn-ghost");
-          if (link) { link.className = "btn btn-primary"; link.removeAttribute("target"); if (link.dataset.nextHref) link.href = link.dataset.nextHref; link.textContent = el("Ξεκίνα το επόμενο μπλοκ", "Start the next block"); }
+          // A break that was already over arrives here before showBreak has set the address.
+          queueMicrotask(() => {
+            link.className = "btn btn-primary"; link.removeAttribute("target");
+            if (link.dataset.nextHref) link.href = link.dataset.nextHref;
+            link.textContent = el("Ξεκίνα το επόμενο μπλοκ", "Start the next block");
+          });
         }
-      }, 1000);
+      });
     } else if (extra) {
       // Retention loop (Αλέξανδρος 2026-12-17): immediate reward first,
       // then one small tomorrow commitment tied to an existing cue
@@ -279,9 +288,6 @@
       card.append(planBtn, link);
     } else {
       const link = document.createElement("a"); link.className = "btn btn-primary"; link.href = actionHref; link.textContent = actionText; card.appendChild(link);
-    }
-    if (countdownSeconds !== null) {
-      const link = document.createElement("a"); link.className = "btn btn-ghost"; link.href = actionHref; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = actionText; card.appendChild(link);
     }
     // Under this window wait the next step, the diary and the note of the session: there is always a way to them.
     // A running break goes on, and the window comes back when it ends.
@@ -315,7 +321,7 @@
     const secondsLeft = Math.max(0, Math.ceil((until - Date.now()) / 1000));
     overlay(el("Μπλοκ τέλος. Ανάσα.","Block done. Breathe."),
       el("Το διάλειμμα είναι μέρος του πλάνου, όχι διάλειμμα από το πλάνο.","The break is part of the plan, not a break from the plan."),
-      next.href, el("Άνοιξε την επαναφορά","Open reset"), secondsLeft);
+      next.href, el("Αναπνοή 2 λεπτών","Two-minute breathing"), secondsLeft);
     const link = $("customSessionOverlay").querySelector("a.btn-ghost");
     if (link) { link.dataset.nextHref = next.href; link.href = reset.href; }
   }

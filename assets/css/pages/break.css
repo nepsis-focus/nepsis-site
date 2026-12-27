@@ -1,62 +1,28 @@
-/* Break games: pick a level, pick a game, play. */
-.break-wrap>:not(.break-hero){text-align:center}
-.break-stage{margin-inline:auto}
-.break-wrap:has(#breakStage:not([hidden])) .break-hero{display:none}
-#breakHome{width:100%}
-.break-diff{display:flex;justify-content:center;gap:8px;margin:28px 0}
-.break-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:var(--r-full);background:var(--umber);box-shadow:0 4px 0 var(--slab-edge);font-weight:700;text-decoration:none}
-.break-pill--primary{background:var(--btn);color:var(--on-btn);box-shadow:0 5px 0 var(--btn-edge)}
-.break-pill:active{transform:translateY(4px);box-shadow:none}
-.break-pill svg{width:18px;height:18px}
+/* The games page: one game ready to play, the ten below it. The games themselves are in games.css. */
+.break-now{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;width:min(560px,100%);margin:32px auto 0}
+.break-now .break-num{width:76px;height:76px}
+.break-now .break-num svg{width:36px;height:36px}
+.break-now h2{font-size:2rem}
+.break-now p{margin-top:4px;color:var(--muted)}
+.break-now .btn{grid-column:1/-1}
+.break-pick{margin-top:52px;text-align:center}
+.break-diff{display:flex;justify-content:center;gap:8px;margin:20px 0 28px}
 .break-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px 20px;text-align:left}
-.break-card{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:0 16px;width:100%;min-height:88px;padding:14px 18px;border:0;text-align:left;color:inherit}
-.break-card .break-num{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:inset 0 2px 0 rgba(255,243,226,.5),0 3px 0 var(--btn-edge)}
-/* the discs are the pieces of the wooden toy, one colour after the other */
-.break-card:nth-child(5n+2) .break-num{background:var(--bronze);color:var(--cream);box-shadow:inset 0 2px 0 rgba(255,243,226,.35),0 3px 0 #7A2F06}
-.break-card:nth-child(5n+3) .break-num{background:var(--cream);box-shadow:inset 0 2px 0 #fff,0 3px 0 #C39C6E}
-.break-card:nth-child(5n+4) .break-num{background:var(--brandy);color:var(--cream);box-shadow:inset 0 2px 0 rgba(255,243,226,.3),0 3px 0 #4B1003}
-.break-card:nth-child(5n) .break-num{background:var(--sand);box-shadow:inset 0 2px 0 rgba(255,243,226,.6),0 3px 0 #A9774A}
-.break-num svg{width:28px;height:28px}
-.break-card b{display:block;align-self:end;font-family:var(--display);font-size:1.45rem;font-weight:800;line-height:1.1}
+.break-card{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:0 16px;width:100%;min-height:88px;padding:14px 18px;border:0;text-align:left;color:inherit}
+.break-card b{display:block;font-family:var(--display);font-size:1.45rem;font-weight:800;line-height:1.1}
 .break-card small{display:block;margin-top:3px;color:var(--muted);font-size:1rem;line-height:1.35}
-.break-card .break-go{display:none}
-.break-stage{width:min(560px,100%)}
 .break-back{display:flex;align-items:center;min-height:48px;padding:0;border:0;background:none;color:var(--muted);font-weight:600}
+.break-back::before{content:"";width:9px;height:9px;margin:0 10px 0 3px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
 .break-back:hover{color:var(--text)}
-.break-msg{min-height:1.6em;margin:10px 0 20px;color:var(--muted)}
-.break-stroop{margin:16px 0;font-size:clamp(2.4rem,11vw,3.6rem);font-weight:800}
-.break-grid,.break-board{display:grid;gap:6px;width:min(440px,100%);margin:0 auto}
-.break-board{gap:3px}
-:is(.break-cell,.break-bcell){display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:0;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:var(--text);font-size:clamp(1rem,4.6vw,1.5rem);font-weight:700}
-.break-bcell{border-radius:8px}
-.break-bcell svg{width:62%;height:62%}
-:is(.break-cell,.break-bcell,.break-stone,.break-word):is(.on,.is-on,.is-lit,.lit,.is-open,.is-found,.is-path){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-:is(.break-cell,.break-bcell):is(.bad,.is-bad,.is-wrong,.is-conflict){outline:3px solid var(--bad);outline-offset:-3px}
-.is-given{color:var(--accent);background:var(--surface-2)}
-.break-stones,.break-tools,.break-chips,.break-next{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
-.break-stone{width:clamp(64px,20vw,92px);aspect-ratio:1;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface-2)}
-.break-opt{display:block;width:min(440px,100%);min-height:54px;margin:10px auto 0;padding:12px 18px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:none;font-weight:600}
-.break-opt:hover{background:var(--surface-2)}
-.break-opt:is(.good,.is-good,.right,.is-right){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.break-opt:is(.bad,.is-bad,.wrong,.is-wrong){border-color:var(--bad);color:var(--bad)}
-.break-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.break-word{min-height:58px;padding:6px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);font-weight:600;overflow-wrap:anywhere}
-.break-solved-row{margin-bottom:8px;padding:12px;border-radius:var(--r-s);background:var(--surface-2)}
-.break-chip{padding:10px 18px;border-radius:var(--r-full);background:var(--surface-2);font-weight:600}
-.break-end-title{margin-top:28px;font-size:1.6rem}
-.break-party{display:none}
-/* Inside a game there is one way back: to the list of games. The page's own
-   back link would sit on top of it. */
-body:has(#breakStage:not([hidden])) .back-row{display:none}
-/* What has been tapped, what clashes, what the hint filled in. */
-.break-bcell.has-arch{background:var(--apricot)!important;color:var(--night);font-size:1.9rem;font-weight:800}
-.break-bcell.is-sun{color:var(--apricot);background:rgba(251,186,114,.2)}
-.break-bcell.is-moon{color:var(--cream);background:rgba(255,243,226,.12)}
-.break-bcell.on-path{background:rgba(251,186,114,.34);border-color:var(--apricot)}
-.break-bcell.path-head{background:var(--apricot);color:var(--night)}
-.break-bcell.conflict{background:var(--brandy)!important;color:var(--cream);outline:3px solid var(--cream);outline-offset:-3px}
-.break-bcell:is(.hinted,.hint-pulse){outline:3px solid var(--apricot);outline-offset:-3px}
-.break-solved{display:grid;gap:8px;margin-bottom:12px}
-.break-solved-row{margin:0;font-weight:700}
-button.break-pill{border:0}
-.break-end-title{font-family:var(--display);font-weight:800;line-height:1.1}
+#breakEnd{display:grid;justify-items:center;gap:12px;margin-top:24px}
+#breakEnd:empty{display:none}
+.is-over .break-msg{font-size:1.3rem;color:var(--text)}
+.break-rest{display:grid;justify-items:center;gap:18px;padding-block:40px 24px;text-align:center}
+.break-rest[hidden]{display:none}
+.break-rest .rest__count{font-size:clamp(4rem,20vw,6rem);line-height:1;font-variant-numeric:tabular-nums}
+#breakRestBox{width:100%}
+/* While a game or a break is on, there is nothing else on the page. */
+html:is(.is-resting,:has(#breakStage:not([hidden]))) :is(.break-hero,.back-row,.site-foot),.is-resting #breakHome{display:none}
+.break-stage{min-height:calc(100svh - var(--head) - 40px);padding-top:12px}
+.rest .break-stage{min-height:0}
+.break-rest h2{font-size:clamp(2.6rem,11vw,4rem)}

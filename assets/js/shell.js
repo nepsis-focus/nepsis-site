@@ -46,6 +46,10 @@
   if (menu && toggle) {
     toggle.addEventListener("click", () => setMenu(!isOpen()));
     scrim.addEventListener("click", () => setMenu(false));
+    /* One group open at a time: the whole menu fits on the screen of a phone. */
+    menu.querySelectorAll(".menu__group>summary").forEach((summary) => summary.addEventListener("click", () => {
+      if (!search.value.trim()) menu.querySelectorAll(".menu__group[open]").forEach((group) => { if (group !== summary.parentElement) group.open = false; });
+    }));
     menu.addEventListener("click", (event) => {
       if (event.target.closest("a, [data-menu-close], [data-open-sounds]")) setMenu(false);
     });
@@ -53,7 +57,7 @@
       if (!isOpen()) return;
       if (event.key === "Escape") setMenu(false);
       if (event.key !== "Tab") return;
-      const stops = [...menu.querySelectorAll("a, button, input")].filter((n) => n.checkVisibility());
+      const stops = [...menu.querySelectorAll("a, button, input, summary")].filter((n) => n.checkVisibility());
       const edge = event.shiftKey ? stops[0] : stops.at(-1);
       if (document.activeElement === edge) {
         event.preventDefault();
@@ -76,6 +80,10 @@
     let hits = 0;
     menu.querySelectorAll(".menu__group").forEach((group) => {
       let shown = 0;
+      /* searching opens every group; an empty field puts them back as they were */
+      if (words.length && !group.dataset.was) group.dataset.was = group.open ? "open" : "shut";
+      if (group.dataset.was) group.open = words.length > 0 || group.dataset.was === "open";
+      if (!words.length) delete group.dataset.was;
       group.querySelectorAll("a").forEach((a) => {
         const text = plain(a.textContent + " " + a.innerHTML + " " + (ALSO[a.dataset.key] || ""));
         a.hidden = !words.every((w) => text.includes(w));

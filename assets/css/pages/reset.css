@@ -25,3 +25,4 @@
 @media(min-width:760px){.below{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.orb,.orb>div,.orb.exhale>div{transform:none!important;transition:none}}
 main>.below{margin-top:56px}
+.orb .phase{max-width:5.6em;margin-inline:auto}

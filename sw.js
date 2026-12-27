@@ -1,7 +1,7 @@
-/* Nepsis v214: the clay mini timer, a shelf that fills, light that follows the hour, a quiet timer, a picture of the week, first steps */
+/* Nepsis v215: every function leads to the next one; games in the break and better games; a simpler home, menu and timer page */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v214';
+const CACHE_VERSION = 'nepsis-v215';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -13,7 +13,7 @@ const FONTS = [
   'manrope-greek', 'manrope-latin', 'sofia-condensed-greek', 'sofia-condensed-latin'
 ];
 const JS = [
-  'analytics', 'book-popup', 'coach-config', 'coach-core', 'course-focus', 'daily-card', 'dialogs',
+  'analytics', 'book-popup', 'break-time', 'coach-config', 'coach-core', 'course-focus', 'daily-card', 'dialogs', 'games',
   'google-oauth', 'i18n', 'journey', 'microinteractions', 'newsletter-form', 'offline-sync-queue', 'pages/break',
   'pages/coach-timer-bridge', 'pages/custom-reset', 'pages/custom-stage', 'pages/dial', 'pages/diary-1',
   'pages/exam-plan', 'pages/exams-1', 'pages/focus-zone', 'pages/focus-zone-core', 'pages/home',
@@ -30,7 +30,7 @@ const CORE_ASSETS = [
   './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'my-nepsis', 'diary', 'tips/', 'more', '404',
   'manifest.json', 'icons/icon-192.png', 'assets/brand/nepsis-mark.svg',
   'assets/css/nepsis.css', 'assets/css/mini-timer.css',
-  ...['home', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
+  ...['home', 'games', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
   ...FONTS.map((name) => `assets/fonts/${name}.woff2`),
   ...JS.map((name) => `assets/js/${name}.js`),
   ...THINGS.map((name) => `assets/things/${name}.webp`),
