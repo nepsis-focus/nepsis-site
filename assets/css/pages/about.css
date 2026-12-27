@@ -27,3 +27,4 @@
 .way__stand .thing{width:min(56vw,270px);margin-top:-7%}
 .way__times{gap:2px;padding-bottom:calc(var(--plank) - 4px)}
 @media(min-width:760px){.way li{grid-template-columns:1fr 1fr;align-items:center;gap:clamp(40px,6vw,88px)}.way li:nth-child(even) .way__stand{order:1}.way__times .time-pill{width:min(8vw,96px)}}
+@media(max-width:600px){.page-about .wp-head{padding-bottom:calc(var(--plank) + 13vw)}.page-about .wp-head>.thing{width:29vw}}
