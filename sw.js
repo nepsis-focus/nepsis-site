@@ -1,7 +1,7 @@
-/* Nepsis v215: every function leads to the next one; games in the break and better games; a simpler home, menu and timer page */
+/* Nepsis v216: every function leads to the next one; games in the break and better games; a simpler home, menu and timer page */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v215';
+const CACHE_VERSION = 'nepsis-v216';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

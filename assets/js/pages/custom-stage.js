@@ -233,7 +233,7 @@
       const link = document.createElement("a"); link.className = "btn btn-ghost"; link.href = actionHref; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = actionText;
       const box = document.createElement("div");
       card.append(box, link);
-      breakTime = window.NepsisBreakTime.mount(box, {
+      breakTime = window.nepsisBreak(box, {
         until: Date.now() + countdownSeconds * 1000,
         countClass: "custom-break-count",
         onTime() {
