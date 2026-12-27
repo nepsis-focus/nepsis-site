@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "213";
+export const VERSION = "214";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [

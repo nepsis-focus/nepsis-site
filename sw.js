@@ -1,7 +1,7 @@
-/* Nepsis v213: a shelf that fills, light that follows the hour, a quiet timer, a picture of the week, first steps */
+/* Nepsis v214: the clay mini timer, a shelf that fills, light that follows the hour, a quiet timer, a picture of the week, first steps */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v213';
+const CACHE_VERSION = 'nepsis-v214';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -29,7 +29,7 @@ const THINGS = [
 const CORE_ASSETS = [
   './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'my-nepsis', 'diary', 'tips/', 'more', '404',
   'manifest.json', 'icons/icon-192.png', 'assets/brand/nepsis-mark.svg',
-  'assets/css/nepsis.css',
+  'assets/css/nepsis.css', 'assets/css/mini-timer.css',
   ...['home', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
   ...FONTS.map((name) => `assets/fonts/${name}.woff2`),
   ...JS.map((name) => `assets/js/${name}.js`),
