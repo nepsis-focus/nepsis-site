@@ -81,7 +81,7 @@ try {
 
   await openMenu(page);
   await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }),
-    page.locator('#siteMenu.open a[href="my-nepsis"]').click()]);
+    page.locator('#siteMenu.open .menu__group:has(a[href="my-nepsis"]) > summary').click().then(() => page.locator('#siteMenu.open a[href="my-nepsis"]').click())]);
   assert.match(page.url(), /my-nepsis(\.html)?$/);
   await openMenu(page);
   assert.equal(await page.locator('#siteMenu.open a[href="my-nepsis"]').count(), 1, "menu keeps the progress path");

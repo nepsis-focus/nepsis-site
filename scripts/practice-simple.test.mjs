@@ -32,8 +32,8 @@ async function run(vp, lang){
   const tag = `${vp.name} ${lang}`;
   const st = await page.evaluate(() => ({
     fillers: document.querySelectorAll("#globe,.home-discovery,#about,#how,#faq,#calcMin").length,
-    closed: ["practicePlan","practiceExtras","practiceIntention"].map(id=>document.getElementById(id)?.open),
-    hidden: ["practicePlan","practiceExtras","practiceIntention"].map(id => {
+    closed: ["practicePlan","practiceMore","practiceExtras","practiceIntention"].map(id=>document.getElementById(id)?.open),
+    hidden: ["practicePlan","practiceMore","practiceExtras","practiceIntention"].map(id => {
       const details = document.getElementById(id);
       return [...details.children].filter(child => child.tagName !== "SUMMARY").every(child => !child.checkVisibility());
     }),

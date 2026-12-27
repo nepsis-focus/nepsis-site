@@ -229,7 +229,7 @@ flows["practice: a thought is parked and deleted"] = async (page) => {
 };
 flows["practice: intention goes to the timer"] = async (page) => {
   await page.goto(base + "/practice");
-  await page.locator("#practiceIntention > summary").click();
+  await page.locator("#practiceMore > summary").click(); await page.locator("#practiceIntention > summary").click();
   await page.locator("#voiceIntentionEntry").click();
   await seen(page, "#voiceIntentionModal.open, #voiceIntentionModal[open], .vi-modal.open");
   await page.locator("#voiceIntentionText").fill("Να τελειώσω την άσκηση 4");
@@ -239,7 +239,7 @@ flows["practice: intention goes to the timer"] = async (page) => {
 };
 flows["practice: the quiz proposes a stage"] = async (page) => {
   await page.goto(base + "/practice");
-  await page.locator("#practiceKnowledge > summary").click();
+  await page.locator("#practiceMore > summary").click(); await page.locator("#practiceKnowledge > summary").click();
   const answers = page.locator("#quiz button");
   for (let i = 0; i < 6; i++) {
     const open = await page.evaluate(() => { const q = [...document.querySelectorAll("#quiz .q, #quiz [data-q], #quiz .quiz-q")]; return q.length; });
@@ -262,7 +262,7 @@ flows["practice: music and rain choices"] = async (page) => {
 };
 flows["practice: calendar changes month"] = async (page) => {
   await page.goto(base + "/practice");
-  await page.locator("#practiceExtras > summary").click();
+  await page.locator("#practiceMore > summary").click(); await page.locator("#practiceExtras > summary").click();
   const before = await text(page, "#calendar");
   await page.locator('#calendar button[aria-label*="ροηγούμεν"]').click();
   assert.notEqual(await text(page, "#calendar"), before);
@@ -630,6 +630,110 @@ flows["focus zone: a phone joins with the code and guards the timer"] = async (p
   await page.locator("#fzStart").click();
   await seen(page, "#fzZen");
   await phone.waitForFunction(() => /Ξεκίνησε στο PC/.test(document.querySelector("#fzCompanionStatus").innerText));
+};
+/* ---- a break brings a game, a game brings back the work ---- */
+const later = (page, ms) => page.evaluate((more) => { const now = Date.now; Date.now = () => now() + more; }, ms);
+flows["practice: the break offers a game and waits for it to end"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await page.locator("[data-finish-break]").click();
+  const offered = await text(page, ".rest__pick b");
+  await page.locator("[data-rest-other]").click();
+  assert.notEqual(await text(page, ".rest__pick b"), offered, "another game is offered");
+  await page.locator("[data-rest-play]").click();
+  await seen(page, ".rest__game .break-grid, .rest__game .break-opt, .rest__game .break-board, .rest__game .break-tiles, .rest__game .break-words, .rest__game .break-arch");
+  assert.match(await text(page, "[data-break-count]"), /^0[45]:\d\d$/);
+  await later(page, 301000);
+  await seen(page, ".rest__back");
+  assert.ok(await page.locator(".rest__game").isVisible(), "the game is not taken away when the time is up");
+  await page.locator(".rest__back").click();
+  await page.locator("[data-finish-new]").click();
+  await page.locator("#timerFinishOverlay").waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".stage.is-running").count(), 0, "nothing starts by itself");
+};
+flows["practice: an own plan's break offers a game too"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice?custom=1&coachStart=30&customTotal=60&customBlock=30&customBreak=5&customRemaining=60#stage-30");
+  await page.locator("#customSessionOverlay [data-rest-play]").click();
+  await seen(page, "#customSessionOverlay .rest__game h3");
+  await page.locator("[data-rest-leave]").click();
+  await seen(page, "#customSessionOverlay [data-rest-play]");
+  await later(page, 301000);
+  await seen(page, "#customSessionOverlay a.btn-primary");
+  assert.match(await text(page, "#customSessionOverlay"), /επόμενο μπλοκ/);
+};
+flows["focus zone: a finished zone leads to a break with a game and back"] = async (page) => {
+  await page.goto(base + "/focus-zone");
+  await page.locator('[data-min="10"]').click();
+  await page.locator('[data-mode="visible"]').click();
+  await page.locator("#fzStart").click();
+  await seen(page, "#fzZen");
+  await later(page, 601000);
+  await page.locator("#fzSheetBtn", { hasText: "διάλειμμα" }).click();
+  await page.waitForURL(/break.*until=/);
+  await page.locator("[data-rest-play]").click();
+  await seen(page, ".rest__game h3");
+  await page.locator("[data-rest-leave]").click();
+  await later(page, 1000000);
+  await page.locator("#breakRestGo").click();
+  await page.waitForURL(/focus-zone/);
+};
+const playThrough = (first, last) => async (page) => {
+  /* the groups of words, read from the game itself */
+  const groups = [...(await (await page.request.get(base + "/assets/js/games.js")).text()).matchAll(/\["[^"]+", \["([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)"\]\]/g)].map((m) => m.slice(1));
+  assert.ok(groups.length > 60);
+  await page.goto(base + "/break");
+  /* the game may end between the look and the tap */
+  const tap = (selector) => page.locator("#breakStage " + selector).first().click({ timeout: 1500 }).catch(() => {});
+  const over = () => page.locator("#breakStage.is-over").count();
+  for (let i = first; i <= last; i++) {
+    await page.locator(".break-card").nth(i).click();
+    await seen(page, "#breakPlay button");
+    for (let k = 0; k < 90 && !(await over()); k++) {
+      if (await page.locator(".break-arch").count()) {
+        /* watch the stones light up, then repeat them */
+        const order = await page.evaluate(() => new Promise((done) => {
+          const stones = [...document.querySelectorAll(".break-stone")], seenLit = [];
+          const watch = new MutationObserver((all) => all.forEach((one) => { if (one.target.classList.contains("lit") && !(one.oldValue || "").includes("lit")) seenLit.push(stones.indexOf(one.target)); }));
+          watch.observe(document.querySelector(".break-arch"), { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+          const wait = setInterval(() => { if (/Τώρα εσύ/.test(document.querySelector("#breakMsg").textContent) && seenLit.length) { clearInterval(wait); watch.disconnect(); done(seenLit); } }, 50);
+        }));
+        for (const at of order) { await page.locator(".break-stone").nth(at).click(); await page.waitForTimeout(40); }
+        if (!(await over())) await page.waitForFunction(() => !/Τώρα εσύ/.test(document.querySelector("#breakMsg").textContent));
+      } else if (await page.locator(".break-tiles").count()) { await tap(".break-pill"); await page.waitForTimeout(60); }
+      else if (await page.locator(".break-grid").count()) { await page.locator(".break-cell", { hasText: new RegExp(`^${k + 1}$`) }).click(); }
+      else if (await page.locator(".break-words").count()) {
+        const words = await page.locator(".break-word").allInnerTexts();
+        for (const word of groups.find((g) => g.every((w) => words.includes(w)))) await page.locator(".break-word", { hasText: new RegExp(`^${word}$`) }).click();
+        await page.waitForTimeout(350);
+      } else if (await page.locator(".break-board--path").count()) { await tap(".break-pill"); await page.locator(".hint-pulse").click(); }
+      else if (await page.locator(".break-board").count()) await tap(".break-pill");
+      else { await tap(".break-opt"); await page.waitForTimeout(k % 2 ? 1150 : 450); }
+    }
+    assert.ok(await over(), `game ${i + 1} ends`);
+    assert.equal(await page.locator("#breakEnd .btn").innerText(), "Πίσω στη δουλειά");
+    if (i === last) { await page.locator("#breakEnd .btn").click(); await page.waitForURL(/practice/); }
+    else await page.locator("#breakBack").click();
+  }
+};
+flows["break: every game can be played to its end (1-5)"] = playThrough(0, 4);
+flows["break: every game can be played to its end (6-10)"] = playThrough(5, 9);
+flows["break: the path is drawn with one stroke of the finger"] = async (page) => {
+  await page.goto(base + "/break");
+  await page.locator(".break-card").nth(7).click();
+  const cells = page.locator(".break-board--path .break-bcell");
+  const from = await cells.evaluateAll((all) => all.findIndex((c) => c.textContent === "1"));
+  /* two steps to neighbours without a number, then back one */
+  const free = await cells.evaluateAll((all, at) => { const ok = (i) => all[i].textContent === ""; const near = (i) => [i % 4 ? i - 1 : -1, i % 4 < 3 ? i + 1 : -1, i - 4, i + 4].filter((k) => k >= 0 && k < 16); for (const a of near(at)) if (ok(a)) for (const b of near(a)) if (b !== at && ok(b)) return [a, b]; }, from);
+  if (!free) return;
+  const spot = async (i) => { const b = await cells.nth(i).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  await page.mouse.move(...await spot(from)); await page.mouse.down();
+  for (const i of free) await page.mouse.move(...await spot(i), { steps: 4 });
+  assert.equal(await page.locator(".on-path").count(), 3);
+  await page.mouse.move(...await spot(free[0]), { steps: 4 });
+  assert.equal(await page.locator(".on-path").count(), 2);
+  await page.mouse.up();
 };
 flows["old addresses still arrive"] = async (page) => {
   for (const [from, to] of [["/students", /\/exams/], ["/focus-rooms", /community|discord|focus-rooms/]]) {

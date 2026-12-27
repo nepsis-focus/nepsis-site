@@ -165,7 +165,7 @@ await Promise.all(SCREENS.map(async (screen) => {
   const step = async (name, run) => { try { await run(); } catch (error) { check(`${name} ${at}`, false, error.message.split("\n")[0]); } };
   await step("REGRESSION voice-dialog-not-tappable", async () => {
     const page = await open({ ...screen, height: 640 }, "practice.html");
-    await page.locator("#practiceIntention > summary").click();
+    await page.locator("#practiceMore > summary").click(); await page.locator("#practiceIntention > summary").click();
     await page.locator("#voiceIntentionEntry").click();
     await page.waitForTimeout(350);
     const w = await page.evaluate(windowState, ".vi-card");

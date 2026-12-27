@@ -1,12 +1,14 @@
 (() => {
  const $=id=>document.getElementById(id);
- const phase=$('phase'),count=$('count'),timer=$('timer'),orb=$('orb'),progress=$('progress'),start=$('start');
- const total=120; let elapsed=0, interval=null, lang='el';
- const words={el:{ready:'Έτοιμος;',inhale:'Εισπνοή',exhale:'Εκπνοή',done:'Μπράβο. Πάρε τον χρόνο σου.',start:'Ξεκίνα',pause:'Παύση',resume:'Συνέχεια'},en:{ready:'Ready?',inhale:'Inhale',exhale:'Exhale',done:'Well done. Take your time.',start:'Start',pause:'Pause',resume:'Resume'}};
+ const phase=$('phase'),count=$('count'),timer=$('timer'),orb=$('orb'),progress=$('progress'),start=$('start'),next=document.querySelector('.reset-next');
+ const total=120; let elapsed=0, interval=null, lang=document.documentElement.lang==='el'?'el':'en';
+ const words={el:{ready:'Έτοιμος;',inhale:'Εισπνοή',exhale:'Εκπνοή',done:'Μπράβο. Πάρε τον χρόνο σου.',start:'Ξεκίνα',pause:'Παύση',resume:'Συνέχεια',again:'Άλλη μία φορά'},en:{ready:'Ready?',inhale:'Inhale',exhale:'Exhale',done:'Well done. Take your time.',start:'Start',pause:'Pause',resume:'Resume',again:'Once more'}};
  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
  function paint(){
    const left=Math.max(0,total-elapsed); timer.textContent=fmt(left); count.textContent=fmt(left); progress.style.width=(elapsed/total*100)+'%';
-   if(elapsed>=total){phase.textContent=words[lang].done;orb.className='orb exhale';start.textContent=words[lang].start;return;}
+   $('reset').hidden=elapsed>=total;start.classList.toggle('btn',elapsed<total);start.classList.toggle('primary',elapsed<total);start.classList.toggle('btn-quiet',elapsed>=total);next.classList.toggle('btn',elapsed>=total);
+   const row=start.parentNode;if(elapsed>=total)row.before(next);else row.after(next); /* the one next step comes first */
+   if(elapsed>=total){phase.textContent=words[lang].done;orb.className='orb exhale';start.textContent=words[lang].again;return;}
    const cycle=elapsed%10,inhale=cycle<4;phase.textContent=elapsed===0?words[lang].ready:(inhale?words[lang].inhale:words[lang].exhale);orb.className='orb '+(inhale?'inhale':'exhale');
  }
  function stop(){if(interval){clearInterval(interval);interval=null;}}

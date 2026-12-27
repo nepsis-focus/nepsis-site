@@ -56,10 +56,12 @@ test("every relative link and asset in the HTML pages resolves to a repository f
   assert.equal(problems.length, 0, "Broken or root-absolute links:\n" + problems.join("\n"));
 });
 
-test("«Το Διάλειμμα» has five games, three difficulties and next steps", async () => {
-  const [html, js, nav, sw] = await Promise.all([
+test("«Το Διάλειμμα» has its games, three difficulties and one next step", async () => {
+  const [html, js, page, practice, nav, sw] = await Promise.all([
     readFile(join(repoRoot, "break.html"), "utf8"),
+    readFile(join(repoRoot, "assets/js/games.js"), "utf8"),
     readFile(join(repoRoot, "assets/js/pages/break.js"), "utf8"),
+    readFile(join(repoRoot, "practice.html"), "utf8"),
     readFile(join(repoRoot, "more.html"), "utf8"),
     readFile(join(repoRoot, "sw.js"), "utf8")
   ]);
@@ -74,10 +76,12 @@ test("«Το Διάλειμμα» has five games, three difficulties and next st
   assert.match(js, /const rounds = \[3, 5, 7\]\[difficulty\]/);
   assert.match(js, /const total = \[6, 8, 12\]\[difficulty\]/);
   assert.match(js, /const side = \[3, 4, 5\]\[difficulty\]/);
-  assert.equal((js.match(/quiz\(sets\[difficulty\]\)/g) || []).length, 2);
-  assert.match(js, /"practice", true/);
-  assert.match(js, /"Nepsis Bot"[\s\S]{0,40}t\.me\/nepsis_start_bot/);
-  assert.match(js, /"library", false/);
+  // One main way on after a game (2026-12-27); the bot and the library stay in the menu.
+  assert.match(page, /"Back to work"\), "practice", true/);
+  assert.match(html, /t\.me\/nepsis_start_bot|href="coach"/);
+  assert.match(html, /href="library"/);
+  // The break of the timer brings the games by itself.
+  assert.match(practice, /assets\/js\/games\.js[\s\S]*assets\/js\/break-time\.js/);
   assert.match(nav, /href="break"/);
   assert.match(sw, /'break'/);
 });

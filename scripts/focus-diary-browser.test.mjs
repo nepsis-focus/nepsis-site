@@ -146,6 +146,7 @@ try {
 
   const prompt = page.locator(".focus-diary-prompt");
   await page.locator("#customSessionOverlay [data-session-close]").click(); // the break goes on; the diary waits under it
+  await page.locator(".after-more > summary").click();
   await prompt.waitFor({ state: "visible", timeout: 15000 });
   assert.ok(actions.includes("start") && actions.includes("complete"), "mock timer should start and complete");
   await prompt.locator("textarea[data-diary-reflection]").fill(reflection);
@@ -195,6 +196,7 @@ try {
   await input.fill(secondIntention);
   await stage.locator("[data-start]").click();
   const secondPrompt = page.locator(".focus-diary-prompt");
+  await page.locator(".after-more > summary").click();
   await secondPrompt.waitFor({ state: "visible", timeout: 15000 });
   await secondPrompt.locator("textarea[data-diary-reflection]").fill(secondReflection);
 

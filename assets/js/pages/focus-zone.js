@@ -411,8 +411,10 @@
         title: stamp ? t("Σφραγίδα κερδισμένη.", "Stamp earned.") : t("Ολοκληρώθηκε.", "Complete."),
         text: "+" + earned + " credits" + (session.warnings === 0 ? t(" (μαζί με +5 καθαρής ολοκλήρωσης)", " (including +5 clean-finish bonus)") : "") +
           ". " + t("Η κάρτα σου γέμισε λίγο ακόμα.", "Your card filled a little more."),
-        button: t("Τέλεια", "Perfect"),
-        onButton: function () { hideSheet(); session = null; }
+        button: t("Ξεκίνα διάλειμμα 5′", "Start a 5-minute break"),
+        onButton: function () { session = null; location.href = "break?next=focus-zone&until=" + (Date.now() + 300000); },
+        alt: t("Τέλος για τώρα", "Done for now"),
+        onAlt: function () { hideSheet(); session = null; }
       });
     } else {
       showSheet({
