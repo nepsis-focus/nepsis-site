@@ -404,7 +404,15 @@ dialog::backdrop{background:rgba(20,5,0,.78)}
 .clock .track{stroke:none}
 .clock .prog{stroke:var(--apricot)}
 .clock .dial__knob{left:16.5%;top:16%;width:67%;height:67%;cursor:default;touch-action:auto}
-.clock .dial__mark::after{top:-27cqw}
+/* the time: every digit keeps the width of a zero, so nothing moves sideways */
+.digit{display:inline-grid;justify-items:center}
+.digit::before{content:"0";visibility:hidden}
+.digit::before,.digit>span{grid-area:1/1}
+.digit-colon{display:inline-block;transform:translateY(-.06em)}
+.digit-out{opacity:0;animation:digit-out .45s ease-in-out}
+.digit-in{animation:digit-in .45s ease-in-out}
+@keyframes digit-out{from{opacity:1}to{opacity:0;transform:translateY(.16em)}}
+@keyframes digit-in{from{opacity:0;transform:translateY(-.16em)}}
 .clock__time{position:absolute;left:50%;top:46.5%;transform:translate(-50%,-50%);display:inline-flex;font-family:var(--display);font-size:20cqw;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 .links{overflow:hidden}
 .links a{display:block;padding:14px 20px;text-decoration:none}

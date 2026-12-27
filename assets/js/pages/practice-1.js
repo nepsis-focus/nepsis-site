@@ -88,7 +88,7 @@
       '<h3 data-stage-name></h3>' +
       '<div class="desc" data-stage-desc></div>' +
       '<div class="ring clock"><svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="66" fill="none" stroke-width="10"/>' +
-      '<circle class="prog" cx="75" cy="75" r="66" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg><span class="dial__knob"></span><span class="dial__mark"></span>' +
+      '<circle class="prog" cx="75" cy="75" r="66" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg><span class="dial__knob"></span>' +
       '<div class="time clock__time" data-time>' + String(s.min).padStart(2, "0") + ':00</div></div>' +
       '<label class="focus-intention-field" data-intention-field><span data-intention-label></span>' +
         '<input type="text" maxlength="200" autocomplete="off" enterkeyhint="done" data-intention-input>' +
@@ -347,48 +347,26 @@
       : String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
   }
 
-  // Smooth rolling (odometer) digits inside the original circular timer.
-  // Only the digit strips move (transform); the ring itself never moves,
-  // so there is no jitter. A visually-hidden copy keeps the exact time
-  // readable for screen readers and tests.
+  // A digit that changes melts into the next one while both sink a little; nothing is cut off at an edge.
+  // The old one is invisible by default, so it never stays behind where animations are off.
+  // A visually-hidden copy keeps the exact time readable for screen readers and tests.
   function renderTime(el, text) {
-    if (el._odo && el._odo.len !== text.length) { el._odo = null; el.textContent = ""; }
-    if (!el._odo) {
-      el.textContent = "";
-      const sr = document.createElement("span");
-      sr.className = "time-sr";
-      el.appendChild(sr);
-      el._odo = { sr: sr, strips: [], len: text.length };
-      text.split("").forEach(function (ch) {
-        if (ch === ":") {
-          const colon = document.createElement("span");
-          colon.className = "odo-colon";
-          colon.setAttribute("aria-hidden", "true");
-          colon.textContent = ":";
-          el.appendChild(colon);
-          el._odo.strips.push(null);
-          return;
-        }
-        const digit = document.createElement("span");
-        digit.className = "odo-digit";
-        digit.setAttribute("aria-hidden", "true");
-        const strip = document.createElement("span");
-        strip.className = "odo-strip";
-        for (let d = 0; d <= 9; d++) {
-          const cell = document.createElement("span");
-          cell.textContent = String(d);
-          strip.appendChild(cell);
-        }
-        digit.appendChild(strip);
-        el.appendChild(digit);
-        el._odo.strips.push(strip);
+    if (!el._digits || el._digits.length !== text.length) {
+      el.innerHTML = '<span class="time-sr"></span>' + text.replace(/./g, function (ch) {
+        return '<span class="' + (ch === ":" ? "digit-colon" : "digit") + '" aria-hidden="true"><span>' + ch + "</span></span>";
       });
+      el._digits = Array.from(el.querySelectorAll(".digit,.digit-colon"));
     }
-    el._odo.sr.textContent = text;
+    el.querySelector(".time-sr").textContent = text;
     el.setAttribute("aria-label", text);
     text.split("").forEach(function (ch, i) {
-      const strip = el._odo.strips[i];
-      if (strip) strip.style.transform = "translateY(-" + (Number(ch) * 1) + "em)";
+      const digit = el._digits[i], old = digit.lastElementChild;
+      if (old.textContent === ch) return;
+      const next = old.cloneNode();
+      next.textContent = ch;
+      next.className = "digit-in";
+      old.className = "digit-out";
+      digit.replaceChildren(old, next);
     });
   }
 
@@ -1337,7 +1315,7 @@
     root.innerHTML =
       '<div class="mini__shelf">' +
         '<div class="clock"><svg viewBox="0 0 150 150" aria-hidden="true"><circle class="prog" cx="75" cy="75" r="66" stroke-linecap="round" stroke-dasharray="' + C + '"/></svg>' +
-        '<span class="dial__knob"></span><span class="dial__mark"></span><div class="clock__time" role="timer"></div></div>' +
+        '<span class="dial__knob"></span><div class="clock__time" role="timer"></div></div>' +
         '<img class="mini__thing" alt="" hidden>' +
       '</div>' +
       '<div class="mini__side"><p class="mini__stage" aria-live="polite"></p><p class="mini__what"></p>' +

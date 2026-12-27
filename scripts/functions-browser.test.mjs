@@ -792,6 +792,21 @@ flows["practice: the mini timer is the same clock, pauses, continues and fits"] 
     assert.deepEqual(out, [], `${w}x${h}: everything is inside the window`);
   }
 };
+flows["practice: the digits change without being cut at an edge, and the running clock has no mark"] = async (page) => {
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click(); await seen(page, "#stage-25.is-running");
+  await page.waitForFunction(() => /^24:5[0-8]$/.test(document.querySelector("#stage-25 .time-sr").textContent));
+  const clock = await page.evaluate(() => {
+    const time = document.querySelector("#stage-25 [data-time]");
+    return {
+      shown: [...time.querySelectorAll(".digit>:last-child,.digit-colon>:last-child")].map((one) => one.textContent).join(""),
+      said: time.querySelector(".time-sr").textContent,
+      cut: [...time.querySelectorAll(".digit,.digit>span")].filter((one) => getComputedStyle(one).overflow !== "visible").length,
+      marks: document.querySelectorAll("#stage-25 .dial__mark").length
+    };
+  });
+  assert.equal(clock.shown, clock.said); assert.equal(clock.cut, 0); assert.equal(clock.marks, 0);
+};
 flows["practice: the mini timer shows the new object at the end and closes"] = async (page) => {
   page.server.seconds = 4;
   await withMini(page);

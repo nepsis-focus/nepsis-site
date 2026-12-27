@@ -27,8 +27,3 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--night)}
 }
 @media(max-height:170px){.mini__what{display:none}.mini__stage{font-size:.875rem}.mini .btn{min-height:44px;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.mini__thing{animation:none}}
-/* the rolling digits, as on the page */
-.odo-digit{display:inline-block;height:1em;overflow:hidden}
-.odo-strip{display:block;transition:transform .25s var(--ease)}
-.odo-strip span{display:block;height:1em}
-.odo-colon{transform:translateY(-.06em)}

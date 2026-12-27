@@ -33,10 +33,6 @@ main>.hero+.extras{margin-top:0}
 .stage.is-selected{display:grid;gap:18px;justify-items:center}
 .stage-folder-tab,.stage .dot2,.stage .desc,.stage .top{display:none}
 .stage h3{font-size:1.15rem;color:var(--muted);font-weight:600}
-.odo-digit{display:inline-block;height:1em;overflow:hidden}
-.odo-strip{display:block;transition:transform .25s var(--ease)}
-.odo-strip span{display:block;height:1em}
-.odo-colon{transform:translateY(-.06em)}
 .focus-intention-field{width:100%;max-width:420px;font-size:1rem}
 .focus-intention-field[hidden]{display:none}
 .focus-intention-field input{margin-top:8px;text-align:center}
