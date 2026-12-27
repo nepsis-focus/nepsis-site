@@ -74,3 +74,9 @@ on every page, animation ≥24fps measured on mobile). The measurable part
 is enforced by `scripts/polish-checklist.test.mjs`, run by the watchdog
 with the guardrails — red blocks merge. The rest is checked on the
 390px + 1440px screenshots of every preview.
+
+## Context for copy (2026-12-27)
+
+Before writing or changing any text for Nepsis (site, social, email, Whop),
+read `docs/context/README.md` and the files it lists: business, audience,
+voice, offer. This repo is public: nothing private goes in them.
