@@ -796,6 +796,42 @@
   // timer ended, no notification/break shown, next hour just restarted).
   // Break counts down here; when it ends we chime again and wait — a new
   // session only ever starts from the user's own tap.
+  /* The break needs two files. If the connection dropped one, ask for it again;
+     if it still does not come, the break counts down without a game. */
+  window.nepsisBreak = (box, options) => {
+    const here = () => window.NepsisGames && window.NepsisBreakTime;
+    if (here()) return window.NepsisBreakTime.mount(box, options);
+    let running = null, gone = false, timer = 0;
+    const again = (name) => new Promise((done) => {
+      const script = document.createElement("script");
+      script.src = new URL("assets/js/" + name + ".js?again=" + Date.now(), document.baseURI).href;
+      script.onload = script.onerror = done;
+      document.head.append(script);
+    });
+    const plain = () => {
+      const count = document.createElement("strong");
+      count.className = "rest__count " + (options.countClass || "");
+      count.dataset.breakCount = "";
+      count.setAttribute("role", "timer");
+      box.append(count);
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((options.until - Date.now()) / 1000));
+        count.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+        if (left) return;
+        clearInterval(timer);
+        options.onTime(); options.onOver();
+      };
+      timer = setInterval(tick, 500); tick();
+    };
+    (async () => {
+      if (!window.NepsisGames) await again("games");
+      if (!window.NepsisBreakTime) await again("break-time");
+      if (gone) return;
+      if (here()) running = window.NepsisBreakTime.mount(box, options); else plain();
+    })();
+    return { stop() { gone = true; clearInterval(timer); if (running) running.stop(); } };
+  };
+
   function showTimerFinish(state) {
     const isEl = currentLang === "el";
     const breakMin = state.min >= 45 ? 10 : 5;
@@ -839,7 +875,7 @@
         render("break");
       });
       const restBox = overlay.querySelector("[data-break-time]");
-      if (restBox) breakTime = window.NepsisBreakTime.mount(restBox, {
+      if (restBox) breakTime = window.nepsisBreak(restBox, {
         until: Date.now() + breakMin * 60000,
         countClass: "timer-finish-count",
         onTime: () => {

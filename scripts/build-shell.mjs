@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "215";
+export const VERSION = "216";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -153,7 +153,7 @@ function header(page, prefix) {
 <nav class="menu np-side" id="siteMenu" aria-label="Μενού" data-aria-el="Μενού" data-aria-en="Menu" aria-hidden="true" inert>
 <div class="menu__top"><strong data-el="Μενού" data-en="Menu">Μενού</strong><button type="button" class="icon-btn" data-menu-close aria-label="Κλείσιμο μενού" data-aria-el="Κλείσιμο μενού" data-aria-en="Close menu">${icon('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
 <div class="menu__search" role="search"><input type="search" id="menuSearch" autocomplete="off" placeholder="Ψάξε, π.χ. παύση" data-placeholder-el="Ψάξε, π.χ. παύση" data-placeholder-en="Search, e.g. break" aria-label="Αναζήτηση στο μενού" data-aria-el="Αναζήτηση στο μενού" data-aria-en="Search the menu"><p class="menu__empty" id="menuEmpty" role="status" hidden data-el="Δεν βρέθηκε κάτι." data-en="Nothing found.">Δεν βρέθηκε κάτι.</p></div>
-${NAV.map((g) => `<details class="menu__group"${g.id === (page.group || "focus") ? " open" : ""}><summary><h2 data-el="${g.el}" data-en="${g.en}">${g.el}</h2></summary>${g.items.map((i) => link(i, page, prefix)).join("")}</details>`).join("\n")}
+${NAV.map((g) => `<details class="menu__group"${g.id === (page.group === "plus" ? "about" : page.group || "focus") ? " open" : ""}><summary><h2 data-el="${g.el}" data-en="${g.en}">${g.el}</h2></summary>${g.items.map((i) => link(i, page, prefix)).join("")}</details>`).join("\n")}
 <button type="button" class="menu__sounds" data-open-sounds><span data-el="Ήχοι συγκέντρωσης" data-en="Focus sounds">Ήχοι συγκέντρωσης</span></button>
 </nav>${back}`;
 }

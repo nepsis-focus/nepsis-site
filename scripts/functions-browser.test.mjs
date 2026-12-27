@@ -652,6 +652,26 @@ flows["practice: the break offers a game and waits for it to end"] = async (page
   await page.locator("#timerFinishOverlay").waitFor({ state: "hidden" });
   assert.equal(await page.locator(".stage.is-running").count(), 0, "nothing starts by itself");
 };
+for (const [name, lost] of [["comes back when its file is asked for again", 1], ["counts down even when its files never come", 99]]) flows[`practice: the break ${name}`] = async (page) => {
+  let asked = 0;
+  /* the service worker keeps its own copy, so without this the file would come from there */
+  if (lost > 1) await page.addInitScript(() => { navigator.serviceWorker.register = () => new Promise(() => {}); });
+  await page.route("**/assets/js/break-time.js*", (route) => (asked++ < lost ? route.abort() : route.continue()));
+  page.server.seconds = 2;
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await page.locator("[data-finish-break]").click();
+  await seen(page, "[data-break-count]");
+  assert.match(await text(page, "[data-break-count]"), /0[45]:\d\d/);
+  assert.equal(await page.locator("[data-rest-play]").count(), lost === 1 ? 1 : 0);
+  await later(page, 301000);
+  await seen(page, lost === 1 ? ".rest__back, [data-finish-new]" : "[data-finish-new]");
+};
+flows["menu: the group of the page is open, also on Nepsis+"] = async (page) => {
+  await page.goto(base + "/premium");
+  await page.locator("#menuBtn").click();
+  await seen(page, '.menu__group[open] a[href="premium"]');
+};
 flows["practice: an own plan's break offers a game too"] = async (page) => {
   page.server.seconds = 2;
   await page.goto(base + "/practice?custom=1&coachStart=30&customTotal=60&customBlock=30&customBreak=5&customRemaining=60#stage-30");
