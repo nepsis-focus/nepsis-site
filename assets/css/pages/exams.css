@@ -39,10 +39,14 @@
 .topic-row span{flex:1;min-width:0;overflow-wrap:anywhere}
 .topic-row.done span{color:var(--muted);text-decoration:line-through}
 .topic-row a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;text-decoration:none}
+.topic-row a svg{width:22px;height:22px;color:var(--accent)}
+.subject-meta[hidden],[data-exams-topics="0"] :is(.today-stat,.progress-track){display:none}
+.subject-actions{margin-top:14px}
+.mini-btn.is-start{border-color:transparent;background:var(--apricot);color:var(--night);text-decoration:none}
 .topic-row a:hover{background:var(--surface-2)}
 .subject-actions,.revision-row>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
 .mini-btn,.text-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
-.mini-btn:hover,.text-btn:hover{background:var(--surface-2)}
+.mini-btn:not(.is-start):hover,.text-btn:hover{background:var(--surface-2)}
 .mini-btn svg{width:18px;height:18px}
 .empty-card{color:var(--muted)}
 .empty-card h3{color:var(--text);margin-bottom:6px}
@@ -57,7 +61,7 @@
 .today-stat strong,.mini-metrics strong{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .today-stat span,.mini-metrics span{color:var(--muted);font-size:.95rem}
 .today-card .btn{display:flex}
-.mini-metrics{display:flex;gap:clamp(14px,4vw,28px);margin-top:14px}
+.mini-metrics{display:flex;flex-wrap:wrap;gap:clamp(14px,4vw,28px);margin-top:14px}
 .mini-metrics div{display:grid;align-content:start}
 .progress-track{height:8px;margin-top:16px;border-radius:4px;background:var(--surface-2)}
 .progress-track span{display:block;height:100%;width:0;border-radius:4px;background:var(--accent)}
@@ -78,4 +82,5 @@
 .modal-close svg{width:22px;height:22px}
 .field-error{margin-top:8px;color:var(--bad);font-weight:600}
 @media(min-width:860px){.rc-cards,.revision-layout{grid-template-columns:1fr 1fr}body:not([data-exams-empty=true]) .planner-grid{grid-template-columns:3fr 2fr}}
-@media(max-width:360px){.mini-metrics{flex-wrap:wrap}}
+.plan-added{grid-column:1/-1;padding:16px 20px;border-radius:var(--r-l);background:var(--apricot);color:var(--night);font-weight:700}
+.planner-grid{scroll-margin-top:84px}

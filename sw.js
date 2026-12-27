@@ -1,4 +1,4 @@
-/* Nepsis v217: the dates of the national exams go into the plan; study with a friend; keep going when the time ends */
+/* Nepsis v217: the dates of the national exams go into the plan, and wooden cubes count the days; study with a friend; keep going when the time ends */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
 const CACHE_VERSION = 'nepsis-v217';
@@ -21,7 +21,7 @@ const JS = [
   'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'things', 'voice-intention'
 ];
 const THINGS = [
-  'abacus', 'blocks', 'books', 'bowl', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'hourglass', 'lens', 'mugs',
+  'abacus', 'blocks', 'books', 'bowl', 'count', 'count-faces', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'hourglass', 'lens', 'mugs',
   'notebook', 'pad', 'paper', 'phone', 'plane', 'plank', 'plaster', 'premium', 'timer'
 ];
 // What the installed app needs to open without a connection: the pages people use offline and what

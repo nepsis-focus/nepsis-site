@@ -57,3 +57,8 @@ test("every string has its English next to its Greek", () => {
   for (const page of pages) for (const [tag] of read(page).matchAll(/<[a-z][a-z0-9]*(?:\s+[\w:-]+(?:="[^"]*"|='[^']*')?)*\s*\/?>/g))
     if (/\sdata-el=/.test(tag)) assert.match(tag, /\sdata-en=/, `${page}: ${tag.slice(0, 120)}`);
 });
+
+test("every quiet button shows that it was pressed", () => {
+  const css = read("assets/css/nepsis.css"), rule = css.split("\n").find((line) => line.includes(":active:not(:disabled){translate:0 2px"));
+  for (const name of [".btn-quiet", ".card-btn", ".pass-toggle", ".fz-ghost", ".fz-code-link", ".account", ".daily-card__btn", ".vi-entry", ".menu-toggle", ".nepsis-lang-btn", ".together-btn", ".notify-btn", "summary"]) assert.ok(rule.includes(name), name);
+});

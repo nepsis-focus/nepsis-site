@@ -329,11 +329,14 @@ flows["panellinies: a choice puts the subjects and dates in the plan, once"] = a
   await page.locator('#emptySubjects a[href="panellinies"]').click();
   await page.waitForURL(/panellinies/);
   assert.match(await text(page, "#panNext"), /Παρασκευή.* 28 Μαΐου, σε 152 ημέρες/);
+  const cubes = () => page.locator("#panCount i").evaluateAll((faces) => faces.map((f) => getComputedStyle(f).getPropertyValue("--digit").trim()).join(""));
+  assert.equal(await cubes(), "152", "the wooden cubes show the days that are left");
   await page.locator('[data-pick="3"]').click();
   assert.deepEqual(await page.locator("#panList strong").allInnerTexts(), ["Νεοελληνική Γλώσσα και Λογοτεχνία", "Βιολογία", "Χημεία", "Φυσική"]);
   await page.locator('[data-pick="epal"]').click();
   await page.locator("#panEpalChips button", { hasText: "Υγιεινή" }).click();
   assert.equal(await page.locator("#panList .plan-block").count(), 3);
+  assert.equal(await cubes(), "153", "EPAL starts a day later");
   await page.locator('[data-pick="3"]').click();
   assert.equal(await page.locator("#panList .plan-block").count(), 4, "a subject of EPAL does not follow into another field");
   await page.locator("#panResult summary").click();
@@ -345,6 +348,12 @@ flows["panellinies: a choice puts the subjects and dates in the plan, once"] = a
   assert.deepEqual(plan.subjects.map((s) => [s.name, s.date]), [["Φυσική", "2027-06-04"], ["Νεοελληνική Γλώσσα και Λογοτεχνία", "2027-05-28"], ["Βιολογία", "2027-05-31"], ["Χημεία", "2027-06-02"], ["Αγγλικά", "2027-06-14"]]);
   assert.equal(plan.subjects[0].topics[0].name, "Κρούσεις", "what was written stays");
   await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#subjectList").innerText));
+  assert.match(await text(page, "#planAdded"), /Μπήκαν 4 μαθήματα/);
+  await page.reload();
+  assert.ok(await page.locator("#planAdded").isHidden(), "it is said once");
+  await page.locator(".subject-card", { hasText: "Βιολογία" }).locator("a.is-start").click();
+  await seen(page, "#stage-10.is-running, #stage-10.is-selected");
+  await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#stage-10 [data-intention-live]").textContent), null, { timeout: 8000 });
 };
 flows["practice: when the time ends you can keep going"] = async (page) => {
   page.server.seconds = 2;
@@ -411,6 +420,8 @@ flows["exams: subject, plan, done, topic, delete"] = async (page) => {
   await page.locator("#subjectForm button[type=submit]").click();
   await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#subjectList").innerText));
   assert.match(await stored(page, "nepsis-planner-v1"), /2027-02-15/);
+  assert.match(await page.locator(".topic-row a").first().getAttribute("data-focus-on"), /^Βιολογία: Κύτταρο, Μεμβράνη$/);
+  assert.ok(await page.locator(".topic-row a svg").first().isVisible(), "the start of a topic can be seen");
   await page.locator("#planHours button").nth(1).click();
   const priority = page.locator("#examPlan button", { hasText: "Βιολογία" });
   if (await priority.count()) await priority.first().click();

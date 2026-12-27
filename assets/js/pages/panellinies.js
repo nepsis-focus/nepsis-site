@@ -28,6 +28,7 @@
     }));
     $("panEpal").hidden = pick !== "epal";
     $("panResult").hidden = false;
+    countdown();
   }
   function press(button, on) { button.classList.toggle("is-on", on); button.setAttribute("aria-pressed", String(on)); }
   function chips(box, kind) {
@@ -39,15 +40,24 @@
       return chip;
     }));
   }
+  // The first exam of whoever is reading, in words and on the wooden cubes, like a block calendar.
+  function countdown() {
+    const dates = (pick ? chosen() : exams).map((e) => e.date).sort(), next = dates.find((date) => days(date) >= 0), line = $("panNext"), cubes = $("panCount");
+    line.textContent = !next ? say("Οι εξετάσεις του 2027 τελείωσαν.", "The 2027 exams are over.")
+      : (next === dates[0] ? say("Πρώτη εξέταση", "First exam") : say("Επόμενη εξέταση", "Next exam")) + ": " + day(next) + ", " + left(next) + ".";
+    line.hidden = false;
+    cubes.querySelectorAll("i").forEach((face) => face.remove());
+    if (next) String(days(next)).padStart(3, "0").slice(-3).split("").forEach((digit, place) => {
+      const face = document.createElement("i");
+      face.style.cssText = "--place:" + place + ";--digit:" + digit;
+      cubes.append(face);
+    });
+  }
   function words() {
     if (lang !== "el") document.querySelectorAll("#allDates time").forEach((t) => { t.textContent = day(t.dateTime); });
     chips($("panEpalChips"), "epal-more");
     chips($("panSpecialChips"), "special");
-    const next = exams.map((e) => e.date).sort().find((date) => days(date) >= 0);
-    const line = $("panNext");
-    line.textContent = !next ? say("Οι εξετάσεις του 2027 τελείωσαν.", "The 2027 exams are over.")
-      : (next === "2027-05-28" ? say("Πρώτη εξέταση", "First exam") : say("Επόμενη εξέταση", "Next exam")) + ": " + day(next) + ", " + left(next) + ".";
-    line.hidden = false;
+    countdown();
     if (pick) draw();
   }
 
@@ -64,12 +74,13 @@
     if (!plan || typeof plan !== "object") plan = {};
     if (!Array.isArray(plan.subjects)) plan.subjects = [];
     if (!Array.isArray(plan.revisions)) plan.revisions = [];
+    const before = plan.subjects.length;
     chosen().forEach((exam) => {
       // A subject that is already there keeps its topics and only takes the official date.
       const old = plan.subjects.find((s) => s.name === exam.el || s.name === name(exam));
       if (old) old.date = exam.date; else plan.subjects.push({ name: name(exam), date: exam.date, topics: [] });
     });
-    try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(plan)); sessionStorage.setItem("nepsis-plan-added", String(plan.subjects.length - before)); } catch (e) {}
     location.href = "exams#subjects";
   });
 

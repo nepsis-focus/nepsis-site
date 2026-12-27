@@ -48,11 +48,18 @@ def book(w,d,h,c,z,rot,x=0,y=0,rib=False):
 def books():
     book(2.1,1.45,.42,'brandy',0,4,rib=True); book(1.9,1.35,.34,'ember',.42,-7,.05); book(1.75,1.2,.5,'apricot',.76,9,-.05,rib=True); book(1.5,1.1,.26,'clay',1.26,-4,.05)
     tube([(.35,-.62,1.27),(.4,-.86,1.1),(.38,-.8,.75),(.46,-.86,.5)],.022,cloth('cream'))
-def cubes():
+def cubes(t='25'):
     box((2.35,.95,.14),wood('darkwood'),(0,0,.07),r=.04); box((2.35,.12,.42),wood('darkwood'),(0,.45,.2),r=.04)
-    for x,t,r in((-.53,'2',3),(.53,'5',-4)):
-        box((.96,.8,.96),wood('D39A5C'),(x,-.0,.63),(0,0,r),r=.05); text(t,.86,ink('brandy'),(x+(.0),-.405,.62),(90,0,r))
+    for x,c,r in((-.53,t[0],3),(.53,t[1],-4)):
+        box((.96,.8,.96),wood('D39A5C'),(x,-.0,.63),(0,0,r),r=.05); text(c,.86 if t=='25' else 1.12,ink('brandy'),(x+(.0),-.405,.62),(90,0,r))
     for i,(c,x) in enumerate((('ember',-.72),('apricot',0),('brandy',.72))): box((.7,.3,.24),glaze(c,0),(x,.32,1.24),r=.04)
+def count(t='   '):
+    """A block calendar with three cubes: the days left. mkcount.py cuts out the faces with the numbers."""
+    box((3.5,.95,.14),wood('darkwood'),(0,0,.07),r=.04); box((3.5,.12,.42),wood('darkwood'),(0,.45,.2),r=.04)
+    for x,c,r in zip((-1.08,0,1.08),t,(2.5,-1.5,-3)):
+        box((.98,.8,.98),wood('D39A5C'),(x,0,.64),(0,0,r),r=.05)
+        if c!=' ': text(c,1.16,ink('brandy'),(x,-.405,.63),(90,0,r))
+    for c,x in(('ember',-1.1),('apricot',0),('brandy',1.1)): box((1.04,.3,.24),glaze(c,0),(x,.32,1.27),r=.04)
 def notebook():
     e=kit.rig; g=bpy.data.objects.new('g',None); bpy.context.scene.collection.objects.link(g); g.parent=e; g.location=(0,.1,1.02); g.rotation_euler=(R(-12),0,R(0)); kit.rig=g
     m=mat('clay',.55,.4,34,coat=.1)
