@@ -1,0 +1,34 @@
+/* The mini timer: a small window that stays on top of other programs (practice-1.js, openMiniTimer).
+   It loads nepsis.css first, so the clock, the light and the button are the ones of the site.
+   One shelf, three shapes: side by side, one under the other, and only the clock when there is no room. */
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night)}
+.mini{--wall:var(--night);--light:var(--light-dark);--accent:var(--apricot);--btn:var(--apricot);--btn-edge:#C27A35;--on-btn:var(--night);--plank:clamp(14px,8svh,24px);
+  position:relative;isolation:isolate;height:100svh;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 clamp(12px,5vw,32px);padding:0 clamp(14px,5vw,36px);color:var(--cream)}
+.mini::before,.mini::after{content:"";position:absolute;z-index:-1;inset:0}
+.mini::before{background:var(--light),url(../things/plaster.webp) var(--wall);background-size:auto,420px;background-blend-mode:normal,soft-light}
+.mini::after{top:auto;height:var(--plank);background:url(../things/plank.webp) 50% 0/max(100%,900px) 100%}
+.mini__shelf{align-self:end;padding-bottom:calc(var(--plank)*.42)}
+.mini :is(.clock,.mini__thing){display:block;width:min(100svh - var(--plank) - 4px,50vw)}
+.mini .clock[hidden],.mini__thing[hidden]{display:none}
+.mini__side{display:grid;justify-items:start;gap:4px;padding-bottom:var(--plank)}
+.mini__stage{font-weight:600;font-size:1rem;line-height:1.25;color:var(--sand)}
+.mini__what{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.mini__what:empty{display:none}
+.mini .btn{min-height:48px;margin:8px 0 5px;padding:9px 22px 10px;font-size:1.0625rem}
+.mini.is-paused .clock{filter:saturate(.7) brightness(.82)}
+.mini__thing{animation:mini-land .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes mini-land{from{transform:translateY(-40px);opacity:0}}
+@media(max-aspect-ratio:11/10){
+  .mini{grid-template:minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;gap:0;padding:12px}
+  .mini::after{top:auto;bottom:0}
+  .mini__side{justify-items:center;text-align:center;padding-bottom:calc(var(--plank) + 6px)}
+  .mini__shelf{align-self:center;padding:0}
+  .mini :is(.clock,.mini__thing){width:min(84vw,100svh - 190px)}
+}
+@media(max-height:170px){.mini__what{display:none}.mini__stage{font-size:.875rem}.mini .btn{min-height:44px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.mini__thing{animation:none}}
+/* the rolling digits, as on the page */
+.odo-digit{display:inline-block;height:1em;overflow:hidden}
+.odo-strip{display:block;transition:transform .25s var(--ease)}
+.odo-strip span{display:block;height:1em}
+.odo-colon{transform:translateY(-.06em)}

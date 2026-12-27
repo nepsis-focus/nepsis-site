@@ -216,9 +216,11 @@ main>.hero+.extras{margin-top:0}
 #stages #focusRest[hidden]{display:none}
 .is-focusing .site-head{visibility:hidden}
 .is-focusing main{margin-bottom:0;padding-bottom:0}
-.is-focusing :is(.extras,.practice-end__row,.site-foot,.notify-row,.stage-reset,.pip-timer-btn,.thought-park,.thought-park-review,.thought-park-return){display:none!important}
+.is-focusing :is(.extras,.practice-end__row,.site-foot,.notify-row,.stage-reset,.thought-park,.thought-park-review,.thought-park-return){display:none!important}
 .is-focusing #stages:has(.stage.is-selected){--up:90px;display:grid;grid-template:auto auto/minmax(0,1fr);justify-items:center;min-height:calc(100svh - 70px);padding-top:0;align-content:center;animation:quiet .5s ease-out}
-.is-focusing .stage .ring{width:min(100%,56svh,560px)}
+.is-focusing .stage .ring{width:min(100%,50svh,560px)}
+.is-focusing .pip-timer-btn{margin-top:-8px}
+.is-focusing #stages #focusRest{margin-top:10px}
 .is-focusing .stage.is-selected{max-width:560px}
 @keyframes quiet{from{opacity:.35}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.is-focusing #stages{animation:none}}

@@ -137,6 +137,15 @@ flows["practice: a plan reloaded in the middle still gives its break"] = async (
   await page.reload();
   await seen(page, "#customSessionOverlay .custom-break-count");
 };
+flows["practice: a plan that ends while the page reloads still gives its break"] = async (page) => {
+  await page.addInitScript(() => { navigator.serviceWorker.register = () => new Promise(() => {}); }); // files come from the network
+  await page.goto(base + "/practice"); await ownPlan(page, 30);
+  Object.values(page.server.sessions)[0].since -= 30 * 60000 + 1000;
+  /* a slow phone: the script that shows the break arrives after the answer of the timer */
+  await page.route("**/custom-stage.js*", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+  await page.reload();
+  await seen(page, "#customSessionOverlay .custom-break-count");
+};
 flows["practice: another time from the home page replaces the running one"] = async (page) => {
   await page.goto(base + "/practice");
   await page.locator('.growth-quick__choice[data-minutes="45"]').click(); await seen(page, "#stage-45.is-running");
@@ -744,6 +753,57 @@ flows["home: the Nepsis+ object stands on its shelf, never on the footer"] = asy
   await page.waitForTimeout(700);
   const over = await page.evaluate(() => document.querySelector(".plus-band .thing").getBoundingClientRect().bottom - document.querySelector(".site-foot").getBoundingClientRect().top);
   assert.ok(over <= 0, `the object covers ${Math.round(over)}px of the footer`);
+};
+/* The small window is imitated with a frame of the same size: headless browsers have no picture-in-picture. */
+const withMini = (page) => page.addInitScript(() => {
+  if (self !== top) return;
+  const api = { window: null, requestWindow({ width, height }) {
+    const frame = document.createElement("iframe");
+    frame.id = "mini";
+    frame.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:9999;border:0;width:${width}px;height:${height}px`;
+    document.body.append(frame);
+    api.window = frame.contentWindow;
+    api.window.close = () => { api.window = null; frame.remove(); };
+    return Promise.resolve(api.window);
+  } };
+  Object.defineProperty(window, "documentPictureInPicture", { value: api, configurable: true });
+});
+flows["practice: the mini timer is the same clock, pauses, continues and fits"] = async (page) => {
+  await withMini(page);
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click();
+  await page.locator("#stage-25 .pip-timer-btn").click();
+  const mini = page.frameLocator("#mini"), button = mini.locator(".mini__action");
+  await mini.locator(".clock__time").waitFor();
+  await page.waitForFunction(() => document.querySelector("#mini").contentDocument.querySelector(".mini .time-sr").textContent === document.querySelector("#stage-25 .time-sr").textContent);
+  assert.match(await button.innerText(), /Παύση/);
+  await button.click();
+  await page.waitForFunction(() => /Σε παύση/.test(document.querySelector("#mini").contentDocument.querySelector(".mini__stage").textContent));
+  await button.click();
+  await seen(page, "#stage-25.is-running");
+  for (const [w, h] of [[400, 230], [362, 240], [240, 320], [560, 360], [300, 130]]) {
+    const out = await page.evaluate(async ([w, h]) => {
+      const frame = document.querySelector("#mini");
+      frame.style.width = w + "px"; frame.style.height = h + "px";
+      await new Promise((r) => setTimeout(r, 120));
+      const parts = [".clock", ".mini__stage", ".mini__action"].map((s) => [s, frame.contentDocument.querySelector(s).getBoundingClientRect()]);
+      return parts.filter(([, r]) => r.left < 0 || r.top < 0 || r.right > w || r.bottom > h).map(([s]) => s).concat(parts[2][1].height < 44 ? ["button is small"] : []);
+    }, [w, h]);
+    assert.deepEqual(out, [], `${w}x${h}: everything is inside the window`);
+  }
+};
+flows["practice: the mini timer shows the new object at the end and closes"] = async (page) => {
+  page.server.seconds = 4;
+  await withMini(page);
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await page.locator("#stage-5 .pip-timer-btn").click();
+  const mini = page.frameLocator("#mini");
+  await mini.locator(".mini__thing").waitFor({ timeout: 15000 });
+  assert.match(await mini.locator(".mini__thing").getAttribute("src"), /timer\.webp/);
+  assert.match(await mini.locator(".mini__side").innerText(), /Ολοκληρώθηκε[^]*Καινούργιο στο ράφι σου[^]*Κλείσιμο/);
+  await page.evaluate(() => document.querySelector("#mini").contentDocument.querySelector(".mini__action").click());
+  await page.locator("#mini").waitFor({ state: "detached" });
 };
 /* ---- run ---- */
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });

@@ -1217,13 +1217,17 @@
   }
 
   function pipCopy() {
-    var el = currentLang === "el";
+    var say = function (el, en) {
+      return currentLang === "el" ? el : (window.NepsisI18n ? window.NepsisI18n.t(en) : en);
+    };
     return {
-      pause: el ? "Παύση" : "Pause",
-      resume: el ? "Συνέχεια" : "Resume",
-      close: el ? "Κλείσιμο" : "Close",
-      checking: el ? "Έλεγχος…" : "Checking…",
-      done: el ? "Ολοκληρώθηκε." : "Session complete."
+      pause: say("Παύση", "Pause"),
+      resume: say("Συνέχεια", "Resume"),
+      close: say("Κλείσιμο", "Close"),
+      checking: say("Έλεγχος…", "Checking…"),
+      paused: say("Σε παύση", "Paused"),
+      done: say("Ολοκληρώθηκε.", "Session complete."),
+      shelf: say("Καινούργιο στο ράφι σου", "New on your shelf")
     };
   }
 
@@ -1233,32 +1237,17 @@
     return state.left === 0 && state.el.classList.contains("is-complete");
   }
 
-  function pipTimerCss() {
-    return [
-      ":root { color-scheme: dark; --bg: #2B0D03; --fg: #FFF3E2; --muted: #F0C49A; --orange: #FBBA72; --border: #6B2A0E; --card: #3D1407; }",
-      "* { box-sizing: border-box; }",
-      "html, body { margin: 0; height: 100%; }",
-      "body { min-height: 100%; font-family: Manrope, system-ui, -apple-system, \"Segoe UI\", sans-serif; background: var(--bg); color: var(--fg); }",
-      ".pip-timer { min-height: 100%; padding: 16px 16px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }",
-      ".pip-top { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }",
-      ".pip-dot { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; background: var(--orange); }",
-      ".pip-stage { margin: 0; font-size: .95rem; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }",
-      ".pip-time { margin: 0; max-width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(2.4rem, 18vw, 3.4rem); font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: 1; }",
-      ".pip-done { margin: 0; font-weight: 800; color: var(--orange); }",
-      ".pip-done[hidden] { display: none; }",
-      ".pip-action { margin-top: 4px; max-width: 100%; border: 0; border-radius: 999px; background: var(--orange); color: #2B0D03; font: inherit; font-weight: 800; font-size: .92rem; padding: 8px 18px; cursor: pointer; }",
-      ".pip-action:disabled { opacity: .6; cursor: progress; }",
-      ".pip-action:focus-visible { outline: 3px solid rgba(240,112,42,.45); outline-offset: 2px; }"
-    ].join("\n");
-  }
-
+  // The window wears the site's own stylesheet, so the clock, the wall and the button are the same ones.
   function copyPipStyles(doc) {
-    if (!doc.head.querySelector("style[data-pip-timer]")) {
-      var style = doc.createElement("style");
-      style.setAttribute("data-pip-timer", "");
-      style.textContent = pipTimerCss();
-      doc.head.appendChild(style);
-    }
+    if (doc.head.querySelector("link[data-pip-timer]")) return;
+    var site = document.querySelector('link[rel="stylesheet"][href*="nepsis.css"]').href;
+    [site, site.replace("nepsis.css", "mini-timer.css")].forEach(function (href) {
+      var link = doc.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.setAttribute("data-pip-timer", "");
+      doc.head.appendChild(link);
+    });
   }
 
   function onPipAction() {
@@ -1306,28 +1295,29 @@
     if (!root) return;
     var finished = pipIsFinished(state);
     var copy = pipCopy();
-    win.document.documentElement.lang = currentLang;
-    root.querySelector(".pip-stage").textContent = state.el.querySelector("[data-stage-name]").textContent;
-    root.querySelector(".pip-time").textContent = finished ? fmt(0) : fmt(state.left);
-    var done = root.querySelector(".pip-done");
-    done.hidden = !finished;
-    done.textContent = copy.done;
+    var page = win.document.documentElement;
+    page.lang = document.documentElement.lang;
+    page.dataset.light = document.documentElement.dataset.light || "day";
+    var paused = !finished && !state.running && !state.busy;
+    var part = function (name) { return root.querySelector(name); };
+    var write = function (node, words) { if (node.textContent !== words) node.textContent = words; };
     root.classList.toggle("is-finished", finished);
-    var action = root.querySelector(".pip-action");
-    if (finished) {
-      action.textContent = copy.close;
-      action.disabled = false;
-      armPipFinishClose();
-    } else if (state.busy) {
-      action.textContent = copy.checking;
-      action.disabled = true;
-    } else if (state.running) {
-      action.textContent = copy.pause;
-      action.disabled = false;
-    } else {
-      action.textContent = copy.resume;
-      action.disabled = state.left <= 0;
-    }
+    root.classList.toggle("is-paused", paused);
+    renderTime(part(".clock__time"), fmt(finished ? 0 : state.left));
+    part(".prog").setAttribute("stroke-dashoffset", String(finished || !state.total ? C : C * (1 - state.left / state.total)));
+    if (window.NepsisKnob) window.NepsisKnob.show(part(".clock"), finished ? 0 : state.left / 60);
+    // At the end the new object of the shelf takes the place of the clock.
+    var thing = finished ? state.newThing : null;
+    var picture = part(".mini__thing");
+    picture.hidden = !thing;
+    if (thing) picture.src = new URL("assets/things/" + thing.id + ".webp", document.baseURI).href;
+    part(".clock").hidden = !!thing;
+    write(part(".mini__stage"), finished ? copy.done : paused ? copy.paused : state.el.querySelector("[data-stage-name]").textContent);
+    write(part(".mini__what"), thing ? copy.shelf : finished ? "" : state.intention || "");
+    var action = part(".mini__action");
+    write(action, finished ? copy.close : state.busy ? copy.checking : state.running ? copy.pause : copy.resume);
+    action.disabled = !finished && (state.busy || (!state.running && state.left <= 0));
+    if (finished) armPipFinishClose();
   }
 
   function buildPipDocument(win) {
@@ -1343,14 +1333,17 @@
     doc.title = "Nepsis";
     doc.body.textContent = "";
     var root = doc.createElement("div");
-    root.className = "pip-timer";
+    root.className = "pip-timer mini";
     root.innerHTML =
-      '<div class="pip-top"><span class="pip-dot" aria-hidden="true"></span><p class="pip-stage"></p></div>' +
-      '<p class="pip-time"></p>' +
-      '<p class="pip-done" hidden></p>' +
-      '<button type="button" class="pip-action"></button>';
+      '<div class="mini__shelf">' +
+        '<div class="clock"><svg viewBox="0 0 150 150" aria-hidden="true"><circle class="prog" cx="75" cy="75" r="66" stroke-linecap="round" stroke-dasharray="' + C + '"/></svg>' +
+        '<span class="dial__knob"></span><span class="dial__mark"></span><div class="clock__time" role="timer"></div></div>' +
+        '<img class="mini__thing" alt="" hidden>' +
+      '</div>' +
+      '<div class="mini__side"><p class="mini__stage" aria-live="polite"></p><p class="mini__what"></p>' +
+      '<button type="button" class="btn mini__action"></button></div>';
     doc.body.appendChild(root);
-    root.querySelector(".pip-action").addEventListener("click", onPipAction);
+    root.querySelector(".mini__action").addEventListener("click", onPipAction);
   }
 
   function releasePipWindow() {
@@ -1391,7 +1384,7 @@
     // requestWindow consumes the click's user activation and must stay in this turn.
     pipOpening = true;
     var requested = state;
-    documentPictureInPicture.requestWindow({ width: 360, height: 240 }).then(function (win) {
+    documentPictureInPicture.requestWindow({ width: 400, height: 230 }).then(function (win) {
       pipOpening = false;
       bindPipWindow(win, requested);
     }).catch(function () {
@@ -1526,6 +1519,8 @@
   }
 
   let timersRestored = Promise.resolve();
+  // A session that ended while away is announced only when every script of the page is there to hear it.
+  const pageReady = new Promise(function (resolve) { document.addEventListener("DOMContentLoaded", resolve, { once: true }); });
   async function restoreTimers() {
     await Promise.all(STAGES.map(async function (stage) {
       const state = timers[stage.min];
@@ -1551,6 +1546,7 @@
         const result = await timerRequest("status", state);
         if (state.sessionToken !== saved.token) return; // another timer was started meanwhile
         if (result.completed) {
+          await pageReady;
           finishTimer(state);
           return;
         }
