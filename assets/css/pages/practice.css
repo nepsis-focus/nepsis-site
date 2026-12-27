@@ -26,7 +26,9 @@ main>.hero+.extras{margin-top:0}
 .practice-end__row{display:flex;gap:28px;justify-content:center;margin-top:32px}
 .practice-end__row a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--muted)}
 .stage-note,.sub,.ambient-hint,.src{color:var(--muted);font-size:.95rem}
-.challenge-invite{display:grid;gap:14px;justify-items:center;max-width:34rem;padding:22px;border-radius:var(--r-l);background:var(--surface)}
+.challenge-invite{display:grid;gap:14px;justify-items:center;max-width:34rem;padding:22px;border:1px solid var(--line);border-radius:var(--r-l);background:#FFF3E2;text-align:center}
+/* Whoever comes from a friend sees one start button: the friend's. */
+.hero__act:has(.challenge-invite:not([hidden])) .hero__go{display:none}
 .invite-copy span{display:block;margin-top:4px;color:var(--muted)}
 .invite-dot,.nudge-dot{display:none}
 
@@ -43,8 +45,11 @@ main>.hero+.extras{margin-top:0}
 .focus-intention-live{font-size:1.2rem;font-weight:600}
 .stage .start{min-width:200px;min-height:58px}
 .timer-ic svg{width:20px;height:20px}
-.pip-timer-btn,.notify-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--r-full);background:none;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--line-strong)}
+.pip-timer-btn,.together-btn,.notify-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--r-full);background:none;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--line-strong)}
 .pip-dot{display:none}
+:is(.pip-timer-btn,.together-btn)[hidden]{display:none}
+.together-say{text-align:center;max-width:34rem;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.together-say:empty{display:none}
 .notify-row{display:grid;justify-items:center;gap:12px}
 #stages:not(:has(.stage.is-selected)) .notify-row{display:none}
 .notify-blocked{max-width:34rem;color:var(--muted);font-size:.95rem}
@@ -207,7 +212,7 @@ main>.hero+.extras{margin-top:0}
 .study-prep legend{margin-bottom:4px;font-weight:600}
 .study-prep fieldset label{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:400}
 .study-skip{min-height:50px;padding:0 22px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:700}
-.timer-return-actions button{min-height:48px;padding:0 20px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
+.timer-return-actions button{min-height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:600}
 .vi-speak svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .timer-finish-new b,.timer-finish-new span{display:block}
@@ -222,7 +227,7 @@ main>.hero+.extras{margin-top:0}
 .is-focusing :is(.extras,.practice-end__row,.site-foot,.notify-row,.stage-reset,.thought-park,.thought-park-review,.thought-park-return){display:none!important}
 .is-focusing #stages:has(.stage.is-selected){--up:90px;display:grid;grid-template:auto auto/minmax(0,1fr);justify-items:center;min-height:calc(100svh - 70px);padding-top:0;align-content:center;animation:quiet .5s ease-out}
 .is-focusing .stage .ring{width:min(100%,50svh,560px)}
-.is-focusing .pip-timer-btn{margin-top:-8px}
+.is-focusing :is(.pip-timer-btn,.together-btn){margin-top:-8px}
 .is-focusing #stages #focusRest{margin-top:10px}
 .is-focusing .stage.is-selected{max-width:560px}
 @keyframes quiet{from{opacity:.35}to{opacity:1}}

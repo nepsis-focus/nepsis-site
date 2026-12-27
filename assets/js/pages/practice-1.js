@@ -36,7 +36,7 @@
   // Someone who set up a plan and comes back to the page finds the plan, not the usual times.
   const OWN_PLAN_KEY = "nepsis-own-plan";
   (function returnToOwnPlan() {
-    if (/[?&](custom|start|growthStart|coachStart)=/.test(window.location.search)) return;
+    if (/[?&](custom|start|growthStart|coachStart|challenge|together)=/.test(window.location.search)) return;
     try {
       const plan = JSON.parse(localStorage.getItem(OWN_PLAN_KEY) || "null");
       const recent = plan && Date.now() - plan.at < 12 * 60 * 60 * 1000;
@@ -96,6 +96,7 @@
       '<p class="focus-intention-live" data-intention-live hidden></p>' +
       '<button type="button" class="btn btn-primary start" data-start></button>' +
       '<button type="button" class="btn btn-ghost stage-reset" data-reset hidden></button>' +
+      '<p class="together-say" data-together aria-live="polite"></p>' +
       '<p class="thought-park-return" data-park-return aria-live="polite"></p>' +
       '<div class="thought-park">' +
         '<p class="thought-park-label" data-park-label></p>' +
@@ -859,7 +860,8 @@
         (mode === "done" && state.newThing ? '<p class="timer-finish-new"><b>' + (isEl ? "Καινούργιο στο ράφι σου" : "New on your shelf") + '</b> <span>' + (isEl ? state.newThing.el : state.newThing.en) + '</span> <a href="my-nepsis#shelf">' + (isEl ? "Δες το ράφι" : "See the shelf") + '</a></p>' : "") +
         (mode === "break" ? '<div data-break-time></div>' : "") +
         '<div class="timer-finish-actions">' +
-        (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' : "") +
+        (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' +
+          '<button type="button" class="is-quiet" data-finish-more>' + (isEl ? "Συνεχίζω άλλα " + state.min + " λεπτά" : window.NepsisI18n.t("Keep going for {n} more minutes").replace("{n}", state.min)) + '</button>' : "") +
         (mode === "ready" ? '<button type="button" class="is-main" data-finish-new>' + (isEl ? "Νέα συνεδρία" : "New session") + '</button>' : "") +
         '<button type="button" class="is-quiet" data-finish-close>' + (mode === "break" ? (isEl ? "Παράλειψη διαλείμματος" : "Skip break") : (isEl ? "Τέλος για τώρα" : "Done for now")) + '</button>' +
         '</div>' +
@@ -873,6 +875,13 @@
       if (breakBtn) breakBtn.addEventListener("click", () => {
         unlockStageAudio();
         render("break");
+      });
+      const moreBtn = overlay.querySelector("[data-finish-more]");
+      if (moreBtn) moreBtn.addEventListener("click", async () => {
+        unlockStageAudio();
+        close();
+        await resetStage(state);
+        goToStage(state.min, true);
       });
       const restBox = overlay.querySelector("[data-break-time]");
       if (restBox) breakTime = window.nepsisBreak(restBox, {
@@ -1204,7 +1213,49 @@
     document.body.appendChild(pipLauncher);
   }
 
+  // Study with a friend: the link only says when this timer ends, so both finish together. No server, no name.
+  const TOGETHER_MIN = 5;
+  const togetherBtn = document.createElement("button");
+  togetherBtn.type = "button";
+  togetherBtn.className = "together-btn";
+  togetherBtn.hidden = true;
+  togetherBtn.dataset.el = "Κάλεσε έναν φίλο"; togetherBtn.dataset.en = "Invite a friend";
+  document.body.appendChild(togetherBtn);
+  let togetherState = null;
+  function clockTime(ms) { return new Date(ms).toLocaleTimeString(currentLang === "el" ? "el-GR" : "en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }); }
+  function syncTogether() {
+    const state = Object.values(timers).find(function (t) { return t.running && t.endAt && t.left >= TOGETHER_MIN * 60 - 5; }) || null;
+    if (state !== togetherState) {
+      if (togetherState) togetherState.el.querySelector("[data-together]").replaceChildren();
+      togetherState = state;
+    }
+    togetherBtn.hidden = !state;
+    togetherBtn.textContent = currentLang === "el" ? togetherBtn.dataset.el : window.NepsisI18n.t(togetherBtn.dataset.en);
+    const box = state && state.el.querySelector("[data-together]");
+    if (box && box.previousElementSibling !== togetherBtn) box.before(togetherBtn);
+  }
+  togetherBtn.addEventListener("click", async function () {
+    const state = togetherState;
+    if (!state) return;
+    const url = new URL("practice", document.baseURI);
+    url.search = "?together=" + Math.round(state.endAt / 1000);
+    const text = (currentLang === "el" ? "Διαβάζω τώρα ως τις {time}. Κάτσε μαζί μου." : window.NepsisI18n.t("I am studying now until {time}. Sit with me.")).replace("{time}", clockTime(state.endAt));
+    if (navigator.share) {
+      try { await navigator.share({ title: "Nepsis", text: text, url: url.href }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const say = state.el.querySelector("[data-together]");
+    try {
+      await navigator.clipboard.writeText(text + " " + url.href);
+      say.textContent = currentLang === "el" ? "Ο σύνδεσμος αντιγράφηκε. Στείλ’ τον στον φίλο σου." : window.NepsisI18n.t("Link copied. Send it to your friend.");
+    } catch (e) {
+      const link = document.createElement("a");
+      link.href = link.textContent = url.href;
+      say.replaceChildren(currentLang === "el" ? "Αντίγραψε αυτόν τον σύνδεσμο: " : window.NepsisI18n.t("Copy this link:") + " ", link);
+    }
+  });
+
   function syncPipLauncher() {
+    syncTogether();
     if (!pipLauncher) return;
     var running = null;
     var paused = null;
@@ -2537,10 +2588,38 @@
     }
   });
 
+  // A friend is studying right now: practice?together=<when their timer ends, in seconds>
+  function handleTogetherLink(ends) {
+    const left = () => Math.round((ends - Date.now()) / 60000);
+    if (!Number.isFinite(ends) || left() > 180) return;
+    const invite = $("challengeInvite"), title = invite.querySelector("strong"), line = invite.querySelector(".invite-copy span"), button = $("inviteStart");
+    const say = (node, el, en, n) => { node.removeAttribute("data-el"); node.removeAttribute("data-en"); node.textContent = (currentLang === "el" ? el : window.NepsisI18n.t(en)).replace("{time}", clockTime(ends)).replace("{n}", n); };
+    const draw = () => {
+      if (left() >= TOGETHER_MIN) {
+        say(title, "Ένας φίλος διαβάζει τώρα, ως τις {time}.", "A friend is studying now, until {time}.");
+        say(line, "Κάτσε κι εσύ και τελειώνετε μαζί.", "Sit down too and you finish together.");
+        say(button, "Ξεκίνα {n} λεπτά", "Start {n} minutes", left());
+      } else {
+        say(title, "Ο φίλος σου τελείωσε ή τελειώνει τώρα.", "Your friend has finished or is finishing now.");
+        say(line, "Ξεκίνα τη δική σου ώρα και κάλεσέ τον εσύ.", "Start your own time and invite them yourself.");
+        say(button, "Ξεκίνα 10 λεπτά", "Start 10 minutes");
+      }
+    };
+    draw();
+    if (currentLang !== "el") window.NepsisI18n.ready.then(draw);
+    setInterval(draw, 15000);
+    invite.hidden = false;
+    button.addEventListener("click", function () {
+      const n = left();
+      window.location.href = n >= TOGETHER_MIN ? "practice?coachStart=" + n : "practice?growthStart=10#stage-10";
+    });
+    setTimeout(function () { button.focus({ preventScroll: true }); invite.scrollIntoView({ behavior: "auto", block: "center" }); }, 350);
+  }
   // A friend's “Challenge a friend” link: practice.html?challenge=5#stage-5
   function handleChallengeLink() {
     let params;
     try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    if (params.has("together")) { handleTogetherLink(Number(params.get("together")) * 1000); return; }
     if (params.get("challenge") !== String(CHALLENGE_MIN)) return;
     const invite = $("challengeInvite");
     invite.hidden = false;

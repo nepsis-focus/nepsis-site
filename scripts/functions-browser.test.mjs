@@ -322,6 +322,92 @@ flows["break: all ten games open, answer a tap and close"] = async (page) => {
 };
 
 /* ---- studying ---- */
+flows["panellinies: a choice puts the subjects and dates in the plan, once"] = async (page) => {
+  await page.clock.setFixedTime(new Date("2026-12-27T10:00:00"));
+  await page.goto(base + "/exams");
+  assert.ok(!(await page.locator(".planner-side").isVisible()), "nothing is counted before there is a subject");
+  await page.locator('#emptySubjects a[href="panellinies"]').click();
+  await page.waitForURL(/panellinies/);
+  assert.match(await text(page, "#panNext"), /Παρασκευή.* 28 Μαΐου, σε 152 ημέρες/);
+  const cubes = () => page.locator("#panCount i").evaluateAll((faces) => faces.map((f) => getComputedStyle(f).getPropertyValue("--digit").trim()).join(""));
+  assert.equal(await cubes(), "152", "the wooden cubes show the days that are left");
+  await page.locator('[data-pick="3"]').click();
+  assert.deepEqual(await page.locator("#panList strong").allInnerTexts(), ["Νεοελληνική Γλώσσα και Λογοτεχνία", "Βιολογία", "Χημεία", "Φυσική"]);
+  await page.locator('[data-pick="epal"]').click();
+  await page.locator("#panEpalChips button", { hasText: "Υγιεινή" }).click();
+  assert.equal(await page.locator("#panList .plan-block").count(), 3);
+  assert.equal(await cubes(), "153", "EPAL starts a day later");
+  await page.locator('[data-pick="3"]').click();
+  assert.equal(await page.locator("#panList .plan-block").count(), 4, "a subject of EPAL does not follow into another field");
+  await page.locator("#panResult summary").click();
+  await page.locator("#panSpecialChips button", { hasText: "Αγγλικά" }).click();
+  await page.evaluate(() => localStorage.setItem("nepsis-planner-v1", JSON.stringify({ subjects: [{ name: "Φυσική", date: "2027-01-10", topics: [{ name: "Κρούσεις", done: true }] }], revisions: [], hoursPerDay: 3 })));
+  await page.locator("#panAdd").click();
+  await page.waitForURL(/exams/);
+  const plan = JSON.parse(await stored(page, "nepsis-planner-v1"));
+  assert.deepEqual(plan.subjects.map((s) => [s.name, s.date]), [["Φυσική", "2027-06-04"], ["Νεοελληνική Γλώσσα και Λογοτεχνία", "2027-05-28"], ["Βιολογία", "2027-05-31"], ["Χημεία", "2027-06-02"], ["Αγγλικά", "2027-06-14"]]);
+  assert.equal(plan.subjects[0].topics[0].name, "Κρούσεις", "what was written stays");
+  await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#subjectList").innerText));
+  assert.match(await text(page, "#planAdded"), /Μπήκαν 4 μαθήματα/);
+  await page.reload();
+  assert.ok(await page.locator("#planAdded").isHidden(), "it is said once");
+  await page.locator(".subject-card", { hasText: "Βιολογία" }).locator("a.is-start").click();
+  await seen(page, "#stage-10.is-running, #stage-10.is-selected");
+  await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#stage-10 [data-intention-live]").textContent), null, { timeout: 8000 });
+};
+flows["practice: when the time ends you can keep going"] = async (page) => {
+  page.server.seconds = 2;
+  await page.goto(base + "/practice");
+  await page.locator('.growth-quick__choice[data-minutes="5"]').click();
+  await seen(page, "[data-finish-more]");
+  page.server.seconds = 0;
+  await page.locator("[data-finish-more]").click();
+  await seen(page, "#stage-5.is-running");
+  assert.ok(await page.locator("#timerFinishOverlay").isHidden());
+  await page.waitForFunction(() => /^0(5:00|4:5)/.test(document.querySelector("#stage-5 [data-time]").textContent));
+  assert.equal(Object.values(JSON.parse(await stored(page, "nepsis-progress:guest")).days)[0][0], 5, "the first five minutes count once");
+};
+flows["practice: a friend gets a link and both finish together"] = async (page) => {
+  await page.goto(base + "/practice");
+  assert.ok(!(await page.locator(".together-btn").isVisible()), "nobody to invite before the time runs");
+  await page.locator('.growth-quick__choice[data-minutes="25"]').click();
+  await seen(page, "#stage-25.is-running .together-btn");
+  await page.evaluate(() => { Object.defineProperty(navigator, "share", { value: undefined, configurable: true }); });
+  await page.locator(".together-btn").click();
+  await page.waitForFunction(() => /αντιγράφηκε/.test(document.querySelector("#stage-25 [data-together]").textContent));
+  const sent = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(sent, /^Διαβάζω τώρα ως τις \d\d:\d\d\. Κάτσε μαζί μου\. \S+practice\?together=\d+$/);
+  await page.locator("#stage-25 [data-start]").click();
+  await page.locator(".together-btn").waitFor({ state: "hidden" });
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(`${base}/practice?together=${Math.round(Date.now() / 1000) + 18 * 60}`);
+  await seen(page, "#challengeInvite");
+  assert.match(await text(page, "#challengeInvite strong"), /Ένας φίλος διαβάζει τώρα, ως τις \d\d:\d\d/);
+  assert.equal((await text(page, "#inviteStart")).trim(), "Ξεκίνα 18 λεπτά");
+  assert.ok(await page.locator("#practiceStart").isHidden(), "one start button, the friend's");
+  const contrast = await page.locator("#challengeInvite").evaluate((card) => {
+    const light = (color) => { const [r, g, b] = color.match(/[\d.]+/g).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b + .05; };
+    const back = light(getComputedStyle(card).backgroundColor);
+    return [...card.querySelectorAll(".invite-copy *")].map((e) => { const text = light(getComputedStyle(e).color); return Math.max(text, back) / Math.min(text, back); });
+  });
+  assert.ok(Math.min(...contrast) >= 4.5, "the invitation can be read: " + contrast);
+  await page.locator("#inviteStart").click();
+  await seen(page, "#stage-18.is-running");
+};
+flows["practice: a friend's link that is over, broken or far away"] = async (page) => {
+  const now = Math.round(Date.now() / 1000);
+  await page.goto(`${base}/practice?together=${now - 600}`);
+  await seen(page, "#challengeInvite");
+  assert.match(await text(page, "#challengeInvite strong"), /τελείωσε/);
+  await page.locator("#inviteStart").click();
+  await seen(page, "#stage-10.is-running");
+  await page.evaluate(() => localStorage.clear());
+  for (const bad of ["abc", now + 86400, "1e999"]) {
+    await page.goto(`${base}/practice?together=${bad}`);
+    await page.waitForTimeout(500);
+    assert.ok(await page.locator("#challengeInvite").isHidden(), String(bad));
+  }
+};
 flows["exams: subject, plan, done, topic, delete"] = async (page) => {
   await page.goto(base + "/exams");
   await page.locator("#heroAddSubject").click();
@@ -334,6 +420,8 @@ flows["exams: subject, plan, done, topic, delete"] = async (page) => {
   await page.locator("#subjectForm button[type=submit]").click();
   await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#subjectList").innerText));
   assert.match(await stored(page, "nepsis-planner-v1"), /2027-02-15/);
+  assert.match(await page.locator(".topic-row a").first().getAttribute("data-focus-on"), /^Βιολογία: Κύτταρο, Μεμβράνη$/);
+  assert.ok(await page.locator(".topic-row a svg").first().isVisible(), "the start of a topic can be seen");
   await page.locator("#planHours button").nth(1).click();
   const priority = page.locator("#examPlan button", { hasText: "Βιολογία" });
   if (await priority.count()) await priority.first().click();

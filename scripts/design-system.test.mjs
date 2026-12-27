@@ -47,7 +47,7 @@ test("the offline list names only files that exist and has what its pages load",
   const files = vm.runInNewContext(`${read("sw.js")};CORE_ASSETS`, { self, URL }).map((u) => new URL(u).pathname.slice(1));
   for (const file of files) assert.ok(["", file, `${file}.html`, `${file}index.html`].some((f) => f && here(f)) || file === "", file);
   assert.match(read("sw.js"), /nepsis-v\d+/);
-  for (const page of ["practice", "focus-zone", "reset", "break", "library", "exams", "my-nepsis", "diary"]) {
+  for (const page of ["practice", "focus-zone", "reset", "break", "library", "exams", "panellinies", "my-nepsis", "diary"]) {
     assert.ok(files.includes(page), page);
     for (const [, src] of read(`${page}.html`).matchAll(/<(?:script src|link rel="stylesheet" href)="(assets\/[^"?]+)/g)) assert.ok(files.includes(src), `${page} needs ${src} offline`);
   }
@@ -56,4 +56,9 @@ test("the offline list names only files that exist and has what its pages load",
 test("every string has its English next to its Greek", () => {
   for (const page of pages) for (const [tag] of read(page).matchAll(/<[a-z][a-z0-9]*(?:\s+[\w:-]+(?:="[^"]*"|='[^']*')?)*\s*\/?>/g))
     if (/\sdata-el=/.test(tag)) assert.match(tag, /\sdata-en=/, `${page}: ${tag.slice(0, 120)}`);
+});
+
+test("every quiet button shows that it was pressed", () => {
+  const css = read("assets/css/nepsis.css"), rule = css.split("\n").find((line) => line.includes(":active:not(:disabled){translate:0 2px"));
+  for (const name of [".btn-quiet", ".card-btn", ".pass-toggle", ".fz-ghost", ".fz-code-link", ".account", ".daily-card__btn", ".vi-entry", ".menu-toggle", ".nepsis-lang-btn", ".together-btn", ".notify-btn", "summary"]) assert.ok(rule.includes(name), name);
 });

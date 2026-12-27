@@ -197,8 +197,8 @@ main>.hero+section{margin-top:0}
   display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border:1.5px solid var(--line-strong);border-radius:var(--r-full);
   background:none;color:var(--text);font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;box-shadow:none;white-space:nowrap;transition:background-color .18s var(--ease)}
 :is(.btn-ghost,.btn.secondary,.mini-button,button.secondary,.is-quiet,.btn-quiet):hover:not(:disabled){background:var(--surface-2);filter:none;transform:none}
-:is(.btn-ghost,.btn.secondary,.mini-button,button.secondary,.is-quiet,.btn-quiet,.icon-btn,.time-choice,.save-article,summary):active:not(:disabled){translate:0 2px;transform:none;box-shadow:none}
-:is(.btn-ghost,.btn.secondary,.mini-button,button.secondary,.is-quiet,.btn-quiet,.icon-btn,.save-article,summary){transition:translate .1s var(--ease),background-color .18s var(--ease)}
+:is(.btn-ghost,.btn.secondary,.mini-button,button.secondary,.is-quiet,.btn-quiet,.icon-btn,.time-choice,.save-article,.card-btn,.pass-toggle,.fz-ghost,.fz-code-link,.account,.book-popup-quiet,.daily-card__btn,.vi-entry,.nav,.np-newsletter-button,.menu-toggle,.nepsis-lang-btn,.pip-timer-btn,.together-btn,.notify-btn,summary):active:not(:disabled){translate:0 2px;transform:none;box-shadow:none}
+:is(.btn-ghost,.btn.secondary,.mini-button,button.secondary,.is-quiet,.btn-quiet,.icon-btn,.save-article,.card-btn,.pass-toggle,.fz-ghost,.fz-code-link,.account,.book-popup-quiet,.daily-card__btn,.vi-entry,.nav,.np-newsletter-button,.menu-toggle,.nepsis-lang-btn,.pip-timer-btn,.together-btn,.notify-btn,summary){transition:translate .1s var(--ease),background-color .18s var(--ease)}
 .icon-btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:inherit}
 .icon-btn:hover{background:var(--surface-2)}
 .icon-btn svg{width:22px;height:22px}
