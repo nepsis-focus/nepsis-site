@@ -199,7 +199,7 @@
 
   const copy={
     el:{title:"Προαιρετικά στατιστικά",body:"Η «Αποδοχή» στέλνει συμβάντα χρήσης στο PostHog και καθαρισμένες αναφορές σφαλμάτων στο Sentry. Όχι email, ημερολόγιο ή αναζήτηση, και χωρίς σύνδεση με τον λογαριασμό σου. Μπορείς να το αλλάξεις όποτε θέλεις.",accept:"Αποδοχή",reject:"Απόρριψη",manage:"Ρυθμίσεις στατιστικών",privacy:"Απόρρητο",close:"Κλείσιμο χωρίς επιλογή"},
-    en:{title:"Optional analytics",body:"Allow sends usage events to PostHog and scrubbed error reports to Sentry. No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow analytics",reject:"Reject",manage:"Analytics settings",privacy:"Privacy",close:"Close without choosing"}
+    en:{title:"Optional analytics",body:"Allow sends usage events to PostHog and scrubbed error reports to Sentry. No email, diary or search text, and nothing is linked to your account. You can change this anytime.",accept:"Allow",reject:"Reject",manage:"Analytics settings",privacy:"Privacy",close:"Close without choosing"}
   };
   function language() {
     return document.documentElement.lang==="el"?"el":"en";
@@ -228,7 +228,7 @@
     button.hidden=true;
     button.setAttribute("aria-haspopup","dialog");
     button.dataset.nepsisAnalyticsSettings="1";
-    button.addEventListener("click",showPanel);
+    button.addEventListener("click",openPanel);
     return button;
   }
   function ensureAltTriggers() {
@@ -252,7 +252,9 @@
     document.querySelectorAll("[data-nepsis-analytics-settings]").forEach(el=>{ el.textContent=text.manage; });
   }
   new MutationObserver(renderLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  function showPanel() { renderLanguage();panel.hidden=false;settings.hidden=true;syncAltTriggers(false);accept.focus(); }
+  function showPanel() { renderLanguage();panel.hidden=false;settings.hidden=true;syncAltTriggers(false); }
+  // Opened by a person: the keyboard goes to it. When it comes by itself it takes no key press, so nobody says yes by accident.
+  function openPanel() { showPanel();accept.focus(); }
   function hidePanel() { panel.hidden=true;settings.hidden=true;syncAltTriggers(true); }
   function choose(value) {
     const previous=readConsent();
@@ -279,7 +281,7 @@
   });
   accept.addEventListener("click",()=>choose("granted"));
   reject.addEventListener("click",()=>choose("denied"));
-  settings.addEventListener("click",showPanel);
+  settings.addEventListener("click",openPanel);
   document.querySelectorAll("[data-lang], [data-set-lang]").forEach(button=>button.addEventListener("click",()=>window.setTimeout(renderLanguage,0)));
 
   // Funnel value (v194): book pop-up only here; hero/duration emitted once
@@ -341,13 +343,8 @@
   else if(consent==="granted"){settings.hidden=true;renderLanguage();syncAltTriggers(true);startAnalytics();}
   else if(consent==="denied"){settings.hidden=true;renderLanguage();syncAltTriggers(true);}
   else if ((function(){try{return sessionStorage.getItem("nepsis-consent-dismissed")==="1"}catch(_){return false}})()) { syncAltTriggers(true); }
-  else if ((function(){try{return localStorage.getItem("nepsis-first-session-done")==="1"}catch(_){return false}})()) { syncAltTriggers(false); showPanel(); }
-  else { syncAltTriggers(true); }
-  window.addEventListener("nepsis:first-session-completed",()=>{
-    if(readConsent()) return;
-    try { if(sessionStorage.getItem("nepsis-consent-dismissed")==="1") return; } catch (_) {}
-    if(canLoadPostHog()) showPanel();
-  });
+  // No answer yet: the question is there from the first page.
+  else showPanel();
   // Drawer/footer may mount after this script — refresh a few times.
   [50, 250, 1000].forEach(function(ms){ window.setTimeout(refreshTriggers, ms); });
 })();

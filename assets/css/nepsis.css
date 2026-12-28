@@ -464,12 +464,15 @@ dialog::backdrop{background:rgba(20,5,0,.78)}
 .nepsis-consent-panel h2{margin:0 48px 4px 0;font-size:1.0625rem;letter-spacing:0}
 .nepsis-consent-panel p{font-size:.875rem;line-height:1.5;color:var(--muted)}
 .nepsis-consent-close{pointer-events:auto;position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;font-size:1rem}
-.nepsis-consent-actions{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.nepsis-consent-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:8px 10px;align-items:center;margin-top:12px}
 .nepsis-consent-actions :is(button,a){pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-size:.95rem;font-weight:600}
+/* Yes and no look the same: the choice is not steered. */
+.nepsis-consent-actions button{justify-content:center;padding:0 10px;white-space:nowrap;border-color:transparent;background:var(--accent);color:var(--on-accent);box-shadow:none}
 .nepsis-consent-actions a{margin-left:auto;padding:0;border:0;color:var(--muted)}
 .nepsis-consent-settings{display:none!important}
-html:has(dialog[open],.modal.open,.acc-modal.open,.sub-modal.open,.menu.open,.v11-send-overlay,.vi-modal:not([hidden]),.nepsis-ambient-panel:not([hidden])) .nepsis-consent-panel{visibility:hidden;pointer-events:none}
+html:has(.is-running,dialog[open],.modal.open,.acc-modal.open,.sub-modal.open,.menu.open,.v11-send-overlay,.vi-modal:not([hidden]),.nepsis-ambient-panel:not([hidden])) .nepsis-consent-panel{visibility:hidden;pointer-events:none}
 html:has(dialog[open],.modal.open,.acc-modal.open,.sub-modal.open,.menu.open) .nepsis-consent-panel *{pointer-events:none}
+@media(max-width:350px){.nepsis-consent-actions{gap:8px 6px}.nepsis-consent-actions :is(button,a){font-size:.875rem}.nepsis-consent-actions button{padding:0 4px}}
 @media(max-width:520px){.nepsis-consent-panel{padding:14px 16px;bottom:max(10px,env(safe-area-inset-bottom))}}
 
 /* ---- install prompt (phones) ---- */
