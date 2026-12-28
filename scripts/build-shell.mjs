@@ -102,6 +102,7 @@ export const PAGES = {
   "offline.html": { absolute: true },
   "tips/index.html": { group: "learn", key: "tips" },
   "tips/active-recall.html": TIP_NEWS,
+  "tips/break-not-scroll.html": TIP_NEWS,
   "tips/laptop-escape.html": TIP_NEWS,
   "tips/phone-in-another-room.html": TIP_NEWS,
   "tips/sound-not-sight.html": TIP_NEWS,
