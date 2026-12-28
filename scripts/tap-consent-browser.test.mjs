@@ -31,16 +31,22 @@ await Promise.all(screens.map(async (screen) => {
   const choice = (page) => page.evaluate(() => localStorage.getItem("nepsis-analytics-consent-v1"));
   const posthog = (page) => page.outside.some((u) => /posthog/.test(u));
 
-  // A first visit is never interrupted, and nothing is sent.
+  // The question is there from the first page, takes no key press by itself, and nothing is sent before an answer.
   let page = await open();
-  await page.goto(base + "/practice"); await page.waitForTimeout(1300);
-  assert.ok(await page.locator(panel).isHidden(), "no question on a first visit");
-  assert.ok(await page.locator(link).isVisible(), "the choice can be opened from the footer");
+  await page.goto(base + "/"); await page.locator(panel).waitFor(); await page.waitForTimeout(1300);
+  assert.equal(await page.evaluate(() => document.activeElement.tagName), "BODY", "Enter or Space on arrival is not a yes");
+  await page.keyboard.press("Enter"); assert.equal(await choice(page), null);
   assert.ok(!posthog(page), "nothing goes to PostHog before a yes");
 
-  // After the first finished session the question is there; the timer still works under it.
-  await page.evaluate(() => localStorage.setItem("nepsis-first-session-done", "1"));
-  await page.reload(); await page.locator(panel).waitFor();
+  // The two answers can be read and look the same; the timer still works under the question.
+  await page.goto(base + "/practice"); await page.locator(panel).waitFor();
+  const answers = await page.locator(`${panel} .nepsis-consent-actions button`).evaluateAll((all) => all.map((one) => {
+    const css = getComputedStyle(one), light = (color) => color.match(/[\d.]+/g).slice(0, 3).map((v) => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, k) => sum + v * [.2126, .7152, .0722][k], 0);
+    const [a, b] = [light(css.color), light(css.backgroundColor)].sort((x, y) => y - x);
+    return { solid: !/rgba\(.*, 0(\.\d+)?\)/.test(css.backgroundColor), contrast: (a + .05) / (b + .05), look: [css.color, css.backgroundColor, css.borderColor, css.boxShadow, css.fontSize, css.fontWeight, one.offsetHeight].join() };
+  }));
+  assert.ok(answers.length === 2 && answers.every((one) => one.solid && one.contrast >= 4.5), "both answers can be read " + JSON.stringify(answers));
+  assert.equal(answers[0].look, answers[1].look, "yes and no look the same");
   const look = await page.evaluate(() => {
     const p = document.querySelector(".nepsis-consent-panel"), r = p.getBoundingClientRect();
     return { opaque: !/rgba\(.*, 0(\.\d+)?\)|transparent/.test(getComputedStyle(p).backgroundColor), inside: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, labels: [...p.querySelectorAll("button,a")].map((e) => [e.textContent, Math.round(e.getBoundingClientRect().height)]) };
@@ -49,8 +55,13 @@ await Promise.all(screens.map(async (screen) => {
   assert.ok(look.labels.length === 4 && look.labels.every(([t, h]) => t && h >= 44), "every choice is named and easy to press " + JSON.stringify(look.labels));
   await page.locator('.growth-quick__choice[data-minutes="25"]').click();
   await page.locator("#stage-25.is-running").waitFor();
+  assert.ok(await page.locator(panel).isHidden(), "the question does not cover a running session");
   await page.locator("#stage-25 [data-start]").click();
   await page.locator("#stage-25.is-running").waitFor({ state: "detached" });
+  await page.locator(panel).waitFor();
+  await page.setViewportSize({ width: 320, height: 568 });
+  assert.ok(await page.evaluate(() => { const p = document.querySelector(".nepsis-consent-panel"), edge = p.getBoundingClientRect(); return [...p.querySelectorAll("button,a")].every((e) => { const r = e.getBoundingClientRect(); return r.right <= edge.right - 6 && r.bottom <= edge.bottom; }); }), "every choice fits the smallest phone");
+  await page.setViewportSize(screen.viewport);
 
   // X and Escape only close it.
   await page.reload(); await page.locator(panel).waitFor();
@@ -71,7 +82,7 @@ await Promise.all(screens.map(async (screen) => {
   await page.context().close();
 
   // Yes is kept and only then PostHog is asked for.
-  page = await open({ "nepsis-first-session-done": "1" });
+  page = await open();
   await page.goto(base + "/practice"); await page.locator(panel).waitFor();
   await page.locator(`${panel} .primary`).click();
   assert.equal(await choice(page), "granted");
