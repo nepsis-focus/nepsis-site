@@ -27,7 +27,7 @@ for (const loc of locs) {
   const canon = (html.match(/rel="canonical" href="([^"]+)"/)||[])[1];
   check(`canonical = sitemap ${loc}`, canon === loc, `${f} canonical=${canon}`);
 }
-const pages = [...fs.readdirSync(repo).filter(f=>f.endsWith(".html")&&!f.startsWith("google")&&f!=="404.html"),
+const pages = [...fs.readdirSync(repo).filter(f=>f.endsWith(".html")&&!f.startsWith("google")&&f!=="404.html"&&f!=="offline.html"),
                ...fs.readdirSync(path.join(repo,"tips")).filter(f=>f.endsWith(".html")).map(f=>"tips/"+f)];
 let badHref = [], badOg = [];
 for (const p of pages) {

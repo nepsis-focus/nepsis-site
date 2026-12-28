@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "218";
+export const VERSION = "219";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -99,6 +99,7 @@ export const PAGES = {
   "terms.html": { group: "about" },
   "more.html": { group: "about" },
   "404.html": { absolute: true },
+  "offline.html": { absolute: true },
   "tips/index.html": { group: "learn", key: "tips" },
   "tips/active-recall.html": TIP_NEWS,
   "tips/laptop-escape.html": TIP_NEWS,
@@ -183,7 +184,7 @@ function scripts(page, prefix) {
 
 export function stamp(file, html) {
   const page = { ...PAGES[file] };
-  /* 404.html is served at any depth, so its links start at the site root. */
+  /* 404.html and offline.html are shown at any address, so their links start at the site root. */
   const prefix = page.absolute ? "/" : file.includes("/") ? "../" : "";
   page.mainId = (html.match(/<main[^>]*\bid="([^"]+)"/) || [])[1] || "main";
   const parts = { head: head(page, prefix), header: header(page, prefix), footer: footer(page, prefix), scripts: scripts(page, prefix) };

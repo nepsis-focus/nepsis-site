@@ -39,7 +39,7 @@ test("every relative link and asset in the HTML pages resolves to a repository f
       if (SKIP.test(raw)) continue;
       const target = raw.split(/[?#]/)[0];
       // The error page is served under any address, so its own paths start from the root of nepsis.dev.
-      if (pageRel === "404.html" && target.startsWith("/")) {
+      if ((pageRel === "404.html" || pageRel === "offline.html") && target.startsWith("/")) {
         const file = join(repoRoot, target);
         if (!(await exists(file)) && !(await exists(`${file}.html`))) problems.push(`${pageRel}: missing target "${raw}"`);
         continue;

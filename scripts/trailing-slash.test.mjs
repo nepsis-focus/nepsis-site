@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 function skipPage(name) {
-  return name === "404.html" || /^google.+\.html$/i.test(name);
+  return name === "404.html" || name === "offline.html" || /^google.+\.html$/i.test(name);
 }
 
 async function visitorPages() {

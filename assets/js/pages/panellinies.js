@@ -1,6 +1,7 @@
 /* Πανελλήνιες 2027: the dates are written once, in the lists of the page. A choice picks from them
    and puts the subjects into the same plan the exam planner uses. Nothing leaves the device. */
 (() => {
+  if (!window.NepsisExamDays) return;      // the dates of the page can still be read
   const KEY = "nepsis-planner-v1";
   const $ = (id) => document.getElementById(id);
   const lang = document.documentElement.lang, { say, day, left, next, line, digits, cubes } = window.NepsisExamDays;

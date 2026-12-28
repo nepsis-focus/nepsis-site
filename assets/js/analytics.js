@@ -248,7 +248,7 @@
   function renderLanguage() {
     const text=copy[language()];
     heading.textContent=text.title;paragraph.textContent=text.body;accept.textContent=text.accept;reject.textContent=text.reject;
-    privacy.textContent=text.privacy;settings.textContent=text.manage;close.setAttribute("aria-label",text.close);close.title=text.close;
+    privacy.textContent=text.privacy;settings.textContent=text.manage;close.title=window.NepsisI18n?window.NepsisI18n.t(text.close):text.close;close.setAttribute("aria-label",close.title);
     document.querySelectorAll("[data-nepsis-analytics-settings]").forEach(el=>{ el.textContent=text.manage; });
   }
   new MutationObserver(renderLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});

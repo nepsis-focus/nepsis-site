@@ -9,6 +9,7 @@
   var LANGS = ["el", "en", "es", "it", "fr", "de", "pt"];
   var LABELS = { el: "Ελληνικά", en: "English", es: "Español", it: "Italiano", fr: "Français", de: "Deutsch", pt: "Português" };
   var LOCALES = { el: "el-GR", en: "en-GB", es: "es-ES", it: "it-IT", fr: "fr-FR", de: "de-DE", pt: "pt-PT" };
+  var CHANGE = { el: "αλλαγή γλώσσας", en: "change language", es: "cambiar idioma", it: "cambia lingua", fr: "changer de langue", de: "Sprache ändern", pt: "mudar de idioma" };
   var KEY = "nepsis-lang";
 
   function supported(code) {
@@ -41,13 +42,38 @@
   var readyResolve;
   var ready = new Promise(function (res) { readyResolve = res; });
 
+  /* One dictionary entry covers a sentence with any numbers in it: "Stage $1", "Every @1 of study" ($ is a number,
+     @ a length of time). Dates take their month from the browser, and "a · b" is translated piece by piece. */
+  var LENGTH = /(\d+)h (\d+)m\b|(\d+) (hours?|minutes?)\b/g;
+  var MONTH = /\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g;
+  function template(en, find, sign, each) {
+    var values = [];
+    var key = en.replace(find, function (whole) { values.push(each ? lookup(whole) || whole : whole); return sign + values.length; });
+    return values.length && dict[key] ? dict[key].replace(/[$@](\d)/g, function (_, n) { return values[n - 1]; }) : null;
+  }
+  function month(name) {
+    var at = new Date(name.slice(0, 3) + " 1, 2026");
+    return new Intl.DateTimeFormat(LOCALES[lang], { month: name.length > 3 ? "long" : "short" }).format(at);
+  }
+  function lookup(en) {
+    if (dict[en]) return dict[en];
+    if (!/[A-Za-z]{3}|\d/.test(en)) return null;
+    var hit = template(en, /[+-]?\d+/g, "$") || template(en, LENGTH, "@", true);
+    if (hit) return hit;
+    if (en.search(MONTH) >= 0 && !/[A-Za-z]/.test(en.replace(MONTH, ""))) return en.replace(MONTH, month);
+    if (en.indexOf(" · ") > 0) {
+      var parts = en.split(" · ").map(function (part) { return lookup(part) || (/[A-Za-z]{3}/.test(part) ? null : part); });
+      if (parts.indexOf(null) < 0) return parts.join(" · ");
+    }
+    return null;
+  }
   function t(en) {
     if (lang === "en" || !dict) return en;
     if (lang === "el") {
       // Reverse lookup is only needed for strings authored in English in JS.
       return en;
     }
-    return dict[en] || en;
+    return lookup(en) || en;
   }
   var PATTERNS = [
     [/^(\d+) από (\d+) συνήθειες ολοκληρωμένες σήμερα\.$/, "$1 of $2 habits completed today."],
@@ -82,7 +108,7 @@
     var en = bridgeString(trimmed);
     if (lang === "en") return en ? s.replace(trimmed, en) : s;
     if (!dict) return s;
-    var hit = dict[trimmed] || (en && dict[en]) || en;
+    var hit = lookup(trimmed) || (en && lookup(en)) || en;
     if (!hit) return s;
     return s.replace(trimmed, hit);
   }
@@ -117,13 +143,16 @@
     });
   }
 
+  var written = new WeakMap();
   function translateTree(root) {
     if (!root) return;
     if (root.nodeType === 3) {
       var parent = root.parentElement;
       if (parent && /^(SCRIPT|STYLE|TEXTAREA)$/.test(parent.tagName)) return;
+      // What this wrote itself is finished: "Mar" for Tuesday is not March.
+      if (written.get(root) === root.nodeValue) return;
       var next = translateString(root.nodeValue);
-      if (next !== root.nodeValue) root.nodeValue = next;
+      if (next !== root.nodeValue) { written.set(root, next); root.nodeValue = next; }
       return;
     }
     if (root.nodeType !== 1) return;
@@ -185,10 +214,11 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "nepsis-lang-select nepsis-lang-btn";
-    btn.setAttribute("aria-label", LABELS[lang] + (lang === "el" ? ", αλλαγή γλώσσας" : ", change language"));
+    var code = lang === "el" ? "ΕΛ" : lang.toUpperCase(), name = code + ", " + LABELS[lang] + ", " + CHANGE[lang];
+    btn.setAttribute("aria-label", name);
     btn.setAttribute("aria-haspopup", "menu");
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = "<span>" + (lang === "el" ? "ΕΛ" : lang.toUpperCase()) + '</span><span class="nepsis-lang-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+    btn.innerHTML = "<span>" + code + '</span><span class="nepsis-lang-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
     host.innerHTML = "";
     host.appendChild(btn);
 
@@ -198,7 +228,7 @@
     var sheet = document.createElement("div");
     sheet.className = "nepsis-lang-sheet";
     sheet.setAttribute("role", "menu");
-    sheet.setAttribute("aria-label", LABELS[lang] + (lang === "el" ? ", αλλαγή γλώσσας" : ", change language"));
+    sheet.setAttribute("aria-label", name);
     sheet.hidden = true;
     sheet.innerHTML = '<div class="nepsis-lang-list">' + LANGS.map(function (code) {
         return '<button type="button" class="nepsis-lang-option' + (code === lang ? " is-current" : "") +
