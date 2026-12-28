@@ -204,9 +204,9 @@ export async function auditSite(root = repoRoot, scope = null) {
       const targetClean = targetPart.split("?")[0];
       let targetPage = page;
       if (targetClean) {
-        /* Η σελίδα 404 εμφανίζεται σε οποιοδήποτε βάθος, άρα μόνο αυτή ξεκινά από τη ρίζα. */
+        /* Οι σελίδες 404 και offline εμφανίζονται σε οποιοδήποτε βάθος, άρα μόνο αυτές ξεκινούν από τη ρίζα. */
         const fromRoot = targetClean.startsWith("/");
-        if (fromRoot && rel !== "404.html") {
+        if (fromRoot && rel !== "404.html" && rel !== "offline.html") {
           errors.push(`${rel}: root-absolute path "${raw}" (σπάει στο /nepsis-site/)`);
           continue;
         }

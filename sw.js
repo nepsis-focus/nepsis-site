@@ -1,7 +1,7 @@
-/* Nepsis v218: things move with weight: the knob keeps turning, what you earn flies to its shelf, the cubes of the national exams roll */
+/* Nepsis v219: the site says when there is no connection, and speaks all seven languages in every page but four long articles */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v218';
+const CACHE_VERSION = 'nepsis-v219';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -27,7 +27,7 @@ const THINGS = [
 // What the installed app needs to open without a connection: the pages people use offline and what
 // they are made of. Everything else is kept the first time it is opened.
 const CORE_ASSETS = [
-  './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'panellinies', 'my-nepsis', 'diary', 'tips/', 'more', '404',
+  './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'panellinies', 'my-nepsis', 'diary', 'tips/', 'more', '404', 'offline',
   'manifest.json', 'icons/icon-192.png', 'assets/brand/nepsis-mark.svg',
   'assets/css/nepsis.css', 'assets/css/mini-timer.css',
   ...['home', 'games', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'panellinies', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
@@ -88,7 +88,8 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
           return response;
         })
-        .catch(() => caches.match(request, { ignoreSearch: true }).then((cached) => cached || caches.match(asset('./'))))
+        // Not opened before: say so at the same address, so trying again opens the page that was asked for.
+        .catch(() => caches.match(request, { ignoreSearch: true }).then((cached) => cached || caches.match(asset('offline'))))
     );
     return;
   }

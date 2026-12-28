@@ -65,6 +65,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["FUNCTIONS RED — something a person can do on the site no longer works.", "./functions-browser.test.mjs", {}],
     ["CONSENT RED — the analytics question as nepsis.dev shows it.", "./tap-consent-browser.test.mjs", {}],
     ["DESIGN-SYSTEM RED — shared shell, one stylesheet, offline list (DESIGN.md).", "./design-system.test.mjs", {}],
+    ["OFFLINE RED — without a connection the site says so and the timer opens.", "./offline.test.mjs", {}],
     ["BOOK-POPUP-AFTER-FOCUS RED — book only after finished stage gate.", "./book-popup-after-focus.test.mjs", {}],
     ["CONTRAST RED — letters must be visible before anything else.", "./contrast-practice-reset.test.mjs", {}],
     ["TIMER-FINISH RED — finish/break screen gate.", "./timer-finish-break.test.mjs", {}],

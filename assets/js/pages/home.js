@@ -28,8 +28,9 @@ window.nepsisSupabaseClient = homepageSupabase;
   }));
 
   /* ---- the national exams: how many days are left. When the last one is over the band goes away. ---- */
-  const band = $("examBand"), dates = band.dataset.dates.split(" "), examDays = window.NepsisExamDays;
+  const band = $("examBand"), examDays = window.NepsisExamDays, dates = band && examDays ? band.dataset.dates.split(" ") : [];
   function showExams() {
+    if (!dates.length) return;
     const date = examDays.next(dates);
     band.hidden = !date;
     if (!date) return;
@@ -42,8 +43,8 @@ window.nepsisSupabaseClient = homepageSupabase;
 
   /* ---- one thing leads to the next: a clay ball rolls along the shelf and each object feels it pass ---- */
   const chain = document.querySelector(".chain"), motion = window.NepsisMotion;
-  motion.load().then((gsap) => {
-    if (gsap) motion.whenSeen(chain, () => rollAlong(gsap), 0.7);
+  motion?.load().then((gsap) => {
+    if (gsap && chain) motion.whenSeen(chain, () => rollAlong(gsap), 0.7);
   });
   function rollAlong(gsap) {
     const ball = document.createElement("li"), things = [...chain.querySelectorAll(".thing")];

@@ -5,10 +5,10 @@ import { chromium } from "playwright";
 const base = (process.env.SITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const LANGS = ["es", "it", "fr", "de", "pt"];
 
-// Every English source string of the interface must exist in every language dictionary. The long texts
-// (FAQ, privacy, articles) are not translated yet and are shown in English there: that list may only get shorter.
-const UI = ["index", "practice", "coach", "premium", "terms", "community", "exams", "panellinies", "library", "diary", "my-nepsis", "about", "how", "desktop", "break", "reset", "404", "premium-success", "community-rules", "research", "contact", "card", "more", "focus-zone"];
-const LONG = ["faq", "privacy"];
+// Every English source string of the interface must exist in every language dictionary. Four long articles
+// are not translated yet and are shown in English there: that list may only get shorter.
+const UI = ["index", "practice", "coach", "premium", "terms", "community", "exams", "panellinies", "library", "diary", "my-nepsis", "about", "how", "desktop", "break", "reset", "404", "offline", "premium-success", "community-rules", "research", "contact", "card", "more", "focus-zone", "faq", "privacy", "tips/index", "tips/ai-in-studying", "tips/check-the-source", "tips/no-mobile-internet"];
+const LONG = ["tips/active-recall", "tips/phone-in-another-room", "tips/laptop-escape", "tips/sound-not-sight"];
 const strings = async (pages) => {
   const keys = new Set();
   for (const page of pages) {
@@ -76,6 +76,16 @@ try {
   const modalText = await page.locator("#voiceIntentionModal").innerText();
   assert.doesNotMatch(modalText, /Τι θέλεις|Μίλα|Ξεκίνα τη συγκέντρωση/, "voice modal translated to German");
   assert.equal(await page.evaluate(() => window.NepsisI18n.speechLang), "de-DE");
+
+  // What scripts write: numbers, lengths of time and dates inside a sentence, and the choice about statistics.
+  const built = await page.evaluate(() => [window.NepsisI18n.translate("Stage 3"), window.NepsisI18n.translate("Every 1 hour of study, 20 minutes to breathe."),
+    window.NepsisI18n.translate("You’ll study 3 hours · Total 3h 40m"), window.NepsisI18n.translate("December 2026"), window.NepsisI18n.translate("Nobody wrote this 5")]);
+  assert.deepEqual(built, ["Stufe 3", "Nach 1 Stunde Lernen 20 Minuten zum Durchatmen.", "Du lernst 3 Stunden · Gesamt 3 h 40 min", "Dezember 2026", "Nobody wrote this 5"]);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => document.querySelector("[data-nepsis-analytics-settings]").click());
+  await page.waitForFunction(() => document.querySelector("#nepsis-consent-title").textContent === "Optionale Statistiken");
+  assert.equal(await page.locator(".nepsis-consent-close").getAttribute("aria-label"), "Ohne Auswahl schließen");
+  assert.match(await page.locator(".nepsis-lang-btn").getAttribute("aria-label"), /^DE, Deutsch/, "the name of the button starts with what it shows");
 
   // Greek and English regression.
   await page.goto(base + "/index.html?lang=el", { waitUntil: "domcontentloaded" });
