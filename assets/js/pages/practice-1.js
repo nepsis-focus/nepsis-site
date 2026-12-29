@@ -546,6 +546,46 @@
 
   // Without a connection the time still runs, on this device only. The server
   // never sees such a session, so it is not claimed as a verified one.
+  // What is needed to go on after a reload. Same place as the server's timer, so there is only ever one.
+  function saveOnDevice(state) {
+    try {
+      localStorage.setItem(timerStorageKey(state), JSON.stringify({
+        device: true,
+        end_at: state.running ? state.endAt : null,
+        left: state.left,
+        started_at: state.startedAt,
+        intention: state.intention || undefined
+      }));
+    } catch (e) { /* the live timer still works if storage is unavailable */ }
+  }
+
+  const DEVICE_TIMER_KEPT_MS = 12 * 3600 * 1000;
+  async function restoreOnDevice(state, saved) {
+    const endAt = Number(saved.end_at) || 0;
+    const left = endAt ? Math.ceil((endAt - Date.now()) / 1000) : Number(saved.left) || 0;
+    // Forgotten since yesterday, or not a time this timer can have: start clean.
+    if (left > state.total || (endAt ? Date.now() - endAt > DEVICE_TIMER_KEPT_MS : left <= 0)) {
+      clearTimerCredentials(state);
+      return;
+    }
+    state.onDevice = true;
+    state.startedAt = typeof saved.started_at === "string" ? saved.started_at : new Date().toISOString();
+    state.intention = String(saved.intention || "").slice(0, 200);
+    if (left <= 0) {
+      await pageReady;
+      finishTimer(state);
+      renderStageLabels();
+      return;
+    }
+    state.left = left;
+    if (endAt) runOnDevice(state);
+    else {
+      stopTimerLocally(state);
+      draw(state);
+    }
+    renderStageLabels();
+  }
+
   function runOnDevice(state) {
     clearTimerCredentials(state);
     state.onDevice = true;
@@ -561,9 +601,10 @@
     updateTabTitle();
     startTicker(state);
     draw(state);
+    saveOnDevice(state);
     state.el.querySelector("[data-msg]").textContent = currentLang === "el"
-      ? "Χωρίς σύνδεση. Ο χρόνος μετράει κανονικά σε αυτή τη συσκευή· κράτα τη σελίδα ανοιχτή."
-      : "No connection. The time still runs on this device; keep this page open.";
+      ? "Χωρίς σύνδεση. Ο χρόνος μετράει κανονικά σε αυτή τη συσκευή."
+      : "No connection. The time still runs on this device.";
   }
 
   function pauseOnDevice(state) {
@@ -572,6 +613,7 @@
     state.left = Math.max(0, Math.ceil((state.endAt - Date.now()) / 1000));
     stopTimerLocally(state);
     draw(state);
+    saveOnDevice(state);
     state.el.querySelector("[data-msg]").textContent = "";
   }
 
@@ -1693,6 +1735,10 @@
       const replaced = !!timers[Number(timerParams.get("growthStart"))] && stage.min !== Number(timerParams.get("growthStart"));
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(timerStorageKey(state)) || "null"); } catch (e) {}
+      if (saved && saved.device === true) {
+        if (replaced) clearTimerCredentials(state); else await restoreOnDevice(state, saved);
+        return;
+      }
       if (!saved || typeof saved.token !== "string" || !/^[0-9a-f]{64}$/.test(saved.token) ||
           typeof saved.session_id !== "string") return;
 

@@ -50,8 +50,15 @@ for (const vp of [{ name: "mobile", width: 390, height: 844, mobile: true }, { n
   await click(page, "[data-start]"); await pass(page, 1000);
   const paused = await text(page, ".time"); await pass(page, 5000);
   check(`${vp.name} pause holds the time`, /Resume/.test(await text(page, "[data-start]")) && paused === await text(page, ".time"), paused);
+  const digits = () => page.locator(S + ".time").evaluate((e) => e.textContent.trim().slice(0, 4)); // the last digit may be turning
+  const reload = async () => { await page.reload({ waitUntil: "load" }); await page.waitForTimeout(300); await pass(page, 1500); };
+  const held = await digits();
+  await reload();
+  check(`${vp.name} a paused time survives a reload`, /Resume/.test(await text(page, "[data-start]")) && held === await digits(), await digits());
   await click(page, "[data-start]"); await pass(page, 2000);
   check(`${vp.name} resume continues at once`, /Pause/.test(await text(page, "[data-start]")));
+  await reload();
+  check(`${vp.name} a running time survives a reload`, /Pause/.test(await text(page, "[data-start]")) && /^0?4/.test(await digits()), await digits());
   await page.clock.runFor(300000); await page.waitForTimeout(800); await pass(page, 2000); // the tick comes from a real worker
   check(`${vp.name} finishes`, await page.locator("#timerFinishOverlay").isVisible());
   check(`${vp.name} counts for today`, (await days(page)).includes(5));
