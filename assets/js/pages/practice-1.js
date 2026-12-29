@@ -462,6 +462,8 @@
   }
 
   const TIMER_REQUEST_ATTEMPTS = 5;
+  // Nobody waits longer than this for a timer to start: after it, the time runs on the device.
+  const TIMER_START_WAIT_MS = 8000;
   async function timerRequest(action, state) {
     // Timer actions are token-bound and idempotent on the server, so a
     // transient connection drop can safely be retried with the same body.
@@ -472,7 +474,9 @@
     let lastError = null;
     let credentials = null;
     let recoveredStaleSession = false;
+    const deadline = action === "start" || action === "status" ? Date.now() + TIMER_START_WAIT_MS : Infinity;
     for (let attempt = 0; attempt < TIMER_REQUEST_ATTEMPTS; attempt++) {
+      if (attempt > 0 && (navigator.onLine === false || Date.now() + 400 * attempt * attempt >= deadline)) break;
       if (attempt > 0) await new Promise(function (resolve) { setTimeout(resolve, 400 * attempt * attempt); });
       credentials = timerCredentials(state);
       const requestBody = JSON.stringify({
@@ -483,7 +487,7 @@
         token: credentials.token
       });
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, Math.max(1000, Math.min(10000, deadline - Date.now()))) : null;
       try {
         const response = await fetch(SB_URL + "/functions/v1/focus-timer", {
           method: "POST",
@@ -517,7 +521,12 @@
         if (timeoutId) clearTimeout(timeoutId);
       }
     }
-    if (!result) throw lastError || new Error("timer_request_failed");
+    if (!result) {
+      // The server never answered. That is not the same as the server saying no.
+      const unreachable = lastError || new Error("timer_request_failed");
+      unreachable.unreachable = true;
+      throw unreachable;
+    }
     const sessionId = typeof result.session_id === "string"
       ? result.session_id
       : (state.sessionId || credentials.session_id);
@@ -533,6 +542,79 @@
     return currentLang === "el"
       ? "Δεν μπορέσαμε να συνδεθούμε με τον έλεγχο του χρονόμετρου. Έλεγξε το ίντερνετ και πάτησε ξανά."
       : "We could not reach timer verification. Check your internet connection and try again.";
+  }
+
+  // Without a connection the time still runs, on this device only. The server
+  // never sees such a session, so it is not claimed as a verified one.
+  // What is needed to go on after a reload. Same place as the server's timer, so there is only ever one.
+  function saveOnDevice(state) {
+    try {
+      localStorage.setItem(timerStorageKey(state), JSON.stringify({
+        device: true,
+        end_at: state.running ? state.endAt : null,
+        left: state.left,
+        started_at: state.startedAt,
+        intention: state.intention || undefined
+      }));
+    } catch (e) { /* the live timer still works if storage is unavailable */ }
+  }
+
+  const DEVICE_TIMER_KEPT_MS = 12 * 3600 * 1000;
+  async function restoreOnDevice(state, saved) {
+    const endAt = Number(saved.end_at) || 0;
+    const left = endAt ? Math.ceil((endAt - Date.now()) / 1000) : Number(saved.left) || 0;
+    // Forgotten since yesterday, or not a time this timer can have: start clean.
+    if (left > state.total || (endAt ? Date.now() - endAt > DEVICE_TIMER_KEPT_MS : left <= 0)) {
+      clearTimerCredentials(state);
+      return;
+    }
+    state.onDevice = true;
+    state.startedAt = typeof saved.started_at === "string" ? saved.started_at : new Date().toISOString();
+    state.intention = String(saved.intention || "").slice(0, 200);
+    if (left <= 0) {
+      await pageReady;
+      finishTimer(state);
+      renderStageLabels();
+      return;
+    }
+    state.left = left;
+    if (endAt) runOnDevice(state);
+    else {
+      stopTimerLocally(state);
+      draw(state);
+    }
+    renderStageLabels();
+  }
+
+  function runOnDevice(state) {
+    clearTimerCredentials(state);
+    state.onDevice = true;
+    if (!state.startedAt) {
+      state.startedAt = new Date().toISOString();
+      state.intention = (state.el.querySelector("[data-intention-input]").value || "").trim().slice(0, 200);
+      if (window.nepsisAnalytics) window.nepsisAnalytics.track("timer_started", { stage: state.min, duration: state.min });
+    }
+    state.running = true;
+    document.body.classList.add("zen-active");
+    state.endAt = Date.now() + state.left * 1000;
+    syncStageVisual(state);
+    updateTabTitle();
+    startTicker(state);
+    draw(state);
+    saveOnDevice(state);
+    state.el.querySelector("[data-msg]").textContent = currentLang === "el"
+      ? "Χωρίς σύνδεση. Ο χρόνος μετράει κανονικά σε αυτή τη συσκευή."
+      : "No connection. The time still runs on this device.";
+  }
+
+  function pauseOnDevice(state) {
+    clearTimerCredentials(state);
+    state.onDevice = true;
+    state.left = Math.max(0, Math.ceil((state.endAt - Date.now()) / 1000));
+    stopTimerLocally(state);
+    draw(state);
+    saveOnDevice(state);
+    state.el.querySelector("[data-msg]").textContent = "";
   }
 
   // ---------- Live Focus Counter (Supabase Presence – no DB writes) ----------
@@ -631,6 +713,7 @@
   function clearStage(state) {
     stopTimerLocally(state);
     clearTimerCredentials(state);
+    state.onDevice = false;
     state.left = state.total;
     state.busy = false;
     state.verifying = false;
@@ -940,6 +1023,7 @@
     state.left = 0;
     state.busy = false;
     state.verifying = false;
+    state.onDevice = false;
     state.finishedAt = new Date().toISOString();
     if (window.nepsisAnalytics) window.nepsisAnalytics.track("session_completed", { stage: state.min, duration: state.min });
     clearTimerCredentials(state);
@@ -973,6 +1057,12 @@
       ? "Ένα λεπτό, συνδέεται το χρονόμετρο…"
       : "One moment, connecting the timer…";
     dropOtherTimers(state);
+    if (state.onDevice && state.startedAt && state.left > 0) {
+      runOnDevice(state);
+      state.busy = false;
+      renderStageLabels();
+      return;
+    }
     if (state.customSession && !state.startedAt && timerParams.has("coachStart") && !state.freshBlock) {
       // A block that starts from its link is new: what an abandoned plan of the same length left behind is not its time.
       state.freshBlock = true;
@@ -1033,9 +1123,13 @@
         return;
       }
     } catch (err) {
-      stopTimerLocally(state);
-      state.el.querySelector("[data-msg]").textContent = timerErrorText();
-      draw(state);
+      if (err && err.unreachable && state.left > 0) {
+        runOnDevice(state);
+      } else {
+        stopTimerLocally(state);
+        state.el.querySelector("[data-msg]").textContent = timerErrorText();
+        draw(state);
+      }
     } finally {
       state.busy = false;
       renderStageLabels();
@@ -1048,6 +1142,12 @@
     renderStageLabels();
     let verifyAfterPause = false;
     try {
+      if (state.onDevice) {
+        pauseOnDevice(state);
+        state.busy = false;
+        if (state.left === 0) finishTimer(state);
+        return;
+      }
       const result = await timerRequest("pause", state);
       if (result.completed) {
         finishTimer(state);
@@ -1060,7 +1160,10 @@
       verifyAfterPause = state.left === 0;
       state.el.querySelector("[data-msg]").textContent = "";
     } catch (err) {
-      state.el.querySelector("[data-msg]").textContent = timerErrorText();
+      if (err && err.unreachable) {
+        pauseOnDevice(state);
+        verifyAfterPause = state.left === 0;
+      } else state.el.querySelector("[data-msg]").textContent = timerErrorText();
     } finally {
       state.busy = false;
       renderStageLabels();
@@ -1072,6 +1175,11 @@
     if (state.busy || state.verifying) return;
     state.busy = true;
     state.verifying = true;
+    if (state.onDevice) {
+      finishTimer(state);
+      renderStageLabels();
+      return;
+    }
     try {
       const result = await timerRequest("complete", state);
       if (result.completed) {
@@ -1093,6 +1201,11 @@
           : "The server confirms " + fmt(state.left) + " remaining. The timer continues.")
         : timerErrorText();
     } catch (err) {
+      if (err && err.unreachable) {
+        // The whole time passed. Losing the connection at the end does not take it away.
+        finishTimer(state);
+        return;
+      }
       stopTimerLocally(state);
       state.left = 0;
       draw(state);
@@ -1622,6 +1735,10 @@
       const replaced = !!timers[Number(timerParams.get("growthStart"))] && stage.min !== Number(timerParams.get("growthStart"));
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(timerStorageKey(state)) || "null"); } catch (e) {}
+      if (saved && saved.device === true) {
+        if (replaced) clearTimerCredentials(state); else await restoreOnDevice(state, saved);
+        return;
+      }
       if (!saved || typeof saved.token !== "string" || !/^[0-9a-f]{64}$/.test(saved.token) ||
           typeof saved.session_id !== "string") return;
 

@@ -1,7 +1,7 @@
-/* Nepsis v221: with a time already chosen, the question about statistics waits under Start */
+/* Nepsis v222: the timer starts and finishes on the device when the server cannot be reached */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v221';
+const CACHE_VERSION = 'nepsis-v222';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
