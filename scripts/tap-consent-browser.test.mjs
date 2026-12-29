@@ -81,6 +81,28 @@ await Promise.all(screens.map(async (screen) => {
   assert.deepEqual(page.errors, []);
   await page.context().close();
 
+  // A link with the time already chosen (social posts use it): Start is free to press, the question waits under it.
+  page = await open();
+  for (const [width, height] of [[375, 667], [375, 760], [390, 844], [1280, 800]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(base + "/practice?start=10&utm_source=youtube&utm_content=two-tabs"); await page.locator(`${panel}.is-inline`).waitFor();
+    const free = await page.evaluate(() => {
+      const start = document.querySelector("#stage-10 [data-start]"), s = start.getBoundingClientRect(), p = document.querySelector(".nepsis-consent-panel").getBoundingClientRect();
+      const hit = [s.top + 4, s.top + s.height / 2, s.bottom - 4].every((y) => start.contains(document.elementFromPoint(s.left + s.width / 2, y)));
+      return { hit, under: p.top >= s.bottom, inside: p.left >= 0 && p.right <= innerWidth };
+    });
+    assert.deepEqual(free, { hit: true, under: true, inside: true }, `the question covers Start at ${width}x${height}`);
+  }
+  await page.setViewportSize(screen.viewport);
+  await page.evaluate(() => { window.sent = []; addEventListener("nepsis:analytics", (e) => window.sent.push(e.detail)); });
+  await page.locator(`${panel} .primary`).click();
+  await page.locator("#stage-10 [data-start]").click();
+  await page.locator("#stage-10.is-running").waitFor();
+  const started = await page.evaluate(() => window.sent.find((e) => e.name === "timer_started"));
+  assert.equal(started && started.properties.utm_content, "two-tabs", "a started timer says which post it came from " + JSON.stringify(started));
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+
   // Yes is kept and only then PostHog is asked for.
   page = await open();
   await page.goto(base + "/practice"); await page.locator(panel).waitFor();

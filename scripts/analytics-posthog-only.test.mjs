@@ -76,9 +76,9 @@ test("article signup/timer measurement events are allowlisted without PII", asyn
   const analytics = await readFile(join(repoRoot, "assets/js/analytics.js"), "utf8");
   assert.match(analytics, /"newsletter_signup_submitted"/);
   assert.match(analytics, /"article_cta_clicked"/);
-  // Only the three UTM props are whitelisted; raw query strings never ride along.
-  assert.match(analytics, /const UTM_KEYS = \["utm_source","utm_medium","utm_campaign"\];/);
-  assert.doesNotMatch(analytics, /utm_term|utm_content/);
+  // Only these four UTM props are whitelisted (utm_content says which post, never who); raw query strings never ride along.
+  assert.match(analytics, /const UTM_KEYS = \["utm_source","utm_medium","utm_campaign","utm_content"\];/);
+  assert.doesNotMatch(analytics, /utm_term/);
   assert.doesNotMatch(analytics, /location\.search[^\n]*capture/);
   // Article attribution is stored only after consent, slug only.
   assert.match(analytics, /articleCta&&window\.location\.pathname\.includes\("\/tips\/"\)&&readConsent\(\)==="granted"/);

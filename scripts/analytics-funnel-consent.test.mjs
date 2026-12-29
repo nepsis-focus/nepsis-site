@@ -12,7 +12,7 @@ const check = (n, ok, d="") => { console.log((ok?"PASS ":"FAIL ")+n+(d?" — "+d
 const analytics = fs.readFileSync(path.join(repo, "assets/js/analytics.js"), "utf8");
 for (const event of ["hero_cta_clicked","book_popup_viewed","book_popup_clicked","book_popup_dismissed"])
   check(`allowlist ${event}`, analytics.includes(`"${event}"`));
-check("property allowlist unchanged", analytics.includes('const ALLOWED_PROPERTIES = new Set(["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign"]);'));
+check("property allowlist is exactly this", analytics.includes('const ALLOWED_PROPERTIES = new Set(["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign","utm_content"]);'));
 check("consent gate before events", analytics.includes('if(readConsent()!=="granted") return false;'));
 
 const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH||undefined, args:["--no-sandbox"]});
@@ -61,7 +61,7 @@ async function run(vp, lang, consent){
     check(`${tag} book viewed/clicked/dismissed once`, ["book_popup_viewed","book_popup_clicked","book_popup_dismissed"].every(n=>names.filter(x=>x===n).length===1), JSON.stringify(events));
     const book = events.filter(e=>e.name.startsWith("book_popup_"));
     check(`${tag} book props slug+result only`, book.every(e=>e.properties.item_id==="the-last-train-at-11-47") && book.find(e=>e.name==="book_popup_clicked")?.properties.result==="plus", JSON.stringify(book));
-    check(`${tag} no PII properties`, events.every(e=>Object.keys(e.properties).every(k=>["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign"].includes(k))), JSON.stringify(events));
+    check(`${tag} no PII properties`, events.every(e=>Object.keys(e.properties).every(k=>["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign","utm_content"].includes(k))), JSON.stringify(events));
   }
   const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
   check(`${tag} no horizontal overflow`, overflow<=0, String(overflow));
