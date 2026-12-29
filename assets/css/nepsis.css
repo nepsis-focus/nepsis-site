@@ -474,6 +474,9 @@ html:has(.is-running,dialog[open],.modal.open,.acc-modal.open,.sub-modal.open,.m
 html:has(dialog[open],.modal.open,.acc-modal.open,.sub-modal.open,.menu.open) .nepsis-consent-panel *{pointer-events:none}
 @media(max-width:350px){.nepsis-consent-actions{gap:8px 6px}.nepsis-consent-actions :is(button,a){font-size:.875rem}.nepsis-consent-actions button{padding:0 4px}}
 @media(max-width:520px){.nepsis-consent-panel{padding:14px 16px;bottom:max(10px,env(safe-area-inset-bottom))}}
+/* In the page, under Start, when a time is already chosen: Start stays free to press. */
+.nepsis-consent-panel.is-inline{--text:var(--cream);--muted:var(--sand);--accent:var(--apricot);--on-accent:var(--night);--line-strong:rgba(251,186,114,.5);position:relative;z-index:auto;left:auto;bottom:auto;transform:none;width:min(560px,100%);max-height:none;margin:24px auto 0;text-align:left}
+html:has(.is-running) .nepsis-consent-panel.is-inline{display:none}
 
 /* ---- install prompt (phones) ---- */
 .np-install-prompt{position:fixed;z-index:29;left:50%;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;width:min(520px,100vw - 24px);padding:14px 10px 14px 18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);box-shadow:var(--shadow);transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}

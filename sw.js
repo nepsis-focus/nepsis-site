@@ -1,7 +1,7 @@
-/* Nepsis v220: the question about statistics is there from the first page, with two answers that look the same */
+/* Nepsis v221: with a time already chosen, the question about statistics waits under Start */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v220';
+const CACHE_VERSION = 'nepsis-v221';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

@@ -252,6 +252,18 @@
     document.querySelectorAll("[data-nepsis-analytics-settings]").forEach(el=>{ el.textContent=text.manage; });
   }
   new MutationObserver(renderLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  // Practice with a time already chosen: the question waits in the page, right under Start, so it never lies over it.
+  const stageGrid=document.getElementById("stageGrid");
+  function placePanel() {
+    const anchor=stageGrid&&stageGrid.querySelector(".is-selected:not(.is-complete) [data-reset]");
+    if(anchor?anchor.nextElementSibling===panel:panel.parentNode===document.body) return;
+    panel.classList.toggle("is-inline",!!anchor);
+    if(anchor) anchor.after(panel); else document.body.insertBefore(panel,settings);
+  }
+  if(stageGrid) {
+    placePanel();
+    new MutationObserver(placePanel).observe(stageGrid,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+  }
   function showPanel() { renderLanguage();panel.hidden=false;settings.hidden=true;syncAltTriggers(false); }
   // Opened by a person: the keyboard goes to it. When it comes by itself it takes no key press, so nobody says yes by accident.
   function openPanel() { showPanel();accept.focus(); }
