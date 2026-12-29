@@ -58,7 +58,7 @@ async function run(vp, lang, consent){
   if (consent==="granted") {
     // home events were on previous page; practice timer_started must fire once
     check(`${tag} timer_started once`, names.filter(n=>n==="timer_started").length===1, names.join(","));
-    check(`${tag} no PII props`, st.events.every(e=>Object.keys(e.properties).every(k=>["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign"].includes(k))), JSON.stringify(st.events));
+    check(`${tag} no PII props`, st.events.every(e=>Object.keys(e.properties).every(k=>["stage","duration","result","section","item_id","utm_source","utm_medium","utm_campaign","utm_content"].includes(k))), JSON.stringify(st.events));
   } else {
     check(`${tag} denied = zero events`, st.events.length===0, names.join(","));
   }
