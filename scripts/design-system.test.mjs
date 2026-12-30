@@ -68,6 +68,16 @@ test("home counts down to the same exam dates as the page of the national exams"
   assert.equal(read("index.html").match(/data-dates="([^"]+)"/)[1], dates);
 });
 
+test("the countdown for school pages has the same dates, and brings nothing with it", () => {
+  const page = read("panellinies.html"), widget = read("embed/panellinies.html");
+  const official = (kinds) => [...new Set([...page.matchAll(/data-for="([^"]+)" data-date="([\d-]+)"/g)].filter((m) => kinds.test(m[1])).map((m) => m[2]))].sort();
+  const own = (kind) => JSON.parse(widget.match(new RegExp(`${kind}:(\\[[^\\]]+\\])`))[1]);
+  assert.deepEqual(own("gel"), official(/^[1-4 ]+$/));
+  assert.deepEqual(own("epal"), official(/^epal/));
+  assert.doesNotMatch(widget, /<script[^>]+src=|localStorage|sessionStorage|document\.cookie|fetch\(|<link rel="stylesheet"/);
+  assert.match(read("_headers"), /^\/embed\/panellinies\n  ! Content-Security-Policy-Report-Only$/m);
+});
+
 test("3D and movement never hold a page back: only motion.js may ask for them, after the page is ready", () => {
   for (const page of pages) assert.doesNotMatch(read(page), /<script[^>]+vendor\//, page);
   assert.match(read("assets/js/motion.js"), /prefers-reduced-motion: reduce/);

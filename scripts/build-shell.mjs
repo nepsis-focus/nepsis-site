@@ -100,6 +100,7 @@ export const PAGES = {
   "more.html": { group: "about" },
   "404.html": { absolute: true },
   "offline.html": { absolute: true },
+  "embed/index.html": { group: "learn", css: ["embed"], js: ["pages/embed"] },
   "tips/index.html": { group: "learn", key: "tips" },
   "tips/active-recall.html": TIP_NEWS,
   "tips/break-not-scroll.html": TIP_NEWS,

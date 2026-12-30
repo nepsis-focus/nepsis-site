@@ -53,7 +53,8 @@
    PostHog session features, Sentry envelope, student portal proxy,
    Brevo form submit — none has produced violation data to check.
 2. `frame-ancestors 'none'` blocks embedding the site anywhere
-   (intended, but confirm no partner embeds it).
+   (intended). The one exception is `/embed/panellinies`, the countdown for
+   school pages: `_headers` takes the policy off it. Keep that when enforcing.
 3. Firebase auth iframe (`nepsis-d6371.firebaseapp.com`) is **not** in
    `frame-src`; if the consistency module is ever wired up, add it then.
 
