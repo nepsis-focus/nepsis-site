@@ -45,6 +45,9 @@ least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accen
   v226 the order around the timer: on a phone the timer comes first with the start button under it, and on a computer
   the running timer fills the screen with its buttons beside it. Focus Zone differs too: a computer pairs with the
   phone, a phone uses its own motion sensor.
+- Since v227 also: the end of a session is a lit paper wall with what was earned on a full-width shelf, words under it
+  on a phone and beside it on a computer. The footer is five drawers on a phone (`shell.js`) and columns on a computer.
+  The three practice drawers stand side by side from 1160px.
 - Heights in `svh`, never `vh`.
 
 ## What changes with the visitor

@@ -128,6 +128,9 @@ main{--wall:var(--cocoa);--grain:var(--plaster)}
 [data-wall=focus].back-row{--text:var(--night);--muted:#5A2208;color:var(--night)}
 [data-wall=learn].back-row,[data-wall=plus].back-row{--muted:var(--cream)}
 
+/* the screens at the end of a session and in a break (practice.css) are walls too; here, because the pictures are relative */
+:is(.timer-finish-overlay,.custom-session-overlay){background:var(--light-dark,linear-gradient(transparent,transparent)),var(--plaster) var(--cocoa);background-blend-mode:normal,soft-light}
+.timer-finish-overlay.is-done{background:var(--light-paper,linear-gradient(transparent,transparent)),var(--paper) var(--apricot)}
 /* The head of a page: its name on the wall and its object on the shelf. */
 .wp-head,.page-heading,.page-title{--plank:26px;display:flow-root;min-height:clamp(250px,34vw,400px);margin-top:calc(clamp(16px,3vw,32px)*-1);padding-block:72px calc(var(--plank) + 34px)}
 .has-thing{padding-right:min(38vw,400px)}
@@ -324,12 +327,12 @@ summary::-webkit-details-marker{display:none}
 .menu__search{margin:4px 0 8px}
 .menu__empty{padding:16px 0;color:var(--muted)}
 .menu__group{padding:4px 0}
-.menu__group>summary{display:flex;align-items:center;justify-content:space-between;min-height:54px}
+:is(.menu__group,.foot-drawer)>summary{display:flex;align-items:center;justify-content:space-between;min-height:54px}
 .menu__group>summary h2{margin:0;font-family:var(--display);font-size:1.5rem;font-weight:800;line-height:1.1;color:var(--text)}
-.menu__group>summary::after{content:"";width:11px;height:11px;margin-right:6px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .22s var(--ease)}
-.menu__group[open]>summary::after{transform:translateY(3px) rotate(225deg)}
-.menu__group>a:last-child{margin-bottom:10px}
-.menu__group+.menu__group{border-top:1px solid var(--line)}
+:is(.menu__group,.foot-drawer)>summary::after{content:"";width:11px;height:11px;margin-right:6px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .22s var(--ease)}
+:is(.menu__group,.foot-drawer)[open]>summary::after{transform:translateY(3px) rotate(225deg)}
+:is(.menu__group,.foot-drawer)>a:last-child{margin-bottom:10px}
+:is(.menu__group+.menu__group,.foot-drawer+.foot-drawer){border-top:1px solid var(--line)}
 .site-foot h2{margin-bottom:4px;font-family:inherit;font-size:.95rem;font-weight:600;letter-spacing:0;color:var(--accent)}
 .menu a{display:flex;align-items:center;min-height:46px;font-size:1.125rem;font-weight:600;text-decoration:none}
 .menu a:hover{color:var(--accent)}
@@ -349,8 +352,8 @@ summary::-webkit-details-marker{display:none}
 .site-foot__base a,.nepsis-analytics-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--muted);text-decoration:none}
 .nepsis-analytics-link:hover{color:var(--text)}
 @media(min-width:760px){.site-foot__groups{grid-template-columns:repeat(5,1fr)}.site-foot__build{margin-left:auto}}
-/* On a phone the groups pour into two even columns, so the whole footer fits one screen. */
-@media(max-width:759px){.site-foot{padding-top:32px}.site-foot__groups{display:block;columns:2;column-gap:20px}.site-foot__groups section{break-inside:avoid;padding-bottom:16px}.site-foot__groups a{padding-block:4px}.site-foot__base{margin-top:8px;padding-top:10px}}
+/* On a phone the groups are drawers (shell.js). Without script they pour into two columns. */
+@media(max-width:759px){.site-foot{padding-top:32px}.site-foot__groups{display:block;columns:2;column-gap:20px}.site-foot__groups section{break-inside:avoid;padding-bottom:16px}.site-foot__groups a{padding-block:4px}.site-foot__groups:has(>details){columns:1}.foot-drawer>summary h2{margin:0;font-family:var(--display);font-size:1.25rem;font-weight:800;color:var(--text)}.site-foot__base{margin-top:8px;padding-top:10px}}
 
 /* ---- dialogs: account, newsletter, prompts. Opaque, one close button, scroll inside ---- */
 .acc-scrim,.scrim,#accountScrim{position:fixed;inset:0;z-index:59;background:rgba(20,5,0,.78);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}

@@ -962,6 +962,8 @@
       const copy = mode === "break" ? (isEl ? "Πιες νερό, τεντώσου ή παίξε. Εμείς μετράμε." : "Drink water, stretch or play. We count.")
         : mode === "ready" ? (isEl ? "Όταν είσαι έτοιμος, ξεκίνα εσύ. Τίποτα δεν ξεκινά μόνο του." : "Start when you are ready. Nothing starts on its own.")
         : (isEl ? "Ολοκλήρωσες " + state.min + " λεπτά. Τώρα διάλειμμα — είναι μέρος του πλάνου." : window.NepsisI18n.t("You finished {n} minutes. Break now — it is part of the plan.").replace("{n}", state.min));
+      // The lights went down for the session. They come back on when it is done.
+      overlay.className = "timer-finish-overlay" + (mode === "done" ? " is-done on-paper" : "");
       overlay.innerHTML =
         '<div class="timer-finish-card">' + (mode === "done" && state.newThing ? finishShelf(state) : "") + '<h2>' + title + '</h2><p>' + copy + '</p>' +
         (mode === "done" && state.newThing ? '<p class="timer-finish-new"><b>' + (isEl ? "Καινούργιο στο ράφι σου" : "New on your shelf") + '</b> <span>' + (isEl ? state.newThing.el : state.newThing.en) + '</span> <a href="my-nepsis#shelf">' + (isEl ? "Δες το ράφι" : "See the shelf") + '</a></p>' : "") +
