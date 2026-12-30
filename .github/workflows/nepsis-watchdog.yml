@@ -23,17 +23,19 @@ jobs:
       issue_number: ${{ steps.report_issue.outputs.issue_number }}
     steps:
       - name: Check out site
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
       - name: Install Playwright
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npm ci --prefix scripts
+          npx --prefix scripts playwright install --with-deps chromium
 
       # The public address is https://nepsis.dev; site-watchdog.mjs turns the
       # older hosts into it. The old workers.dev address must lead there too.
@@ -71,7 +73,7 @@ jobs:
       - name: Open or update a GitHub issue if checks fail
         id: report_issue
         if: steps.health.outcome == 'failure' || steps.mirror.outcome == 'failure'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const title = "🚨 Nepsis watchdog: live-site check failed";
@@ -116,7 +118,7 @@ jobs:
 
       - name: Close the watchdog alert when the site recovers
         if: steps.health.outcome == 'success' && steps.mirror.outcome == 'success'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const title = "🚨 Nepsis watchdog: live-site check failed";
@@ -154,7 +156,7 @@ jobs:
 
       - name: Upload health report for the AI agent
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: nepsis-health-report
           path: nepsis-watchdog-report.json
@@ -177,25 +179,27 @@ jobs:
       issues: write
     steps:
       - name: Check out the exact revision that failed
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          # nepsis-ai-agent.mjs pushes its proposal branch with this token.
+          persist-credentials: true # zizmor: ignore[artipacked]
           ref: ${{ github.sha }}
 
       - name: Download watchdog report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: nepsis-health-report
           path: .nepsis-agent-input
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
       - name: Install browser test dependencies
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npm ci --prefix scripts
+          npx --prefix scripts playwright install --with-deps chromium
 
       - name: Validate AI agent JavaScript syntax
         run: node --check scripts/nepsis-ai-agent.mjs
