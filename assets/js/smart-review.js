@@ -11,7 +11,7 @@
     script.onerror = () => { asked[name] = null; script.remove(); fail(new Error(name)); };
     document.head.append(script);
   });
-  const OLD = [1, 3, 7, 14]; // the fixed days of plans made before v224, also used if the library did not arrive
+  const OLD = [1, 3, 7, 14]; // the fixed days of plans made before v225, also used if the library did not arrive
   const MASTERED = 30;
   const plus = (day, n) => new Date(Date.parse(day + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
   const between = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
@@ -22,7 +22,7 @@
     return (subjects || []).filter((s) => s.date > today && (s.topics || []).some((t) => t.name === revision.name))
       .map((s) => s.date).sort()[0] || null;
   }
-  /* A plan from before v224 knows only its step: the same reviews, played again. */
+  /* A plan from before v225 knows only its step: the same reviews, played again. */
   function memoryOf(revision) {
     if (revision.memory) return revision.memory;
     const step = Math.min(revision.step || 0, 3);

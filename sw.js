@@ -1,7 +1,7 @@
-/* Nepsis v224: the exam planner brings a topic back by how much of it was remembered, and gives a calendar file */
+/* Nepsis v225: the exam planner brings a topic back by how much of it was remembered, and gives a calendar file */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v224';
+const CACHE_VERSION = 'nepsis-v225';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

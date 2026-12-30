@@ -61,7 +61,7 @@ test("last looks of many topics do not all fall on the last evening", () => {
   const days = names.map((name) => review.apply(topic({ name, step: 1, memory: { s: 200, d: 2, state: 2, reps: 4, lapses: 0, last: "2026-12-20" } }), "good", all, "2027-01-02").next);
   assert.ok(new Set(days).size >= 3, days.join());
 });
-test("a plan made before v224 keeps its place", () => {
+test("a plan made before v225 keeps its place", () => {
   const old = topic({ step: 2, next: "2027-01-12" }), fresh = topic();
   const a = review.answer(old, "good", [], "2027-01-12").days, b = review.answer(fresh, "good", [], "2027-01-12").days;
   assert.ok(a > b, `${a} after two reviews, ${b} after none`);
