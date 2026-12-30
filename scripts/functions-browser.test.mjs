@@ -1039,10 +1039,12 @@ flows["practice: the mini timer is the same clock, pauses, continues and fits"] 
       const frame = document.querySelector("#mini");
       frame.style.width = w + "px"; frame.style.height = h + "px";
       await new Promise((r) => setTimeout(r, 120));
+      /* A pressed button travels back up. On a busy computer that stops halfway, and 44px then reads 43.999996. */
+      frame.contentDocument.getAnimations().forEach((one) => { if (one.effect.getComputedTiming().endTime !== Infinity) one.finish(); });
       const parts = [".clock", ".mini__stage", ".mini__action"].map((s) => [s, frame.contentDocument.querySelector(s).getBoundingClientRect()]);
-      return parts.filter(([, r]) => r.left < 0 || r.top < 0 || r.right > w || r.bottom > h).map(([s]) => s).concat(parts[2][1].height < 44 ? ["button is small"] : []);
+      return parts.filter(([, r]) => r.left < 0 || r.top < 0 || r.right > w || r.bottom > h).map(([s]) => s).concat(parts[2][1].height < 44 ? [`button is ${parts[2][1].height}px high`] : []);
     }, [w, h]);
-    assert.deepEqual(out, [], `${w}x${h}: everything is inside the window`);
+    assert.deepEqual(out, [], `${w}x${h}: everything is inside the window, but: ${out.join(", ")}.`);
   }
 };
 flows["practice: the digits change without being cut at an edge, and the running clock has no mark"] = async (page) => {
