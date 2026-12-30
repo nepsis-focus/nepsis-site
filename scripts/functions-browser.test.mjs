@@ -989,6 +989,23 @@ flows["home: who has finished a session is not asked again"] = async (page) => {
   await page.waitForTimeout(600);
   assert.ok(await page.locator("#firstVisit").isHidden());
 };
+flows["home and practice say what you win and what comes next"] = async (page) => {
+  await page.goto(base + "/");
+  await page.waitForFunction(() => document.querySelectorAll("#winShelf li").length === 3);
+  assert.match(await text(page, "#winTitle"), /Τι κερδίζεις/);
+  assert.equal(await page.locator("#winShelf .is-empty").count(), 0);
+  await page.goto(base + "/practice");
+  assert.match(await text(page, "#nextWin"), /πρώτο αντικείμενο/);
+  await page.evaluate((days) => localStorage.setItem("nepsis-progress:guest", JSON.stringify({ days })), { [dayKey(3)]: [25, 10] });
+  await page.reload();
+  assert.match(await text(page, "#nextWin"), /5 συνεδρίες \(2\/5\)/);
+  await page.goto(base + "/");
+  assert.match(await text(page, "#winTitle"), /1 από 9/);
+  assert.match(await text(page, "#winNote"), /5 συνεδρίες \(2\/5\)/);
+  assert.equal(await page.locator("#winShelf .is-empty").count(), 2);
+  await page.locator("#winGo").click();
+  await page.waitForURL(/my-nepsis/);
+};
 flows["the light on the walls follows the hour"] = async (page) => {
   const seenLights = new Set();
   for (const [hour, light] of [[8, "morning"], [13, "day"], [18, "evening"], [23, "night"], [3, "night"]]) {

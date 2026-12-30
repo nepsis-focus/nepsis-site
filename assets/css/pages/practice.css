@@ -3,6 +3,8 @@
 .challenge-invite{margin-top:22px}
 .live-focus-count{color:var(--accent);font-weight:600}
 .live-focus-count:not(:empty){margin-top:10px}
+.next-win{margin-top:12px;font-weight:600}
+@media(max-width:600px){.hero .next-win{grid-row:5}.hero:not(:has(.challenge-invite:not([hidden]))) .live-focus-count{grid-row:6}}
 /* Once a session is on the table, the choices step aside. */
 #stages:has(.stage.is-selected){display:block;padding-bottom:calc(var(--plank) + 36px);min-height:min(760px,92svh)}
 #stages:has(.stage.is-selected)>:is(.intro,.hero__act,.growth-quick){display:none}

@@ -9,6 +9,8 @@ import vm from "node:vm";
 
 const source = await readFile(new URL("../assets/js/pages/home.js", import.meta.url), "utf8");
 
+const journey = await readFile(new URL("../assets/js/journey.js", import.meta.url), "utf8");
+
 const record = (nextStep) => JSON.stringify({ nextStep });
 
 // Any unknown DOM call returns a chainable no-op; elements that the script reads back keep their text.
@@ -52,6 +54,7 @@ function boot(storageEntries) {
     },
     querySelector: () => null,
     querySelectorAll: () => [],
+    createElement: () => recorder(),
     addEventListener() {}
   };
   let authCallback = null;
@@ -77,10 +80,13 @@ function boot(storageEntries) {
     URLSearchParams,
     Date, Math, JSON, Number, String, Array, Object, Promise
   };
-  vm.runInNewContext(source, context);
+  vm.createContext(context);
+  vm.runInContext(journey, context);
+  vm.runInContext(source, context);
   assert.ok(authCallback, "the homepage subscribes to Supabase auth changes");
   return {
     emit: (event, session) => authCallback(event, session),
+    shelf: () => elements.get("winTitle").textContent,
     step: () => (cue.hidden ? null : cueText.textContent.replace("Your next step: ", ""))
   };
 }
@@ -127,4 +133,15 @@ test("a stored record that is not valid JSON shows nothing instead of breaking t
 
 test("home never looks through other people's records", () => {
   assert.doesNotMatch(source, /localStorage\.(length|key)/);
+});
+
+test("the shelf on home belongs to whoever is signed in", () => {
+  const days = (n) => JSON.stringify({ days: { "2026-12-01": Array(n).fill(10) } });
+  const app = boot({ "nepsis-progress:user:a": days(1), "nepsis-progress:guest:user:b": days(6) });
+  app.emit("INITIAL_SESSION", { user: { id: "a" } });
+  assert.equal(app.shelf(), "Your shelf: 1 of 9");
+  app.emit("SIGNED_IN", { user: { id: "b" } });
+  assert.equal(app.shelf(), "Your shelf: 3 of 9");
+  app.emit("SIGNED_OUT", null);
+  assert.equal(app.shelf(), "Your shelf: 0 of 9");
 });

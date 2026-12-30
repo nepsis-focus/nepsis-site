@@ -75,6 +75,29 @@ window.nepsisSupabaseClient = homepageSupabase;
   /* ---- coming back: the next step kept at the end of a session, or the 10 minutes kept for today ----
      Only the record of whoever is signed in on this device is read, never another account's. */
   let activeUserId = null;
+  /* What you win: a first visit sees three goals. Then it is the person's own shelf and what comes next. */
+  function renderWin() {
+    const { mine, next, at } = window.NepsisJourney.shelf(activeUserId ? "user:" + activeUserId : "guest");
+    if (!mine.length && !$("win").dataset.own) return;
+    $("win").dataset.own = "1";
+    const put = (id, text) => { const one = $(id); delete one.dataset.el; delete one.dataset.en; one.textContent = text; };
+    put("winTitle", say(`Το ράφι σου: ${mine.length} από 9`, translate("Your shelf: {n} of 9").replace("{n}", mine.length)));
+    put("winNote", next ? say(`Επόμενο: ${next.el}`, translate("Next:") + " " + translate(next.en)) + (next.need > 1 ? ` (${at}/${next.need})` : "")
+      : say("Κάθε στόχος που πιάνεις αφήνει κάτι εδώ.", translate("Every goal you reach leaves something here.")));
+    put("winGo", say("Δες το ράφι", translate("See the shelf")));
+    $("winGo").href = "my-nepsis#shelf";
+    const shown = next ? [...mine.slice(-2), next] : mine.slice(-3);
+    for (const thing of window.NepsisJourney.THINGS) if (shown.length < 3 && !shown.includes(thing) && !mine.includes(thing)) shown.push(thing);
+    $("winShelf").replaceChildren(...shown.map((thing) => {
+      const item = document.createElement("li"), box = document.createElement("div"), picture = document.createElement("span"), image = document.createElement("img"), name = document.createElement("span");
+      box.className = "spot" + (mine.includes(thing) ? "" : " is-empty");
+      picture.className = "thing";
+      image.src = `assets/things/${thing.id}.webp`; image.width = image.height = 440; image.alt = "";
+      name.className = "spot__name"; name.textContent = say(thing.el, translate(thing.en));
+      picture.append(image); box.append(picture, name); item.append(box);
+      return item;
+    }));
+  }
   const cue = $("homeCue"), cueText = cue.querySelector("span"), cueLink = cue.querySelector("a");
   function readJson(key) {
     try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (error) { return null; }
@@ -87,6 +110,7 @@ window.nepsisSupabaseClient = homepageSupabase;
     } catch (error) { return false; }
   }
   function renderCue() {
+    renderWin();
     const now = new Date();
     const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
     const last = readJson(activeUserId ? `nepsis-continue:user:${activeUserId}` : "nepsis-continue:guest");

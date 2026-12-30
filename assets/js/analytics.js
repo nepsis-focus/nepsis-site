@@ -252,14 +252,16 @@
     document.querySelectorAll("[data-nepsis-analytics-settings]").forEach(el=>{ el.textContent=text.manage; });
   }
   new MutationObserver(renderLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  // Practice with a time already chosen: the question waits in the page, right under Start, so it never lies over it.
+  // Practice with a time already chosen, and home on a phone: the question waits in the page, right under Start, so it never lies over it.
   const stageGrid=document.getElementById("stageGrid");
+  const homeStart=document.querySelector("#heroStart")?.closest(".hero__act")?.lastElementChild,phone=window.matchMedia("(max-width: 600px)");
   function placePanel() {
-    const anchor=stageGrid&&stageGrid.querySelector(".is-selected:not(.is-complete) [data-reset]");
+    const anchor=(stageGrid&&stageGrid.querySelector(".is-selected:not(.is-complete) [data-reset]"))||(phone.matches?homeStart:null);
     if(anchor?anchor.nextElementSibling===panel:panel.parentNode===document.body) return;
     panel.classList.toggle("is-inline",!!anchor);
     if(anchor) anchor.after(panel); else document.body.insertBefore(panel,settings);
   }
+  if(homeStart) { placePanel();phone.addEventListener("change",placePanel); }
   if(stageGrid) {
     placePanel();
     new MutationObserver(placePanel).observe(stageGrid,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});

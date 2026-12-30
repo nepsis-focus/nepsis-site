@@ -217,6 +217,10 @@ main>.hero+section{margin-top:0}
 .shelf::after{inset:calc(var(--t)*.72 - 9px) calc(min(var(--page)/2,50vw - var(--gutter)) - 50vw) auto auto;width:100vw}
 .shelf :is(a,.spot){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:calc(var(--plank) + 4px);font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
 .shelf .thing{justify-self:center;width:var(--t);margin-top:calc(var(--t)*-.28);transition:transform .3s var(--ease)}
+.spot__name{padding-inline:4px;font-size:clamp(.94rem,3.7vw,1.06rem)}
+.spot__name small{display:block;margin-top:2px;font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--sand)}
+.spot.is-empty .thing{cursor:default}
+.spot.is-empty img{filter:brightness(0);opacity:.36}
 @media(max-width:360px){.shelf a{font-size:.9rem}}
 .shelf a:hover .thing{transform:translateY(-10px)}
 .shelf a:active .thing{transform:translateY(0) scale(.96)}

@@ -967,6 +967,7 @@
       overlay.innerHTML =
         '<div class="timer-finish-card">' + (mode === "done" && state.newThing ? finishShelf(state) : "") + '<h2>' + title + '</h2><p>' + copy + '</p>' +
         (mode === "done" && state.newThing ? '<p class="timer-finish-new"><b>' + (isEl ? "Καινούργιο στο ράφι σου" : "New on your shelf") + '</b> <span>' + (isEl ? state.newThing.el : state.newThing.en) + '</span> <a href="my-nepsis#shelf">' + (isEl ? "Δες το ράφι" : "See the shelf") + '</a></p>' : "") +
+        (mode === "done" && !state.newThing && nextWinText() ? '<p class="timer-finish-new"><b>' + nextWinText() + '</b></p>' : "") +
         (mode === "break" ? '<div data-break-time></div>' : "") +
         '<div class="timer-finish-actions">' +
         (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' +
@@ -1862,6 +1863,7 @@
     return (isEl ? "Η συχνότερη αποσπαστική σου σκέψη αυτή την εβδομάδα: " + top[1] : "Your most frequent distraction this week: " + top[2]) + ".";
   }
   function renderProgress() {
+    renderNextWin();
     const el = $("progress");
     if (!el) return;
     const p = loadProgress(), today = p.days[fmtKey(new Date())] || [];
@@ -2867,6 +2869,22 @@
       goToStage(min, true);
     });
   });
+
+  /* What the next session brings closer: the first object, or how far the next goal is. */
+  function nextWinText() {
+    const shelf = window.NepsisJourney.shelf(sbUser && sbUser.id ? "user:" + sbUser.id : "guest"), isEl = currentLang === "el", t = window.NepsisI18n.t;
+    if (!shelf.mine.length) return isEl ? "Τελείωσε μία συνεδρία και κερδίζεις το πρώτο αντικείμενο για το ράφι σου." : t("Finish one session and win the first object for your shelf.");
+    if (!shelf.next) return "";
+    return (isEl ? "Επόμενο στο ράφι σου: " + shelf.next.el : t("Next on your shelf:") + " " + t(shelf.next.en)) + " (" + shelf.at + "/" + shelf.next.need + ")";
+  }
+  function renderNextWin() {
+    const line = document.getElementById("nextWin");
+    if (!line) return;
+    line.textContent = nextWinText();
+    line.hidden = !line.textContent;
+  }
+  window.NepsisI18n.ready.then(renderNextWin);
+  new MutationObserver(renderNextWin).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   // ---------- start ----------
   renderCalc(); renderStageLabels();

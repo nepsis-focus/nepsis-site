@@ -56,6 +56,9 @@ least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accen
   Dark walls are lit by shading what is far from the light; paper walls use `--light-paper`. Text contrast is the
   limit: check it on real pixels in all four lights before changing a stop.
 - **My shelf.** `assets/js/journey.js` holds nine goals and their objects. What was earned stays (`nepsis-shelf:*`).
+  Since v229 home says what this is on the first screen, then how it works and what you win: three goals for a first
+  visit, the person's own shelf after that. Practice and the end of a session name the next goal
+  (`NepsisJourney.shelf`). On a phone the consent question stands under Start on home, never over it.
 - **While the time runs** `html.is-focusing` leaves only the timer. `#focusRest` or pause brings the page back.
 - **Mini timer** (`assets/css/mini-timer.css`): the same clay clock on a small shelf, in a window that stays on top.
   It loads `nepsis.css`, so never give it colours of its own.
