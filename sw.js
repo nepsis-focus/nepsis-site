@@ -1,7 +1,7 @@
-/* Nepsis v229: home says what this is and what you win, the shelf shows what comes next, the consent question no longer covers Start on a phone */
+/* Nepsis v230: the sign-in button says one short thing while Google opens, privacy says Firebase is no longer used */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v229';
+const CACHE_VERSION = 'nepsis-v230';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

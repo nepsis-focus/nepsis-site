@@ -7,8 +7,8 @@
   var OAUTH_PENDING_KEY = "nepsis-oauth-return";
   var IDLE_LABEL = { el: "Συνέχεια με Google", en: "Continue with Google" };
   var LOADING_LABEL = {
-    el: "Το Nepsis ετοιμάζει την ασφαλή συνεδρία…",
-    en: "Nepsis is preparing your secure session…"
+    el: "Ανοίγει η Google…",
+    en: "Opening Google…"
   };
   var FAIL_LABEL = {
     el: "Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
@@ -22,8 +22,9 @@
   var initialCallback = readAuthCallback(global.location && global.location.href);
 
   function langKey(lang) { return lang === "el" ? "el" : "en"; }
-  function idleLabel(lang) { return IDLE_LABEL[langKey(lang)]; }
-  function loadingLabel(lang) { return LOADING_LABEL[langKey(lang)]; }
+  function say(label, lang) { return langKey(lang) === "en" && global.NepsisI18n ? global.NepsisI18n.t(label.en) : label[langKey(lang)]; }
+  function idleLabel(lang) { return say(IDLE_LABEL, lang); }
+  function loadingLabel(lang) { return say(LOADING_LABEL, lang); }
 
   function sanitizeDetail(value) {
     return String(value || "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
