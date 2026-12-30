@@ -433,14 +433,6 @@
 
     bindOpenerRecheck(client);
 
-    if (document.getElementById("weekBars") && !document.querySelector('script[data-nepsis-chart-addon]')) {
-      var chartAddon = document.createElement("script");
-      chartAddon.src = "assets/js/pages/my-nepsis-chart.js";
-      chartAddon.defer = true;
-      chartAddon.dataset.nepsisChartAddon = "true";
-      document.head.appendChild(chartAddon);
-    }
-
     // Re-label the status badge if the user switches the site language.
     if (global.MutationObserver && !document.documentElement.dataset.nepsisAuthLangObserver) {
       document.documentElement.dataset.nepsisAuthLangObserver = "true";
