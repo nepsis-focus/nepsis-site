@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "223";
+export const VERSION = "224";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -80,7 +80,7 @@ export const PAGES = {
   "card.html": { group: "me", key: "card", css: ["card"], js: ["qrcode", "pages/card"] },
   "library.html": { group: "learn", key: "library", css: ["library"], js: ["pages/library-1", "microinteractions", "book-popup"] },
   "panellinies.html": { group: "learn", key: "panellinies", css: ["exams", "panellinies"], js: ["motion", "exam-days", "pages/panellinies"] },
-  "exams.html": { group: "learn", key: "exams", css: ["exams"], js: ["dialogs", "pages/exams-1", "pages/exam-plan"] },
+  "exams.html": { group: "learn", key: "exams", css: ["exams"], js: ["dialogs", "smart-review", "pages/exams-1", "pages/exam-plan"] },
   "break.html": { group: "focus", key: "break", css: ["games", "break"], js: ["games", "break-time", "pages/break"] },
   "reset.html": { group: "focus", key: "reset", css: ["reset"], js: ["pages/reset-1", "pages/custom-reset"] },
   "focus-zone.html": { group: "focus", key: "zone", css: ["focus-zone"], js: ["qrcode", "pages/focus-zone-core", "pages/focus-zone"] },

@@ -68,6 +68,11 @@
 .revision-layout{display:grid;gap:32px 64px;margin-top:20px}
 .revision-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 0;border-top:1px solid var(--line)}
 .revision-copy{flex:1 1 180px}
+.revision-tools{display:flex;flex-wrap:wrap;gap:8px}
+.revision-copy small{display:block;margin-top:2px}
+.revision-row>.revision-rate:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;flex:1 1 100%}
+.revision-rate .mini-btn{flex-direction:column;justify-content:center;gap:0;min-height:60px;padding:6px 8px;border-radius:var(--r-l);line-height:1.25;text-align:center}
+#reviewNote{margin-top:20px}
 .revision-badge{color:var(--accent);font-weight:600}
 .revision-guide p,.exams-final p{margin-top:8px;color:var(--muted)}
 .exams-final{text-align:center}
