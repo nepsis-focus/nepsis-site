@@ -39,6 +39,22 @@
   ];
   const earned = (stats) => THINGS.filter((thing) => stats[thing.of] >= thing.need).map((thing) => thing.id);
 
+  /* What stands on someone's shelf and which goal is the nearest one in the row. who: "guest" or "user:<id>". */
+  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+  function shelf(who) {
+    /* Signed in, the timer and My space each keep their own copy of the days. The fuller one of each day counts. */
+    const days = {};
+    for (const key of who === "guest" ? ["guest"] : [who, "guest:" + who]) {
+      for (const [day, list] of Object.entries(read("nepsis-progress:" + key).days || {})) {
+        if ((list || []).length > (days[day] || []).length) days[day] = list;
+      }
+    }
+    const stats = count(days), had = read("nepsis-shelf:" + who), now = earned(stats);
+    const mine = THINGS.filter((thing) => had[thing.id] || now.includes(thing.id));
+    const next = THINGS.find((thing) => !mine.includes(thing) && !["goal", "comeback"].includes(thing.of));
+    return { mine, next, at: next ? stats[next.of] : 0 };
+  }
+
   /* Monday to Sunday. offset -1 is last week. */
   function week(days, offset) {
     const monday = new Date();
@@ -53,5 +69,5 @@
     return { all, minutes: all.reduce((s, d) => s + d.minutes, 0), sessions: all.reduce((s, d) => s + d.sessions, 0), active: all.filter((d) => d.sessions).length };
   }
 
-  window.NepsisJourney = { THINGS, count, earned, week, keyOf };
+  window.NepsisJourney = { THINGS, count, earned, shelf, week, keyOf };
 })();

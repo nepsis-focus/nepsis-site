@@ -140,9 +140,10 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   }
 }));
 for (const [path, { phone = [], computer = [] }] of Object.entries(order)) {
-  const differ = phone.findIndex((t, i) => t !== computer[i]);
-  // Focus Zone pairs a phone with a computer, so that one step is necessarily different.
-  if (path !== "focus-zone.html") check(`same-page-on-phone-and-computer ${path}`, phone.length === computer.length && differ < 0, `phone "${phone[differ < 0 ? computer.length : differ]}" / computer "${computer[differ < 0 ? phone.length : differ]}"`);
+  // One button is meant to differ: a phone is put face down, a computer goes to full screen.
+  const same = (t) => t.replace(/^BUTTON:Σε πλήρη οθόνη .*/, "phone-down").replace(/^BUTTON:Με το κινητό ανάποδα .*/, "phone-down");
+  const differ = phone.findIndex((t, i) => same(t) !== same(computer[i] ?? ""));
+  check(`same-page-on-phone-and-computer ${path}`, phone.length === computer.length && differ < 0, `phone "${phone[differ < 0 ? computer.length : differ]}" / computer "${computer[differ < 0 ? phone.length : differ]}"`);
 }
 
 /* ---- windows: opaque, on top, one at a time, every action reachable ---- */

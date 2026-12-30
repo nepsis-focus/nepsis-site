@@ -38,6 +38,20 @@ await Promise.all(screens.map(async (screen) => {
   await page.keyboard.press("Enter"); assert.equal(await choice(page), null);
   assert.ok(!posthog(page), "nothing goes to PostHog before a yes");
 
+  // Home: the question never lies over Start, and what the site is can be read on the first screen.
+  for (const [width, height] of screen.isMobile ? [[360, 640], [390, 664], [390, 844]] : [[1280, 800], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(base + "/"); await page.locator(panel).waitFor();
+    const first = await page.evaluate(() => {
+      const start = document.querySelector("#heroStart"), s = start.getBoundingClientRect(), what = document.querySelector(".hero-what").getBoundingClientRect(), p = document.querySelector(".nepsis-consent-panel").getBoundingClientRect();
+      const free = [s.top + 4, s.top + s.height / 2, Math.min(s.bottom, innerHeight) - 4].every((y) => start.contains(document.elementFromPoint(s.left + s.width / 2, y)));
+      return { free, read: what.bottom < Math.min(innerHeight, p.top), inside: p.left >= 0 && p.right <= innerWidth };
+    });
+    assert.deepEqual(first, { free: true, read: true, inside: true }, `home at ${width}x${height}`);
+  }
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-${screen.isMobile ? "m" : "d"}.png`, fullPage: true });
+  await page.setViewportSize(screen.viewport);
+
   // The two answers can be read and look the same; the timer still works under the question.
   await page.goto(base + "/practice"); await page.locator(panel).waitFor();
   const answers = await page.locator(`${panel} .nepsis-consent-actions button`).evaluateAll((all) => all.map((one) => {

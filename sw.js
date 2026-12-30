@@ -1,7 +1,7 @@
-/* Nepsis v227: the end of a session lights up, phone footer in drawers, a shorter Nepsis+, practice drawers side by side */
+/* Nepsis v229: home says what this is and what you win, the shelf shows what comes next, the consent question no longer covers Start on a phone */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v228';
+const CACHE_VERSION = 'nepsis-v229';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -14,7 +14,7 @@ const FONTS = [
 ];
 const JS = [
   'analytics', 'book-popup', 'break-time', 'coach-config', 'coach-core', 'course-focus', 'daily-card', 'dialogs', 'exam-days', 'games',
-  'google-oauth', 'i18n', 'journey', 'microinteractions', 'motion', 'newsletter-form', 'offline-sync-queue', 'pages/break',
+  'google-oauth', 'i18n', 'journey', 'microinteractions', 'motion', 'newsletter-form', 'offline-sync-queue', 'phone-down', 'phone-link', 'pages/break',
   'pages/coach-timer-bridge', 'pages/custom-reset', 'pages/custom-stage', 'pages/dial', 'pages/diary-1',
   'pages/exam-plan', 'pages/exams-1', 'pages/focus-zone', 'pages/focus-zone-core', 'pages/home',
   'pages/library-1', 'pages/panellinies', 'pages/me-shelf', 'pages/my-nepsis-1', 'pages/practice-1', 'pages/reflection', 'pages/reset-1',

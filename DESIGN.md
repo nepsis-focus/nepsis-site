@@ -43,8 +43,8 @@ least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accen
 - `--page` 1160px, `--gutter` 20 to 40px, `--measure` 66 characters.
 - The same content on a phone and on a computer. Width changes how many things stand next to each other, and since
   v226 the order around the timer: on a phone the timer comes first with the start button under it, and on a computer
-  the running timer fills the screen with its buttons beside it. Focus Zone differs too: a computer pairs with the
-  phone, a phone uses its own motion sensor.
+  the running timer fills the screen with its buttons beside it. One button differs too: a phone is put face
+  down, a computer goes to full screen.
 - Since v227 also: the end of a session is a lit paper wall with what was earned on a full-width shelf, words under it
   on a phone and beside it on a computer. The footer is five drawers on a phone (`shell.js`) and columns on a computer.
   The three practice drawers stand side by side from 1160px.
@@ -56,7 +56,15 @@ least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accen
   Dark walls are lit by shading what is far from the light; paper walls use `--light-paper`. Text contrast is the
   limit: check it on real pixels in all four lights before changing a stop.
 - **My shelf.** `assets/js/journey.js` holds nine goals and their objects. What was earned stays (`nepsis-shelf:*`).
+  Since v229 home says what this is on the first screen, then how it works and what you win: three goals for a first
+  visit, the person's own shelf after that. Practice and the end of a session name the next goal
+  (`NepsisJourney.shelf`). On a phone the consent question stands under Start on home, never over it.
+- **What it is for.** Every page carries the name it has in the menu, and the sentence under it starts with when it
+  helps ("Για όταν…"). Every menu item has the same in a few words (`what` in `build-shell.mjs`). A new page needs both.
 - **While the time runs** `html.is-focusing` leaves only the timer. `#focusRest` or pause brings the page back.
+- **One timer** (`phone-down.js`, v229): "With the phone face down" on a phone, "In full screen" on a computer. A choice
+  beside Start and beside Pause, never a second timer. Leaving gives ten seconds to come back, then the timer pauses and
+  keeps the minutes. `focus-zone` explains it, holds the credits card and is the phone's side when paired.
 - **Mini timer** (`assets/css/mini-timer.css`): the same clay clock on a small shelf, in a window that stays on top.
   It loads `nepsis.css`, so never give it colours of its own.
 - **Picture of the week** and **three first steps** are native dialogs. Neither sends anything.

@@ -696,6 +696,7 @@
     }
   }
 
+  let guardedTimer = null; // the timer that ran last: putting it back to the start also ends the phone-down part
   // One timer at a time: what was running before stops here and is never counted behind the new one.
   function dropOtherTimers(state) {
     Object.keys(timers).forEach(function (key) {
@@ -729,6 +730,7 @@
     var msg = state.el.querySelector("[data-msg]");
     if (msg) msg.textContent = "";
     renderStageLabels();
+    if (state === guardedTimer) tellTimer(state, true);
   }
 
   // Unlock audio on the Start tap (user gesture) so the finish chime can
@@ -967,6 +969,8 @@
       overlay.innerHTML =
         '<div class="timer-finish-card">' + (mode === "done" && state.newThing ? finishShelf(state) : "") + '<h2>' + title + '</h2><p>' + copy + '</p>' +
         (mode === "done" && state.newThing ? '<p class="timer-finish-new"><b>' + (isEl ? "Καινούργιο στο ράφι σου" : "New on your shelf") + '</b> <span>' + (isEl ? state.newThing.el : state.newThing.en) + '</span> <a href="my-nepsis#shelf">' + (isEl ? "Δες το ράφι" : "See the shelf") + '</a></p>' : "") +
+        (mode === "done" && !state.newThing && nextWinText() ? '<p class="timer-finish-new"><b>' + nextWinText() + '</b></p>' : "") +
+        (mode === "done" && window.NepsisPhoneDown && window.NepsisPhoneDown.earned() ? '<p class="timer-finish-down">' + window.NepsisPhoneDown.earned() + '</p>' : "") +
         (mode === "break" ? '<div data-break-time></div>' : "") +
         '<div class="timer-finish-actions">' +
         (mode === "done" ? '<button type="button" class="is-main" data-finish-break>' + (isEl ? "Ξεκίνα διάλειμμα " + breakMin + "′" : "Start a " + breakMin + "-minute break") + '</button>' +
@@ -1117,8 +1121,9 @@
       updateTabTitle();
       startTicker(state);
       draw(state);
-      // Timer stays where it is: no scroll jump, no zen overlay.
-      state.el.querySelector("[data-msg]").textContent = "";
+      // Timer stays where it is: no scroll jump, no zen overlay. What to do now, unless the person already wrote it.
+      state.el.querySelector("[data-msg]").textContent = state.intention ? ""
+        : currentLang === "el" ? "Άσε το κινητό και κάνε ένα μικρό κομμάτι." : window.NepsisI18n.t("Put the phone down and do one small piece.");
       if (state.left === 0) {
         state.busy = false;
         await verifyTimerCompletion(state);
@@ -1260,8 +1265,22 @@
     syncFocusScreen();
     if (state.running && pipState === state) pipHoldFinished = false;
     syncPipLauncher();
+    tellTimer(state);
   }
+  /* The phone-down part (phone-down.js) lives on what the timer says here. */
+  function tellTimer(state, reset) {
+    if (state.running) guardedTimer = state;
+    window.dispatchEvent(new CustomEvent("nepsis:timer", { detail: { running: !!state.running, left: state.left, el: state.el, reset: !!reset } }));
+  }
+  function openTimer() { return Object.values(timers).find(function (one) { return one.running || (one.startedAt && !one.finishedAt); }); }
+  window.NepsisTimer = {
+    current: function () { const one = openTimer(); return one ? { running: !!one.running, left: one.left, el: one.el } : null; },
+    start: function () { const one = openTimer(); if (one) start(one); else document.getElementById("practiceStart").click(); },
+    pause: function () { const one = openTimer(); if (one) pause(one); }
+  };
   function updateTabTitle() {
+    const calls = window.NepsisPhoneDown && window.NepsisPhoneDown.title();
+    if (calls) { document.title = calls; return; }
     let running = null;
     Object.keys(timers).forEach(function (k) {
       if (timers[k] && timers[k].running) running = timers[k];
@@ -1862,6 +1881,7 @@
     return (isEl ? "Η συχνότερη αποσπαστική σου σκέψη αυτή την εβδομάδα: " + top[1] : "Your most frequent distraction this week: " + top[2]) + ".";
   }
   function renderProgress() {
+    renderNextWin();
     const el = $("progress");
     if (!el) return;
     const p = loadProgress(), today = p.days[fmtKey(new Date())] || [];
@@ -2867,6 +2887,22 @@
       goToStage(min, true);
     });
   });
+
+  /* What the next session brings closer: the first object, or how far the next goal is. */
+  function nextWinText() {
+    const shelf = window.NepsisJourney.shelf(sbUser && sbUser.id ? "user:" + sbUser.id : "guest"), isEl = currentLang === "el", t = window.NepsisI18n.t;
+    if (!shelf.mine.length) return isEl ? "Τελείωσε μία συνεδρία και κερδίζεις το πρώτο αντικείμενο για το ράφι σου." : t("Finish one session and win the first object for your shelf.");
+    if (!shelf.next) return "";
+    return (isEl ? "Επόμενο στο ράφι σου: " + shelf.next.el : t("Next on your shelf:") + " " + t(shelf.next.en)) + " (" + shelf.at + "/" + shelf.next.need + ")";
+  }
+  function renderNextWin() {
+    const line = document.getElementById("nextWin");
+    if (!line) return;
+    line.textContent = nextWinText();
+    line.hidden = !line.textContent;
+  }
+  window.NepsisI18n.ready.then(renderNextWin);
+  new MutationObserver(renderNextWin).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   // ---------- start ----------
   renderCalc(); renderStageLabels();

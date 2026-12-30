@@ -54,7 +54,7 @@
       ? say("Γέμισε. Και τα εννιά είναι δικά σου.", "It is full. All nine are yours.")
       : mine.length
         ? say("Κάθε στόχος που πιάνεις αφήνει κάτι εδώ.", "Every goal you reach leaves something here.")
-        : say("Είναι άδειο ακόμα. Η πρώτη σου συνεδρία βάζει το πρώτο αντικείμενο.", "It is still empty. Your first session puts the first object on it.");
+        : say("Είναι άδειο ακόμα. Πέντε λεπτά φτάνουν για το πρώτο αντικείμενο.", "It is still empty. Five minutes are enough for the first object.");
     document.querySelectorAll("#shelfRows .spot:not(.is-empty) .thing").forEach((one) => window.NepsisThing?.(one));
   }
 

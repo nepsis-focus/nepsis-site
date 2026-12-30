@@ -1,4 +1,4 @@
-/* Phone face down: say what you will do, choose how long, start. */
+/* Phone face down: what it does, the card, and the phone that is paired to a computer. The timer is on practice. */
 .fz-main{margin-top:clamp(32px,5vw,56px);display:grid;gap:40px 72px;align-items:start}
 .fz-lead{margin-top:16px;font-size:1.15rem;line-height:1.55;color:var(--muted)}
 
@@ -25,78 +25,20 @@
 .fz-stamp:is(.on,.is-on,.done,.filled){border:0;background:var(--accent);color:var(--on-accent)}
 .fz-stamp svg{width:60%}
 .fz-label{display:block;margin:26px 0 8px;font-weight:600}
-.fz-durations{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-:is(.fz-durations,.fz-modes,.fz-pc-tabs) button{padding:10px 8px}
-:is(.fz-durations,.fz-modes,.fz-pc-tabs) button:hover{background:var(--surface-2)}
-.fz-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fz-modes button{display:block;padding:14px 16px;text-align:left}
-.fz-modes :is(span,small){display:block}
-.fz-modes small{margin-top:3px;font-weight:500;font-size:.95rem;opacity:.85}
 .fz-perms{display:grid;gap:12px;margin-top:26px;font-size:.95rem;color:var(--muted)}
 .fz-perms>div{display:grid;grid-template-columns:24px 1fr;gap:12px}
 .fz-perms svg{width:20px;height:20px;margin-top:2px;color:var(--accent)}
-.fz-stage-wrap{display:grid;gap:14px;justify-items:center;text-align:center}
-.fz-stage{position:relative;width:100%;min-height:560px;overflow:hidden;box-shadow:0 5px 0 var(--slab-edge);border-radius:var(--r-l);background:var(--surface);touch-action:none}
-.fz-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fz-desk{display:none}
-.fz-zone{position:absolute;left:50%;top:42%;width:64%;max-width:300px;aspect-ratio:9/13;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:grab;border-radius:32px}
-.fz-zone-ring{position:absolute;inset:0;border:3px dashed var(--accent);border-radius:32px}
-.fz-zone-label{position:absolute;top:18px;font-weight:700;color:var(--accent)}
-.fz-zone-phone svg{width:72px;height:72px;color:var(--muted)}
-.fz-stage-top{position:absolute;inset:14px 14px auto;color:var(--text);font-size:.95rem;font-weight:600;pointer-events:none}
-.fz-stage-actions{position:absolute;inset:auto 14px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px}
-.fz-size{display:flex;align-items:center;gap:10px;font-size:.95rem}
-.fz-size input{width:120px}
-.fz-ghost{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:var(--bg);font-weight:600}
-.fz-ghost svg{width:18px;height:18px}
-.fz-pc{position:absolute;inset:0;z-index:2;display:grid;align-content:start;gap:20px;padding:20px;background:var(--surface);overflow-y:auto}
-.fz-pc[hidden],.fz-pair[hidden]{display:none}
-.fz-stage:has(.fz-pc:not([hidden]) .active[data-pc-view=camera]) .fz-pc{inset:0 0 auto;background:none}
-.fz-pc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fz-pair{display:grid;gap:20px;justify-items:center}
-.fz-qr{width:172px;height:172px;padding:10px;border-radius:16px;background:var(--cream);color:var(--night)}
-.fz-qr svg{width:100%;height:100%}
-.fz-pair-copy h2{font-size:1.2rem}
-.fz-pair-copy ol{list-style:decimal inside;margin:10px 0;color:var(--muted)}
-.fz-pair-code{font-size:2rem;font-weight:700;letter-spacing:.18em;color:var(--accent)}
-.fz-code-label,.fz-pair-status,.fz-start-note,.fz-companion-status{color:var(--muted);font-size:.95rem}
+.fz-companion-status{color:var(--muted);font-size:.95rem}
 .fz-start{width:min(420px,100%);min-height:64px;font-size:1.25rem}
-.fz-start svg{width:20px;height:20px}
 .fz-code-link{min-height:46px;padding:0 14px;border:0;background:none;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
 .fz-companion{width:min(520px,100% - 2*var(--gutter));margin:48px auto;display:grid;gap:18px}
 .fz-companion[hidden]{display:none}
 .fz-companion-form{display:grid;gap:12px}
 .fz-companion-input{text-align:center;font-size:1.8rem!important;letter-spacing:.2em;text-transform:uppercase}
-/* running */
-.fz-zen{position:fixed;inset:0;z-index:60;display:grid;align-content:center;justify-items:center;gap:22px;padding:24px;overflow-y:auto;background:var(--bg);text-align:center}
-.fz-zen[hidden],.fz-sheet-wrap[hidden]{display:none}
-.fz-zen-bg{display:none}
-.fz-zen-intention{font-size:1.3rem;font-weight:700;overflow-wrap:anywhere}
-.fz-zen .prog{stroke-width:7.4;stroke-dasharray:653.45}
-.fz-zen-credits{display:flex;align-items:center;gap:8px;color:var(--muted)}
-.fz-zen-credits svg{width:18px;height:18px}
-.fz-chances{display:flex;gap:10px}
-.fz-chance{width:14px;height:14px;border-radius:50%;background:var(--accent)}
-.fz-chance:is(.lost,.used,.off,.is-lost,.gone){background:none;border:2px solid var(--line-strong)}
-.fz-chance svg{display:none}
-.fz-zen-status{color:var(--muted)}
-.fz-zen-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.fz-zen-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border:1px solid var(--line-strong);border-radius:var(--r-full);background:none;font-weight:700}
-.fz-zen-btn svg{width:18px;height:18px}
-.fz-zen-btn span{position:relative;z-index:1}
-.fz-zen-btn i{position:absolute;inset:0 auto 0 0;width:0;background:var(--brandy)}
-.fz-sheet-wrap{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;overflow-y:auto;background:rgba(20,5,0,.8)}
-.fz-sheet{display:grid;gap:14px;justify-items:center;width:min(440px,100%);padding:32px 24px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--shadow);text-align:center}
-.fz-sheet p{color:var(--muted)}
-.fz-sheet-icon svg{width:44px;height:44px;color:var(--accent)}
-.fz-sheet-count{font-size:3.4rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-@media(max-width:420px){.fz-modes{grid-template-columns:1fr}}
-@media(min-width:900px){.fz-main{grid-template-columns:1fr 1fr}.fz-stage{min-height:600px}}
-.fz-main svg:not(.fz-qr svg,.brand__mark),.fz-zen svg:not(.fz-ring),.fz-sheet svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fz-start svg{fill:currentColor!important}
-/* The pairing panel sets the height, so the QR code and its text are never cut. */
-.fz-stage:has(.fz-pc:not([hidden]) .fz-pair:not([hidden])) .fz-pc{position:relative;inset:auto;overflow:visible}
-.fz-stage:has(.fz-pc:not([hidden]) .fz-pair:not([hidden])) :is(.fz-zone,.fz-stage-top,.fz-stage-actions){display:none}
-/* The phone lies face down: the screen goes almost dark. */
-.fz-zen.facedown{background:#140802}
-.fz-zen.facedown .fz-ring-wrap{opacity:.2}
+.fz-ritual .btn{margin-top:20px}
+.fz-pc-note{display:grid;gap:12px;justify-items:start}
+.fz-pc-note h2{font-size:1.7rem}
+.fz-pc-note p{color:var(--muted)}
+.fz-code-link{padding-inline:0}
+@media(min-width:900px){.fz-main{grid-template-columns:1.4fr 1fr}}
+.fz-main svg:not(.brand__mark){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

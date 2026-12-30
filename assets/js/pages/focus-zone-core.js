@@ -123,7 +123,7 @@
     STAMP_MIN_MS: STAMP_MIN_MS, PICKUP_PENALTY: PICKUP_PENALTY, createSession: createSession, start: start,
     tick: tick, distract: distract, returned: returned, pause: pause,
     resume: resume, endEarly: endEarly, remainingMs: remainingMs,
-    progress: progress, isPickup: isPickup, isFaceDown: isFaceDown };
+    progress: progress, complete: complete, isPickup: isPickup, isFaceDown: isFaceDown };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.NepsisFocusZoneCore = api;
 })(typeof window !== "undefined" ? window : globalThis);

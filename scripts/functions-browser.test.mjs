@@ -267,29 +267,73 @@ flows["practice: calendar changes month"] = async (page) => {
   await page.locator('#calendar button[aria-label*="ροηγούμεν"]').click();
   assert.notEqual(await text(page, "#calendar"), before);
 };
-flows["focus zone: start, pause, continue, end"] = async (page) => {
+/* The same timer with the phone face down, or in full screen on a computer. */
+const isComputer = (page) => page.viewportSize().width >= 920;
+const lie = async (page, flat, ms) => {
+  for (let t = 0; t < ms; t += 100) {
+    await page.evaluate((f) => {
+      const e = new Event("devicemotion");
+      e.accelerationIncludingGravity = { x: f ? 0 : 9.8, y: 0, z: f ? -9.8 : 0 }; e.acceleration = { x: 0, y: 0, z: 0 };
+      dispatchEvent(e);
+    }, flat);
+    await page.waitForTimeout(100);
+  }
+};
+const startDown = async (page) => {
+  await page.goto(base + "/practice");
+  await page.evaluate(() => { DeviceMotionEvent.requestPermission = async () => "granted"; });
+  await page.locator("#downStart").click();
+  await seen(page, ".down-sheet[open]");
+  await page.locator("[data-down-go]").click();
+  await seen(page, "html.is-guarded #stage-25.is-running");
+  await page.waitForTimeout(2700);
+};
+const breakAway = (page) => isComputer(page) ? page.evaluate(() => document.exitFullscreen()) : lie(page, false, 1300);
+flows["phone down: leaving calls you back, and the timer goes on"] = async (page) => {
+  await startDown(page);
+  if (isComputer(page)) assert.ok(await page.evaluate(() => !!document.fullscreenElement), "a computer opens in full screen");
+  else await lie(page, true, 3500);
+  await breakAway(page);
+  await seen(page, ".down-warn[open]");
+  assert.match(await text(page, ".down-warn"), isComputer(page) ? /Γύρνα στο χρονόμετρο/ : /Άσε το κινητό κάτω/);
+  if (isComputer(page)) await page.locator(".down-warn .btn").click();
+  else await lie(page, true, 1300); // putting it back is enough
+  await page.locator(".down-warn").waitFor({ state: "hidden" });
+  if (isComputer(page)) await page.waitForFunction(() => !!document.fullscreenElement);
+  assert.ok(await page.evaluate(() => NepsisTimer.current().running));
+  assert.match(await text(page, ".down-chances"), /Ευκαιρίες: 2/);
+  await page.locator("#stage-25 [data-start]").click(); // the person's own pause is not leaving
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator(".down-warn[open]").count(), 0);
+};
+flows["phone down: not coming back pauses the timer and keeps the minutes"] = async (page) => {
+  await startDown(page);
+  if (!isComputer(page)) await lie(page, true, 3500);
+  await breakAway(page);
+  await seen(page, ".down-warn[open]");
+  await page.locator(".down-warn", { hasText: "έκανε παύση" }).waitFor({ timeout: 14000 });
+  assert.equal(await page.evaluate(() => NepsisTimer.current().running), false);
+  assert.match(await clock(page, "#stage-25 [data-time]"), /^24:/);
+  await page.locator(".down-warn .btn").click();
+  await seen(page, "html.is-guarded #stage-25.is-running");
+};
+flows["phone down: it can be chosen while the timer runs"] = async (page) => {
+  await page.goto(base + "/practice?growthStart=10");
+  await seen(page, "#stage-10.is-running");
+  await page.locator(".down-live").click();
+  await page.locator("[data-down-go]").click();
+  await seen(page, "html.is-guarded #stage-10.is-running");
+};
+flows["phone down: a finished session puts its credits on the card"] = async (page) => {
+  page.server.seconds = 3;
   await page.goto(base + "/focus-zone");
-  await page.locator('[data-min="10"]').click();
-  await page.locator('[data-mode="visible"]').click();
-  await page.locator("#fzIntention").fill("Σημειώσεις");
-  await page.locator("#fzStart").click();
-  await page.waitForTimeout(600);
-  for (const id of ["#fzSheetAlt", "#fzSheetBtn"]) if (!(await page.locator("#fzZen").isVisible()) && await page.locator(id).isVisible()) await page.locator(id).click();
-  await seen(page, "#fzZen");
-  await page.waitForFunction(() => /9:5\d/.test(document.querySelector("#fzZen").innerText));
-  await page.locator("#fzPauseBtn").click();
-  await page.waitForTimeout(300);
-  const still = await text(page, "#fzClock");
-  await page.waitForTimeout(1300);
-  assert.equal(await text(page, "#fzClock"), still);
-  await page.locator("#fzPauseBtn").click();
-  await page.waitForFunction((t) => document.querySelector("#fzClock").innerText !== t, still);
-  const end = await page.locator("#fzEndBtn").boundingBox();
-  await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2);
-  await page.mouse.down(); await page.waitForTimeout(3300); await page.mouse.up();
-  await page.waitForTimeout(500);
-  if (await page.locator("#fzSheetBtn").isVisible()) await page.locator("#fzSheetBtn").click();
-  await page.locator("#fzZen").waitFor({ state: "hidden" });
+  await page.locator('a[href="practice?down=1"]').click();
+  await seen(page, ".down-sheet[open]");
+  await page.locator("[data-down-go]").click();
+  await seen(page, ".timer-finish-down");
+  assert.match(await text(page, ".timer-finish-down"), /credits/);
+  assert.equal(JSON.parse(await stored(page, "nepsis-focus-card-v1")).sessions, 1);
+  assert.equal(await page.evaluate(() => !!document.fullscreenElement), false);
 };
 flows["reset: breathing runs, pauses and starts over"] = async (page) => {
   await page.goto(base + "/reset");
@@ -512,7 +556,7 @@ flows["my nepsis: mission, goal, routine, profile stay after reload"] = async (p
   await page.goto(base + "/my-nepsis");
   // A first visit shows one thing for today; the drawers are closed until they hold something.
   for (const id of ["mission", "progress", "goals", "profile"]) assert.equal(await page.locator(`#${id}`).evaluate((d) => d.open), false, id);
-  for (const id of ["mission", "goals", "profile"]) await page.locator(`#${id} > summary`).click();
+  for (const id of ["goals", "mission", "profile"]) await page.locator(`#${id} > summary`).click();
   await page.locator("#missionInput").fill("Δύο ασκήσεις");
   await page.locator("#missionForm button[type=submit]").click();
   await page.locator("#missionDone:not([disabled])").click();
@@ -719,18 +763,24 @@ flows["focus zone: a phone joins with the code and guards the timer"] = async (p
       if (message.event === "broadcast") for (const side of sides) if (side !== socket) side.send(raw);
     });
   });
-  await page.goto(base + "/focus-zone");
-  const code = (await text(page, "#fzPairCode")).replace(/\s/g, "");
+  await page.goto(base + "/practice");
+  await page.locator("#downStart").click();
+  const code = (await text(page, ".down-code")).replace(/\s/g, "");
+  await seen(page, ".down-qr svg"); // the drawing code comes when the window opens
   const phone = await page.context().newPage();
-  await phone.goto(base + "/focus-zone?role=phone");
-  await phone.locator("#fzCompanionCode").fill(code);
+  await phone.goto(base + "/focus-zone?role=phone&pair=" + code);
+  await phone.evaluate(() => { DeviceMotionEvent.requestPermission = async () => "granted"; });
   await phone.locator("#fzCompanionBtn").click();
+  await page.waitForFunction(() => /συνδέθηκε/.test(document.querySelector(".down-status").innerText));
   await page.bringToFront();
-  await page.waitForFunction(() => /συνδέθηκε|κάτω/.test(document.querySelector("#fzPairStatus").innerText));
-  await page.locator('[data-min="10"]').click();
-  await page.locator("#fzStart").click();
-  await seen(page, "#fzZen");
-  await phone.waitForFunction(() => /Ξεκίνησε στο PC/.test(document.querySelector("#fzCompanionStatus").innerText));
+  await page.locator("[data-down-go]").click();
+  await seen(page, "html.is-guarded #stage-25.is-running");
+  await phone.waitForFunction(() => /Ξεκίνησε/.test(document.querySelector("#fzCompanionStatus").innerText));
+  await lie(phone, true, 6500);
+  await lie(phone, false, 1300);
+  await seen(page, ".down-warn[open]");
+  await lie(phone, true, 1300);
+  await page.locator(".down-warn").waitFor({ state: "hidden" });
 };
 /* ---- a break brings a game, a game brings back the work ---- */
 const later = (page, ms) => page.evaluate((more) => { const now = Date.now; Date.now = () => now() + more; }, ms);
@@ -783,22 +833,6 @@ flows["practice: an own plan's break offers a game too"] = async (page) => {
   await later(page, 301000);
   await seen(page, "#customSessionOverlay a.btn-primary");
   assert.match(await text(page, "#customSessionOverlay"), /επόμενο μπλοκ/);
-};
-flows["focus zone: a finished zone leads to a break with a game and back"] = async (page) => {
-  await page.goto(base + "/focus-zone");
-  await page.locator('[data-min="10"]').click();
-  await page.locator('[data-mode="visible"]').click();
-  await page.locator("#fzStart").click();
-  await seen(page, "#fzZen");
-  await later(page, 601000);
-  await page.locator("#fzSheetBtn", { hasText: "διάλειμμα" }).click();
-  await page.waitForURL(/break.*until=/);
-  await page.locator("[data-rest-play]").click();
-  await seen(page, ".rest__game h3");
-  await page.locator("[data-rest-leave]").click();
-  await later(page, 1000000);
-  await page.locator("#breakRestGo").click();
-  await page.waitForURL(/focus-zone/);
 };
 const playThrough = (first, last) => async (page) => {
   /* the groups of words, read from the game itself */
@@ -988,6 +1022,23 @@ flows["home: who has finished a session is not asked again"] = async (page) => {
   await page.goto(base + "/");
   await page.waitForTimeout(600);
   assert.ok(await page.locator("#firstVisit").isHidden());
+};
+flows["home and practice say what you win and what comes next"] = async (page) => {
+  await page.goto(base + "/");
+  await page.waitForFunction(() => document.querySelectorAll("#winShelf li").length === 3);
+  assert.match(await text(page, "#winTitle"), /Τι κερδίζεις/);
+  assert.equal(await page.locator("#winShelf .is-empty").count(), 0);
+  await page.goto(base + "/practice");
+  assert.match(await text(page, "#nextWin"), /πρώτο αντικείμενο/);
+  await page.evaluate((days) => localStorage.setItem("nepsis-progress:guest", JSON.stringify({ days })), { [dayKey(3)]: [25, 10] });
+  await page.reload();
+  assert.match(await text(page, "#nextWin"), /5 συνεδρίες \(2\/5\)/);
+  await page.goto(base + "/");
+  assert.match(await text(page, "#winTitle"), /1 από 9/);
+  assert.match(await text(page, "#winNote"), /5 συνεδρίες \(2\/5\)/);
+  assert.equal(await page.locator("#winShelf .is-empty").count(), 2);
+  await page.locator("#winGo").click();
+  await page.waitForURL(/my-nepsis/);
 };
 flows["the light on the walls follows the hour"] = async (page) => {
   const seenLights = new Set();

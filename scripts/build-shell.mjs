@@ -11,40 +11,40 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "228";
+export const VERSION = "229";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
   { id: "focus", el: "Εστίαση", en: "Focus", items: [
-    { key: "stages", href: "practice", el: "Χρονόμετρο", en: "Timer" },
-    { key: "zone", href: "focus-zone", el: "Κινητό ανάποδα", en: "Phone face down" },
-    { key: "reset", href: "reset", el: "Αναπνοή 2 λεπτών", en: "Two-minute breathing" },
-    { key: "break", href: "break", el: "Παιχνίδια διαλείμματος", en: "Break games" },
-    { key: "desktop", href: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer" }
+    { key: "stages", href: "practice", el: "Χρονόμετρο", en: "Timer", what: ["Για να ξεκινήσεις τώρα", "To start right now"] },
+    { key: "zone", href: "focus-zone", el: "Κινητό ανάποδα", en: "Phone face down", what: ["Για όταν πιάνεις συνέχεια το κινητό", "For when you keep reaching for it"] },
+    { key: "reset", href: "reset", el: "Αναπνοή 2 λεπτών", en: "Two-minute breathing", what: ["Για όταν έχεις ένταση", "For when you feel tense"] },
+    { key: "break", href: "break", el: "Παιχνίδια διαλείμματος", en: "Break games", what: ["Για το διάλειμμα, αντί για scroll", "For your break, instead of scrolling"] },
+    { key: "desktop", href: "desktop", el: "Χρονόμετρο για Windows", en: "Windows timer", what: ["Για όταν δουλεύεις στον υπολογιστή", "For when you work on a computer"] }
   ] },
   { id: "learn", el: "Μάθηση", en: "Learn", items: [
-    { key: "library", href: "library", el: "Βιβλιοθήκη", en: "Library" },
-    { key: "tips", href: "tips/", el: "Σημειώσεις", en: "Notes" },
-    { key: "quiz", href: "practice#quiz", el: "Κουίζ", en: "Quiz" },
-    { key: "panellinies", href: "panellinies", el: "Πανελλήνιες 2027", en: "Greek national exams 2027" },
-    { key: "exams", href: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner" }
+    { key: "library", href: "library", el: "Βιβλιοθήκη", en: "Library", what: ["Πώς δουλεύει η συγκέντρωση, με πηγές", "How focus works, with sources"] },
+    { key: "tips", href: "tips/", el: "Σημειώσεις", en: "Notes", what: ["Για όταν κολλάς στο διάβασμα", "For when you get stuck studying"] },
+    { key: "quiz", href: "practice#quiz", el: "Κουίζ", en: "Quiz", what: ["Δες τι ξέρεις για την προσοχή", "See what you know about attention"] },
+    { key: "panellinies", href: "panellinies", el: "Πανελλήνιες 2027", en: "Greek national exams 2027", what: ["Οι ημερομηνίες μπαίνουν στο πλάνο σου", "The dates go into your plan"] },
+    { key: "exams", href: "exams", el: "Πλάνο εξετάσεων", en: "Exam planner", what: ["Για να ξέρεις τι διαβάζεις σήμερα", "To know what to study today"] }
   ] },
   { id: "me", el: "Ο χώρος μου", en: "My space", items: [
-    { key: "today", href: "my-nepsis", el: "Σήμερα και πρόοδος", en: "Today and progress" },
-    { key: "diary", href: "diary", el: "Ημερολόγιο", en: "Diary" },
-    { key: "card", href: "card", el: "Κάρτα προόδου", en: "Progress card" }
+    { key: "today", href: "my-nepsis", el: "Σήμερα και πρόοδος", en: "Today and progress", what: ["Το ράφι, το σερί και οι στόχοι σου", "Your shelf, days in a row and goals"] },
+    { key: "diary", href: "diary", el: "Ημερολόγιο", en: "Diary", what: ["Κλειδωμένο, το διαβάζεις μόνο εσύ", "Locked, only you can read it"] },
+    { key: "card", href: "card", el: "Κάρτα προόδου", en: "Progress card", what: ["Για να δείξεις τι έκανες", "To show what you did"] }
   ] },
   { id: "together", el: "Μαζί", en: "Together", items: [
-    { key: "community", href: "community", el: "Κοινότητα στο Discord", en: "Discord community" },
-    { key: "coach", href: "coach", el: "Nepsis Bot στο Telegram", en: "Nepsis Bot on Telegram" }
+    { key: "community", href: "community", el: "Κοινότητα στο Discord", en: "Discord community", what: ["Για να διαβάζεις με παρέα", "To study with company"] },
+    { key: "coach", href: "coach", el: "Nepsis Bot στο Telegram", en: "Nepsis Bot on Telegram", what: ["Για όταν δεν ξέρεις πώς να αρχίσεις", "For when you don’t know how to begin"] }
   ] },
   { id: "about", el: "Σχετικά", en: "About", items: [
-    { key: "premium", href: "premium", el: "Nepsis+", en: "Nepsis+" },
-    { key: "about", href: "about", el: "Τι είναι το Nepsis", en: "What Nepsis is" },
-    { key: "how", href: "how", el: "Πώς δουλεύει", en: "How it works" },
-    { key: "research", href: "research", el: "Η έρευνα", en: "Research" },
-    { key: "faq", href: "faq", el: "Ερωτήσεις", en: "Questions" },
-    { key: "contact", href: "contact", el: "Επικοινωνία", en: "Contact" }
+    { key: "premium", href: "premium", el: "Nepsis+", en: "Nepsis+", what: ["Βιβλία, εργαλεία και παρέα", "Books, tools and people"] },
+    { key: "about", href: "about", el: "Τι είναι το Nepsis", en: "What Nepsis is", what: ["Με λίγα λόγια", "In a few words"] },
+    { key: "how", href: "how", el: "Πώς δουλεύει", en: "How it works", what: ["Τα βήματα και τι κερδίζεις", "The steps and what you win"] },
+    { key: "research", href: "research", el: "Η έρευνα", en: "Research", what: ["Τι λένε οι μελέτες", "What the studies say"] },
+    { key: "faq", href: "faq", el: "Ερωτήσεις", en: "Questions", what: ["Γρήγορες απαντήσεις", "Quick answers"] },
+    { key: "contact", href: "contact", el: "Επικοινωνία", en: "Contact", what: ["Μια ιδέα ή κάτι που δεν δουλεύει", "An idea, or something that broke"] }
   ] }
 ];
 /* Header links on wide screens. The group decides which one is marked as current. */
@@ -72,6 +72,7 @@ export const PAGES = {
   "index.html": { css: ["home"], js: [SUPABASE, "google-oauth", "journey", "motion", "exam-days", "pages/home"], account: true, back: false },
   "practice.html": { group: "focus", key: "stages", css: ["games", "practice"], account: true, back: false, js: [SUPABASE,
     "games", "break-time", "google-oauth", "offline-sync-queue", "coach-config", "course-focus", "dialogs", "daily-card", "journey", "motion", "pages/dial", "pages/practice-1",
+    "pages/focus-zone-core", "phone-link", "phone-down",
     "voice-intention", "coach-core", "pages/custom-stage", "pages/reflection", "pages/study-support",
     "pages/coach-timer-bridge", "microinteractions", "newsletter-form", "book-popup"] },
   "my-nepsis.html": { group: "me", key: "today", css: ["me"], account: "accountBtn", back: false, js: [SUPABASE,
@@ -83,7 +84,7 @@ export const PAGES = {
   "exams.html": { group: "learn", key: "exams", css: ["exams"], js: ["dialogs", "smart-review", "pages/exams-1", "pages/exam-plan"] },
   "break.html": { group: "focus", key: "break", css: ["games", "break"], js: ["games", "break-time", "pages/break"] },
   "reset.html": { group: "focus", key: "reset", css: ["reset"], js: ["pages/reset-1", "pages/custom-reset"] },
-  "focus-zone.html": { group: "focus", key: "zone", css: ["focus-zone"], js: ["qrcode", "pages/focus-zone-core", "pages/focus-zone"] },
+  "focus-zone.html": { group: "focus", key: "zone", css: ["focus-zone"], js: ["pages/focus-zone-core", "phone-link", "pages/focus-zone"] },
   "desktop.html": { group: "focus", key: "desktop", css: ["desktop"] },
   "coach.html": { group: "together", key: "coach" },
   "community.html": { group: "together", key: "community" },
@@ -119,10 +120,10 @@ const text = (o) => `<span${two(o.el, o.en)}>${esc(o.el)}</span>`;
 const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const MARK = '<svg class="brand__mark" viewBox="10 16 236 224" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="30"><circle cx="128" cy="92" r="61"/><circle cx="86" cy="164" r="61"/><circle cx="170" cy="164" r="61"/></g></svg>';
 
-function link(item, page, prefix, cls = "") {
+function link(item, page, prefix, cls = "", what = false) {
   const ext = isExternal(item.href);
   const current = item.key && item.key === page.key ? ' aria-current="page"' : "";
-  return `<a${cls ? ` class="${cls}"` : ""} href="${ext ? item.href : prefix + item.href}"${ext ? ' target="_blank" rel="noopener"' : ""}${item.key ? ` data-key="${item.key}"` : ""}${current}>${text(item)}</a>`;
+  return `<a${cls ? ` class="${cls}"` : ""} href="${ext ? item.href : prefix + item.href}"${ext ? ' target="_blank" rel="noopener"' : ""}${item.key ? ` data-key="${item.key}"` : ""}${current}>${what && item.what ? `<span>${text(item)}<small${two(...item.what)}>${item.what[0]}</small></span>` : text(item)}</a>`;
 }
 
 function head(page, prefix) {
@@ -159,7 +160,7 @@ function header(page, prefix) {
 <nav class="menu np-side" id="siteMenu" aria-label="Μενού" data-aria-el="Μενού" data-aria-en="Menu" aria-hidden="true" inert>
 <div class="menu__top"><strong data-el="Μενού" data-en="Menu">Μενού</strong><button type="button" class="icon-btn" data-menu-close aria-label="Κλείσιμο μενού" data-aria-el="Κλείσιμο μενού" data-aria-en="Close menu">${icon('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
 <div class="menu__search" role="search"><input type="search" id="menuSearch" autocomplete="off" placeholder="Ψάξε, π.χ. παύση" data-placeholder-el="Ψάξε, π.χ. παύση" data-placeholder-en="Search, e.g. break" aria-label="Αναζήτηση στο μενού" data-aria-el="Αναζήτηση στο μενού" data-aria-en="Search the menu"><p class="menu__empty" id="menuEmpty" role="status" hidden data-el="Δεν βρέθηκε κάτι." data-en="Nothing found.">Δεν βρέθηκε κάτι.</p></div>
-${NAV.map((g) => `<details class="menu__group"${g.id === (page.group === "plus" ? "about" : page.group || "focus") ? " open" : ""}><summary><h2 data-el="${g.el}" data-en="${g.en}">${g.el}</h2></summary>${g.items.map((i) => link(i, page, prefix)).join("")}</details>`).join("\n")}
+${NAV.map((g) => `<details class="menu__group"${g.id === (page.group === "plus" ? "about" : page.group || "focus") ? " open" : ""}><summary><h2 data-el="${g.el}" data-en="${g.en}">${g.el}</h2></summary>${g.items.map((i) => link(i, page, prefix, "", true)).join("")}</details>`).join("\n")}
 <button type="button" class="menu__sounds" data-open-sounds><span data-el="Ήχοι συγκέντρωσης" data-en="Focus sounds">Ήχοι συγκέντρωσης</span></button>
 </nav>${back}`;
 }

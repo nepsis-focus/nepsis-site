@@ -1,6 +1,17 @@
 /* Home: the timer on paper, the chain of three on plaster with all the tools folded under it, Nepsis+. */
 .shelves{--wall:var(--brandy);padding-block:clamp(52px,7vw,88px)}
+.why{padding-block:clamp(44px,6vw,72px)}
+.why__list{display:grid;gap:22px 40px;margin-top:26px;padding:0;list-style:none}
+.why__list b,.why__list span{display:block}
+.why__list b{font-family:var(--display);font-size:1.625rem;font-weight:800;line-height:1.15;color:var(--accent)}
+.why__list span{margin-top:4px;font-size:1.125rem;line-height:1.45}
+@media(min-width:760px){.why__list{grid-template-columns:repeat(3,1fr)}}
 .shelf-block{margin-top:44px}
+.shelf-block li b{display:block}
+.shelf-block li small{display:block;margin-top:3px;font-size:.9375rem;font-weight:500;line-height:1.3;color:var(--sand)}
+@media(max-width:480px){.shelf-block .shelf{column-gap:4px}.shelf-block li b{font-size:.875rem;letter-spacing:-.01em}.shelf-block li small{font-size:.8125rem}}
+@media(max-width:380px){.shelf-block li b{font-size:.8125rem}}
+@media(max-width:340px){.shelf-block li small{font-size:.75rem}}
 .shelf-block h3{font-size:1.0625rem;font-weight:500;line-height:1.4;color:var(--sand)}
 .shelf-block h3 b{display:block;font-family:var(--display);font-size:2rem;font-weight:800;line-height:1.1;color:var(--cream)}
 .shelf-block .shelf{margin-top:20px}
@@ -8,7 +19,13 @@
 .chain{margin-top:36px}
 .chain b{display:block;font-family:var(--display);font-size:clamp(1.5rem,6.4vw,2.2rem);font-weight:800;line-height:1.1}
 .chain small{display:block;margin-top:4px;color:var(--sand);font-size:1rem;font-weight:500;line-height:1.3}
+/* What you win: three goals for a first visit, then the person's own shelf. */
+.win{margin-top:64px}
+.win h3{font-family:var(--display);font-size:clamp(2rem,8vw,2.8rem);font-weight:800;line-height:1.1}
+.win .shelf{margin-top:56px}
 .all-tools{margin-top:48px}
+/* On a phone the sentence that says what this is comes before the timer. */
+@media(max-width:600px){.hero:not(:has(.challenge-invite:not([hidden]))) .hero-what{grid-row:2;margin:8px 0 0;font-size:1.0625rem;line-height:1.45}.hero>.dial#timeChooser{grid-row:3;width:min(100%,340px,38svh)}.hero:not(:has(.challenge-invite:not([hidden]),.stage.is-selected))::after{grid-row:3/4}.hero:not(:has(.challenge-invite:not([hidden])))>.hero__act{grid-row:4}}
 .plus-band{--wall:var(--ember);padding-top:56px;overflow:visible}
 .plus-band.has-thing{--plank:26px;padding-bottom:calc(var(--plank) + 40px)}
 /* The national exams: how many days are left, on the cubes. Shown to whoever reads Greek or English; the others have it in the menu. */

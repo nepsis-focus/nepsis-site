@@ -81,7 +81,7 @@
   const rest = $("breakRest"), box = $("breakRestBox"), close = $("breakRestClose"), go = $("breakRestGo");
   document.documentElement.classList.add("is-resting");
   rest.hidden = false;
-  go.href = params.get("next") === "focus-zone" ? "focus-zone" : "practice";
+  go.href = "practice";
   const running = window.NepsisBreakTime.mount(box, { until, onOver() {
     box.replaceChildren();
     $("breakRestTitle").textContent = L("Διάλειμμα τέλος.", "Break over.");
