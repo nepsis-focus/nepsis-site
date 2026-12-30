@@ -242,3 +242,15 @@ main>.hero+.extras{margin-top:0}
 /* low screens: the timer takes the place of the hidden header, so pause is always in reach */
 @media(max-height:720px){.is-focusing #stages:has(.stage.is-selected){margin-top:-76px;min-height:calc(100svh - 8px);padding-bottom:44px}.is-focusing .stage .ring{width:min(100%,46svh)}.is-focusing .stage h3{display:none}.is-focusing .stage.is-selected{gap:10px}.is-focusing #stages #focusRest{margin-top:8px}}
 @media(min-width:900px){:is(.timer-finish-overlay,.custom-session-overlay):has(.rest.is-playing){place-items:center}}
+/* A computer has the room: the running timer stands large on the shelf, what you can press is beside it. */
+@media(min-width:1000px) and (min-height:640px){
+.is-focusing #stages:has(.stage.is-selected){--clock:min(76svh,46vw,720px);grid-template:minmax(0,1fr)/minmax(0,1fr);align-content:stretch;align-items:stretch;min-height:calc(100svh - 68px);padding-bottom:calc(var(--plank) - 12px)}
+.is-focusing .stages{display:grid;align-items:end}
+.is-focusing .stage.is-selected{position:relative;width:min(100%,calc(var(--clock) + 420px));max-width:none;min-height:var(--clock);padding-left:calc(var(--clock) + 72px);justify-items:start;align-content:center}
+.is-focusing .stage .ring{position:absolute;left:0;bottom:0;width:var(--clock)}
+.is-focusing .stage h3{font-size:1.9rem}
+.is-focusing .stage .start{min-width:240px;min-height:68px;font-size:1.25rem}
+.is-focusing :is(.pip-timer-btn,.together-btn){margin:0;padding-left:0}
+.is-focusing .stage :is(.together-say,.focus-intention-live,.msg){text-align:left}
+.is-focusing #stages #focusRest{position:absolute;top:24px;right:0;margin:0}}
+@media(min-width:1000px) and (min-height:640px) and (max-height:720px){.is-focusing #stages:has(.stage.is-selected){min-height:calc(100svh - 22px)}}

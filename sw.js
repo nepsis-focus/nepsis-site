@@ -1,7 +1,7 @@
-/* Nepsis v225: the exam planner brings a topic back by how much of it was remembered, and gives a calendar file */
+/* Nepsis v226: on a phone the timer comes first, on a computer the running timer fills the screen, and it travels between the two */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v225';
+const CACHE_VERSION = 'nepsis-v226';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

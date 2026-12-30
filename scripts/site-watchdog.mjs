@@ -69,6 +69,7 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["BOOK-POPUP-AFTER-FOCUS RED — book only after finished stage gate.", "./book-popup-after-focus.test.mjs", {}],
     ["CONTRAST RED — letters must be visible before anything else.", "./contrast-practice-reset.test.mjs", {}],
     ["TIMER-FINISH RED — finish/break screen gate.", "./timer-finish-break.test.mjs", {}],
+    ["TIMER-STAGE RED — the timer first on a phone, large on its shelf on a computer.", "./timer-stage.test.mjs", {}],
     ["TIMER-OFFLINE RED — the timer runs without a connection.", "./timer-offline.test.mjs", {}],
     ["STEVE-PRACTICE-FIRST RED — Practice function-first gate (v184).", "./steve-practice-first.test.mjs", {}],
     ["POLISH CHECKLIST RED — docs/design-polish-checklist.md", "./polish-checklist.test.mjs",
