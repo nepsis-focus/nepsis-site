@@ -439,6 +439,19 @@ flows["exams: subject, plan, done, topic, delete"] = async (page) => {
   await page.waitForFunction(() => /Μίτωση/.test(document.querySelector("#revisionList").innerText));
   await page.reload();
   await page.waitForFunction(() => /Βιολογία/.test(document.querySelector("#subjectList").innerText));
+  // The day after: say how a topic went, and it comes back later but before the exam. The dates go to a calendar file.
+  await page.evaluate(() => { const plan = JSON.parse(localStorage["nepsis-planner-v1"]); plan.revisions[0].next = "2026-01-01"; localStorage["nepsis-planner-v1"] = JSON.stringify(plan); });
+  await page.reload();
+  const answers = page.locator("#revisionList [data-rate]");
+  await page.waitForFunction(() => window.NepsisFSRS && document.querySelector("#dueCount").textContent === "1");
+  assert.equal(await answers.count(), 3);
+  await answers.nth(2).click();
+  await seen(page, "#reviewNote");
+  assert.equal(await answers.count(), 0, "an answered topic waits for its day");
+  const first = JSON.parse(await stored(page, "nepsis-planner-v1")).revisions[0];
+  assert.ok(first.next > "2026-01-02" && first.memory.reps === 1, JSON.stringify(first));
+  const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#toCalendar").click()]);
+  assert.equal(file.suggestedFilename(), "nepsis.ics");
 };
 flows["library: search, filter, save"] = async (page) => {
   await page.goto(base + "/library");

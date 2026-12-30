@@ -1,7 +1,7 @@
-/* Nepsis v224: opened boxes keep space under their text */
+/* Nepsis v225: the exam planner brings a topic back by how much of it was remembered, and gives a calendar file */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v224';
+const CACHE_VERSION = 'nepsis-v225';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -18,7 +18,7 @@ const JS = [
   'pages/coach-timer-bridge', 'pages/custom-reset', 'pages/custom-stage', 'pages/dial', 'pages/diary-1',
   'pages/exam-plan', 'pages/exams-1', 'pages/focus-zone', 'pages/focus-zone-core', 'pages/home',
   'pages/library-1', 'pages/panellinies', 'pages/me-shelf', 'pages/my-nepsis-1', 'pages/practice-1', 'pages/reflection', 'pages/reset-1',
-  'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'things', 'vendor/InertiaPlugin.min', 'vendor/gsap.min', 'voice-intention'
+  'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'smart-review', 'things', 'vendor/InertiaPlugin.min', 'vendor/fsrs.min', 'vendor/gsap.min', 'vendor/ics.min', 'voice-intention'
 ];
 const THINGS = [
   'abacus', 'ball-roll', 'blocks', 'books', 'bowl', 'count', 'count-faces', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'hourglass', 'lens', 'mugs',

@@ -46,6 +46,9 @@ jobs:
       - name: Check static links and asset paths
         run: node --test scripts/static-link-audit.test.mjs
 
+      - name: Check the review rhythm and the calendar file
+        run: node --test scripts/smart-review.test.mjs
+
       - name: Check trailing-slash redirects
         run: node --test scripts/trailing-slash.test.mjs
 
