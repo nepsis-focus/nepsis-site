@@ -64,8 +64,8 @@ const SOCIAL = [
 ];
 
 /* ---- pages: which section they belong to, their own stylesheet and scripts ---- */
-const SUPABASE = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
-const SUPABASE_SRI = "sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o";
+// supabase-js 2.45.4, served from our own files: no visitor reaches an outside host just by opening a page.
+const SUPABASE = "supabase.min";
 const TIP = { group: "learn", key: "tips", css: ["article"], back: ["./", "Όλες οι σημειώσεις", "All notes"] };
 const TIP_NEWS = { ...TIP, js: ["newsletter-form"] };
 export const PAGES = {
@@ -175,9 +175,7 @@ function footer(page, prefix) {
 }
 
 function scripts(page, prefix) {
-  const own = (page.js || []).map((s) => s === SUPABASE
-    ? `<script src="${s}" integrity="${SUPABASE_SRI}" crossorigin="anonymous" defer></script>`
-    : `<script src="${prefix}assets/js/${s}.js?v=${VERSION}" defer></script>`);
+  const own = (page.js || []).map((s) => `<script src="${prefix}assets/js/${s}.js?v=${VERSION}" defer></script>`);
   return [`<script src="${prefix}assets/js/site-config.js?v=${VERSION}" defer></script>`,
     `<script src="${prefix}assets/js/shell.js?v=${VERSION}" defer></script>`,
     `<script src="${prefix}assets/js/things.js?v=${VERSION}" defer></script>`,

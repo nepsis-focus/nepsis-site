@@ -18,7 +18,7 @@ const JS = [
   'pages/coach-timer-bridge', 'pages/custom-reset', 'pages/custom-stage', 'pages/dial', 'pages/diary-1',
   'pages/exam-plan', 'pages/exams-1', 'pages/focus-zone', 'pages/focus-zone-core', 'pages/home',
   'pages/library-1', 'pages/panellinies', 'pages/me-shelf', 'pages/my-nepsis-1', 'pages/practice-1', 'pages/reflection', 'pages/reset-1',
-  'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'smart-review', 'things', 'vendor/InertiaPlugin.min', 'vendor/fsrs.min', 'vendor/gsap.min', 'vendor/ics.min', 'voice-intention'
+  'pages/study-support', 'pages/today', 'qrcode', 'shell', 'site-config', 'smart-review', 'supabase.min', 'things', 'vendor/InertiaPlugin.min', 'vendor/fsrs.min', 'vendor/gsap.min', 'vendor/ics.min', 'voice-intention'
 ];
 const THINGS = [
   'abacus', 'ball-roll', 'blocks', 'books', 'bowl', 'count', 'count-faces', 'cubes', 'dial', 'dial-knob', 'dial-stud', 'felt', 'hourglass', 'lens', 'mugs',
