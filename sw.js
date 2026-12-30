@@ -1,7 +1,7 @@
-/* Nepsis v223: the notes list is translated in all seven languages */
+/* Nepsis v224: opened boxes keep space under their text */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v223';
+const CACHE_VERSION = 'nepsis-v224';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
