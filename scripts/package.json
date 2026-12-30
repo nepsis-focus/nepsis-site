@@ -1,0 +1,8 @@
+{
+  "name": "nepsis-checks",
+  "private": true,
+  "description": "Pinned tools for the checks in this folder. Not part of the site.",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}
