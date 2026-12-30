@@ -68,7 +68,8 @@ for (const file of htmlFiles) {
     assert.ok(/@\d+\.\d+\.\d+\//.test(m[1]), `${file}: external script not version-pinned: ${m[1]}`);
   }
 }
-assert.ok(externalScripts > 0, "expected external CDN scripts to check");
+// None since v228: the sign-in library is served from our own files. If one ever comes back, the rules above hold for it, and this asks for a decision.
+assert.equal(externalScripts, 0, "a page loads a script from an outside host");
 
 // Display name must never reach innerHTML (stored self-XSS sink fixed v116).
 assert.match(read("assets/js/pages/today.js"), /tag\.textContent = "#nepsis-"/, "profile tag must use textContent");
@@ -77,7 +78,6 @@ assert.match(read("assets/js/pages/today.js"), /tag\.textContent = "#nepsis-"/, 
 const security = read("SECURITY.md");
 assert.ok(security.includes("nepsis.corp@gmail.com"), "SECURITY.md contact missing");
 assert.ok(!security.includes("Tell them where to go"), "SECURITY.md still template");
-
 
 // README/SECURITY stay current: canonical domain, no removed features
 // presented as live, private reporting route.
@@ -97,5 +97,10 @@ for (const f of readdir2(new URL("../.github/workflows/", import.meta.url))) {
   assert.ok(!wf.includes("pull_request_target"), `${f}: pull_request_target is forbidden`);
   assert.ok(wf.includes("permissions:"), `${f}: permissions block missing`);
 }
+
+// The sign-in library is supabase-js 2.45.4 as published, byte for byte.
+const { createHash } = await import("node:crypto");
+const library = readFileSync(new URL("../assets/js/supabase.min.js", import.meta.url));
+assert.equal(createHash("sha384").update(library).digest("base64"), "0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o", "supabase.min.js is not supabase-js 2.45.4 as published");
 
 console.log("security-package: ok");
