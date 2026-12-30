@@ -103,6 +103,38 @@ for (const vp of [{ name: "mobile", width: 390, height: 844 },
   await ctx.close();
 }
 
+/* an opened box keeps space under its last line (30 Dec 2026: the text touched the edge) */
+for (const width of [390, 1440]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  await Promise.all(["index", "faq", "premium", "coach", "my-nepsis", "panellinies", "embed/index"].map(async (name) => {
+    const page = await ctx.newPage();
+    await page.route("**/*", (r) => r.request().url().startsWith(base) ? r.continue() : r.abort());
+    await page.goto(`${base}/${name}.html`, { waitUntil: "load" });
+    await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => { d.open = true; }));
+    await page.waitForTimeout(500);
+    const { seen, tight } = await page.evaluate(() => {
+      /* a page in the background draws no frames: end what is still moving before measuring */
+      const moving = document.getAnimations().filter((m) => m.effect.getComputedTiming().iterations !== Infinity);
+      moving.forEach((m) => m.finish());
+      const boxes = [...document.querySelectorAll("main .fold, main .faq-list details")].filter((d) => d.getClientRects().length);
+      const tight = boxes.map((d) => {
+        let low = 0;
+        const texts = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+        for (let n; (n = texts.nextNode());) {
+          if (!n.textContent.trim()) continue;
+          const range = document.createRange(); range.selectNodeContents(n);
+          low = Math.max(low, range.getBoundingClientRect().bottom);
+        }
+        return [d.querySelector("summary").textContent.trim().slice(0, 40), Math.round(d.getBoundingClientRect().bottom - low)];
+      }).filter(([, gap]) => gap < 16);
+      return { seen: boxes.length, tight };
+    });
+    check(`box bottom space ${name} [${width}]`, seen > 0 && !tight.length, seen ? tight.map(([t, g]) => `${t}: ${g}px`).join(" | ") : "no boxes found");
+    await page.close();
+  }));
+  await ctx.close();
+}
+
 /* focus ring visible on keyboard focus (desktop index) */
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });

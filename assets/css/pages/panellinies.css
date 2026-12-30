@@ -7,6 +7,7 @@
 #panResult .exam-plan-sub,.pan-all .fold~.exam-plan-sub{margin-top:18px}
 .pan-all .fold:first-of-type{margin-top:26px}
 .pan-dates li{display:grid;gap:2px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.pan-dates li:last-child{padding-bottom:0}
 .pan-dates time{font-weight:700}
 .pan-subs{display:flex;flex-wrap:wrap;color:var(--muted)}
 .pan-subs>:not(:last-child)::after{content:",\00a0"}

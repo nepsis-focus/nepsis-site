@@ -264,8 +264,9 @@ summary::-webkit-details-marker{display:none}
 :is(.fold,.practice-more,.faq-list details)>summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .22s var(--ease)}
 :is(.fold,.practice-more,.faq-list details)[open]>summary::after{transform:translateY(3px) rotate(225deg)}
 :is(.fold,.practice-more,.faq-list details)>summary:hover{color:var(--accent)}
-.faq-list details>:not(summary){max-width:var(--measure);color:var(--muted);padding-bottom:12px}
-.fold>:last-child,.faq-list details>:last-child{margin-bottom:16px}
+.faq-list details>:not(summary){max-width:var(--measure);color:var(--muted)}
+/* padding, not a margin on the last child: the margin leaves the box and the text touches its edge */
+:is(.fold,.faq-list details)[open]{padding-bottom:20px}
 
 /* ---- header ---- */
 .site-head{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
