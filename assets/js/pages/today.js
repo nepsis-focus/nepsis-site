@@ -83,7 +83,7 @@
     var filled = {
       mission: function () { return !$("missionDone").disabled; },
       progress: function () { return $("firstHint").hidden; },
-      goals: function () { return !!document.querySelector("#goalList .goal-row, #routineList .routine-row"); }
+      goals: function () { return !$("missionDone").disabled || !!document.querySelector("#goalList .goal-row, #routineList .routine-row"); }
     };
     function look() {
       Object.keys(filled).forEach(function (id) { if (!(id in chosen) && filled[id]()) $(id).open = true; });

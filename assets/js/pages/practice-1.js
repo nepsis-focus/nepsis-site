@@ -1118,8 +1118,9 @@
       updateTabTitle();
       startTicker(state);
       draw(state);
-      // Timer stays where it is: no scroll jump, no zen overlay.
-      state.el.querySelector("[data-msg]").textContent = "";
+      // Timer stays where it is: no scroll jump, no zen overlay. What to do now, unless the person already wrote it.
+      state.el.querySelector("[data-msg]").textContent = state.intention ? ""
+        : currentLang === "el" ? "Άσε το κινητό και κάνε ένα μικρό κομμάτι." : window.NepsisI18n.t("Put the phone down and do one small piece.");
       if (state.left === 0) {
         state.busy = false;
         await verifyTimerCompletion(state);

@@ -512,7 +512,7 @@ flows["my nepsis: mission, goal, routine, profile stay after reload"] = async (p
   await page.goto(base + "/my-nepsis");
   // A first visit shows one thing for today; the drawers are closed until they hold something.
   for (const id of ["mission", "progress", "goals", "profile"]) assert.equal(await page.locator(`#${id}`).evaluate((d) => d.open), false, id);
-  for (const id of ["mission", "goals", "profile"]) await page.locator(`#${id} > summary`).click();
+  for (const id of ["goals", "mission", "profile"]) await page.locator(`#${id} > summary`).click();
   await page.locator("#missionInput").fill("Δύο ασκήσεις");
   await page.locator("#missionForm button[type=submit]").click();
   await page.locator("#missionDone:not([disabled])").click();

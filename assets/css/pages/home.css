@@ -1,6 +1,17 @@
 /* Home: the timer on paper, the chain of three on plaster with all the tools folded under it, Nepsis+. */
 .shelves{--wall:var(--brandy);padding-block:clamp(52px,7vw,88px)}
+.why{padding-block:clamp(44px,6vw,72px)}
+.why__list{display:grid;gap:22px 40px;margin-top:26px;padding:0;list-style:none}
+.why__list b,.why__list span{display:block}
+.why__list b{font-family:var(--display);font-size:1.625rem;font-weight:800;line-height:1.15;color:var(--accent)}
+.why__list span{margin-top:4px;font-size:1.125rem;line-height:1.45}
+@media(min-width:760px){.why__list{grid-template-columns:repeat(3,1fr)}}
 .shelf-block{margin-top:44px}
+.shelf-block li b{display:block}
+.shelf-block li small{display:block;margin-top:3px;font-size:.9375rem;font-weight:500;line-height:1.3;color:var(--sand)}
+@media(max-width:480px){.shelf-block .shelf{column-gap:4px}.shelf-block li b{font-size:.875rem;letter-spacing:-.01em}.shelf-block li small{font-size:.8125rem}}
+@media(max-width:380px){.shelf-block li b{font-size:.8125rem}}
+@media(max-width:340px){.shelf-block li small{font-size:.75rem}}
 .shelf-block h3{font-size:1.0625rem;font-weight:500;line-height:1.4;color:var(--sand)}
 .shelf-block h3 b{display:block;font-family:var(--display);font-size:2rem;font-weight:800;line-height:1.1;color:var(--cream)}
 .shelf-block .shelf{margin-top:20px}

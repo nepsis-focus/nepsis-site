@@ -69,7 +69,7 @@ for (const vp of [{ name: "mobile", width: 390, height: 844, mobile: true }, { n
   let up = true;
   page = await open(vp, () => up ? { ok: true, active: true, completed: false, remaining_seconds: 300, session_id: "test-session" } : null);
   await click(page, "[data-start]"); await pass(page, 1500);
-  check(`${vp.name} normal start shows no offline note`, (await text(page, "[data-msg]")) === "");
+  check(`${vp.name} normal start says what to do, not an offline note`, /^Put the phone down/.test(await text(page, "[data-msg]")), await text(page, "[data-msg]"));
   up = false; await page.clock.runFor(300000); await page.waitForTimeout(800); await pass(page, 16000);
   check(`${vp.name} lost connection at the end still finishes`, await page.locator("#timerFinishOverlay").isVisible());
   await page.context().close();

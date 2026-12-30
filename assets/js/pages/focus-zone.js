@@ -273,8 +273,8 @@
     setPairStatus(false, t("Περιμένω το κινητό σου…", "Waiting for your phone…"));
     els.start.querySelector("span").textContent = t("Ξεκίνα fullscreen", "Start fullscreen");
     var lead = document.querySelector(".fz-lead");
-    if (lead) lead.textContent = t("Στο PC χωρίς κάμερα: κινητό ανάποδα δίπλα σου, timer fullscreen εδώ, κάθε λεπτό ένα credit. Αν αλλάξεις tab, εφαρμογή ή σηκώσεις το κινητό, το πιάνουμε.",
-      "On PC with no camera: phone face down beside you, fullscreen timer here, one credit per minute. Switch tab or app, or pick the phone up, and we catch it.");
+    if (lead) lead.textContent = t("Για όταν πιάνεις συνέχεια το κινητό. Το αφήνεις ανάποδα δίπλα σου και κάθε λεπτό παίρνεις ένα credit. Αν το σηκώσεις ή αλλάξεις καρτέλα, έχεις τρεις ευκαιρίες.",
+      "For when you keep reaching for your phone. Leave it face down next to you and earn one credit a minute. Pick it up or change tab and you have three chances.");
     document.querySelectorAll("[data-pc-view]").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll("[data-pc-view]").forEach(function (x) { x.classList.remove("active"); });

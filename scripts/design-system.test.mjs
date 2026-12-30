@@ -18,6 +18,18 @@ test("header, menu, footer and scripts are the shared ones on every page", () =>
   execFileSync(process.execPath, [new URL("scripts/build-shell.mjs", root).pathname, "--check"], { stdio: "pipe" });
 });
 
+test("every function says what it is for: in the menu and at the top of its own page (v229)", () => {
+  const menu = read("index.html").match(/<nav class="menu[\s\S]*?<\/nav>/)[0];
+  const items = [...menu.matchAll(/<a href="([^"#]+)(#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.ok(items.length >= 20, String(items.length));
+  for (const [, href, part, inside] of items) {
+    assert.match(inside, /<small data-el="[^"]+" data-en="[^"]+">/, `${href}: the menu does not say what it is for`);
+    if (part) continue;
+    const page = read(href.endsWith("/") ? `${href}index.html` : `${href}.html`);
+    assert.match(page.slice(page.indexOf("<main")), /<h1[\s\S]*?<\/h1>\s*<p[^>]* data-el="[^"]+"/, `${href}: no sentence under the title`);
+  }
+});
+
 test("every page loads the one stylesheet and at most one more of its own", () => {
   for (const page of pages) {
     const sheets = [...read(page).matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map((m) => m[1]);
