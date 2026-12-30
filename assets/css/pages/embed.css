@@ -1,0 +1,12 @@
+/* The countdown for school pages: what it looks like next to how to take it. */
+.embed{display:grid;gap:28px 48px;margin-block:36px}
+.embed>*{min-width:0}
+.embed__show iframe{display:block;width:100%;max-width:360px;margin-inline:auto;border:0;border-radius:18px}
+.embed__how>*+*{margin-top:16px}
+.embed__how label{display:block;font-weight:700}
+.embed__how textarea{width:100%;font:500 1rem/1.5 ui-monospace,monospace}
+.embed__kinds{display:flex;flex-wrap:wrap;gap:12px}
+.embed__kinds [aria-pressed=true]{outline:3px solid var(--apricot);outline-offset:2px}
+.embed~.fold{margin-top:14px}
+.embed~.small{margin-block:24px 40px}
+@media(min-width:800px){.embed{grid-template-columns:360px 1fr;align-items:start}}

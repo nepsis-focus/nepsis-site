@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<script data-nepsis-canonical-redirect>(function(){var h=location.hostname,p=location.pathname,t=null;if(h==="www.nepsis.dev"||h==="nepsis-site.pages.dev"||h==="nepsis-site.nepsis-corp.workers.dev"){t=p}else if(h==="nepsis-focus.github.io"&&(p==="/nepsis-site"||p.indexOf("/nepsis-site/")===0)){t=p.slice(12)||"/"}if(t!==null){location.replace("https://nepsis.dev"+t+location.search+location.hash)}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πόσες ημέρες μένουν για τις Πανελλήνιες 2027 | Nepsis</title>
+<meta name="description" content="Μετρητής ημερών για τις Πανελλήνιες 2027, για σελίδες σχολείων και φροντιστηρίων.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nepsis.dev/embed/">
+<link rel="icon" href="../assets/brand/nepsis-mark.svg?v=2" type="image/svg+xml">
+<!-- Shown inside other people's pages, so it stands alone: no cookies, no storage, no analytics, nothing from another host.
+     The dates are the ones of panellinies.html; scripts/design-system.test.mjs fails when they differ. -->
+<style>
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-greek.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Sofia;src:url(../assets/fonts/sofia-condensed-greek.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Sofia;src:url(../assets/fonts/sofia-condensed-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{--u:clamp(1rem,min(4.6vw,5.2vh),3.4rem);display:grid;place-items:center;padding:calc(var(--u)*.8);background:#2B0D03;color:#FFF3E2;font:600 var(--u)/1.35 Manrope,system-ui,sans-serif;text-align:center}
+main{display:grid;justify-items:center;gap:calc(var(--u)*.35);max-width:100%}
+h1{font-size:1em;font-weight:700}
+.n{font:800 6em/.86 Sofia,Manrope,sans-serif;color:#FBBA72;font-variant-numeric:tabular-nums}
+.n.is-word{font-size:3.6em;line-height:1}
+.when{font-size:.875em;color:#F0C49A}
+a{color:inherit;border-radius:10px}
+a:focus-visible{outline:3px solid #FBBA72;outline-offset:3px}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:.5em;padding:.45em 1.1em;background:#FBBA72;color:#2B0D03;font-weight:800;text-decoration:none;white-space:nowrap}
+.by{display:inline-flex;align-items:center;min-height:44px;font-size:max(.8125em,13px);color:#F0C49A}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1 id="name">Πανελλήνιες 2027</h1>
+<p class="n" id="left" hidden></p>
+<p id="unit" hidden></p>
+<p class="when" id="when">ΓΕΛ: από 28 Μαΐου. ΕΠΑΛ: από 29 Μαΐου.</p>
+<a class="go" id="go" href="https://nepsis.dev/practice?growthStart=10&amp;utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=panellinies2027#stage-10" target="_blank" rel="noopener">Ξεκίνα 10 λεπτά</a>
+<a class="by" href="https://nepsis.dev/panellinies?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=panellinies2027" target="_blank" rel="noopener">Όλες οι ημερομηνίες στο Nepsis</a>
+</main>
+<script>
+(function(){
+"use strict";
+var DATES={
+gel:["2027-05-28","2027-05-31","2027-06-02","2027-06-04"],
+epal:["2027-05-29","2027-06-01","2027-06-03","2027-06-05","2027-06-07","2027-06-09","2027-06-11","2027-06-12"]
+};
+var q=new URLSearchParams(location.search),kind=q.get("type")==="epal"?"epal":"gel",dates=DATES[kind];
+var $=function(id){return document.getElementById(id)};
+/* The day in Greece, whatever the clock of the visitor says. */
+function today(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Athens",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function draw(){
+  var now=today(),next=dates.filter(function(d){return d>=now})[0];
+  $("name").textContent="Πανελλήνιες 2027 · "+(kind==="epal"?"ΕΠΑΛ":"ΓΕΛ");
+  $("left").hidden=!next;$("unit").hidden=true;
+  if(!next){$("when").textContent="Οι εξετάσεις των "+(kind==="epal"?"ΕΠΑΛ":"ΓΕΛ")+" τελείωσαν.";$("go").hidden=true;return}
+  var n=Math.round((Date.parse(next)-Date.parse(now))/864e5);
+  $("left").textContent=n===0?"Σήμερα":n===1?"Αύριο":String(n);
+  $("go").hidden=n===0;      // nobody needs to be told to study on the day itself
+  $("left").classList.toggle("is-word",n<2);
+  if(n>1){$("unit").textContent="ημέρες ακόμη";$("unit").hidden=false}
+  $("when").textContent=(next===dates[0]?"Πρώτη εξέταση: ":"Επόμενη ημέρα εξετάσεων: ")+new Intl.DateTimeFormat("el-GR",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"}).format(new Date(next+"T00:00:00Z"));
+}
+draw();
+/* A page that stays open on a classroom screen changes with the day. */
+setInterval(draw,6e4);
+})();
+</script>
+</body>
+</html>
