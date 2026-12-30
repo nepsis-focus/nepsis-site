@@ -284,3 +284,33 @@ main>.hero+.extras{margin-top:0}
 .extras>.practice-more{width:100%;margin:0!important}
 .extras>.practice-more>summary{min-height:92px}}
 @media(min-width:1160px){.extras .flow-dot:not(.is-active) em{display:none}}
+
+/* ---- the same timer with the phone face down (phone-down.js) ---- */
+.down-start{display:grid;gap:2px;justify-items:start;min-height:56px;padding:8px 20px;border:1px solid var(--line-strong);border-radius:var(--r-m);background:none;color:var(--text);text-align:left;line-height:1.3}
+.down-start b{font-weight:700}
+.down-start small{font-size:.9375rem;color:var(--muted)}
+.down-start .on-computer{display:none}
+@media(min-width:920px) and (pointer:fine){.down-start>:not(.on-computer){display:none}.down-start .on-computer{display:block}}
+.down-start:hover{background:var(--surface-2)}
+@media(max-width:600px){.down-start{width:100%;justify-items:center;text-align:center}}
+.down-chances{color:var(--accent);font-weight:600}
+.is-guarded :is(.pip-timer-btn,.together-btn){display:none!important}
+.down-sheet,.down-warn{display:none;text-align:center}
+:is(.down-sheet,.down-warn)[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:center}
+.down-sheet h2{padding-inline:36px;font-size:1.6rem}
+.down-sheet .btn-quiet{max-width:100%;padding-inline:12px}
+@media(max-width:999px){.stage .down-chances,.is-focusing .stage .msg{text-align:center}}
+:is(.down-sheet,.down-warn) p{color:var(--muted)}
+:is(.down-sheet,.down-warn) .btn{width:100%;min-height:60px}
+.down-desk{position:relative;width:100%;height:min(300px,36svh);overflow:hidden;border-radius:var(--r-m);background:var(--surface-2);touch-action:none}
+.down-desk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.down-spot{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:112px;height:64%;padding:4px;translate:-50% -50%;border:3px dashed var(--accent);border-radius:20px;background:rgba(20,5,0,.6);color:var(--cream);font-weight:700;line-height:1.25;cursor:grab;touch-action:none}
+.down-pair{display:grid;grid-template-columns:148px 1fr;gap:20px;align-items:center;text-align:left}
+.down-qr{width:148px;height:148px;padding:10px;border-radius:14px;background:var(--cream);color:var(--night)}
+.down-qr svg{display:block;width:100%;height:100%}
+.down-pair p{font-size:1rem}
+.down-pair .down-code{margin-top:6px;font-size:1.3rem;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.down-status:empty{display:none}
+.down-count{font-family:var(--display);font-size:5rem;font-weight:800;line-height:1;color:var(--accent)!important}
+.timer-finish-down{color:var(--accent);font-weight:600}
+@media(max-height:700px){.down-sheet[open]{gap:12px;padding-block:22px}.down-desk{height:30svh}}

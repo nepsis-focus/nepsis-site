@@ -62,6 +62,9 @@ least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accen
 - **What it is for.** Every page carries the name it has in the menu, and the sentence under it starts with when it
   helps ("Για όταν…"). Every menu item has the same in a few words (`what` in `build-shell.mjs`). A new page needs both.
 - **While the time runs** `html.is-focusing` leaves only the timer. `#focusRest` or pause brings the page back.
+- **One timer** (`phone-down.js`, v229): "With the phone face down" on a phone, "In full screen" on a computer. A choice
+  beside Start and beside Pause, never a second timer. Leaving gives ten seconds to come back, then the timer pauses and
+  keeps the minutes. `focus-zone` explains it, holds the credits card and is the phone's side when paired.
 - **Mini timer** (`assets/css/mini-timer.css`): the same clay clock on a small shelf, in a window that stays on top.
   It loads `nepsis.css`, so never give it colours of its own.
 - **Picture of the week** and **three first steps** are native dialogs. Neither sends anything.
