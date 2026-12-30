@@ -41,9 +41,10 @@ least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accen
 ## Layout
 
 - `--page` 1160px, `--gutter` 20 to 40px, `--measure` 66 characters.
-- The same content, in the same order, on a phone and on a computer. Width only changes how many things stand
-  next to each other. The one exception is Focus Zone: a computer pairs with the phone, a phone uses its own
-  motion sensor.
+- The same content on a phone and on a computer. Width changes how many things stand next to each other, and since
+  v226 the order around the timer: on a phone the timer comes first with the start button under it, and on a computer
+  the running timer fills the screen with its buttons beside it. Focus Zone differs too: a computer pairs with the
+  phone, a phone uses its own motion sensor.
 - Heights in `svh`, never `vh`.
 
 ## What changes with the visitor
@@ -86,6 +87,9 @@ still picture is shown.
 
 Motion answers a person: a slab goes down, an object turns, the knob follows the finger. Nothing moves on its own
 while someone is reading or while a timer runs. `prefers-reduced-motion` stops it all.
+
+The timer never jumps: inside Practice `moveClock` carries it from where it was to where it stands now. `@view-transition`
+between pages was tried in v226 and left out, because Chromium raised script errors on some page changes.
 
 `assets/js/motion.js` fetches GSAP (`assets/js/vendor/`, version 3.15.1, GreenSock's standard no-charge licence) after the
 page is ready, only where something needs weight: the knob keeps turning when it is flicked, what was earned flies to its

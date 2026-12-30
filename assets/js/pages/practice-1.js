@@ -1224,12 +1224,28 @@
   }
   // While the time runs only the timer shows. One button brings the rest of the page back, and pause does too.
   let restShown = false;
+  // The clay timer never jumps: when the screen changes around it, it travels from where it was to where it stands now.
+  function moveClock(change) {
+    const clock = function () { return document.querySelector(".stage.is-selected .ring") || document.getElementById("timeChooser"); };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden;
+    const was = clock(), from = was && was.getBoundingClientRect();
+    if (was) was.getAnimations().forEach(function (one) { if (one.id === "clock-move") one.cancel(); });
+    change();
+    const now = clock(), to = now && now.getBoundingClientRect();
+    if (still || !now.animate || !from || !from.width || !to.width) return;
+    const x = from.left + from.width / 2 - to.left - to.width / 2, y = from.top + from.height / 2 - to.top - to.height / 2, size = from.width / to.width;
+    if (Math.abs(x) + Math.abs(y) < 2 && Math.abs(size - 1) < 0.01) return;
+    now.animate([{ transform: "translate(" + x + "px," + y + "px) scale(" + size + ")" }, { transform: "none" }],
+      { duration: 620, easing: "cubic-bezier(.3,1.25,.45,1)", id: "clock-move" });
+  }
   const restButton = document.getElementById("focusRest");
   function syncFocusScreen() {
     const running = Object.keys(timers).some(function (k) { return timers[k] && timers[k].running; });
     const alone = running && !restShown;
-    if (alone && !document.documentElement.classList.contains("is-focusing")) window.scrollTo(0, 0);
-    document.documentElement.classList.toggle("is-focusing", alone);
+    if (alone !== document.documentElement.classList.contains("is-focusing")) moveClock(function () {
+      if (alone) window.scrollTo(0, 0);
+      document.documentElement.classList.toggle("is-focusing", alone);
+    });
     restButton.hidden = !running;
     restButton.dataset.el = restShown ? "Μόνο το χρονόμετρο" : "Δείξε όλη τη σελίδα";
     restButton.dataset.en = restShown ? "Only the timer" : "Show the whole page";
@@ -2698,7 +2714,7 @@
     const st = timers[min];
     if (!st) return;
     const begins = startNow && !st.running && !st.busy;
-    st.el.classList.add("is-selected");
+    moveClock(function () { st.el.classList.add("is-selected"); });
     // Start first: the timer that ran before leaves the page, and only then is the place to look at known.
     if (begins) start(st);
     var ring = st.el.querySelector(".time") || st.el.querySelector(".ring") || st.el;

@@ -211,9 +211,9 @@ await Promise.all(SCREENS.map(async (screen) => {
     await page.waitForTimeout(1200);
     const t = await page.evaluate(() => {
       const time = document.querySelector("#stage-25 [data-time]").getBoundingClientRect(), ring = document.querySelector("#stage-25 .ring").getBoundingClientRect(), pause = document.querySelector("#stage-25 [data-start]").getBoundingClientRect();
-      return { timeInRing: time.left >= ring.left && time.right <= ring.right && time.top >= ring.top && time.bottom <= ring.bottom, pauseOnScreen: pause.bottom <= innerHeight && pause.top > 0, below: pause.top >= ring.bottom - 2, side: document.documentElement.scrollWidth - innerWidth };
+      return { timeInRing: time.left >= ring.left && time.right <= ring.right && time.top >= ring.top && time.bottom <= ring.bottom, pauseOnScreen: pause.bottom <= innerHeight && pause.top > 0, clear: pause.top >= ring.bottom - 2 || pause.left >= ring.right, side: document.documentElement.scrollWidth - innerWidth };
     });
-    check(`REGRESSION running-timer-digits-inside-and-pause-in-reach ${at}`, t.timeInRing && t.pauseOnScreen && t.below && t.side <= 0, JSON.stringify(t));
+    check(`REGRESSION running-timer-digits-inside-and-pause-in-reach ${at}`, t.timeInRing && t.pauseOnScreen && t.clear && t.side <= 0, JSON.stringify(t));
     await page.context().close();
   });
   await step("reduced motion and keyboard", async () => {
