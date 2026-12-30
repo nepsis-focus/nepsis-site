@@ -766,7 +766,7 @@ flows["focus zone: a phone joins with the code and guards the timer"] = async (p
   await page.goto(base + "/practice");
   await page.locator("#downStart").click();
   const code = (await text(page, ".down-code")).replace(/\s/g, "");
-  assert.match(await page.locator(".down-qr").innerHTML(), /<svg/);
+  await seen(page, ".down-qr svg"); // the drawing code comes when the window opens
   const phone = await page.context().newPage();
   await phone.goto(base + "/focus-zone?role=phone&pair=" + code);
   await phone.evaluate(() => { DeviceMotionEvent.requestPermission = async () => "granted"; });
