@@ -292,7 +292,7 @@ main>.hero+.extras{margin-top:0}
 .down-start .on-computer{display:none}
 @media(min-width:920px) and (pointer:fine){.down-start>:not(.on-computer){display:none}.down-start .on-computer{display:block}}
 .down-start:hover{background:var(--surface-2)}
-@media(max-width:600px){.down-start{width:100%;justify-items:center;text-align:center}}
+@media(max-width:600px){.down-start{margin-top:8px;width:100%;justify-items:center;text-align:center}}
 .down-chances{color:var(--accent);font-weight:600}
 .is-guarded :is(.pip-timer-btn,.together-btn){display:none!important}
 .down-sheet,.down-warn{display:none;text-align:center}
