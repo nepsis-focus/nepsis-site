@@ -43,7 +43,9 @@ for (const vp of [{name:"mobile",width:390,height:844,isMobile:true,hasTouch:tru
   check(`${vp.name} finish screen first`, await overlay.isVisible());
   check(`${vp.name} sheet waits behind finish`, !(await page.locator("html.book-popup-open").count()));
   await overlay.locator("[data-finish-close]").click();
-  await page.waitForTimeout(2200);
+  // It opens after a quiet moment, on the next painted frame. A busy CI computer can paint that frame late.
+  await page.waitForFunction(() => document.documentElement.classList.contains("book-popup-open"), null, {timeout:10000}).catch(() => {});
+  await page.waitForTimeout(700);
   const sheet = page.locator("#bookPopupSheet");
   check(`${vp.name} sheet opens after finish closed`, await page.locator("html.book-popup-open").count() === 1 && await sheet.isVisible());
   const txt = await sheet.innerText();

@@ -31,11 +31,15 @@
 .bvp-plus .bvp-list{margin-bottom:0}
 .bvp-book{padding-block:clamp(8px,3vw,32px)}
 .bvp-note{max-width:var(--measure);color:var(--muted)}
-.np-value>h2{margin:44px 0 20px}
-.np-value>h2:first-child{margin-top:0}
-/* the week as a sheet of a planner */
-.np-week{padding:10px clamp(20px,3.4vw,32px) 14px;border-radius:var(--r-m);box-shadow:0 5px 0 var(--slab-edge),0 18px 26px -16px rgba(20,5,0,.8)}
-.np-week li{display:grid;grid-template-columns:7.6rem 1fr;align-items:baseline;padding:12px 0}
+/* every day, every week, every month: three sheets of one planner, side by side when there is room */
+.np-when{display:grid;gap:20px}
+.np-when>section{padding:24px clamp(20px,2.4vw,30px) 26px;border-radius:var(--r-m)}
+.np-when h2{margin-bottom:10px;font-family:var(--display);font-size:2rem;font-weight:800;line-height:1.05}
+.np-list>article{padding:14px 0}
+.np-list>article+article{border-top:1px solid var(--line)}
+.np-list h3{font-size:1.15rem}
+.np-list p{margin-top:4px;color:var(--muted)}
+.np-week li{display:grid;grid-template-columns:6.4rem 1fr;align-items:baseline;padding:12px 0}
 .np-week li+li{border-top:1.5px solid var(--line)}
 .np-week b{color:var(--accent);font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1.1}
 .np-always{margin-top:44px}
@@ -56,4 +60,5 @@
 .plus-status :is(p,.btn,.wp-btn--whop){margin-top:10px}
 .plus-status__note{font-size:.95rem}
 .plus-faq h2{margin-bottom:20px}
-@media(min-width:860px){.book-vs-plus{grid-template-columns:3fr 2fr}.bvp-note{grid-column:1/-1}.wp-workbooks__list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}
+@media(min-width:860px){.book-vs-plus{grid-template-columns:3fr 2fr;grid-template-rows:auto 1fr}.bvp-plus{grid-row:1/3}.bvp-book .bvp-actions{margin-top:0}.bvp-note{grid-column:2;align-self:end;padding-bottom:32px}.wp-workbooks__list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}}
+@media(min-width:1000px){.np-when{grid-template-columns:repeat(3,minmax(0,1fr))}.np-week li{display:block}.np-week b{display:block;margin-bottom:4px}}

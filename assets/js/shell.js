@@ -137,6 +137,16 @@
     $("nepsisAmbientClose")?.focus({ preventScroll: true });
   });
 
+  /* ---- on a phone the footer is five drawers, like the menu; without this script it stays open ---- */
+  if (matchMedia("(max-width:759px)").matches) document.querySelectorAll(".site-foot__groups>section").forEach((section) => {
+    const drawer = document.createElement("details"), summary = document.createElement("summary");
+    drawer.className = "foot-drawer";
+    drawer.name = "site-foot";
+    summary.append(section.firstElementChild);
+    drawer.append(summary, ...section.children);
+    section.replaceWith(drawer);
+  });
+
   /* ---- a link to something inside a closed section opens that section ---- */
   function openHash() {
     let target = null;
