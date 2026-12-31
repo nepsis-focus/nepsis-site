@@ -11,7 +11,7 @@ def faces():
         s, cam = scene(256, 24); cam.data.type = 'ORTHO'; cam.data.ortho_scale = .98
         cam.location = (0, -6, .9); cam.rotation_euler = (R(90), 0, 0)
         o = box((1.6, .8, 1.6), wood('darkwood' if n == 'dark' else 'D39A5C'), (0, 0, .9), r=0)
-        if len(n) == 1: text(n, 1.16, ink('brandy'), (0, -.405, .89), (90, 0, 0))
+        if len(n) == 1: text(n, 1.26, ink('brandy'), (0, -.405, .89), (90, 0, 0))
         shot(cam, s, f'r/face-{n}.png', 256)
 def ball_():
     s, cam = scene(132, 32)

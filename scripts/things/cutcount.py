@@ -10,6 +10,7 @@ diff=sum((np.abs(np.array(im(d)).astype(int)-np.array(b)).max(2)>45).astype(int)
 cols=np.where(diff.sum(0)>25)[0]; rows=np.where(diff[:,:].sum(1)>60)[0]; groups=np.split(cols,np.where(np.diff(cols)>20)[0]+1); groups=[g for g in groups if g[-1]-g[0]>50]; print([(g[0],g[-1]) for g in groups],rows[0],rows[-1])
 assert len(groups)==3
 w=max(g[-1]-g[0] for g in groups)+15; y,h=rows[0]-7,rows[-1]-rows[0]+15; xs=[(g[0]+g[-1])//2-w//2 for g in groups]
+xs[1]=(xs[0]+xs[2])//2  # the three stand at equal distances, as nepsis.css places them
 s=Image.new('RGB',(w*3,h*10))
 for d in range(10):
     for i,x in enumerate(xs): s.paste(im(d).convert('RGB').crop((x,y,x+w,y+h)),(i*w,d*h))

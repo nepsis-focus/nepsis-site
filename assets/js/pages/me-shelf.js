@@ -74,7 +74,7 @@
 
   async function paint(week) {
     const [plaster, plank, timer] = await Promise.all([load("plaster"), load("plank"), load("timer"),
-      document.fonts.load('800 300px "Sofia Sans Condensed"', "Η8a"), document.fonts.load('600 40px "Manrope"', "Ηa")]);
+      document.fonts.load('800 300px "Zen Maru Gothic"', "Η8a"), document.fonts.load('600 40px "M PLUS Rounded 1c"', "Ηa")]);
     const c = canvas.getContext("2d"), css = getComputedStyle(document.documentElement);
     const display = css.getPropertyValue("--display"), body = getComputedStyle(document.body).fontFamily;
     canvas.width = W; canvas.height = H;

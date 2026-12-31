@@ -1,7 +1,7 @@
-/* Nepsis v230: the sign-in button says one short thing while Google opens, privacy says Firebase is no longer used */
+/* Nepsis v231: round letters everywhere, in Greek and Latin */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v230';
+const CACHE_VERSION = 'nepsis-v231';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -10,7 +10,7 @@ const ROOT = new URL('./', self.location);
 const asset = (path) => new URL(path, ROOT).href;
 
 const FONTS = [
-  'manrope-greek', 'manrope-latin', 'sofia-condensed-greek', 'sofia-condensed-latin'
+  'zen-maru-black-greek', 'zen-maru-black-latin', 'mplus-rounded-medium-greek', 'mplus-rounded-medium-latin', 'mplus-rounded-bold-greek', 'mplus-rounded-bold-latin'
 ];
 const JS = [
   'analytics', 'book-popup', 'break-time', 'coach-config', 'coach-core', 'course-focus', 'daily-card', 'dialogs', 'exam-days', 'games',

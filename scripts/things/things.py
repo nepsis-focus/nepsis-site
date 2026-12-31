@@ -58,7 +58,7 @@ def count(t='   '):
     box((3.5,.95,.14),wood('darkwood'),(0,0,.07),r=.04); box((3.5,.12,.42),wood('darkwood'),(0,.45,.2),r=.04)
     for x,c,r in zip((-1.08,0,1.08),t,(2.5,-1.5,-3)):
         box((.98,.8,.98),wood('D39A5C'),(x,0,.64),(0,0,r),r=.05)
-        if c!=' ': text(c,1.16,ink('brandy'),(x,-.405,.63),(90,0,r))
+        if c!=' ': text(c,1.26,ink('brandy'),(x,-.405,.63),(90,0,r))
     for c,x in(('ember',-1.1),('apricot',0),('brandy',1.1)): box((1.04,.3,.24),glaze(c,0),(x,.32,1.27),r=.04)
 def notebook():
     e=kit.rig; g=bpy.data.objects.new('g',None); bpy.context.scene.collection.objects.link(g); g.parent=e; g.location=(0,.1,1.02); g.rotation_euler=(R(-12),0,R(0)); kit.rig=g

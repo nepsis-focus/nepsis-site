@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "230";
+export const VERSION = "231";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -133,8 +133,8 @@ function head(page, prefix) {
     `<script>(function(){var l="el",a=["el","en","es","it","fr","de","pt"];try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("nepsis-lang"),n=navigator.languages||[navigator.language];l=a.indexOf(q)>=0?q:a.indexOf(s)>=0?s:(Array.prototype.map.call(n,function(x){return String(x||"").toLowerCase().split("-")[0]}).filter(function(x){return a.indexOf(x)>=0})[0]||"en");localStorage.setItem("nepsis-lang",l)}catch(e){}document.documentElement.lang=l;(window.nepsisLight=function(){var h=new Date().getHours();document.documentElement.setAttribute("data-light",h<6||h>=21?"night":h<11?"morning":h<17?"day":"evening")})()})();</script>`,
     '<meta name="theme-color" content="#2B0D03">',
     '<meta name="color-scheme" content="dark">',
-    `<link rel="preload" href="${prefix}assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>`,
-    `<link rel="preload" href="${prefix}assets/fonts/sofia-condensed-greek.woff2" as="font" type="font/woff2" crossorigin>`,
+    `<link rel="preload" href="${prefix}assets/fonts/mplus-rounded-medium-greek.woff2" as="font" type="font/woff2" crossorigin>`,
+    `<link rel="preload" href="${prefix}assets/fonts/zen-maru-black-greek.woff2" as="font" type="font/woff2" crossorigin>`,
     ...css.map((c) => `<link rel="stylesheet" href="${prefix}assets/css/${c}.css?v=${VERSION}">`),
     `<script src="${prefix}assets/js/i18n.js?v=${VERSION}" defer></script>`
   ].join("\n");

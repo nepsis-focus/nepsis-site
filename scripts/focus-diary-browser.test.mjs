@@ -51,7 +51,7 @@ try {
     const cache = await caches.open(cacheName);
     return Boolean(
       await cache.match(new URL("assets/css/nepsis.css", location.href)) &&
-      await cache.match(new URL("assets/fonts/manrope-greek.woff2", location.href)) &&
+      await cache.match(new URL("assets/fonts/mplus-rounded-medium-greek.woff2", location.href)) &&
       await cache.match(new URL("assets/js/pages/diary-1.js", location.href))
     );
   }, { timeout: 20000 });
