@@ -1,7 +1,7 @@
-/* Nepsis v233: more natural Greek, and two FAQ lines that were not true */
+/* Nepsis v234: a page that sets up a question on the iPhone before Instagram opens */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v233';
+const CACHE_VERSION = 'nepsis-v234';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages

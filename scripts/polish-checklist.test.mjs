@@ -106,7 +106,7 @@ for (const vp of [{ name: "mobile", width: 390, height: 844 },
 /* an opened box keeps space under its last line (30 Dec 2026: the text touched the edge) */
 for (const width of [390, 1440]) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
-  await Promise.all(["index", "faq", "premium", "coach", "my-nepsis", "panellinies", "embed/index"].map(async (name) => {
+  await Promise.all(["index", "faq", "premium", "coach", "my-nepsis", "panellinies", "embed/index", "shortcut"].map(async (name) => {
     const page = await ctx.newPage();
     await page.route("**/*", (r) => r.request().url().startsWith(base) ? r.continue() : r.abort());
     await page.goto(`${base}/${name}.html`, { waitUntil: "load" });
