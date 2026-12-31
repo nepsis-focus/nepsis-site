@@ -540,7 +540,7 @@
 
   function timerErrorText() {
     return currentLang === "el"
-      ? "Δεν μπορέσαμε να συνδεθούμε με τον έλεγχο του χρονόμετρου. Έλεγξε το ίντερνετ και πάτησε ξανά."
+      ? "Δεν μπορέσαμε να συνδεθούμε με τον έλεγχο του χρονομέτρου. Έλεγξε το ίντερνετ και πάτησε ξανά."
       : "We could not reach timer verification. Check your internet connection and try again.";
   }
 
@@ -1204,7 +1204,7 @@
       draw(state);
       state.el.querySelector("[data-msg]").textContent = state.left > 0
         ? (currentLang === "el"
-          ? "Ο server επιβεβαίωσε ότι απομένουν " + fmt(state.left) + ". Το χρονόμετρο συνεχίζεται."
+          ? "Έλεγξα τον χρόνο: απομένουν " + fmt(state.left) + ". Το χρονόμετρο συνεχίζεται."
           : "The server confirms " + fmt(state.left) + " remaining. The timer continues.")
         : timerErrorText();
     } catch (err) {
@@ -1878,7 +1878,7 @@
     if (!words.length) return isEl ? "Αυτή την εβδομάδα δεν έχεις σημειώσει ακόμα τι σε αποσπά." : "You have not noted what distracts you this week yet.";
     words.sort(function (a, b) { return counts[b] - counts[a]; });
     const top = DISTRACTIONS.filter(function (d) { return d[0] === words[0]; })[0];
-    return (isEl ? "Η συχνότερη αποσπαστική σου σκέψη αυτή την εβδομάδα: " + top[1] : "Your most frequent distraction this week: " + top[2]) + ".";
+    return (isEl ? "Αυτό που σε απέσπασε πιο συχνά αυτή την εβδομάδα: " + top[1] : "Your most frequent distraction this week: " + top[2]) + ".";
   }
   function renderProgress() {
     renderNextWin();
@@ -2174,7 +2174,7 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setShareStatus(box, "Η Story κατέβηκε στη συσκευή σου.", "The Story was saved to your device.");
+        setShareStatus(box, "Το Story κατέβηκε στη συσκευή σου.", "The Story was saved to your device.");
       }, "image/png");
     });
     if (cardBtn) cardBtn.addEventListener("click", function () {
@@ -2377,7 +2377,7 @@
     if (!sb || !isCurrentAuth(targetUser, generation)) return;
     const queued = enqueueProgress(p, targetUser);
     if (!queued) {
-      setSync(currentLang === "el" ? "Η πρόοδος μένει στη συσκευή· δεν ήταν δυνατή η δημιουργία ουράς συγχρονισμού." : "Progress stays on this device; the sync queue could not be saved.");
+      setSync(currentLang === "el" ? "Η πρόοδος μένει σε αυτή τη συσκευή. Ο συγχρονισμός δεν έγινε." : "Progress stays on this device; the sync queue could not be saved.");
       return;
     }
     if (!syncReady || (typeof navigator !== "undefined" && navigator.onLine === false)) {

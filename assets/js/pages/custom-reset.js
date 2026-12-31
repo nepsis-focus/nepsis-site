@@ -11,9 +11,9 @@
     const until=Number(params.get("customBreakUntil"))||0;
     const card=document.createElement("section");card.className="card custom-reset-return";card.style.margin="22px auto";card.style.padding="22px";card.style.maxWidth="680px";
     const title=document.createElement("h2");title.textContent=lang==="en"?"Your focus session is ready":"Η συνεδρία συγκέντρωσης σε περιμένει";
-    const note=document.createElement("p");note.textContent=lang==="en"?"Your planned break is in progress. The next focus block will unlock when it ends.":"Το προγραμματισμένο διάλειμμα βρίσκεται σε εξέλιξη. Το επόμενο μπλοκ συγκέντρωσης θα είναι διαθέσιμο όταν ολοκληρωθεί.";
+    const note=document.createElement("p");note.textContent=lang==="en"?"Your planned break is in progress. The next focus block will unlock when it ends.":"Έχεις διάλειμμα τώρα. Το επόμενο μπλοκ ανοίγει μόλις τελειώσει.";
     const countdown=document.createElement("strong");countdown.className="custom-break-count";countdown.style.display="block";countdown.style.margin="12px 0";
-    const link=document.createElement("a");link.className="btn primary";link.href=url.href;link.textContent=lang==="en"?"Continue the custom session":"Συνέχισε την προσαρμοσμένη συνεδρία";link.hidden=true;
+    const link=document.createElement("a");link.className="btn primary";link.href=url.href;link.textContent=lang==="en"?"Continue the custom session":"Συνέχισε το πλάνο σου";link.hidden=true;
     card.append(title,note,countdown,link);main.appendChild(card);
     function render(){
       const seconds=Math.max(0,Math.ceil((until-Date.now())/1000));
