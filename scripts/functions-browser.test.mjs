@@ -312,9 +312,20 @@ flows["phone down: not coming back pauses the timer and keeps the minutes"] = as
   await breakAway(page);
   await seen(page, ".down-warn[open]");
   await page.locator(".down-warn", { hasText: "έκανε παύση" }).waitFor({ timeout: 14000 });
-  assert.equal(await page.evaluate(() => NepsisTimer.current().running), false);
+  await page.waitForFunction(() => !NepsisTimer.current().running, null, { timeout: 5000 });
   assert.match(await clock(page, "#stage-25 [data-time]"), /^24:/);
   await page.locator(".down-warn .btn").click();
+  await seen(page, "html.is-guarded #stage-25.is-running");
+};
+flows["phone down: continuing while the pause is still on its way starts the timer again"] = async (page) => {
+  await startDown(page);
+  if (!isComputer(page)) await lie(page, true, 3500);
+  page.server.slow = 2000;
+  await breakAway(page);
+  await page.locator(".down-warn", { hasText: "έκανε παύση" }).waitFor({ timeout: 14000 });
+  await page.locator(".down-warn .btn").click();
+  await page.waitForTimeout(5000);
+  assert.equal(await page.evaluate(() => NepsisTimer.current().running), true);
   await seen(page, "html.is-guarded #stage-25.is-running");
 };
 flows["phone down: it can be chosen while the timer runs"] = async (page) => {
@@ -333,6 +344,21 @@ flows["phone down: a finished session puts its credits on the card"] = async (pa
   await seen(page, ".timer-finish-down");
   assert.match(await text(page, ".timer-finish-down"), /credits/);
   assert.equal(JSON.parse(await stored(page, "nepsis-focus-card-v1")).sessions, 1);
+  await page.waitForFunction(() => !document.fullscreenElement, null, { timeout: 5000 });
+};
+flows["phone down: a full screen that opens too late does not stay"] = async (page) => {
+  if (!isComputer(page)) return;
+  page.server.seconds = 2;
+  await page.goto(base + "/practice?down=1");
+  await seen(page, ".down-sheet[open]");
+  await page.evaluate(() => {
+    const open = Element.prototype.requestFullscreen;
+    Element.prototype.requestFullscreen = function () { return new Promise((done, not) => { window.openLate = () => open.call(this).then(done, not); }); };
+  });
+  await page.locator("[data-down-go]").click();
+  await seen(page, ".timer-finish-down");
+  await page.evaluate(() => window.openLate());
+  await page.waitForTimeout(800);
   assert.equal(await page.evaluate(() => !!document.fullscreenElement), false);
 };
 flows["reset: breathing runs, pauses and starts over"] = async (page) => {
@@ -1147,13 +1173,14 @@ async function run({ screen: { name: device, ...screen }, name }) {
   page.setDefaultTimeout(20000);
   const errors = []; page.outside = []; page.server = { seconds: 0, sessions: {} };
   page.on("pageerror", (error) => errors.push(error.message));
-  await context.route((url) => url.origin !== new URL(base).origin, (route) => {
+  await context.route((url) => url.origin !== new URL(base).origin, async (route) => {
     const request = route.request(), headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
     page.outside.push(request.url());
     if (!/functions\/v1\/focus-timer/.test(request.url())) return /functions\/v1\//.test(request.url()) ? route.fulfill({ status: 200, headers, json: { ok: true } }) : route.abort();
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
     /* Like the real server: every timer has its own clock, known by its token and its length. */
     const { action, stage_minutes: minutes, token, session_id: id } = request.postDataJSON(), { sessions, seconds } = page.server, now = Date.now();
+    if (page.server.slow) await new Promise((next) => setTimeout(next, page.server.slow));
     const known = Object.values(sessions).find((one) => one.token === token);
     if (known ? known.minutes !== minutes || (id && id !== known.id) : id || action !== "start") return route.fulfill({ status: 200, headers, json: { ok: false, error: "invalid_session" } });
     const s = known || (sessions[token] = { token, minutes, id: `00000000-0000-4000-8000-${String(Object.keys(sessions).length + 1).padStart(12, "0")}`, left: (seconds || minutes * 60) * 1000, since: 0 });

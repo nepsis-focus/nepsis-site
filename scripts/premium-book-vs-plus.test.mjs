@@ -15,5 +15,5 @@ test("premium: Nepsis Books €5/month vs Nepsis+ €6,99, EL+EN, Whop CTAs", ()
   assert.equal((s.match(/bvp-cta-primary/g) || []).length, 1, "exactly one primary CTA");
   assert.equal((s.match(/bvp-cta-quiet/g) || []).length, 1, "exactly one quiet book CTA");
   // LAUNCH100 untouched by this section.
-  assert.match(s, /LAUNCH100[^<]*€24,99/);
+  assert.match(s, /LAUNCH100[^<]*€44,99/);
 });
