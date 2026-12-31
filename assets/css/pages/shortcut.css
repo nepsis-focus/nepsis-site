@@ -5,8 +5,11 @@
 .ask__show figcaption{margin-top:12px;color:var(--muted);text-align:center}
 .ask__menu{display:grid;gap:10px;max-width:320px;margin-inline:auto;padding:20px;border-radius:var(--r-m);background:var(--surface);box-shadow:0 6px 0 var(--slab-edge),0 24px 34px -18px rgba(20,5,0,.8);text-align:center}
 .ask__menu p{margin:0 0 6px;font-weight:700}
-.ask__menu span{display:grid;place-items:center;min-height:46px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:12px}
-.ask__menu span:first-of-type{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ask__menu a,.ask__menu button{display:grid;place-items:center;width:100%;min-height:46px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:12px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.ask__menu a:active,.ask__menu button:active{transform:translateY(2px)}
+.ask__menu a{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ask__said{margin:8px 0 0;text-align:center}
+.ask__said:empty{display:none}
 .ask__how>*+*{margin-top:16px}
 .ask__how label{display:block;font-weight:700}
 .ask__how input{width:100%}

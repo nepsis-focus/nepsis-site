@@ -3,6 +3,9 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const say = (el, en) => (document.documentElement.lang === "el" ? el : window.NepsisI18n ? window.NepsisI18n.t(en) : en);
+  $("askGo").addEventListener("click", () => {
+    $("askSaid").textContent = say("Στο iPhone το μενού κλείνει και μένεις στο Instagram.", "On your iPhone the menu closes and you stay in Instagram.");
+  });
   $("askCopy").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText($("askLink").value);
