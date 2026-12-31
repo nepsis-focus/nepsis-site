@@ -1,0 +1,19 @@
+/* One question before an app opens: what the iPhone will ask, the link, the steps. */
+.ask{display:grid;gap:28px 48px;margin-block:36px}
+.ask>*{min-width:0}
+.ask__show{margin:0}
+.ask__show figcaption{margin-top:12px;color:var(--muted);text-align:center}
+.ask__menu{display:grid;gap:10px;max-width:320px;margin-inline:auto;padding:20px;border-radius:var(--r-m);background:var(--surface);box-shadow:0 6px 0 var(--slab-edge),0 24px 34px -18px rgba(20,5,0,.8);text-align:center}
+.ask__menu p{margin:0 0 6px;font-weight:700}
+.ask__menu span{display:grid;place-items:center;min-height:46px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:12px}
+.ask__menu span:first-of-type{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ask__how>*+*{margin-top:16px}
+.ask__how label{display:block;font-weight:700}
+.ask__how input{width:100%}
+.ask-steps{max-width:var(--measure);margin-block:36px}
+.ask-steps ol{list-style:decimal;display:grid;gap:16px;margin-top:18px;padding-left:1.6em}
+.ask-steps li{padding-left:.4em}
+.ask-steps li::marker{color:var(--apricot);font-weight:700}
+.ask-steps~.fold{margin-top:14px}
+.ask-source{margin-block:24px 40px}
+@media(min-width:800px){.ask{grid-template-columns:320px 1fr;align-items:center}}
