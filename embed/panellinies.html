@@ -12,16 +12,18 @@
 <!-- Shown inside other people's pages, so it stands alone: no cookies, no storage, no analytics, nothing from another host.
      The dates are the ones of panellinies.html; scripts/design-system.test.mjs fails when they differ. -->
 <style>
-@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-greek.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
-@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Sofia;src:url(../assets/fonts/sofia-condensed-greek.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
-@font-face{font-family:Sofia;src:url(../assets/fonts/sofia-condensed-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Rounded;src:url(../assets/fonts/mplus-rounded-medium-greek.woff2) format("woff2");font-weight:1 500;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Rounded;src:url(../assets/fonts/mplus-rounded-medium-latin.woff2) format("woff2");font-weight:1 500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Rounded;src:url(../assets/fonts/mplus-rounded-bold-greek.woff2) format("woff2");font-weight:501 1000;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Rounded;src:url(../assets/fonts/mplus-rounded-bold-latin.woff2) format("woff2");font-weight:501 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Zen;src:url(../assets/fonts/zen-maru-black-greek.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Zen;src:url(../assets/fonts/zen-maru-black-latin.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{--u:clamp(1rem,min(4.6vw,5.2vh),3.4rem);display:grid;place-items:center;padding:calc(var(--u)*.8);background:#2B0D03;color:#FFF3E2;font:600 var(--u)/1.35 Manrope,system-ui,sans-serif;text-align:center}
+body{--u:clamp(1rem,min(4.6vw,5.2vh),3.4rem);display:grid;place-items:center;padding:calc(var(--u)*.8);background:#2B0D03;color:#FFF3E2;font:600 var(--u)/1.35 Rounded,system-ui,sans-serif;text-align:center}
 main{display:grid;justify-items:center;gap:calc(var(--u)*.35);max-width:100%}
 h1{font-size:1em;font-weight:700}
-.n{font:800 6em/.86 Sofia,Manrope,sans-serif;color:#FBBA72;font-variant-numeric:tabular-nums}
+.n{font:800 6em/.86 Zen,Rounded,sans-serif;color:#FBBA72;font-variant-numeric:tabular-nums}
 .n.is-word{font-size:3.6em;line-height:1}
 .when{font-size:.875em;color:#F0C49A}
 a{color:inherit;border-radius:10px}

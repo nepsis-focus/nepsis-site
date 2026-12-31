@@ -43,7 +43,7 @@ test("the brand colours are kept", () => {
 });
 
 test("fonts come from the site itself, in Greek and Latin", () => {
-  for (const name of ["manrope", "sofia-condensed"]) for (const script of ["greek", "latin"]) assert.ok(here(`assets/fonts/${name}-${script}.woff2`));
+  for (const name of ["zen-maru-black", "mplus-rounded-medium", "mplus-rounded-bold"]) for (const script of ["greek", "latin"]) assert.ok(here(`assets/fonts/${name}-${script}.woff2`));
   for (const page of pages) assert.doesNotMatch(read(page), /fonts\.(googleapis|gstatic)/, page);
 });
 

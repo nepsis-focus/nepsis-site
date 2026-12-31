@@ -32,10 +32,11 @@ Text contrast is at least 4.5:1 (3:1 for large text); `scripts/guardrails-browse
 
 ## Type
 
-- **Sofia Sans Condensed 800** for headings and the timer: a workshop sign, large and tight.
-- **Manrope** for everything else.
+- **Zen Maru Gothic Black** for headings and the timer.
+- **M PLUS Rounded 1c** for everything else: Medium for text, Bold from 600 up.
 
-Both are served from `assets/fonts/`, with separate Greek and Latin files. Never smaller than 12px. Fields are at
+Round letters are the owner's choice (v231): no font with sharp corners comes back. Both are served from `assets/fonts/`,
+with separate Greek and Latin files made by `scripts/fonts/make.py`. Never smaller than 12px. Fields are at
 least 16px, so an iPhone does not zoom. No all-caps: in Greek it loses the accents.
 
 ## Layout

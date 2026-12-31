@@ -5,13 +5,16 @@
    felt) in a brand colour, things stand on wooden planks, and whatever you press is a slab with an
    edge that goes down under the finger. See DESIGN.md. */
 
-@font-face{font-family:"Sofia Sans Condensed";font-weight:1 1000;font-display:swap;src:url(../fonts/sofia-condensed-greek.woff2) format("woff2");unicode-range:U+370-3FF}
-@font-face{font-family:"Sofia Sans Condensed";font-weight:1 1000;font-display:swap;src:url(../fonts/sofia-condensed-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-greek.woff2) format("woff2");unicode-range:U+370-3FF,U+1F00-1FFF}
-@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Round letters everywhere (v231). Made by scripts/fonts/make.py. Two weights for text: up to 500 and from 600. */
+@font-face{font-family:"Zen Maru Gothic";font-weight:1 1000;font-display:swap;src:url(../fonts/zen-maru-black-greek.woff2) format("woff2");unicode-range:U+370-3FF,U+1F00-1FFF}
+@font-face{font-family:"Zen Maru Gothic";font-weight:1 1000;font-display:swap;src:url(../fonts/zen-maru-black-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:1 500;font-display:swap;src:url(../fonts/mplus-rounded-medium-greek.woff2) format("woff2");unicode-range:U+370-3FF,U+1F00-1FFF}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:1 500;font-display:swap;src:url(../fonts/mplus-rounded-medium-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:501 1000;font-display:swap;src:url(../fonts/mplus-rounded-bold-greek.woff2) format("woff2");unicode-range:U+370-3FF,U+1F00-1FFF}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:501 1000;font-display:swap;src:url(../fonts/mplus-rounded-bold-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Until the fonts arrive: the system font at the width of ours, so nothing jumps when they do. */
-@font-face{font-family:"Sofia wait";font-weight:1 1000;size-adjust:76%;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");unicode-range:U+20-7E,U+A0-FF,U+370-3FF}
-@font-face{font-family:"Manrope wait";font-weight:200 800;size-adjust:103%;src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular"),local("Liberation Sans");unicode-range:U+20-7E,U+A0-FF,U+370-3FF}
+@font-face{font-family:"Zen wait";font-weight:1 1000;size-adjust:84%;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");unicode-range:U+20-7E,U+A0-FF,U+370-3FF}
+@font-face{font-family:"Rounded wait";font-weight:1 1000;size-adjust:107%;src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular"),local("Liberation Sans");unicode-range:U+20-7E,U+A0-FF,U+370-3FF}
 
 :root{
   color-scheme:dark;
@@ -29,7 +32,7 @@
   /* the main button: colour, its lower edge, its text */
   --btn:var(--apricot); --btn-edge:#C27A35; --on-btn:var(--night);
   --slab:var(--cocoa); --slab-edge:#1B0601;
-  --display:"Sofia Sans Condensed","Sofia wait","Arial Narrow",Manrope,sans-serif;
+  --display:"Zen Maru Gothic","Zen wait","M PLUS Rounded 1c",sans-serif;
   --r-s:10px; --r-m:16px; --r-l:22px; --r-full:14px;
   --gap:16px; --gutter:clamp(20px,5vw,40px); --page:1160px; --measure:66ch;
   --section:clamp(48px,8vw,88px); --head:66px;
@@ -42,7 +45,7 @@
 [hidden]{display:none!important}
 html{background:var(--night);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 16px);overflow-x:clip}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;background:var(--felt) var(--night);background-blend-mode:soft-light;color:var(--text);
-  font:400 1.0625rem/1.6 Manrope,"Manrope wait",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  font:400 1.0625rem/1.6 "M PLUS Rounded 1c","Rounded wait",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.015em}
 h1{font-size:clamp(3.1rem,8vw,5.6rem);line-height:.94}
@@ -167,7 +170,7 @@ a.sheet:hover,.sheets>a:hover{--slab:#FFD09A}
 .has-thing>.thing:active{cursor:grabbing}
 /* A block calendar: count.webp is the empty one, count-faces.webp has every number for each of the three cubes. */
 .day-cubes{aspect-ratio:8/5}
-.day-cubes i{left:calc(14.306% + var(--place)*27.64%);top:38.667%;width:14.444%;height:34.667%;inset-inline-end:auto;bottom:auto;opacity:1;background:url(../things/count-faces.webp) calc(var(--place)*50%) calc(var(--digit)*100%/9)/300% 1000%}
+.day-cubes i{left:calc(14.444% + var(--place)*27.64%);top:39.111%;width:13.75%;height:34.889%;inset-inline-end:auto;bottom:auto;opacity:1;background:url(../things/count-faces.webp) calc(var(--place)*50%) calc(var(--digit)*100%/9)/300% 1000%}
 /* Other ways for a page to open. The words in the middle with one large object under them, */
 .head-stage,.head-row{padding-right:0;text-align:center}
 :is(.head-stage,.head-row) .wp-head__copy{display:grid;justify-items:center}

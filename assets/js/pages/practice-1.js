@@ -2091,7 +2091,7 @@
     const c = document.createElement("canvas");
     c.width = 1080; c.height = height;
     const x = c.getContext("2d"), cy = height / 2 - 60, r = 330;
-    const font = function (weight, size) { return weight + " " + size + "px Manrope, system-ui, sans-serif"; };
+    const font = function (weight, size) { return weight + " " + size + "px \"M PLUS Rounded 1c\", system-ui, sans-serif"; };
     x.fillStyle = "#2B0D03"; x.fillRect(0, 0, 1080, height);
     x.strokeStyle = "#FBBA72"; x.lineWidth = 6;
     for (let i = 0; i < 60; i++) {
