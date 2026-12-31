@@ -23,3 +23,6 @@ credentials*.json
 .dev.vars.*
 .npmrc
 .netrc
+
+# pictures from local checks
+/*.png
