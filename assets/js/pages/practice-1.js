@@ -1276,7 +1276,7 @@
   window.NepsisTimer = {
     current: function () { const one = openTimer(); return one ? { running: !!one.running, left: one.left, el: one.el } : null; },
     start: function () { const one = openTimer(); if (one) start(one); else document.getElementById("practiceStart").click(); },
-    pause: function () { const one = openTimer(); if (one) pause(one); }
+    pause: function () { const one = openTimer(); if (one) return pause(one); }
   };
   function updateTabTitle() {
     const calls = window.NepsisPhoneDown && window.NepsisPhoneDown.title();

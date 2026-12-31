@@ -45,10 +45,12 @@
   function keepAwake() {
     if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request("screen").then(function (w) { if (session) wake = w; else w.release(); }, function () {});
   }
+  var wide = false, pausing = null;
   function fullScreen() {
-    if (computer && !document.fullscreenElement && root.requestFullscreen) { quietUntil = Date.now() + 2500; root.requestFullscreen().catch(function () {}); }
+    wide = true;
+    if (computer && !document.fullscreenElement && root.requestFullscreen) { quietUntil = Date.now() + 2500; root.requestFullscreen().then(function () { if (!wide) leaveFullScreen(); }).catch(function () {}); }
   }
-  function leaveFullScreen() { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); }
+  function leaveFullScreen() { wide = false; if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); }
 
   /* ---- the choice, before the timer starts or while it runs ---- */
   var sheet = document.createElement("dialog");
@@ -157,8 +159,8 @@
     sheet.close();
     fullScreen();
     waiting = Date.now();
-    allowed.then(function (yes) {
-      motion = yes;
+    Promise.all([allowed, pausing]).then(function (all) { // a pause still on its way ends first
+      motion = all[0]; pausing = null;
       var now = timer.current();
       if (now && now.running) begin(now); else timer.start();
     });
@@ -247,7 +249,7 @@
   }
   function giveUp() {
     stop();
-    timer.pause();
+    pausing = timer.pause();
     warn.innerHTML = '<h2 id="downWarnTitle">' + t("Το χρονόμετρο έκανε παύση", "The timer is paused") + '</h2><p>' +
       t("Τα λεπτά σου έμειναν. Συνέχισε από εκεί που ήσουν.", "Your minutes are kept. Continue from where you were.") + '</p><button type="button" class="btn">' +
       goOn() + '</button><button type="button" class="btn-quiet">' + t("Όχι τώρα", "Not now") + '</button>';
