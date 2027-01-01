@@ -76,3 +76,8 @@ html:not(:lang(el),:lang(en)) .exam-band{display:none}
   .hero:not(:has(.challenge-invite:not([hidden])))>.hero__act{grid-row:5}
 }
 @media(prefers-reduced-motion:reduce){.hero-logo__spin,.hero-logo svg{animation:none!important}}
+/* Short phones: the breathing logo must never push Start under the consent panel. */
+@media(max-width:600px) and (max-height:720px){
+  .hero:not(:has(.challenge-invite:not([hidden]))) .hero-logo{width:54px;height:54px;margin:0 auto}
+  .hero:not(:has(.challenge-invite:not([hidden])))>.dial#timeChooser{width:min(100%,300px,34svh)}
+}
