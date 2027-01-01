@@ -1,7 +1,7 @@
-/* Nepsis v233: more natural Greek, and two FAQ lines that were not true */
+/* Nepsis v234: logo B breathing on home + improved logo F install icon */ /* was v233: more natural Greek, and two FAQ lines that were not true */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v233';
+const CACHE_VERSION = 'nepsis-v234';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
@@ -28,7 +28,7 @@ const THINGS = [
 // they are made of. Everything else is kept the first time it is opened.
 const CORE_ASSETS = [
   './', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'panellinies', 'my-nepsis', 'diary', 'tips/', 'more', '404', 'offline',
-  'manifest.json', 'icons/icon-192.png', 'assets/brand/nepsis-mark.svg',
+  'manifest.json', 'icons/icon-192.svg', 'icons/icon-512.svg', 'icons/apple-touch-icon.svg', 'assets/brand/nepsis-mark.svg',
   'assets/css/nepsis.css', 'assets/css/mini-timer.css',
   ...['home', 'games', 'practice', 'focus-zone', 'reset', 'break', 'library', 'exams', 'panellinies', 'me', 'diary', 'article'].map((name) => `assets/css/pages/${name}.css`),
   ...FONTS.map((name) => `assets/fonts/${name}.woff2`),

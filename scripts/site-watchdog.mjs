@@ -87,7 +87,8 @@ if (!process.env.NEPSIS_GUARDRAILS_DONE) {
     ["GROWTH-EXP-A RED — two-tap ring gate.", "./growth-exp-a-two-tap.test.mjs", {}],
     ["BRICK-FAQ-RITUAL RED — phone-down ritual gate.", "./brick-faq-ritual.test.mjs", {}],
     ["SECURITY RED — security headers, pinned scripts, no secrets.", "./security-package.test.mjs", {}],
-    ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}]
+    ["SEO-EXTENSIONLESS RED — extensionless sitemap/canonical/links gate.", "./seo-extensionless-urls.test.mjs", {}],
+    ["LOGO-BREATHING RED — home logo B + improved install icon gate.", "./logo-breathing.test.mjs", {}]
   ];
   /* All gates parallel (2026-12-21): cap 4 was slower overall and
      browser-smoke still hit its 10-minute timeout on PR #367;
