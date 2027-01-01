@@ -24,7 +24,7 @@
   if (!document.querySelector('link[rel="apple-touch-icon"]')) {
     const appleIcon = document.createElement("link");
     appleIcon.rel = "apple-touch-icon";
-    appleIcon.href = asset("icons/icon-192.png?v=2");
+    appleIcon.href = asset("icons/apple-touch-icon.svg?v=3");
     document.head.appendChild(appleIcon);
   }
   if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
