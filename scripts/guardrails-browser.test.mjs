@@ -186,6 +186,7 @@ await Promise.all(SCREENS.map(async (screen) => {
     const page = await open(screen, "contact.html");
     await page.locator("#menuBtn").click();
     await page.locator("[data-open-sounds]:visible").click();
+    await page.locator("#nepsisAmbientPanel").waitFor({ state: "visible", timeout: 15000 }); // its script loads on the first tap
     await page.waitForTimeout(350);
     const s = await page.evaluate(windowState, "#nepsisAmbientPanel");
     check(`REGRESSION focus-sounds-panel-opaque-over-email-form ${at}`, s.opaque && s.inside && !s.deaf.length, JSON.stringify(s));
