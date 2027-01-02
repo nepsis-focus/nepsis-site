@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-export const VERSION = "234";
+export const VERSION = "235";
 
 /* ---- navigation: one structure for the menu, the footer and the header ---- */
 export const NAV = [
@@ -171,7 +171,7 @@ function footer(page, prefix) {
 <div class="site-foot__groups">${NAV.map((g) => `<section><h2 data-el="${g.el}" data-en="${g.en}">${g.el}</h2>${g.items.map((i) => link(i, page, prefix)).join("")}</section>`).join("\n")}</div>
 <div class="site-foot__base"><p class="site-foot__social">${SOCIAL.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")}</p>
 <p class="foot"><a href="${prefix}privacy" data-el="Απόρρητο" data-en="Privacy">Απόρρητο</a><a href="${prefix}terms" data-el="Όροι χρήσης" data-en="Terms">Όροι χρήσης</a><a href="${prefix}community-rules" data-el="Κανόνες κοινότητας" data-en="Community rules">Κανόνες κοινότητας</a></p>
-<p class="site-foot__build">© 2026 Nepsis · <span class="v11-build">Nepsis v${VERSION}</span></p></div>
+<p class="site-foot__build">© 2027 Nepsis · <span class="v11-build">Nepsis v${VERSION}</span></p></div>
 </div></footer>`;
 }
 

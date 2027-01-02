@@ -1,7 +1,7 @@
-/* Nepsis v234: logo B breathing on home + improved logo F install icon */ /* was v233: more natural Greek, and two FAQ lines that were not true */
+/* Nepsis v235: one name for My space everywhere, 2027 in the footer, two missing translations */ /* was v234: logo B breathing on home + improved logo F install icon */
 // Nepsis Service Worker — lightweight, update-friendly
 // Version bump this string when you want to force cache refresh
-const CACHE_VERSION = 'nepsis-v234';
+const CACHE_VERSION = 'nepsis-v235';
 const CACHE_NAME = `nepsis-static-${CACHE_VERSION}`;
 
 // Paths are relative to this script so the same list works on GitHub Pages
